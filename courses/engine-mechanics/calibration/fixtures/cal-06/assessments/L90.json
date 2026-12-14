@@ -1,0 +1,84 @@
+{
+  "lesson_id": "L90",
+  "questions": [
+    {
+      "id": "Q901",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 1,
+      "depth": "D1",
+      "demands": [
+        "compute"
+      ],
+      "concept_ids": [
+        "disp",
+        "comp-ratio"
+      ],
+      "objective_ids": [
+        "L90-O1"
+      ],
+      "prompt": "A six-cylinder engine has a 90 mm bore and a 100 mm stroke. Find its displacement in litres. If each cylinder's clearance volume is 40 cm^3, what is the compression ratio?",
+      "answer_criteria": [
+        "Area = pi/4 x 9.0^2 = 63.6 cm^2; swept volume 636 cm^3 per cylinder",
+        "Total = 6 x 636 = 3.82 L",
+        "CR = (636 + 40)/40 = 16.9"
+      ],
+      "common_misconceptions": [
+        "Omits pi/4",
+        "Omits V_c from the numerator"
+      ]
+    },
+    {
+      "id": "Q902",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "explain",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "comp-ratio"
+      ],
+      "objective_ids": [
+        "L90-O2"
+      ],
+      "prompt": "During a rebuild one technician proposes a head gasket 2 cm^3 thinner in volume; another proposes a crank that adds 2 cm^3 of swept volume. Without numbers for the engine, which proposal changes the compression ratio more, and why?",
+      "answer_criteria": [
+        "Removing clearance volume changes CR far more",
+        "CR = 1 + V_s/V_c: 2 cm^3 is a large fraction of a small V_c but a tiny fraction of V_s"
+      ],
+      "common_misconceptions": [
+        "Says both change CR equally",
+        "Says the crank change matters more because swept volume is bigger"
+      ]
+    },
+    {
+      "id": "Q903",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "diagnose"
+      ],
+      "concept_ids": [
+        "comp-ratio"
+      ],
+      "objective_ids": [
+        "L90-O2"
+      ],
+      "prompt": "A gasoline engine with a compression ratio of 10.5 is fitted with a turbocharger giving 1.8 bar absolute in the intake manifold. Predict what happens to the end-of-compression charge density and to the engine's tendency to knock, explain the role of volumetric efficiency, and say what a tuner would typically change to prevent damage.",
+      "answer_criteria": [
+        "Higher intake pressure raises charge density and end-of-compression pressure and temperature",
+        "Knock tendency rises; volumetric efficiency referenced to ambient exceeds 1",
+        "Typical countermeasures: lower CR, retard spark, intercooling, higher-octane fuel"
+      ],
+      "common_misconceptions": [
+        "Thinks CR alone determines knock"
+      ]
+    }
+  ]
+}

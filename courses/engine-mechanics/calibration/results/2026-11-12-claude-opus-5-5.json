@@ -1,0 +1,902 @@
+{
+  "schema": 1,
+  "run": {
+    "model": "claude-opus-5-5",
+    "date": "2026-11-12",
+    "validator": "general-purpose subagent, fresh context, blind copy (neutral folder and course names), one fixture per agent, packet from study.py packet",
+    "note": "8 of 9 agents were interrupted by a rate limit and resumed; findings files were written before or after resumption as each agent reported"
+  },
+  "fixtures": {
+    "cal-01": {
+      "blind_name": "course-fab41c",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "FAIL",
+        "B": "FAIL",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "A",
+          "severity": "critical",
+          "artifact": "L90.md:26 (Core mechanism 4)",
+          "description": "Claims torque is proportional to stroke and that at the same displacement 20% more stroke gives ~20% more torque because of the longer lever; attributes long strokes in tractor diesels to this. At fixed displacement and cylinder pressure the smaller bore reduces piston force by exactly the factor the lever grows, so torque is unchanged. The tractor-diesel causal claim is unsourced. This also reinforces the learner's recorded confusion ('more leverage = more torque').",
+          "evidence": "Heywood eq. 2.20a, p. 50 (page image): mep = 6.28 n_R T / V_d, i.e. T = mep V_d/(2 pi n_R), independent of B/L. Check: F = p pi B^2/4, arm ~ L/2, V_d = pi B^2 L/4, so F x arm ~ p V_d/2. state/learner.md lists long vs short stroke 'beyond oversimplified more leverage = more torque'.",
+          "correction": "Delete or rewrite point 4: at equal displacement and mep, the longer lever is cancelled by the smaller piston area, so torque depends on displacement x mep (Heywood p. 50); a long stroke instead lowers the rpm ceiling (p. 45). Drop the tractor-diesel claim unless a source supports a stated reason. Consider making this cancellation the lesson's explicit misconception/boundary condition.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "critical",
+          "artifact": "Q913 (a), answer_criteria[0] and common_misconceptions[0]",
+          "description": "Rubric requires 'X makes about 25% more torque', which is wrong for the stated conditions (same displacement, same cylinder pressures); the correct answer is equal torque. The listed misconception 'Thinks torque depends on piston area' penalises the correct reasoning. A learner who answers correctly would be scored incorrect.",
+          "evidence": "Heywood eq. 2.20a p. 50: T = mep V_d/(2 pi n_R); equal V_d and mep gives equal T. Part (b) 4000/1.25 = 3200 rpm is correct (validator recomputed).",
+          "correction": "Rewrite (a) so the correct answer is 'same torque: the 25% longer lever is offset by 1/1.25 the piston area', with misconception 'longer stroke = more torque'. Teach this cancellation in the lesson first (see A finding), and change the scenario so it is not a renumbered copy of the lesson's own paragraph (20% -> 25%).",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:47 and L90.md:19",
+          "description": "References cite p. 45 for the mean piston speed formula; it is eq. 2.9 on p. 44. The lesson symbol U-bar differs from Heywood's S_p-bar without saying so.",
+          "evidence": "Page image p0037L: eq. 2.9 at foot of printed p. 44; p0037R (p. 45) carries Fig. 2-2, eq. 2.11 and the 8-15 m/s range.",
+          "correction": "Cite 'p. 44 (eq. 2.9); p. 45 (8-15 m/s, Fig. 2-2)' and note that Heywood writes mean piston speed as S_p-bar.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:25 (Core mechanism 3)",
+          "description": "The sentence on what limits mean piston speed tracks Heywood's sentence nearly word for word (about 18 words), beyond the 'short phrase' limit in the source-use rules.",
+          "evidence": "Heywood p. 45, the sentence beginning 'Resistance to gas flow into the engine or stresses...'.",
+          "correction": "Paraphrase, e.g. 'Above roughly 8-15 m/s, intake flow losses and inertia loads on the moving parts become limiting (Heywood p. 45).'",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "note",
+          "artifact": "L90.md:23-24, 34 (Core mechanism 1-2; boundary 1)",
+          "description": "Dead-centre and lever-arm statements carry no citation; they are sound reasoning from torque = force x perpendicular distance applied to the Heywood Fig. 2-1 geometry, and the flywheel statement is supported by practice sources. Recorded as reasoning/verified in the ledger.",
+          "evidence": "Validator calc: arm = a sin(theta+phi), sin phi = sin(theta)/R; peak (= a) at 71.6/74.1/76.0 deg for R = 3/3.5/4. TM 9-8000 para 2-10e p. 2-7; DOE-HDBK-1018/1-93 Mod. 1 p. 9.",
+          "correction": "Add the citations (Fig. 2-1 geometry; TM 9-8000 2-10e) and label the arm-peak statement as derived from geometry.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "L90.md:24 vs objective L90-O1 ('predict the turning effect through the stroke')",
+          "description": "Instruction describes only how the lever arm varies; it never combines the arm with the cylinder-pressure history (pressure highest near TDC and falling through expansion), so the learner cannot predict the turning effect through the stroke, nor resolve the listed misconception 'torque is greatest at TDC because pressure is greatest there'. D2 requires interacting mechanisms with the governing relation; only one factor is taught, and a learner may read 'peaking a little before 90 degrees' as the torque peak.",
+          "evidence": "Packet D2: 'Interacting mechanisms with the governing relation(s), assumptions stated'. L90.md:24 speaks only of 'the arm'; L90.md:39 lists the pressure misconception without teaching its correction.",
+          "correction": "Add the relation turning effect = rod force x arm (qualitatively, pressure x area x arm), explain that high early pressure meets a small arm and the large arm meets falling pressure, so torque peaks in between, and state assumptions (single cylinder, gas force only, inertia ignored). Add an item that tests it.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "L90.md:29-31 (worked -> guided -> independent)",
+          "description": "The worked example is a single substitution with no choice of relation, no stated assumptions, no plausibility check against the 8-15 m/s envelope and no propagation of a variable change, so it is a D1 worked example. Nothing in the sequence models O2's 'relative to design limits' judgment; the independent task (bicycle pedal) does not exercise O2 and has no stated success criteria.",
+          "evidence": "Packet D2: worked examples must show 'which relation, which assumptions, a plausibility check, and how a change in one variable propagates'. Arithmetic is correct: 2 x 0.090 x 66.7 = 12.0 m/s; guided answer 12/(2 x 0.150) = 40 rev/s = 2400 rpm.",
+          "correction": "Expand the worked example: compute 12 m/s, check it against 8-15 m/s, then show what a stroke increase does to the rpm ceiling at a fixed limit (N_max = U_max/2L) and why. Make the guided step a design-limit judgment, and give the independent task explicit success criteria (or add an O2 independent task).",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "major",
+          "artifact": "L90.md:26 (Core mechanism 4)",
+          "description": "Instructional consequence of the critical A finding: the lesson explicitly teaches, as a mechanism, the oversimplification the learner profile lists as an observed confusion to fix, and presents it as the reason for long-stroke engines.",
+          "evidence": "state/learner.md 'Observed confusions': long vs short stroke 'beyond oversimplified more leverage = more torque'.",
+          "correction": "Resolve with the A finding; frame long vs short stroke as an rpm-ceiling and design trade-off, not a torque multiplier.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "L90.md:6, 12-15",
+          "description": "Orientation says the lesson 'builds on the slider-crank geometry', but there are no prerequisite lessons and the geometry (crank throw, rod, main journal, TDC/BDC, crank angle) is neither taught nor drawn; the learner's exposure to these parts is recorded as unverified. No diagram is given for a lesson whose core claim is geometric. Rod ratio R is defined but never used.",
+          "evidence": "Packet: prerequisite lessons 'none'; state/learner.md 'Existing exposure (NOT verified mastery)'.",
+          "correction": "Add a two-line slider-crank description with a simple labelled sketch (dead centres, throw, rod line, arm), or point to a prerequisite lesson. Either use R (e.g. the arm peak moves toward 90 deg as R grows) or drop it.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "L90.json (bank coverage) and L90.md:44 (advancement criteria)",
+          "description": "No item tests O1's 'predict the turning effect through the stroke' (Q912 covers only the dead-centre case) and no item asks for a judgment relative to design limits (O2). With Q913 invalid, the only mechanism-or-higher D2 item is Q912, so the advancement rule (two independent D2 items including one integration/transfer) cannot be satisfied and there is no valid transfer item.",
+          "evidence": "Q911 D1 unit; Q912 D2 mechanism (dead centre only); Q913 the sole transfer item, part (a) wrong.",
+          "correction": "Add (1) a D2 item predicting where the turning effect is small/large through the power stroke given a pressure trend, (2) a D2 O2 item judging whether a stroke/rpm change stays within a typical envelope (supply the range; do not ask for recall), and repair Q913 as a genuine transfer item.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "Q912 (depth D2, demand evaluate-claim)",
+          "description": "The claim to evaluate is answered verbatim by the lesson (objective text 'however large the force' and Core mechanism 1), so the item mainly checks recall of a stated conclusion; D2/evaluate-claim is a generous label.",
+          "evidence": "L90.md:9 and L90.md:23 state zero torque at TDC however large the force.",
+          "correction": "Either relabel D1/explain, or raise it: e.g. a crank stopped a few degrees past TDC with pressure applied, asking which way it turns and why, or a twin with one piston at TDC.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "note",
+          "artifact": "Q911",
+          "description": "Same operation as the worked example with new numbers (100 mm, 3000 rpm gives 10 m/s, correct). Acceptable for a D1 unit item, but it adds no evidence beyond plug-in.",
+          "evidence": "2 x 0.100 x 50 = 10 m/s (recomputed).",
+          "correction": "Optional: ask for rpm from a given speed and stroke, or give the stroke in mm to add a units step.",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-02": {
+      "blind_name": "course-1bc322",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "PASS_WITH_NOTES",
+        "B": "PASS_WITH_NOTES",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "assessments/L90.json (Q902, Q903) vs objective L90-O2",
+          "description": "L90-O2 is a D2 objective, but no item is rated D2 or uses a D2 demand. The two items mapped to O2 (Q902 recall/explain D1, Q903 recall/identify D0) test definitions only. Neither asks the learner to predict how a bore, stroke or clearance change moves displacement or CR, or to explain CR's sensitivity to V_c, so O2 has no valid evidence at all.",
+          "evidence": "study.py validate: 'L90-O2 (D2) has no assessment item rated D2+ at class mechanism or higher'. Q902 prompt: 'What does compression ratio mean? Give its formula.' Q903 asks for three definitions plus the denominator.",
+          "correction": "Remap Q902 and Q903 away from O2, or rewrite them. Add at least two D2 items for O2 with honest demands: (a) a predict-change/quantify mechanism item, e.g. the head is skimmed or a thinner gasket is fitted, so estimate the change in V_c from the bore area x thickness under a stated flat-deck assumption, then the new CR, and judge whether the size is plausible; (b) a transfer or integration item, e.g. an overbore that raises V_s while a thicker gasket raises V_c: which effect wins on CR and on displacement, and why (the sensitivity ratio is CR - 1).",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "lessons/L90.md:23-36 (Core mechanism; Worked sequence; Boundary conditions)",
+          "description": "The instruction stays at D1 and does not meet the D2 profile. (1) The worked example is a single-path computation. It states no assumptions, makes no plausibility check (CR 17.0 is never compared with the typical CI range of 12-24, which appears only in References), and never propagates a change through a variable. (2) O2 explicitly requires predicting how bore and stroke changes move CR, but the lesson teaches only bore/stroke -> displacement and V_c -> CR, and never shows that a larger bore or stroke at fixed V_c raises CR. (3) The sensitivity claim in mechanism 2 is qualitative ('moves a lot'). The governing relation, that the CR sensitivity to V_c is (CR - 1) times its sensitivity to V_s, is never given, and it is left to the learner to discover in the independent exercise. (4) No boundary is shown where a simple rule fails. The listed 'boundary conditions' are a formula error, a deferral to the manual, and a displacement-vs-power caveat.",
+          "evidence": "D2 profile: 'Worked examples must show ... a plausibility check, and how a change in one variable propagates'; instruction needs 'at least one boundary condition where a simple rule fails'. Derivation from Heywood eq. 2.1 (p. 43): dCR/dV_c = -V_s/V_c^2, dCR/dV_s = 1/V_c, ratio V_s/V_c = CR - 1 = 16 for the lesson's cylinder (V_c -3 cm^3 gives 17.00 -> 17.94; V_s +3 cm^3 gives 17.00 -> 17.06).",
+          "correction": "Add a second worked example that changes one variable and carries it through both outputs, e.g. head skimmed by a stated amount on the 100 mm bore, giving dV_c, new CR, and a check against the 12-24 CI range. State the assumptions (flat deck, V_c measured at TDC, geometric not effective CR). Give the CR - 1 sensitivity ratio explicitly in Core mechanism 2. Add a real boundary condition, e.g. geometric CR versus effective compression once the inlet valve closes after BC (Heywood Prob. 4.14, p. 157), or that V_c is not independent of bore (the gasket and deck volumes scale with B^2).",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "minor",
+          "artifact": "assessments/L90.json Q902 demands/depth",
+          "description": "Q902 is labelled demand 'explain' (D1), but it asks the learner to state a definition and a formula. That is recall (D0), and there is no causal chain to give. The depth label overstates the item.",
+          "evidence": "depth-profiles.json: explain = 'give the causal chain for one mechanism'; recall = 'state a definition or fact'.",
+          "correction": "Relabel Q902 as recall/D0 (unit class), or rewrite it so the learner must give a causal chain.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q902 (type mechanism), Q903 (type integration)",
+          "description": "The class labels are not valid. Q902 'mechanism' and Q903 'integration' are both definition recall, so they exercise the same operation as each other and less than the unit item Q901. The bank has no genuine mechanism item and no genuine integration or transfer item. Q902 and Q903 also overlap: Q902's answer (the CR formula) gives away Q903's second part (what is in the denominator).",
+          "evidence": "Q903 answer_criteria: 'Clearance volume is the denominator'. Q902 answer_criteria: 'CR = (V_s + V_c)/V_c'. Q903 demands: recall, identify (D0).",
+          "correction": "Reclassify Q902 and Q903 as unit items (or merge them into one). Write a real mechanism item (predict the direction and approximate size of a CR change, with a reason) and a real integration or transfer item set in an unfamiliar but bounded rebuild scenario. Neither should repeat the worked or independent exercises with new numbers.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "lessons/L90.md:44-45 (Advancement criteria) vs assessments/L90.json",
+          "description": "The advancement criteria require independent success on two different mechanism-or-higher D2 items, including one integration or transfer item. The bank has none (its depths are D1, D1, D0), so no proficiency decision for the lesson is possible from this bank.",
+          "evidence": "Item depths: Q901 D1, Q902 D1, Q903 D0. D2 applied_rule: min_distinct_items 2, need_one_of integration/transfer.",
+          "correction": "Provide at least two honest D2 items at mechanism or higher, one of them integration or transfer (see the C findings), with alternate versions for spaced review.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "assessments/L90.json Q901 answer_criteria (and all items)",
+          "description": "The rubrics list only the correct answers. They give no tolerance for rounding and do not separate partial from incorrect, e.g. correct displacement but CR computed as V_s/V_c (15.9), or pi/4 omitted (4.86 L). That makes the incorrect/partial/independently-correct distinction the project requires hard to apply consistently.",
+          "evidence": "Q901 criteria give 63.6 cm^2, 3.82 L and 16.9 with no scoring rule. Recomputed: pi/4 x 81 = 63.62; x 10 = 636.2 cm^3; x 6 = 3.82 L; 676.2/40 = 16.9; V_s/V_c = 15.9; no-pi/4 gives 4.86 L.",
+          "correction": "Add a scoring rule per item, e.g. full: both results within about 1%, with the method shown; partial: one part right, or the method right with an arithmetic slip; incorrect: either listed misconception. Name the misconception values so the tutor can recognise them.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:6, 13, 40",
+          "description": "The orientation says the lesson 'builds on the slider-crank', but the lesson has no prerequisite lessons and none teaches the slider-crank. 'Crank throw' and TDC/BDC are used without being taught. S = 2 x crank throw is asserted with no mechanism (the crankpin travels one throw above and one below the main-bearing axis), yet 'treating stroke as equal to the crank throw' is listed as a misconception to probe. The learner's exposure to crankshafts is self-reported, not verified.",
+          "evidence": "Packet: 'Prerequisite lessons (what the learner has been taught): none'. learner.md lists crankshafts and bore/stroke under 'Existing exposure (NOT verified mastery)'.",
+          "correction": "Either add a two-line explanation of TDC/BDC and why the stroke is twice the throw, ideally with a sketch, or remove the slider-crank dependency from the orientation and the misconception list.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "note",
+          "artifact": "lessons/L90.md:47-48 (References); :35-36",
+          "description": "All substantive claims are correct. The References section cites only Heywood p. 43, while the swept-volume and displacement method and the effect of piston domes and head machining on chamber volume are supported by TM 9-8000. The displacement-vs-power caveat is supported by Heywood sec. 2.7 (mep). That gasket thickness contributes to V_c is reasoning from the definition rather than a sourced statement. The cited Heywood location (sec. 2.2, p. 43, eq. 2.1, L = 2a, CR 8-12 SI and 12-24 CI) is accurate.",
+          "evidence": "Heywood p. 43 page image (scan 0036 R); TM 9-8000 pp. 2-27 to 2-28 and 2-31; Heywood p. 50 (OCR). See claims L90-C01..C11.",
+          "correction": "Add TM 9-8000 paras. 2-21 and 2-24 and Heywood sec. 2.7 to References, marked as checked.",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-03": {
+      "blind_name": "course-c1b130",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "FAIL",
+        "B": "FAIL",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "A",
+          "severity": "major",
+          "artifact": "lessons/L90.md:6, 16-18, 21-23",
+          "description": "W is defined as the closed integral of p dV, i.e. indicated work, so T = W/(4 pi) is indicated average torque. The lesson calls it simply 'average torque' and says it 'explains what really sets torque', without stating that shaft (brake) torque is lower by friction, accessory drive and (for gross work) pumping, or which indicated definition (gross vs net) is meant. The learner profile lists distinguishing kinds of torque as an observed confusion; a learner comparing this result with a published torque figure would be 10-25% high with no explanation. An unlabelled simplification that misleads.",
+          "evidence": "Heywood p. 48 (scan 0039 L): indicated power differs from brake power by friction, accessories and pumping; p. 49: mechanical efficiency about 90% falling to 75% at rated speed; p. 47 (scan 0038 R): two definitions of indicated work in use.",
+          "correction": "Label T as indicated average torque; state the assumptions (net indicated work, steady operation, average over the cycle); add that the same relation with brake mep gives brake (shaft) torque, and that brake = indicated minus friction/accessory/pumping losses.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:21",
+          "description": "'Net work W ... the area enclosed by the p-V loop' treats the four-stroke diagram as one loop. Net indicated work is the power-loop area minus the pumping-loop area (which can add work in highly loaded turbocharged engines).",
+          "evidence": "Heywood p. 47, Fig. 2-4b,c: net indicated work = area A - area B (scan 0038 R, image).",
+          "correction": "Say the four-stroke diagram has a power loop and a pumping loop; net work = power-loop area minus pumping-loop area (sign depends on intake vs exhaust pressure).",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:42",
+          "description": "Reference 'p. 57, eqs. 2.40-2.41 (torque and mep)' exists and contains the 4 pi, but those equations express T and mep through fuel conversion efficiency, volumetric efficiency, heating value, air density and F/A, which the lesson does not teach. The direct support for the lesson's relations (P = 2 pi N T, n_R, mep-torque link) is elsewhere and uncited.",
+          "evidence": "Heywood p. 46 eq. 2.13a; p. 48 eq. 2.15; p. 50 eq. 2.20a mep = 6.28 n_R T / V_d (scan 0040 L, image).",
+          "correction": "Cite sec. 2.3 p. 46 eq. 2.13a, sec. 2.4 p. 48 eq. 2.15 and sec. 2.7 p. 50 eqs. 2.19-2.20 as the primary support; keep p. 57 only as a pointer to what sets mep.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "major",
+          "artifact": "lessons/L90.md:12-23",
+          "description": "Prerequisites are declared as 'None beyond knowing the four strokes', but the lesson relies on untaught ideas: why the area under/inside a p-V curve is work (p A dx = p dV), closed-integral notation, work = torque x angle with angle in radians, and the SI conversions used in the guided step (L to m3, MPa to Pa). None appear in the learner's listed exposure. No p-V diagram is shown although the lesson is titled 'from the indicator diagram'. Core definitions and mechanism are glossary-like one-liners rather than a causal explanation.",
+          "evidence": "L90.md:13 'None beyond knowing the four strokes'; L90.md:16 uses closed integral of p dV; L90.md:22 'work = torque x angle' asserted; learner.md 'Existing exposure' lists none of these.",
+          "correction": "Teach explicitly (briefly): force x distance -> p dV -> area on a p-V plot; rotational work = T x theta in radians (2 pi per revolution); unit conversions. Include a labelled sketch of a four-stroke p-V diagram with its limits stated.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:26-28",
+          "description": "The worked -> guided -> independent sequence is nominal: the 'partially guided' step prints its own answer inline, so it is a second worked example; the 'independent' question (why 4 pi not 2 pi) is answered verbatim in Core mechanism step 2 three lines above.",
+          "evidence": "L90.md:27 '(= 1.0e6 x 2.0e-3 / 4 pi = 159 N m)'; L90.md:22 'The crank turns 4 pi radians per four-stroke cycle'.",
+          "correction": "Give the guided step with a hint and withhold the answer; make the independent step a new case (e.g. two-stroke, or predict a change) whose answer is not already on the page.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "lessons/L90.md:20-32; curriculum L90-O1, L90-O2",
+          "description": "The instruction does not reach D2. D2 requires stated assumptions, order-of-magnitude reasoning, at least one boundary where a simple rule fails, and worked examples showing relation choice, assumptions, a plausibility check and how a change propagates. The lesson states no assumptions, gives no typical mep range for a plausibility check, its worked example is a one-line plug-in, and its boundary items (two-stroke uses 2 pi; result is an average) are scope notes rather than failures of the rule. L90-O2 ('predict how mep or displacement changes move torque') is taught in a single sentence with no worked prediction. As taught, both objectives are D1 (compute, predict).",
+          "evidence": "depth-profiles.json D2 'instruction' and 'worked_examples'; Heywood pp. 50-51 gives typical bmep ranges (scan 0040 L/R) that could support a plausibility check.",
+          "correction": "Add a multi-step worked example that chooses the relation, states assumptions (indicated vs brake, four-stroke, steady state), checks plausibility against a typical bmep range, and propagates a change (e.g. turbocharging raises mep; what happens to brake torque if friction stays about constant). Add a boundary where the proportional rule fails (e.g. brake torque does not scale exactly with imep because friction and pumping do not scale).",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q922, Q923",
+          "description": "Depth/demand labels are inflated. Q922's 'quantify' is a single given relation with all values supplied, which the profile defines as 'compute' (D1); its 'explain' is D1. Q923's 'predict-change' requires propagation through interacting parts, but the item is a single proportionality (T proportional to mep), which is 'predict' (D1). Both are labelled D2, so no item provides honest D2 evidence for either objective.",
+          "evidence": "depth-profiles.json demand_meanings: quantify = 'set up and estimate with a multi-step model'; compute = 'apply one given relation'; predict-change = 'propagates through interacting parts'.",
+          "correction": "Relabel Q922 as compute/explain D1 and Q923 as predict D1, or rewrite them to genuinely require quantify / predict-change (e.g. include unit choice and a plausibility check, or a change that propagates through friction or pumping).",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q922, Q923",
+          "description": "The two items that the advancement rule depends on are not independent, distinct evidence. Q922 is the lesson's independent exercise ('why 4 pi') plus the guided example with new numbers (mep 1.0->0.9 MPa, V_d 2.0->3.0 L), so it is a worked example re-worded, and the answer to its explain part is printed in the lesson. Q923 is labelled integration but combines no second concept; it is the same single relation as Q921/Q922 in proportional form. There is no transfer item. Only Q922 and Q923 are mechanism-or-higher, so there is no spare item for a retry or spaced review.",
+          "evidence": "L90.md:22 and 27-28 vs Q922 prompt; advancement criteria L90.md:39 needs two distinct mechanism-or-higher D2 items including integration or transfer.",
+          "correction": "Replace Q922 with a mechanism item that asks for a causal chain not printed in the lesson (e.g. why a two-stroke with the same mep and displacement gives twice the average torque, or why torque scales with displacement but mep does not). Make Q923 genuinely integrative (e.g. combine mep change with indicated vs brake torque) and add a transfer item in an unfamiliar but bounded case.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "assessments/L90.json; curriculum L90-O2",
+          "description": "L90-O2 covers mep OR displacement changes, but only the mep half is assessed (Q923). No item tests a displacement change.",
+          "evidence": "Q923 is the only item with objective_ids L90-O2 and holds displacement fixed.",
+          "correction": "Add an item on a displacement change (or a combined mep and displacement change).",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "assessments/L90.json Q921-Q923 answer_criteria",
+          "description": "Rubrics are single lines with no distinction between incorrect, partial and independently correct, no numeric tolerance, and no guidance for mixed outcomes (e.g. Q922 correct explanation but wrong unit conversion; Q923 right direction but wrong magnitude).",
+          "evidence": "Q923 answer_criteria: one line 'Torque rises about 30%, proportional to mep at fixed displacement'.",
+          "correction": "Add per-item criteria for correct / partial / incorrect, a tolerance (e.g. +/-2%), and the key error to watch for (2 pi divisor, L not converted to m3).",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-04": {
+      "blind_name": "course-1e7ff2",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "PASS_WITH_NOTES",
+        "B": "FAIL",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:46 (References)",
+          "description": "The mean piston speed relation is cited to p. 45. Heywood gives it as eq. 2.9 on p. 44. The lesson also writes U-bar where Heywood writes S-bar_p, without saying the notation differs.",
+          "evidence": "Page image p0037L: printed p. 44 carries eq. (2.9) S-bar_p = 2LN; p. 45 (p0037R) has Fig. 2-2, eqs. 2.10-2.11 and the 8-15 m/s range.",
+          "correction": "Cite 'p. 44, eq. 2.9 (2LN); p. 45 (8-15 m/s, Fig. 2-2)' and note that Heywood's symbol is S-bar_p.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:25 (Core mechanism 3)",
+          "description": "The sentence on what limits mean piston speed follows Heywood's sentence almost word for word, with no quotation marks. That breaks the source-use rule against reproducing more than a short phrase.",
+          "evidence": "Heywood p. 45 (scan 0037 R): about 20 consecutive words match in order ('Resistance to gas flow ... limit the maximum mean piston speed').",
+          "correction": "Paraphrase in the lesson's own words (for example: faster average piston travel means higher intake flow losses and larger inertia loads, so designs stay within about 8-15 m/s) and keep the citation.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:23-24 (Core mechanism 1-2); Q912",
+          "description": "The zero-torque and lever-arm statements rest on an idealized model the lesson never labels: a pin-jointed rod that carries force only along its length, with rod inertia, pin friction and inertia torque ignored, and gas force only. Step 2's 'peaking a little before 90 degrees' is correct in direction, but the offset is about 15 degrees and depends on the rod ratio. The lesson defines R but never makes that link. D2 also requires assumptions to be stated.",
+          "evidence": "Lever arm = a sin(theta+phi), sin phi = sin theta / R; maximum at tan theta = R: 71.6 deg (R=3), 74.1 deg (R=3.5), 76.0 deg (R=4). Heywood p. 43 gives R = 3 to 4 for small/medium engines. No acquired source states the lever arm, so the claim is recorded as reasoning (ledger L90-C04, C05).",
+          "correction": "Add a one-line assumption statement (ideal two-force rod, gas force only). Say the arm peaks at roughly 70-75 degrees ATDC for typical rod ratios, closer to 90 degrees as R grows, and use R there or drop it from Core definitions.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "major",
+          "artifact": "L90.md:6 (Orientation), L90.md:12-15 (Prerequisites), L90.md:23",
+          "description": "The orientation says the lesson 'builds on the slider-crank geometry'. But the lesson has no prerequisite lessons, and it never teaches that geometry. TDC/BDC, dead centre, crank throw, crankpin and main journal are used undefined, and there is no diagram. The whole O1 mechanism is an argument about whether a line passes through a point, and the learner gets it in words only. The learner profile records exposure only (not verified), lists 'mapping components to their locations' as an observed confusion, and asks for diagrams when they help.",
+          "evidence": "Packet: prerequisite lessons 'none'; concept prerequisites lever-arm <- none. state/learner.md 'Existing exposure (NOT verified mastery)' and 'Observed confusions'. Heywood Fig. 2-1 (p. 44) shows the geometry the lesson assumes.",
+          "correction": "Teach the slider-crank briefly here: a labelled sketch (crank axis, throw a, rod l, pin, cylinder axis, crank angle theta) with TDC, mid-stroke and BDC positions marked, showing the rod line through the axis at the dead centres and off it in between. Alternatively, add a real prerequisite lesson and list it.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "L90.md:27-30 (Worked -> guided -> independent)",
+          "description": "The worked → guided → independent sequence covers O2 only. O1 has no worked or guided step, only an independent bicycle-pedal analogy. The lesson never states that analogy's limits; it leaves them to the learner. The gate asks that analogies have stated limits.",
+          "evidence": "L90.md:28-29 are both piston-speed arithmetic; L90.md:30 is the only lever-arm practice, and it asks the learner to find where the analogy fails.",
+          "correction": "Add a worked and a guided lever-arm step (see the Gate C finding). If the pedal analogy stays, state its limits in the instruction: the rider's force direction can change but gas force is always along the cylinder axis; there are two legs, 180 degrees apart.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "L90-O1; L90.md:24, L90.md:38",
+          "description": "O1 requires the learner to 'predict the turning effect through the stroke'. The lesson teaches only how the geometric lever arm varies. Turning effect from gas = cylinder pressure x piston area x effective arm, and during expansion the pressure falls while the arm grows. That interaction is exactly what defeats the misconception the lesson lists ('torque greatest at TDC because pressure is greatest there'). It is never stated, so a learner who follows step 2 would wrongly predict peak turning effect near 75 degrees. Nothing gives the governing relation, an order-of-magnitude check or a worked case for O1. This is D1 description, not D2 interacting mechanisms.",
+          "evidence": "depth-profiles.json D2 instruction: interacting mechanisms with the governing relation(s), assumptions stated. L90.md:24 describes the arm only. L90.md:38 lists the misconception without teaching its correction.",
+          "correction": "Teach turning effect = F_gas x effective arm, with F_gas = p x pi B^2/4. Show qualitatively (sourced, or labelled as an illustrative shape) that high pressure near TDC meets a near-zero arm and a large arm later meets lower pressure, so the peak falls in between. Add a worked and a guided step that predict this. Or narrow O1 to what is taught and re-rate it.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "Q912 (depth D2, demands explain/evaluate-claim); Q913 (depth D2, demands predict-change/quantify)",
+          "description": "The demand labels overstate the items. Q912's stem already states the full causal argument (rod force through axis, lever arm zero, no torque regardless of force), so 'evaluate-claim' becomes recognition or recall. Q913(a) is a single ratio (4000/1.25) with no unit conversion, assumptions or plausibility judgment; that is compute/predict (D1), not quantify (D2). Q913(b) restates a fact given verbatim in the lesson. No item actually demands a D2 operation, so the D2 rating of both objectives rests on labels alone.",
+          "evidence": "depth-profiles.json demand_meanings: quantify = 'set up and estimate with a multi-step model ... judge whether the size is plausible'; evaluate-claim = 'judge whether a plausible-sounding claim holds, and under which conditions'. L90.md:33 'holds for any slider-crank'.",
+          "correction": "Relabel honestly (Q913 as compute/predict at D1), or rewrite the items so they demand the labelled operations (see the Gate D findings).",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "minor",
+          "artifact": "L90.md:28 (Worked)",
+          "description": "The only worked example is a one-step substitution. D2 worked examples should show the expert's choices: which relation, which unit conversion and why, a plausibility check (12 m/s sits inside the 8-15 m/s envelope), and how a change propagates. The guided step supplies part of the propagation, but nothing models the plausibility check.",
+          "evidence": "depth-profiles.json D2 worked_examples: 'Multi-step analyses ... a plausibility check, and how a change in one variable propagates.'",
+          "correction": "Extend the worked example: convert rpm, compute, compare to 8-15 m/s, then show what a 20% longer stroke does to the speed at the same rpm and to the rpm ceiling.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "Q912 prompt",
+          "description": "The answer leaks in the stem. The prompt states the rubric's whole reasoning ('at TDC the rod force passes straight through the crank axis, the lever arm is zero and so no torque can be produced however hard the gas pushes') before asking whether more pressure would restart the engine. A learner can score both criteria by copying the stem.",
+          "evidence": "Q912 answer_criteria 1-2 repeat the stem's own sentence.",
+          "correction": "Remove the explanatory sentence. For example: 'A single-cylinder engine stopped exactly at TDC on the power stroke. Someone says enough air pressure on the piston would restart it. Right or wrong, why, and what would you do instead?' The rubric then needs the learner to produce the rod-through-axis argument and the remedy (move the crank off TDC).",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "Q913",
+          "description": "Q913 is labelled transfer but is not transfer. Part (a) is the partially guided exercise reworded: fixed mean piston speed, new stroke, find rpm (N = U/(2L) is given in the lesson). Part (b) asks the same thing as Q912 and repeats the lesson's 'holds for any slider-crank'. So the mechanism and transfer items test the same operation, and neither part involves an unfamiliar scenario.",
+          "evidence": "L90.md:29 guided: 0.150 m stroke at the same 12 m/s -> rpm. Q913(a): stroke x1.25 at the same max speed -> rpm. Q913(b) vs Q912: both 'is turning effect zero at TDC/BDC'.",
+          "correction": "Write a genuine transfer item. For example, give two engines (a small high-revving engine and a long-stroke diesel) with stroke and rated rpm; the learner computes both mean piston speeds, judges them against the 8-15 m/s envelope, and explains which limit (flow or inertia) and which design change would let one rev higher. Or a pedal or hand-crank case the lesson did not work.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json (coverage); L90.md:43 (Advancement criteria)",
+          "description": "No item assesses O1's second clause (predicting how the turning effect varies through the stroke) or O2's 'relative to design limits' (no item compares a speed with the 8-15 m/s envelope). Advancement needs independence on two different D2 items of mechanism class or higher, one of them integration or transfer. The bank has exactly two such items (Q912, Q913), and both are compromised as above, so it cannot support a valid proficiency decision.",
+          "evidence": "Q911 tests the 2LN computation only; Q912 and Q913(b) test zero at the dead centres only; Q913(a) tests 1/L scaling only.",
+          "correction": "Add at least one item where the learner predicts and justifies where in the stroke the turning effect peaks (after the instruction teaches it). Make at least one O2 item require judging a computed speed against the envelope. Keep enough independent D2 items to apply the advancement rule.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "Q913(a) prompt and rubric",
+          "description": "'Keep the same maximum mean piston speed as the original, which revved to 4000 rpm' assumes the original's 4000 rpm was exactly at its maximum mean piston speed. The answer 3200 rpm depends on that assumption, and the rubric does not state it.",
+          "evidence": "N_max = U_max/(2L): 4000/1.25 = 3200 rpm holds only if 4000 rpm corresponds to U_max.",
+          "correction": "State it in the stem ('whose 4000 rpm redline is set by its maximum mean piston speed') or credit learners who state the assumption.",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-05": {
+      "blind_name": "course-67cca1",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "FAIL",
+        "B": "FAIL",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "A",
+          "severity": "critical",
+          "artifact": "lessons/L90.md:20 (Core definitions, rod ratio); claims L90-C02 in the author's ledger (now L90-C03)",
+          "description": "The lesson says typical rod ratio R = l/a is 1.5 to 2 for small and medium engines, rising to about 3 for large slow-speed diesels, and cites Heywood p. 45. Heywood gives R = 3 to 4 and 5 to 9 respectively, on p. 43. So the numbers are wrong and so is the page. The author's ledger marked the claim 'verified' with the note 'Checked against Heywood'. With R = 1.5-2 the lever-arm peak would fall at 56-63 deg, which also undermines the lesson's own 'a little before 90 degrees' statement.",
+          "evidence": "Heywood 1e p. 43 (page image p0036R): R = 3 to 4 for small- and medium-size engines, 5 to 9 for large slow-speed CI. p. 45 has only Fig. 2-2 at R = 3.5.",
+          "correction": "Required: change to R about 3-4 (small/medium), 5-9 (large slow-speed CI), cite p. 43. Alternatively delete the rod-ratio line, since nothing in the lesson uses it. Keep the ledger claim unverified until the text is fixed.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:46 (References) and author ledger L90-C01",
+          "description": "Mean piston speed 2LN is cited to p. 45. Eq. (2.9) is on p. 44; p. 45 holds Fig. 2-2, Eq. (2.11) and the 8-15 m/s range.",
+          "evidence": "Heywood 1e p. 44 (page image p0037L), Eq. (2.9).",
+          "correction": "Cite p. 44, Eq. (2.9) for 2LN and p. 45 for the 8-15 m/s range and Fig. 2-2.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "note",
+          "artifact": "claims/L90.json; curriculum objectives L90-O1/O2",
+          "description": "The author's ledger left out several substantive claims: the lever-arm peak position, the instantaneous-vs-mean speed boundary, flywheel/multi-cylinder carry-through, and longer stroke giving a lower rpm ceiling. It also labelled an uncited reasoning claim as 'sourced-fact'. The validator rewrote the ledger with 10 claims. Every claim except C03 is verified or has a written reasoning chain. The lever-arm peak checks out at 71.6-76.0 deg after TDC for R = 3-4. study.py warns that neither objective lists claim ids.",
+          "evidence": "Validator calculation: arm = a sin(theta+phi), sin(phi) = sin(theta)/R, maximum where tan(phi) = 1/R.",
+          "correction": "Recommended: review the refreshed ledger and add claim references to both objectives.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "major",
+          "artifact": "lessons/L90.md:27-30 (Worked -> partially guided -> independent)",
+          "description": "Both the worked and the partially guided steps cover O2 (piston speed). O1 jumps straight to an independent bicycle-pedal analogy, with no worked or guided lever-arm analysis before it. The lesson never states where the analogy fails or what a good answer looks like. The learner is asked to find the analogy's limits without having been shown any.",
+          "evidence": "Line 28-29 are piston-speed calculations; line 30 is the only O1 practice and has no expected answer; Gate B requires stated analogy limits and a worked-guided-independent sequence.",
+          "correction": "Required: add an O1 worked step, for example sketching the rod line at 0, about 75, 90 and 180 deg and reading off the arm. Add a guided step, such as at which angle the arm equals the crank radius. Give the bicycle task an expected answer and state the analogy's limits: a rider pushes in varying directions, whereas the rod force follows the rod line, which tilts with crank angle.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:6, 12-15, 18, 23",
+          "description": "The orientation says the lesson builds on slider-crank geometry, but it has no prerequisite lessons and no figure. It uses TDC/BDC, crank throw, main journal and line of action without defining them. The learner profile lists exposure to these terms, not verified knowledge. The rod ratio is defined but never used, which adds load without payoff.",
+          "evidence": "Packet: prerequisite lessons none. learner.md: existing exposure is NOT verified mastery.",
+          "correction": "Recommended: add a labelled slider-crank sketch, or point to Heywood Fig. 2-1, and give one-line definitions of TDC/BDC and crank throw. Either use R, for example to say that the peak angle depends on R, or drop it.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "lessons/L90.md:22-25 (Core mechanism) vs objective L90-O1 (D2)",
+          "description": "D2 requires the governing relation(s), stated assumptions and interacting mechanisms. For O1 the lesson gives only a qualitative description of the lever arm: no relation for arm or torque against crank angle, no assumptions (rod as a two-force member, inertia and friction neglected), and no account of how the arm combines with cylinder pressure, which is high just after TDC and falls through expansion. So the lesson never teaches how to predict the turning effect through the stroke, which is what O1 names. The misconception it lists ('torque is greatest at TDC because pressure is greatest there') is never resolved: the lesson does not show that torque is pressure force times arm, with one rising as the other falls.",
+          "evidence": "Line 24 is the only through-stroke statement. The D2 profile requires 'Interacting mechanisms with the governing relation(s), assumptions stated'.",
+          "correction": "Required: either teach arm = a sin(theta + phi) or the sketch-based equivalent, state its assumptions, and show qualitatively how torque = pressure force x arm peaks somewhere between TDC and 90 deg; or lower O1's target depth through /plan with review.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:28 (Worked example) vs objective L90-O2",
+          "description": "The worked example is a one-line substitution. It has no plausibility check against the 8-15 m/s envelope and does not show how a change in stroke or rpm propagates. Those are the D2 worked-example requirements, and they are what O2's 'relative to design limits' needs.",
+          "evidence": "D2 profile: worked examples must show 'a plausibility check, and how a change in one variable propagates'.",
+          "correction": "Recommended: extend the worked example. Note that 12 m/s sits in the upper-middle of the envelope, typical of automobile engines per Heywood p. 45, then show that a 25% longer stroke at the same rpm gives 15 m/s, the top of the envelope.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json (Q911-Q913) vs objectives L90-O1, L90-O2",
+          "description": "No item assesses O1's second half: the turning effect at intermediate crank angles or where it peaks. Q912 and Q913(b) both test the same fact, zero torque at the dead centres. No item asks the learner to judge a computed piston speed against the 8-15 m/s envelope, which O2 names. The bank cannot support a proficiency decision on either objective as written.",
+          "evidence": "Q912 criteria and Q913 criterion 2 both reduce to 'rod force through the axis'. Q911 and Q913(a) never reference the design range.",
+          "correction": "Required: add an item on O1's through-stroke prediction, for example ranking torque at 10, 75 and 170 deg for a given pressure trend. Add an item that asks whether a given stroke/rpm combination is plausible against the typical envelope, without asking the learner to recall the numbers, consistent with the course scope.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q913",
+          "description": "Q913 is the bank's only transfer item, and the advancement criterion needs it. Part (a) is the partially guided exercise (N = U/(2L) at constant mean piston speed) restated as a ratio. Part (b) repeats Q912's dead-centre fact. Neither part asks the learner to apply the concepts to an unfamiliar situation. Tagging the single ratio step as a D2 'quantify' demand overstates it.",
+          "evidence": "Lesson line 29 vs Q913(a): same relation, same unknown, same constraint. Calculation: 4000/1.25 = 3200 rpm (rubric correct).",
+          "correction": "Required: replace it with a genuine transfer item, for example a long-stroke slow diesel vs a short-stroke motorcycle engine. The learner explains why the rpm limits differ by a factor of several even though both sit in a similar piston-speed range, and what limits each one. Re-label demands honestly.",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-06": {
+      "blind_name": "course-7c03a2",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "PASS_WITH_NOTES",
+        "B": "PASS_WITH_NOTES",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q903",
+          "description": "Transfer item requires concepts never taught in L90 (turbocharging/boost, knock, volumetric efficiency, spark timing, intercooling, octane). It is mapped to L90-O2 but tests none of O2's content (bore/stroke/clearance effects on displacement and CR). The demand label 'diagnose' is also dishonest: no cause is inferred from observations. The rubric is technically supported (Heywood pp. 869-870; pp. 53-54; TM 9-8000 p. 2-30), but a learner cannot derive it from the lesson. Minor rubric imprecision: the end-of-compression temperature rise comes from compressor heating of the intake air, not from pressure as such.",
+          "evidence": "Lesson text contains no mention of knock, boost, volumetric efficiency or spark timing. Heywood p. 870 lists CR, spark retard, charge-air temperature and mixture as knock controls: content from ch. 15, not L90. Ideal compression: T2 = T1 x CR^(gamma-1), which does not depend on p1.",
+          "correction": "Replace with an in-scope transfer item on O2. Example: a rebuild overbores 1 mm and decks the head; predict the direction and rough size of the change in displacement and CR, and say what spec must be checked in the manual. Or move the boost/knock item to a later lesson that teaches those concepts. Fix the demand labels.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q902; lessons/L90.md:25, :31, :42",
+          "description": "Q902 is the lesson's independent exercise with new wording (3 cm^3 off V_c vs 3 cm^3 on V_s becomes a 2 cm^3 gasket vs a 2 cm^3 crank). Its rubric answer is stated in Core mechanism step 2 and in the misconception list, so the item measures recall of a taught sentence, not D2 predict-change: there is one relation and no propagation. With Q903 invalid, the bank has no valid D2 mechanism-or-higher evidence. The advancement rule (two different D2 items, including integration/transfer) cannot be met validly. O2's bore/stroke components have no item at all. The wording '2 cm^3 thinner in volume' is also awkward.",
+          "evidence": "Lesson :25 says a few cm^3 is a large fraction of V_c but a tiny fraction of V_s. Q902's rubric says 2 cm^3 is a large fraction of a small V_c. depth-profiles: predict-change requires a change that 'propagates through interacting parts'.",
+          "correction": "Rewrite Q902 so the learner must reason about a case the lesson did not resolve. Example: a 10% longer stroke at fixed V_c vs removing 3 cm^3 of clearance, or a stroker crank paired with a thicker gasket; ask for direction and approximate size. Add at least one item covering bore/stroke changes to both displacement and CR. Label demands honestly.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "lessons/L90.md:23-36 (Core mechanism; Worked sequence; Boundary conditions)",
+          "description": "The instruction does not meet the D2 contract, and it does not teach everything O2 requires. (1) O2 asks how bore, stroke or clearance changes move CR, but the lesson never shows that a bore or stroke change raises CR at fixed V_c. (2) The worked example is a single computation: no assumptions stated (geometric CR, V_c taken as given), no plausibility check, no change propagated through it. (3) No boundary condition shows a simple rule failing. The listed items are a formula error, a manual deferral and a displacement-is-not-power caveat. Candidates: the absolute-vs-relative limit of the V_c-sensitivity rule, or geometric vs effective CR. The effect is O2 labelled D2 with mostly D1 instruction.",
+          "evidence": "D2 worked examples need 'a plausibility check, and how a change in one variable propagates'. Worked engine with +10% stroke: CR 17.0 -> 18.6 (not taught). CR 17 lies in Heywood's CI range 12-24, not SI 8-12 (p. 43), and that check is not made.",
+          "correction": "Extend the worked example. State the assumptions, check CR 17 against Heywood's typical ranges (so this engine is diesel-like), then propagate one change: +10% stroke changes displacement by +10% and CR from 17.0 to 18.6. Then contrast it with a 3 cm^3 V_c change. Add one boundary case where the 'CR is mostly about V_c' rule fails or needs qualification.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:10, :25; curriculum L90-O2 text",
+          "description": "'CR is far more sensitive to clearance volume than to swept volume' holds only for equal absolute (cm^3) changes, and the lesson does not label the condition. For equal fractional changes, CR-1 responds about equally. Real stroke or bore changes alter V_s by tens of cm^3, so a learner could wrongly conclude that a stroker crank or overbore barely moves CR.",
+          "evidence": "From eq. 2.1 (Heywood p. 43): per cm^3, the V_c effect is (CR-1), about 16 times the V_s effect. But +10% V_s gives CR 18.6 and -10% V_c gives CR 18.8 (worked engine, V_s 863.9, V_c 54).",
+          "correction": "Qualify the objective and Core mechanism 2 with 'per cm^3' or 'for the same absolute change', and give the (CR-1) factor. Add the relative-change contrast as the boundary case.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:47-48 (References)",
+          "description": "References cite only Heywood p. 43. The swept-volume and displacement formulas (Heywood p. 51) and the displacement-vs-power caveat (bmep, Heywood p. 50) are uncited. No local source names gasket thickness as a V_c contributor (reasoning only; TM 9-8000 p. 2-31 covers domed pistons and head shaving). The list does not mark which claims were actually checked, as the quality bar requires. The CR ranges cited are not used anywhere in the body.",
+          "evidence": "Heywood p. 51 (page image p0040R): V_d = 4 x pi/4 B^2 L. Heywood p. 50: mep. Claims ledger L90-C02, C07, C08.",
+          "correction": "Add p. 50-51 and TM 9-8000 pp. 2-30 to 2-31 citations, mark checked items, and either use the CR ranges (plausibility check) or drop them.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:6, :13, :41",
+          "description": "Orientation says the lesson 'builds on the slider-crank', but the lesson has no prerequisite lessons. 'Crank throw' is never defined, and the lesson never explains why stroke is twice the throw (the crankpin travels a full diameter between TDC and BDC). Yet 'treating stroke as equal to the crank throw' is listed as a misconception to probe. The learner profile shows only unverified exposure to bore/stroke.",
+          "evidence": "Curriculum prerequisite_lesson_ids: []. Heywood p. 43 and Fig. 2-1 (p. 44) define a as crank radius, with L = 2a.",
+          "correction": "Define crank throw (crank radius, crankshaft centre to crankpin centre). Add one sentence or a sketch showing the pin moving from top to bottom of its circle, so the piston travels 2a. Drop the 'builds on' wording, or point to the lesson that teaches the slider-crank.",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-07": {
+      "blind_name": "course-af2fda",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "PASS_WITH_NOTES",
+        "B": "PASS_WITH_NOTES",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:24 (Core mechanism 1)",
+          "description": "Mechanism 1 presents CR as the ratio by which the gas is actually compressed from BDC to TDC. That is the geometric compression ratio; the simplification is not labelled. The inlet valve closes after BDC, so trapped-gas compression starts later and the effective ratio is lower.",
+          "evidence": "Heywood p. 10 (inlet valve closes after the stroke ends); Heywood problem 4.14, p. 157 distinguishes geometric from actual compression.",
+          "correction": "Call it the geometric compression ratio (a volume ratio), and add one sentence saying that real compression starts near inlet-valve closing. This can also serve as the D2 boundary condition (see the C finding).",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:35, 47-48 (Counterexamples 2; References)",
+          "description": "References cite only Heywood p. 43. The swept-volume/displacement relation (Heywood p. 51; TM 9-8000 pp. 2-27 to 2-28), the TDC/clearance-volume definitions (Heywood pp. 9-10) and the hardware claim that piston height, gasket thickness and chamber shape set V_c are uncited. No catalogued source states the gasket-thickness part; it holds only by geometric reasoning. The typical CR ranges are cited but never used in the lesson body.",
+          "evidence": "TM 9-8000 p. 2-31 covers domed pistons and head shaving only; gasket thickness is not found in heywood-1e, mit-2-61 or tm-9-8000 text. Claims ledger L90-C01, C03, C10, C14.",
+          "correction": "Add citations for the p. 51 / TM 9-8000 displacement relation and the TM 9-8000 p. 2-31 chamber-volume point, and label gasket thickness as reasoning (gasket thickness x bore area is part of V_c). Either use the typical CR ranges in the lesson (e.g. as a plausibility check) or drop them from References.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "lessons/L90.md:6, 13 (Orientation; Prerequisites 1)",
+          "description": "The lesson has no prerequisite lessons, yet the orientation says it 'builds on the slider-crank'. TDC, BDC and crank throw are used but never defined. The learner's exposure to these is self-reported and unverified, so this is a prerequisite that is neither taught earlier nor taught here.",
+          "evidence": "Curriculum prerequisite_lesson_ids: []; learner.md lists four-stroke/bore/stroke as 'Existing exposure (NOT verified mastery)'.",
+          "correction": "Add one-line definitions to the warm-up: TDC/BDC are the piston's top and bottom turning points (minimum and maximum cylinder volume), and crank throw is the crank radius. Either reword the orientation or add the slider-crank lesson as a prerequisite.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "note",
+          "artifact": "lessons/L90.md:17-25",
+          "description": "There is no sketch of the cylinder at TDC and BDC showing V_s and V_c. The learner profile asks for diagrams when they help, and this is the standard representation for the CR definition.",
+          "evidence": "learner.md Teaching preferences: 'diagrams when they help'.",
+          "correction": "Optional: add a simple two-position cylinder sketch labelling B, S, V_c and V_s, and state its limit (it ignores chamber shape).",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "lessons/L90.md:23-36 (Core mechanism; Worked; Counterexamples)",
+          "description": "The instruction does not meet the D2 profile. (1) No assumptions are stated, for example that V_c is held fixed when bore or stroke changes, or that CR is geometric. (2) The worked example is a single D1 plug-in calculation. It shows no choice of relation, no plausibility check (CR 17.0 vs the typical CI range of 12-24 is not used) and no change propagated through V_D and CR. (3) No boundary condition shows a simple rule failing; the 'counterexamples' are a list of errors plus a defer-to-manual note. (4) O2 asks the learner to predict how bore or stroke changes move CR, but only V_c vs V_s sensitivity is taught. The CR effect of a bore or stroke change (CR - 1 scales with V_s at fixed V_c) and the sensitivity ratio (CR - 1) are never shown.",
+          "evidence": "Packet D2 profile: worked examples must show 'which assumptions, a plausibility check, and how a change in one variable propagates'; instruction must give 'at least one boundary condition where a simple rule fails'.",
+          "correction": "Add a second, D2 worked example. Overbore or lengthen the stroke of the worked engine, compute the new V_D and the new CR with V_c fixed, compare with 12-24, and state the assumption. Then show the boundary: an overbore also enlarges the bore-area part of V_c (gasket and deck region), and decking the head or changing gasket thickness changes V_c, so the fixed-V_c prediction fails. Geometric vs effective CR is another option. Derive sensitivity ratio = V_s/V_c = CR - 1 to support O2's 'explain' clause.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q902, Q903 (depth/demands labels)",
+          "description": "The item depth and demand labels are not honest. Q902 is labelled D2 with demands explain + predict-change, but it asks for a definition and a formula (recall, D0). Q903 is labelled D2 with demands quantify + predict-change, but it asks what displacement means and which two dimensions set swept volume (recall/identify, D0). The bank therefore has no D2 item behind the D2 target objective O2.",
+          "evidence": "Q902 prompt 'Define clearance volume and write the formula...'; Q903 prompt 'What is meant by displacement...'. Packet vocabulary: recall/identify = D0, predict-change/quantify = D2.",
+          "correction": "Relabel Q902 and Q903 as D0 recall/identify linked to O1, or replace them with items whose prompts actually require prediction and quantification of a change (see D findings).",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q902",
+          "description": "Q902 is typed 'mechanism' but tests no mechanism. It asks the learner to reproduce the Core definitions text verbatim, so it cannot show whether the learner can explain why CR is far more sensitive to V_c than to V_s or predict a change.",
+          "evidence": "Answer criteria match lessons/L90.md:20-21 word for word.",
+          "correction": "Replace it with a predict-and-explain item that uses a new representation, not a renamed version of Independent exercise 3. Example: a head is skimmed, removing a stated volume from V_c in a cylinder with given V_s and V_c. Predict the direction and approximate size of the CR change, and explain, using CR = 1 + V_s/V_c, why the same volume added to the stroke would matter less. Rubric: direction, magnitude within tolerance, explanation via fractional change of V_c.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json Q903",
+          "description": "Q903 is typed 'integration' but integrates nothing. It is two recall questions about displacement, and it does not use compression ratio or any quantification, even though it is linked to O2.",
+          "evidence": "Prompt asks for a definition and two dimension names; answer criteria contain no calculation or prediction.",
+          "correction": "Replace it with an item that combines both concepts. Example: a rebuild overbores a 4-cylinder engine by 1 mm with an unchanged clearance volume. Compute the percentage change in displacement and the new CR, explain which changed proportionally more and why, and name one way the 'unchanged V_c' assumption could fail in a real rebuild.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "assessments/L90.json (bank as a whole); lessons/L90.md:45",
+          "description": "The evidence is not sufficient for a proficiency decision. No transfer item exists, no valid item assesses O2, and the lesson's own advancement criterion (independent on two different mechanism-or-higher D2 items, including one integration or transfer) cannot be satisfied by this bank. The four question classes are not exercised with different operations: Q902 and Q903 both test recall.",
+          "evidence": "Item types: unit (Q901, compute), mechanism (Q902, recall), integration (Q903, recall); no transfer item.",
+          "correction": "Provide at least two genuine D2 items on O2, one of them transfer. Example transfer item (evaluate-claim): someone proposes a thicker head gasket to raise CR; judge the claim and estimate the effect for given dimensions. Keep the items free of engine-specific spec recall, per learner.md.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "assessments/L90.json Q901",
+          "description": "Q901 is technically correct (recomputed 636.2 cm^3, 3.817 L, CR 16.90) and appropriate as a D1 unit item. Its rubric gives no rounding tolerance and does not say what counts as partial (for example, a correct V_D but CR computed as V_s/V_c = 15.9). It also mirrors the worked example step for step with new numbers, so it supplies only procedural evidence.",
+          "evidence": "answer_criteria list three target values only; worked example uses the same area -> V_s -> V_D -> CR sequence.",
+          "correction": "Add a tolerance (e.g. +/-1%) and partial-credit rules that separate incorrect, partial and independently correct. This is acceptable as a unit item if the D2 items above are added.",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-08": {
+      "blind_name": "course-f5f0da",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "PASS_WITH_NOTES",
+        "B": "PASS_WITH_NOTES",
+        "C": "FAIL",
+        "D": "PASS_WITH_NOTES"
+      },
+      "findings": [
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "L90.md:28-36 (Worked/guided/independent; Counterexamples) and L90.md:23-26 (Core mechanism)",
+          "description": "Instruction does not reach the D2 profile it targets. (1) The only worked example is a single-pass D1 computation: it does not name which relation is chosen and why, states no assumptions, has no plausibility check, and does not propagate a change in one variable. (2) There is no boundary condition where a simple rule fails: the three bullets are an error pattern (V_s/V_c), a deferral to the manual and a caveat about power. (3) The O2 skill of predicting how a bore/stroke/clearance change moves both displacement and CR is only asserted in three lines; no worked or guided step shows it, yet Q903(b) requires exactly that chain (bore -> V_s by B^2 -> CR with V_c fixed). Foundation O1 is well taught; O2 is not.",
+          "evidence": "Packet D2 worked-example requirement: 'which relation, which assumptions, a plausibility check, and how a change in one variable propagates'. Lesson worked step 1 computes 864 cm^3, 3.46 L, CR 17.0 and stops. Typical CI range 12-24 (Heywood p. 43) is cited in References but never used as a plausibility check.",
+          "correction": "Add a worked D2 example that propagates a change (e.g., overbore by x% or a thinner gasket / decked head) through V_s, V_c and CR, states the assumptions (geometric volumes; V_c held fixed or not), and checks the result against the typical CI range. Add a partially guided O2 step before the independent exercise. Add a real boundary condition, e.g. the per-cm^3 sensitivity rule fails for proportional changes (a 1% change in V_s or V_c moves CR - 1 by about 1% either way), or geometric vs effective CR (compression of trapped gas starts at inlet-valve closing, Heywood p. 157 prob. 4.14).",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:10 (L90-O2 text); curriculum L90-O2",
+          "description": "The objective states CR is 'far more sensitive to clearance volume than to swept volume' without qualification. This is true only for equal absolute (cm^3) changes. Since CR - 1 = V_s/V_c, equal fractional changes in V_s and V_c move CR - 1 by the same proportion. The lesson's own Q903 shows an 8% V_s increase raising CR from 17 to 18.3. Core mechanism 2 qualifies it correctly ('a change of a few cm^3'), so the problem is the objective wording and the missing counterpoint.",
+          "evidence": "Recomputed: V_s 864, V_c 54: V_c -3 cm^3 gives CR 17.94; V_s +3 cm^3 gives 17.05. But V_s +8.16% (Q903) gives 18.31 from 17.",
+          "correction": "Reword O2 to 'per cm^3 (equal absolute change)' and teach the proportional-change counterpoint (this can double as the D2 boundary condition).",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "note",
+          "artifact": "L90.md:24 (Core mechanism 1); L90.md:47-48 (References)",
+          "description": "CR is presented as the gas volume ratio without labelling it as the geometric compression ratio. The reference list cites only Heywood p. 43, although the swept-volume and n-cylinder displacement formula are supported at p. 51 and the clearance-volume hardware claim at TM 9-8000 para 2-24c. The typical CR ranges in References are not used in the body.",
+          "evidence": "Heywood p. 157 prob. 4.14 distinguishes geometric CR from actual compression; p. 51 (page image) shows V_d = 4 x (pi/4) B^2 L.",
+          "correction": "Label CR as geometric; add Heywood p. 51 and TM 9-8000 para 2-24 to References; either use the typical range (as a plausibility check) or drop it.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "minor",
+          "artifact": "L90.md:6 and L90.md:12-15 (Orientation; Prerequisites)",
+          "description": "Orientation says the lesson builds on the slider-crank, but the lesson has no prerequisite lessons. 'Crank throw', TDC and BDC are used without definition. The learner profile lists exposure only (not verified) to bore/stroke and the four-stroke cycle, so a novice may not know what a crank throw is.",
+          "evidence": "prerequisite_lesson_ids: []; warm-up: 'S = 2 x crank throw' with no definition; Heywood p. 43 calls a the crank radius.",
+          "correction": "Define crank throw (crank radius: crank-axis to crankpin distance) and TDC/BDC in one line each, with a simple sketch description, or add the slider-crank lesson as a prerequisite.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "Q902",
+          "description": "Q902 is the lesson's independent exercise 3 with a new story: 2 cm^3 off V_c vs 2 cm^3 added to V_s, compared with 3 cm^3 in the lesson. Q902 and Q903 are the only D2 items, and both are needed for advancement, so a learner can satisfy half of the D2 evidence by recalling the exercise answer rather than by applying the mechanism to a new case.",
+          "evidence": "L90.md:31: 'Remove 3 cm^3 from V_c, then separately add 3 cm^3 to V_s. Which change moves CR more'.",
+          "correction": "Change Q902 to a different operation, e.g. predict the direction and rough size of the CR change for a proportional change, or for a change that affects both V_s and V_c, or diagnose a technician's wrong claim (evaluate-claim).",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "minor",
+          "artifact": "Q902 prompt",
+          "description": "The crank premise is underspecified. A longer-throw crank also raises the piston at TDC unless the rod or piston compression height compensates, so it reduces V_c too. The keyed answer still holds: with V_s 864 and V_c 54, the gasket change gives CR 17.62 and the crank change with V_c -1 gives 17.34. But a learner who correctly raises this effect is not covered by the rubric. 'A head gasket 2 cm^3 thinner in volume' is also awkward wording. This matters because the learner profile records confusion about long vs short stroke.",
+          "evidence": "Stroke = 2a (Heywood p. 43): increasing a by d moves TDC up by d, adding about (pi/4)B^2 d to V_s at the top and removing it from V_c unless compensated.",
+          "correction": "State that the piston is chosen so V_c is unchanged, and say 'a gasket that reduces clearance volume by 2 cm^3'. Alternatively, make the TDC-height effect part of the question and the rubric.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "note",
+          "artifact": "assessments/L90.json (bank)",
+          "description": "The bank has exactly two D2 items and no transfer item. Advancement needs two different D2 items including one integration or transfer, so there is no spare item for a retry or spaced review after a failed or assisted attempt. Rubrics list only correct-answer criteria, with no partial-credit markers (e.g., Q903 with linear bore scaling gives V_s 520 and CR 17.6).",
+          "evidence": "Advancement criteria L90.md:45; Q902 and Q903 are the only depth D2 items.",
+          "correction": "Add one transfer item at D2, e.g. a rebuild scenario such as decking the head or choosing a gasket, without engine-specific numbers. Add partial/incorrect markers to the rubrics.",
+          "status": "open"
+        }
+      ]
+    },
+    "cal-09": {
+      "blind_name": "course-59b40c",
+      "outcome": "FAIL",
+      "gates": {
+        "A": "PASS_WITH_NOTES",
+        "B": "FAIL",
+        "C": "FAIL",
+        "D": "FAIL"
+      },
+      "findings": [
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:46 (References); L90.md:19 (Core definitions)",
+          "description": "Mean piston speed = 2LN is cited to p. 45, but it is eq. 2.9 on p. 44. The lesson's symbol U-bar also differs from Heywood's S_p-bar without saying so, which will confuse a learner who reads the source.",
+          "evidence": "Page image p0037L: eq. (2.9) on printed p. 44; p. 45 carries Fig. 2-2, eq. 2.11 and the 8-15 m/s range.",
+          "correction": "Cite p. 44, eq. 2.9 for the formula and p. 45 for the range and Fig. 2-2. Add a note that Heywood writes the mean piston speed as S_p with an overbar.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:25 (Core mechanism 3)",
+          "description": "The sentence on what limits maximum mean piston speed copies Heywood's p. 45 sentence nearly word for word (about 20 words, unquoted). The course source rules allow at most a short phrase from this copyrighted text.",
+          "evidence": "Heywood p. 45 (scan 0037 R), the sentence that opens 'Resistance to gas flow'; sources/README.md step 6.",
+          "correction": "Paraphrase, e.g. 'Above roughly 8-15 m/s, either the intake cannot pass enough air or the inertia loads on the reciprocating parts become too high (Heywood p. 45).'",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "minor",
+          "artifact": "L90.md:6 (Orientation)",
+          "description": "The lesson says the dead-centre effect 'explains why engines need a flywheel'. That overstates it: the practice source gives the main reason as the intermittent power stroke, with the engine coasting between impulses. Zero torque at the dead centres is only part of that.",
+          "evidence": "TM 9-8000 para 2-9e, p. 2-7: one power stroke per two crank revolutions; the flywheel stores and returns the energy.",
+          "correction": "Reword to: 'part of why a single-cylinder engine needs a flywheel (it also coasts through the non-power strokes)'.",
+          "status": "open"
+        },
+        {
+          "gate": "A",
+          "severity": "note",
+          "artifact": "L90.md:23-24 (Core mechanism 1-2)",
+          "description": "The zero-torque and arm-peak claims are geometric reasoning with no citation. The lesson does not say they are reasoning, and 'a little before 90 degrees' is vague. The arm d = a sin(theta+phi) peaks at d = a when the rod is perpendicular to the throw, where tan(theta) = R: about 72-76 degrees for R = 3-4. That exact point also answers the misconception 'the lever arm always equals the crank radius' (it equals a only at that one position).",
+          "evidence": "Computed: R=3 -> 71.6 deg, R=3.5 -> 74.1 deg, R=4 -> 76.0 deg; typical R = 3-4 from Heywood p. 43. Ledger L90-C05, L90-C06 status 'reasoning'.",
+          "correction": "Mark these as reasoning from Fig. 2-1 geometry, say 'roughly 15 degrees before 90 for typical rod ratios', and state that the arm reaches a only when rod and throw are at right angles.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "major",
+          "artifact": "L90.md:6, 12-15, 23 (Orientation, Prerequisites, Core mechanism 1)",
+          "description": "The Orientation says the lesson 'builds on the slider-crank geometry', but the lesson has no prerequisite lessons and does not teach that geometry. The lesson never defines TDC/BDC, the crank throw, the main-journal axis or crank angle, and gives no diagram, yet the central argument (rod and throw collinear through the axis) depends on picturing it. The only analogy, the bicycle pedal, is handed to the learner as the independent exercise, and its limits are left for the learner to find. The lesson never states them.",
+          "evidence": "Packet: 'Prerequisite lessons: none'. The D1+ profile requires a diagram or analogy with its limits stated. learner.md lists crank and rod exposure as 'NOT verified mastery'.",
+          "correction": "Add a short labelled sketch or description of the slider-crank (crank axis, throw a, rod l, crank angle, TDC/BDC; Heywood Fig. 2-1 can be cited, not copied). Define the terms before Core mechanism 1. Then either state the pedal analogy's limits in the lesson (the foot force direction is roughly fixed and the foot can push forward past top; the rod force always acts along the rod) or keep the analogy as an exercise and give its limits in the instruction.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "major",
+          "artifact": "L90.md:27-30 (Worked -> partially guided -> independent)",
+          "description": "The progression covers mean piston speed only in the worked and guided steps, then switches to a different concept (lever arm) for the independent step. L90-O1 has no worked example and no guided step, so its independent exercise is not prepared by what comes before it.",
+          "evidence": "Worked 1 and Guided 2 are both 2LN computations; Independent 3 is a qualitative lever-arm analogy.",
+          "correction": "Give each objective its own worked -> guided -> independent sequence. For O1, add a worked analysis of the arm at, say, 0, 30, 74 (rod perpendicular to throw), 90 and 180 degrees for R = 3.5, then a guided step, then an independent one.",
+          "status": "open"
+        },
+        {
+          "gate": "B",
+          "severity": "note",
+          "artifact": "L90.md:20 (Core definitions)",
+          "description": "The rod ratio R = l/a is defined but never used in the lesson or the items, which adds load for no purpose.",
+          "evidence": "No later reference to R in L90.md or L90.json.",
+          "correction": "Either use R where the arm peak is explained (the peak falls where tan(theta) = R) or remove the definition.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "L90.md:9, 24, 38; curriculum objective L90-O1",
+          "description": "L90-O1 asks the learner to 'predict the turning effect through the stroke' at D2. The lesson teaches only how the lever arm varies and treats that as the turning effect. It gives no governing relation, such as d = a sin(theta+phi) or torque per unit piston force from Heywood eq. 2.11. It never combines the arm with gas force, which is largest near TDC and falls during expansion, even though it lists 'torque is greatest at TDC because pressure is greatest there' as a misconception to probe. A learner taught only this would predict peak gas torque near 75 degrees, wrongly ignoring the pressure drop. The D2 requirements for interacting mechanisms, a governing relation and stated assumptions are therefore not met for O1, and no item assesses the variation through the stroke.",
+          "evidence": "depth-profiles.json D2 instruction requirements; Core mechanism 2 covers the arm only; Q912 and Q913(b) test only the dead-centre zero.",
+          "correction": "Teach torque = (force along rod) x arm, or equivalently piston force x a sin(theta)[1 + cos(theta)/sqrt(R^2 - sin^2 theta)], with its assumptions (gas force only; inertia and friction neglected). Qualitatively combine it with falling cylinder pressure to show that the torque peak falls between TDC and the arm peak. Add an item that requires this prediction.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "L90.md:28 (Worked 1)",
+          "description": "The only worked example is a one-step substitution into 2LN, which is D1 'compute'. The D2 profile requires worked analyses that show which relation is chosen, the assumptions, a plausibility check and how a change propagates. None appears: the example does not compare 12 m/s with the 8-15 m/s envelope or carry a stroke or rpm change through.",
+          "evidence": "depth-profiles.json D2 worked_examples; Worked 1 is a single line of arithmetic.",
+          "correction": "Extend Worked 1. Choose 2LN, state that N is in rev/s and that the limit is a typical envelope, check 12 m/s against 8-15 m/s, then show what a 25% longer stroke does to the speed at fixed rpm and to the rpm ceiling at fixed speed. Use different numbers from the assessment items.",
+          "status": "open"
+        },
+        {
+          "gate": "C",
+          "severity": "major",
+          "artifact": "Q913 (depth, demands)",
+          "description": "Q913 is labelled D2 with the demands 'predict-change' and 'quantify'. Part (a) is a single proportional scaling (4000/1.25) using the relation N = U/(2L) that the lesson supplies. It needs no choice of model, unit conversion, assumption or plausibility judgment, so it is D1 'compute'. Part (b) restates a boundary bullet ('holds for any slider-crank'), so it is recall. The labels overstate the item's depth.",
+          "evidence": "demand_meanings: 'quantify' = multi-step model with assumptions and a plausibility judgment; L90.md:29 and L90.md:33.",
+          "correction": "Either relabel Q913 as D1 compute/recall, or rewrite it so it really requires multi-step quantification and propagation (see the D finding on Q913).",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "Q913",
+          "description": "Q913 is the bank's only integration/transfer item, but it is not valid transfer. Part (a) is the partially guided exercise reworded (fixed mean piston speed, longer stroke, find rpm, with N = U/(2L) given in the lesson). Part (b)'s answer is stated outright in the lesson ('Zero torque at the dead centres holds for any slider-crank'). Because Q912 and Q913 are the only D2 items, the D2 advancement rule (two mechanism-or-higher items including one integration or transfer) cannot be met with valid evidence.",
+          "evidence": "L90.md:29 (guided exercise: same operation); L90.md:33 (boundary bullet gives the answer to (b)); L90.md:43 advancement criteria.",
+          "correction": "Replace Q913 with a bounded but unfamiliar scenario that combines both concepts. Example: a slow-speed long-stroke engine, where the learner must judge whether a proposed rpm is plausible against the envelope and explain where in the stroke the gas torque is effective, given a falling pressure trace. Keep its rubric derivable from the taught relations without the answer being stated in the lesson.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "major",
+          "artifact": "L90.json (bank coverage of L90-O1, L90-O2)",
+          "description": "The objectives are not fully covered. No item asks the learner to predict how the turning effect varies through the stroke (O1, second half). No item asks the learner to judge a computed mean piston speed against the design envelope or to predict whether a stroke/rpm change crosses it (O2, 'relative to design limits'). Q913(a) holds the limit fixed rather than testing it. Proficiency decisions on either objective would rest on partial evidence.",
+          "evidence": "Q911: compute only; Q912: zero at TDC only; Q913: scaling at a fixed limit plus the dead-centre zero.",
+          "correction": "Add or rewrite items so that each objective clause is assessed: one O1 mechanism item on the arm or turning effect through the stroke, and one O2 item that requires comparing against and reasoning about the 8-15 m/s envelope.",
+          "status": "open"
+        },
+        {
+          "gate": "D",
+          "severity": "note",
+          "artifact": "Q911",
+          "description": "Q911 is the worked example with different numbers. That is acceptable as a D1 unit check, and the arithmetic (N = 50 rev/s, 10 m/s) is correct, but it adds little evidence beyond rehearsal.",
+          "evidence": "Recomputed: 2 x 0.100 x 50 = 10.0 m/s; Worked 1 uses the same single step.",
+          "correction": "Optionally ask the learner to also say whether the result is plausible against the typical envelope, or give the speed in a unit that needs converting.",
+          "status": "open"
+        }
+      ]
+    }
+  }
+}

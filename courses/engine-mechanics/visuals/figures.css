@@ -1,0 +1,56 @@
+/* Course-specific colours for engine figures; the page template inlines this after its own tokens. */
+:root {
+  --metal: #8d989c; --metal-dark: #5f6b70;
+  --intake: #2f6fb0; --exhaust: #b5532e; --fuel: #c99a1a;
+  --gas-air: #cfe2f3; --gas-hot: #f2b17d; --gas-burnt: #c9c4bd;
+  --x-steel: #d3d7dc; --x-steel-side: #8c939b; --x-rod: #b9c6d3; --x-rod-side: #6d7c8c; --x-brg: #e2ae72; --x-brg-side: #a9733a;
+  --x-al: #e4e6e8; --x-al-side: #a3a8ae; --x-iron: #9a9da1; --x-iron-side: #5e6266; --x-edge: #3e444b; --x-hole: #55606c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --metal: #6f7b80; --metal-dark: #9aa5a9; --intake: #6aa6e6; --exhaust: #e2805a; --fuel: #e2b93c;
+    --gas-air: #24425e; --gas-hot: #7a4426; --gas-burnt: #3d3a37;
+    --x-steel: #8f979f; --x-steel-side: #4f565d; --x-rod: #7d8b99; --x-rod-side: #46525e; --x-brg: #c48a4a; --x-brg-side: #7a5126;
+    --x-al: #a9aeb3; --x-al-side: #5f656b; --x-iron: #6b6f73; --x-iron-side: #3f4347; --x-edge: #15191c; --x-hole: #2a3036;
+  }
+}
+:root[data-theme="dark"] {
+  --metal: #6f7b80; --metal-dark: #9aa5a9; --intake: #6aa6e6; --exhaust: #e2805a; --fuel: #e2b93c;
+  --gas-air: #24425e; --gas-hot: #7a4426; --gas-burnt: #3d3a37;
+  --x-steel: #8f979f; --x-steel-side: #4f565d; --x-rod: #7d8b99; --x-rod-side: #46525e; --x-brg: #c48a4a; --x-brg-side: #7a5126;
+  --x-al: #a9aeb3; --x-al-side: #5f656b; --x-iron: #6b6f73; --x-iron-side: #3f4347; --x-edge: #15191c; --x-hole: #2a3036;
+}
+.fig .fig-legend span::before { content: ""; display: inline-block; width: 12px; height: 8px; margin-right: 6px; border-radius: 2px; background: var(--c); vertical-align: middle; }
+/* Timing-strip label sizes and rows are set in engine-figures.js from the strip's rendered width (no CSS font-size
+   here: it would override them). */
+/* Numbered parts key under each engine drawing. */
+.fig-key { list-style: none; margin: 6px 0 0; padding: 0; columns: 2 11em; column-gap: 10px; font-size: 13px; }
+.fig-key li { break-inside: avoid; }
+.fig-key button { display: flex; gap: 6px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0;
+  border-radius: 4px; padding: 2px 4px; font: inherit; font-size: 13px; font-weight: 400; color: var(--ink); cursor: help; }
+.fig-key button:hover, .fig-key button:focus-visible { background: var(--panel); outline: 2px solid var(--brass); outline-offset: -2px; }
+.fig-key .n { flex: none; font-family: var(--mono); font-size: 11px; min-width: 1.9em; text-align: center; border: 1px solid var(--muted); border-radius: 999px; }
+.fig-badge { cursor: help; }
+.fig-key-desc { font-size: 13px; color: var(--muted); margin: 6px 0 0; min-height: 3em; }
+.fig-key-desc strong { color: var(--ink); }
+/* The four strokes at a glance: four panels in a row, two by two on narrow screens. */
+.fig.fig-strokes { display: block; }
+.fig-strokes-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 700px) { .fig-strokes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fig-stroke { position: relative; min-width: 0; }
+.fig-stroke svg { width: 100%; height: auto; display: block; }
+.fig-stroke-cap { margin: 6px 0 0; font-size: 13px; line-height: 1.45; display: grid; gap: 2px; }
+.fig-stroke-cap .deg { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+/* Timing-gear mark status. */
+.fig-marks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.fig-marks li::before { content: "○ "; }
+.fig-marks li.on { color: var(--ink); font-weight: 600; }
+.fig-marks li.note { color: var(--ink); font-size: 13px; margin-top: 4px; }
+.fig-marks li.note::before { content: ""; }
+.fig-marks li.on::before { content: "● "; color: var(--brass); }
+.fig-gears .fig-engine svg, .fig-vt .fig-engine svg { max-height: 520px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* The exploded view needs the full block width for its label column. */
+.fig.fig-exploded { grid-template-columns: 1fr; }
+.fig-exploded .fig-engine svg { max-height: 760px; }

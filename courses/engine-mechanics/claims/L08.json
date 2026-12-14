@@ -1,0 +1,1245 @@
+{
+  "lesson_id": "L08",
+  "reviewed": "2026-12-13",
+  "reviewer": "authoring context (generator), claude-opus-5-5, 2026-12-13: TM 9-8000 text (paras 2-9, 2-15, 2-26 a-e, 3-12 f, 3-13 h, 3-14; Definition of Terms) and figure page images (PDF pages 37: Fig. 2-9; 65-67: Figs. 2-53 to 2-56; 108: Fig. 3-56); Heywood page images (scans 0024 R: p. 19; 0118 L: p. 206; 0125 L/R: pp. 220-221; 0126 R: p. 223 Fig. 6-14; 0127 L: p. 224; 0384 R: p. 737) and text layer (p. 222); DOE ME-01 text layer (pp. 10-11, 22-26; its figures not viewed); OpenStax page images (PDF 229: p. 211; PDF 248: p. 230). Pre-review pass (claude-opus-5-5, 2026-12-13): DOE ME-01 page images PDF 31, 42, 43, 45, 46 (pp. 11, 22-23, 25-26) and their figures, Heywood scans 0024, 0118, 0125, 0126, 0127, 0384, TM PDF 65-67 and 107, OpenStax PDF 229 and 248 re-read on the page images; no number differed from the ledger. Not a validator review. Round 1 revision (generator, claude-opus-5-5, 2026-12-14): Heywood scan 0152 R (p. 275) page image read for C61; C41 and C51 locations corrected from the reviewers' page checks; not a validator review.",
+  "claims": [
+    {
+      "id": "L08-C01",
+      "text": "On a four-stroke engine each valve opens once per cycle and the crankshaft turns twice per cycle, so the camshaft turns at exactly one-half crankshaft speed, once per 720-degree cycle; each turn of the camshaft opens each of its valves once.",
+      "where": "Prerequisites taught here 1; Core definitions (big picture; crank degrees and cam degrees)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7 (camshaft at one-half crankshaft speed; Fig. 2-9 page image PDF 37 checked)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 22 (four-stroke camshaft geared 1:2)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C02",
+      "text": "On a two-stroke engine the camshaft is geared to turn at the same speed as the crankshaft (1:1), so cam degrees equal crank degrees.",
+      "where": "Core definitions (crank degrees and cam degrees); Worked examples and practice (On your own 2); Counterexamples (two-stroke)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 25 (two-stroke camshaft rotates at the same speed as the crankshaft, 1:1)"
+        }
+      ],
+      "note": "The second half (cam degrees equal crank degrees) follows directly from 1:1."
+    },
+    {
+      "id": "L08-C03",
+      "text": "An engine with n evenly firing cylinders fires every 720/n crank degrees (120 for a six); TM's example six fires 1-5-3-6-2-4, its example four 1-3-4-2.",
+      "where": "Prerequisites taught here 1; Core mechanism, continued: where each lobe points (across the cylinders); Worked examples, continued; Q44(d); Q48",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, pp. 2-17 to 2-19; Fig. 2-26, p. 2-19"
+        }
+      ],
+      "note": "Carried from L05: L05-C06 (720/n spacing, reasoning) and L05-C27 (firing orders, verified on the TM page image). Not re-checked here."
+    },
+    {
+      "id": "L08-C04",
+      "text": "While the lifter rides the round part of the cam the valve is closed and the lash gap is open; as the lobe starts to lift the lifter it first takes up the gap, and only then does the valve start to open.",
+      "where": "Prerequisites taught here 2; Core mechanism steps 1-3; Core mechanism, continued: what lash changes (what the gap changes)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O1",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (valve lash is the slop or give in the valve train before the cam actually starts to open the valve); p. 22 (as the valve lash is taken up, the rocker arm pushes the intake valve downward and the valve starts to open)"
+        }
+      ],
+      "note": "Same chain as L01-C49. 'Round part of the cam' is the lesson's plain wording; see C05."
+    },
+    {
+      "id": "L08-C05",
+      "text": "'Base circle' is the shop name for the round part of the cam, but none of the catalogued sources uses it, so the learner page says 'the round part of the cam' and keeps the shop word to a tutor note.",
+      "where": "Prerequisites taught here 2 (tutor note); Objectives (L08-O1)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [],
+      "note": "Glossary entry base-circle stays needs-source (grep of all source texts, 2026-12-13: no hit). The curriculum objective text keeps 'base circle' as written; the learner page objective says 'the round part of the cam'."
+    },
+    {
+      "id": "L08-C06",
+      "text": "A turning part turns through one angle along its whole length; the distance a point moves along its arc is the angle turned times its distance from the centre, so a point twice as far out moves twice as far.",
+      "where": "Prerequisites taught here 3; Core mechanism (the rocker arm is a lever)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 6.1, p. 230 (rotation angle is arc length over radius; all points on a line from the centre move through the same angle; page image PDF 248 checked)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C07",
+      "text": "A mass needs a force to change its speed (force = mass x acceleration); for a fixed geometry the accelerations, and so the inertia forces, grow with the square of engine speed: twice the rpm, four times the force.",
+      "where": "Prerequisites taught here 4; Core mechanism, continued: the spring and engine speed; Q46(a)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, eq. 13.17, p. 732 (via L03-C03, L03-C04)"
+        }
+      ],
+      "note": "Carried from L03 (L03-C03 acceleration r omega^2 at the dead centres; L03-C04 rpm-squared scaling, reasoning). Applied here to the valve train: the lift is a fixed function of cam angle set by the lobe shape, and cam angle = omega t, so lift velocities scale with omega and accelerations with omega^2 at every point of the lobe; for the same masses the force needed scales the same way."
+    },
+    {
+      "id": "L08-C08",
+      "text": "The raised piece on the camshaft is the cam lobe; it pushes the lifter up, which pushes the valve open against the spring; each lobe has a follower that is forced up and down following the lobe's profile, linked to the valves by pushrods and rocker arms.",
+      "where": "Core definitions (big picture); Core mechanism steps 2-4",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, pp. 2-4 to 2-7, Fig. 2-9 (page image PDF 37 checked; flathead drawing)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (egg-shaped lobes, one per valve and injector; follower forced up and down following the lobe; pushrods and rocker arms)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C09",
+      "text": "The maximum valve lift is normally about 12 percent of the cylinder bore.",
+      "where": "Core definitions (valve lift); Core mechanism (size check of the worked rocker example)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 224, scan 0127 L (page image checked)"
+        }
+      ],
+      "note": "The statement sits in a section whose example engine (Fig. 6-14) is a spark-ignition engine; Heywood states it without restricting it to SI engines. Quoted as written ('normally about 12 percent'). Round 1 revision (2026-12-14): the page now says that Heywood's example engine in that section is a spark-ignition engine."
+    },
+    {
+      "id": "L08-C10",
+      "text": "Arithmetic for the size checks: 12 percent of the DOE example bore of 3.5 in (88.9 mm) is 10.7 mm, about 11 mm; 12 mm of lift would be 12 percent of a 100 mm bore.",
+      "where": "Core definitions (valve lift); Core mechanism (worked rocker example check)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 22 (example engine with a 3.5-inch bore)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 224 (about 12 percent of the bore)"
+        }
+      ],
+      "note": "3.5 x 25.4 = 88.9 mm; 0.12 x 88.9 = 10.67 mm; 12 / 0.12 = 100 mm. The DOE engine is generic; this is a scale check, not that engine's lift."
+    },
+    {
+      "id": "L08-C11",
+      "text": "The opening and closing points are the positions of the crankshaft, in degrees, when the valve just begins opening and just finishes closing.",
+      "where": "Core definitions (opening point, closing point)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 b, p. 2-34; Fig. 2-53 (page image PDF 65 checked)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C12",
+      "text": "Duration is the amount of crankshaft rotation, in degrees, that a valve remains open.",
+      "where": "Core definitions (duration)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 c, p. 2-35; Fig. 2-54 'Valve Opening Duration' (page image PDF 66 checked)"
+        }
+      ],
+      "note": "TM's heading is 'Duration'; the glossary term is 'Duration' with match text 'valve opening duration' (TM's figure title) so that the word 'duration' elsewhere on the site is not marked."
+    },
+    {
+      "id": "L08-C13",
+      "text": "Valve overlap is the period when the intake valve opens before the exhaust valve has closed; it equals the intake's opening angle before TDC plus the exhaust's closing angle after TDC (TM's example: 28 + 45 = 73).",
+      "where": "Core definitions (valve overlap); Worked examples step 3; Q44(b); Q47(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 d, p. 2-35; Fig. 2-55 (page image PDF 67 checked)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 23 (51 degrees of overlap from 28 BTDC and 23 ATDC)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C14",
+      "text": "Valve timing is measured in crankshaft degrees and relates valve opening and closing to piston position; each engine has its own.",
+      "where": "Core definitions (valve timing; crank degrees and cam degrees)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 a, p. 2-34; Definition of Terms 'Valve Timing'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 22 ('All the timing marks given are generic and will vary from engine to engine')"
+        }
+      ]
+    },
+    {
+      "id": "L08-C15",
+      "text": "To convert crank degrees to cam degrees on a four-stroke engine, halve them; to go back, double them (tutor-note check: 240 crank degrees = 120 cam degrees = one third of a turn).",
+      "where": "Core definitions (crank degrees and cam degrees, with tutor note); Q44(c)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7"
+        }
+      ],
+      "note": "Direct consequence of C01 (cam at half crank speed)."
+    },
+    {
+      "id": "L08-C16",
+      "text": "On a pushrod engine with the camshaft in the block, the lobe lifts the lifter, the lifter pushes the pushrod up, the pushrod tips the rocker arm on its rocker shaft, and the rocker arm's other end pushes the valve stem down, turning the pushrod's upward motion into the valve's downward opening motion.",
+      "where": "Core mechanism (figure description; steps 2-3)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms 'Rocker Arm'; para 3-14 a-c, pp. 3-32 to 3-33"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 22 (pushrod moves up and pivots the rocker arm on the rocker arm shaft; the rocker arm pushes the intake valve downward)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C17",
+      "text": "The valve spring closes the valve as the lobe turns away, and forces the rocker arm and cam follower back against the lobe; the energy stored in the spring as the valve opens is what closes it.",
+      "where": "Core mechanism step 5; Core mechanism, continued: the spring and engine speed (big picture)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7 (once the lobe has passed the center of the lifter bottom, as it rotates away the valve spring pulls the valve closed)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (energy stored in the spring closes the valve as the lobe rotates out from under the follower); p. 23 (the spring forces the rocker arm and cam follower back against the cam lobe)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C18",
+      "text": "Each valve is eased open and eased shut, not snapped, so that the valve gear runs quietly and the cam does not wear too fast.",
+      "where": "Core mechanism (after the six steps)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 19, scan 0024 R (page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C19",
+      "text": "The lobe's shape is the recipe for the valve's movement: each link passes it on, and the shape sets how gently the valve opens and closes.",
+      "where": "Core mechanism (big picture; after the six steps)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (the follower is forced up and down as it follows the profile of the lobe)"
+        }
+      ],
+      "note": "Chain: the follower follows the lobe's profile (DOE p. 10); the pushrod, rocker arm and valve are linked to it (C16), so once the lash is taken up the valve's lift is the lobe's lift passed on (scaled by the rocker arm, C20). 'How gently' therefore depends on the lobe's shape. Holds while the follower stays on the lobe (C27)."
+    },
+    {
+      "id": "L08-C20",
+      "text": "Rocker arm as a lever: valve lift = lifter rise x (valve-side length / pushrod-side length), both measured from the rocker shaft; assumes the pushrod moves exactly as the lifter does and the arm turns through a small angle so each end moves nearly straight. If the pushrod side is the longer one the valve moves less than the lifter.",
+      "where": "Core mechanism (the rocker arm is a lever; Explore question); Q45(a)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 6.1, p. 230 (arc length = angle x radius)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms 'Rocker Arm'"
+        }
+      ],
+      "note": "Chain: both ends turn through the same angle about the shaft (rigid arm, C06); arc length = angle x distance from the shaft (C06), so the two ends' movements are in the ratio of their distances. Small-angle assumption: for small turns the arc is nearly straight and nearly along the pushrod and stem lines. No source gives rocker arm lengths or ratios; the term 'rocker ratio' is not used (not in the catalogued sources)."
+    },
+    {
+      "id": "L08-C21",
+      "text": "Worked rocker example (made-up lengths): pushrod side 30 mm, valve side 45 mm, ratio 1.5; lifter rise 8 mm gives 12 mm of valve lift; the valve side is longer so the valve moves more; 12 mm suits a bore of about 100 mm by the 12 percent guide.",
+      "where": "Core mechanism (worked example)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 224 (about 12 percent of the bore)"
+        }
+      ],
+      "note": "45 / 30 = 1.5; 8 x 1.5 = 12; 12 / 0.12 = 100. Illustrative lengths, not any engine's."
+    },
+    {
+      "id": "L08-C22",
+      "text": "A real rocker arm's lengths come from its maker; on an overhead camshaft engine whose cam acts directly on the valve there is no lever, so the valve lift is the lobe's own lift.",
+      "where": "Core mechanism (after the worked rocker example)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "Fig. 13-23, p. 737 (type I: OHC, direct-acting; page image checked)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-18, Fig. 2-38 (overhead camshaft layouts)"
+        }
+      ],
+      "note": "Chain: with the lobe acting on a lifter on the valve stem (L07), lifter rise and valve movement are the same (no pivot). Maker's lengths: defers to the manual (C28)."
+    },
+    {
+      "id": "L08-C23",
+      "text": "Valve train loads at lower speeds are due primarily to spring forces, while at higher speeds the inertia forces of the component masses dominate; large valves and high rated speeds generally increase spring and inertia loads and friction.",
+      "where": "Core mechanism, continued: the spring and engine speed; Q46(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.5, p. 737, scan 0384 R (page image checked)"
+        }
+      ],
+      "note": "Round 1 revision (2026-12-14): the page paraphrases 'high rated speeds' as 'an engine built to run faster', so that 'rated speed' is not used unexplained; 'friction' is not on the page and is credit, not required, in Q46(b)."
+    },
+    {
+      "id": "L08-C24",
+      "text": "Near the top of the lobe the valve train parts are still moving away from the cam and must be slowed, stopped and sent back; the lobe can only push, so the spring supplies that force while the parts go over the top of the lobe and start back down; at twice the engine speed the same lobe shape passes in half the time, so the accelerations and the force needed are four times as large.",
+      "where": "Core mechanism, continued: the spring and engine speed",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 23 (spring forces the rocker arm and follower back against the lobe)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 737 (inertia forces dominate at higher speeds)"
+        }
+      ],
+      "note": "Chain: the parts have mass; changing their speed needs force = mass x acceleration (C07). The lobe only pushes (it is a cam acting on a follower that rests on it: TM 2-9), so on the falling side only the spring can supply the returning force (C17). Speed scaling as in C07. Q46(a) applies the same rule at 1.5 times: 1.5 x 1.5 = 2.25. The slowing happens over the top of the lobe, on both sides of it: for a smooth symmetric lift curve the parts decelerate from the middle of the rising side to the middle of the falling side, which is why the figure 'What the spring must do' draws the moment 12 camshaft degrees before the top, still rising. Lower down the falling side the lift curve flattens out and the lobe itself slows the parts. The lesson says only 'while the parts go over the top of the lobe and start back down' and labels the chain as reasoning."
+    },
+    {
+      "id": "L08-C25",
+      "text": "A spring's force depends on how far it is squeezed (Hooke's law); treated that simply, it does not depend on how fast the engine runs. This leaves out the spring's own mass and any shaking of its coils at speed, which the sources do not cover.",
+      "where": "Core mechanism, continued: the spring and engine speed; Q46(a) and (b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "physics",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 5.3, p. 211 (Hooke's law F = k delta L; the force is a function of the deformation; page image PDF 229 checked)"
+        }
+      ],
+      "note": "Hooke's law itself is verified on the page. 'Not on how fast the engine runs' is the lesson's simplification, now stated on the page as one (round 1, 2026-12-14): it treats the spring as massless and ignores its own vibration at speed, which none of the catalogued sources discusses for valve springs."
+    },
+    {
+      "id": "L08-C26",
+      "text": "The spring must be strong enough for the fastest the engine is meant to run; if it cannot give enough force, the lifter leaves the lobe near its top and the valve no longer moves as the lobe shape says.",
+      "where": "Core mechanism, continued: the spring and engine speed (closing paragraph)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 737 (high rated speeds increase spring loads)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 23"
+        }
+      ],
+      "note": "Chain: the force needed grows with speed squared (C24) while the spring's force at each point of the lift does not change with speed (C25); above the speed where the needed force exceeds the spring's, nothing holds the follower on the lobe (C17); that happens where the parts are being slowed, over the top of the lobe (C24), so the parts no longer follow its profile. What then happens in detail (timing of the return, impacts) is not in the sources and the lesson does not say. The shop name for this is not used (no catalogued source)."
+    },
+    {
+      "id": "L08-C27",
+      "text": "Engine-specific: the valve timing; lash values, whether set hot or cold, and where; which valves to check at which crank position and how the crank is turned and held; the springs and the permitted speed; rocker arm lengths and lifter type all come from the engine's own manual.",
+      "where": "Orientation; Core mechanism; Core mechanism, continued: the spring and engine speed; what lash changes; the hydraulic lifter; Worked examples, continued (too near to be sure); Counterexamples; Shop connection; Q46(b), Q48 and Q50(c) (credit, not required); Advancement criteria (teach-back)",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L08-O1",
+        "L08-O3"
+      ],
+      "citations": [],
+      "note": "The repository does not record which engine the learner will work on; the lesson asserts nothing about it. Change after approval (2026-12-14, round 3 note F051): 'where' corrected: the manual earns credit (not required) in Q46(b), Q48 and Q50(c), not Q50(b); the teach-back in Advancement criteria, where the values and the procedure are checked in the chat, is listed."
+    },
+    {
+      "id": "L08-C28",
+      "text": "DOE's generic four-stroke diesel example: as the piston approaches 28 deg BTDC the lobe starts to lift the follower and, as the lash is taken up, the intake valve starts to open; the exhaust valve starts to close about 12 deg ATDC and is fully closed at 23 deg ATDC; overlap 51 deg; the intake starts to close at 35 deg ABDC and is fully closed at 43 deg ABDC; the exhaust lobe starts to force the follower up at 48 deg BBDC, lifting the valve off its seat; the timing marks are generic and vary from engine to engine.",
+      "where": "Worked examples and practice (worked example); Core mechanism, continued: where each lobe points; Worked examples, continued; Q48; figure 'Valve timing on a circle'",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O2",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23 (intake 28 BTDC; exhaust 12 and 23 ATDC; overlap 51; intake 35 and 43 ABDC); p. 25 (exhaust 48 BBDC); page images PDF 42, 43 and 45 checked 2026-12-13"
+        }
+      ],
+      "note": "Checked on the page images (PDF pages 42, 43, 45), not only the text layer: the numbers are as quoted; Figures 16, 17 and 20 on those pages are cylinder sketches with no timing numbers. The handbook gives 28 BTDC as when the lobe starts to lift the follower, the valve opening 'as the valve lash is taken up', yet counts its 51 deg of overlap from 28 (and on p. 25 says the intake valve opens at 28 BTDC); the lesson says so and follows the handbook. Closing points taken as 'fully closed' (43, 23), matching TM's definition (C11)."
+    },
+    {
+      "id": "L08-C29",
+      "text": "Worked example arithmetic (DOE): intake duration 28 + 180 + 43 = 251; exhaust 48 + 180 + 23 = 251; overlap 28 + 23 = 51 (matches DOE); in cam degrees 125.5, 125.5 and 25.5. Change: intake opening 10 deg earlier (38 BTDC) gives intake duration 261 and overlap 61; exhaust duration unchanged at 251.",
+      "where": "Worked examples and practice (worked example steps 1-5)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23, 25"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 c-d, p. 2-35"
+        }
+      ],
+      "note": "Solved by script (scratch solve.py, 2026-12-13): dur(28,43,48,23) = (251, 251, 51); with IO 38: (261, 251, 61)."
+    },
+    {
+      "id": "L08-C30",
+      "text": "TM 9-8000's example valve timing: intake opens 28 deg BTDC and closes 71 deg ABDC (duration 279); exhaust opens 78 deg BBDC and closes 45 deg ATDC (duration 303); overlap 73.",
+      "where": "Worked examples and practice (partly guided); Worked examples, continued (partly guided); Q47",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 b-d, pp. 2-34 to 2-35; Figs. 2-53 to 2-55 (page images PDF 65-67 checked: Fig. 2-55 prints IO 28, EC 45, IC 71, EO 78, intake duration 279, exhaust duration 303, overlap 73)"
+        }
+      ],
+      "note": "TM does not state the engine's fuel or type. Its exhaust opening (78 BBDC) and intake closing (71 ABDC) lie outside Heywood's typical ranges (C49). TM's drawings in Figs. 2-53 and 2-54 show a flathead (valve-in-block) arrangement."
+    },
+    {
+      "id": "L08-C31",
+      "text": "Partly guided arithmetic (TM): intake 28 + 180 + 71 = 279; exhaust 78 + 180 + 45 = 303; overlap 28 + 45 = 73 crank degrees = 36.5 cam degrees.",
+      "where": "Worked examples and practice (partly guided, tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-55, p. 2-36"
+        }
+      ],
+      "note": "Matches TM's printed values. Solved by script."
+    },
+    {
+      "id": "L08-C32",
+      "text": "DOE's generic two-stroke diesel example (intake ports, exhaust valves, camshaft at crank speed): at 82 deg ATDC the exhaust cam begins to lift the follower; the valve lash is taken up and 9 deg later, at 91 deg ATDC, the rocker arm forces the exhaust valve off its seat; the camshaft starts to close the valve at 43 deg ABDC and it is closed at 53 deg ABDC.",
+      "where": "Worked examples and practice (On your own); Core mechanism, continued: what lash changes (opening point, 9 degrees)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O2",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 25 (82 and 91 ATDC; lash taken up); p. 26 (43 and 53 ABDC); page images PDF 45 and 46 checked 2026-12-13"
+        }
+      ],
+      "note": "Checked on the page images (PDF 45-46); Figures 21 and 22 carry no timing numbers. The handbook's p. 26 later writes '53 deg ATDC' for the same closing, an evident slip for ABDC; the lesson uses ABDC as first stated."
+    },
+    {
+      "id": "L08-C33",
+      "text": "On your own arithmetic (DOE two-stroke): exhaust open from 91 deg ATDC to 53 deg ABDC = 180 + 53 = 233 deg after TDC: duration 233 - 91 = 142 crank degrees; on a two-stroke the camshaft turns at crank speed, so 142 camshaft degrees; the 9 deg between lifter start and valve opening is the lash being taken up.",
+      "where": "Worked examples and practice (On your own, tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 25-26"
+        }
+      ],
+      "note": "Solved by script: (180 + 53) - 91 = 142."
+    },
+    {
+      "id": "L08-C34",
+      "text": "Method for the angle between one cylinder's lobes: count crank degrees after the cylinder's own compression TDC (0, BDC 180, exhaust-intake TDC 360, BDC 540); write each open period on that count; assume a symmetric lobe, whose top meets the lifter at the middle of the open period (the average of its ends); the distance between the two middles in crank degrees, halved, is the angle between the lobe tops in cam degrees.",
+      "where": "Core mechanism, continued: where each lobe points (the method; partly guided); Q47(c)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "Fig. 6-14, p. 223, scan 0126 R (page image checked: the inlet and exhaust centre lines are marked at the middles of the open periods, 106 ATC and 110 BTC)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7"
+        }
+      ],
+      "note": "Chain: the lobe top gives maximum lift; for a symmetric lobe the lift curve is symmetric about it, so the top meets the lifter at the middle of the open period. Heywood's Fig. 6-14 marks the centre lines exactly there: (-16 + 228)/2 = 106 and (-232 + 12)/2 = -110. Crank to cam: halve (C15). The terms 'lobe centreline' and 'lobe separation angle' are not used (not in the catalogued sources)."
+    },
+    {
+      "id": "L08-C35",
+      "text": "If each valve opens at one dead center and closes at the next, the intake middle is at 450 and the exhaust middle at 270, 180 crank degrees apart, so the two lobes are 90 cam degrees, a quarter turn, apart. Real valves open early and close late; the lobes move further apart only because the angles are uneven: the intake middle is at 450 + (IC - IO)/2 and the exhaust middle at 270 - (EO - EC)/2 (IO, IC, EO, EC the four angles from the dead centers), so the middles are 180 + (IC - IO)/2 + (EO - EC)/2 crank degrees apart. In every example on the page (DOE, TM, Heywood's typical figures) IC > IO and EO > EC; with equal early and late angles the lobes would stay a quarter turn apart.",
+      "where": "Core mechanism, continued: where each lobe points (big picture; valves that open and close at the dead centers; worked example step 3); Counterexamples (the quarter turn)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "paras 2-5 to 2-8, pp. 2-2 to 2-4 (the four strokes)"
+        }
+      ],
+      "note": "Chain: open periods from the method (C34). DOE: 180 + 7.5 + 12.5 = 200; TM: 180 + 21.5 + 16.5 = 218; Heywood p. 275: 180 + 17.5 + 22.5 = 220; Heywood's ranges (pp. 206, 224) have IC above IO and EO above EC throughout; equal angles of 30: 450 and 270, 180 (all by script). Round 1 (2026-12-14): the page no longer says that opening early and closing late is itself what spreads the lobes. A quarter turn is a sound first answer; the page starts from it."
+    },
+    {
+      "id": "L08-C36",
+      "text": "Worked example (DOE): intake 332 to 583, middle 457.5; exhaust 132 to 383, middle 257.5; 200 crank degrees apart = 100 cam degrees, a little more than a quarter turn. Change: intake opening 10 deg earlier (322) moves its middle 5 earlier to 452.5; 195 crank degrees = 97.5 cam degrees.",
+      "where": "Core mechanism, continued: where each lobe points (worked example); figure 'Two lobes for one cylinder'",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23, 25"
+        }
+      ],
+      "note": "Solved by script: middles(28,43,48,23) = (457.5, 257.5, 200, 100); with IO 38: (452.5, 257.5, 195, 97.5). DOE gives both its opening points (28 BTDC, 48 BBDC) as where the lobe starts to lift the follower and its closing points as fully closed, so the middles mix lobe and valve points; the page says the middles are approximate (round 1, 2026-12-14)."
+    },
+    {
+      "id": "L08-C37",
+      "text": "In an evenly firing engine the same lobes of cylinders that fire one after the other are 720/n crank degrees, 360/n cam degrees, apart, whatever the valve timing: 60 cam degrees on a six, 90 on a four; on 1-5-3-6-2-4, cylinder 6 is three places after cylinder 1, 180 cam degrees round.",
+      "where": "Core mechanism, continued: where each lobe points (across the cylinders; Explore); Q44(d)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-18; Fig. 2-26"
+        }
+      ],
+      "note": "Chain: each cylinder repeats the same events 720/n crank degrees after the one before it in the firing order (C03); its lobes must reach the lifters that much later, i.e. half that in cam degrees (C15). 720/6 = 120 -> 60; 720/4 = 180 -> 90; 3 x 60 = 180."
+    },
+    {
+      "id": "L08-C38",
+      "text": "An engine experiences fairly large changes in temperature (the handbook's example: ambient to a normal running temperature of about 190 deg F), so the valves, pushrods and rocker arms must allow for thermal expansion; this is done with valve lash, the 'give' in the valve train before the cam starts to open the valve.",
+      "where": "Core mechanism, continued: what lash changes (big picture)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (page image PDF 31 checked 2026-12-13)"
+        }
+      ],
+      "note": "DOE gives the 190 F figure as an example ('e.g.'); the page says 'its example' (round 2, 2026-12-14)."
+    },
+    {
+      "id": "L08-C39",
+      "text": "With no gap, a valve train that grew longer with heat could hold the valve off its seat; how much the gap changes when hot is not in the course's sources, and the manual says whether lash is set hot or cold.",
+      "where": "Core mechanism, continued: what lash changes (big picture); Q50(b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (lash allows for the expansion of valves, pushrods and rocker arms)"
+        }
+      ],
+      "note": "Assumption stated on the page: the parts between cam and valve grow more than what they sit in, so the gap shrinks when hot. DOE gives the purpose (allow for expansion) but not the direction or size of the change on any engine; none of the catalogued sources gives it."
+    },
+    {
+      "id": "L08-C40",
+      "text": "A lash gap makes the valve open later than the lobe starts lifting (9 crank degrees in the DOE two-stroke example), finish closing earlier than the lobe finishes, and lift less, because the part of the lobe's lift spent taking up the gap never reaches the valve.",
+      "where": "Core mechanism, continued: what lash changes (what the gap changes); Q45(b)-(e); Q49(a); Q50(a)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11; p. 22; p. 25 (82 and 91 ATDC)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 221, scan 0125 R (for mechanical lifters the timing points add the specified lash)"
+        }
+      ],
+      "note": "Chain: the valve moves only once the gap is taken up (C04); on the rising side that happens after the lobe starts (DOE's 9 degrees); on the falling side the valve seats while the lifter is still descending, and the gap reopens before the lobe reaches the round part, so the valve closes before the lobe's end; the lift lost equals the gap (at the valve end) or the gap times the lever ratio (at the pushrod end; C20, Q45). Bank extension Q49(a): more lash moves both points further in and shortens duration; on an exhaust valve the earlier closing shortens the overlap, which ends at the exhaust's closing (C13). Q50(a) is the converse: less gap than intended makes the valve open earlier, close later and lift a little more, while some gap is left."
+    },
+    {
+      "id": "L08-C41",
+      "text": "There is no universally accepted criterion for valve timing points; an SAE standard takes them at 0.15 mm (0.006 in) valve lift for hydraulic lifters, and at 0.15 mm lift plus the specified lash for mechanical lifters; so two sources can quote different points for the same valve.",
+      "where": "Core mechanism, continued: what lash changes (after the list); Counterexamples (different points)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L08-O2",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, pp. 220-221, scans 0125 L and R (page images checked; the 'no universally accepted criterion' sentence runs from the foot of p. 220 onto p. 221)"
+        }
+      ],
+      "note": "The last clause ('two sources can quote different points') is the lesson's inference from the absence of one criterion. Location corrected to pp. 220-221 in round 1 (2026-12-14)."
+    },
+    {
+      "id": "L08-C42",
+      "text": "A hydraulic tappet uses oil under pressure to maintain zero clearance (so there is usually no lash to set; the manual says whether anything is set at assembly): oil from the lubrication system enters the lifter body through a passage, fills the plunger, pushes the check valve off its seat and fills the cavity under the plunger, pushing the plunger up to contact the valve mechanism; when the cam pushes the body up the check ball seals and the trapped oil becomes a solid link between body and plunger; the constant supply maintains zero clearance, so that valve noise is reduced.",
+      "where": "Core mechanism, continued: the hydraulic lifter (big picture; names lifter body, plunger, check valve; steps 1-4; the comparison with a mechanical lifter; the two states of the figure); Counterexamples (hydraulic lifters); Q49(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 h(2), pp. 3-31 to 3-32; Fig. 3-56, PDF page 108, image 1 (labels LIFTER BODY, PLUNGER, CHECK VALVE, CHECK VALVE RETAINER, PLUNGER SPRING, PUSH ROD CUP; page image checked); Definition of Terms 'Hydraulic Valve Tappet'"
+        }
+      ],
+      "note": "Same source as L07-C22 and L07-C34. TM's text uses both 'check valve' and 'check ball'; its Fig. 3-56 labels CHECK VALVE but does not clearly draw a ball (the part reads as a flat disc above a cone inside the check valve retainer), so the page credits 'check ball' to TM's text, not its drawing (round 1, 2026-12-14). The drawing shows a PUSH ROD CUP closing the plunger's top, on which the pushrod seats: the page says the pushrod rests in a seat at the plunger's top (the cup is not named). TM labels a plunger spring but does not say what it does, so the lesson does not name it. Round 2: the page's comparison says a mechanical lifter has nothing inside to take up clearance, so its lash has to be set, usually elsewhere in the valve train (C65; glossary 'mechanical lifter'); in a hydraulic lifter the oil under the plunger decides where it stops (TM para 3-13 h(2): the oil pushes the plunger up to contact the valve mechanism)."
+    },
+    {
+      "id": "L08-C43",
+      "text": "The space under the plunger must be full of oil for the link to be solid; how long it takes to fill after standing, and whether it is noisy meanwhile, are not in the sources.",
+      "where": "Core mechanism, continued: the hydraulic lifter (Explore question)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 h(2), pp. 3-31 to 3-32"
+        }
+      ],
+      "note": "From C42: the solid link is the trapped oil."
+    },
+    {
+      "id": "L08-C44",
+      "text": "A valve's lash can be checked only while its lifter is on the round part of the cam, with the gap fully open; a valve that has just closed or is about to open may still have its lifter on the lobe, so a valve too near an opening or closing to be sure its lifter is off the lobe is left to the manual.",
+      "where": "Worked examples, continued (introduction; step 4); On your own; Q48(a) and (b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (lash is the give before the cam starts to open the valve); p. 25 (the follower starts to rise 9 degrees before the valve leaves its seat); p. 23 and p. 26 (valves 'start to close' some degrees before they are fully closed)"
+        }
+      ],
+      "note": "Same base as L01-C06 and L01-C37 (clearance measured with the valve closed and the lifter off the lobe). The lesson gives no margin in degrees that counts as safe; it says only that valves near an event are the manual's call."
+    },
+    {
+      "id": "L08-C45",
+      "text": "Six-cylinder worked example (firing order 1-5-3-6-2-4, cylinder 1 at TDC compression, DOE timing): positions 1 at 0, 5 at 600, 3 at 480, 6 at 360, 2 at 240, 4 at 120; intake open 332-583, exhaust 132-383; cylinder 1 both closed; 5 both closed but intake closed 17 deg ago; 3 intake open, exhaust closed; 6 both open (overlap); 2 exhaust open, intake closed; 4 both closed but exhaust opens in 12 deg; well clear of opening or closing: intakes 1, 2, 4 and exhausts 1, 3, 5; too near to be sure: intake 5 and exhaust 4. The figure draws every row against crankshaft degrees from cylinder 1's TDC on compression; cylinder 5, at 600 and 120 short of its next compression TDC, does everything 120 crank degrees after cylinder 1, so its row is drawn 120 to the right of cylinder 1's; the figure's table gives the same comparisons (cylinder 5's intake closed at 583, 17 deg before 600, so 'closed 17 deg ago'). Change, crank 20 deg too far: cylinder 4 at 140, past its exhaust opening at 132, so that valve is open; the six stay well clear.",
+      "where": "Worked examples, continued (worked example); figure 'Which valves are closed? Cylinder 1 at TDC on the compression stroke'",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26, p. 2-19 (firing order)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23, 25 (timing)"
+        }
+      ],
+      "note": "Solved by script. Positions: a cylinder k places after cylinder 1 is at (-120 k) mod 720 after its own compression TDC (L05-C31). With +20: 1 at 20, 5 at 620 (intake closed 583: closed), 3 at 500, 6 at 380 (exhaust still open to 383), 2 at 260, 4 at 140 (exhaust open from 132). Clear list unchanged."
+    },
+    {
+      "id": "L08-C46",
+      "text": "Partly guided (TM timing on the same six): intake 332-611, exhaust 102-405; closed: both of 1, intakes of 2 and 4, exhausts of 3 and 5; cylinder 5's intake still open (closes at 611) and cylinder 4's exhaust open (opened at 102); the six that were well clear are the same and the two that were too near to be sure have become open.",
+      "where": "Worked examples, continued (partly guided: its first step given on the page, and the tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26; Fig. 2-55"
+        }
+      ],
+      "note": "Solved by script."
+    },
+    {
+      "id": "L08-C47",
+      "text": "On your own (second position, DOE timing): one crank turn later cylinder 6 is at TDC compression; positions 1 at 360, 5 at 240, 3 at 120, 6 at 0, 2 at 600, 4 at 480; well clear: both of 6, intakes of 5 and 3, exhausts of 2 and 4; too near to be sure: exhaust of 3 (opens in 12 deg) and intake of 2 (closed 17 deg ago); the two positions together cover all twelve valves.",
+      "where": "Worked examples, continued (On your own, tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23, 25"
+        }
+      ],
+      "note": "Solved by script: add 360 to every position."
+    },
+    {
+      "id": "L08-C48",
+      "text": "On diesels whose injectors are worked by the camshaft, as in the DOE handbook's examples, the camshaft has a lobe for each valve and each fuel injector; whether a given engine does this comes from its manual.",
+      "where": "Counterexamples (the camshaft can also work the injectors)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10"
+        }
+      ],
+      "note": "DOE's statement (p. 10) is about its own example diesel engines, whose injectors the camshaft works. Many diesels drive their injectors otherwise; the page limits the statement to engines whose injectors the camshaft works (round 1, 2026-12-14), as does the glossary entry 'Camshaft' ('on some diesels')."
+    },
+    {
+      "id": "L08-C49",
+      "text": "Typical valve timing, in a passage describing a conventional spark-ignition engine: the exhaust opens 40 to 60 deg before BC and closes 15 to 30 deg after TC; the inlet opens 10 to 20 deg before TC and stays open until 50 to 70 deg after BC. In another section of the same chapter, beside a spark-ignition example, Heywood gives inlet opening typically 10 to 25 deg before TC, closing 40 to 60 deg after BC, exhaust opening 50 to 60 deg before BC and closing 8 to 20 deg after TC. All four of TM's example points (28, 71, 78, 45) lie outside both sets, as does the DOE example's intake opening (28).",
+      "where": "Counterexamples (timing numbers vary)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206, scan 0118 L (page image checked)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 224, scan 0127 L (page image checked)"
+        }
+      ],
+      "note": "p. 206 (sec. 6.1): the ranges follow the description of Fig. 6-1, a conventional spark-ignition engine, and the next paragraph turns to diesels; p. 224 (sec. 6.3) sits beside the spark-ignition Fig. 6-14. Both are Chapter 6 (corrected from 'another chapter' in round 1, 2026-12-14). The comparison is arithmetic: TM IO 28 > 20 and > 25; IC 71 > 70 and > 60; EO 78 > 60; EC 45 > 30 and > 20; DOE IO 28 > 20 and > 25. The page says so ('in passages describing spark-ignition engines'; 'all four of TM's example points')."
+    },
+    {
+      "id": "L08-C50",
+      "text": "Symmetric lobes are an assumption: if a lobe is not symmetric, its top does not meet the lifter at the middle of the open period; the sources do not say how common asymmetric lobes are.",
+      "where": "Counterexamples (symmetric lobes)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [],
+      "note": "Boundary of C34. No catalogued source discusses lobe symmetry."
+    },
+    {
+      "id": "L08-C51",
+      "text": "Carbon building up could hold a valve partially open, causing it to burn.",
+      "where": "Q50(b) criterion; References (and L07)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 f, p. 3-28 (PDF page 103; corrected from p. 3-29, which holds Fig. 3-51)"
+        }
+      ],
+      "note": "Same statement as in L07. Q50(b) keeps TM's own example: carbon that holds a valve partly open can make it burn."
+    },
+    {
+      "id": "L08-C52",
+      "text": "Valve lift is how far the valve has moved off its seat; Heywood writes it L_v and draws the valve head moving down away from its seat into the cylinder.",
+      "where": "Core definitions (valve lift); glossary valve-lift",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 220, Fig. 6-12 (page image checked); p. 222 (L_v is the valve lift; text layer)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C53",
+      "text": "Heywood's Fig. 6-14 example, a high-speed 2.2-litre four-cylinder spark-ignition engine: intake opens 16 deg BTC and closes 48 deg ABC; exhaust opens 52 deg BBC and closes 12 deg ATC.",
+      "where": "Q44",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 223, Fig. 6-14, scan 0126 R (page image checked: IVO 16, EVC 12, IVC 48, EVO 52)"
+        }
+      ]
+    },
+    {
+      "id": "L08-C54",
+      "text": "Q44 arithmetic: intake 16 + 180 + 48 = 244; exhaust 52 + 180 + 12 = 244; overlap 16 + 12 = 28; intake in camshaft degrees 244 / 2 = 122.",
+      "where": "Q44 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "Fig. 6-14, p. 223"
+        }
+      ],
+      "note": "Solved by script: dur(16,48,52,12) = (244, 244, 28)."
+    },
+    {
+      "id": "L08-C55",
+      "text": "Q45 arithmetic and trace (made-up rocker, ratio 1.6, lifter rise 5 mm): (a) no gap 5 x 1.6 = 8 mm; (b) one turn traced with a gap at the valve end: lifter, pushrod, rocker arm; the gap is taken up before the valve leaves its seat; spring returns the parts on the falling side; the valve seats before the lifter is back on the round part, and the gap opens again; (c) 0.4 mm gap at the valve end: 8 - 0.4 = 7.6 mm valve lift; (d) the valve starts moving after 0.4 / 1.6 = 0.25 mm of lifter rise; (e) same gap at the pushrod end: (5 - 0.4) x 1.6 = 7.36 mm, less, because a gap on the short side is multiplied; so a lash value means something only where the manual says to measure it.",
+      "where": "Q45 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 6.1, p. 230"
+        }
+      ],
+      "note": "From C04, C16, C17, C20 and C40. Solved by script. Round 2: the (b) prompt now asks what each part of the valve train does, so the spring's return, which full credit needs, is asked for (the glossary's valve train includes the springs)."
+    },
+    {
+      "id": "L08-C56",
+      "text": "Q46: the force needed grows with the square of speed while the spring's force at the same point of the lift is unchanged; with a made-up margin of 1.8 at the built speed, the spring holds up to the square root of 1.8, about 1.34 times the built speed. A stiffer spring pushes harder at every speed, adding load and wear at low speed where spring forces dominate, so it is a trade; more friction, and that the spring to fit comes from the manual, are credit, not required (round 2).",
+      "where": "Q46 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 737"
+        },
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 5.3, p. 211"
+        }
+      ],
+      "note": "From C07, C23, C24, C25, C26. The 1.8 margin is made up for the item (the prompt says so); solved by script: sqrt(1.8) = 1.3416. Friction: Heywood p. 737 says high rated speeds increase spring and inertia loads and friction, and that low-speed friction values converged when adjusted to a common spring load, which ties friction to spring load; the page does not mention friction, so the criterion gives it as credit only (round 1, 2026-12-14)."
+    },
+    {
+      "id": "L08-C57",
+      "text": "Q47 arithmetic (TM timing, camshaft 4 camshaft degrees late = 8 crank degrees): points become IO 20 BTDC, IC 79 ABDC, EO 70 BBDC, EC 53 ATDC; durations 279 and 303 and overlap 73, unchanged; lobe angle before: intake 332-611 (middle 471.5), exhaust 102-405 (middle 253.5), 218 crank = 109 cam; after: 340-619 (479.5) and 110-413 (261.5), still 218 = 109; at 75 deg BBDC on the power stroke (105 after compression TDC) the exhaust is open before the error (opened 3 deg earlier) and not yet open after it (opens 5 deg later).",
+      "where": "Q47 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26, Fig. 2-55"
+        }
+      ],
+      "note": "Solved by script (scratch, 2026-12-14). Uses C63 for the shift. Round 2: (b) earns credit only for the reason (both ends of each period move by the same 8 degrees) or for working from the moved points of (a); the bare numbers earn nothing, because the manual's timing drawing in the lesson prints 279, 303 and 73. Change after approval (2026-12-14, round 3 note F052): Q47 version 2; if only the numbers, or only 'unchanged', are given, the tutor asks how they were found (a clarifying question, not a hint) before scoring (METHOD §3); the arithmetic is unchanged."
+    },
+    {
+      "id": "L08-C58",
+      "text": "Q48 arithmetic (in-line four, 1-3-4-2, cylinder 1 at TDC compression, DOE timing): positions 1 at 0, 3 at 540, 4 at 360, 2 at 180; checkable: both of 1 (intake closed 137 ago, exhaust opens in 132), exhaust of 3 (157 past closing), intake of 2 (152 before opening), each far from any opening or closing so its lifter is off the lobe; cylinder 4 in overlap; one crank turn later cylinder 4 is at TDC compression, positions 4 at 0, 2 at 540, 3 at 180, 1 at 360: both of 4, exhaust of 2 (157 past closing), intake of 3 (317 past closing, 152 before opening) are well clear; a half turn (180) would bring cylinder 3 to TDC compression and clear only intake 3 (closed 137 ago) and exhaust 4 (closed 157 ago) of the remaining four, and 540 (cylinder 2 at TDC compression) only exhaust 2 and intake 4.",
+      "where": "Q48 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3",
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26 (1-3-4-2)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23, 25"
+        }
+      ],
+      "note": "Solved by script. Strokes agree with L05-C32 (3 at BDC starting compression, 4 at TDC on exhaust, 2 at BDC starting exhaust). Round 2: re-solved by script for turns of 0, 180, 360 and 540; the distance of each listed valve from its nearest event is now essential in Q48(a). Change after approval (2026-12-14, round 3 notes F055 and F056): Q48 version 2; in (a) a plain statement that a valve is far from any opening or closing counts only when tied to the cylinder's position, otherwise one clarifying question is asked; (b) now asks 'Where would you put the crank next, and which valves are well clear there?', so it no longer implies that one position checks all the remaining valves; the arithmetic is unchanged."
+    },
+    {
+      "id": "L08-C59",
+      "text": "Q49: more lash than the manual's on an exhaust valve makes it finish closing earlier (and open later, and lift less), so that cylinder's overlap, which ends at the exhaust's closing, is shorter; a hydraulic lifter with no oil trapped under its plunger has no solid link, so the plunger sinks into the body before pushing, acting like extra lash; as with too much lash nothing holds the valve open, so it still seats, seals and keeps its heat path through the face into the seat (L07), and does not run hot the way a valve held off its seat does; the clearance is then no longer zero, so the valve train is likely to be noisier (credit not required).",
+      "where": "Q49 criteria (seal and temperature essential since round 2; its own part (c) since the change after approval)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 h(2), pp. 3-31 to 3-32; Definition of Terms 'Hydraulic Valve Tappet' (zero clearance so that valve noise is reduced)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 25"
+        }
+      ],
+      "note": "From C40 and C42. 'Noisier' is the converse of TM's stated purpose (zero clearance reduces valve noise); no source describes the sound or gives it as a diagnostic rule, and the criteria do not. Change after approval (2026-12-14, round 3 note F054): Q49 version 2; the old (b) asked two questions and is split into (b), what the valve does differently (the missing solid link, later opening, smaller lift), and (c), what changes in its seal and its temperature (it still seats, seals and keeps its seat heat path); the facts are unchanged."
+    },
+    {
+      "id": "L08-C60",
+      "text": "Q50: with lash set too tight, while cold and some gap is left, the valve opens earlier, closes later (longer duration) and lifts a little more; once hot, with the parts grown more than the gap, the exhaust valve is held slightly off its seat with the lifter on the round part; gas leaks past the face on compression and power (low compression, lost power) and the valve loses its seat heat path while hot gas passes, so it runs hotter and can burn; too much lash only shifts timing, lowers lift and makes noise while the valve still seats, so it still seals and keeps its seat heat path, so the helper's claim is wrong as stated and the manual's value decides.",
+      "where": "Q50 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 f, p. 3-28 (carbon holding a valve partly open can make it burn); Definition of Terms 'Hydraulic Valve Tappet'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11"
+        }
+      ],
+      "note": "From C39, C40, C51, L04 (leak from high to low pressure; low compression) and L07 (an exhaust valve's heat leaves mainly through the face into the seat while closed, and up the stem into the guide). The growth exceeding the gap is the prompt's stated assumption. The Shop connection no longer rehearses this item (round 1, 2026-12-14). Round 2: in (a) the larger lift is essential (it follows from the page's lift bullet, C40); in (c) the manual is credit, not required, and 'still seats, so it still seals and keeps its seat heat path' is essential."
+    },
+    {
+      "id": "L08-C61",
+      "text": "Heywood gives typical four-stroke valve timing in a chapter problem: the inlet opens 15 deg before TC and closes 50 deg after BC; the exhaust opens 55 deg before BC and closes 10 deg after TC.",
+      "where": "Core mechanism, continued: where each lobe points (partly guided)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "Chapter 6 problems, problem 6.4, p. 275, scan 0152 R (page image checked 2026-12-14)"
+        }
+      ],
+      "note": "Stated for four-stroke cycle engines in general ('typically'), not for one engine; the page calls it Heywood's typical timing, from a problem at the end of his chapter on gas exchange. The page image was rendered from the local scan into a scratch folder and deleted after reading."
+    },
+    {
+      "id": "L08-C62",
+      "text": "Partly guided arithmetic (Heywood p. 275 timing): intake open 345 to 590, middle 467.5; exhaust 125 to 370, middle 247.5; 220 crank degrees apart, 110 cam degrees.",
+      "where": "Core mechanism, continued: where each lobe points (partly guided, its first step and the tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 275, problem 6.4"
+        }
+      ],
+      "note": "Method of C34; solved by script: (345 + 590)/2 = 467.5; (125 + 370)/2 = 247.5; 220 / 2 = 110."
+    },
+    {
+      "id": "L08-C63",
+      "text": "The lobes are fixed on the camshaft, so if the camshaft is turned against the crankshaft by some camshaft angle, every opening and closing point moves the same way by twice that angle in crank degrees; durations, overlap and the angle between one cylinder's lobes do not change.",
+      "where": "Q47 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, pp. 2-4 to 2-7 (the lobes are part of the camshaft, which turns at one-half crankshaft speed)"
+        }
+      ],
+      "note": "Chain: the lobes turn with the shaft (C08), so a change of the shaft's angle against the crank moves every lobe by the same camshaft angle, which is twice as many crank degrees (C01, C15). Each duration and the overlap have both ends moved by the same amount; both middles move by the same amount (C34). The error in Q47 is made up and the item says so; what such an error does to the engine's running is not in the sources and is not asked."
+    },
+    {
+      "id": "L08-C64",
+      "text": "A timing point taken at a small valve lift (the SAE standard Heywood describes, 0.15 mm) comes after the valve first leaves its seat on opening and before it reaches its seat on closing, so a duration quoted that way is shorter than the time the valve is off its seat.",
+      "where": "Core mechanism, continued: what lash changes (Explore question)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L08-O2",
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, pp. 220-221 (timing points at 0.15 mm valve lift)"
+        }
+      ],
+      "note": "From C41: the valve must have lifted 0.15 mm before the point is reached on the rising side, and lift falls below 0.15 mm before it seats on the falling side. Heywood attributes the 0.15 mm points to SAE (p. 221); the tutor note now says 'the standard Heywood describes' (round 2)."
+    },
+    {
+      "id": "L08-C65",
+      "text": "On pushrod engines with mechanical lifters the clearance is usually set with an adjusting screw where the pushrod works the rocker arm; where it is set on a given engine, its value and whether it is set hot or cold come from the manual.",
+      "where": "Core mechanism, continued: what lash changes (where the gap is set); Core mechanism, continued: the hydraulic lifter (the comparison with a mechanical lifter)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14 d, pp. 3-33 to 3-34 (on pushrod engines usually a screw where the pushrod actuates the rocker; see claim L07-C22, page images checked there)"
+        }
+      ],
+      "note": "Carried from L07-C22, which the page refers to (L07). The engine-specific part defers to the manual (C27)."
+    }
+  ]
+}

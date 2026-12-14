@@ -1,0 +1,67 @@
+{
+  "id": "pilot",
+  "title": "Engine fundamentals pilot",
+  "goal": "Introductory engine mechanics",
+  "target_depth": "D2",
+  "modules": [
+    {
+      "id": "M90",
+      "title": "Cylinder basics",
+      "status": "draft",
+      "lesson_ids": [
+        "L90"
+      ],
+      "supplemental": true,
+      "supplemental_rationale": "pilot module outside any curriculum spine"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "avg-torque",
+      "title": "Average torque from work per cycle",
+      "prerequisites": []
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L90",
+      "module_id": "M90",
+      "title": "Cylinder fundamentals",
+      "status": "review_candidate",
+      "concept_ids": [
+        "avg-torque"
+      ],
+      "prerequisite_lesson_ids": [],
+      "objectives": [
+        {
+          "id": "L90-O1",
+          "version": 1,
+          "depth": "D2",
+          "text": "Compute average torque from work per cycle and explain the 4 pi",
+          "concept_ids": [
+            "avg-torque"
+          ],
+          "taught_in": [
+            "Core mechanism"
+          ]
+        },
+        {
+          "id": "L90-O2",
+          "version": 1,
+          "depth": "D2",
+          "text": "Predict how mep or displacement changes move average torque",
+          "concept_ids": [
+            "avg-torque"
+          ],
+          "taught_in": [
+            "Core mechanism"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L90.md",
+      "assessment_file": "assessments/L90.json",
+      "time_minutes": 30
+    }
+  ],
+  "sources": "sources/catalog.json"
+}

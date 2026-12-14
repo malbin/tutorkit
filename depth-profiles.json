@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "note": "Internal instructional classifications, not claims of academic accreditation. A depth level changes what learners must be able to DO, what instruction must contain, what items must demand and what counts as advancement. It is not a text-length setting. Checked by tools/study.py validate; see METHOD.md section 11.",
+  "demands": {
+    "_doc": "Cognitive operations an assessment item can require. The level is the LOWEST depth at which that operation is expected; an item cannot be rated deeper than its deepest demand.",
+    "recall": "D0",
+    "identify": "D0",
+    "describe": "D0",
+    "explain": "D1",
+    "predict": "D1",
+    "compute": "D1",
+    "quantify": "D2",
+    "predict-change": "D2",
+    "tradeoff": "D2",
+    "diagnose": "D2",
+    "evaluate-claim": "D2",
+    "model-constraints": "D3",
+    "compare-explanations": "D3",
+    "derive": "D4",
+    "synthesize": "D4",
+    "design": "D4"
+  },
+  "demand_meanings": {
+    "recall": "state a definition or fact",
+    "identify": "name or locate a component or relationship",
+    "describe": "say what a part does or what happens, without the causal chain",
+    "explain": "give the causal chain for one mechanism",
+    "predict": "say what one mechanism will do in a stated case",
+    "compute": "apply one given relation (one step, units given)",
+    "quantify": "set up and estimate with a multi-step model: choose relations, convert units, state assumptions, judge whether the size is plausible",
+    "predict-change": "predict how a change in one variable propagates through interacting parts",
+    "tradeoff": "weigh competing effects of a design or operating choice",
+    "diagnose": "infer a plausible cause from observations in a bounded, unfamiliar case",
+    "evaluate-claim": "judge whether a plausible-sounding claim holds, and under which conditions",
+    "model-constraints": "apply a model with realistic constraints and say where it breaks",
+    "compare-explanations": "weigh competing explanations against evidence",
+    "derive": "derive a model from principles",
+    "synthesize": "combine knowledge across systems into a new analysis",
+    "design": "produce and justify a design under constraints"
+  },
+  "levels": {
+    "D0": {
+      "name": "Survey",
+      "capabilities": [
+        "Recognize terminology",
+        "Identify components",
+        "Describe basic functions and relationships"
+      ],
+      "objective_min_item_class": "unit",
+      "lesson_required_classes": [
+        "unit"
+      ],
+      "lesson_required_any_class": [],
+      "lesson_min_distinct_depth_demands": 0,
+      "required_sections": [
+        "objectives",
+        "definitions",
+        "references"
+      ],
+      "instruction": "Orientation, labelled diagrams, plain definitions, examples of each component.",
+      "worked_examples": "Identification walk-throughs (point to it, say what it does).",
+      "applied_rule": {
+        "classes": [
+          "unit",
+          "mechanism",
+          "integration",
+          "transfer"
+        ],
+        "min_distinct_items": 2,
+        "need_one_of": []
+      }
+    },
+    "D1": {
+      "name": "Foundations",
+      "capabilities": [
+        "Explain individual mechanisms",
+        "Follow straightforward cause and effect",
+        "Make simple predictions from established principles"
+      ],
+      "objective_min_item_class": "unit",
+      "lesson_required_classes": [
+        "unit",
+        "mechanism"
+      ],
+      "lesson_required_any_class": [],
+      "lesson_min_distinct_depth_demands": 1,
+      "required_sections": [
+        "orientation",
+        "objectives",
+        "prerequisite",
+        "definitions",
+        "mechanism",
+        "worked",
+        "misconception",
+        "references"
+      ],
+      "instruction": "Explicit causal explanation of each mechanism, one at a time, with a diagram or analogy whose limits are stated.",
+      "worked_examples": "Single-mechanism predictions: 'if X, then this part does Y because Z'.",
+      "applied_rule": {
+        "classes": [
+          "mechanism",
+          "integration",
+          "transfer"
+        ],
+        "min_distinct_items": 2,
+        "need_one_of": []
+      }
+    },
+    "D2": {
+      "name": "Introductory college",
+      "capabilities": [
+        "Explain interconnected mechanisms",
+        "Apply concepts quantitatively or analytically where appropriate",
+        "Evaluate meaningful design trade-offs",
+        "Predict behaviour when variables change",
+        "Apply principles to unfamiliar but bounded scenarios"
+      ],
+      "objective_min_item_class": "mechanism",
+      "lesson_required_classes": [
+        "unit",
+        "mechanism"
+      ],
+      "lesson_required_any_class": [
+        "integration",
+        "transfer"
+      ],
+      "lesson_min_distinct_depth_demands": 2,
+      "required_sections": [
+        "orientation",
+        "objectives",
+        "prerequisite",
+        "definitions",
+        "mechanism",
+        "worked",
+        "counterexample|boundary",
+        "misconception",
+        "advancement",
+        "references"
+      ],
+      "instruction": "Interacting mechanisms with the governing relation(s), assumptions stated, order-of-magnitude reasoning where the subject supports it, and at least one boundary condition where a simple rule fails.",
+      "worked_examples": "Multi-step analyses that show the expert's choices: which relation, which assumptions, a plausibility check, and how a change in one variable propagates.",
+      "applied_rule": {
+        "classes": [
+          "mechanism",
+          "integration",
+          "transfer"
+        ],
+        "min_distinct_items": 2,
+        "need_one_of": [
+          "integration",
+          "transfer"
+        ]
+      }
+    },
+    "D3": {
+      "name": "Intermediate technical",
+      "capabilities": [
+        "Analyze interacting variables under realistic constraints",
+        "Apply more sophisticated technical models",
+        "Evaluate competing explanations and design decisions"
+      ],
+      "objective_min_item_class": "integration",
+      "lesson_required_classes": [
+        "mechanism",
+        "integration",
+        "transfer"
+      ],
+      "lesson_required_any_class": [],
+      "lesson_min_distinct_depth_demands": 2,
+      "required_sections": [
+        "orientation",
+        "objectives",
+        "prerequisite",
+        "definitions",
+        "mechanism",
+        "worked",
+        "counterexample|boundary",
+        "assumption|limitation",
+        "misconception",
+        "advancement",
+        "references"
+      ],
+      "instruction": "Fuller models with their assumptions and validity limits; data or measured behaviour compared with the model.",
+      "worked_examples": "Constrained analyses that compare two explanations or designs against evidence.",
+      "applied_rule": {
+        "classes": [
+          "integration",
+          "transfer"
+        ],
+        "min_distinct_items": 2,
+        "need_one_of": [
+          "transfer"
+        ]
+      }
+    },
+    "D4": {
+      "name": "Advanced",
+      "capabilities": [
+        "Derive and evaluate advanced models",
+        "Synthesize knowledge across systems",
+        "Solve open-ended problems or perform rigorous design analysis"
+      ],
+      "objective_min_item_class": "integration",
+      "lesson_required_classes": [
+        "integration",
+        "transfer"
+      ],
+      "lesson_required_any_class": [],
+      "lesson_min_distinct_depth_demands": 2,
+      "required_sections": [
+        "orientation",
+        "objectives",
+        "prerequisite",
+        "definitions",
+        "mechanism",
+        "derivation",
+        "worked",
+        "counterexample|boundary",
+        "assumption|limitation",
+        "misconception",
+        "advancement",
+        "references"
+      ],
+      "instruction": "Derivations from first principles, cross-system synthesis, open problems.",
+      "worked_examples": "Derivation or design studies with explicit justification of every modelling choice.",
+      "applied_rule": {
+        "classes": [
+          "integration",
+          "transfer"
+        ],
+        "min_distinct_items": 3,
+        "need_one_of": [
+          "transfer"
+        ]
+      }
+    }
+  }
+}

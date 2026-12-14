@@ -1,0 +1,84 @@
+{
+  "lesson_id": "L90",
+  "questions": [
+    {
+      "id": "Q911",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 1,
+      "depth": "D1",
+      "demands": [
+        "compute"
+      ],
+      "concept_ids": [
+        "piston-speed"
+      ],
+      "objective_ids": [
+        "L90-O2"
+      ],
+      "prompt": "An engine with a 100 mm stroke runs at 3000 rpm. What is its mean piston speed?",
+      "answer_criteria": [
+        "N = 50 rev/s",
+        "Mean piston speed = 2 x 0.100 x 50 = 10 m/s"
+      ],
+      "common_misconceptions": [
+        "Forgets the factor 2",
+        "Uses rpm without dividing by 60"
+      ]
+    },
+    {
+      "id": "Q912",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "explain",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "lever-arm"
+      ],
+      "objective_ids": [
+        "L90-O1"
+      ],
+      "prompt": "A single-cylinder engine has stopped with its piston exactly at TDC. Someone says that if enough air pressure were put on top of the piston it would restart the engine. Evaluate the claim and explain.",
+      "answer_criteria": [
+        "Claim fails: at TDC the rod and throw are in line, so the rod force passes through the crank axis",
+        "Lever arm zero means torque zero regardless of the force; the crank must first be moved off TDC"
+      ],
+      "common_misconceptions": [
+        "More force eventually turns it",
+        "Lever arm always equals crank radius"
+      ]
+    },
+    {
+      "id": "Q913",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "quantify"
+      ],
+      "concept_ids": [
+        "piston-speed",
+        "lever-arm"
+      ],
+      "objective_ids": [
+        "L90-O2",
+        "L90-O1"
+      ],
+      "prompt": "Two engines have the same displacement and the same cylinder pressures. Engine X has a 25% longer stroke than engine Y (with a smaller bore). (a) Compare their maximum torque. (b) If both are limited to the same mean piston speed and Y revs to 4000 rpm, what is X's rpm ceiling?",
+      "answer_criteria": [
+        "X makes about 25% more torque because its crank throw is a 25% longer lever",
+        "X's ceiling is 4000/1.25 = 3200 rpm"
+      ],
+      "common_misconceptions": [
+        "Thinks torque depends on piston area",
+        "Keeps the same rpm"
+      ]
+    }
+  ]
+}

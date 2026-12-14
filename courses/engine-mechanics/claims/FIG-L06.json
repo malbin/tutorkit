@@ -1,0 +1,427 @@
+{
+ "artifact_id": "FIG-L06",
+ "reviewed": false,
+ "reviewer": null,
+ "revisions": [
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-sonnet-5-5), figure build for L06; not yet reviewed",
+   "change": "Claims FIG-L06-C01 to FIG-L06-C19 added for the two photo figures (Figs. 3-36 and 3-37) and the six drawn figures."
+  },
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-opus-5-5), pre-review self-check for L06",
+   "change": "FIG-L06-C04 verified against OpenStax College Physics 2e pp. 703-704; FIG-L06-C03 given its College Physics citations, still reasoning. Caption of 'Arrows that add up' now says the second hand's half length is illustrative. 'One curve, two waves': label sizes raised (axis labels 12 to 15 units; the pieces chart redrawn in a 360-unit box at 14 to 15) so that they are about 11 px or more at 375 px width; the BDC heading of the pieces chart now reads 'At BDC the 1 ÷ R piece is taken off' so that it fits."
+  },
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-opus-5-5), round 1 fixes for FIG-L06",
+   "change": "Friction damper remodelled as dry friction on the difference in speed (C17 rewritten); rubber type called a sketch on the figure; the damper's words now name the model's state at every moment ('back at rest' only when nothing moves); time shown without seconds and called slowed down in the twist and damper figures (C14, C17); live captions change only when their words change, or when Play stops; damper labels raised to 16 units with a two-line layout and the axis label moved; twist labels raised and the wide drawing used only from 600 px; strip numbers covered with the sums (C13, C19); the in-line four's level total explained in the caption; the dampers drawing's caption explains the manual's 'small flywheel' (C02); C16 attributes the two links to TM."
+  },
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-opus-5-5), round 2 fixes for FIG-L06",
+   "change": "Rubber-type note reconciles the figure's states with the page (squeezed one way, then the other, energy given back each time they come into line; the page gives the short version); one threshold (0.05 degrees) for 'lined up' in the readout and for 'back at rest', and the run lengthened to 4.0 so that the rubber type ends back at rest with both readouts lined up (C17); 'no part of these engines turns twice as fast' in the adding-arrows heading and hover text (C11); the damper's parts list names only the parts of the type shown (C16). The damper's Play run counts a first frame stamped before the click as no time, so it cannot start at a time below 0 (where the words said 'line up for a moment' while the readouts said at rest)."
+  },
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-opus-5-5), change after approval (new cycle) for FIG-L06",
+   "change": "Rubber damper: 'The marks line up for a moment' only while the hub is moving; a settling state 'Nearly back at rest: the outer ring is easing back into line' while the hub has stopped and the ring creeps back into line (C17; round 3 notes F024, F026). Each damper type has its own run length, friction 2.5, rubber 4.0, with the slider's end and its spoken name following the type (C17; round 3 note F025). The legend's rubber swatch is dotted like the drawing (framing; round 3 note F027)."
+  }
+ ],
+ "claims": [
+  {
+   "id": "FIG-L06-C01",
+   "text": "Photo figure 'Counterweights, as the manual draws them' shows TM 9-8000 Fig. 3-36, whole: a piston, a connecting rod and a crankshaft throw, with the manual's own words 'Counterweights counterbalance the imbalance caused by weight of piston-connecting rod assembly' and 'Crankshaft counterweights'. Labels added: Piston, Connecting rod, Counterweight, Crankshaft.",
+   "where": "figures.json FIG-L06 counterweights-tm",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-36 'Crankshaft Counterweights', p. 3-22, PDF page 97, image 1 (page image checked)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(1), pp. 3-18 to 3-19"
+    }
+   ],
+   "note": "Whole image, no crop. Dots placed on the drawing and looked at in headless Edge, light and dark: the piston dot on the piston's pin boss, the connecting-rod dot on the rod, the counterweight dot on the lobe the manual's 'crankshaft counterweights' leader points to, the crankshaft dot on the near journal end. The figure's text says the manual's wording is only partly true for the piston, as the lesson explains (L06-C06)."
+  },
+  {
+   "id": "FIG-L06-C02",
+   "text": "Photo figure 'Vibration dampers, as the manual draws them' shows TM 9-8000 Fig. 3-37 cut above Fig. 3-38: a crankshaft with a damper on its front end and three damper types drawn (riveted-rubber, bonded-rubber, friction clutch), with the manual's own labels. Labels added: Outer ring, Hub, Rubber isolator, Friction clutch, Adjusting screw. The manual's label 'damper' points to the outer ring. The caption says that in the riveted-rubber type the manual calls the outer piece a small flywheel, which is the damper's weight, not the engine's flywheel at the other end.",
+   "where": "figures.json FIG-L06 dampers-tm",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L06-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-37 'Vibration Damper', p. 3-23, PDF page 98, image 1 (page image checked)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(3), p. 3-20"
+    }
+   ],
+   "note": "Crop [0,0,2112,1700] of an image 2112 by 2760: the drawing ends near y 1644 and the next figure, Fig. 3-38, starts near y 1860, so none of it is shown. The manual's own printed labels are inside the drawing. Our five dots checked on the cropped image in headless Edge: outer ring on the drawing's 'damper' rim, hub on the hub, rubber isolator on the bonded-rubber ring, friction clutch and adjusting screw on the sectional drawing at the leaders the manual prints for them. The manual's printed labels on the riveted type read 'small flywheel held to steel flange by washer and rivets' and 'flywheel can move independently of flange' (see L06-C27); the caption sentence was added after round 1 (teaching finding) so the word is not taken for the engine's flywheel."
+  },
+  {
+   "id": "FIG-L06-C03",
+   "text": "Figure 'Arrows that add up, and the wave a turning arrow makes' (panel one): two equal arrows pointing opposite ways add to zero; two arrows pointing the same way add to an arrow as long as both together; three equal arrows 120 degrees apart, put tip to tail, close into a triangle and add to zero. When the arrows lie on one line they are drawn slightly apart so both show, and the drawing says so.",
+   "where": "l06-figures.js arrowsWaves",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O2"
+   ],
+   "citations": [
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 3.2 Vector Addition and Subtraction: Graphical Methods, pp. 106-107 (printed; PDF 124-125; page images checked: head-to-tail method, more than two vectors, resultant from the tail of the first to the head of the last)"
+    },
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 9.1, p. 363 (printed; PDF 381; page image checked: Figs. 9.4 and 9.5, two equal and opposite forces on an ice hockey stick give net F = 0; applied at the same height the stick stays still, applied at different places it rotates)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (forces added as vectors for the in-line engines)"
+    }
+   ],
+   "note": "Vector addition. Only the 'total: zero' words are drawn, never a number of any engine. The side-by-side drawing is a drawing aid, stated on the drawing. College Physics 2e states the head-to-tail method (pp. 106-107) and that equal opposite forces add to zero (p. 363), but not the same-way and 120-degree cases (see L06-C07 and L06-C40), so this stays reasoning."
+  },
+  {
+   "id": "FIG-L06-C04",
+   "text": "Figure 'Arrows that add up, and the wave a turning arrow makes' (panel two): the height of the tip of a hand of length 1 turning steadily is cos(angle) (1.00 at 0 degrees, 0 at 90, -1 at 180); a second hand turning twice as fast and half as long has tip height 0.5 cos(2 x angle) and repeats twice per turn. The figure measures the angle from the straight-up position and counts heights up as positive.",
+   "where": "l06-figures.js arrowsWaves wave()",
+   "status": "verified",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O1",
+    "L06-O2"
+   ],
+   "citations": [
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 16.6 Uniform Circular Motion and Simple Harmonic Motion, pp. 703-704 (printed; PDF 721-722; page images checked: the projection of a point turning at constant angular velocity, eq. 16.48 x = X cos theta with theta = omega t, repeats once per revolution T, Fig. 16.18)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 13.6, eq. 13.17, p. 732 (cos theta and cos 2 theta terms)"
+    }
+   ],
+   "note": "Verified against College Physics 2e pp. 703-704 (eq. 16.48: the projection of a point turning steadily on a circle of radius X is X cos theta, repeating once per revolution); here X = 1 for the first hand and X = 0.5 with theta doubled for the second, projected on the up-down line with the angle from straight up. The test compares the heights read out at many angles with cos and 0.5 cos 2x worked in Python. The half length of the second hand is a drawing choice: the twice-per-turn wave of an engine is 1/R of the once-per-turn wave, a quarter at rod ratio 4. Since 2026-12-13 the caption says so (the length is drawn only to keep the two apart; a quarter for a rod ratio of 4)."
+  },
+  {
+   "id": "FIG-L06-C05",
+   "text": "Figure 'Parts that go round and parts that go up and down': the crankpin, crank throw (webs), big end and counterweight go round with the crankshaft; the piston and the piston pin go up and down in the cylinder; the connecting rod belongs to both groups (its big end goes round, its upper end goes up and down), drawn with a dashed outline. The main journal is on the center line.",
+   "where": "l06-figures.js roundUpDown",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-8 b, p. 3-17 (upper end of the rod to the piston pin; lower end to the crankpin)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (reciprocating and rotating masses)"
+    }
+   ],
+   "note": "Simplified shapes, not any engine's. The figure does not draw where the rod's weight is counted as one group or the other, and says so on the drawing."
+  },
+  {
+   "id": "FIG-L06-C06",
+   "text": "With 'Show the pulls' on, the pull of the parts that go round (solid arrow, along the throw) and the pull of the counterweight (dashed arrow, along the opposite direction) are equal in size and opposite at every crank angle, so they cancel.",
+   "where": "l06-figures.js roundUpDown pulls",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "physics",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(1), pp. 3-18 to 3-19 (one weight 180 degrees from the throw)"
+    }
+   ],
+   "note": "Equal arrows drawn from the crank center in opposite directions. The figure does not say how large a counterweight real engines use."
+  },
+  {
+   "id": "FIG-L06-C07",
+   "text": "With 'Heavier counterweight' on, the counterweight's pull is drawn 1.5 times the throw's pull, so 0.5 of the throw's pull is left over, pointing along the counterweight's direction; the leftover splits into an up-and-down part of size |0.5 cos(angle)| and a sideways part of size |0.5 sin(angle)|. The sideways part has nothing in the engine to cancel it.",
+   "where": "l06-figures.js roundUpDown splitParts",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "physics",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (inertia forces of the reciprocating masses; see claim L06-C06)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-36, p. 3-22"
+    }
+   ],
+   "note": "Worked from the vector sum of two arrows along one line, with the throw's pull taken as 1 and the counterweight's as 1.5; no source is quoted for the split. 1.5 is a round number chosen to make the leftover easy to see; the figure says it does not show how large real counterweights are. The test compares the three readouts at many angles with the split worked in Python."
+  },
+  {
+   "id": "FIG-L06-C08",
+   "text": "Figure 'One curve, two waves': the force of the reciprocating parts on the engine over one turn, in units of m r w^2 and positive away from the crankshaft, is drawn as the sum of a once-per-turn wave, cos(a), and a twice-per-turn wave, cos(2a)/R, where R is the rod ratio (connecting-rod length over crank radius). At TDC the two add to 1 + 1/R, at BDC the total is -(1 - 1/R), that is 1 - 1/R toward the crankshaft.",
+   "where": "l06-figures.js twoWaves",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 13.6, eq. 13.17, p. 732 (page image checked in L06-C10)"
+    }
+   ],
+   "note": "At R = 4 the readouts are 1.25, 0.75 and 0.25, the lesson's example. The slider covers 3 to 6 in steps of one half. Readouts 'at TDC', 'at BDC' and 'twice-per-turn peak' are compared in the test with 1 + 1/R, 1 - 1/R and 1/R."
+  },
+  {
+   "id": "FIG-L06-C09",
+   "text": "The dotted 'exact' curve is Heywood's equation 13.17 for the piston acceleration, cos(a) + (R^2 cos(2a) + sin^4(a)) / (R^2 - sin^2(a))^(3/2), in the same units; it differs from the two-wave total by at most 0.82 percent of m r w^2 at R = 4 (at 90 and 270 degrees) and at most 2.02 percent at R = 3.",
+   "where": "l06-figures.js twoWaves exact(), maxGap()",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 13.6, eq. 13.17, p. 732, scan 0382 (page image checked in L06-C10)"
+    }
+   ],
+   "note": "The test checks the closed form against a numeric second difference of the slider-crank piston position, worked in Python independently of the figure, and recomputes the largest gap over whole degrees for R = 3 to 6. The exact curve lies inside the thick line's width, so it is drawn as a dotted line over it, and the legend says so."
+  },
+  {
+   "id": "FIG-L06-C10",
+   "text": "The 'pieces' bars show that at TDC the twice-per-turn piece is added to the once-per-turn piece (1 + 1/R), and at BDC it is taken off (1 - 1/R); both are drawn to the same scale as the curve.",
+   "where": "l06-figures.js twoWaves drawPieces",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 13.6, eq. 13.17, p. 732"
+    }
+   ],
+   "note": "Same arithmetic as FIG-L06-C08; the bars are only a second way to show it. No numbers for any engine."
+  },
+  {
+   "id": "FIG-L06-C11",
+   "text": "Figure 'Adding the arrows': for the in-line four (throws 0, 180, 180, 0 degrees; TM's cylinder numbers 1 to 4, pairs 1 and 4, 2 and 3) the once-per-turn arrows add to zero at every crank angle, and the twice-per-turn arrows (drawn at twice the angle, a quarter as long at rod ratio 4) all point the same way and add to cos(2 x angle) in units of the once-per-turn arrow (4 x 1/4 x cos 2a). For the in-line six (throws 0, 240, 120, 120, 240, 0 degrees, pairs 1 and 6, 2 and 5, 3 and 4) both sets close into triangles and add to zero at every angle.",
+   "where": "l06-figures.js addingArrows sums()",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O2"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 c(1) and c(3), p. 3-18; Fig. 3-35, p. 3-21"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (four-cylinder in-line: primary balanced, secondary not; six: both balanced)"
+    }
+   ],
+   "note": "The sums start covered; the totals appear only after the learner presses 'Show the sums'. The test works the totals in Python at every 5 degrees and checks the readouts. No three-cylinder engine and no bank-answer case is offered by the figure. The twice-per-turn arrows are called a drawing aid on the figure (heading and hover text): 'no part of these engines turns twice as fast', the lesson's hedge (L06-C12), since some engines elsewhere carry balance shafts that do."
+  },
+  {
+   "id": "FIG-L06-C12",
+   "text": "The numbers on the cylinders in 'Adding the arrows' follow the example crankshafts of TM 9-8000 Fig. 3-35 (four: throws 1 and 4 together, 2 and 3 together; six: pairs 1 and 6, 2 and 5, 3 and 4). The figure says they are the manual's example numbering, not any engine's, and gives no firing order and no direction of rotation.",
+   "where": "l06-figures.js addingArrows ENGINES",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L06-O2"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-35, p. 3-21 (checked for L05, claim L05-C23)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 c(1) and c(3), p. 3-18"
+    }
+   ],
+   "note": "Which way a real engine turns and how its cylinders are numbered come from its manual (the end-view captions say so)."
+  },
+  {
+   "id": "FIG-L06-C13",
+   "text": "The side strip in 'Adding the arrows' draws each cylinder's up-or-down force for the chosen wave as an arrow (value written above), with mirror pairs about the middle of the engine marked by line style, and a level plank 'rocking: none'. In both engines the front half is the mirror image of the back half, so the pieces of a pair act at equal and opposite distances from the middle with equal forces and the plank stays level. The number over each cylinder is covered, like the sums, until 'Show the sums' is pressed; the arrows are always drawn.",
+   "where": "l06-figures.js addingArrows drawStrip",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "physics",
+   "objective_ids": [
+    "L06-O2"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (the term 'rocking moment'; the six-cylinder in-line is free of it)"
+    }
+   ],
+   "note": "For the four, the twice-per-turn forces do not cancel but are equal on every cylinder, so they do not rock the engine; the plank stays level for the same reason (the end pistons move together). Rocking moment about the middle: matching mirror pairs have equal forces, so the moments cancel. The figure draws no distances and no moment values."
+  },
+  {
+   "id": "FIG-L06-C14",
+   "text": "Figure 'A crankshaft twisting and springing back': a six-throw crankshaft with a damper at the front end and the flywheel at the rear; a push at one throw winds the shaft between that throw and the flywheel, the front end swings ahead of steady turning, then back past it, and settles; the flywheel end hardly moves. A push from a throw further from the flywheel winds more shaft, so the swing is larger. The motion is slowed right down; time is shown on a scale with no unit.",
+   "where": "l06-figures.js crankTwist",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "physics",
+   "objective_ids": [
+    "L06-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(3), pp. 3-19 to 3-20 (cylinders furthest from the output end twist the crankshaft most)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "Definition of Terms, entry 'Torsional Vibration'"
+    }
+   ],
+   "note": "Illustrative model, stated on the figure: the twist is exaggerated many times, only the twist is drawn (not the steady turning), and the speed and size of the movement are not any engine's. Model: f(t) = K exp(-G t) sin(2 pi t / P), scaled along the shaft by its distance from the flywheel; the test recomputes the needles' angles in Python. Round 1 (both reviewers): the slider and caption no longer give seconds. The figure's note says that in a running engine a power stroke comes every 120 degrees of crankshaft turn, many times a second: 720 / 6 = 120 degrees (L06-C32), and at any running speed (for example 600 rpm, 10 turns a second) that is 30 power strokes a second, so the swing drawn over a few slowed-down time units happens in a small fraction of a second. The live caption no longer carries the time, so it changes only when the words describing the two ends change. Label sizes raised to 13 or more units, and the wide drawing (640 units across) is used only where the box is at least 600 px wide, so its smallest label is at least 12 px; the narrow drawing (360 units) at 375 px phone width gives about 11 px or more."
+  },
+  {
+   "id": "FIG-L06-C15",
+   "text": "The twist figure's six throws are drawn at the angles of the in-line six used elsewhere in the lesson (cylinder pairs 1 and 6, 2 and 5, 3 and 4) and the push can come from the front cylinder or the rear cylinder only.",
+   "where": "l06-figures.js crankTwist ENGINES.six.base",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L06-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-35, p. 3-21 (six throws, pairs 1-6, 2-5, 3-4)"
+    }
+   ],
+   "note": "Which cylinder is 'front' follows the manual's example numbering; a real engine's numbering and rotation come from its own manual. Throw shapes are plain, not any real crankshaft's."
+  },
+  {
+   "id": "FIG-L06-C16",
+   "text": "Figure 'Inside a vibration damper': two pieces, a hub fixed on the crankshaft's front end and an outer ring, joined either by rubber (the rubber isolator, bonded between them) or by a friction clutch (surfaces pressed together by springs on adjusting screws): the two links TM 9-8000 describes. When the front end suddenly speeds up, the outer ring tends to keep its speed; the rubber is squeezed, or the clutch slips until the two turn at the same speed, and that absorbs the twisting. Drawn as simplified half sections, hatched where cut.",
+   "where": "l06-figures.js damperInside",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L06-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(3), p. 3-20 (a few variations, all two-piece; adjustable friction type, the outer section tends to continue at the same speed; rubber type)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-37, p. 3-23, PDF page 98"
+    }
+   ],
+   "note": "The sections are drawn from the idea in the manual's drawing, not to scale and not any particular damper; this is stated under the figure. Only the parts the manual labels are named. The parts list under the drawing names only the parts of the type shown (rubber type: hub, rubber isolator, outer ring, crankshaft front end, the two marks; friction type: hub, outer ring, friction clutch, adjusting screw, crankshaft front end, the two marks); the test checks it against the parts drawn, after each change of type."
+  },
+  {
+   "id": "FIG-L06-C17",
+   "text": "The damper's motion in the figure is an illustrative model, slowed down, with no unit of time, and its marks are turned much more than any real damper turns. The hub's motion is prescribed and the same for both types (D x smoothstep while speeding up, then back to zero while unwinding), so the figure shows how the link behaves, not how much the twisting is reduced. Friction type: dry friction acting on the difference in speed. While the hub and the ring turn at different speeds the clutch slips and the ring's speed changes toward the hub's at no more than a fixed rate A (a fixed friction turning force on the ring's weight); when the speeds match and the hub's rate of change of speed is within A, the two lock and turn together with whatever offset the marks have; they slip again only if the hub's speed then changes faster than A. In the run shown the clutch slips, holds, slips, holds while still moving, slips again, and ends locked with both at rest and the marks about 3.2 degrees apart. Rubber type: a sketch, said so on the figure: the ring follows the hub through the rubber as o' = (hub - o) / TAU, not worked out from its weight. The words under the drawing name the state at every moment: 'slips' only while the speeds differ, 'holds' while they are locked, 'at rest' only when neither piece is moving, 'lined up' (and 'back at rest') only when the readout beside it shows both marks lined up, within 0.05 degrees of steady turning; 'line up for a moment' only while the two marks pass each other (within 2% of the swing, with the hub still moving); once the hub has stopped and the ring is creeping back within that range, 'nearly back at rest: the outer ring is easing back into line', until 'back at rest'. Each type has its own run length: the rubber type's runs until it is back at rest, the friction type's ends shortly after the clutch locks with both at rest. Rubber type: the rubber is squeezed one way while the hub runs ahead of the ring and the other way while it falls back past it, and gives the energy back each time they come into line again; the figure's note says so and that the lesson text gives the short version.",
+   "where": "l06-figures.js damperAt",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "physics",
+   "objective_ids": [
+    "L06-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(3), p. 3-20 (the friction clutch slips at a sudden change of crankshaft speed because the outer section tends to continue at the same speed; the rubber compresses as the crankshaft speeds up and releases the energy as it unwinds)"
+    },
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 4.4 Newton's Third Law of Motion, p. 160 (printed; PDF 178; page image checked, see L06-C11)"
+    }
+   ],
+   "note": "Replaces the round 1 model (which drove the ring toward the hub's position, so its speed jumped and it slipped while the crankshaft turned steadily; technical major finding). Chain: the ring keeps its speed unless a turning force acts on it (TM: the outer section tends to continue at the same speed); a friction clutch passes at most a fixed turning force, so the ring's speed can change only at a limited rate; the force acts to bring the two speeds together, so it slips while they differ; once they are equal it holds, as long as keeping the ring with the hub needs no more than the clutch can pass; nothing pulls the marks back into line, so they end offset. Numbers: D 28, T1 1.0, T2 2.2, end of run 4.0 for the rubber type (3.2 before round 2) and 2.5 for the friction type (4.0 until the change after approval, which left Play on an unchanging drawing from 2.25), A 80 degrees per unit time squared, steps of 0.005; script (generator): slips from 0 to 0.53, holds 0.53 to 0.745, slips to 1.59, holds to 2.02, slips to 2.25, then locked at rest with the ring 3.24 degrees ahead of the hub. The rubber sketch is back at rest (both marks within 0.05 degrees of steady turning, the readout's own threshold, and moving less than 2 degrees per unit time) from 3.9 (script: ring 0.048 degrees ahead at 3.9, 0.036 at 4.0); round 2 lengthened the run from 3.2 for this, because at 3.05 to 3.2 the words said lined up while the readout showed the ring 0.6 to 0.4 degrees ahead. After approval (round 3 notes F024, F026): 'line up for a moment' needs the hub to be moving (at least MOVE, 2 degrees per unit time), so in the rubber run it shows only at 1.30; from 3.05 to 3.85 (hub stopped, ring 0.56 to 0.06 degrees ahead and moving at most 1.6 degrees per unit time) the words say 'Nearly back at rest: the outer ring is easing back into line'. The test recomputes both runs in Python at every slider step, checks the marks, the ring's speed, the state named under the drawing and in the live caption, that the ring's speed never changes by more than A x 0.005 in a step, that the friction run ends locked with the marks offset, and that words saying 'lined up' or 'back at rest' always come with readouts showing both marks lined up (including the end of the rubber run); that 'for a moment' never shows while the hub is at rest or for more than two slider steps in a row; that 'nearly back at rest' shows only with the hub stopped and the ring's readout still off the line; that each type's slider ends at its own run length; and that the friction run ends within six slider steps of locking at rest. The model does not claim that a real friction damper settles at any particular offset."
+  },
+  {
+   "id": "FIG-L06-C18",
+   "text": "The figures show no damper that is hardened, cracked, torn, loose or seized, and no inspection mark, limit, procedure or replacement interval. A damper's inspection and replacement come from the engine's own manual.",
+   "where": "l06-figures.js (nothing drawn) and figures.json FIG-L06",
+   "status": "defers-to-manual",
+   "kind": "safety",
+   "category": "engine-specific",
+   "objective_ids": [
+    "L06-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(3), p. 3-20 (see claim L06-C38)"
+    }
+   ],
+   "note": "Deliberately left out, as in the lesson. The test searches the figure code, the set and the rendered text for these words."
+  },
+  {
+   "id": "FIG-L06-C19",
+   "text": "All the figures state the model they use (forces in units of m r w^2 or relative sizes; rod ratio 4 for the twice-per-turn arrows), and none shows a force in newtons or kilonewtons, a speed in rpm, a single cylinder compared with a four, a piston heavier or lighter than the others, or an in-line three. In 'Adding the arrows' the totals (of the four or the six, at any angle) and the number over each cylinder in the side strip are covered until the learner presses 'Show the sums'; the arrows in the end views and the strip are always drawn, so their directions and rough sizes can be seen.",
+   "where": "l06-figures.js; figures.json FIG-L06",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O1",
+    "L06-O2",
+    "L06-O3"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "eq. 13.17, p. 732"
+    }
+   ],
+   "note": "Kept out so no figure gives away an assessed answer; the test checks the words and that the covered state shows no total. Round 1 (technical note): the old wording said the totals were not shown, while the side strip printed each cylinder's force; the strip's numbers are now covered too, and the wording says what stays visible."
+  }
+ ]
+}

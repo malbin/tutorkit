@@ -1,0 +1,389 @@
+{
+ "artifact_id": "FIG-L08",
+ "reviewed": false,
+ "reviewer": null,
+ "revisions": [
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-opus-5-5), figure build for L08; not yet reviewed",
+   "change": "Claims FIG-L08-C01 to FIG-L08-C16 added for the three photo figures and the eight drawn figures."
+  },
+  {
+   "date": "2026-12-13",
+   "by": "pre-review pass (claude-opus-5-5); not a validator review",
+   "change": "valves-closed: the scale's zero named as cylinder 1 at TDC on compression and the 'now' line described as the crank's position (it moves with the 20-degree toggle); two-lobes: the turning arrow described as the camshaft's, the angle's number moved inward so it does not cross the cam's outline; hydraulic-lifter: the cam lobe's label points at the lobe while filling. Claims C08, C10, C13 notes updated."
+  },
+  {
+   "date": "2026-12-14",
+   "by": "generator (claude-opus-5-5), revision after review round 1; not a validator review",
+   "change": "F001/F008: hydraulic lifter seat and hatching; F002/F010: lash caption and hover; F003: arbitrary-start statement on both charts; F004: pushrod touches the arm; F005: Cam lobe dots on the raised part; F011: photo label moved; F013: six-lobe drawing said to stay still; F014: arcs from the dead centres, dotted circle removed; F015: spring arrow under the retainer; 'Textbook cycle' label replaced; timing-circle-tm moved to the session-2 problem it serves; hydraulic figures under the new heading 'Core mechanism, continued: the hydraulic lifter'. Claims C01, C02, C04, C06, C08 to C12 updated."
+  },
+  {
+   "date": "2026-12-14",
+   "by": "generator (claude-opus-5-5), revision after review round 2; not a validator review",
+   "change": "Lash chart axis title shortened and centred on the drawing (layout finding); hydraulic lifter state words name the check valve. Claims C11 and C12 updated."
+  }
+ ],
+ "claims": [
+  {
+   "id": "FIG-L08-C01",
+   "text": "Photo figure 'Lobes on real camshafts' shows the Wikimedia Commons photo 'Cylinder head of 1KD-FTV' (author Игоревич, CC BY-SA 3.0), cropped to the two camshafts: a cylinder head seen from above with its cam cover off. Labels added: Camshaft (twice) and Cam lobe (three times), on lobes that point in different directions. The caption names the engine as the photo's description does, does not call it a diesel, and says it is not this course's engine.",
+   "where": "figures.json FIG-L08 camshafts-photo; visuals/photos/fig-l08-camshafts-photo.jpg",
+   "status": "reasoning",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O2"
+   ],
+   "citations": [
+    {
+     "source": "commons-photos",
+     "loc": "Cylinder_head_of_1KD-FTV.JPG (Commons file page: CC BY-SA 3.0, author Игоревич, own work; Commons SHA-1 8554f736954d16380f8a059424e3fe1196279de8 equals the local file's; checked 2026-12-13)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-9, pp. 2-4 to 2-7 (the camshaft carries a lobe for each valve; see claim L08-C08)"
+    }
+   ],
+   "note": "License, author and hash checked against the Commons file page with a generic client; nothing downloaded (the local copy was already in sources/files). The description says only 'Cylinder head of Toyota 1KD-FTV engine', so the caption does not say diesel; the local-only _meta.json was corrected to say so. The camshafts and lobes are named from what the photo shows (round shafts with egg-shaped lobes at intervals, the cam cover off); which lobe opens which valve, and whether the photo's upper shaft is intake or exhaust, cannot be told from the photo and is not labelled. Dots placed on the exported crop and looked at in headless Edge at 1280 and 375 px. Round 1 revision (2026-12-14): the upper 'Camshaft' label's text moved to the left of its dot, so its leader no longer runs through the upper 'Cam lobe' dot."
+  },
+  {
+   "id": "FIG-L08-C02",
+   "text": "Folded photo figure 'Valve timing, as the manual draws it' shows TM 9-8000 Fig. 2-55 'Valve Timing Diagram Showing Valve Overlap' (p. 2-36, PDF page 67, image 1), cropped from the page. Labels added: TDC and BDC. The caption gives the manual's example in words (intake 28 degrees before TDC to 71 after BDC, exhaust 78 before BDC to 45 after TDC, 73 of overlap). It is placed in the lesson's second session, in 'Worked examples, continued: which valves can be checked', beside the partly guided problem that uses TM's timing, after session 1's practice that works out these numbers.",
+   "where": "figures.json FIG-L08 timing-circle-tm; visuals/photos/fig-l08-timing-circle-tm.png",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O2"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 2-55, p. 2-36, PDF page 67, image 1 (page image checked)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-26 b-d, pp. 2-34 to 2-35 (see claims L08-C30, L08-C31)"
+    }
+   ],
+   "note": "The page was rendered from the local PDF (deleted after use) and the figure number, title and printed page read from it; the export went through tools/export_photos.py with its credit. The TDC dot is on the circle's top mark under the manual's 'TOP DEAD CENTER'; the BDC dot on the circle's bottom, where the manual's 71 and 78 degree arcs meet; the manual prints no words there, as the label's hover says. The printed numbers are small on a phone; the caption says so. Round 1 revision (2026-12-14): moved from 'where each lobe points' to the session-2 problem it serves; the test that it comes after the session-1 sections is kept."
+  },
+  {
+   "id": "FIG-L08-C03",
+   "text": "Folded photo figure 'The hydraulic lifter, as the manual draws it' shows TM 9-8000 Fig. 3-56 'Hydraulic Tappets' (p. 3-33, PDF page 108, image 1), valve open and valve closed. Labels added: Lifter body, Plunger, Check valve, on the open view. The caption says oil enters through the passages the manual numbers 1, 2 and 3 and that the manual's other labels name parts the lesson does not use.",
+   "where": "figures.json FIG-L08 hydraulic-lifter-tm; visuals/photos/fig-l08-hydraulic-lifter-tm.png",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-56, p. 3-33, PDF page 108, image 1 (page image checked; p. 3-32 is PDF page 107)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-13 h(2), pp. 3-31 to 3-32 (see claim L08-C42)"
+    }
+   ],
+   "note": "Printed page confirmed from the text layer: PDF page 107 is p. 3-32, so page 108 is p. 3-33. Dots: lifter body on the body's wall under the manual's 'LIFTER BODY', plunger on the plunger inside it, check valve on the ball under the plunger, beside the manual's 'CHECK VALVE'. The plunger's hover was reworded so that it does not quote the manual's 'push rod cup' (the plan allows that phrase only where the drawing itself prints it)."
+  },
+  {
+   "id": "FIG-L08-C04",
+   "text": "Drawn figure 'One turn of the cam, one lift of the valve': an overhead camshaft acting directly on one valve through a cup-shaped lifter. As the lobe turns onto the lifter, lifter and valve move down and the valve head leaves its seat into the combustion chamber; on the round part of the cam the valve is closed and nothing moves. The readouts give camshaft degrees and crankshaft degrees, the second always twice the first, both counted from where the slider starts, an arbitrary point, not from TDC (the note and the chart's description say so); the open period is 125.5 camshaft degrees, the DOE example's 251 crankshaft degrees.",
+   "where": "figures.json FIG-L08 cam-lift; l08-figures.js camLift, C1",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L08-O1",
+    "L08-O2"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-9, p. 2-7 (camshaft at one-half crankshaft speed; see claim L08-C01)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 6.3, p. 220, Fig. 6-12 (valve head moving down off its seat; see claim L08-C52)"
+    },
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, pp. 22-23 (251 degrees, from 28 BTDC to 43 ABDC; see claims L08-C28, L08-C29)"
+    }
+   ],
+   "note": "tools/test_fig_l08.py drives the slider through every camshaft degree from 0 to 360 and checks from the drawing's coordinates that the cam, turned to the slider's angle, reaches the lifter's top face (r0 + lift below the camshaft's centre, within 0.3 drawing units) and never cuts into it, at a point on the face; that the valve head is moved down by the lift and the spring is shorter by it; that the readouts are N and 2N degrees; and that the state words change exactly four times in a sweep. The turning direction is clockwise as drawn and the note says it is not a fact about engines. The lash gap is left out, as the caption says. Round 1 revision (2026-12-14): the lesson's count makes 360 crankshaft degrees the TDC between the exhaust and intake strokes, while this chart puts the lobe's top there; the figure now says plainly that its count starts at an arbitrary point. Change after approval (2026-12-14, round 3 note L08-F053): the note's 'Both counts start where the slider starts' now reads 'Both angles start ...', since 'count' is not a label the lesson uses; the meaning is unchanged."
+  },
+  {
+   "id": "FIG-L08-C05",
+   "text": "The lift every lobe in the set gives follows one rule: L = Lmax (1 + cos(180 d / h)) / 2 for |d| < h, else 0, where d is the camshaft angle from the lobe's top and h half the open period. It is symmetric about the top and smooth at both ends. The cams are drawn as the outline a flat-faced lifter needs for that lift (the envelope of the lifter's face positions), and each lifter's face is wider than the farthest its touching point moves from the middle.",
+   "where": "l08-figures.js lift, camOutline; figures cam-lift, rocker-lever, spring-speed, two-lobes, lash-lift, hydraulic-lifter",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L08-O1"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 6.3, p. 220, Fig. 6-12 (a valve lift curve that rises and falls smoothly; see claim L08-C52)"
+    },
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, p. 10 (the follower is forced up and down as it follows the lobe; see claim L08-C19)"
+    }
+   ],
+   "note": "An illustrative shape, not any engine's lobe: the captions say so. The touching point's distance from the face's middle is the lift's rate of change per radian, at most (Lmax / 2)(180 / h) per radian of turn; with the sizes used it is 14.3 (face half-width 34) in the cam-lift figure, 17.2 (19) in the pushrod figures, 17.2 (39) in the hydraulic lifter. The symmetric shape is the lesson's own assumption (claim L08-C50)."
+  },
+  {
+   "id": "FIG-L08-C06",
+   "text": "Drawn figure 'The rocker arm as a lever': the arm turns on the rocker shaft between its ends; the pushrod pushes the left end up and the right end pushes the valve stem down. With the lesson's made-up lengths, 30 mm on the pushrod side and 45 mm on the valve side, a lifter rise x turns the arm by asin(x / 30), the pushrod end rises x and the valve end goes down 1.5 x. The readouts give the lifter rise (0 to 8 mm in half millimetres) and the valve lift to a tenth of a millimetre.",
+   "where": "figures.json FIG-L08 rocker-lever; l08-figures.js rockerAt, pushrodTrain, rockerLever",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L08-O1"
+   ],
+   "citations": [
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 6.1, p. 230 (arc length = angle x radius; see claim L08-C06)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "Definition of Terms 'Rocker Arm' (see claims L08-C16, L08-C20)"
+    }
+   ],
+   "note": "Made-up lengths from the lesson's example (claim L08-C21); the caption says real rocker arms' lengths come from their maker. The test checks at every slider step that both ends sit on one straight line through the shaft at the readout's angle, that the valve end moves 1.5 times the pushrod end, that the pushrod's ends are on the arm and on the lifter and the arm's end on the stem's top (no gap anywhere), that the arm's end stays over the stem, and that the readouts are the slider's value and 1.5 times it rounded half up. The valve's axis is set where the arm's end passes over the middle of the stem across its travel; the arm's end slides less than 1.3 drawing units across the stem top. Round 1 revision (2026-12-14): the pushrod's drawn line now ends half its stroke width (its round end, 3.5 units) below the arm's end, so the round end touches the arm; it stopped 1.5 units short before. The test reads the drawn line's end and the stroke width."
+  },
+  {
+   "id": "FIG-L08-C07",
+   "text": "In 'The rocker arm as a lever' and the sketch of 'What the spring must do', the cam under the lifter is drawn turned so that its lobe holds the lifter at the drawn rise: the camshaft angle is worked back from the lift rule of claim C05 (scaled so that 8 mm of rise is the lobe's top), on the rising side.",
+   "where": "l08-figures.js rockerAt camAngle, C2",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L08-O1"
+   ],
+   "citations": [
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, p. 10 (the follower follows the lobe; see claim L08-C19)"
+    }
+   ],
+   "note": "The figure plan gives the lifter rise as the control and does not say how the cam is drawn; drawing the cam turned to match keeps the lifter on its lobe at every step (checked by test: the turned outline reaches the lifter's lower face within 0.3 drawing units). The slider steps in half millimetres, so 5 mm is one of seventeen equal positions and is not singled out; the plan's general list names '5 mm' as a Q45 number, but the figure's ratio (1.5) does not give that question's answer."
+  },
+  {
+   "id": "FIG-L08-C08",
+   "text": "Drawn figure 'What the spring must do, slow and fast': a sketch of the pushrod valve train with the lobe 12 camshaft degrees before its top, on the rising side, where the parts are still moving away from the cam (hollow arrows) and the spring pushes them back (a solid arrow under the retainer, pointing up into its underside, outside the coils); and two bars. The spring's force is the same at both speeds; the force needed to turn the parts back is 1 unit slow and 4 units twice as fast (the square of the speed ratio), so twice as fast it is more than the spring gives and the lifter would leave the lobe.",
+   "where": "figures.json FIG-L08 spring-speed; l08-figures.js springSpeed, F3",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "physics",
+   "objective_ids": [
+    "L08-O1"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 13.6.5, p. 737 (inertia forces dominate at higher speeds; see claim L08-C23)"
+    },
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 5.3, p. 211 (Hooke's law: a spring's force depends on how far it is squeezed; see claim L08-C25)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 13.6, eq. 13.17, p. 732 (inertia force grows with the square of speed; via claims L03-C03, L08-C07)"
+    }
+   ],
+   "note": "Bar heights 2, 1 and 4 are illustrative; only the ratio of the two 'force needed' bars (four) comes from the rule. Deviation from the plan, following the lesson: the plan places the lobe 'just past the top, falling side', but there the parts are already moving back toward the cam, which would make the arrow 'still moving away from the cam' false; the lesson says 'near the top of the lobe they are still moving away', so the lobe is drawn 12 camshaft degrees before its top, still rising. The landing at the end of the falling side is not drawn (an Explore question). The lesson's text agrees (pre-review pass): it says the spring supplies the force while the parts go over the top of the lobe and start back down, and that a weak spring lets the lifter leave the lobe near its top (claims L08-C24, L08-C26). Round 1 revision (2026-12-14): the spring's arrow now starts under the retainer and its tip meets the retainer's underside (it started at the head's top face before), and the 'Cam lobe' dot is on the raised part (30 camshaft degrees from its top, just inside the outline), as in 'The rocker arm as a lever'; the test checks both from coordinates. The illustrative margin of 2 is kept: Q46 now asks the speed that a margin of 1.8 allows, which the figure, drawn only at one and two times the speed, does not give."
+  },
+  {
+   "id": "FIG-L08-C09",
+   "text": "Drawn figure 'Valve timing on a circle': the DOE handbook's generic four-stroke diesel example on a circle of crankshaft positions, TDC at the top, turning clockwise as drawn. Intake (solid line) opens 28 degrees before TDC and closes 43 after BDC; exhaust (dashed line) opens 48 before BDC and closes 23 after TDC; each is open 251 degrees, and both are open for 51 degrees around TDC (hatched). The second state opens the intake 10 degrees earlier: intake 261 degrees, overlap 61, exhaust unchanged. Each number is counted from a dead centre, drawn as a thin arc from that dead centre to its mark (TM's own drawing does the same); the note says so.",
+   "where": "figures.json FIG-L08 timing-circle; l08-figures.js timingCircle, T4",
+   "status": "reasoning",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O2"
+   ],
+   "citations": [
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, pp. 22-23, 25 (the example's timing and 51 degrees of overlap; see claims L08-C28, L08-C29)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-26 b-d, pp. 2-34 to 2-35 (opening and closing points, duration, overlap; see claims L08-C11 to L08-C13)"
+    }
+   ],
+   "note": "The numbers are those recorded in claim L08-C28 (verified there against DOE ME-01); they were not re-read from the handbook for this figure set, so this claim is marked reasoning. The durations and overlap are arithmetic, recomputed by the test for both states, as are the angles of the arcs and marks. The caption repeats the handbook's statement that its timing marks are generic. Round 1 revision (2026-12-14): the dotted inner circle, which meant nothing, is removed; the arcs from the dead centres are added; the test checks each arc's ends."
+  },
+  {
+   "id": "FIG-L08-C10",
+   "text": "Drawn figure 'Two lobes for one cylinder': each lobe assumed symmetric, its top meets the lifter at the middle of its valve's open period, so the angle between one cylinder's lobe tops, in camshaft degrees, is half the crankshaft degrees between the middles of the exhaust and intake open periods: 90 for valves that open and close exactly at the dead centres, 100 for the DOE example, 97.5 with the intake opening 10 degrees earlier. Turning clockwise as drawn, the exhaust lobe reaches its lifter first. Below, the intake lobes of TM 9-8000's example six, firing order 1-5-3-6-2-4, 60 camshaft degrees apart, read against the turning.",
+   "where": "figures.json FIG-L08 two-lobes; l08-figures.js twoLobes, lobes, T5",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L08-O2"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-15 b, p. 2-18; Fig. 2-26, p. 2-19 (firing order 1-5-3-6-2-4; see claims L08-C03, L08-C37)"
+    },
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, pp. 22-23 (open periods; see claim L08-C36)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "Fig. 6-14, p. 223 (the open periods on a crank-angle scale; see claim L08-C34)"
+    }
+   ],
+   "note": "The symmetric-lobe assumption is the lesson's (claim L08-C50) and is in the caption. The test checks, for each of the three timings and every camshaft degree, the readouts 'lifted' and 'not lifted' against each lobe's open period, that each lifter's face rests on its own lobe's turned outline, that the angle printed is half the crank-degree distance, and that the exhaust lobe lifts first. Each lobe's width comes from its own open period in that timing (half the period in camshaft degrees each side of its top). Seen along the camshaft the two lifters line up one behind the other; they are drawn as a solid wide outline (intake) and a dashed narrower one (exhaust), as the parts list says. No TM or Heywood timing is offered (Q47). The direction-of-turning arrow in the six-cylinder panel is described as the camshaft's (its own parts-list entry), not the crankshaft's. Round 1 revision (2026-12-14): the state label 'Textbook cycle' is replaced by 'Valves at the dead centres' (no invented label); the slider's label and the note say that it turns the left drawing only and that the six-cylinder drawing stays still."
+  },
+  {
+   "id": "FIG-L08-C11",
+   "text": "Drawn figure 'What lash does to the valve's lift': the lifter's rise passed on (thin dashed line) and the valve lift (thick line) against crankshaft degrees counted from an arbitrary start. With one gap, drawn as it is measured at the valve, the valve lift is the passed-on rise less that gap, and zero where the rise is smaller: the valve opens after the lifter starts to rise, finishes closing before the lifter is back down, and lifts less. One gap only, drawn far larger than real.",
+   "where": "figures.json FIG-L08 lash-lift; l08-figures.js lashLift, F6",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O3"
+   ],
+   "citations": [
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, p. 11; p. 25 (the lash is taken up before the valve moves; the follower rises 9 crank degrees before the valve opens in the two-stroke example; see claim L08-C40)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 6.3, p. 221 (timing points for mechanical lifters add the lash; see claim L08-C41)"
+    }
+   ],
+   "note": "The test checks every crankshaft degree of both curves against V = max(0, P - gap), that the valve curve is never above the passed-on rise or below zero, and the four marked angles (234.5, the opening point, the closing point, 485.5) from the same arithmetic. No lash value, no gap control and no 'more lash' state (Q49); the caption says the lash value, where it is set and whether hot or cold come from the engine's manual. Round 1 revision (2026-12-14): the caption and the gap's hover no longer say that the valve lifts less 'by the size of the gap', which is false for a gap elsewhere in the lever and is bank item Q45(e); they say what is true in this drawing, a gap at the valve, without a rule. The axis says its count starts at an arbitrary point (the lesson's count would put the TDC between exhaust and intake at 360, not the lobe's top). Q45 was rechecked against every figure text: no figure states what a gap at the pushrod end does, or any of 7.6, 0.25, 7.36 or 1.6 (tested). Round 2 (teaching finding, layout): the axis title is now 'crankshaft degrees (arbitrary start)', centred on the 330-wide drawing at 165, size 12 as before; the test checks that its box is centred and lies at least 20 drawing units inside each edge."
+  },
+  {
+   "id": "FIG-L08-C12",
+   "text": "Drawn figure 'Inside a hydraulic lifter', after TM 9-8000's description and Fig. 3-56: a lifter cut in half in its bore, the body and the plunger both hatched as cut metal. A seat closes the plunger's top and the pushrod's round end rests in it in both states (TM's drawing shows a cup there that the pushrod seats in). Filling, on the round part of the cam: oil from the engine's passage enters through a band round the body and a hole in its side, passes into the plunger and through the hole in its floor, pushing the check valve (a ball here) off its seat, and fills the space under the plunger. Lifting, on the lobe's top: the check valve is on its seat, the oil under the plunger is trapped, and body, plunger and pushrod rise together as one solid piece.",
+   "where": "figures.json FIG-L08 hydraulic-lifter; l08-figures.js hydraulic, F7",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-13 h(2), pp. 3-31 to 3-32 (see claim L08-C42)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-56, p. 3-33, PDF page 108 (page image checked: the recessed band round the body, the check valve under the plunger's floor, the push rod cup closing the plunger's top)"
+    }
+   ],
+   "note": "Simplifications stated in the note: the check valve's retainer and the spring TM draws under the plunger are not drawn; the block is drawn on the passage's side only; whether oil keeps coming in while the lifter is raised is not drawn, so the lifting state has no flow arrows. The body's band is drawn wide enough that the passage faces it at both positions, as TM's recessed band allows. The test checks that the ball touches both edges of its hole when seated, is off its seat when filling, that body, plunger and pushrod rise by the same amount, that the plunger fits inside the body and the body stands on the cam. Nothing shows a lifter without oil, a sunk plunger or a check valve that does not seat (Q49). Round 1 revision (2026-12-14): the plunger was an open cup with the rod hanging free in it; it now has a seat closing its top, its dish a circle of the rod end's radius, and the test checks from coordinates that the rod's end and the dish share that circle and lowest point in both states, and that the plunger is hatched like the body. The cup is not named (the lesson says 'a seat'). The ball is the drawing's way of showing the check valve; TM's text calls it a check ball, which the hover credits to the text. The 'Cam lobe' dot in the lifting state is moved onto the raised part (tested). Round 2: the state words say 'the check valve (a ball here)', the page's name for the part, instead of 'the ball'."
+  },
+  {
+   "id": "FIG-L08-C13",
+   "text": "Drawn figure 'Which valves are closed? Cylinder 1 at TDC on the compression stroke': the six cylinders of TM 9-8000's example in firing order 1-5-3-6-2-4, each with the DOE example's open periods (intake 332 to 583, exhaust 132 to 383 crankshaft degrees after its own compression TDC), drawn against crankshaft degrees, 0 where cylinder 1 is at TDC on its compression stroke, from -300 to +300; a 'now' line marks the crank's position, at 0 or, with the second button, at +20. Cylinder k places after cylinder 1 is at (-120 k) mod 720. The table gives, for each valve at the 'now' line, 'open' or 'closed N degrees ago, opens in M degrees', for now and for the crank turned 20 degrees too far.",
+   "where": "figures.json FIG-L08 valves-closed; l08-figures.js valvesClosed, V8",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 2-26, p. 2-19 (firing order 1-5-3-6-2-4; see claim L08-C45)"
+    },
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, pp. 22-23, 25 (the timing; see claim L08-C28)"
+    }
+   ],
+   "note": "The test recomputes the whole table for both positions and checks that every drawn bar is that cylinder's open period, each row the one above shifted 120 degrees, 251 long, and the hatched overlap 51 long. The window is narrowed from the plan's -360 to +360 to -300 to +300 so that the on-your-own second position (one crank turn on) cannot be read off; there is no control for it and no TM timing (practices). No threshold and no 'safe' mark: the caption leaves close calls to the manual. Change after approval (2026-12-14, round 3 notes FIG-L08-F019 and L08-F053): in the 'Crank turned 20° too far' state the caption said 'every cylinder's count grows by 20', a noun nothing defines; it now says 'every cylinder's position (crank degrees after its own TDC on the compression stroke) grows by 20', the lesson's word with its meaning (L08.md worked example step 5). The key's 'now' line said 'where the crankshaft is (at 0°, cylinder 1 at TDC on its compression stroke)', which reads as false while the line is at +20; it now says '(0° is cylinder 1 at TDC on its compression stroke)', true in both states. The table and the arithmetic are unchanged."
+  },
+  {
+   "id": "FIG-L08-C14",
+   "text": "Every valve drawn in the set (in 'One turn of the cam, one lift of the valve', 'The rocker arm as a lever' and the sketch of 'What the spring must do') uses FIG-L07's valve-and-seat geometry, copied unchanged into l08-figures.js: the valve head at the bottom in the combustion chamber, widest at its cylinder-side face, the face sloping inward going up onto a seat that narrows going up to the port, so that the valve can open only downward.",
+   "where": "l08-figures.js G, VG, SEAT_DECK, THROAT, valveGeom, headGeom",
+   "status": "reasoning",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O1"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-46 and Fig. 3-49, PDF pages 102 and 104 (as cited in claim FIG-L07-C24, page images checked there)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 6.3, p. 220, Fig. 6-12 (valve opening downward; see claim L08-C52)"
+    }
+   ],
+   "note": "The orientation was checked against the sources in FIG-L07-C24, not again here. tools/test_fig_l08.py checks that the copied code is the same as l07-figures.js's (comments and spacing aside), that L07's functions, loaded beside L08's, give identical shapes for seven sets of inputs and both seat kinds, and that the valve heads and head metal drawn in two figures are those shapes at the lift shown."
+  },
+  {
+   "id": "FIG-L08-C15",
+   "text": "Every label in the drawn figures is a glossary term or plain words the figure plan allows. Glossary terms: block, cam lobe, camshaft, check valve, closing point, combustion chamber, cylinder head, duration, firing order, lifter, lifter body, opening point, plunger, pushrod, rocker arm, rocker shaft, TDC, BDC, valve lash, valve lift, valve overlap, valve seat, valve spring, valve spring retainer, valve guide. Plain words: valve, round part of the cam, maximum valve lift, pushrod side, valve side, still moving away from the cam, spring pushes them back, force the spring gives, force needed to turn the parts back, lifter starts to rise, lifter back down, oil from the engine's lubrication system, trapped oil, now.",
+   "where": "l08-figures.js VP table and labels; figures.json FIG-L08",
+   "status": "reasoning",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O1",
+    "L08-O2",
+    "L08-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Definition of Terms and the paragraphs cited in claims L08-C01 to L08-C47; the glossary lists each term with its source"
+    }
+   ],
+   "note": "Checked by comparing the labels with glossary.json ('Lifter' matches 'Lifter (valve tappet)', 'TDC' and 'BDC' the dead-center entries, 'Block' 'Cylinder block'). 'Round part of the cam' is the plan's required wording in place of 'base circle' (claim L08-C05). None of the plan's never-write words appears in the code, the set or the rendered page (tested)."
+  },
+  {
+   "id": "FIG-L08-C16",
+   "text": "The figures give no lash value, clearance, spring data, cam lift, engine speed or valve timing of any real engine, and no procedure: which valves to check at which crank position, how close to an opening or closing is too close, and whether lash is set hot or cold come from the engine's own manual. The only numbers are the DOE handbook's generic example, TM 9-8000's example firing order and drawing, and the lesson's made-up rocker lengths.",
+   "where": "figures.json FIG-L08 all figures; l08-figures.js",
+   "status": "defers-to-manual",
+   "kind": "safety",
+   "category": "engine-specific",
+   "objective_ids": [
+    "L08-O2",
+    "L08-O3"
+   ],
+   "citations": [
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, p. 22 (the timing marks given are generic and vary from engine to engine; see claim L08-C14)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-26 a, p. 2-34; Definition of Terms 'Valve Timing' (valve timing relates to the piston's position and each engine has its own; see claim L08-C14)"
+    }
+   ],
+   "note": "Deliberately left out, as in the lesson (claim L08-C27). The test searches the figure code, the set and the rendered text for real-speed time units and for lengths other than the made-up 30 mm, 45 mm and the 0 to 8 mm slider."
+  }
+ ]
+}

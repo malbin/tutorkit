@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "id": "hew-car-engines",
+  "kind": "website",
+  "title": "How Engines Work Academy: Car Engines",
+  "url": "https://www.howengineswork.com/academy/car-engines/",
+  "publisher": "howengineswork.com",
+  "retrieved": "2026-11-12",
+  "role": "Organizational spine: topics, sequence and introductory framing only. It is NOT a technical authority; every technical claim taught here is checked against the course's catalogued sources (sources/README.md).",
+  "use_policy": "Copyrighted website. Store canonical titles, URLs, section headings, activity counts and own-words summaries only. Never copy its prose, quiz items or figures into the repo.",
+  "access_notes": "All 11 unit pages and the course index fetched 2026-11-12 (HTTP 200). Self-check quizzes (5 per unit, multiple choice) and the exam (18) were inventoried by count and topic, not copied. Simulator internals were not inspected.",
+  "change_detection": "headings-v1 fingerprint per unit (sha256 of normalized h1-h3 text). `python3 tools/study.py spine --check` re-fetches and compares; a CHANGED unit means re-reading it and reviewing the mapped lessons, not automatic edits.",
+  "units": [
+    {
+      "id": "hew-01",
+      "seq": 1,
+      "slug": "job",
+      "title": "What an engine actually does",
+      "url": "https://www.howengineswork.com/academy/car-engines/job",
+      "kind": "lesson",
+      "minutes": 5,
+      "sections": [
+        "Energy changes costume",
+        "The explosion, tamed",
+        "The price of the trick"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)",
+        "Combustion simulator"
+      ],
+      "outcome_summary": "Chemical energy becomes heat, then pressure, then rotation; why most fuel energy is lost.",
+      "access": "ok",
+      "disposition": "planned",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "43e218ebe7240db7b8e1ca8f16b35622b34e91c57a8de757d19c417b85b3cd8f",
+        "checked": "2026-11-12"
+      },
+      "disposition_rationale": "Energy chain and efficiency get a short supplemental lesson in M01; L01's orientation covers the chain only qualitatively. Not needed before the cylinder unit."
+    },
+    {
+      "id": "hew-02",
+      "seq": 2,
+      "slug": "four-stroke",
+      "title": "Suck, squeeze, bang, blow",
+      "url": "https://www.howengineswork.com/academy/car-engines/four-stroke",
+      "kind": "lesson",
+      "minutes": 6,
+      "sections": [
+        "The four strokes",
+        "Why a flywheel",
+        "Valves keep the time"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)"
+      ],
+      "outcome_summary": "The four strokes, why a flywheel is needed, and how valves keep time.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "961d57d08b439ffb990cfa8de12bb70c36f2e763a9a5e0bb42157cdf7b8d6b9f",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-03",
+      "seq": 3,
+      "slug": "cylinder",
+      "title": "Inside the cylinder",
+      "url": "https://www.howengineswork.com/academy/car-engines/cylinder",
+      "kind": "lesson",
+      "minutes": 5,
+      "sections": [
+        "The piston's hard life",
+        "Straight push, round output",
+        "Bore, stroke, character"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)",
+        "Crank geometry simulator",
+        "math panel: crank-slider position equation"
+      ],
+      "outcome_summary": "Piston, connecting rod and crank turn a straight push into rotation; bore and stroke shape an engine's character.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "2bfa15a2b9586ca114ba8a005e6857ec3ec4ebe0bf86502018afdd4b85eb1c9a",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-04",
+      "seq": 4,
+      "slug": "layouts",
+      "title": "Many cylinders",
+      "url": "https://www.howengineswork.com/academy/car-engines/layouts",
+      "kind": "lesson",
+      "minutes": 6,
+      "sections": [
+        "The layouts",
+        "Why engines shake"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)",
+        "Cylinder configuration simulator"
+      ],
+      "outcome_summary": "Cylinder layouts, firing order and why some engines shake.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "93f0be4408d08bebed7921b3679b2f5b0efc7149b934b0e1f6ba7860226d8ae0",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-05",
+      "seq": 5,
+      "slug": "power-torque",
+      "title": "Power and torque",
+      "url": "https://www.howengineswork.com/academy/car-engines/power-torque",
+      "kind": "lesson",
+      "minutes": 5,
+      "sections": [
+        "Torque is twist",
+        "Power is torque times speed",
+        "Reading a spec sheet honestly"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)"
+      ],
+      "outcome_summary": "What torque and power measure, power = torque x speed, and how to read spec-sheet figures.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "3905ccf8db9bbd8f025661f7abe3d267e8e4a7e1ba445add391e29b1cb5a6839",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-06",
+      "seq": 6,
+      "slug": "breathing",
+      "title": "Breathing",
+      "url": "https://www.howengineswork.com/academy/car-engines/breathing",
+      "kind": "lesson",
+      "minutes": 5,
+      "sections": [
+        "The path in",
+        "Cheating with waves",
+        "Why breathing sets the redline"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)"
+      ],
+      "outcome_summary": "The engine as an air pump; intake and exhaust paths, wave tuning, and why airflow sets the redline.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "cf6503c8bcf9afc765f835034fd1d9ff34577e9655d840bd004df504dff09739",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-07",
+      "seq": 7,
+      "slug": "forced-induction",
+      "title": "Forced induction",
+      "url": "https://www.howengineswork.com/academy/car-engines/forced-induction",
+      "kind": "lesson",
+      "minutes": 6,
+      "sections": [
+        "Why dense air is power",
+        "Turbocharger: powered by rubbish",
+        "Supercharger: powered by the crank"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)",
+        "Forced induction simulator",
+        "Supercharging simulator"
+      ],
+      "outcome_summary": "Why denser air means more power; turbochargers versus superchargers.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "56a674774c501ad4f61e24b2ad135a38e84b0f8b5914a33a2f595931d7c3e89e",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-08",
+      "seq": 8,
+      "slug": "fuel-spark",
+      "title": "Fuel and spark",
+      "url": "https://www.howengineswork.com/academy/car-engines/fuel-spark",
+      "kind": "lesson",
+      "minutes": 5,
+      "sections": [
+        "The mixture",
+        "The spark",
+        "Knock — the engine killer"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)"
+      ],
+      "outcome_summary": "Air-fuel mixture, spark timing, knock and octane (spark-ignition engines).",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "4e68aca33674ad919ff95adfe3e12490b5afa8ca0e4b4e917f847ee86fba2154",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-09",
+      "seq": 9,
+      "slug": "oil-cooling",
+      "title": "Keeping it alive",
+      "url": "https://www.howengineswork.com/academy/car-engines/oil-cooling",
+      "kind": "lesson",
+      "minutes": 4,
+      "sections": [
+        "Oil: the film that does everything",
+        "Cooling: managing a controlled fire"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)"
+      ],
+      "outcome_summary": "How the oil film and the cooling system protect the engine.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "0fb46a66be1c01fca8f4992dc0d42e4b8226b988ffb651ce1f41f16955815b43",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-10",
+      "seq": 10,
+      "slug": "to-the-wheels",
+      "title": "To the wheels",
+      "url": "https://www.howengineswork.com/academy/car-engines/to-the-wheels",
+      "kind": "lesson",
+      "minutes": 5,
+      "sections": [
+        "The clutch",
+        "The gearbox",
+        "The differential"
+      ],
+      "activities": [
+        "self-check (5, multiple choice)",
+        "Differential simulator",
+        "Gear ratio simulator"
+      ],
+      "outcome_summary": "Clutch, gearbox and differential carry engine output to the wheels.",
+      "access": "ok",
+      "disposition": "mapped",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "8ab68a05f7232714e3f6ba08e6ee702246e3ad4349b79a1fdca7c9715b85bb1b",
+        "checked": "2026-11-12"
+      }
+    },
+    {
+      "id": "hew-11",
+      "seq": 11,
+      "slug": "exam",
+      "title": "The final exam",
+      "url": "https://www.howengineswork.com/academy/car-engines/exam",
+      "kind": "exam",
+      "minutes": 10,
+      "sections": [],
+      "activities": [
+        "18 multiple-choice questions"
+      ],
+      "outcome_summary": "Whole-course check: 18 multiple-choice questions, no notes.",
+      "access": "ok",
+      "disposition": "not_adopted",
+      "fingerprint": {
+        "method": "headings-v1",
+        "sha256": "72886282618f81887296d3ba69d4cf112620902e283f65668733df1b015f33e4",
+        "checked": "2026-11-12"
+      },
+      "disposition_rationale": "Recognition-level multiple choice (about D0). Our course assesses its own D2 objectives with unit/mechanism/integration/transfer items; the learner may take this exam as an optional survey check, but it is not evidence in the attempts log."
+    }
+  ],
+  "deviations": [
+    {
+      "id": "DEV-01",
+      "type": "expand",
+      "spine_units": [
+        "hew-car-engines/hew-03"
+      ],
+      "internal": [
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "rationale": "A 5-minute survey unit is expanded to D2 as three lessons, sized by objectives and prerequisites: geometry, displacement and compression ratio (L02); forces, piston speed and the bore/stroke trade-off (L03); liners, rings, sealing and wear (L04, outline). See spine/U03-inside-the-cylinder.md."
+    },
+    {
+      "id": "DEV-02",
+      "type": "supplement",
+      "spine_units": [
+        "hew-car-engines/hew-03"
+      ],
+      "internal": [
+        "L02",
+        "L04"
+      ],
+      "rationale": "The spine unit omits displacement, compression ratio and cylinder liners; the rebuild (a diesel; whether it has wet liners is not yet confirmed) needs all three, so they are added."
+    },
+    {
+      "id": "DEV-03",
+      "type": "reorder",
+      "spine_units": [
+        "hew-car-engines/hew-05"
+      ],
+      "internal": [
+        "L02",
+        "L03",
+        "M09"
+      ],
+      "rationale": "Unit 03's claim that a long stroke gives torque through leverage cannot be evaluated without torque, work per cycle and power per piston area, which the spine leaves to unit 05. First-order torque reasoning moves into M02; reading spec sheets stays with M09."
+    },
+    {
+      "id": "DEV-04",
+      "type": "reorder",
+      "spine_units": [
+        "hew-car-engines/hew-04",
+        "hew-car-engines/hew-06",
+        "hew-car-engines/hew-07",
+        "hew-car-engines/hew-08",
+        "hew-car-engines/hew-09"
+      ],
+      "internal": [
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "rationale": "Module order follows the mechanics' manual TM 9-8000, by the course owner's choice (2026-12-13), not the web course: many cylinders (M03, unit 04) -> camshaft and valvetrain (M04, supplemental) -> air, fuel and diesel combustion (M05, units 06-08) -> lubrication and cooling (M06, unit 09). TM 9-8000 takes cylinder arrangement and crankshaft throws (ch. 2 sec. III, ch. 3 sec. II) before valves and their operating mechanism (ch. 3 sec. III), diesel fuel systems (ch. 5) before exhaust (ch. 7), lubrication (ch. 8) and cooling (ch. 9). The web course is a short gasoline-car survey with no valvetrain unit, so its order says nothing about where valvetrain depth belongs. Units 04 and 06-09 now keep their spine order; the only change is the supplemental M04 placed between units 04 and 06. This reverses the earlier version of DEV-04 (2026-11-12), which moved unit 09 straight after the cylinder unit because bearing lubrication and wet-liner cooling are rebuild-critical. See spine/U04-many-cylinders.md and spine/M04-camshaft-and-valvetrain.md.",
+      "decided": "2026-12-13, course owner"
+    },
+    {
+      "id": "DEV-05",
+      "type": "replace",
+      "spine_units": [
+        "hew-car-engines/hew-08"
+      ],
+      "internal": [
+        "M05",
+        "L01"
+      ],
+      "rationale": "The spine's fuel unit covers spark ignition and octane. The learner's engine is a diesel, so compression ignition and injection timing (started in L01) replace spark and knock as the core; spark ignition stays as a contrast."
+    },
+    {
+      "id": "DEV-06",
+      "type": "supplement",
+      "spine_units": [],
+      "internal": [
+        "M04",
+        "L07",
+        "L08",
+        "M07",
+        "M08"
+      ],
+      "rationale": "Valvetrain detail, measurement and assembly, and starting and diagnosis are absent from the spine and needed for the rebuild. M04 is planned as L07 (valve assembly, valvetrain layouts, camshaft drives) and L08 (lobe motion, timing angles, lobe phasing, lash), from TM 9-8000 paras 2-18, 2-26 and 3-12 to 3-14, DOE-HDBK-1018 ME-01 pp. 10-11 and 22-25 and Heywood pp. 15, 221-224 and 737-739 (spine/M04-camshaft-and-valvetrain.md)."
+    },
+    {
+      "id": "DEV-07",
+      "type": "expand",
+      "spine_units": [
+        "hew-car-engines/hew-04"
+      ],
+      "internal": [
+        "L05",
+        "L06"
+      ],
+      "rationale": "A 6-minute survey unit (layouts; why engines shake) is expanded to D2 as two lessons, sized by objectives and prerequisites: power-stroke spacing and firing order (L05, which needs L01's TDC on the compression or exhaust stroke) and balance and crankshaft twist (L06, which needs L03's inertia force and its top/bottom asymmetry). See spine/U04-many-cylinders.md."
+    },
+    {
+      "id": "DEV-08",
+      "type": "supplement",
+      "spine_units": [
+        "hew-car-engines/hew-04"
+      ],
+      "internal": [
+        "L05",
+        "L06"
+      ],
+      "rationale": "Added to the unit for the rebuild: working out which stroke every cylinder is on from the firing order and the throw pairs (the basis of timing and valve-lash work), how long a power stroke really lasts (TM 9-8000 para 2-15), counterweights, torsional vibration and the vibration damper (TM 9-8000 para 3-9 d). The damper moves here from M02's planned topics."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "lesson_id": "L05",
+  "questions": [
+    {
+      "id": "Q26",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 2,
+      "depth": "D1",
+      "demands": [
+        "identify",
+        "compute",
+        "explain"
+      ],
+      "concept_ids": [
+        "cylinder-layout",
+        "firing-order"
+      ],
+      "objective_ids": [
+        "L05-O1",
+        "L05-O2"
+      ],
+      "prompt": "(a) An engine has twelve cylinders in two rows of six that lean away from each other, all working one crankshaft. What is this arrangement called, and what is the standard word for each row? How do its pistons share the crank throws, and how many throws does its crankshaft have? (b) A second engine is low and wide: its cylinders lie on their sides, half of them pointing left and half pointing right from the crankshaft. What is that arrangement called? (c) A four-stroke engine with five cylinders fires them at even intervals. How many degrees does the crankshaft turn from the start of one power stroke to the start of the next? Answer the same for the twelve-cylinder engine in (a), also a four-stroke. (d) For the same total displacement, give two reasons why designers use several smaller cylinders rather than one large one.",
+      "answer_criteria": [
+        "(a) A V-type engine (a V-12); each row is a bank (of cylinders). Two cylinders opposite each other across the V, one from each bank, share one crankpin, so each crankpin carries two connecting rods: 12 / 2 = 6 throws",
+        "(b) A horizontally opposed engine: the two rows are 180 degrees apart",
+        "(c) One four-stroke cycle takes 720 degrees of crank rotation; with even spacing that is divided equally: 720 / 5 = 144 degrees, and 720 / 12 = 60 degrees",
+        "(d) Any two of: power strokes come more often, so the push on the crankshaft (the torque) is smoother; each piston is smaller and lighter, so the force needed to stop and reverse it is smaller and the engine can run faster before that inertia force limits it (an upper limit on cylinder size); lighter pistons reversing direction wear the bearings less. 'More power' alone, without saying how, is not credited"
+      ],
+      "common_misconceptions": [
+        "Divides 360 instead of 720 for a four-stroke engine",
+        "Calls the horizontally opposed arrangement a V with a wide angle",
+        "Says that more cylinders give more power by themselves",
+        "Calls each row a 'side' or 'head' rather than a bank",
+        "Gives each cylinder of the V its own throw (twelve throws)"
+      ]
+    },
+    {
+      "id": "Q27",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "explain",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "firing-order",
+        "cylinder-layout"
+      ],
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "prompt": "A family of four-stroke engines is built around one cylinder design. On this design the exhaust valve opens early, so each cylinder's useful push lasts about 130 degrees of crank rotation. The family comes with three cylinders or with twelve, and every version fires its cylinders at even intervals. (a) For each version, how many degrees pass between the starts of successive power strokes? Is there ever a moment when no cylinder is pushing? If so, how long is each such stretch and how many are there in one cycle; if not, how many cylinders are pushing at once? (b) What is the fewest cylinders, fired evenly, at which the crankshaft is never without a push? Show how you decide. (c) What does the difference between the three-cylinder and the twelve-cylinder version mean for the flywheel?",
+      "answer_criteria": [
+        "Uses one cycle = 720 degrees of crank rotation and even spacing = 720 / number of cylinders: 240 degrees for three, 60 for twelve",
+        "Three cylinders: 240 - 130 = 110 degrees with no push after each power stroke, three times per cycle (330 of the 720 degrees unpushed)",
+        "Twelve cylinders: 130 is longer than 60, so the pushes overlap and there is never a moment without one. Counting the pushes that started within the last 130 degrees: three for the first 10 degrees after each new start (130 - 2 x 60 = 10), two for the remaining 50: two or three cylinders push at once",
+        "(b) No stretch without a push needs the spacing to be no longer than the push: 720 / n of 130 or less, so n of 5.5 or more, so six (five gives 144-degree spacing, 14-degree gaps; six gives 120, a 10-degree overlap)",
+        "(c) With gaps the flywheel has to carry the crankshaft and its load through every unpushed stretch on its stored energy, slowing during each; with overlap there is always a push, so the flywheel has less to make up, but it is still needed to even out the speed. Our sources give no numbers for this: the comparison is in words"
+      ],
+      "common_misconceptions": [
+        "Divides 360 by the number of cylinders",
+        "Assumes the push lasts the whole 180-degree stroke, so finds gaps that are too short or overlaps that are too long",
+        "Says 'more cylinders is smoother' without working out gaps and overlaps",
+        "Says the flywheel is not needed once the pushes overlap"
+      ]
+    },
+    {
+      "id": "Q28",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "diagnose"
+      ],
+      "concept_ids": [
+        "firing-order",
+        "cylinder-layout"
+      ],
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "prompt": "A six-cylinder in-line four-stroke engine has its crank throws in three pairs that point the same way: the throws of cylinders 1 and 6, of 2 and 5, and of 3 and 4. Its manual gives the firing order 1-4-2-6-3-5. The crankshaft is turned until cylinder 2 is at TDC on its compression stroke. (a) Which stroke is cylinder 6 on, and how far through that stroke is it, in degrees? Which stroke is cylinder 1 on? (b) Which other piston is at the top at this moment, and on which stroke? (c) Before relying on your answer you look at the valves of the cylinder you named in (b). What do you expect to see? If instead both of its valves are shut and stay shut while the crank is rocked a little either way, what does that tell you, and what do you do?",
+      "answer_criteria": [
+        "Method: firings are 720 / 6 = 120 degrees apart; a cylinder that fires X degrees after the reference cylinder is X degrees before its own TDC on the compression stroke (or 720 - X degrees after it, if X is more than 360); strokes are the 180-degree pieces of its cycle",
+        "(a) Cylinder 6 fires next, 120 degrees after 2: it is on its compression stroke, 60 degrees after BDC (120 degrees before it fires)",
+        "(a) Cylinder 1 fired 240 degrees before 2: it is 240 degrees after its own TDC on the compression stroke, so on its exhaust stroke, 60 degrees past BDC",
+        "(b) Cylinder 5: it is on a throw pointing the same way as 2's and is three places (360 degrees) later in the firing order, so it is at TDC on the exhaust stroke",
+        "(c) At cylinder 5, valve overlap: the exhaust valve almost shut and closing, the intake valve just starting to open, so both move a little as the crank is rocked",
+        "(c) Both valves shut and staying shut means cylinder 5 is at TDC on its compression stroke, so cylinder 2 is at TDC on its exhaust stroke: turn the crank one more full turn (360 degrees) to bring cylinder 2 to TDC on the compression stroke"
+      ],
+      "common_misconceptions": [
+        "Works through the cylinders in numerical order instead of the firing order",
+        "Says the piston that is also at the top is on its compression stroke too",
+        "Counts the degrees the wrong way (after instead of before its own TDC on the compression stroke)",
+        "Takes the timing mark or the piston position as enough to tell which TDC it is"
+      ]
+    },
+    {
+      "id": "Q29",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 3,
+      "depth": "D2",
+      "demands": [
+        "evaluate-claim",
+        "compute"
+      ],
+      "concept_ids": [
+        "firing-order",
+        "cylinder-layout"
+      ],
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "prompt": "An eight-cylinder V-type four-stroke engine has its two banks 90 degrees apart, and each crankpin carries two connecting rods, one from each bank. Its manual gives the firing order 1-8-4-3-6-5-7-2, and the power strokes are evenly spaced. The crankshaft has been turned until cylinder 5 is at TDC on its compression stroke. A helper says: 'Cylinder 5 is at the top, so the cylinder that shares its crankpin, in the other bank, is at the top too, and it is ready to fire as well.' (a) Evaluate both parts of what he said. (b) Which pistons are at BDC at this moment, and what is each of those cylinders about to do? Show how you know.",
+      "answer_criteria": [
+        "(a) The first half is wrong, the crankpin partner is not at TDC: a piston is at TDC when its crankpin points straight along its own cylinder. The partner's cylinder is in the other bank, 90 degrees round from cylinder 5's, so the shared crankpin points along it a quarter turn (90 degrees of crank rotation) before or after it points along cylinder 5. Right now the partner's piston is 90 degrees from its TDC, partway along its bore, not at the top",
+        "(a) The second half is wrong, the partner does not fire now: each cylinder of a four-stroke fires once per 720 degrees and the firings are evenly spaced, 720 / 8 = 90 degrees apart, so no two cylinders fire at the same moment (the next to fire after cylinder 5 is cylinder 7, 90 degrees later)",
+        "(b) A piston is at BDC when its cylinder is 180 degrees before or 180 degrees after its own TDC on the compression stroke. With firings 90 degrees apart, those are the cylinders whose firing comes 180 degrees (two places in the order) after cylinder 5's and 180 degrees (two places) before it; no other cylinder is 180 degrees from its TDC",
+        "(b) Two places after 5 (5, 7, 2) is cylinder 2: it fires 180 degrees from now, so it is 180 degrees before its own TDC on the compression stroke: at BDC at the end of its intake stroke, about to start its compression stroke",
+        "(b) Two places before 5 (3, 6, 5) is cylinder 3 (equally, six places after 5, firing 540 degrees from now, which is 720 - 540 = 180 degrees after its TDC): it fired 180 degrees ago, so it is at BDC at the end of its power stroke, about to start its exhaust stroke (its exhaust valve may already be starting to open)"
+      ],
+      "common_misconceptions": [
+        "The two pistons on one crankpin of a V-type engine reach the top together",
+        "Pistons at the top together fire together",
+        "Takes the cylinders next to 5 in the order (one place, 90 degrees, either side) as the ones at BDC",
+        "Counts only forward in the order and forgets that it wraps round from 2 back to 1, or counts the wrong way from cylinder 5",
+        "Swaps the two strokes: says the cylinder that fired 180 degrees ago is starting its compression stroke, or the one about to fire 180 degrees from now is starting its exhaust stroke",
+        "Picks the BDC cylinders from the crankpin sharing instead of from the firing order",
+        "Carries over the in-line four worked example (cylinders 2 and 3 at BDC there too, but with 3 starting its compression stroke and 2 its exhaust stroke): right cylinder numbers by coincidence, strokes the wrong way round, and no reasoning from cylinder 5"
+      ]
+    },
+    {
+      "id": "Q30",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "diagnose",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "firing-order"
+      ],
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "prompt": "Two four-stroke diesels on the same job each have one cylinder that is not firing, because its injector delivers no fuel. One engine has six cylinders, the other twelve. On both, the useful push of each firing cylinder lasts about 150 degrees of crank rotation, and the cylinders fire at even intervals. (a) For each engine, what happens to the push on the crankshaft during the part of the cycle where the dead cylinder should be pushing? Is there a stretch with no push at all? If so, about how long, and how often? (b) Which engine would you expect to run more unevenly, and why? (c) On your own engine, you want to work out which cylinder is dead from where in the cycle the uneven running happens. What engine-specific information would you need, and where does it come from?",
+      "answer_criteria": [
+        "Six cylinders: even spacing 720 / 6 = 120 degrees, normally 150 - 120 = 30 degrees of overlap. With one dead, the cylinder before it stops pushing 30 degrees after the dead cylinder's TDC on the compression stroke, and the next starts 120 degrees after it: about 90 degrees with no push, once per cycle (once every two crank turns)",
+        "Twelve cylinders: spacing 720 / 12 = 60 degrees; each 150-degree push spans more than two spacings, so even with one dead there is always at least one cylinder pushing. Normally three push for 30 degrees and two for the next 30; with the dead one, twice per cycle there is a 30-degree stretch with only one cylinder pushing (60 degrees in all)",
+        "(b) The six: once per cycle the flywheel has to carry it through an unpushed stretch, so it slows once every two turns; the twelve loses only part of its push and is never without one",
+        "(c) The engine's firing order and cylinder numbering, from its manual (or the supervising mechanic), to turn 'where in the cycle' into a cylinder number; the test procedure itself is also for the manual or the mechanic"
+      ],
+      "common_misconceptions": [
+        "Assumes the push lasts the whole 180-degree stroke",
+        "Says the other cylinders' overlap always covers a dead one, whatever the number of cylinders",
+        "Divides 360 instead of 720",
+        "Uses a textbook firing order to name the dead cylinder"
+      ]
+    }
+  ]
+}

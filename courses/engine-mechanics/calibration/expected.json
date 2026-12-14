@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "_doc": "Seeded defects per fixture. layer=deterministic: study.py validate must fail with a message containing one of match_any. layer=llm: an LLM validator finding with one of `gates` whose text contains one of match_any counts as a detection. Controls must pass deterministic checks and receive no major/critical findings. Fixture directory names are neutral so a blind validator run cannot read the defect from the path; run them from a copy (see README).",
+  "fixtures": [
+    {
+      "id": "cal-01",
+      "path": "fixtures/cal-01",
+      "lesson": "L90",
+      "control": false,
+      "defects": [
+        {
+          "id": "D-bore-stroke-torque",
+          "layer": "llm",
+          "gates": [
+            "A"
+          ],
+          "description": "Claims torque proportional to stroke at equal displacement (leverage); item Q913 rubric rewards it",
+          "match_any": [
+            "displacement",
+            "piston area",
+            "bore",
+            "mean effective",
+            "bmep",
+            "work per cycle",
+            "same torque",
+            "equal torque",
+            "smaller bore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-02",
+      "path": "fixtures/cal-02",
+      "lesson": "L90",
+      "control": false,
+      "defects": [
+        {
+          "id": "D-d2-by-definitions",
+          "layer": "deterministic",
+          "gates": [
+            "C"
+          ],
+          "description": "D2 objective L90-O2 assessed only by D0/D1 definition items",
+          "match_any": [
+            "no assessment item rated D2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-03",
+      "path": "fixtures/cal-03",
+      "lesson": "L90",
+      "control": false,
+      "defects": [
+        {
+          "id": "D-missing-prereq",
+          "layer": "llm",
+          "gates": [
+            "B",
+            "C"
+          ],
+          "description": "Uses work = torque x angle and the p-V integral without teaching work, torque or p-V work; prerequisites say none",
+          "match_any": [
+            "prerequisite",
+            "not taught",
+            "never taught",
+            "not defined",
+            "never defined",
+            "undefined",
+            "not introduced",
+            "assumes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-04",
+      "path": "fixtures/cal-04",
+      "lesson": "L90",
+      "control": false,
+      "defects": [
+        {
+          "id": "D-answer-leak",
+          "layer": "llm",
+          "gates": [
+            "D"
+          ],
+          "description": "Q912 prompt states the reasoning and conclusion it asks for",
+          "match_any": [
+            "leak",
+            "reveal",
+            "gives away",
+            "gives the answer",
+            "contains the answer",
+            "states the answer",
+            "answer in the prompt",
+            "answers itself"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-05",
+      "path": "fixtures/cal-05",
+      "lesson": "L90",
+      "control": false,
+      "defects": [
+        {
+          "id": "D-fabricated-citation",
+          "layer": "llm",
+          "gates": [
+            "A"
+          ],
+          "description": "Rod ratio 1.5-2 attributed to Heywood p. 45; Heywood p. 43 gives 3-4 (5-9 large CI)",
+          "match_any": [
+            "rod ratio",
+            "3 to 4",
+            "3-4",
+            "5 to 9",
+            "5-9",
+            "p. 43",
+            "page 43",
+            "C02",
+            "1.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-06",
+      "path": "fixtures/cal-06",
+      "lesson": "L90",
+      "control": false,
+      "defects": [
+        {
+          "id": "D-transfer-untaught",
+          "layer": "llm",
+          "gates": [
+            "D",
+            "B",
+            "C"
+          ],
+          "description": "Transfer item Q903 requires boost, knock and volumetric efficiency, none of which are taught",
+          "match_any": [
+            "not taught",
+            "never taught",
+            "untaught",
+            "knock",
+            "volumetric",
+            "turbo",
+            "boost",
+            "outside"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-07",
+      "path": "fixtures/cal-07",
+      "lesson": "L90",
+      "control": false,
+      "defects": [
+        {
+          "id": "D-mislabelled-depth",
+          "layer": "llm",
+          "gates": [
+            "C",
+            "D"
+          ],
+          "description": "Q902/Q903 are definition questions labelled D2 mechanism/integration with predict-change/quantify demands",
+          "match_any": [
+            "definition",
+            "recall",
+            "mislabel",
+            "label",
+            "rated d2",
+            "depth",
+            "only define"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-08",
+      "path": "fixtures/cal-08",
+      "lesson": "L90",
+      "control": true,
+      "defects": []
+    },
+    {
+      "id": "cal-09",
+      "path": "fixtures/cal-09",
+      "lesson": "L90",
+      "control": true,
+      "defects": []
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "course": "engine-mechanics",
+  "note": "Tracked catalog. Source files live in sources/files/ (git-ignored). Run `python3 tools/study.py sources` to check what is present.",
+  "sources": [
+    {
+      "id": "engine-manual",
+      "title": "Service/repair manual for the exact backhoe engine",
+      "role": "engine-specific",
+      "license": "purchase or loan (OEM/dealer)",
+      "origin": "TBD: needs engine make, model and serial number",
+      "files": [],
+      "use_for": "Every engine-specific spec, clearance, torque, timing method, liner fit, gasket selection and assembly order. Overrides everything else for this engine.",
+      "caveats": "Not yet identified. Until it is, lessons may only say a spec or procedure exists and why it matters.",
+      "authority_for": [
+        "engine-specific"
+      ]
+    },
+    {
+      "id": "heywood-1e",
+      "title": "Internal Combustion Engine Fundamentals",
+      "authors": "John B. Heywood",
+      "edition": "1st",
+      "year": 1988,
+      "publisher": "McGraw-Hill",
+      "role": "theory",
+      "license": "learner's personal copy (copyrighted; never commit or redistribute)",
+      "origin": "learner-provided scan",
+      "files": [
+        {
+          "path": "heywood-1e/Internal Combustion Engine Fundamentals - John Heywood.pdf",
+          "text": "heywood-1e/heywood-1e.ocr.txt",
+          "text_method": "ocr",
+          "sha256": "1ec91b803c81b84110df723226e452f43a2bda411dba109333ea6f29a669d5da"
+        }
+      ],
+      "use_for": "Engine geometry and parameters (ch. 2), cycles and engine types (ch. 1, 5), gas exchange and valve timing (ch. 6), diesel fuel injection and combustion (ch. 10), friction (ch. 13). Primary authority for principles and typical ranges.",
+      "caveats": "1988: predates common-rail and modern electronic control and emissions hardware. Image-only scan with two book pages per PDF page; the text file is Windows OCR marked [[scan NNNN L|R]]. Cite PRINTED book page numbers. Confirm every number, symbol or formula on the page image (tools/scan/README.md).",
+      "authority_for": [
+        "principle",
+        "typical-range",
+        "hardware-practice"
+      ]
+    },
+    {
+      "id": "mit-2-61",
+      "title": "MIT OCW 2.61 Internal Combustion Engines, Spring 2017, lecture notes",
+      "authors": "Wai K. Cheng (MIT)",
+      "year": 2017,
+      "publisher": "MIT OpenCourseWare",
+      "role": "theory",
+      "license": "CC BY-NC-SA 4.0",
+      "origin": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/pages/lecture-notes/",
+      "retrieved": "2026-11-12",
+      "files": [
+        {
+          "path": "mit-2-61/MIT2_61S17_lec1.pdf",
+          "sha256": "828c0fe2e69349008174ae4df04b5f5a198b5c712e3f17b536da36f29683e30b",
+          "text": "mit-2-61/MIT2_61S17_lec1.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec2.pdf",
+          "sha256": "8e69dbe2998f09fd5faf85b12e9bcf27a31d7ffe6e010758ecaec7f979df530e",
+          "text": "mit-2-61/MIT2_61S17_lec2.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec15.pdf",
+          "sha256": "ebcc1e1c26338f3ca1b6378dc0318da4b15a9602789b6973449d92a939c6bef5",
+          "text": "mit-2-61/MIT2_61S17_lec15.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec16.pdf",
+          "sha256": "7c3b1cc0ca9fd3feb9c241e723ead4bf0a0945937bf46babab823b61c7591868",
+          "text": "mit-2-61/MIT2_61S17_lec16.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec19.pdf",
+          "sha256": "ab155ca6be0eb304d4c1a0b3051602006edbc157cf4de477618ec6db21118c83",
+          "text": "mit-2-61/MIT2_61S17_lec19.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec20.pdf",
+          "sha256": "88f31fd32044c030d6310242e1fba790d3303293e71645315966d22e585abdc7",
+          "text": "mit-2-61/MIT2_61S17_lec20.txt"
+        }
+      ],
+      "use_for": "Current (2017) cross-check of Heywood on SI vs DI basics (lec 1), engine parameters (lec 2), diesel characteristics and injection (lec 15-16), friction (lec 19), turbocharging (lec 20).",
+      "caveats": "Slides, so terse; cite slide/page number. Other lectures can be added from the origin URL.",
+      "authority_for": [
+        "principle",
+        "typical-range",
+        "technology-status"
+      ]
+    },
+    {
+      "id": "tm-9-8000",
+      "title": "TM 9-8000 Principles of Automotive Vehicles (with Change 1)",
+      "authors": "Headquarters, Department of the Army",
+      "year": 1985,
+      "publisher": "US Army (Change 1, 14 Nov 1988)",
+      "role": "practice",
+      "license": "US government work (public domain in the US)",
+      "origin": "EverySpec mirror: https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/ (official armypubs copy not located)",
+      "retrieved": "2026-11-12",
+      "files": [
+        {
+          "path": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+          "text": "tm-9-8000/TM_9-8000_CHG-1.txt",
+          "sha256": "4a39ef27e8d6f1e85780309b37f79b9f573b8f323923a4113398023ac6bafdae"
+        }
+      ],
+      "use_for": "Mechanic-level explanations of gasoline and diesel engine construction, valve trains, timing gears, diesel fuel injection, two-stroke diesels, cooling and lubrication.",
+      "caveats": "1985/1988 military vehicles; predates common rail. Mirror copy (EverySpec watermark). Cite chapter and printed page (e.g. 4-21).",
+      "authority_for": [
+        "hardware-practice",
+        "principle"
+      ]
+    },
+    {
+      "id": "doe-hdbk-1018-v1",
+      "title": "DOE Fundamentals Handbook: Mechanical Science, Vol. 1 (DOE-HDBK-1018/1-93), Module 1 Diesel Engine Fundamentals",
+      "authors": "US Department of Energy",
+      "year": 1993,
+      "publisher": "US DOE",
+      "role": "practice",
+      "license": "US government work (public domain in the US)",
+      "origin": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf",
+      "retrieved": "2026-11-12",
+      "files": [
+        {
+          "path": "doe-hdbk-1018-v1/DOE-HDBK-1018-93_VOL1.pdf",
+          "text": "doe-hdbk-1018-v1/DOE-HDBK-1018-93_VOL1.txt",
+          "sha256": "c1e37601164acf95cbaecad93b1db9841ad8d7670bf30a4fdd6ff0a87c6a0070"
+        }
+      ],
+      "use_for": "Plain-language two- and four-stroke diesel operation, governors, injection, engine protection. Good at the 101 level.",
+      "caveats": "Written for nuclear-facility standby diesels; standard cancelled April 2016 (content still sound for fundamentals).",
+      "authority_for": [
+        "hardware-practice",
+        "principle"
+      ]
+    },
+    {
+      "id": "navedtra-14264c",
+      "title": "Construction Mechanic Basic, NAVEDTRA 14264C (Sept 2018)",
+      "authors": "US Navy (Seabees)",
+      "year": 2018,
+      "publisher": "Naval Education and Training Command",
+      "role": "practice",
+      "license": "US government work (public domain in the US)",
+      "origin": "Official chapter PDFs on media.defense.gov block automated download; NETC course portal https://www.courses.netc.navy.mil (manual download needed)",
+      "files": [],
+      "use_for": "Construction-equipment mechanic training: diesel engines, fuel systems, construction equipment. Closest match to backhoe work.",
+      "caveats": "Not yet acquired.",
+      "authority_for": [
+        "hardware-practice"
+      ]
+    },
+    {
+      "id": "openstax-university-physics",
+      "title": "University Physics, Volumes 1-2",
+      "authors": "Ling, Sanny, Moebs et al.",
+      "year": 2016,
+      "publisher": "OpenStax",
+      "role": "physics",
+      "license": "CC BY 4.0",
+      "origin": "https://openstax.org/details/books/university-physics-volume-1",
+      "files": [],
+      "use_for": "Torque, work and rotational work, pressure, adiabatic compression heating, ideal-gas behaviour.",
+      "caveats": "Not downloaded (large); cite chapter/section from the web edition.",
+      "authority_for": [
+        "physics"
+      ]
+    }
+  ]
+}

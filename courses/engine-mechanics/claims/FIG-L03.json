@@ -1,0 +1,174 @@
+{
+  "artifact_id": "FIG-L03",
+  "reviewed": false,
+  "reviewer": null,
+  "claims": [
+    {
+      "id": "FIG-L03-C01",
+      "text": "Piston acceleration over one turn is computed from the exact slider-crank motion (second derivative of the pin height), in units of r*omega^2; toward the crank it is (1 + r/l) at TDC and (1 - r/l) away from the crank at BDC, so for R = 3.5 the TDC value is about 1.8 times the BDC value; with a very long rod the two become equal.",
+      "where": "l03-figures.js accel(), acceleration chart, state text, arrow; drawing labels",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, p. 732, eq. 13.17 (piston acceleration) (scan 0382L, page image)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 eq. 2.3 (R = l/a) (scan 0036R, page image); p. 44 eq. 2.5 (scan 0037L)"
+        }
+      ],
+      "note": "Numeric second difference with a 0.05 deg step on the exact s(theta); at theta = 0 the analytic value is a(1 + a/l) toward the crank. | c1 (technical validator): eq. 13.17 confirmed on page image p0382L. The code's second difference of eq. 2.5 agrees with eq. 13.17's bracket to within 1.5e-7 (R = 3, 3.5, 4) and 4.3e-7 (R = 1000) over the whole turn. TDC 1.333/1.286/1.25 and BDC -0.667/-0.714/-0.75 for R = 3/3.5/4; ratio 1.8 at R = 3.5; 1.001 and -0.999 for the 'very long' rod. Sign: Heywood writes dSp/dt = d^2s/dt^2, but with s from eq. 2.5 the toward-crank acceleration is -d^2s/dt^2; the bracket (positive at TDC) and the code both use toward-crank positive, which is the physically correct reading (L03-C03). Boundary: for R < 4 the largest away-from-crank value is not at BDC but either side of it (R = 3: 0.698 at about 138 and 222 deg vs 0.667 at BDC; R = 3.5: 0.718 at about 155 and 205 deg vs 0.714); the figure's curve and readout show this correctly; the figure claims nothing about it. The drawing for 'very long' uses a 4x rod (code comment), while the numbers use R = 1000. | c1r2 (technical validator, 2026-11-13): for the 'very long' setting the state text now adds that the drawing still shows a 4 x rod and the curve is for a very long one, so drawing and numbers no longer silently disagree."
+    },
+    {
+      "id": "FIG-L03-C02",
+      "text": "r*omega^2 grows with the square of engine speed: at twice the rpm every acceleration value is four times as large.",
+      "where": "l03-figures.js state text; caption",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [],
+      "note": "omega = 2 pi N, so r omega^2 is proportional to N^2 (L03 prerequisites 5 and core mechanism 2). | c1 (technical validator): true of the accelerations themselves (omega = 2 pi N, so r omega^2 is proportional to N^2). The displayed values are multiples of r omega^2 and do not change with speed; the state text 'every value here is four times as large' can be read as the displayed numbers (note raised). | c1r2 (technical validator, 2026-11-13): state text reworded to 'every acceleration in the turn is four times as large; the curve's shape stays the same', which is correct for accelerations in m/s^2 and for the unchanged multiples of r omega^2."
+    },
+    {
+      "id": "FIG-L03-C03",
+      "text": "At the dead centers the load on the rod (compression positive) is gas force minus the inertia part at TDC and plus it at BDC; at TDC on the exhaust stroke there is almost no gas pressure, so the rod is in tension, growing with the square of speed; in a diesel the compression push at firing TDC stays larger than the inertia pull even at light load. Bar sizes are relative, for an illustrative diesel (gas 60 + 60 x load at firing TDC; inertia 20 x speed^2 x (1 +/- 1/3.5)).",
+      "where": "l03-figures.js rodLoad (model, bars and their on-drawing labels, live state readout, RPARTS); caption",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 731-732, eq. 13.15 with the rod in line with the cylinder"
+        }
+      ],
+      "note": "Same model as L03 core mechanism step 4 (claims/L03.json). Illustrative magnitudes only; the bars are not to scale and give no numbers, so they cannot be used to answer the bank's numeric items. | c1 (technical validator): eq. 13.15 confirmed on page image p0382L (F_r positive in compression, p gauge). With phi = 0 and friction neglected F_r = (pi B^2/4) p - m dSp/dt, dSp/dt toward the crank: the code's signed inertia (-iT at both TDCs, +iB at BDC) matches. Model values: firing-TDC net is at least 60 - 25.7 = 34.3 units (full speed, zero load), so it stays positive by construction; exhaust-TDC net = -iT, independent of the load slider; BDC net = +iB. The physical basis for 'stays larger even at light load' is L03-C16's reasoning chain (about 37 bar compression pressure, about 32 kN vs about 10 kN inertia in L03 guided example 3), which is engine-dependent and not stated by a source; adequate for an illustrative diesel. The BDC row has zero gas force, which fits BDC after the intake stroke; after the power stroke a few bar remain (L03 Q17(c)). | c1r2 (technical validator, 2026-11-13): the fixed exhaust-TDC sentence is replaced by a live readout of the three rows (pushed/pulled with lightly < 15, moderately < 60, hard). Model ranges: firing TDC 34.3-120 (moderately to hard, always pushed), exhaust TDC 0 to -25.7 (pulled, lightly to moderately), BDC 0 to +14.3 (always pushed, lightly). At speed 0 exactly the exhaust-TDC and BDC values are 0 (exhaust is -0) and the readout says 'pushed, lightly' (note raised). BDC row now labelled 'end of intake stroke', where gauge pressure is near zero for a naturally aspirated engine, consistent with the zero gas bar; the claim's 'grows with the square of speed' now rests on the bars and the lesson, not on figure text."
+    },
+    {
+      "id": "FIG-L03-C04",
+      "text": "The piston-pin height above the crankshaft axis is the crankpin's height (r cos theta) plus the rod's vertical reach (sqrt(l^2 - r^2 sin^2 theta)); the reach is the rod length minus the drop from rod tilt, l - sqrt(l^2 - r^2 sin^2 theta). The drop is zero at TDC and BDC and largest at 90 and 270 deg, where it is r(R - sqrt(R^2 - 1)): about 0.17 r for R = 3, 0.15 r for R = 3.5, 0.13 r for R = 4, and almost zero for a very long rod.",
+      "where": "l03-figures.js dropOf(), dimension bars and their labels on the drawing (crankpin height, rod's vertical reach, drop from rod tilt), PARTS cpHeight/reach/drop, height chart (traces, ticks, '-0.1'), chart hint",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 44, eq. 2.5 (s = a cos theta + (l^2 - a^2 sin^2 theta)^1/2) (scan 0037L)"
+        }
+      ],
+      "note": "Chain: eq. 2.5 is a sum of two terms. The first is the crankpin's height above the axis; the second is the vertical side of the right triangle whose hypotenuse is the rod (length l) and whose horizontal side is the crankpin's sideways offset a sin theta, i.e. the rod's vertical reach. Writing the reach as l minus a drop gives drop = l - sqrt(l^2 - a^2 sin^2 theta), zero when sin theta = 0 (TDC, BDC) and largest when sin^2 theta = 1 (90, 270 deg). In crank radii: R - sqrt(R^2 - 1) = 0.172 (R = 3), 0.146 (3.5), 0.127 (4), 0.0005 (R = 1000). The chart draws the drop 4 times taller than the crankpin trace (labelled on the chart); the drawing is to scale for the chosen rod ratio. This is the same split as L03-C21 (lesson core mechanism 3). | c0 (generator, 2026-11-20): code checked: dropOf() returns R - sqrt(R^2 - sin^2 theta); sliderCrank (figure-kit.js) returns s = a cos t + sqrt(l^2 - a^2 sin^2 t), so on the drawing the pin sits at crankpin height + reach and the drop bar runs from the pin to crankpin height + l. Leak check (Q13(b), moderate): Q13(b) asks whether the bottom reversal is gentler and why; the lesson's core mechanism 3 already gives this reasoning, and the panel shows the same split without numbers for any bank item. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): dropOf re-derived: R - sqrt(R^2 - sin^2 theta) = 0.172/0.146/0.127 at 90 deg for R = 3/3.5/4; chart Y1 40 units per crank radius, Y2 160 per crank radius, so the drop is drawn exactly 4 x taller as labelled; drawing bars: crankpin height O.y..C.y, reach C.y..P.y, drop P.y..C.y - l. Heywood eq. 2.5 matches sliderCrank."
+    },
+    {
+      "id": "FIG-L03-C05",
+      "text": "As the crank turns on from TDC, the crankpin's height falls and the drop from rod tilt grows, so both lower the piston: the two effects add. As it turns on from BDC, the crankpin's height rises while the drop still grows and lowers the piston: they oppose. This is why the reversal is sharper at TDC (1 + r/l) than at BDC (1 - r/l).",
+      "where": "l03-figures.js height chart (shaded bands, 'add'/'oppose', direction arrows on both traces after TDC and BDC), chart hint, state text at TDC and BDC",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 44, eq. 2.5 (scan 0037L); sec. 13.6, p. 732, eq. 13.17 (scan 0382L)"
+        }
+      ],
+      "note": "Chain: near theta = 0, r cos theta = r(1 - theta^2/2) curves down; near theta = 180 deg, r cos theta = -r(1 - phi^2/2) with phi = theta - 180 deg curves up. The drop is about r^2 sin^2 theta / (2l), about (r^2/2l) theta^2 near TDC and (r^2/2l) phi^2 near BDC: it grows on both sides of both dead centers, so it always lowers the piston. Curvatures at TDC: -r and -r^2/l (same sign: add, giving r(1 + r/l)); at BDC: +r and -r^2/l (opposite: oppose, giving r(1 - r/l)). Matches eq. 13.17 at theta = 0 and 180 deg and the lesson's L03-C21. The direction arrows are drawn along each trace for 30 deg after each dead center; for the very long rod the drop trace is flat and gets no arrow. | c0 (generator, 2026-11-20): the 'add'/'oppose' sentences in the state text are shown only when the rod is not 'very long'. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): curvature argument re-derived (TDC: -r and -r^2/l add; BDC: +r and -r^2/l oppose); the direction arrows run 30 deg after each dead center and point the right way on both traces; state-text sentences match."
+    },
+    {
+      "id": "FIG-L03-C06",
+      "text": "When the rod is pushed (compression), the push passes from the rod's big end through the upper rod bearing shell onto the crankpin, and the rod bolts are not in this path. When it is pulled (tension), the crankpin bears on the lower shell in the rod cap and holds the cap back, so the rod bolts that hold the cap on carry the pull. The figure shows the direction only (fixed arrow size): pushed at TDC on the compression stroke and at BDC at the end of the intake stroke, pulled at TDC on the exhaust stroke (about zero only when the engine is barely turning).",
+      "where": "l03-figures.js bigEnd(), showLoad() (arrow, arrow text, highlighted parts, state text below the drawing), BPARTS descriptions, RPARTS net description, hint",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Rod Cap', p. A-18 (PDF p. 755) (cap held on by bolts or nuts)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 a-b, pp. 3-20 to 3-21 (rod bearing inserts in upper and lower halves)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (big end split in half and bolted)"
+        }
+      ],
+      "note": "Chain: the big end is split; the upper half of the bearing hole is in the rod, the lower half in the rod cap, each lined with one bearing shell, and the cap is held on by bolts (sources above). A push along the rod toward the crankpin presses the rod's half of the hole, through its shell, onto the crankpin. A pull away from the crankpin can only be resisted where the crankpin meets the cap's half of the hole, through the lower shell, and the cap passes that force to the rod only through its bolts. Directions per position come from FIG-L03-C03 and lesson L03-C11/C12 (tension at TDC on the exhaust stroke carried by the cap and its bolts). Bolt preload and how the clamped joint shares the load are left out. | c0 (generator, 2026-11-20): the arrow's direction follows the sign of the row's load on the rod from the same model as the bars; its size and the drawing never change with the speed or load sliders, and nothing shows bolt stretch or an over-speed state. Leak check (Q14, Q17): Q14 asks where in the cycle a runaway could stretch a cap bolt and why; the lesson already states that the cap and its bolts carry the tension at TDC on the exhaust stroke (core mechanism 4), and the figure adds only the physical path, not the rpm-squared growth or any over-speed case. Q17 asks for push or pull at three points with numbers; the bars already showed the directions and the figure gives no numbers. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): load path checked against TM para 3-10b (inserts in upper and lower halves), TM Definition of Terms 'Rod Cap' (A-18) and DOE ME-01 p. 8; directions per row match the model signs (fire and BDC pushed, exhaust TDC pulled; 'about zero' below speed slider 14). Wording: BPARTS.shellU says the upper shell 'sits in the big end' while the cap is also part of the big end (note)."
+    },
+    {
+      "id": "FIG-L03-C07",
+      "text": "The rod cap is held to the big end by bolts (or nuts on some engines); the drawing shows one example, two bolts passing up through the cap into the rod, with their hidden length dashed. The crankpin is drawn cut off at the face of the rod, and the shapes are simplified, not to scale.",
+      "where": "l03-figures.js bigEnd() (bolts, hidden lines, crankpin face, cap joint), BPARTS bolt and crankpin descriptions; caption",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Rod Cap', p. A-18 (PDF p. 755)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8"
+        }
+      ],
+      "note": "Verified part: the cap is removable and held by bolts or nuts (TM) and the big end is split and bolted (DOE). The number of bolts, their direction and the bolt heads under the cap are one example, captioned as such; the engine's own arrangement comes from its manual. | c0 (generator, 2026-11-20): text layer checked at both locations. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): geometry checked: rod half of the bore is the upper semicircle (r 31), cap the lower, shells r 26-31, bolts at y +/-53 under the shoulders (cap arc meets z -22 at y +/-42.6), hidden length z -22 to 20 stays inside the rod (rod edge about z 31 at y 53). Near bolt head is painted over the cap's side face (occlusion simplification, note)."
+    },
+    {
+      "id": "FIG-L03-C08",
+      "text": "How the rod bolts are tightened, and whether they can be reused, comes only from the engine manual.",
+      "where": "l03-figures.js BPARTS bolt description",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [],
+      "note": "Same as lesson claim L03-C20; the figure gives no procedure or value."
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 1 round 1, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C01-C03. Heywood p. 732 eqs. 13.15 and 13.17 and pp. 43-44 confirmed on page images (scans 0382L, 0036R, 0037L). Acceleration re-derived numerically against eq. 13.17; rod-load signs re-derived from eq. 13.15. C01 citations given section, scan and eq. 2.3/2.5 locations. Notes on C01 (off-BDC extreme for R < 4; 'very long' drawing), C02 (display units) and C03 (positivity by construction; BDC row). No status changed."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 1 round 2, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Re-checked C01-C03 against the round-2 code changes (very-long disclosure, 'four times' wording, BDC label, live rod-load readout, parts key). C03 'where' updated to the live readout and parts key. No status changed; no new citation needed."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "generator (claude-opus-5-5), figure build",
+      "change": "Added C04-C08 for the height-split panel and the on-drawing height labels (piston-acceleration) and the big-end picture beside the rod-load bars; C01 and C03 'where' updated for the on-drawing labels. Not yet reviewed by a validator."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "pilot",
+  "title": "Engine fundamentals pilot",
+  "goal": "Introductory engine mechanics",
+  "target_depth": "D2",
+  "modules": [
+    {
+      "id": "M90",
+      "title": "Cylinder basics",
+      "status": "draft",
+      "lesson_ids": [
+        "L90"
+      ],
+      "supplemental": true,
+      "supplemental_rationale": "pilot module outside any curriculum spine"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "lever-arm",
+      "title": "Lever arm at the dead centres",
+      "prerequisites": []
+    },
+    {
+      "id": "piston-speed",
+      "title": "Mean piston speed",
+      "prerequisites": []
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L90",
+      "module_id": "M90",
+      "title": "Cylinder fundamentals",
+      "status": "review_candidate",
+      "concept_ids": [
+        "lever-arm",
+        "piston-speed"
+      ],
+      "prerequisite_lesson_ids": [],
+      "objectives": [
+        {
+          "id": "L90-O1",
+          "version": 1,
+          "depth": "D2",
+          "text": "Explain zero torque at the dead centres and predict the turning effect through the stroke",
+          "concept_ids": [
+            "lever-arm"
+          ],
+          "taught_in": [
+            "Core mechanism"
+          ]
+        },
+        {
+          "id": "L90-O2",
+          "version": 1,
+          "depth": "D2",
+          "text": "Compute mean piston speed and predict how stroke and rpm changes move it relative to design limits",
+          "concept_ids": [
+            "piston-speed"
+          ],
+          "taught_in": [
+            "Core definitions",
+            "Core mechanism"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L90.md",
+      "assessment_file": "assessments/L90.json",
+      "time_minutes": 30
+    }
+  ],
+  "sources": "sources/catalog.json"
+}

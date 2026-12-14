@@ -1,0 +1,2345 @@
+{
+  "schema": 1,
+  "_doc": "Interactive figures placed into generated lesson pages (tools/build_site.py). Each set belongs to one lesson and is validated as its own artifact (validation/<set id>.json, claims/<set id>.json), so placing or editing figures never invalidates the lesson text.",
+  "sets": [
+    {
+      "id": "FIG-L01",
+      "lesson": "L01",
+      "files": [
+        "visuals/engine-figures.js",
+        "visuals/l01-3d.js",
+        "visuals/figures.css",
+        "visuals/photo-figures.js",
+        "visuals/names-practice.js"
+      ],
+      "figures": [
+        {
+          "id": "valve-train",
+          "after_heading": "Core definitions",
+          "title": "From cam to valve: where valve lash is",
+          "caption": "One cylinder of a pushrod engine with the camshaft in the block and the cylinder head on, cut away through the intake valve. One example layout, not to scale: the lash gap is drawn much larger than real, and the rocker arm is drawn with equal arms for simplicity. Only the intake valve's parts move here; in this layout the exhaust valve is worked the same way by its own lobe, lifter, pushrod and rocker arm (not animated). Turn the camshaft and watch the gap close before the valve moves.",
+          "practice": [
+            {
+              "groups": ["In the cylinder block", "Up to the top of the engine", "At the valve"],
+              "items": [
+                {"name": "Camshaft", "group": 0, "mark": ["camshaft3"], "line": "The shaft that carries the cam lobes. Here it is in the cylinder block, along one side of the engine, and only the end of it is drawn.", "accept": ["camshaft3", "lobe"]},
+                {"name": "Cam lobe", "group": 0, "mark": ["lobe"], "line": "The raised part of a cam. As it comes round under the lifter, it pushes the lifter up."},
+                {"name": "Lifter", "group": 0, "mark": ["lifter"], "line": "Rides on the cam lobe and passes its motion up to the pushrod.", "also": ["tappet"], "ask_also": true},
+                {"name": "Pushrod", "group": 1, "mark": ["pushrod"], "line": "The rod that carries the lifter's motion up to the rocker arm.", "article": "a"},
+                {"name": "Rocker arm", "group": 1, "mark": ["rockerArm"], "line": "A lever on a pivot. The pushrod pushes one end up, so the other end pushes the valve down, open.", "article": "a"},
+                {"name": "Rocker shaft", "group": 1, "mark": ["rockerShaft"], "line": "The shaft that the rocker arms pivot on."},
+                {"name": "Valve stem", "group": 2, "mark": ["valveStem"], "line": "The long, thin rod part of the valve. The rocker arm pushes on its top end.", "article": "a"},
+                {"name": "Valve spring", "group": 2, "mark": ["valveSpring"], "line": "Coiled round the valve stem. It closes the valve again once the cam lobe has passed.", "article": "a"},
+                {"name": "Valve head", "group": 2, "mark": ["valveHead"], "line": "The wide, round end of the valve. It closes the opening between the port and the cylinder."},
+                {"name": "Valve seat", "group": 2, "mark": ["valveSeat"], "line": "The ring-shaped surface in the cylinder head that the valve head rests on when the valve is closed. Cut through here, so it shows as two small pieces."}
+              ],
+              "ignore": ["baseCircle", "lashGap"],
+              "order": "from the camshaft to the valve",
+              "where": {
+                "camshaft3": "the round bar at the bottom left, and the round body on it, seen end-on",
+                "lobe": "the bump that sticks out on one side of that round body",
+                "lifter": "the short upright cylinder that stands on the round body",
+                "pushrod": "the long, thin rod that goes up from the short cylinder",
+                "rockerArm": "the lever across the top of the long, thin rod",
+                "rockerShaft": "the bar that runs through the middle of the lever",
+                "valveStem": "the thin upright bar under the other end of the lever, going down through the cut-away casting",
+                "valveSpring": "the coil round the thin upright bar, on top of the casting",
+                "valveHead": "the round disc at the bottom of the thin upright bar",
+                "valveSeat": "the two small pieces in the casting at the edge of the round disc"
+              },
+              "next": [{"figure": "valve-train-photo", "text": "Now on a real engine"}]
+            }
+          ]
+        },
+        {
+          "id": "valve-train-photo",
+          "after_heading": "Core definitions",
+          "title": "The same parts on a real engine",
+          "caption": "A real pushrod valve train with the valve cover off: a 1970s car engine (a Simca 1300, from the photo's title), not this engine, but the same layout as the drawing above. The camshaft, the lifters and the lower ends of the pushrods are inside the block, out of sight. The big coil springs lying along the row sit on the rocker shaft between the rocker arms; they are not valve springs. Hover or tap a label to see what the part does.",
+          "practice": [
+            {
+              "groups": ["The same parts on a real engine"],
+              "items": [
+                {"name": "Pushrod", "group": 0, "mark": ["pushrod"], "line": "Carries the lifter's motion up from the camshaft in the block to the rocker arm. Only its top shows here.", "article": "a"},
+                {"name": "Rocker arm", "group": 0, "mark": ["rocker"], "line": "The pushrod pushes up on one end, and the other end pushes its valve open.", "article": "a"},
+                {"name": "Valve spring", "group": 0, "mark": ["spring"], "line": "Coiled round the valve stem, under the end of the rocker arm. The big coils lying along the row are other springs, between the rocker arms.", "article": "a"},
+                {"name": "Cylinder head", "group": 0, "mark": ["head"], "line": "The casting the rocker arms are mounted on. The valves are in it, under the valve springs."}
+              ],
+              "where": {
+                "pushrod": "the thin upright rod in front of the row, going down out of sight",
+                "rocker": "one of the curved arms that lie across the row",
+                "spring": "the upright coil under the far end of a curved arm",
+                "head": "the pale casting at the foot of the row"
+              }
+            }
+          ],
+          "photo": {
+            "file": "commons-photos/Distribuzione_ad_aste_e_bilancieri_motore_Simca_1300_anni_70.jpg",
+            "sha256": "d2e098de2227174f7a4c2a5096f3517d142e7b5d607cc5d0750d96136b5a3017",
+            "crop": [0, 0, 1082, 713],
+            "max_width": 1400,
+            "alt": "Photo of a pushrod valve train with the valve cover off: rocker arms, pushrods and valve springs on the cylinder head",
+            "labels": [
+              {"part": "rocker", "name": "Rocker arm", "text": "One of the rocker arms. The pushrod pushes up on one end, and the other end pushes its valve open.", "at": [674, 352], "dy": -40},
+              {"part": "spring", "name": "Valve spring", "text": "Coiled round the valve stem under the rocker arm's valve end. It closes the valve once the cam lobe has passed.", "at": [770, 360]},
+              {"part": "pushrod", "name": "Pushrod", "text": "Carries the lifter's motion up from the camshaft in the block to the rocker arm. Only its top shows here.", "at": [618, 505]},
+              {"part": "head", "name": "Cylinder head", "text": "The casting the rocker arms are mounted on. The valves are in it, under the springs.", "at": [455, 455]}
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Distribuzione ad aste e bilancieri motore Simca 1300 anni 70",
+              "author": "Lapalmauz",
+              "license": "CC BY-SA 4.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Distribuzione_ad_aste_e_bilancieri_motore_Simca_1300_anni_70.jpg",
+              "changes": "Labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "strokes",
+          "after_heading": "Core mechanism",
+          "position": "start",
+          "title": "The four strokes at a glance",
+          "caption": "Schematic: the valves are drawn opening and closing exactly at TDC and BDC. Real valves open before and close after the dead centres, some by tens of degrees, so both are briefly open around TDC at the end of the exhaust stroke (valve overlap); the cycle figure further down shows representative timing."
+        },
+        {
+          "id": "timing-gears-place",
+          "after_heading": "Core mechanism",
+          "after_text": "With a mechanical injection pump, the pump is driven from the timing gears at camshaft speed",
+          "title": "Where the timing gears are",
+          "caption": "One layout, not this engine and not to scale: a gear train on the front of the block (as in TM 9-8000), with the injection pump bolted to the side of the block and driven from it. Engines differ in where the gears and the pump sit and how the pump is driven; the engine in Heywood's p. 34 example drives its pump with a toothed belt. The block is drawn see-through so the shafts inside show."
+        },
+        {
+          "id": "timing-gears",
+          "after_heading": "Core mechanism",
+          "after_text": "On an engine with a separately driven injection pump, these are two separate alignments",
+          "title": "Timing gears and their marks",
+          "caption": "One gear-driven layout: crankshaft gear, idler gear, camshaft gear and injection pump gear. Tooth counts (24, 30, 48, 48) are illustrative; real engines vary, and the manual shows this engine's gears and marks. All mark pairs start lined up; turn the crankshaft and see when each pair lines up again."
+        },
+        {
+          "id": "timing-gears-photo",
+          "after_heading": "Core mechanism",
+          "after_text": "On an engine with a separately driven injection pump, these are two separate alignments",
+          "title": "Real timing gears, cover off",
+          "caption": "The front of a tractor diesel (a Valmet 361, from the photo's title) with its timing cover off, not this engine: one layout of many. The crankshaft drives the big middle gear, and that gear drives the two gears at the top. Only the parts we can be sure of are labelled: the photo does not show which top gear turns the camshaft and which the injection pump, and any timing marks are too small to make out here.",
+          "photo": {
+            "file": "commons-photos/Valmet361jakopää.jpg",
+            "sha256": "f3adf231d2146de2485355dbd34bb0fff880b26b53c1ab414326de79916a6345",
+            "crop": [0, 110, 766, 860],
+            "max_width": 1400,
+            "alt": "Photo of the timing gears on the front of a tractor diesel with the cover off",
+            "labels": [
+              {"part": "idler", "name": "Idler gear", "text": "The big middle gear. It sits between the crankshaft gear and the gears it drives and passes the drive on.", "at": [215, 520], "side": "left"},
+              {"part": "crank", "name": "Crankshaft", "text": "The front end of the crankshaft. The gear on it drives the whole gear train.", "at": [328, 800]}
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Valmet361jakopää",
+              "author": "Ks1030",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Valmet361jakop%C3%A4%C3%A4.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "cycle720",
+          "after_heading": "Core mechanism",
+          "title": "The 720° cycle, one cylinder",
+          "caption": "Piston motion is computed from the geometry of the crank and connecting rod (rod 3.5 × the crank radius, the crankpin's offset from the crank axis). Valve events are representative values inside Heywood's typical ranges (p. 206); injection starts about 20° before TDC on the compression stroke (p. 27). The lift shape, spray and flame durations are illustrative, and the cams are drawn acting straight on the valves for simplicity (many engines use lifters, pushrods and rockers, with the same timing). Hover or tap any part or its number, or use the key under the drawing, to see what it is. Not this engine's timing: that comes from its manual."
+        },
+        {
+          "id": "which-tdc",
+          "after_heading": "Worked examples and practice",
+          "title": "Practice: which TDC is coming?",
+          "caption": "Practice for worked example 3 above: the engine is turned by hand, so there is no combustion to see, and the cams are under a cover. Decide from the valves before the piston reaches the top. Nothing here is recorded as evidence."
+        }
+      ]
+    },
+    {
+      "id": "FIG-L02",
+      "lesson": "L02",
+      "files": [
+        "visuals/figure-kit.js",
+        "visuals/l02-figures.js",
+        "visuals/figures.css",
+        "visuals/photo-figures.js",
+        "visuals/names-practice.js"
+      ],
+      "figures": [
+        {
+          "id": "exploded-view",
+          "practice": [
+            {
+              "groups": ["The piston and the rod", "The rod and the crankshaft", "The crankshaft and the block"],
+              "items": [
+                {"name": "Piston", "group": 0, "mark": ["piston"], "line": "Gas pressure pushes on its top, and it passes the push to the connecting rod."},
+                {"name": "Piston pin", "group": 0, "mark": ["pin"], "line": "The pin through the piston and the rod's upper end, joining them.", "also": ["wrist pin"], "ask_also": true},
+                {"name": "Connecting rod", "group": 0, "mark": ["rod"], "line": "Joins the piston to the crankshaft and carries the push down to the crankpin.", "accept": ["rod", "rodUpper", "bigEnd", "rodCap"]},
+                {"name": "Big end", "group": 1, "mark": ["bigEnd", "rodCap"], "line": "The rod's lower end, which fits round the crankpin. Its hole is split: half in the rod, half in the rod cap.", "whole": true},
+                {"name": "Rod cap", "group": 1, "mark": ["rodCap"], "line": "The removable lower part of the big end. It bolts on, so the rod can be clamped round the crankpin and taken off it."},
+                {"name": "Connecting rod bearing", "group": 1, "mark": ["rodShellU", "rodShellL"], "line": "The bearing between the big end and the crankpin: two shell halves, one in the rod and one in the rod cap.", "also": ["rod bearing"], "whole": true},
+                {"name": "Crankpin", "group": 1, "mark": ["crankpin"], "line": "The offset pin on the crankshaft that the big end turns on.", "also": ["rod journal"], "ask_also": true},
+                {"name": "Crank throw", "group": 2, "mark": ["throw", "crankpin"], "line": "The offset part of the crankshaft: the crankpin and the two side pieces that hold it out from the main journals.", "also": ["throw"], "whole": true},
+                {"name": "Main journal", "group": 2, "mark": ["mainJ"], "line": "A bearing surface on the crankshaft's center line. It turns in a main bearing.", "article": "a"},
+                {"name": "Main bearing", "group": 2, "mark": ["mainShell"], "line": "What a main journal turns in: two shell halves. This is the lower one, which sits in the main bearing cap; the upper one sits in the block (not drawn).", "article": "a"},
+                {"name": "Main bearing cap", "group": 2, "mark": ["mainCap"], "line": "The removable cap under a main journal. It holds the crankshaft in place.", "article": "a"}
+              ],
+              "where": {
+                "piston": "the wide drum at the top",
+                "pin": "the loose pin beside the drum, in line with the hole through it",
+                "rod": "the long bar below the drum",
+                "bigEnd": "the half-ring at the bottom of the long bar",
+                "rodShellU": "the thin half-ring just above the offset cylinder",
+                "rodShellL": "the thin half-ring hanging below the crankshaft",
+                "rodCap": "the thicker, lower one of the two loose half-rings below the crankshaft",
+                "crankpin": "the short cylinder set off to one side, between the two flat side pieces",
+                "throw": "the two flat side pieces on either side of the offset cylinder",
+                "mainJ": "the short cylinder at each end of the crankshaft, on its center line",
+                "mainShell": "the thin half-ring just under the left end of the crankshaft",
+                "mainCap": "the block-shaped piece at the bottom left, under the thin half-ring"
+              },
+              "ignore": ["radius", "centerLine"],
+              "order": "from the piston down to the main bearing caps",
+              "closing": "The main bearings are carried by the block and its main bearing caps.",
+              "next": [{"figure": "piston-rod-photo", "text": "Now on a real piston and rod"}]
+            }
+          ],
+          "after_heading": "Core definitions",
+          "title": "The parts, pulled apart",
+          "caption": "Piston, connecting rod and crankshaft pulled apart along the paths they fit together on, with the crank at TDC. Simplified shapes, not any particular engine and not to scale. Hover or tap a part to see what it does."
+        },
+        {
+          "id": "crank-end-on",
+          "after_heading": "Core definitions",
+          "title": "The crankshaft seen from its end",
+          "caption": "Looking along the crankshaft from one end: each journal's center line shows as a point, and r is the straight-across distance between the main-journal center and the crankpin center. The crankpin's center goes round a circle of radius r, so top to bottom is 2r. The drawing has the cylinder straight above the crankshaft, which is why TDC and BDC are at the top and bottom of the circle. Simplified shapes, journal sizes drawn arbitrarily, not any particular engine. Turn the crank to see it."
+        },
+        {
+          "id": "piston-rod-photo",
+          "after_heading": "Core definitions",
+          "fold": "Real engine photos: the same parts on real engines, with names to practice",
+          "title": "A real piston and connecting rod",
+          "caption": "Taken out of an engine (the photo's page does not say which one). The rod cap is bolted on; the crankpin goes through the large hole.",
+          "practice": [
+            {
+              "groups": ["The upper end", "The lower end"],
+              "items": [
+                {"name": "Piston", "group": 0, "mark": ["piston"], "line": "Gas pressure pushes on its top, and it passes the push to the connecting rod."},
+                {"name": "Piston pin", "group": 0, "mark": ["pin"], "line": "Joins the piston to the rod's upper end. Only one end of it shows here, and it is hollow.", "also": ["wrist pin"], "ask_also": true},
+                {"name": "Connecting rod", "group": 0, "mark": ["rod"], "line": "Joins the piston to the crankshaft.", "accept": ["rod", "bigEnd", "cap"]},
+                {"name": "Big end", "group": 1, "mark": ["bigEnd", "cap"], "line": "The rod's lower end, which fits round the crankpin. Its hole is split: half in the rod, half in the rod cap.", "whole": true},
+                {"name": "Rod cap", "group": 1, "mark": ["cap"], "line": "The removable lower part of the big end. The dark line across the big end is where the two parts meet."},
+                {"name": "Rod bolt", "group": 1, "mark": ["bolt"], "line": "One of the two bolts that hold the rod cap on the big end. Here you see its nut.", "article": "a", "accept": ["bolt", "bolt2"]}
+              ],
+              "points": {"bolt2": {"at": [160, 1690]}},
+              "where": {
+                "piston": "the wide, shiny cylinder at the top right",
+                "pin": "the ring inside the round hole in the side of the shiny cylinder",
+                "rod": "the long, dark bar",
+                "bigEnd": "the part round the large hole, on the side of the long bar",
+                "cap": "the part round the large hole, on the side away from the long bar",
+                "bolt": "the six-sided piece at the very bottom",
+                "bolt2": "the six-sided piece at the far left"
+              },
+              "next": [{"figure": "crankshaft-photo", "text": "Now on a real crankshaft"}]
+            }
+          ],
+          "photo": {
+            "file": "commons-photos/Drijfstang.jpg",
+            "sha256": "0fcb175fc9286b736597be776f48ceecc5215f61b708689bb63c8fa5d0966849",
+            "crop": [
+              60,
+              80,
+              1290,
+              1900
+            ],
+            "max_width": 1000,
+            "alt": "Photo of a piston and its connecting rod lying on a table",
+            "labels": [
+              {
+                "part": "piston",
+                "name": "Piston",
+                "text": "Gas pressure pushes on its top. Here you see its side and, through the open lower end, its inside.",
+                "at": [
+                  1170,
+                  470
+                ]
+              },
+              {
+                "part": "pin",
+                "name": "Piston pin",
+                "text": "The pin through the piston and the rod's upper end. You see one end of it; it is hollow.",
+                "at": [
+                  1052,
+                  430
+                ]
+              },
+              {
+                "part": "rod",
+                "name": "Connecting rod",
+                "text": "Joins the piston to the crankshaft.",
+                "at": [
+                  720,
+                  1060
+                ]
+              },
+              {
+                "part": "bigEnd",
+                "name": "Big end",
+                "text": "The rod's lower end, which fits round the crankpin. Its hole is split: half in the rod, half in the rod cap.",
+                "at": [
+                  700,
+                  1540
+                ]
+              },
+              {
+                "part": "cap",
+                "name": "Rod cap",
+                "text": "The removable lower part of the big end. The dark line across the big end is where the two parts meet.",
+                "at": [
+                  320,
+                  1850
+                ]
+              },
+              {
+                "part": "bolt",
+                "name": "Rod bolt",
+                "text": "The end of one of the two rod bolts, with its nut. They hold the rod cap on.",
+                "at": [
+                  548,
+                  1895
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Drijfstang",
+              "author": "Piero at Dutch Wikipedia",
+              "license": "Public domain",
+              "license_url": "https://commons.wikimedia.org/wiki/File:Drijfstang.jpg",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Drijfstang.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "crankshaft-photo",
+          "after_heading": "Core definitions",
+          "fold": "Real engine photos: the same parts on real engines, with names to practice",
+          "title": "A real crankshaft",
+          "caption": "One end of the chrome-plated crankshaft of a marine engine (from the photo's page), on a display stand, not this engine. The main journals line up on one axis; each crankpin sits off to one side of it.",
+          "practice": [
+            {
+              "groups": ["A real crankshaft"],
+              "items": [
+                {"name": "Crank throw", "group": 0, "mark": ["throw", "pin", "throw2"], "line": "The offset part of the crankshaft: a crankpin and the two side pieces that join it to the main journals.", "also": ["throw"], "whole": true, "article": "a", "accept": ["throw", "throw2", "pin", "pin2"]},
+                {"name": "Crankpin", "group": 0, "mark": ["pin"], "line": "Off to one side of the crankshaft's axis. The big end of a connecting rod turns on it.", "also": ["rod journal"], "ask_also": true, "article": "a", "any": true, "accept": ["pin", "pin2"]},
+                {"name": "Main journal", "group": 0, "mark": ["main"], "line": "On the crankshaft's axis, in line with the other main journals. It turns in a main bearing.", "article": "a", "any": true, "accept": ["main", "main2"]}
+              ],
+              "points": {"throw2": {"at": [1066, 500]}, "pin2": {"at": [855, 700]}, "main2": {"at": [975, 560]}},
+              "where": {
+                "pin": "the smooth round section at the top right, above the shaft's axis",
+                "throw": "the thick piece on the right of that high section",
+                "throw2": "the thick piece on the left of that high section",
+                "pin2": "the smooth round section below the shaft's axis, left of the black stand",
+                "main": "the third smooth round section from the left, on the shaft's axis",
+                "main2": "the smooth round section on the shaft's axis, just above the black stand"
+              },
+              "next": [{"figure": "rods-on-crankshaft-photo", "text": "Now with the pistons and rods on"}]
+            }
+          ],
+          "photo": {
+            "file": "commons-photos/Marine_Motor_Crankshaft.jpg",
+            "sha256": "6e44cd890ab371c0454a6a3a7e0ae76aabf709d4a42a1d31bc69e6b8f2212ec9",
+            "crop": [
+              90,
+              285,
+              1200,
+              545
+            ],
+            "max_width": 1200,
+            "alt": "Photo of one end of a chrome-plated crankshaft on a stand",
+            "labels": [
+              {
+                "part": "pin",
+                "name": "Crankpin",
+                "text": "Off to one side of the crankshaft's axis. The big end of a connecting rod turns on it.",
+                "at": [
+                  1125,
+                  385
+                ]
+              },
+              {
+                "part": "throw",
+                "name": "Crank throw",
+                "text": "The offset part of the crankshaft: this crankpin and the two side pieces that join it to the main journals.",
+                "at": [
+                  1258,
+                  480
+                ]
+              },
+              {
+                "part": "main",
+                "name": "Main journal",
+                "text": "On the crankshaft's axis, in line with the other main journals. It turns in a main bearing.",
+                "at": [
+                  598,
+                  660
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Marine Motor Crankshaft",
+              "author": "Marco Bernardini",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Marine_Motor_Crankshaft.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "rods-on-crankshaft-photo",
+          "after_heading": "Core definitions",
+          "fold": "Real engine photos: the same parts on real engines, with names to practice",
+          "title": "Pistons and rods on a real crankshaft",
+          "caption": "The spare crankshaft of a four-cylinder diesel generator (from the photo's page), with its pistons and connecting rods on, not this engine. The big ends hide the crankpins.",
+          "practice": [
+            {
+              "groups": ["A crankshaft with its pistons and rods"],
+              "items": [
+                {"name": "Piston", "group": 0, "mark": ["piston"], "line": "Gas pressure pushes on its top, and it passes the push to the connecting rod.", "article": "a"},
+                {"name": "Connecting rod", "group": 0, "mark": ["rod"], "line": "Joins a piston to the crankshaft.", "article": "a", "accept": ["rod", "rod2", "bigEnd"]},
+                {"name": "Big end", "group": 0, "mark": ["bigEnd"], "line": "The rod's lower end, which fits round the crankpin.", "article": "a"},
+                {"name": "Main journal", "group": 0, "mark": ["main"], "line": "On the crankshaft's axis, between two crank throws. It turns in a main bearing. The crankpins are hidden inside the big ends.", "article": "a", "any": true, "accept": ["main", "main2", "main3"]}
+              ],
+              "points": {"rod2": {"at": [1770, 2950]}, "main2": {"at": [1630, 3590]}, "main3": {"at": [2585, 3220]}},
+              "where": {
+                "piston": "the wide bronze cylinder near the middle",
+                "rod": "the long upright bar at the left",
+                "rod2": "the upright bar below the middle cylinder",
+                "bigEnd": "the thick block at the foot of the left bar, between two large bolts",
+                "main": "the smooth brown round section in the middle, between two dark side pieces",
+                "main2": "the smooth brown round section on the left, between two dark side pieces",
+                "main3": "the smooth brown round section on the right, between two dark side pieces"
+              },
+              "next": [{"figure": "crank-in-block-photo", "text": "Now lying in the block"}]
+            }
+          ],
+          "photo": {
+            "file": "commons-photos/J31_866_Kurbelwelle_mit_Kolben.jpg",
+            "sha256": "e49834bce4114573dc3cb3e6f75b94634c084087f77710b6ad6d80b0125ad9a7",
+            "crop": [
+              850,
+              1540,
+              1960,
+              2400
+            ],
+            "max_width": 1100,
+            "alt": "Photo of a large crankshaft on a stand with four pistons and connecting rods on it",
+            "labels": [
+              {
+                "part": "piston",
+                "name": "Piston",
+                "text": "One of the four pistons. Gas pressure pushes on its top.",
+                "at": [
+                  1850,
+                  2400
+                ]
+              },
+              {
+                "part": "rod",
+                "name": "Connecting rod",
+                "text": "Joins a piston to the crankshaft. This one belongs to the piston at the top left.",
+                "at": [
+                  1175,
+                  2420
+                ]
+              },
+              {
+                "part": "bigEnd",
+                "name": "Big end",
+                "text": "The lower end of this rod, which fits round the crankpin. This is its upper part; the rest is bolted on below.",
+                "at": [
+                  1200,
+                  3020
+                ]
+              },
+              {
+                "part": "main",
+                "name": "Main journal",
+                "text": "On the crankshaft's axis, between two crank throws. It turns in a main bearing.",
+                "at": [
+                  2155,
+                  3430
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "J31 866 Kurbelwelle mit Kolben",
+              "author": "Falk2",
+              "license": "CC BY-SA 4.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:J31_866_Kurbelwelle_mit_Kolben.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "crank-in-block-photo",
+          "after_heading": "Core definitions",
+          "fold": "Real engine photos: the same parts on real engines, with names to practice",
+          "title": "A real crankshaft in its block",
+          "caption": "An engine lying upside down with the crankshaft in place and some of the main bearing caps taken off. The photo's page does not say which engine it is.",
+          "practice": [
+            {
+              "groups": ["A crankshaft in its block"],
+              "items": [
+                {"name": "Crankpin", "group": 0, "mark": ["pin"], "line": "Off to one side of the crankshaft's axis. The big end of a connecting rod turns on it.", "also": ["rod journal"], "ask_also": true, "article": "a", "any": true, "accept": ["pin", "pin2"]},
+                {"name": "Main journal", "group": 0, "mark": ["main"], "line": "On the crankshaft's axis. It turns in a main bearing. The cap that goes over this one is off.", "article": "a", "any": true, "accept": ["main", "main2"]},
+                {"name": "Main bearing cap", "group": 0, "mark": ["mainCap"], "line": "Bolted across the crankshaft, over a main journal. It holds the crankshaft in place.", "article": "a"},
+                {"name": "Cylinder block", "group": 0, "mark": ["block"], "line": "The main casting of the engine. It carries the main bearings.", "also": ["block"]}
+              ],
+              "points": {"pin2": {"at": [1060, 725]}, "main2": {"at": [1065, 1055]}},
+              "where": {
+                "mainCap": "the bar with a large bolt at each end, lying across the shaft",
+                "main": "the bright round section on the shaft's axis, just above and left of the one with the hole",
+                "main2": "the bright round section on the shaft's axis, between two pieces with round holes in their edges",
+                "pin": "the bright round section with a round hole in it, at the lower right",
+                "pin2": "the bright round section straight above the one that is between two pieces with round holes in their edges",
+                "block": "the pale casting all round the shaft"
+              },
+              "next": [{"figure": "crankcase-photo", "text": "Now under a real engine"}]
+            }
+          ],
+          "photo": {
+            "file": "commons-photos/Crankshaft_of_an_engine.jpg",
+            "sha256": "e05277de97bb21293aecfd6df9bdfe6cc5c599a096f98301f789b7b3d314a1f8",
+            "crop": [
+              440,
+              520,
+              2140,
+              1760
+            ],
+            "max_width": 1200,
+            "alt": "Photo of the open underside of an engine block with the crankshaft lying in it",
+            "labels": [
+              {
+                "part": "mainCap",
+                "name": "Main bearing cap",
+                "text": "Bolted across the crankshaft, over a main journal. It holds the crankshaft in place.",
+                "at": [
+                  1480,
+                  1130
+                ]
+              },
+              {
+                "part": "main",
+                "name": "Main journal",
+                "text": "On the crankshaft's axis. It turns in a main bearing. The cap that goes over this one is off.",
+                "at": [
+                  1800,
+                  1640
+                ]
+              },
+              {
+                "part": "pin",
+                "name": "Crankpin",
+                "text": "Off to one side of the crankshaft's axis. The big end of a connecting rod turns on it. The round hole in it is for oil.",
+                "at": [
+                  1780,
+                  2020
+                ]
+              },
+              {
+                "part": "block",
+                "name": "Cylinder block",
+                "text": "The main casting of the engine. It carries the main bearings.",
+                "at": [
+                  2230,
+                  1170
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Crankshaft of an engine",
+              "author": "Seedlesslime",
+              "license": "CC BY-SA 4.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Crankshaft_of_an_engine.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "crankcase-photo",
+          "practice": [
+            {
+              "groups": ["Under a real engine"],
+              "items": [
+                {"name": "Piston", "group": 0, "mark": ["piston"], "line": "Seen from below, so this is its underside."},
+                {"name": "Connecting rod", "group": 0, "mark": ["rod"], "line": "Joins the piston to the crankshaft.", "accept": ["rod", "cap"]},
+                {"name": "Rod bolt", "group": 0, "mark": ["bolt"], "line": "One of the two bolts that hold the rod cap on the big end.", "article": "a"},
+                {"name": "Rod cap", "group": 0, "mark": ["cap"], "line": "The removable lower part of the big end. The rod bolts hold it on."}
+              ],
+              "where": {
+                "piston": "the round part deep in the opening, behind the other marked parts",
+                "rod": "the bar that runs up to the round part",
+                "bolt": "the small round head at the near end of the bar",
+                "cap": "the piece at the near end of the bar, round the crankshaft"
+              },
+              "closing": "The next photo, after this one, shows the main bearings with the crankshaft out."
+            }
+          ],
+          "after_heading": "Core definitions",
+          "fold": "Real engine photos: the same parts on real engines, with names to practice",
+          "title": "Under a real engine",
+          "caption": "Looking up into a car diesel (a Mercedes-Benz OM601, from the photo's title) with the oil pan off, not this engine. One piston shows through above its connecting rod. The other rods and the main bearing caps are there too, but from this angle we cannot tell them apart for certain, so they are not labelled.",
+          "photo": {
+            "file": "commons-photos/Mercedes-Benz_OM601_Diesel_Engine_Crankshaft_Compartment.JPG",
+            "sha256": "76a5ae5b792d4f604b9f74a3f1e54c4567208c9812b274a05f097fadd06d108e",
+            "crop": [1560, 480, 1032, 1040],
+            "max_width": 1400,
+            "alt": "Photo looking up into an engine's crankcase with the oil pan off",
+            "labels": [
+              {"part": "piston", "name": "Piston", "text": "The underside of one piston, seen from below through the crankcase.", "at": [2000, 810]},
+              {"part": "rod", "name": "Connecting rod", "text": "Joins that piston to the crankshaft.", "at": [2105, 900]},
+              {"part": "bolt", "name": "Rod bolt", "text": "One of the two bolts that hold the rod cap on the big end of the rod.", "at": [2065, 1150]},
+              {"part": "cap", "name": "Rod cap", "text": "The removable lower part of the big end. The rod bolts hold it on.", "at": [2081, 1223]},
+              {"part": "flywheel", "name": "Flywheel", "text": "The heavy wheel on the back end of the crankshaft that smooths out the power pulses.", "at": [2540, 1300]}
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Mercedes-Benz OM601 Diesel Engine Crankshaft Compartment",
+              "author": "Didolevski",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_OM601_Diesel_Engine_Crankshaft_Compartment.JPG",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "main-bearings-photo",
+          "after_heading": "Core definitions",
+          "fold": "Real engine photos: the same parts on real engines, with names to practice",
+          "title": "The main bearings with the crankshaft out",
+          "caption": "The block of a Valmet D-310 engine (from the photo's page), upside down and empty, not this engine. Four main bearing halves show, one behind the other, all on one line: the crankshaft's axis.",
+          "photo": {
+            "file": "commons-photos/Valmet310laakerit.jpg",
+            "sha256": "2b8916f59053799e902db9f8fb0153b5ddc602b960147c0520239b626018402e",
+            "crop": [
+              330,
+              380,
+              1340,
+              1450
+            ],
+            "max_width": 1000,
+            "alt": "Photo looking along an empty, upside-down engine block with four half-round bearing shells in a row",
+            "labels": [
+              {
+                "part": "shell",
+                "name": "Main bearing",
+                "text": "The half of a main bearing that sits in the block: a thin shell. A main journal turns in it. The other half sits in the main bearing cap, which is off here.",
+                "at": [
+                  950,
+                  1700
+                ]
+              },
+              {
+                "part": "block",
+                "name": "Cylinder block",
+                "text": "The main casting of the engine. It carries the main bearings.",
+                "at": [
+                  500,
+                  690
+                ],
+                "side": "left"
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Valmet310laakerit",
+              "author": "Ks1030",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Valmet310laakerit.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "cylinder-volumes",
+          "practice": [
+            {
+              "button": "Practice these four names",
+              "groups": ["Two sizes and two volumes"],
+              "items": [
+                {"name": "Bore", "group": 0, "mark": ["bore"], "line": "The diameter of the cylinder."},
+                {"name": "Stroke", "group": 0, "mark": ["stroke"], "line": "The distance the piston moves between TDC and BDC."},
+                {"name": "Swept volume", "group": 0, "mark": ["vs"], "line": "The volume the piston sweeps between TDC and BDC."},
+                {"name": "Clearance volume", "group": 0, "mark": ["vc"], "line": "The volume left above the piston when it is at TDC. The piston never sweeps it."}
+              ],
+              "where": {
+                "bore": "the arrow straight across the cylinder",
+                "stroke": "the upright arrow beside the cylinder",
+                "vs": "the tall space between the two positions of the piston's top",
+                "vc": "the shallow space between the upper position of the piston's top and the head"
+              },
+              "ignore": ["tdcPiston"]
+            }
+          ],
+          "after_heading": "Core definitions",
+          "title": "Bore, stroke and the two volumes",
+          "caption": "The space in the cylinder is largest with the piston at BDC and smallest at TDC. Not to scale: the clearance volume is drawn much larger than in a real diesel. Hover or tap a region or dimension to see what it is."
+        },
+        {
+          "id": "swept-floor",
+          "after_heading": "Core definitions",
+          "title": "A wider floor: strips and a corner",
+          "caption": "The swept volume is a floor times a height. Making the floor wider by 1%, 5% or 10% adds an edge strip along each of two sides and a small corner square. The circle in the second drawing, beside this one (under it on a narrow screen), is the real shape of the bore's floor: it fills the same share of its square at any size. Drawn as a square for the picture, not to scale for a real engine."
+        },
+        {
+          "id": "lever-arm",
+          "after_heading": "Core mechanism",
+          "position": "start",
+          "title": "How the rod's push turns the crank",
+          "caption": "The lever arm is the perpendicular distance from the crankshaft axis to the line of the rod's push; torque is rod force × lever arm. The geometry is computed exactly for the chosen rod length (as in Heywood's Fig. 2-1); the drawing is not to scale. Turn the crank and compare rod lengths."
+        },
+        {
+          "id": "equal-displacement",
+          "after_heading": "Worked examples and practice",
+          "title": "Same displacement, longer stroke",
+          "caption": "Back to the core mechanism: two cylinders with the same displacement and the same gas pressure, each cut in half and drawn where its rod is square to its crank, so the lever arm equals the crank radius. Both rods are the same multiple of their crank radius. One example with the difference exaggerated; not to scale and not any engine."
+        }
+      ]
+    },
+    {
+      "id": "FIG-L03",
+      "lesson": "L03",
+      "files": [
+        "visuals/figure-kit.js",
+        "visuals/l03-figures.js"
+      ],
+      "figures": [
+        {
+          "id": "piston-acceleration",
+          "after_heading": "Core definitions",
+          "title": "Piston acceleration over one turn",
+          "caption": "Computed from the exact motion of piston, rod and crank, in units of crank radius × rotation rate squared (r·ω²), which grows with the square of engine speed. The 'very long' rod shows the motion without rod tilt: TDC and BDC become equal. The second chart splits the piston's height into the crankpin's height and the rod's vertical reach, from the same geometry; the drop from rod tilt is drawn 4 × taller there so it can be seen. Piston and cylinder shapes are simplified."
+        },
+        {
+          "id": "rod-load",
+          "after_heading": "Core mechanism",
+          "title": "Gas force, inertia and the load on the rod",
+          "caption": "The force balance on the piston at three crank positions, as in step 4 above: load on the rod = gas force minus the inertia part at TDC, plus it at BDC. Relative sizes for an illustrative diesel, not to scale and not this engine's numbers. Beside the bars, the rod's big end shows which way the rod is loaded at the chosen position, and which parts carry it: direction only, not size. It is one example (two bolts through the cap into the rod), with simplified shapes, not to scale."
+        }
+      ]
+    },
+    {
+      "id": "FIG-L04",
+      "lesson": "L04",
+      "files": [
+        "visuals/figure-kit.js",
+        "visuals/l04-figures.js",
+        "visuals/photo-figures.js",
+        "visuals/names-practice.js"
+      ],
+      "figures": [
+        {
+          "id": "cylinder-seals",
+          "practice": [
+            {
+              "button": "Practice the names: block, head and liner",
+              "setup": ["[data-t=\"wet\"]", "[data-v=\"0\"]"],
+              "groups": ["The block and the head", "The liner", "The coolant and oil spaces"],
+              "items": [
+                {"name": "Cylinder head", "group": 0, "mark": ["head"], "line": "Bolted on top of the cylinder, closing it."},
+                {"name": "Head gasket", "group": 0, "mark": ["gasket"], "line": "The gasket clamped between the cylinder head and the block."},
+                {"name": "Cylinder block", "group": 0, "mark": ["block"], "line": "The main casting. It holds the cylinders, the coolant and oil passages, and the crankshaft bearings.", "also": ["block"], "accept": ["block", "ledge"]},
+                {"name": "Wet liner", "group": 1, "mark": ["wetLiner"], "line": "A tube fitted into the block that forms the cylinder wall. The coolant touches its outside.", "also": ["wet sleeve"], "ask_also": true},
+                {"name": "Liner flange", "group": 1, "mark": ["flange"], "line": "The lip round the top of the liner. It sits on a ledge in the block."},
+                {"name": "Liner seals", "group": 1, "mark": ["seals"], "line": "Seal rings near the bottom of a wet liner, between the liner and the block."},
+                {"name": "Water jacket", "group": 2, "mark": ["jacketWet", "headJacket"], "line": "The passages round the cylinder and in the head that the coolant flows through.", "whole": true},
+                {"name": "Crankcase", "group": 2, "mark": ["crankcase"], "line": "The space around the crankshaft, below the cylinder, where the oil collects."}
+              ],
+              "where": {
+                "head": "the thick piece on top",
+                "gasket": "the thin layer between the top piece and the casting",
+                "block": "the big outer casting round the tube",
+                "wetLiner": "the tube the piston slides in",
+                "flange": "the lip sticking out round the top edge of the tube",
+                "seals": "the rings round the outside of the tube, near its bottom end",
+                "jacketWet": "the space round the outside of the tube",
+                "headJacket": "the passages inside the top piece",
+                "crankcase": "the open space underneath the cylinder"
+              },
+              "ignore": ["calloutA", "calloutB"],
+              "next": [{"figure": "cylinder-seals#1", "text": "Next set: rings and piston"}]
+            },
+            {
+              "button": "Practice the names: rings and piston",
+              "setup": ["[data-t=\"wet\"]", "[data-v=\"0\"]"],
+              "groups": ["Rings and piston"],
+              "items": [
+                {"name": "Compression rings", "group": 0, "mark": ["topRing", "secondRing"], "line": "The upper piston rings: here, the top one and the second one."},
+                {"name": "Oil control ring", "group": 0, "mark": ["oilRing"], "line": "Normally the lowest piston ring. It has slots through it.", "also": ["oil ring"]},
+                {"name": "Ring groove", "group": 0, "mark": ["groove"], "line": "One of the grooves cut round the piston that hold the rings. Each ring floats loosely in its groove.", "article": "a"},
+                {"name": "Ring land", "group": 0, "mark": ["lands"], "line": "A band of piston metal between two ring grooves, or above the top one.", "article": "a"},
+                {"name": "Piston skirt", "group": 0, "mark": ["skirt"], "line": "The part of the piston below the rings."}
+              ],
+              "where": {
+                "topRing": "the uppermost of the three dark pieces between the piston and the wall",
+                "secondRing": "the middle one of the three dark pieces",
+                "oilRing": "the lowest of the three, two thin rails with an opening between them",
+                "groove": "the recesses in the piston that the dark pieces sit in",
+                "lands": "the bands of piston metal above and between the recesses",
+                "skirt": "the piston metal below the lowest recess"
+              },
+              "next": [{"figure": "piston-photo", "text": "Now on a real piston"}]
+            }
+          ],
+          "after_heading": "Core definitions",
+          "title": "One cylinder and its seals",
+          "caption": "One cylinder, not this engine, drawn in 3D with the near quarter cut away. Switch between a wet liner, a dry liner and a cylinder bored directly in the block to see what changes, and pull the parts apart along the cylinder axis to see the order they go together in. Close-ups A and B enlarge the rings and the bottom of the wall. Illustrative, not to scale: the clearances, the oil film, the ring and groove sizes and the liner's flange are drawn much larger than real; the small height of the liner top above the block is not shown; the number and position of the liner seals and the single coolant hole are one example; three rings are drawn (diesels usually have 2 to 5); the valves, injector, piston pin and connecting rod are left out."
+        },
+        {
+          "id": "piston-photo",
+          "practice": [
+            {
+              "groups": ["A real piston"],
+              "items": [
+                {"name": "Compression rings", "group": 0, "mark": ["top", "second"], "line": "The upper piston rings: here, the top one and the second one."},
+                {"name": "Ring gap", "group": 0, "mark": ["gap"], "line": "The split in a ring. It lets the ring be fitted over the piston and leaves room for the ring to grow as it heats.", "article": "a", "accept": ["gap", "groove"]},
+                {"name": "Ring land", "group": 0, "mark": ["land"], "line": "A band of piston metal between two ring grooves.", "article": "a"},
+                {"name": "Oil control ring", "group": 0, "mark": ["oil"], "line": "Normally the lowest ring. It has slots through it.", "also": ["oil ring"]},
+                {"name": "Piston skirt", "group": 0, "mark": ["skirt"], "line": "The part of the piston below the rings."}
+              ],
+              "where": {
+                "top": "the uppermost of the three rings",
+                "second": "the middle one of the three rings",
+                "gap": "the opening where the uppermost ring's two ends face each other",
+                "land": "the band of bare piston between the uppermost ring and the next",
+                "oil": "the lowest of the three rings, with openings through it",
+                "skirt": "the smooth lower part of the piston"
+              }
+            }
+          ],
+          "after_heading": "Core definitions",
+          "title": "A real piston and its rings",
+          "caption": "A used piston (a Nüral, from the photo's title) with its three rings, not this engine. Off the engine the rings spring out wider than the piston, so their gaps stand wide open; in the cylinder they are squeezed in and the gaps close up. Here all three gaps face the camera; fitted in an engine they are set apart round the piston, where the manual says (see the ring gaps figure further on). This piston is damaged: the thin dark line running down its front, through the top and the ring lands, is a crack.",
+          "photo": {
+            "file": "commons-photos/Nüral_piston_H268X_-3985.jpg",
+            "sha256": "1fef13ede7e8b45b1d972c93ee997be975bbff55e9b0519f8b71f80265e90a11",
+            "crop": [900, 180, 2400, 2760],
+            "max_width": 1400,
+            "alt": "Photo of a piston with its three rings fitted, gaps facing the camera",
+            "labels": [
+              {"part": "top", "name": "Top compression ring", "text": "The top ring. It seals the gas in the cylinder.", "at": [1224, 581], "side": "left"},
+              {"part": "gap", "name": "Ring gap", "text": "The split in the top ring, wide open here because the ring is off the engine.", "at": [2305, 555]},
+              {"part": "land", "name": "Ring land", "text": "The band of piston metal between the top and second ring grooves.", "at": [1428, 745], "side": "left"},
+              {"part": "second", "name": "Second compression ring", "text": "Holds back gas that gets past the top ring.", "at": [1224, 922], "side": "left"},
+              {"part": "groove", "name": "Ring groove", "text": "Seen here through the second ring's gap: the groove the ring sits in.", "at": [2315, 922]},
+              {"part": "oil", "name": "Oil control ring", "text": "The lowest ring, with slots through it. It scrapes extra oil off the cylinder wall. The coil spring showing at its gap sits behind it and presses it out.", "at": [1428, 1167], "side": "left"},
+              {"part": "skirt", "name": "Piston skirt", "text": "The part of the piston below the rings.", "at": [2346, 2693]}
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Nüral piston H268X -3985",
+              "author": "Raimond Spekking",
+              "license": "CC BY-SA 4.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:N%C3%BCral_piston_H268X_-3985.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "ring-gap-photo",
+          "after_heading": "Core definitions",
+          "title": "A ring gap in the cylinder",
+          "caption": "A small engine (a Briggs & Stratton, from the photo's title) with one piston ring pushed down into its cylinder on its own, and a thin gauge blade in the gap: not this engine. In the cylinder the ring is squeezed in, so its gap is small. How this engine's gaps are checked, and the values, come from its manual.",
+          "photo": {
+            "file": "commons-photos/Jeu_a_la_coupe_segment_-_piston_ring_end_gap_-_Briggs_Stratton_engine.png",
+            "sha256": "fe4b61362b8f752a584a6b99ff7a4c5e1c546bded6626895d9ff93fb79d12d29",
+            "crop": [0, 250, 2200, 1580],
+            "max_width": 1400,
+            "alt": "Photo looking down into a cylinder at a piston ring with a gauge blade in its gap",
+            "labels": [
+              {"part": "gap", "name": "Ring gap", "text": "The split in the ring. The gauge blade is in it.", "at": [1102, 1394]},
+              {"part": "ring", "name": "Piston ring", "text": "A ring pushed into the cylinder without its piston. Its outer face is against the cylinder wall all round.", "at": [1280, 1370]},
+              {"part": "wall", "name": "Cylinder wall", "text": "The bore the piston and its rings slide in.", "at": [1350, 1530]}
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Jeu a la coupe segment - piston ring end gap - Briggs Stratton engine",
+              "author": "Kakoula10",
+              "license": "CC BY-SA 4.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Jeu_a_la_coupe_segment_-_piston_ring_end_gap_-_Briggs_Stratton_engine.png",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "ring-sealing",
+          "after_heading": "Core mechanism",
+          "after_text": "Oil control works on the wall, not with gas",
+          "title": "How gas pressure seals the top ring",
+          "caption": "Goes with Core mechanism items 2 and 3. A close-up of the top compression ring at the cylinder wall. Raise the cylinder pressure to see the gas push the ring down in its groove and out against the wall; the side view below it shows the same ring at its gap, where the gas still leaks. Illustrative: the clearances and the gap are drawn far wider than real, and arrow thickness is relative; no values are given."
+        },
+        {
+          "id": "ring-gaps",
+          "after_heading": "Core mechanism",
+          "after_text": "Oil control works on the wall, not with gas",
+          "title": "Why the ring gaps are not lined up",
+          "caption": "Goes with Core mechanism item 3. A piston with its rings, not this engine; the cylinder wall is left out. Each ring is split at one place, and the gap goes right through it. Switch between gaps lined up and gaps offset to see the path the leaking gas takes. Illustrative, not to scale: the rings, gaps and clearances are drawn much larger than real, and the gap positions are one example: the manual gives where each gap goes."
+        },
+        {
+          "id": "staggered-gaps-tm",
+          "after_heading": "Core mechanism",
+          "after_text": "Oil control works on the wall, not with gas",
+          "title": "Offset gaps, as a service manual draws them",
+          "caption": "Figure 3-25 of TM 9-8000, the US Army's general engine manual, not this engine. Its printed lines mark two ring gaps 60° apart round the piston: in its text, the top and second compression rings are fitted with their gaps offset like this. This engine's manual gives where its gaps go.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 90,
+              "image": 3
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "crop": [120, 1760, 760, 840],
+            "kind": "drawing",
+            "image_width": 360,
+            "alt": "Line drawing of a piston with two ring gaps marked 60 degrees apart",
+            "labels": [
+              {"part": "gap", "name": "Ring gap", "text": "The gap of one of the two compression rings. The second printed line marks the other ring's gap.", "at": [390, 2150]},
+              {"part": "oil", "name": "Oil control ring", "text": "The lowest ring. The openings in it are its slots.", "at": [410, 2242]},
+              {"part": "piston", "name": "Piston", "text": "The piston the rings are fitted to.", "at": [520, 2410]}
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-25, Staggered Ring Gaps (TM 9-8000, p. 3-15)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 90",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed lines and angle are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "oil-control",
+          "after_heading": "Core mechanism",
+          "after_text": "Oil control works on the wall, not with gas",
+          "title": "How the rings keep the oil film thin",
+          "caption": "Goes with Core mechanism item 5. A large close-up of the piston's edge at the cylinder wall in normal running, not this engine. Press Play, or move the piston with the slider: on the way down the rings scrape, and the oil the oil control ring scrapes off gathers between its rails and drains through the slots; on the way up the rings ride over the oil film. Illustrative: the film is drawn far thicker than real, amounts are not to scale, only part of the stroke is drawn, and the ring shapes are one example."
+        },
+        {
+          "id": "side-thrust",
+          "after_heading": "Core mechanism",
+          "after_text": "Side thrust and uneven wear",
+          "title": "Which wall does the piston press on?",
+          "caption": "Front view of a piston, connecting rod and crank, not this engine and not to scale; the rod is drawn 3.5 times the crank radius, one illustrative length. Turn the crank, decide which wall the piston presses against, then see the rod's push split into a part along the bore and a sideways part. Arrow lengths are relative; friction and the piston's own inertia are left out."
+        }
+      ]
+    },
+    {
+      "id": "FIG-L05",
+      "lesson": "L05",
+      "files": ["visuals/figure-kit.js", "visuals/l05-figures.js", "visuals/figures.css", "visuals/photo-figures.js", "visuals/names-practice.js"],
+      "figures": [
+        {
+          "id": "crank-angle-tm",
+          "after_heading": "Prerequisites taught here",
+          "after_text": "This measure is the crank angle",
+          "fold": "Measuring crank rotation, as the manual draws it",
+          "title": "Measuring crank rotation, as the manual draws it",
+          "caption": "One crank throw drawn at each quarter turn, with the degrees of crankshaft rotation counted from TDC. This is TM 9-8000's Fig. 2-24; its own words are printed under each drawing. The arrows show the turn from TDC.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 49,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of one crank throw at 0, 90, 180, 270 and 360 degrees, with arrows showing how far it has turned from top dead center",
+            "labels": [
+              {"part": "pin", "name": "Crankpin", "text": "The offset pin: the long bar between the two side pieces. At 0° it is at its highest, the piston at TDC.", "at": [345, 140], "side": "left"},
+              {"part": "throw", "name": "Crank throw", "text": "The crankpin and the two side pieces that hold it out from the shaft.", "at": [258, 195], "side": "left"},
+              {"part": "main", "name": "Main journal", "text": "The plain shaft at each end, on the crankshaft's own center line. It does not move up and down.", "at": [150, 205], "side": "left"},
+              {"part": "angle", "name": "Crank angle", "text": "The arrow shows how far the crankshaft has turned from TDC: here half a turn, 180°.", "at": [1815, 232]}
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 2-24, Measuring Crankshaft Rotation (TM 9-8000, p. 2-18)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 49",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed words and arrows are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "cylinder-layouts",
+          "after_heading": "Core definitions",
+          "after_text": "The big picture first.",
+          "title": "Three ways to line up the cylinders",
+          "caption": "Each drawing looks along the crankshaft from one end. In a V-type engine two connecting rods share one crankpin, one from each bank. The horizontally opposed drawing does not show how its rods join the crankshaft, which our sources do not settle. Simplified shapes, not any particular engine. Hover or tap a part, or use the list under the drawings, to see what it is."
+        },
+        {
+          "id": "six-crankshaft",
+          "after_heading": "Core definitions",
+          "after_text": "Twelve-cylinder V-type:",
+          "title": "An in-line six crankshaft, from the side and from the end",
+          "caption": "Throws 1 and 6 point the same way, so pistons 1 and 6 reach TDC together. So do 2 and 5, and 3 and 4. Cylinder numbers are TM 9-8000's example, not your engine's: its numbering comes from its manual. Simplified shapes, not to scale. Turn the crankshaft, and turn on Show pairs to color the pairs."
+        },
+        {
+          "id": "crank-throws-tm",
+          "after_heading": "Core definitions",
+          "after_text": "Twelve-cylinder V-type:",
+          "fold": "Crank throws, as the manual draws them",
+          "title": "Crank throws, as the manual draws them",
+          "caption": "TM 9-8000's Fig. 3-35, cut down to its in-line four-cylinder and six-cylinder crankshafts, each with its end view. The numbers are the manual's example numbering, not your engine's; your engine's numbering comes from its manual. The manual's drawings of other engines are left out here.",
+          "practice": [
+            {
+              "groups": ["On the manual's drawing"],
+              "items": [
+                {"name": "Crank throw", "group": 0, "mark": ["throw", "pin"], "line": "The offset part of the crankshaft: a crankpin and the two side pieces that join it to the main journals.", "also": ["throw"], "whole": true, "article": "a", "accept": ["throw", "pin", "pin2", "pin5"]},
+                {"name": "Crankpin", "group": 0, "mark": ["pin"], "line": "Off to one side of the crankshaft's axis. The big end of a connecting rod turns on it. Drawn here as the short filled-in block across the end of each throw.", "also": ["rod journal"], "ask_also": true, "article": "a", "any": true, "accept": ["pin", "pin2", "pin5"]},
+                {"name": "Main journal", "group": 0, "mark": ["main"], "line": "On the crankshaft's axis, in line with the other main journals. It turns in a main bearing.", "article": "a", "any": true, "accept": ["main", "main3"]}
+              ],
+              "points": {
+                "pin2": {
+                  "at": [1075, 455]
+                },
+                "pin5": {
+                  "at": [458, 197]
+                },
+                "main3": {
+                  "at": [365, 375]
+                }
+              },
+              "where": {
+                "pin": "the short filled-in block at the top right of the six-cylinder drawing, next to the big disc, under the manual's printed 6",
+                "throw": "the upright side piece just left of the short filled-in block at the top right of the six-cylinder drawing, next to the big disc",
+                "pin2": "the short filled-in block under the manual's printed 1, on the six-cylinder drawing",
+                "pin5": "the short filled-in block under the manual's printed 1, on the four-cylinder drawing",
+                "main": "the plain round bar in the middle of the six-cylinder drawing, between the manual's printed 2 and 3",
+                "main3": "the plain round bar at the far left end of the four-cylinder drawing"
+              },
+              "closing": "These are the parts from Lesson 2. Count the throws on the six-cylinder crankshaft, and find which ones point the same way."
+            }
+          ],
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 96,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "crop": [0, 0, 2112, 900],
+            "kind": "drawing",
+            "alt": "Line drawings of a four-cylinder and a six-cylinder in-line crankshaft, each with a small end view showing which throws point the same way",
+            "labels": [
+              {"part": "pin", "name": "Crankpin", "text": "Off to one side of the crankshaft's axis. The big end of a connecting rod turns on it. Drawn as the short filled-in block across the end of each throw.", "at": [1745, 203]},
+              {"part": "throw", "name": "Crank throw", "text": "The offset part of the crankshaft: this crankpin and the two side pieces that join it to the main journals.", "at": [1702, 318]},
+              {"part": "main", "name": "Main journal", "text": "On the crankshaft's axis, in line with the other main journals. It turns in a main bearing.", "at": [1262, 515]}
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-35 (TM 9-8000, p. 3-21)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 96",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page to the in-line four and six; the printed drawings and numbers are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "power-ring",
+          "after_heading": "Core mechanism",
+          "after_text": "With gaps (one or four cylinders)",
+          "title": "Power strokes around the 720° cycle",
+          "caption": "Each colored arc is one cylinder's useful push, about 145° in TM 9-8000's example. The ring is the whole 720° cycle. Arcs are numbered by the order they fire in, not by cylinder number. Choose a number of cylinders; where two arcs lie side by side, two cylinders push at once."
+        },
+        {
+          "id": "power-strokes-tm",
+          "after_heading": "Core mechanism",
+          "after_text": "With gaps (one or four cylinders)",
+          "fold": "Power strokes, as the manual draws them",
+          "title": "Power strokes, as the manual draws them",
+          "caption": "TM 9-8000's drawing. Each circle stands for the whole 720° cycle, not one turn. The firing orders are the manual's examples, not your engine's.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 50,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of four sets of rings for one, four, six and eight cylinders, each ring with a filled-in stretch for a 145 degree power stroke, with the overlaps marked",
+            "labels": [
+              {"part": "power", "name": "Power stroke", "text": "The filled-in stretch of the ring, marked POWER 145°, is one cylinder's push. The whole circle is the 720° cycle.", "at": [445, 188], "side": "left"},
+              {"part": "overlap", "name": "Power overlap", "text": "Where one cylinder's push starts before the last has ended: 25° for the six-cylinder example, 55° for the eight-cylinder one.", "at": [1463, 962]},
+              {"part": "order", "name": "Firing order", "text": "The order the cylinders push in, for this example engine only: 1-3-4-2 for the four-cylinder one.", "at": [1374, 608]}
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 2-26, Power Delivery in One-, Four-, Six-, and Eight-Cylinder Engines (TM 9-8000, p. 2-19)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 50",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing, words and numbers are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "stroke-chart",
+          "after_heading": "Worked examples and practice",
+          "after_text": "Use the figure",
+          "title": "Which stroke is each cylinder on?",
+          "caption": "TM 9-8000's six-cylinder example, firing order 1-5-3-6-2-4. Now, in the middle of the scale, cylinder 1 is at TDC on the compression stroke; the scale counts crank angle before and after now. Each stroke is drawn as 180°. Cylinder numbers and the firing order are the manual's example, not your engine's."
+        }
+      ]
+    },
+    {
+      "id": "FIG-L06",
+      "lesson": "L06",
+      "files": ["visuals/figure-kit.js", "visuals/l06-figures.js", "visuals/figures.css", "visuals/photo-figures.js"],
+      "figures": [
+        {
+          "id": "arrows-and-waves",
+          "after_heading": "Prerequisites taught here",
+          "after_text": "The figure \"Arrows that add up",
+          "title": "Arrows that add up, and the wave a turning arrow makes",
+          "caption": "Arrows add tip to tail; equal arrows that close a loop add to zero. The height of a turning hand's tip rises and falls once per turn; a hand turning twice as fast gives a wave that repeats twice per turn. The second hand is drawn half as long only so that the two are easy to tell apart: in an engine the twice-per-turn part is the once-per-turn part divided by the rod ratio (Core mechanism 2), a quarter for a rod ratio of 4. Simplified: no engine parts are drawn here."
+        },
+        {
+          "id": "round-and-up-down",
+          "after_heading": "Core definitions",
+          "after_text": "The figure \"Parts that go round and parts that go up and down\" draws",
+          "title": "Parts that go round and parts that go up and down",
+          "caption": "The counterweight sits 180° from its throw, so its pull is always opposite the throw's. The piston and pin only go up and down; the rod belongs to both groups. Simplified shapes, not any particular engine; the rod's dashed outline says it belongs to both. Hover or tap a part, or use the list under the drawing, to see what it is."
+        },
+        {
+          "id": "counterweights-tm",
+          "after_heading": "Core definitions",
+          "after_text": "The figure \"Parts that go round and parts that go up and down\" draws",
+          "fold": "Counterweights, as the manual draws them",
+          "title": "Counterweights, as the manual draws them",
+          "caption": "TM 9-8000's drawing: a piston and rod on one throw, with the crankshaft counterweights. The manual's label says the counterweights counterbalance the weight of the piston and rod assembly; the lesson explains why that can only be partly true for the piston.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 97,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of a piston and connecting rod on one throw of a crankshaft, with the crankshaft counterweights marked",
+            "labels": [
+              {
+                "part": "piston",
+                "name": "Piston",
+                "text": "Slides up and down in its cylinder. It goes up and down only; it never goes round.",
+                "at": [
+                  600,
+                  330
+                ],
+                "side": "left"
+              },
+              {
+                "part": "rod",
+                "name": "Connecting rod",
+                "text": "Joins the piston to the crankpin. Its upper end goes up and down with the piston and its big end goes round with the crankpin.",
+                "at": [
+                  612,
+                  540
+                ],
+                "side": "left"
+              },
+              {
+                "part": "counterweight",
+                "name": "Counterweight",
+                "text": "A weight on the crankshaft, on the opposite side of the center from its throw. The manual's two arrows point to the lower parts of two of them.",
+                "at": [
+                  690,
+                  860
+                ]
+              },
+              {
+                "part": "shaft",
+                "name": "Crankshaft",
+                "text": "The long shaft the throws are part of. The drawing shows a short length of it with one throw that carries the connecting rod.",
+                "at": [
+                  420,
+                  880
+                ],
+                "side": "left"
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-36, Crankshaft Counterweights (TM 9-8000, p. 3-22)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 97",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "two-waves",
+          "after_heading": "Core mechanism",
+          "after_text": "That is L03's harder reversal at the top.",
+          "title": "One curve, two waves",
+          "caption": "The inertia force over one turn (thick) is the sum of a once-per-turn wave and a smaller twice-per-turn wave. At TDC they add; at BDC they subtract. A longer rod (larger rod ratio) makes the twice-per-turn wave smaller. The dotted curve is the exact one; at a rod ratio of 4 it differs from the total by less than 1% of m·r·ω². Relative sizes only: no engine's numbers."
+        },
+        {
+          "id": "adding-arrows",
+          "after_heading": "Core mechanism, continued: adding the arrows",
+          "after_text": "The figure \"Adding the arrows\" lets you",
+          "title": "Adding the arrows",
+          "caption": "Each cylinder's force is the height of its arrow. For the in-line four the once-per-turn arrows cancel and the twice-per-turn arrows all point the same way; for the in-line six both sets close into triangles. Cylinder numbers are TM 9-8000's example, not your engine's. Rod ratio 4 for the twice-per-turn arrows; the sums start covered."
+        },
+        {
+          "id": "crankshaft-twist",
+          "after_heading": "Core mechanism, continued: twisting",
+          "after_text": "The figures \"A crankshaft twisting and springing back\"",
+          "title": "A crankshaft twisting and springing back",
+          "caption": "Each power stroke twists the crankshaft a little, and it springs back. The front end, furthest from the flywheel, swings most; that is where the vibration damper is fitted. The twist is exaggerated many times, and the motion is illustrative and slowed right down."
+        },
+        {
+          "id": "damper-inside",
+          "after_heading": "Core mechanism, continued: twisting",
+          "after_text": "The figures \"A crankshaft twisting and springing back\"",
+          "title": "Inside a vibration damper",
+          "caption": "Two pieces, a hub on the crankshaft and an outer ring, joined by rubber or by a friction clutch, the two links TM 9-8000 describes. When the crankshaft's front end suddenly speeds up, the outer ring tends to keep its speed; the rubber is squeezed, or the clutch slips until the two turn at the same speed. Simplified sections, not any particular damper; the motion is slowed right down."
+        },
+        {
+          "id": "dampers-tm",
+          "after_heading": "Core mechanism, continued: twisting",
+          "after_text": "The figures \"A crankshaft twisting and springing back\"",
+          "fold": "Vibration dampers, as the manual draws them",
+          "title": "Vibration dampers, as the manual draws them",
+          "caption": "TM 9-8000's drawing of three dampers on the front end of a crankshaft: riveted rubber, bonded rubber, and friction clutch. Its label \"damper\" points to the outer ring. In the riveted-rubber type the manual calls the outer piece a small flywheel: it is the damper's weight, not the engine's flywheel at the other end.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 98,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "crop": [
+              0,
+              0,
+              2112,
+              1700
+            ],
+            "kind": "drawing",
+            "alt": "Line drawing of a crankshaft's front end with three vibration dampers drawn larger: a riveted-rubber type and a friction-clutch type in section, and a bonded-rubber type seen from the front",
+            "labels": [
+              {
+                "part": "outer-b",
+                "name": "Outer ring",
+                "text": "The heavy outer piece of the bonded-rubber damper. The manual labels it “damper”.",
+                "at": [
+                  1697,
+                  723
+                ]
+              },
+              {
+                "part": "hub-b",
+                "name": "Hub",
+                "text": "The inner piece, fixed on the crankshaft's front end.",
+                "at": [
+                  1684,
+                  823
+                ]
+              },
+              {
+                "part": "rubber",
+                "name": "Rubber isolator",
+                "text": "The rubber bonded between the hub and the outer ring.",
+                "at": [
+                  1666,
+                  1037
+                ]
+              },
+              {
+                "part": "clutch",
+                "name": "Friction clutch",
+                "text": "The adjustable friction link between the hub and the outer ring in the friction type.",
+                "at": [
+                  1006,
+                  1257
+                ]
+              },
+              {
+                "part": "screw",
+                "name": "Adjusting screw",
+                "text": "Sets how hard the clutch's surfaces are pressed together.",
+                "at": [
+                  974,
+                  1326
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-37, Vibration Damper (TM 9-8000, p. 3-23)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 98",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIG-L07",
+      "lesson": "L07",
+      "files": [
+        "visuals/figure-kit.js",
+        "visuals/l07-figures.js",
+        "visuals/figures.css",
+        "visuals/photo-figures.js",
+        "visuals/names-practice.js"
+      ],
+      "figures": [
+        {
+          "id": "valve-parts",
+          "after_heading": "Core definitions",
+          "after_text": "The figure \"A valve and its parts\" draws an installed valve",
+          "title": "A valve and its parts",
+          "caption": "A poppet valve and the parts that hold and seal it, from the cylinder up. The face closes on the seat; the stem slides in the guide; the stem seal, spring, retainer and keepers sit at the top of the stem. A general example, not any engine's parts.",
+          "practice": [
+            {
+              "setup": [
+                "[data-seat=\"cut\"]",
+                "[data-apart=\"off\"]",
+                "[data-rot=\"plain\"]"
+              ],
+              "groups": [
+                "The valve",
+                "In the cylinder head",
+                "At the top of the stem"
+              ],
+              "items": [
+                {
+                  "name": "Valve head",
+                  "group": 0,
+                  "mark": [
+                    "valveHead"
+                  ],
+                  "accept": [
+                    "valveHead",
+                    "valveFace"
+                  ],
+                  "line": "The wide, round end of the valve. It closes the opening between the port and the cylinder."
+                },
+                {
+                  "name": "Valve face",
+                  "group": 0,
+                  "mark": [
+                    "valveFace"
+                  ],
+                  "line": "The angled band round the edge of the valve head. It is the part that touches the seat."
+                },
+                {
+                  "name": "Valve stem",
+                  "group": 0,
+                  "mark": [
+                    "valveStem"
+                  ],
+                  "line": "The long, thin rod of the valve. It slides in the guide, and the valve opens by moving along it.",
+                  "article": "a"
+                },
+                {
+                  "name": "Valve seat",
+                  "group": 1,
+                  "mark": [
+                    "valveSeat"
+                  ],
+                  "accept": [
+                    "valveSeat",
+                    "seatInsert"
+                  ],
+                  "also": [
+                    "valve seat insert"
+                  ],
+                  "ask_also": false,
+                  "line": "The ring in the cylinder head that the face closes against. It is cut in the head itself or made as a separate ring, an insert.",
+                  "article": "a"
+                },
+                {
+                  "name": "Valve guide",
+                  "group": 1,
+                  "mark": [
+                    "valveGuide"
+                  ],
+                  "line": "The close-fitting bore in the head that the stem slides in. Here it is a tube pressed into the head.",
+                  "article": "a"
+                },
+                {
+                  "name": "Valve stem seal",
+                  "group": 2,
+                  "mark": [
+                    "stemSeal"
+                  ],
+                  "line": "A small seal on the stem at the top of the guide. It acts like an umbrella: most of the oil running down the stem is kept away from the guide.",
+                  "article": "a"
+                },
+                {
+                  "name": "Valve spring",
+                  "group": 2,
+                  "mark": [
+                    "valveSpring"
+                  ],
+                  "line": "The coil round the stem. It keeps the valve closed until the cam opens it.",
+                  "article": "a"
+                },
+                {
+                  "name": "Valve spring retainer",
+                  "group": 2,
+                  "mark": [
+                    "retainer"
+                  ],
+                  "line": "The cup at the top of the spring that holds the spring on the stem.",
+                  "article": "a"
+                },
+                {
+                  "name": "Valve keepers",
+                  "group": 2,
+                  "mark": [
+                    "keepers"
+                  ],
+                  "line": "Two small wedge-shaped pieces that lock the retainer onto the stem."
+                }
+              ],
+              "ignore": [
+                "port",
+                "head",
+                "chamber",
+                "rotator"
+              ],
+              "order": "from the cylinder up",
+              "where": {
+                "valveHead": "the wide, round disc at the bottom of the thin upright rod",
+                "valveFace": "the angled band round the edge of that disc",
+                "valveStem": "the thin upright rod itself, from the disc up to the top",
+                "valveSeat": "the ring in the casting that the edge of the disc rests on",
+                "valveGuide": "the tube in the casting that the thin rod slides through",
+                "stemSeal": "the small cap on the thin rod just above the tube",
+                "valveSpring": "the coil round the thin rod, above the casting",
+                "retainer": "the wide cup at the top of the coil",
+                "keepers": "the two small pieces at the very top of the thin rod, inside the cup"
+              },
+              "closing": "These are the parts of a valve assembly. Next: what each one keeps apart."
+            }
+          ]
+        },
+        {
+          "id": "valve-assembly-tm",
+          "after_heading": "Core definitions",
+          "after_text": "The figure \"A valve and its parts\" draws an installed valve",
+          "fold": "The valve assembly, as the manual draws it",
+          "title": "The valve assembly, as the manual draws it",
+          "caption": "TM 9-8000's drawing of a valve with its seal, spring, retainer and keepers, pulled apart. Its labels say 'valve retainer' and 'valve seal' for the valve spring retainer and the valve stem seal.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 104,
+              "image": 2
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of a valve pulled apart along its stem line: two keepers, a retainer, a coil spring, a seal and the valve, each named by the manual",
+            "labels": [
+              {
+                "part": "keepers",
+                "name": "Valve keepers",
+                "text": "Two small pieces that lock the retainer onto the top of the stem. The manual's label says 'valve keepers'.",
+                "at": [
+                  385,
+                  62
+                ]
+              },
+              {
+                "part": "retainer",
+                "name": "Valve spring retainer",
+                "text": "The cup that holds the top of the spring. The manual's label says 'valve retainer'.",
+                "at": [
+                  318,
+                  208
+                ]
+              },
+              {
+                "part": "spring",
+                "name": "Valve spring",
+                "text": "Coiled round the stem. It keeps the valve closed until the cam opens it.",
+                "at": [
+                  412,
+                  395
+                ]
+              },
+              {
+                "part": "seal",
+                "name": "Valve stem seal",
+                "text": "A small seal on the stem at the top of the guide. The manual's label says 'valve seal'.",
+                "at": [
+                  345,
+                  625
+                ]
+              },
+              {
+                "part": "stem",
+                "name": "Valve stem",
+                "text": "The long, thin rod of the valve. It slides in the guide.",
+                "at": [
+                  352,
+                  850
+                ]
+              },
+              {
+                "part": "head",
+                "name": "Valve head",
+                "text": "The wide, round end of the valve. Its angled edge, the face, rests on the seat.",
+                "at": [
+                  350,
+                  1100
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-50, Valve Springs, Retainers, and Seals (TM 9-8000, p. 3-29)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 104",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "lifter-types",
+          "after_heading": "Core mechanism, continued: the lifters and the lash",
+          "after_text": "The figure \"Lifter types\" draws the four lifters side by side",
+          "title": "Lifter types",
+          "caption": "Four kinds of lifter. A flat-faced lifter meets a slightly tapered lobe off its center, so it turns as it works (TM 9-8000); a roller lifter rolls along the lobe. The hydraulic lifter's inside is in Lesson 8."
+        },
+        {
+          "id": "lifters-tm",
+          "after_heading": "Core mechanism, continued: the lifters and the lash",
+          "after_text": "The figure \"Lifter types\" draws the four lifters side by side",
+          "fold": "Lifters, as the manual draws them",
+          "title": "Lifters, as the manual draws them",
+          "caption": "TM 9-8000's drawing of mechanical lifters: an adjustable one with an adjusting screw and locknut (for engines with the valves in the block), a mushroom lifter, a plain one with a socket for the pushrod, and a roller lifter. 'Cam face' is the manual's label for the surface that meets the lobe. The manual's labels are small on a phone: turn the phone sideways, or open the picture larger.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 107,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of four mechanical lifters: an adjustable one with an adjusting screw and locknut, a mushroom lifter, a plain one with a pushrod socket, and a roller lifter",
+            "labels": [
+              {
+                "part": "screw",
+                "name": "Adjusting screw",
+                "text": "A screw that sets the gap (lash), held by a locknut, as the manual's drawing labels it.",
+                "at": [
+                  272,
+                  535
+                ],
+                "side": "left"
+              },
+              {
+                "part": "mushroom",
+                "name": "Mushroom lifter",
+                "text": "A lifter whose foot is wider than its body, like a mushroom's cap. The manual's label for its underside is 'cam face'.",
+                "at": [
+                  915,
+                  290
+                ],
+                "side": "left"
+              },
+              {
+                "part": "roller",
+                "name": "Roller lifter",
+                "text": "A lifter with a roller held in a fork at its foot, where it meets the lobe.",
+                "at": [
+                  1900,
+                  290
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-55, Mechanical Tappets (TM 9-8000, p. 3-32)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 107",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "three-spaces",
+          "after_heading": "Core mechanism",
+          "after_text": "The figure \"Three spaces at a valve\" draws the three spaces",
+          "title": "Three spaces at a valve",
+          "caption": "Three spaces meet at every valve. Each part either separates two of them or holds the others in place."
+        },
+        {
+          "id": "exhaust-heat",
+          "after_heading": "Core mechanism, continued: why exhaust valves are built differently",
+          "after_text": "The figure \"Where an exhaust valve's heat goes\" draws the paths.",
+          "title": "Where an exhaust valve's heat goes",
+          "caption": "An exhaust valve gets rid of its heat by conduction: through the face into the seat when it is closed, and up the stem into the guide. A sodium-filled valve carries more of its head's heat to the stem (TM 9-8000; Heywood). TM 9-8000 gives the exhaust valve's temperature as possibly over 1300 °F (704.4 °C)."
+        },
+        {
+          "id": "exhaust-valves-tm",
+          "after_heading": "Core mechanism, continued: why exhaust valves are built differently",
+          "after_text": "\"Exhaust valves, as the manual draws them\" is TM 9-8000's drawing",
+          "fold": "Exhaust valves, as the manual draws them",
+          "title": "Exhaust valves, as the manual draws them",
+          "caption": "TM 9-8000's drawing of two exhaust valves: A, a hard-faced valve; B, a sodium-filled valve with a hollow head and stem partly filled with sodium.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 103,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of two exhaust valves cut open: a hard-faced valve with the hard facing marked, and a sodium-filled valve with a hollow head and stem partly filled with sodium",
+            "labels": [
+              {
+                "part": "hard",
+                "name": "Hard facing",
+                "text": "A hard layer put on the face of some exhaust valves. TM 9-8000 says it keeps the face from taking on the shape of the seat at high temperatures.",
+                "at": [
+                  312,
+                  70
+                ]
+              },
+              {
+                "part": "sodium-valve",
+                "name": "Sodium-filled valve",
+                "text": "A valve made hollow through the head and stem and partly filled with sodium.",
+                "at": [
+                  594,
+                  250
+                ]
+              },
+              {
+                "part": "sodium",
+                "name": "Sodium",
+                "text": "The metal sealed in the hollow. The manual's label says 'partially filled with metallic sodium'.",
+                "at": [
+                  628,
+                  300
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-47, Exhaust Valve Configurations (TM 9-8000, p. 3-28)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 103",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "valvetrain-layouts",
+          "after_heading": "Core mechanism, continued: how the cam reaches the valve",
+          "after_text": "The figure \"Three ways from cam to valve\" draws the three layouts",
+          "title": "Three ways from cam to valve",
+          "caption": "Three ways the push gets from cam to valve. The farther the camshaft is from the valve, the more parts move with it. Where the lash is set varies; the engine's manual shows where."
+        },
+        {
+          "id": "valvetrains-tm",
+          "after_heading": "Core mechanism, continued: how the cam reaches the valve",
+          "after_text": "\"An overhead camshaft, as the manual draws it\" is TM 9-8000's drawing",
+          "fold": "An overhead camshaft, as the manual draws it",
+          "title": "An overhead camshaft, as the manual draws it",
+          "caption": "TM 9-8000's drawing of a single overhead camshaft working the valve directly through a lifter (the manual's view A; the figure's other view is not shown here).",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 56,
+              "image": 1
+            },
+            "crop": [
+              0,
+              0,
+              800,
+              1197
+            ],
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of a cut-away overhead camshaft cylinder head: the camshaft pressing on a lifter over the valve and its spring",
+            "labels": [
+              {
+                "part": "camshaft-a",
+                "name": "Camshaft",
+                "text": "The shaft that carries the cam lobes, seen end-on. In view A its lobe presses straight on a lifter.",
+                "at": [
+                  345,
+                  105
+                ]
+              },
+              {
+                "part": "lifter-a",
+                "name": "Lifter",
+                "text": "The cup over the valve stem and spring that the lobe presses on directly.",
+                "at": [
+                  440,
+                  250
+                ],
+                "side": "left"
+              },
+              {
+                "part": "spring-a",
+                "name": "Valve spring",
+                "text": "Coiled round the valve stem. It closes the valve once the lobe has passed.",
+                "at": [
+                  433,
+                  340
+                ],
+                "side": "left"
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 2-38, Single Overhead Camshaft Configurations (TM 9-8000, p. 2-25)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 56",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page to view A only; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "valve-gear-old-diesel",
+          "after_heading": "Core mechanism, continued: how the cam reaches the valve",
+          "after_text": "\"An overhead camshaft, as the manual draws it\" is TM 9-8000's drawing",
+          "fold": "Valve gear on real engines",
+          "title": "On an old stationary diesel",
+          "caption": "An old stationary diesel (a Werkspoor, from the photo's title) with its valve gear open, not this engine. The pushrods come up to the rocker arms from a camshaft below, out of sight. The large columns and the fittings on them are not labelled: the course's sources do not name them. Hover or tap a label to see what the part does.",
+          "practice": [
+            {
+              "groups": [
+                "On an old stationary diesel"
+              ],
+              "items": [
+                {
+                  "name": "Pushrod",
+                  "group": 0,
+                  "mark": [
+                    "pushrod"
+                  ],
+                  "line": "Carries the push up from below to the rocker arm. Its top end meets the end of the arm.",
+                  "article": "a"
+                },
+                {
+                  "name": "Rocker arm",
+                  "group": 0,
+                  "mark": [
+                    "rocker"
+                  ],
+                  "line": "A lever. The pushrod pushes up on one end, so its other end pushes a valve open.",
+                  "article": "a"
+                },
+                {
+                  "name": "Valve spring",
+                  "group": 0,
+                  "mark": [
+                    "spring"
+                  ],
+                  "line": "Coiled round a valve stem. It closes the valve once the cam lobe has passed.",
+                  "article": "a"
+                }
+              ],
+              "where": {
+                "pushrod": "the plain straight rod standing upright in front, its top under the end of one of the levers across the top",
+                "rocker": "one of the levers lying across the top, with a round bulge in the middle",
+                "spring": "the open coil at the left, round an upright rod"
+              },
+              "closing": "The same parts on drawings and on a real, oily engine. A photo is harder to read than a drawing: look for the shapes, not the colours."
+            }
+          ],
+          "photo": {
+            "file": "commons-photos/Werkspoor_diesel_valve_train.jpg",
+            "sha256": "34ef6390c4d0941cdc05738a6ab26d6f83d123ca646a8063956ee5d20f2348af",
+            "crop": [
+              380,
+              480,
+              1100,
+              900
+            ],
+            "max_width": 1400,
+            "alt": "Photo of the valve gear of an old stationary diesel with the cover off: rocker arms lying across the top, coil springs and upright pushrods",
+            "labels": [
+              {
+                "part": "rocker",
+                "name": "Rocker arm",
+                "text": "One of the levers across the top. A pushrod pushes up on one end, and the other end pushes a valve open.",
+                "at": [
+                  820,
+                  771
+                ]
+              },
+              {
+                "part": "pushrod",
+                "name": "Pushrod",
+                "text": "Carries the push up from below to the rocker arm. Its top end meets the end of the arm.",
+                "at": [
+                  957,
+                  1109
+                ]
+              },
+              {
+                "part": "spring",
+                "name": "Valve spring",
+                "text": "Coiled round a valve stem. It closes the valve once the cam lobe has passed.",
+                "at": [
+                  530,
+                  1000
+                ],
+                "side": "left"
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Werkspoor diesel valve train",
+              "author": "Uberprutser",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Werkspoor_diesel_valve_train.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "valve-gear-truck-diesel",
+          "after_heading": "Core mechanism, continued: how the cam reaches the valve",
+          "after_text": "\"An overhead camshaft, as the manual draws it\" is TM 9-8000's drawing",
+          "fold": "Valve gear on real engines",
+          "title": "On a truck diesel",
+          "caption": "A Volvo truck diesel (a D13A, from the photo's description) with its valve cover off, not this engine. The course's only source for the photo is its Commons description, which says 'camshaft and valve train'. Which shaft is the camshaft and where it runs is not labelled: the photo alone does not settle it. Parts that the course's sources do not name are left unlabelled. Hover or tap a label to see what the part does.",
+          "photo": {
+            "file": "commons-photos/Diesel_engine_valve_train.JPG",
+            "sha256": "26e94df3a3e2c6c50d5dcf50fc3ffcb12f221c386b525eaaed74968e092e15e6",
+            "crop": [
+              380,
+              620,
+              700,
+              560
+            ],
+            "max_width": 1400,
+            "alt": "Photo of the valve gear of a truck diesel with the cover off: big rocker arms above rows of oily valve springs",
+            "labels": [
+              {
+                "part": "rocker",
+                "name": "Rocker arm",
+                "text": "A lever on a shaft. The push on one end becomes a push on a valve at the other.",
+                "at": [
+                  510,
+                  835
+                ],
+                "side": "left"
+              },
+              {
+                "part": "spring",
+                "name": "Valve spring",
+                "text": "Coiled round a valve stem. It closes the valve once the cam lobe has passed.",
+                "at": [
+                  430,
+                  1000
+                ],
+                "side": "left"
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Diesel engine valve train",
+              "author": "Panoha",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Diesel_engine_valve_train.JPG",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "camshaft-drives",
+          "after_heading": "Core mechanism, continued: driving and holding the camshaft",
+          "after_text": "The figure \"Gears, chain and belt\" draws the three drives",
+          "title": "Gears, chain and belt",
+          "caption": "Three ways to drive the camshaft at half the crankshaft's speed. Two gears that mesh turn opposite ways; two sprockets linked by a chain or belt turn the same way. A chain or belt can only pull, so one side carries the drive and the other is mostly loose; the tensioner keeps it tight (TM 9-8000). The tooth counts are chosen for the drawing."
+        },
+        {
+          "id": "camshaft-drives-tm",
+          "after_heading": "Core mechanism, continued: driving and holding the camshaft",
+          "after_text": "\"Camshaft drives, as the manual draws them\" is TM 9-8000's drawing",
+          "fold": "Camshaft drives, as the manual draws them",
+          "title": "Camshaft drives, as the manual draws them",
+          "caption": "TM 9-8000's drawing of a gear drive, a chain drive and a belt drive, with timing marks and tensioners. The manual's labels are small on a phone: turn the phone sideways, or open the picture larger.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 106,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of three camshaft drives: a gear drive, a chain drive and a belt drive, with timing marks and tensioners marked by the manual",
+            "labels": [
+              {
+                "part": "gears",
+                "name": "Timing gears",
+                "text": "A small gear on the crankshaft meshing with a larger gear on the camshaft. The teeth are cut at a slant.",
+                "at": [
+                  200,
+                  330
+                ],
+                "side": "left"
+              },
+              {
+                "part": "mark",
+                "name": "Timing mark",
+                "text": "A mark on a gear. The manual's arrows point to the marks that are lined up.",
+                "at": [
+                  321,
+                  596
+                ],
+                "side": "left"
+              },
+              {
+                "part": "sprocket",
+                "name": "Sprocket",
+                "text": "A toothed wheel that the belt runs over: here the upper one, on the camshaft. A chain runs over sprockets too, as in the middle drawing.",
+                "at": [
+                  1745,
+                  150
+                ]
+              },
+              {
+                "part": "tensioner-c",
+                "name": "Tensioner",
+                "text": "Presses on the belt to keep it tight; here it is a wheel.",
+                "at": [
+                  1688,
+                  478
+                ]
+              },
+              {
+                "part": "belt",
+                "name": "Timing belt",
+                "text": "A toothed belt that links the sprockets. The manual's drawing shows three toothed wheels on the belt and the tensioner wheel.",
+                "at": [
+                  1895,
+                  520
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-53, Driving the Camshaft (TM 9-8000, p. 3-31)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 106",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "timing-gears-photo-l07",
+          "after_heading": "Core mechanism, continued: driving and holding the camshaft",
+          "after_text": "\"Camshaft drives, as the manual draws them\" is TM 9-8000's drawing",
+          "fold": "Timing gears on a real engine",
+          "title": "Timing gears on a real engine",
+          "caption": "Timing gears with the front cover off, on the front of a tractor diesel (a Valmet 361, from the photo's title), not this engine: one layout of many. The crankshaft drives the big middle gear, and that gear drives the two gears at the top. Only the parts we can be sure of are labelled: the photo does not show which top gear turns the camshaft and which the injection pump, and any timing marks are too small to make out here.",
+          "photo": {
+            "file": "commons-photos/Valmet361jakopää.jpg",
+            "sha256": "f3adf231d2146de2485355dbd34bb0fff880b26b53c1ab414326de79916a6345",
+            "crop": [
+              0,
+              110,
+              766,
+              860
+            ],
+            "max_width": 1400,
+            "alt": "Photo of the timing gears on the front of a tractor diesel with the cover off",
+            "labels": [
+              {
+                "part": "idler",
+                "name": "Idler gear",
+                "text": "The big middle gear. It sits between the crankshaft gear and the gears it drives and passes the drive on.",
+                "at": [
+                  215,
+                  520
+                ],
+                "side": "left"
+              },
+              {
+                "part": "crank",
+                "name": "Crankshaft",
+                "text": "The front end of the crankshaft. The gear on it drives the whole gear train.",
+                "at": [
+                  328,
+                  800
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Valmet361jakopää",
+              "author": "Ks1030",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Valmet361jakop%C3%A4%C3%A4.jpg",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "end-pivot-ohc",
+          "after_heading": "Core mechanism, continued: the lifters and the lash",
+          "after_text": "The figure \"An overhead camshaft with end-pivot rockers\" draws a layout",
+          "title": "An overhead camshaft with end-pivot rockers",
+          "caption": "An overhead camshaft working the valve through a rocker arm that pivots at one end. A general example."
+        }
+      ]
+    },
+    {
+      "id": "FIG-L08",
+      "lesson": "L08",
+      "files": [
+        "visuals/figure-kit.js",
+        "visuals/l08-figures.js",
+        "visuals/figures.css",
+        "visuals/photo-figures.js"
+      ],
+      "figures": [
+        {
+          "id": "cam-lift",
+          "after_heading": "Core definitions",
+          "after_text": "The figure \"One turn of the cam, one lift of the valve\" turns a cam under its lifter",
+          "title": "One turn of the cam, one lift of the valve",
+          "caption": "One valve opened directly by an overhead camshaft. The valve's lift follows the lobe's shape: zero while the round part of the cam is under the lifter, most at the top of the lobe. The open period is drawn as 125.5 camshaft degrees, which is 251 crankshaft degrees, the duration in the DOE handbook's example; the shape of the hump is illustrative. Drawn without the lash gap, which comes later in the lesson. The angles count from an arbitrary start, not from TDC."
+        },
+        {
+          "id": "rocker-lever",
+          "after_heading": "Core mechanism",
+          "after_text": "The figure \"The rocker arm as a lever\" draws a pushrod engine's rocker arm",
+          "title": "The rocker arm as a lever",
+          "caption": "A rocker arm turns on its shaft, so both ends turn through the same angle and the end farther from the shaft moves farther. With the made-up lengths of the lesson's example (30 mm and 45 mm), the valve moves 1.5 times as far as the lifter. Real rocker arms' lengths come from their maker."
+        },
+        {
+          "id": "spring-speed",
+          "after_heading": "Core mechanism, continued: the spring and engine speed",
+          "after_text": "The figure \"What the spring must do, slow and fast\" draws the force",
+          "title": "What the spring must do, slow and fast",
+          "caption": "Near the top of the lobe the parts are still moving away from the cam, and only the spring can turn them back. At twice the speed the same lobe asks for four times the force; the spring gives the same force as before. Bar sizes are illustrative."
+        },
+        {
+          "id": "timing-circle",
+          "after_heading": "Worked examples and practice",
+          "after_text": "\"Valve timing on a circle\" draws the crankshaft's position as a circle",
+          "title": "Valve timing on a circle",
+          "caption": "The DOE handbook's generic four-stroke diesel example: when each valve opens and closes, as crankshaft positions round a circle. The handbook says its timing marks vary from engine to engine; every engine's own timing comes from its manual."
+        },
+        {
+          "id": "two-lobes",
+          "after_heading": "Core mechanism, continued: where each lobe points",
+          "after_text": "The figure \"Two lobes for one cylinder\" draws a camshaft end-on",
+          "title": "Two lobes for one cylinder",
+          "caption": "Where one cylinder's two lobes point, from its valve timing, assuming each lobe is symmetric so that its top meets the lifter at the middle of the valve's open period. A quarter turn for valves that open and close exactly at the dead centres; 100 camshaft degrees for the DOE handbook's example. Below: the intake lobes of TM 9-8000's example six, 60 camshaft degrees apart in the firing order. Not any engine's camshaft."
+        },
+        {
+          "id": "camshafts-photo",
+          "after_heading": "Core mechanism, continued: where each lobe points",
+          "after_text": "The figure \"Two lobes for one cylinder\" draws a camshaft end-on",
+          "title": "Lobes on real camshafts",
+          "caption": "The cylinder head of a Toyota 1KD-FTV engine (the engine named in the photo's description), seen from above with its cam cover off: two overhead camshafts, with their lobes pointing in different directions. Not this course's engine. Photo: Игоревич, CC BY-SA 3.0, via Wikimedia Commons. Hover or tap a label to see what the part does.",
+          "photo": {
+            "file": "commons-photos/Cylinder_head_of_1KD-FTV.JPG",
+            "sha256": "6512d556967cebee7074de867818d793198e23a7ab7967179426bd54feea85c4",
+            "crop": [
+              0,
+              230,
+              1920,
+              670
+            ],
+            "max_width": 1400,
+            "alt": "Photo of a cylinder head from above with its cover off: two camshafts side by side, each with lobes between bearing caps, and gears at the right-hand end",
+            "labels": [
+              {
+                "part": "camshaft-upper",
+                "name": "Camshaft",
+                "text": "One of the two camshafts, the upper one in the photo. Its lobes point in different directions round the shaft.",
+                "at": [
+                  1020,
+                  450
+                ],
+                "side": "left"
+              },
+              {
+                "part": "lobe-upper",
+                "name": "Cam lobe",
+                "text": "A lobe on the upper camshaft: the raised part of the cam, here pointing down in the photo.",
+                "at": [
+                  1400,
+                  450
+                ]
+              },
+              {
+                "part": "camshaft-lower",
+                "name": "Camshaft",
+                "text": "The other camshaft, the lower one in the photo.",
+                "at": [
+                  1450,
+                  640
+                ]
+              },
+              {
+                "part": "lobe-lower-a",
+                "name": "Cam lobe",
+                "text": "A lobe on the lower camshaft, its raised part pointing up in the photo.",
+                "at": [
+                  490,
+                  600
+                ],
+                "side": "left"
+              },
+              {
+                "part": "lobe-lower-b",
+                "name": "Cam lobe",
+                "text": "Another lobe on the lower camshaft, its raised part pointing down: a different direction from its neighbour's.",
+                "at": [
+                  1050,
+                  720
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "photo",
+              "title": "Cylinder head of 1KD-FTV",
+              "author": "Игоревич",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "source": "Wikimedia Commons",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Cylinder_head_of_1KD-FTV.JPG",
+              "changes": "Cropped; labels added.",
+              "share_alike": true
+            }
+          }
+        },
+        {
+          "id": "lash-lift",
+          "after_heading": "Core mechanism, continued: what lash changes",
+          "after_text": "The figure \"What lash does to the valve's lift\" draws the lifter's rise",
+          "title": "What lash does to the valve's lift",
+          "caption": "The lifter must take up the gap before the valve moves, so the valve opens later, closes earlier and lifts less than the lobe alone would make it. Drawn with one gap at the valve, far larger than real; shapes illustrative; the crankshaft degrees count from an arbitrary start. The lash value, where it is set and whether hot or cold come from the engine's manual."
+        },
+        {
+          "id": "hydraulic-lifter",
+          "after_heading": "Core mechanism, continued: the hydraulic lifter",
+          "after_text": "a hydraulic lifter keeps the clearance at zero, so there is usually no lash to set",
+          "title": "Inside a hydraulic lifter",
+          "caption": "A hydraulic lifter, after TM 9-8000's description: oil from the engine fills the space under the plunger through a check valve; when the lobe lifts the lifter, the check valve closes and the trapped oil makes the lifter one solid piece. The pushrod rests in a seat closing the plunger's top. The steady oil supply keeps the clearance at zero. A general example."
+        },
+        {
+          "id": "hydraulic-lifter-tm",
+          "after_heading": "Core mechanism, continued: the hydraulic lifter",
+          "after_text": "a hydraulic lifter keeps the clearance at zero, so there is usually no lash to set",
+          "fold": "The hydraulic lifter, as the manual draws it",
+          "title": "The hydraulic lifter, as the manual draws it",
+          "caption": "TM 9-8000's drawing of a hydraulic lifter, open and closed. Oil enters through passages 1, 2 and 3. Its labels include parts this lesson does not name; the three the lesson uses are the lifter body, the plunger and the check valve. The manual's labels are small on a phone: turn the phone sideways, or open the picture larger.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 108,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of a hydraulic lifter cut open in two views, valve open and valve closed, standing on a cam lobe in its bore, with the plunger, check valve and oil passages 1 to 3 marked by the manual",
+            "labels": [
+              {
+                "part": "body",
+                "name": "Lifter body",
+                "text": "The hollow outer part, which rides on the lobe. The manual's label says 'lifter body'.",
+                "at": [
+                  470,
+                  174
+                ],
+                "side": "left"
+              },
+              {
+                "part": "plunger",
+                "name": "Plunger",
+                "text": "The piece that slides inside the body; the pushrod rests in a seat that closes its top.",
+                "at": [
+                  508,
+                  478
+                ],
+                "side": "left"
+              },
+              {
+                "part": "check",
+                "name": "Check valve",
+                "text": "The valve at the bottom of the plunger that lets oil into the space under it and stops it coming back out. The manual's label says 'check valve'.",
+                "at": [
+                  514,
+                  610
+                ],
+                "side": "left"
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 3-56, Hydraulic Tappets (TM 9-8000, p. 3-33)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 108",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        },
+        {
+          "id": "valves-closed",
+          "after_heading": "Worked examples, continued: which valves can be checked",
+          "after_text": "It draws the six cylinders of TM 9-8000's example, firing order 1-5-3-6-2-4",
+          "title": "Which valves are closed? Cylinder 1 at TDC on the compression stroke",
+          "caption": "TM 9-8000's example six (firing order 1-5-3-6-2-4) with the DOE handbook's example timing on every cylinder, cylinder 1 at TDC on its compression stroke. A valve's lash can be checked only with its lifter on the round part of the cam; how close to an opening or closing is too close, and which valves to check at which position, come from the engine's manual."
+        },
+        {
+          "id": "timing-circle-tm",
+          "after_heading": "Worked examples, continued: which valves can be checked",
+          "after_text": "\"Valve timing, as the manual draws it\" is TM 9-8000's own drawing of this timing",
+          "fold": "Valve timing, as the manual draws it",
+          "title": "Valve timing, as the manual draws it",
+          "caption": "TM 9-8000's drawing of its example valve timing on a circle, the example you worked in the first session and use again here: intake 28° before TDC to 71° after BDC, exhaust 78° before BDC to 45° after TDC, 73° of overlap. The manual's numbers are small on a phone: turn the phone sideways, or open the picture larger.",
+          "photo": {
+            "pdf": {
+              "file": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+              "page": 67,
+              "image": 1
+            },
+            "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044",
+            "kind": "drawing",
+            "alt": "Line drawing of a valve timing diagram: two rings round a centre, with top dead center at the top, the intake and exhaust opening and closing points marked in degrees, the durations of both valves and the valve overlap",
+            "labels": [
+              {
+                "part": "tdc",
+                "name": "TDC",
+                "text": "Top dead centre, at the top of the circle; the manual's words say 'top dead center'.",
+                "at": [
+                  770,
+                  252
+                ]
+              },
+              {
+                "part": "bdc",
+                "name": "BDC",
+                "text": "Bottom dead centre, opposite TDC, where the manual's 71 and 78 degree arcs meet. The manual does not print the words here.",
+                "at": [
+                  770,
+                  806
+                ]
+              }
+            ],
+            "credit": {
+              "kind": "drawing",
+              "title": "Figure 2-55, Valve Timing Diagram Showing Valve Overlap (TM 9-8000, p. 2-36)",
+              "author": "Headquarters, Department of the Army",
+              "license": "Public domain (US government work)",
+              "license_url": null,
+              "source": "TM 9-8000 with Change 1, PDF page 67",
+              "source_url": "https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/",
+              "changes": "Cropped from the page; the printed drawing and words are the manual's; our labels added.",
+              "share_alike": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

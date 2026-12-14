@@ -1,0 +1,301 @@
+{
+ "artifact_id": "FIG-L05",
+ "reviewed": false,
+ "reviewer": null,
+ "revisions": [
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-sonnet-5-5), figure build for L05; not yet reviewed",
+   "change": "Claims FIG-L05-C01 to FIG-L05-C14 added for the three photo figures (Figs. 2-24, 3-35 and 2-26), the layouts figure, the in-line six crankshaft, the power ring and the stroke chart."
+  },
+  {
+   "date": "2026-12-13",
+   "by": "generator (claude-opus-5-5), review round 1 fixes; not yet re-reviewed",
+   "change": "C03, C04, C08, C09 and C12 revised: parts described by shape not shade; the C04 dot position corrected; the opposed panel no longer draws a shared crankpin and C09 quotes TM's actual words; the stroke chart's scale counts from now."
+  }
+ ],
+ "claims": [
+  {
+   "id": "FIG-L05-C01",
+   "text": "Photo figure 'Measuring crank rotation, as the manual draws it' shows TM 9-8000 Fig. 2-24 whole: one crank throw drawn at 0 (TDC), 90, 180 (BDC), 270 and 360 degrees with arrows for the turn. Labels: Crankpin, Crank throw and Main journal on the 0-degree drawing, Crank angle on the 180-degree drawing's turn arrow.",
+   "where": "figures.json FIG-L05 crank-angle-tm labels",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L05-O2",
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 2-24, p. 2-18 (PDF page 49; page image checked); para 2-15 a, p. 2-17"
+    }
+   ],
+   "note": "Dots placed on the cropped drawing and looked at in headless Edge, light and dark. The crankpin dot is on the offset pin of the 0-degree drawing, the crank-throw dot on the web between pin and shaft, the main-journal dot on the left end of the shaft; the crank-angle dot is on the arrow that sweeps the half turn. The manual's own caption words are printed under each drawing."
+  },
+  {
+   "id": "FIG-L05-C02",
+   "text": "Photo figure 'Crank throws, as the manual draws them' is TM 9-8000 Fig. 3-35 cut down to its in-line four-cylinder and six-cylinder crankshafts with end views: four throws with throw numbers 1, 2, 3, 4 and end-view pairs 1-4 and 2-3; six throws numbered 1 to 6 and end-view pairs 1-6, 2-5, 3-4.",
+   "where": "figures.json FIG-L05 crank-throws-tm",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L05-O1",
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-35, p. 3-21 (PDF page 96; page image checked)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 c (1), (3), p. 3-18"
+    }
+   ],
+   "note": "Crop is [0, 0, 2112, 900] of the source image (the in-line engines only). The V-twelve and V-eight drawings are left out on purpose: the V-twelve's caption would name its cylinder count in this figure and the V-eight's throw numbering is a different numbering from the firing order of Fig. 2-26 (see L05-C24); the lesson's bank questions rest on those. The numbers are the manual's example numbering, not any engine's."
+  },
+  {
+   "id": "FIG-L05-C03",
+   "text": "Names practice on Fig. 3-35 (crank throw, crankpin, main journal): six dots are marked on the in-line four and six drawings: crankpin dots on the six's throw 6 and throw 1 and the four's throw 1; a crank throw dot on the side piece of the six's throw 6 (crank throw also accepts any crankpin dot); main journal dots on the six's middle bar and the four's left end.",
+   "where": "figures.json FIG-L05 crank-throws-tm practice items/points/where",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L05-O1"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-35, p. 3-21 (page image checked)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "Definition of Terms: 'Crankshaft', 'Crankpin', 'Main bearing journal'; para 3-9 a-c, pp. 3-17 to 3-18"
+    }
+   ],
+   "note": "Each dot was placed by eye on the page image (zoomed with a coordinate grid) and the practice played through in headless Edge at phone and desktop width by the repository's practice tests (right and wrong taps judged as the data says). The pin and throw dots of throw 6 are 120 source pixels apart so that on a phone the tap areas do not overlap (an earlier version with 13 dots and a closer pair failed the phone test and was cut down). The flywheel is drawn in Fig. 3-35 but not named in the drawing or its text, so it is not in the practice. Review round 1: the where-texts and the crankpin line now describe the parts by shape and place ('the short filled-in block across the end of each throw'), not by shade, because the drawing is shown inverted in dark theme; they name the manual's printed numbers as 'the manual's printed 1' so they cannot be confused with the practice's own numbered tags. The practice engine numbers its tags 1, 2, 3 and has no letter option, so the tags stay numbers (names-practice.js is shared and was not changed)."
+  },
+  {
+   "id": "FIG-L05-C04",
+   "text": "Photo figure 'Power strokes, as the manual draws them' is TM 9-8000 Fig. 2-26 whole: one-, four-, six- and eight-cylinder power delivery over 720 degrees, each ring showing a cylinder's 145-degree power stroke, firing orders 1342, 153624 and 18436572, 25 degrees of overlap in the six and 55 in the eight, and the note that the circles stand for 720, not 360, degrees. Labels: Power stroke, Power overlap and Firing order.",
+   "where": "figures.json FIG-L05 power-strokes-tm labels",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L05-O2",
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 2-26, p. 2-19 (PDF page 50; page image checked)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-15 b, pp. 2-17 to 2-19"
+    }
+   ],
+   "note": "Label dots on the printed drawing: Power stroke on the filled-in 145-degree stretch of the one-cylinder ring, Power overlap on the right-hand 55-degree overlap arrow of the eight-cylinder ring (source px 1463, 962; the label text gives both the six's 25 and the eight's 55 degrees), Firing order on the printed words 'FIRING ORDER 1342' under the four. The label describes the power arc by shape ('filled-in stretch'), not by color, because the drawing is inverted in dark theme. Looked at in headless Edge in light and dark. Numbers match L05-C07, C10 and C27."
+  },
+  {
+   "id": "FIG-L05-C05",
+   "text": "One power stroke begins every 720/n degrees of crank rotation in an evenly firing n-cylinder four-stroke; the ring figure draws that as arcs starting 720/n degrees apart on a ring of 720 degrees (one crank degree is half a degree of angle on the ring), offering 1, 4, 6 and 8 cylinders.",
+   "where": "l05-figures.js powerRing",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L05-O2"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-15 b, pp. 2-17 to 2-19; Fig. 2-26, p. 2-19"
+    }
+   ],
+   "note": "Same reasoning as L05-C06. Spacings 720, 180, 120, 90. The ring has no 3-cylinder or 12-cylinder setting and no free entry, so no other spacing can be read from it."
+  },
+  {
+   "id": "FIG-L05-C06",
+   "text": "Each cylinder's push is drawn as 145 degrees long, starting where its power stroke starts. Push minus spacing gives the gap (negative result) or overlap (positive): one cylinder, 575 degrees with no push; four, 35 degrees (4 times per cycle); six, 25 degrees of overlap; eight, 55 degrees of overlap. The readouts and strip chart give these numbers and the count of cylinders pushing at each angle (0 to 1 for one and four; 1 to 2 for six and eight).",
+   "where": "l05-figures.js powerRing readouts and strip chart",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "principle",
+   "objective_ids": [
+    "L05-O2"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-15 b, pp. 2-17 to 2-19; Fig. 2-26, p. 2-19 (145, 25 and 55 degrees; page image checked)"
+    }
+   ],
+   "note": "Arithmetic re-derived: 720 - 145 = 575; 180 - 145 = 35; 145 - 120 = 25; 145 - 90 = 55. The 575 and 35 are from the manual's text (para 2-15 b) and match L05-C08 to C10. The 145-degree push is the manual's figure for its example; other engines differ (L05-C37)."
+  },
+  {
+   "id": "FIG-L05-C07",
+   "text": "The ring's first arc starts at the top (0 crank degrees) and arcs run clockwise; the numbers on the arcs are the order of firing (1st, 2nd, ...), not cylinder numbers. The direction round the ring and the position of the top are drawing choices.",
+   "where": "l05-figures.js powerRing",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L05-O2",
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 2-26, p. 2-19 (the manual's rings also start at the top and go round clockwise)"
+    }
+   ],
+   "note": "A drawing convention taken from the manual's figure; labelled 'by the order they fire in' in the caption so that no cylinder numbering is implied."
+  },
+  {
+   "id": "FIG-L05-C08",
+   "text": "Cylinder-layout figure: an in-line engine has all its cylinders in one row, each with its own crank throw; a V-type engine has two banks set at an angle (90 degrees drawn, TM's usual angle) with two connecting rods on one crankpin; a horizontally opposed engine has its cylinders 180 degrees apart on opposite sides of the crankshaft.",
+   "where": "l05-figures.js cylinderLayouts",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L05-O1"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Definition of Terms ('In-Line Engine', 'V-Type Engine'); paras 2-19 a-c, pp. 2-25 to 2-27"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 c (2), p. 3-18 (two cylinders operating off each throw)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (page image checked)"
+    }
+   ],
+   "note": "Same facts as L05-C18, C19 and C21. The V-type panel draws the two rods ending on one crankpin; how two rods sit on a pin is not stated in the sources used, so the text says only that they work on one crankpin."
+  },
+  {
+   "id": "FIG-L05-C09",
+   "text": "Cylinder-layout drawings are simplified: rod length is drawn as 3.5 times the crank radius, the same in all three panels; pistons and rods are positions from the slider-crank formula at one crank angle; the horizontally opposed panel draws one pair of cylinders whose rods stop at the crankshaft's outline, with no crankpin drawn, because TM's 'common crankshaft journal' does not settle whether opposing cylinders share a crankpin.",
+   "where": "l05-figures.js cylinderLayouts",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L05-O1"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 2.2, p. 43 (rod to crank ratio typically 3 to 4)"
+    },
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-19 c, p. 2-27 ('Horizontal Opposed': sharing a common crankshaft journal)"
+    }
+   ],
+   "note": "Illustrative proportions only (stated in the caption: not any particular engine). TM para 2-19 c, p. 2-27, says the opposing cylinders share 'a common crankshaft journal' (TM uses 'common crankpin' only for the V-type, para 2-19 b); Fig. 2-41 (C) is too small to show the throws. Review round 1 fix: the opposed panel had drawn both rods on one crankpin, a throw arrangement the sources do not settle; it now draws the crankshaft as a plain round outline with the rods ending at it (pistons at mid-stroke, crank angle 90 from each axis), and the caption and the panel's note say how the rods join the crankshaft is not drawn."
+  },
+  {
+   "id": "FIG-L05-C10",
+   "text": "In-line six crankshaft figure, side view: six throws on a crankshaft with a main journal between throws; throws 1 and 6 point the same way, 2 and 5 the same way, 3 and 4 the same way, the three pairs in planes 120 degrees apart; pistons of one pair are at the same height at every crank angle.",
+   "where": "l05-figures.js sixCrankshaft side view and sliderCrank",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L05-O1",
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 c (3), p. 3-18; Fig. 3-35, p. 3-21 (end view of the six: 1-6, 2-5, 3-4; page image checked)"
+    }
+   ],
+   "note": "Pair equal heights follow from the slider-crank formula depending only on the throw's angle (the pair's throws have the same angle) -- see L05-C29. TM's end view puts 1-6 up, 2-5 lower left and 3-4 lower right, so turning clockwise brings 2-5 to the top 120 degrees after 1-6, which is what firing order 1-5-3-6-2-4 needs; the figure keeps that, and the drawing direction of turn is a drawing choice (the figure's hint says the real direction comes from the manual)."
+  },
+  {
+   "id": "FIG-L05-C11",
+   "text": "End view of the six: three hands 120 degrees apart (1-and-6, 2-and-5, 3-and-4); in the 720-degree range pair 1-6 is at the top at crank angles 0 and 360, pair 2-5 at 120 and 480, pair 3-4 at 240 and 600; the readout names the pair at the top (exactly at TDC), or 'none exactly' between.",
+   "where": "l05-figures.js sixCrankshaft PAIRS and readout",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 3-35, p. 3-21 (end view positions); para 2-15 a, p. 2-17"
+    }
+   ],
+   "note": "Computed: with hands at 0 (1-6), 240 (2-5), 120 (3-4) clockwise from the top, turning the shaft clockwise by theta brings the pair whose base angle is (360 - theta) mod 360 to the top: theta = 120 puts 240 at the top (2-5); theta = 240 puts 120 at the top (3-4). Two pairs are at the top on each turn at 360 degree intervals; which of the two is on compression is not shown (no strokes in this figure). Text in the figure says the real engine's numbering and direction come from its manual (L05-C42)."
+  },
+  {
+   "id": "FIG-L05-C12",
+   "text": "The stroke chart for TM's six (firing order 1-5-3-6-2-4): the scale is crank angle counted from now, 360 degrees before now to 360 after, with cylinder 1 at TDC on the compression stroke at now (the middle); the cylinder k places later in the firing order is 120 times k degrees earlier in its own cycle; strokes are drawn as 180 degrees each; at now, 5 is on compression 120 before its TDC, 3 on intake 240 before, 6 at TDC on the exhaust stroke, 2 on exhaust 240 after its TDC on compression, 4 on power 120 after.",
+   "where": "l05-figures.js strokeChart",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-15 a, p. 2-17 (180 degrees per stroke, 720 per cycle); Fig. 2-26, p. 2-19 (firing order 153624)"
+    }
+   ],
+   "note": "Same chain as L05-C31 and C32. Own cycle angle of the cylinder at place k in the firing order = (x - 120 k) mod 720 where x is the cylinder-1 angle; intake 0 to 180 from the cylinder's own TDC on exhaust (own 0), compression 180 to 360, power 360 to 540, exhaust 540 to 720. At x = 360: 5 (k=1) own 240 compression; 3 (k=2) own 120 intake; 6 (k=3) own 0; 2 (k=4) own 600 exhaust; 4 (k=5) own 480 power. Re-derived in Python for every 10-degree pointer position and compared with the readouts in a test (tools/test_fig_l05.py). Review round 1: the scale was relabelled from cylinder 1's own cycle (0 = its TDC on the exhaust stroke) to before and after now, so no stroke name sits above all six bars and the chart's zero no longer differs from the crankshaft figure's (which starts with pistons 1 and 6 at TDC); slider value x is x - 360 degrees from now, and the readouts are unchanged. The pointer is now a mark inside each bar with its name under the last bar, so it crosses no heading or reading."
+  },
+  {
+   "id": "FIG-L05-C13",
+   "text": "The push strips on the stroke chart are 145 degrees long, starting where each cylinder's power stroke starts, and wrap past 720 to 0.",
+   "where": "l05-figures.js strokeChart push strips",
+   "status": "verified",
+   "kind": "sourced-fact",
+   "category": "principle",
+   "objective_ids": [
+    "L05-O2",
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 2-15 b, pp. 2-17 to 2-19; Fig. 2-26, p. 2-19"
+    }
+   ],
+   "note": "The strips appear only after all rows are uncovered and show no count of cylinders pushing; the lesson's overlap reading is left to the learner."
+  },
+  {
+   "id": "FIG-L05-C14",
+   "text": "The firing order 1-5-3-6-2-4, the cylinder numbers, which end is cylinder 1 and the direction of crank rotation used in these figures are TM 9-8000's example; a learner's engine's own firing order, numbering and direction of rotation come from its manual.",
+   "where": "l05-figures.js sixCrankshaft hint, strokeChart caption; figures.json captions",
+   "status": "defers-to-manual",
+   "kind": "sourced-fact",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L05-O3"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "Fig. 2-26, p. 2-19; Fig. 3-35, p. 3-21"
+    }
+   ],
+   "note": "Same as L05-C42. Figure text says so in each caption."
+  }
+ ]
+}

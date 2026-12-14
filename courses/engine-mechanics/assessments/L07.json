@@ -1,0 +1,173 @@
+{
+  "lesson_id": "L07",
+  "questions": [
+    {
+      "id": "Q37",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 2,
+      "depth": "D0",
+      "demands": ["identify"],
+      "concept_ids": ["part-names"],
+      "objective_ids": ["L07-O1", "L07-O3"],
+      "prompt": "Give the standard name of each part. 1. The ring in the cylinder head that the valve closes against, and its name when it is a separate ring pressed into the head. 2. The bore in the cylinder head that the valve stem slides in. 3. The angled band round the edge of the valve head that touches part 1. 4. The cup that holds the top of the valve spring. 5. The two small wedge-shaped pieces that lock part 4 to the stem. 6. A small seal pushed over the stem before the spring goes on. 7. A device on some heavy-duty exhaust valves that turns the valve a little as it works. 8. Four kinds of lifter: a plain barrel-shaped piece of metal; one whose foot is wider than its body; one with a roller where it meets the lobe; one that uses oil from the engine's lubrication system to keep the clearance at zero.",
+      "answer_criteria": [
+        "1 valve seat; as a separate ring, valve seat insert. 2 valve guide. 3 valve face. 4 valve spring retainer ('retainer' is credited, and so is Heywood's 'spring washer'). 5 valve keepers (Heywood's 'split keeper' is credited). 6 valve stem seal (TM 9-8000's drawing labels it 'valve seal', also credited). 7 valve rotator",
+        "8 mechanical (solid) lifter; mushroom lifter; roller lifter; hydraulic lifter. 'Tappet' in place of 'lifter' is credited",
+        "Names only: what the parts do is asked in Q43. A name given only in a form the course's sources do not use is not credited as the standard name; give the standard name with its one-line meaning (METHOD §3)"
+      ],
+      "common_misconceptions": [
+        "Calls the valve seat part of the valve, or the face part of the head casting",
+        "Swaps retainer and keepers, or calls the keepers clips or collets without the standard name",
+        "Calls the stem seal the guide",
+        "Calls the roller lifter a roller rocker"
+      ]
+    },
+    {
+      "id": "Q38",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 3,
+      "depth": "D2",
+      "demands": ["explain", "predict", "predict-change"],
+      "concept_ids": ["valve-assembly"],
+      "objective_ids": ["L07-O2", "L07-O1"],
+      "prompt": "Two engines each have one intake valve whose guide is worn, so that the stem is a loose fit in it. Everything else on both engines is in good order. Engine A is a gasoline engine. Engine B is a diesel with no turbocharger. Both are left running at idle for a long time. (a) Which engine would you expect to lose more through the worn guide at idle? Explain from the pressures on each side of the guide: what moves, which way, and during which stroke. (b) At the rebuild of engine B, the stem seal on that same valve was also left off. What does that change, and what would the owner notice over weeks of running? (c) On another cylinder of engine A, still at idle, carbon keeps an intake valve's face from closing fully on its seat. Go through the four strokes: when does gas pass through the gap, which way, and why? Where does that gas end up?",
+      "answer_criteria": [
+        "(a) The two sides of the worn guide are the intake port below and the oily space at the top of the guide (under the valve cover), which the lesson takes to be at about the pressure of the vented crankcase, near atmospheric (L04; an assumption, from TM 9-8000's name for it, the crankcase area). A leak goes from the higher to the lower pressure (L04). During the intake stroke air flows into the cylinder through the port, and air flows from higher to lower pressure, so the port is then below atmospheric (L01: atmospheric pressure pushes air into the low-pressure cylinder). So in both engines oil is drawn from the top of the guide down the loose stem into the port, and on into the cylinder, at least while air flows in on the intake stroke. Credit, not required: on engine A the almost-closed throttle keeps the whole intake below atmospheric at idle (TM 9-8000: a high vacuum under it), so on A the pull goes on between intake strokes too",
+        "(a) Engine A draws more: a gasoline engine controls its power by throttling the intake air, and at idle the throttle holds the intake far below atmospheric pressure (Heywood: throttled below atmospheric when less than full power is wanted). Engine B is not throttled (L01: a diesel's power is controlled mostly by how much fuel is injected), so its port is only a little below atmospheric while air flows in. A larger pressure difference across the same loose fit pulls more oil through. How much more, the course's sources do not say",
+        "(b) The stem seal keeps most of the oil running down the stem from the valve gear away from the guide (TM 9-8000: like an umbrella). Without it, more oil reaches the worn guide, where the pull on each intake stroke draws it into the cylinder to be burned, so more oil is used than through the worn guide alone: the oil level falls faster between top-ups. Other signs the learner names, such as smoke, are reasonable but are not in the course's sources; the tutor neither confirms nor corrects them",
+        "(c) The face on its seat is the boundary between the cylinder and the intake port, and the gap joins them. Intake stroke: the valve is open anyway. Compression and power strokes: the cylinder's pressure is far above the port's, so gas goes from the cylinder out into the intake port. Exhaust stroke: the cylinder is above atmospheric while the piston pushes the burnt gas out (as in the page's worked example), and engine A's intake at idle is below atmospheric, so burnt gas is pushed into the intake port too. The reason needed is that the cylinder is then above the intake's pressure; that the almost-closed throttle holds the intake far below atmospheric, which makes the difference larger, is credited but not required. The gas pushed into the intake is drawn back in on the next intake stroke, by this cylinder or, through the shared intake, by others; either is credited. The cylinder loses compression (L04). Full credit needs both the compression-and-power direction and the exhaust-stroke direction, each with its reason from the pressures; how much gas, the lesson cannot say",
+        "The direction is reasoned from the pressures, not from the part's name: an answer that says only 'intake guides suck oil' without the pressures is partial"
+      ],
+      "common_misconceptions": [
+        "Says the leak goes the same amount in both because the wear is the same",
+        "Thinks the diesel draws more because it has higher compression, mixing up the compression stroke with the intake stroke",
+        "Says the cylinder's high pressure on the compression or power stroke drives the leak at the guide (with the valve closed, the face on its seat keeps the cylinder's gas off the guide)",
+        "Says the stem seal holds the cylinder's pressure",
+        "Says a worn intake guide lets exhaust gas into the crankcase",
+        "Says gas through a leaking intake seat always goes into the cylinder, the way the air normally flows"
+      ]
+    },
+    {
+      "id": "Q39",
+      "type": "mechanism",
+      "difficulty": 3,
+      "version": 3,
+      "depth": "D2",
+      "demands": ["explain", "predict-change"],
+      "concept_ids": ["valve-assembly"],
+      "objective_ids": ["L07-O2", "L07-O1"],
+      "prompt": "(a) TM 9-8000 says that in a sodium-filled exhaust valve the hollow is only partly filled with sodium. From how the sodium carries heat, why might that be? (b) On a cylinder of a heavy-duty engine, the exhaust valve's seat insert has worked loose in the cylinder head, so that it can shift a little, and the valve no longer closes squarely every time. Predict what happens to the temperature of that valve and its insert, and why, from the paths the valve's heat takes. Give one other consequence for that cylinder. (c) A helper suggests fitting a valve rotator to cure the loose insert of (b). Would it, and why?",
+      "answer_criteria": [
+        "(a) The sodium carries heat by moving: it is liquid at running temperature and splashes between the hot valve head, where it picks up heat, and the cooler stem, where it gives the heat up to be passed to the guide (TM 9-8000). (Heywood describes it as evaporating at the hot end and condensing at the cool end: also credited.) Moving needs room: a hollow filled right up would leave the sodium no room to splash (or to turn to vapour), so the movement the sources describe could not happen. 'It needs room to move' with that reason is enough. Other reasons the learner gives (for example room to expand) are not in the course's sources; the tutor neither confirms nor corrects them",
+        "(b) Paths: the exhaust valve's head gets rid of its heat mainly through the face into the seat and on into the cylinder head, which is cooled, and up the stem into the guide. A loose insert no longer presses tightly against the head all round, so heat from the seat must cross gaps between insert and head; gas in a gap conducts heat far worse than metal touching metal (OpenStax: air's conductivity is hundreds to thousands of times lower than steel's). So the insert runs hotter, and so does the valve, because the heat its face passes into the seat cannot get away into the head as well as before. Credit an answer that also notes the contact area is smaller",
+        "(b) A valve that does not close squarely leaves a gap between face and seat: on the compression and power strokes cylinder gas leaks past into the port (low compression on that cylinder, L04), and the hot gas rushing through the gap heats the face further, while a valve held partly open loses its contact with the seat; TM 9-8000 says a valve held partly open can burn. One consequence is enough: the leak (low compression) or the risk of burning the valve",
+        "(c) The rotator would not cure it: a rotator turns the valve so that carbon does not build up between face and seat; it cannot hold a loose insert in place. The insert must be put right as the manual says (inserts are normally held by an interference fit); the lesson gives no method or limits"
+      ],
+      "common_misconceptions": [
+        "Says the sodium is there to add weight or to stiffen the valve",
+        "Thinks heat leaves the valve mainly into the gas flowing past it",
+        "Says a loose insert matters only for sealing, not for heat",
+        "Says a rotator would seat the valve or fix the insert",
+        "Invents a clearance or a repair procedure for the insert"
+      ]
+    },
+    {
+      "id": "Q40",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 2,
+      "depth": "D2",
+      "demands": ["predict-change", "tradeoff"],
+      "concept_ids": ["valvetrain-layout"],
+      "objective_ids": ["L07-O3"],
+      "prompt": "Engine A is an in-line diesel with its camshaft in the block, driven by gears, and lifters, pushrods and rocker arms; the lash is set with a screw on each rocker arm. Engine B is a gasoline engine with two overhead camshafts driven by a chain with a tensioner; each cam acts directly on a lifter over the valve stem, and a shim between lobe and lifter sets the lash. (a) The cylinder head has to come off each engine for valve work. On each, what leaves with the head, what stays with the block, and what has to be undone first and put right again at assembly? (b) A lobe on engine A's camshaft is worn. Does the head have to come off to get that camshaft out? Roughly what does? (c) List the parts that move with each valve on each engine, from lobe to valve. Over the same range of speeds, from slow to fast, on which engine would the valve train's loads grow more, and why? (d) At the rebuild the seats are recut and the valve faces ground, so each closed valve now sits a little further up into its seat. What does that do to the valve lash on each engine, and how would it be put right on each?",
+      "answer_criteria": [
+        "(a) A: the valves with their springs, retainers, keepers and stem seals, the guides and seats leave with the head (TM 9-8000: the head supports the valves); the rocker shaft and rocker arms and the pushrods come off or out on the way; the camshaft and its gear drive stay in the block, and so do the lifters that ride on it, undisturbed. B: the camshafts go with the head (TM 9-8000: an overhead camshaft head also supports the camshaft), so the chain must first be released from its tensioner and taken off the camshaft sprockets; at assembly the camshafts must be put back in their right relation to the crankshaft by the timing marks (L01), and the tensioner set as the manual says. Order and details come from the manual",
+        "(a) or (b) Credit, not required: with the chain off, turning either shaft alone can bring an open valve against a piston (L01: treat a diesel, and any engine whose manual does not say otherwise, as an interference engine)",
+        "(b) Not for the camshaft's sake: A's camshaft is carried in the block, not by the head, so taking the head off does not free it. It is reached from the front of the block, where its gear and the thrust plate that holds it endwise are (TM 9-8000: the plate is bolted to the front of the block, the gear to the front of the camshaft), and they have to be undone; removing the camshaft with its gear still attached is also credited. What else has to be moved out of the way, and the order of work, come from the manual. Credit, not required (the lesson does not teach it): the camshaft comes out endwise, with the lifters kept clear of the lobes; and the comparison with B, whose camshafts are reached by taking off the valve cover and the chain with the head left on, so that A is easier to lift the head off and B easier to get at the camshaft: a trade-off",
+        "(c) A: lifter, pushrod, rocker arm, then the valve with its retainer, keepers and part of the spring. B: lifter (with its shim), then the valve and the same spring parts. A has more moving parts, so more moving mass per valve. Heywood: at low speed the loads in the valve train are mainly the spring forces; at high speed, mainly the inertia of the moving parts. So A's loads grow more from slow to fast, because more mass has to be started, stopped and reversed at each opening. Credit, not required: at low speed both are dominated by their springs, so the difference hardly shows there; inertia forces grow with the square of the speed (L03); a learner who points out that a diesel would normally run slower, or that the lobe shapes matter too, is right; B pays for its lighter valve train with more to take apart, as in (a)",
+        "(d) The valve sitting further up moves its stem tip up toward what pushes on it, so the gap when closed gets smaller: less lash on both engines. A: set again with the adjusting screw on the rocker arm. B: a thinner shim restores the gap; shims come in various thicknesses (TM 9-8000). The values, and how the shim is changed, come from the manual"
+      ],
+      "common_misconceptions": [
+        "Says the camshaft comes off with the head on every engine, or stays in the block on every engine",
+        "Forgets that the camshaft drive must be undone, and timed again, when an overhead-camshaft head comes off",
+        "Says lash grows when the seat is recut, picturing the valve dropping",
+        "Says a thicker shim gives more lash",
+        "Says the pushrod engine is simply worse, without the trade-off",
+        "Gives lash values or a shim-change procedure from memory"
+      ]
+    },
+    {
+      "id": "Q41",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 5,
+      "depth": "D2",
+      "demands": ["diagnose", "evaluate-claim"],
+      "concept_ids": ["valve-assembly", "valvetrain-layout"],
+      "objective_ids": ["L07-O2", "L07-O3"],
+      "prompt": "A turbocharged in-line diesel with its camshaft in the block, driven by helical gears, uses more oil than it used to. It spends most of its hours working hard. A helper makes two claims. Claim 1: 'It's the intake valve guides. Worn intake guides always suck oil into the cylinders.' Claim 2: 'While the front cover is off, we can leave out the camshaft thrust plate. I know its job: the camshaft gear's rear face rides on it to take the helical gears' rearward push, and it also takes the forward pushes. But the gears push the camshaft rearward all the time anyway.' (a) Evaluate claim 1, with your reasons. (b) Where else could the oil be going, and what would help tell those places apart? (c) Evaluate claim 2, including what would happen to the camshaft without the plate.",
+      "answer_criteria": [
+        "(a) Claim 1: a leak at a worn intake guide goes from higher to lower pressure (L04), between the intake port and the space at the top of the guide, which is near the vented crankcase's pressure, close to atmospheric (L04; assumption stated: the space under the valve cover is open to the crankcase). On a turbocharged engine the intake air arrives above atmospheric pressure (L01), so while it is working hard the port is above that space even on the intake stroke: the leak would push air up the stem, not draw oil down. 'Always' is wrong. At idle or light load, with little boost, the port can fall below atmospheric during the intake stroke and draw oil then; how much boost at idle, the lesson cannot say",
+        "(b) Other places for the oil, at least one besides the intake guides with a reason: worn piston rings (L04: oil gets past them into the combustion chamber and burns), or external leaks. Missing or worn stem seals and worn exhaust guides are credited only with a reason that fits the taught pressures. A stem seal only lets more oil reach its guide; whether the guide then passes oil into the port depends on the port's pressure, as for the guide itself: on intake valves mainly at idle or light load, when the intake port can fall below the space at the top of the guide; on exhaust valves, the port is above that space on the exhaust stroke, which pushes gas up, not oil down. Candidates outside the course's sources (for example the turbocharger's oil seals) are neither confirmed nor corrected. Telling apart: any observation that follows from the taught pressures or the earlier lessons and separates the candidate oil paths is credited; one is enough. For example, low compression on a cylinder points to rings or a valve seat, not to a guide, because a closed valve's face on its seat seals the cylinder, unless the guide is so worn that the valve tips and does not seat (L04 method); or oil on the outside of the engine points to an external leak. Further tests come from the manual or the mechanic",
+        "(c) Claim 2: right that helical gears thrust the camshaft toward the rear (TM 9-8000), and the helper states the plate's job correctly; wrong to leave it out. Without the plate, nothing designed for it holds the camshaft endwise in either direction: the rearward push shoves it back until some surface not meant to take the push stops it, and nothing holds it from moving forward again. So the camshaft can move endwise; the lobes then run on the lifters away from where they were made to meet them, the gears' mesh shifts, and the surfaces that rub wear. What fails first, the lesson cannot say. An answer that only repeats the plate's job without saying what the camshaft is then free to do is partial",
+        "(b) and (c): any check or limit named (guide wear, camshaft end movement and how to measure it) comes from the engine manual or the mechanic; no values are invented"
+      ],
+      "common_misconceptions": [
+        "Accepts claim 1 because worn intake guides 'burn oil' on a gasoline engine at idle",
+        "Says boost pushes oil into the cylinder through the guide",
+        "Says a worn guide causes low compression",
+        "Thinks the helical gears' push holds the camshaft in place by itself",
+        "Treats the thrust plate as a spacer or a cover",
+        "Gives end-play or guide-clearance figures from memory"
+      ]
+    },
+    {
+      "id": "Q42",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 2,
+      "depth": "D2",
+      "demands": ["explain", "predict-change"],
+      "concept_ids": ["valvetrain-layout"],
+      "objective_ids": ["L07-O3"],
+      "prompt": "(a) TM 9-8000 says a flat-faced mechanical lifter is made to turn slowly in its bore as the engine runs: the lobe meets its face off center, so each lift turns it a little. Suppose dirt in the bore stops one lifter from turning. Predict what changes at that lifter and its lobe over many hours, and why. (b) Now a roller lifter. Suppose its roller could swing round in the bore, so that the roller's axle no longer lined up with the camshaft. Predict what would happen where the roller meets the lobe, and why, from how a roller works.",
+      "answer_criteria": [
+        "(a) Turning makes the face roll and rotate on the lobe rather than slide, which TM 9-8000 says greatly increases the parts' life. A lifter that cannot turn has the lobe sliding over the same strip of its face every time: more sliding at that contact, where the valve train's friction is largest (Heywood), so faster wear of that lifter face and lobe. Credit, not required: its face would show wear along one track instead of spread round the face. How wear is judged comes from the manual",
+        "(b) A roller rolls freely only in the direction square to its axle. With the axle parallel to the camshaft, the lobe's surface moves in exactly that direction, so the roller rolls along the lobe instead of sliding, which is why roller lifters wear less (TM 9-8000) and cut valve-train friction by about half (Heywood). Swung round, part of the lobe's movement is along the axle, where the roller cannot roll, so the roller is dragged sideways across the lobe: it skids, the contact slides again, and the lower friction and wear that the roller was fitted for are lost; roller and lobe wear",
+        "(a) and (b) together, credited if said, not required: a flat lifter should turn, while a roller lifter must keep its axle parallel to the camshaft"
+      ],
+      "common_misconceptions": [
+        "Says a lifter that does not turn is fine because it still lifts the valve",
+        "Says the lifter turns because the camshaft spins it like a gear",
+        "Says a roller lifter should turn like a flat one",
+        "Says a roller works however it is pointed because it is round"
+      ]
+    },
+    {
+      "id": "Q43",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 1,
+      "depth": "D1",
+      "demands": ["recall", "describe", "explain"],
+      "concept_ids": ["valve-assembly", "valvetrain-layout"],
+      "objective_ids": ["L07-O1", "L07-O2", "L07-O3"],
+      "prompt": "(a) Say what each of these does: the valve guide; the valve spring, retainer and keepers, together; the valve stem seal; the valve rotator. (b) Some exhaust valves have hard facing, and intake valves do not need it. What is it for, and why on the exhaust valve? (c) Which of the three camshaft drives is used only on overhead camshaft engines, and which of them use a tensioner?",
+      "answer_criteria": [
+        "(a) Valve guide: supports the valve and keeps its face lined up with the seat; its close fit keeps oil and gas from passing along the stem (TM 9-8000: oil sucked in past intake valve stems, exhaust gas into the crankcase area past exhaust valve stems); either of the two is enough. Spring, retainer and keepers: the spring keeps the valve closed (it closes it after the cam has opened it); the retainer holds the top of the spring and the keepers lock the retainer onto the stem, so that the spring acts on the valve. Stem seal: keeps most of the oil running down the stem from the parts above away from the guide, and so out of the combustion chamber (TM 9-8000: like an umbrella); saying it seals the cylinder is not credited. Rotator: turns the valve a little as it works, so that carbon does not build up between face and seat (Heywood adds: it wipes the seat and avoids hot spots)",
+        "(b) Both parts are needed: a hard layer on the valve face that keeps the face from taking on the shape of the seat at high temperatures (TM 9-8000); and the exhaust valve is the one that runs that hot, because it sits in the stream of hot burnt gas while the intake valve is cooled by the fresh air on every intake stroke (TM 9-8000). 'Makes the face hard-wearing' without the high-temperature point is partial",
+        "(c) The timing belt (TM 9-8000: belt drives are limited to overhead camshaft engines). Tensioners: all belt drives and most chain drives (TM 9-8000); 'chain and belt' is enough. Meshing gears need none"
+      ],
+      "common_misconceptions": [
+        "Says the stem seal seals the cylinder's pressure",
+        "Says the valve spring opens the valve",
+        "Says a rotator opens the valve or spins it fast",
+        "Says intake and exhaust valves are the same part",
+        "Says gear drives need a tensioner"
+      ]
+    }
+  ]
+}

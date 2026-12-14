@@ -1,0 +1,314 @@
+{
+  "course": "engine-mechanics",
+  "note": "Tracked catalog. Source files live in sources/files/ (git-ignored). Run `python3 tools/study.py sources` to check what is present.",
+  "sources": [
+    {
+      "id": "engine-manual",
+      "title": "Service/repair manual for the exact backhoe engine",
+      "role": "engine-specific",
+      "license": "purchase or loan (OEM/dealer)",
+      "origin": "TBD: needs engine make, model and serial number",
+      "files": [],
+      "use_for": "Every engine-specific spec, clearance, torque, timing method, liner fit, gasket selection and assembly order. Overrides everything else for this engine.",
+      "caveats": "Not yet identified. Until it is, lessons may only say a spec or procedure exists and why it matters.",
+      "authority_for": [
+        "engine-specific"
+      ]
+    },
+    {
+      "id": "heywood-1e",
+      "title": "Internal Combustion Engine Fundamentals",
+      "authors": "John B. Heywood",
+      "edition": "1st",
+      "year": 1988,
+      "publisher": "McGraw-Hill",
+      "role": "theory",
+      "license": "learner's personal copy (copyrighted; never commit or redistribute)",
+      "origin": "learner-provided scan",
+      "files": [
+        {
+          "path": "heywood-1e/Internal Combustion Engine Fundamentals - John Heywood.pdf",
+          "text": "heywood-1e/heywood-1e.ocr.txt",
+          "text_method": "ocr",
+          "sha256": "1ec91b803c81b84110df723226e452f43a2bda411dba109333ea6f29a669d5da"
+        }
+      ],
+      "use_for": "Engine geometry and parameters (ch. 2), cycles and engine types (ch. 1, 5), gas exchange and valve timing (ch. 6), diesel fuel injection and combustion (ch. 10), friction (ch. 13). Primary authority for principles and typical ranges.",
+      "caveats": "1988: predates common-rail and modern electronic control and emissions hardware. Image-only scan with two book pages per PDF page; the text file is Windows OCR marked [[scan NNNN L|R]]. Cite PRINTED book page numbers. Confirm every number, symbol or formula on the page image (tools/scan/README.md).",
+      "authority_for": [
+        "principle",
+        "typical-range",
+        "hardware-practice"
+      ]
+    },
+    {
+      "id": "mit-2-61",
+      "title": "MIT OCW 2.61 Internal Combustion Engines, Spring 2017, lecture notes",
+      "authors": "Wai K. Cheng (MIT)",
+      "year": 2017,
+      "publisher": "MIT OpenCourseWare",
+      "role": "theory",
+      "license": "CC BY-NC-SA 4.0",
+      "origin": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/pages/lecture-notes/",
+      "retrieved": "2026-11-12",
+      "files": [
+        {
+          "path": "mit-2-61/MIT2_61S17_lec1.pdf",
+          "sha256": "828c0fe2e69349008174ae4df04b5f5a198b5c712e3f17b536da36f29683e30b",
+          "text": "mit-2-61/MIT2_61S17_lec1.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec2.pdf",
+          "sha256": "8e69dbe2998f09fd5faf85b12e9bcf27a31d7ffe6e010758ecaec7f979df530e",
+          "text": "mit-2-61/MIT2_61S17_lec2.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec15.pdf",
+          "sha256": "ebcc1e1c26338f3ca1b6378dc0318da4b15a9602789b6973449d92a939c6bef5",
+          "text": "mit-2-61/MIT2_61S17_lec15.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec16.pdf",
+          "sha256": "7c3b1cc0ca9fd3feb9c241e723ead4bf0a0945937bf46babab823b61c7591868",
+          "text": "mit-2-61/MIT2_61S17_lec16.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec19.pdf",
+          "sha256": "ab155ca6be0eb304d4c1a0b3051602006edbc157cf4de477618ec6db21118c83",
+          "text": "mit-2-61/MIT2_61S17_lec19.txt"
+        },
+        {
+          "path": "mit-2-61/MIT2_61S17_lec20.pdf",
+          "sha256": "88f31fd32044c030d6310242e1fba790d3303293e71645315966d22e585abdc7",
+          "text": "mit-2-61/MIT2_61S17_lec20.txt"
+        }
+      ],
+      "use_for": "Current (2017) cross-check of Heywood on SI vs DI basics (lec 1), engine parameters (lec 2), diesel characteristics and injection (lec 15-16), friction (lec 19), turbocharging (lec 20).",
+      "caveats": "Slides, so terse; cite slide/page number. Other lectures can be added from the origin URL.",
+      "authority_for": [
+        "principle",
+        "typical-range",
+        "technology-status"
+      ]
+    },
+    {
+      "id": "tm-9-8000",
+      "title": "TM 9-8000 Principles of Automotive Vehicles (with Change 1)",
+      "authors": "Headquarters, Department of the Army",
+      "year": 1985,
+      "publisher": "US Army (Change 1, 14 Nov 1988)",
+      "role": "practice",
+      "license": "US government work (public domain in the US)",
+      "origin": "EverySpec mirror: https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/ (official armypubs copy not located)",
+      "retrieved": "2026-11-12",
+      "files": [
+        {
+          "path": "tm-9-8000/TM_9-8000_CHG-1.pdf",
+          "text": "tm-9-8000/TM_9-8000_CHG-1.txt",
+          "sha256": "5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044"
+        }
+      ],
+      "use_for": "Mechanic-level explanations of gasoline and diesel engine construction, valve trains, timing gears, diesel fuel injection, two-stroke diesels, cooling and lubrication.",
+      "caveats": "1985/1988 military vehicles; predates common rail. Mirror copy (EverySpec watermark). Cite chapter and printed page (e.g. 4-21). Re-downloaded 2026-11-18 after the local copy was lost: the file bytes differ from the 2026-11-12 copy (sha256 4a39ef27e8d6...), but the extracted text matches the cited passages at the same positions (spot-checked: para 3-6, 3-10 f, Definition of Terms \"Rod Cap\").",
+      "authority_for": [
+        "hardware-practice",
+        "principle"
+      ],
+      "figures": "Figure images are 1-bit CCITT G4 scans. tools/scan/pdf_figure.py (stdlib decoder) reads one out of the PDF at build time for a photo figure (figures.json \"pdf\": file, PDF page index, image number); nothing is extracted into sources/files. tools/export_photos.py keeps a tracked copy of a used figure (US government work) in visuals/photos. Used: Fig. 3-25 Staggered Ring Gaps (PDF page 90, image 3, printed p. 3-15) in FIG-L04 staggered-gaps-tm."
+    },
+    {
+      "id": "doe-hdbk-1018-v1",
+      "title": "DOE Fundamentals Handbook: Mechanical Science, Vol. 1 (DOE-HDBK-1018/1-93), Module 1 Diesel Engine Fundamentals",
+      "authors": "US Department of Energy",
+      "year": 1993,
+      "publisher": "US DOE",
+      "role": "practice",
+      "license": "US government work (public domain in the US)",
+      "origin": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf",
+      "retrieved": "2026-11-12",
+      "files": [
+        {
+          "path": "doe-hdbk-1018-v1/DOE-HDBK-1018-93_VOL1.pdf",
+          "text": "doe-hdbk-1018-v1/DOE-HDBK-1018-93_VOL1.txt",
+          "sha256": "c1e37601164acf95cbaecad93b1db9841ad8d7670bf30a4fdd6ff0a87c6a0070"
+        }
+      ],
+      "use_for": "Plain-language two- and four-stroke diesel operation, governors, injection, engine protection. Good at the 101 level.",
+      "caveats": "Written for nuclear-facility standby diesels; standard cancelled April 2016 (content still sound for fundamentals).",
+      "authority_for": [
+        "hardware-practice",
+        "principle"
+      ]
+    },
+    {
+      "id": "commons-photos",
+      "title": "Engine photos from Wikimedia Commons (one file per photo)",
+      "authors": "individual Commons contributors (per file)",
+      "role": "practice",
+      "license": "per file: CC BY-SA 3.0, CC BY-SA 4.0 or public domain (see files); a labelled CC BY-SA photo is shared under the same license",
+      "origin": "Wikimedia Commons file pages (per file); originals downloaded and checked against the Commons SHA-1; metadata in files/commons-photos/_meta.json. Five more files were added on 2026-12-13; their license, author and SHA-1 were read from the Commons API that day and are recorded here only",
+      "retrieved": "2026-11-20",
+      "files": [
+        {
+          "path": "commons-photos/Distribuzione_ad_aste_e_bilancieri_motore_Simca_1300_anni_70.jpg",
+          "sha256": "d2e098de2227174f7a4c2a5096f3517d142e7b5d607cc5d0750d96136b5a3017",
+          "license": "CC BY-SA 4.0",
+          "author": "Lapalmauz",
+          "page": "https://commons.wikimedia.org/wiki/File:Distribuzione_ad_aste_e_bilancieri_motore_Simca_1300_anni_70.jpg",
+          "pixels": "1082x713",
+          "used_in": "FIG-L01 valve-train-photo"
+        },
+        {
+          "path": "commons-photos/Valmet361jakopää.jpg",
+          "sha256": "f3adf231d2146de2485355dbd34bb0fff880b26b53c1ab414326de79916a6345",
+          "license": "CC BY-SA 3.0",
+          "author": "Ks1030",
+          "page": "https://commons.wikimedia.org/wiki/File:Valmet361jakop%C3%A4%C3%A4.jpg",
+          "pixels": "766x1023",
+          "used_in": "FIG-L01 timing-gears-photo"
+        },
+        {
+          "path": "commons-photos/Mercedes-Benz_OM601_Diesel_Engine_Crankshaft_Compartment.JPG",
+          "sha256": "76a5ae5b792d4f604b9f74a3f1e54c4567208c9812b274a05f097fadd06d108e",
+          "license": "CC BY-SA 3.0",
+          "author": "Didolevski",
+          "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_OM601_Diesel_Engine_Crankshaft_Compartment.JPG",
+          "pixels": "2592x1944",
+          "used_in": "FIG-L02 crankcase-photo"
+        },
+        {
+          "path": "commons-photos/Albero_motore_6L_diesel_di_gruppo_elettrogeno.jpg",
+          "sha256": "b70bd6f510e0b1e4fd49f7bd8a803fb0938a6fdc88a1e4487a062065cfa263f1",
+          "license": "Public domain",
+          "author": "8tto",
+          "page": "https://commons.wikimedia.org/wiki/File:Albero_motore_6L_diesel_di_gruppo_elettrogeno.jpg",
+          "pixels": "1426x1986",
+          "used_in": "none since 2026-12-13 (was FIG-L02 crankshaft-photo, replaced by Marine_Motor_Crankshaft.jpg)"
+        },
+        {
+          "path": "commons-photos/Nüral_piston_H268X_-3985.jpg",
+          "sha256": "1fef13ede7e8b45b1d972c93ee997be975bbff55e9b0519f8b71f80265e90a11",
+          "license": "CC BY-SA 4.0",
+          "author": "Raimond Spekking",
+          "page": "https://commons.wikimedia.org/wiki/File:N%C3%BCral_piston_H268X_-3985.jpg",
+          "pixels": "4080x3060",
+          "used_in": "FIG-L04 piston-photo"
+        },
+        {
+          "path": "commons-photos/Jeu_a_la_coupe_segment_-_piston_ring_end_gap_-_Briggs_Stratton_engine.png",
+          "sha256": "fe4b61362b8f752a584a6b99ff7a4c5e1c546bded6626895d9ff93fb79d12d29",
+          "license": "CC BY-SA 4.0",
+          "author": "Kakoula10",
+          "page": "https://commons.wikimedia.org/wiki/File:Jeu_a_la_coupe_segment_-_piston_ring_end_gap_-_Briggs_Stratton_engine.png",
+          "pixels": "2200x2200",
+          "used_in": "FIG-L04 ring-gap-photo"
+        },
+        {
+          "path": "commons-photos/Drijfstang.jpg",
+          "sha256": "0fcb175fc9286b736597be776f48ceecc5215f61b708689bb63c8fa5d0966849",
+          "license": "Public domain",
+          "author": "Piero at Dutch Wikipedia",
+          "page": "https://commons.wikimedia.org/wiki/File:Drijfstang.jpg",
+          "pixels": "1536x2048",
+          "used_in": "FIG-L02 piston-rod-photo"
+        },
+        {
+          "path": "commons-photos/Marine_Motor_Crankshaft.jpg",
+          "sha256": "6e44cd890ab371c0454a6a3a7e0ae76aabf709d4a42a1d31bc69e6b8f2212ec9",
+          "license": "CC BY-SA 3.0",
+          "author": "Marco Bernardini",
+          "page": "https://commons.wikimedia.org/wiki/File:Marine_Motor_Crankshaft.jpg",
+          "pixels": "2574x1164",
+          "used_in": "FIG-L02 crankshaft-photo"
+        },
+        {
+          "path": "commons-photos/J31_866_Kurbelwelle_mit_Kolben.jpg",
+          "sha256": "e49834bce4114573dc3cb3e6f75b94634c084087f77710b6ad6d80b0125ad9a7",
+          "license": "CC BY-SA 4.0",
+          "author": "Falk2",
+          "page": "https://commons.wikimedia.org/wiki/File:J31_866_Kurbelwelle_mit_Kolben.jpg",
+          "pixels": "3757x5635",
+          "used_in": "FIG-L02 rods-on-crankshaft-photo"
+        },
+        {
+          "path": "commons-photos/Crankshaft_of_an_engine.jpg",
+          "sha256": "e05277de97bb21293aecfd6df9bdfe6cc5c599a096f98301f789b7b3d314a1f8",
+          "license": "CC BY-SA 4.0",
+          "author": "Seedlesslime",
+          "page": "https://commons.wikimedia.org/wiki/File:Crankshaft_of_an_engine.jpg",
+          "pixels": "3556x2634",
+          "used_in": "FIG-L02 crank-in-block-photo"
+        },
+        {
+          "path": "commons-photos/Valmet310laakerit.jpg",
+          "sha256": "2b8916f59053799e902db9f8fb0153b5ddc602b960147c0520239b626018402e",
+          "license": "CC BY-SA 3.0",
+          "author": "Ks1030",
+          "page": "https://commons.wikimedia.org/wiki/File:Valmet310laakerit.jpg",
+          "pixels": "1944x2592",
+          "used_in": "FIG-L02 main-bearings-photo"
+        }
+      ],
+      "use_for": "Real-part photos placed beside the drawn figures (photo figures in visuals/figures.json), so the learner can map the drawings to real parts. Our labels name only parts that are clearly visible and certainly identified.",
+      "caveats": "Illustrations, not authorities: a photo never makes a claim verified on its own; part names come from the glossary and the course sources, and what a photo shows is a reasoning claim in the figure set's ledger. None of the engines is the learner's engine, and the Simca 1300 and Briggs & Stratton engines are not diesels. Image files stay local (git-ignored) and are inlined into the generated pages at build time (tools/build_site.py); credit, license and changes are shown under each photo. The Nüral piston is cracked (the line down its front). In the OM601 photo the other rods and the main bearing caps are not told apart and stay unlabelled. Added 2026-12-13: the pages of Drijfstang.jpg and Crankshaft_of_an_engine.jpg do not say which engine is shown, and the captions say so. Drijfstang.jpg is offered under several licenses (public domain release by its author, GFDL, CC BY-SA 3.0); it is used as public domain.",
+      "authority_for": []
+    },
+    {
+      "id": "navedtra-14264c",
+      "title": "Construction Mechanic Basic, NAVEDTRA 14264C (Sept 2018)",
+      "authors": "US Navy (Seabees)",
+      "year": 2018,
+      "publisher": "Naval Education and Training Command",
+      "role": "practice",
+      "license": "US government work (public domain in the US)",
+      "origin": "Official chapter PDFs on media.defense.gov block automated download; NETC course portal https://www.courses.netc.navy.mil (manual download needed)",
+      "files": [],
+      "use_for": "Construction-equipment mechanic training: diesel engines, fuel systems, construction equipment. Closest match to backhoe work.",
+      "caveats": "Not yet acquired.",
+      "authority_for": [
+        "hardware-practice"
+      ]
+    },
+    {
+      "id": "openstax-university-physics",
+      "title": "University Physics, Volumes 1-2",
+      "authors": "Ling, Sanny, Moebs et al.",
+      "year": 2016,
+      "publisher": "OpenStax",
+      "role": "physics",
+      "license": "CC BY 4.0",
+      "origin": "https://openstax.org/details/books/university-physics-volume-1",
+      "files": [],
+      "use_for": "Torque, work and rotational work, pressure, adiabatic compression heating, ideal-gas behaviour.",
+      "caveats": "Not downloaded (large); cite chapter/section from the web edition. Calculus-based, so not the physics text of choice for this course: algebra-level physics checks use openstax-college-physics-2e (downloaded 2026-12-13). Kept as a placeholder for topics that need calculus (for example adiabatic compression heating), if any arise.",
+      "authority_for": [
+        "physics"
+      ]
+    },
+    {
+      "id": "openstax-college-physics-2e",
+      "title": "College Physics 2e",
+      "authors": "Paul Peter Urone, Roger Hinrichs (senior contributing authors); Kim Dirks, Manjula Sharma, Kenneth Podolak, Henry Smith",
+      "edition": "2nd",
+      "year": 2022,
+      "publisher": "OpenStax, Rice University",
+      "role": "physics",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "origin": "https://openstax.org/details/books/college-physics-2e (PDF: https://assets.openstax.org/oscms-prodcms/media/documents/college-physics-2e_-_WEB.pdf, the link the book's openstax.org page gives)",
+      "retrieved": "2026-12-13",
+      "files": [
+        {
+          "path": "openstax-college-physics-2e/college-physics-2e_-_WEB.pdf",
+          "text": "openstax-college-physics-2e/college-physics-2e_-_WEB.txt",
+          "sha256": "a052d9fae2a90e135a74d70c001a78bb49b83280be58191e108d5de577699bb6"
+        }
+      ],
+      "use_for": "Algebra-level mechanics facts: Newton's second law and the newton, weight and g, adding forces and other vectors as arrows (head-to-tail), work and the joule, power and the watt and horsepower, torque and its unit, torque and angular acceleration (tau = I alpha), rotational work, radians and angular velocity, centripetal acceleration, density, pressure and its units (pascal, psi, gauge vs absolute), period and frequency, simple harmonic motion, damping and resonance, SI units and prefixes. Page index: sources/openstax-college-physics-2e-index.md.",
+      "caveats": "Cite chapter and section plus the PRINTED page (printed page = PDF page - 18; the preface starts on printed p. 1 = PDF p. 19). The text file is pdftotext -layout output with [[page N]] markers that are PDF page numbers; equations and symbols are lost in it, so confirm every formula on the page image. This copy is the 2026 printing (c) 2026 Rice University; first published 2022. Licence is CC BY-NC-SA 4.0 (non-commercial, share-alike, per the copyright page and the openstax.org book page): fine to keep locally as a reference, never commit the PDF or text. A text search of chapters 7 and 10 found no statement of power in rotation (P = torque x angular velocity); do not cite the book for that. Algebra-based: no calculus derivations (for example, no derivation of centripetal acceleration beyond the geometry shown).",
+      "authority_for": [
+        "physics"
+      ]
+    }
+  ]
+}

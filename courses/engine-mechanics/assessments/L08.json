@@ -1,0 +1,228 @@
+{
+  "lesson_id": "L08",
+  "questions": [
+    {
+      "id": "Q44",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 1,
+      "depth": "D1",
+      "demands": [
+        "compute"
+      ],
+      "concept_ids": [
+        "cam-lobe-motion"
+      ],
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "prompt": "Heywood's textbook gives this valve timing for one high-speed four-cylinder four-stroke spark-ignition engine: the intake valve opens 16° before TDC and closes 48° after BDC; the exhaust valve opens 52° before BDC and closes 12° after TDC. All are crank degrees. (a) What is each valve's duration? (b) What is the valve overlap? (c) Through how many degrees does the camshaft turn while the intake valve is open? (d) The four cylinders fire evenly, one after another. How many camshaft degrees apart are the intake lobes of two cylinders that fire one after the other?",
+      "answer_criteria": [
+        "(a) Intake: 16 before TDC, then the 180 of the stroke from TDC to BDC, then 48 after BDC: 16 + 180 + 48 = 244 crank degrees. Exhaust: 52 + 180 + 12 = 244 crank degrees. Both are 244",
+        "(b) Overlap runs from the intake opening, 16 before TDC, to the exhaust closing, 12 after TDC, at the TDC between the exhaust and intake strokes: 16 + 12 = 28 crank degrees",
+        "(c) On a four-stroke engine the camshaft turns at half crank speed, so 244 / 2 = 122 camshaft degrees. Dividing the wrong way (488) or leaving it at 244 is incorrect",
+        "(d) An evenly firing four fires every 720 / 4 = 180 crank degrees (L05), so the same lobe of the next cylinder in the firing order is 180 / 2 = 90 camshaft degrees round, whatever the valve timing. 180 without halving is partial; 60, carried over from the six, is incorrect",
+        "Units must be clear for (a) and (b) (crank degrees; the prompt gives crank degrees, so a bare number in the same units is clear). In (c) and (d) the question asks for camshaft degrees, so 122 and 90 alone are correct"
+      ],
+      "common_misconceptions": [
+        "Adds only the two numbers given for a valve and forgets the 180 degrees of the stroke in between",
+        "Counts overlap from the exhaust opening and the intake closing, the two events near BDC",
+        "Doubles the crank degrees to get camshaft degrees",
+        "Uses 60 camshaft degrees between cylinders, carried over from the six",
+        "Takes this spark-ignition engine's numbers as typical for any diesel"
+      ]
+    },
+    {
+      "id": "Q45",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "explain",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "cam-lobe-motion",
+        "lash-effects"
+      ],
+      "objective_ids": [
+        "L08-O1",
+        "L08-O3"
+      ],
+      "prompt": "A pushrod engine's rocker arm (made-up numbers, for practice only) has its valve side 1.6 times as long as its pushrod side, measured from the rocker shaft. At the top of the lobe the lifter has risen 5 mm. (a) With no gap anywhere, how far is the valve open at the top of the lobe? (b) Now there is a 0.4 mm gap between the rocker arm and the valve stem. Follow one turn of the cam, from the round part of the cam under the lifter, over the top of the lobe and back to the round part: say in order what each part of the valve train does, and what happens to the gap along the way. (c) With that gap, how far does the valve open at the top of the lobe? (d) With that gap, how far has the lifter risen when the valve begins to move? (e) Suppose instead the same 0.4 mm gap were between the pushrod and the rocker arm, with none at the valve. How far does the valve open at the top of the lobe now?",
+      "answer_criteria": [
+        "(a) Both ends of the rocker arm turn through the same angle about the rocker shaft, so each end moves in proportion to its distance from the shaft: 5 mm x 1.6 = 8 mm at the valve. The valve side moves farther because it is the longer side",
+        "(b) In order: on the round part the valve is shut, held by the spring, and the gap is open; the lobe's rising side pushes the lifter up, the lifter pushes the pushrod up, the pushrod tips the rocker arm on its shaft; the arm's valve end first closes the gap, and only then pushes the stem down, so the valve leaves its seat (its opening point) and the spring is squeezed more; at the top of the lobe the valve is open farthest; on the falling side the spring pushes the valve up and, through the arm, the pushrod and lifter down, keeping the lifter on the lobe; the valve reaches its seat (its closing point) while the lifter is still coming down, and the gap opens again before the lifter is back on the round part. Full credit needs the links in order, the gap taken up before the valve moves and opening again after it seats, and the spring doing the return; a chain missing the gap or the spring's part is partial",
+        "(c) The valve end has to move 0.4 mm before it touches the stem, so the valve opens 8 - 0.4 = 7.6 mm",
+        "(d) The valve end moves 1.6 times as far as the pushrod end, so 0.4 mm at the valve end needs 0.4 / 1.6 = 0.25 mm of lifter rise: the valve starts moving once the lifter is 0.25 mm up. Saying 0.4 mm is incorrect",
+        "(e) 7.36 mm, about 7.4 mm, less than the 7.6 mm of (c). The gap is now taken up by the lifter and pushrod themselves: 0.4 mm of the 5 mm rise is used before the rocker arm moves, leaving 4.6 mm to be multiplied: 4.6 x 1.6 = 7.36 mm. Full credit needs the reason from the lever (a gap on the short side costs 1.6 times as much at the valve), not only the number; credit, not required: a lash value therefore only means something at the place where the manual says to measure it"
+      ],
+      "common_misconceptions": [
+        "Divides by the ratio, so the valve moves less than the lifter",
+        "Says the valve starts to move as soon as the lifter does, with the gap taken up afterwards or not at all",
+        "Says the lobe pulls the parts back down on the falling side",
+        "Subtracts the gap before multiplying in (c), or forgets to subtract it",
+        "Says the lifter must rise the full 0.4 mm before the valve moves when the gap is at the valve end",
+        "Says a gap is a gap, so its place does not matter"
+      ]
+    },
+    {
+      "id": "Q46",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "tradeoff"
+      ],
+      "concept_ids": [
+        "cam-lobe-motion"
+      ],
+      "objective_ids": [
+        "L08-O1"
+      ],
+      "prompt": "An engine's camshaft, lifters, pushrods, rocker arms, valves and springs stay as they are. At the speed the engine was built for, near the top of the lobe, the spring gives 1.8 times the force needed to turn the parts back (made-up numbers, for practice only). (a) What is the highest engine speed, as a multiple of the speed it was built for, at which the spring still keeps the lifter on the lobe there? (b) Someone says: 'Then fit much stiffer springs; stiffer is always safer.' Is that right? Explain.",
+      "answer_criteria": [
+        "(a) About 1.34 times (the square root of 1.8; 'about 1.3' is fine). The force needed grows with the square of the speed, because the parts must follow the same lobe shape in less time: at k times the speed their speeds are k times as large and are changed in 1/k of the time, and force = mass x acceleration with the same masses (L03: inertia force grows as rpm squared). The spring's force at that point of the lift does not change, because it depends on how far the spring is squeezed, which is the same at the same point of the lobe (OpenStax: Hooke's law). So the spring holds while k x k is no more than 1.8: k = square root of 1.8, about 1.34",
+        "(a) Full credit needs the number with both reasons: the square rule (or the speed and time reason) and the spring's force staying the same. Taking the force needed as growing in proportion to speed, and so answering 1.8 times, is incorrect; the right rule without the square root carried through is partial",
+        "(b) No, not as a rule. A spring's force depends on how far it is squeezed (Hooke's law), so a stiffer spring pushes harder at every speed, including the low speeds where the spring forces make up most of the valve train's load (Heywood): more load, and so more wear, on the lobe, lifter and other parts all the time. It is a trade, not free safety. Full credit needs the extra load at every speed (load or wear is enough). Credit, not required: more friction (Heywood links higher spring loads and friction); the spring to fit, and whether the engine may be run faster at all, come from the maker's manual"
+      ],
+      "common_misconceptions": [
+        "Thinks the force needed grows in proportion to speed, and so that the spring holds up to 1.8 times the speed",
+        "Thinks a spring pushes harder when the engine runs faster",
+        "Says the spring opens the valve, so a weak spring makes the valve open less",
+        "Thinks a stronger spring has no cost"
+      ]
+    },
+    {
+      "id": "Q47",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "cam-lobe-motion"
+      ],
+      "objective_ids": [
+        "L08-O2"
+      ],
+      "prompt": "A four-stroke engine has TM 9-8000's example valve timing: the intake valve opens 28° before TDC and closes 71° after BDC; the exhaust valve opens 78° before BDC and closes 45° after TDC (crank degrees). On reassembly its camshaft was put in 4 camshaft degrees late against the crankshaft: every lobe reaches its lifter 4 camshaft degrees later than it should (a made-up error, for practice only). (a) Where are the four opening and closing points now, in crank degrees before or after TDC or BDC? (b) What are the two durations and the overlap now? (c) Assume each lobe is symmetric. How many camshaft degrees apart are this cylinder's intake and exhaust lobe tops, before and after the error? (d) The piston is 75° before BDC on its power stroke. Is the exhaust valve open there, before and after the error?",
+      "answer_criteria": [
+        "(a) 4 camshaft degrees is 8 crank degrees (the camshaft turns at half crank speed, so double to go from cam to crank degrees), and every point moves 8 crank degrees later: the intake opens 28 - 8 = 20 before TDC and closes 71 + 8 = 79 after BDC; the exhaust opens 78 - 8 = 70 before BDC and closes 45 + 8 = 53 after TDC. Full credit needs the doubling and the direction (later means a smaller 'before' number and a larger 'after' number). Using 4 crank degrees, or moving the points earlier, is incorrect",
+        "(b) Unchanged: intake 20 + 180 + 79 = 279, exhaust 70 + 180 + 53 = 303, overlap 20 + 53 = 73 crank degrees, the same as before (28 + 180 + 71, 78 + 180 + 45, 28 + 45). Each period, and the overlap, has both its ends moved by the same 8 degrees. Full credit needs that reason, or the three numbers worked out from the moved points of (a). The three numbers, or 'unchanged', with neither the reason nor that working earn no credit for (b): the manual's timing drawing in the lesson prints them. If the learner gives only the numbers, or only 'unchanged', ask how they found them (a clarifying question, not a hint) before scoring",
+        "(c) 109 camshaft degrees, both before and after. Counting crank degrees after this cylinder's TDC on the compression stroke, before the error the intake is open from 332 to 611 (middle 471.5) and the exhaust from 102 to 405 (middle 253.5): 218 crank degrees apart, 109 camshaft degrees. After it, both middles are 8 later (479.5 and 261.5), still 218 apart. Full credit needs 109 with a sound method and the reason it does not change: both lobes are on the one camshaft and move together. 218 without halving is partial",
+        "(d) Before the error: open, since it opened at 78 before BDC, 3 crank degrees earlier. After it: not yet open; it now opens at 70 before BDC, 5 crank degrees later. Full credit needs both states from the moved opening point",
+        "Halving and doubling between crank and camshaft degrees are done in the right direction in each part"
+      ],
+      "common_misconceptions": [
+        "Uses the 4 camshaft degrees as 4 crank degrees",
+        "Adds the shift to every number, so the 'before' points move earlier instead of later",
+        "Thinks moving the camshaft changes the durations or the overlap",
+        "Thinks the angle between the lobes changes when the whole camshaft is moved",
+        "Forgets to halve crank degrees to get camshaft degrees in (c)"
+      ]
+    },
+    {
+      "id": "Q48",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 3,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "predict"
+      ],
+      "concept_ids": [
+        "lash-effects",
+        "cam-lobe-motion"
+      ],
+      "objective_ids": [
+        "L08-O3",
+        "L08-O2"
+      ],
+      "prompt": "An in-line four-cylinder four-stroke engine fires 1-3-4-2. Every cylinder has the DOE handbook's example timing: the intake valve opens 28° before TDC and closes 43° after BDC; the exhaust valve opens 48° before BDC and closes 23° after TDC (crank degrees). Cylinder 1 is at TDC on its compression stroke. (a) Which of the eight valves have both valve and lifter well clear of opening or closing, so that their lash could be checked now? Give the reason for each cylinder. (b) The other valves still have to be checked. What is the smallest number of further crank positions at which every one of them is well clear, and where? Give the reason for each valve.",
+      "answer_criteria": [
+        "(a) Each cylinder reaches its TDC on the compression stroke 180 crank degrees after the one before it in the firing order (720 / 4). Counting crank degrees after each cylinder's own compression TDC: cylinder 1 at 0, cylinder 3 at 540 (180 before its own compression TDC: at BDC between intake and compression), cylinder 4 at 360 (TDC between exhaust and intake), cylinder 2 at 180 (BDC between power and exhaust). With the DOE timing the intake is open from 332 to 583 and the exhaust from 132 to 383 in those degrees. So: cylinder 1 both valves; cylinder 3 exhaust only (its intake stays open until 583, 43 degrees later); cylinder 4 neither, because it is in the valve overlap with both valves open; cylinder 2 intake only (its exhaust opened at 132). Four valves: intake 1 and 2, exhaust 1 and 3. Full credit needs the four valves with the reason from each cylinder's position and the timing, including why cylinder 4 has none, and the lifter judgment of the next line",
+        "(a) Each valve listed must be shown well clear, not only closed: how far it is from its nearest opening or closing (a rough figure is enough), or a plain statement that it is far from any opening or closing tied to the cylinder's position (for example 'cylinder 1, at its own compression TDC, is far from both its events'), so its lifter is off the lobe. A plain statement not tied to the cylinder's position (only 'well clear', the prompt's words) gets one clarifying question, how they know it is well clear, before scoring. The distances: cylinder 1's intake closed 137 crank degrees ago (opens in 332) and its exhaust opens in 132 (closed 337 ago); cylinder 3's exhaust closed 157 ago (opens in 312); cylinder 2's intake opens in 152 (closed 317 ago). The right valves listed only because they are closed ('closed, so it can be checked'), with no word on how near an opening or closing they are, is partial",
+        "(b) One further position is enough. Turn the crank one full turn, 360 degrees from here (half a turn of the camshaft): cylinder 4 is then at TDC on its compression stroke (cylinders 1 and 4 are 360 apart in a 1-3-4-2 firing order); naming either the turn or cylinder 4 at TDC on compression is enough. Then cylinder 4 is at 0 (intake closed 137 ago, exhaust opens in 132: both well clear), cylinder 2 at 540 (exhaust closed 157 ago; intake open), cylinder 3 at 180 (intake closed 317 ago and opening only in 152; exhaust open), cylinder 1 at 360 (overlap). So the four remaining valves, both of 4, the exhaust of 2 and the intake of 3, are all well clear there. Full credit needs that position and the four remaining valves shown well clear from the positions and the timing; the position without that working is partial. A position that clears only some of the remaining valves is partial even with sound working: a half turn (180) brings cylinder 3 to TDC on compression and clears only two of the four (the intake of 3, closed 137 ago, and the exhaust of 4, closed 157 ago), and 540 brings cylinder 2 there and clears only the exhaust of 2 and the intake of 4. Credit, not required: a full camshaft turn (720 crank degrees) returns to the start",
+        "Credit, not required: the order of checks, the values and how the crank is turned and locked come from the engine's manual; the answer is reasoning from the example timing, not a procedure"
+      ],
+      "common_misconceptions": [
+        "Says all eight valves can be checked because cylinder 1 is at TDC",
+        "Uses the six-cylinder spacing of 120 degrees",
+        "Takes cylinder 4, also at TDC, as a second cylinder with both valves closed",
+        "Turns the crank 180 degrees, or a full turn of the camshaft, to reach the second position",
+        "Says a valve can be checked as soon as it is closed, without asking whether its lifter is still on the lobe"
+      ]
+    },
+    {
+      "id": "Q49",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 3,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "explain"
+      ],
+      "concept_ids": [
+        "lash-effects"
+      ],
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "prompt": "(a) On an engine with mechanical lifters, one cylinder's exhaust valve lash has been set much larger than the manual's value. What happens to that cylinder's valve overlap? (b) On another engine, one hydraulic lifter's space under the plunger has lost its oil and is not filling again. When the lobe pushes that lifter's body up, what does its valve do differently from one whose lifter is full of oil? Explain from what happens inside the lifter. (c) What, if anything, changes in its seal and its temperature?",
+      "answer_criteria": [
+        "(a) The overlap gets shorter. Overlap runs from the intake's opening to the exhaust's closing. With more lash, on the falling side the exhaust valve reaches its seat, and the gap opens again, while the lifter is higher up the lobe than before, so the exhaust valve finishes closing earlier; the intake is unchanged, so the overlap ends sooner",
+        "(a) Full credit needs the reason that the extra gap makes the exhaust valve close earlier, tied to where the overlap ends. Saying the overlap is shorter because the valve 'opens less' or with no reason is partial; saying it is longer, or unchanged, is incorrect. Credit, not required: the valve also opens later and lifts less",
+        "(b) With no oil trapped under the plunger there is no solid link between the lifter body and the plunger (TM 9-8000: the trapped oil is what makes it one). When the lobe pushes the body up, the plunger slides down into the body instead of pushing the pushrod at once, until it is stopped. The motion lost acts like extra lash: the valve opens later, closes earlier and opens less. Full credit needs the missing solid link and at least the later opening and smaller lift",
+        "(b) Credit, not required: the clearance is no longer zero, so the valve train is likely to be noisier (the converse of TM 9-8000's purpose for zero clearance, that valve noise is reduced); why the lifter does not fill (oil supply, a check valve that does not seal) is a question for the manual and the shop; the lesson gives no test",
+        "(c) As with too much lash, nothing holds the valve open, so on the round part of the cam the spring seats it as usual; it still seals and keeps its heat path through the face into the seat (L07), and does not run hot the way a valve held off its seat does. Full credit needs that the valve still seats, so it still seals and keeps its seat heat path. Saying it is held open, leaks or burns is incorrect"
+      ],
+      "common_misconceptions": [
+        "Says extra lash makes the valve open earlier or stay open longer, so the overlap grows",
+        "Says lash changes when the valve opens but not when it closes",
+        "Says lash only makes noise and does not change the timing or lift",
+        "Thinks a hydraulic lifter without oil holds the valve open"
+      ]
+    },
+    {
+      "id": "Q50",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "lash-effects"
+      ],
+      "objective_ids": [
+        "L08-O3"
+      ],
+      "prompt": "On an engine with mechanical lifters, one exhaust valve's lash was set far tighter than the manual's value: so tight that, once the engine is hot, the parts between cam and valve have grown more than the gap. (a) While the engine is still cold and a small gap is left, how do this valve's opening, closing and lift differ from those of a valve set to the manual's value? (b) Once the engine is hot, what goes wrong? (c) A helper says: 'Better a bit tight than loose; a loose one is only noisy.' Is that right? Explain.",
+      "answer_criteria": [
+        "(a) With less gap to take up, the valve opens earlier and finishes closing later than it should, so its duration is longer, and it lifts a little more, because less of the lobe's lift is spent taking up the gap. Full credit needs the earlier opening, the later closing and the larger lift, with that reason; a correct answer that leaves out the lift is partial. Saying it opens later, or that the timing does not change, is incorrect",
+        "(b) The valve cannot close fully. With no gap left, the parts that grew push the valve a little off its seat even while the lifter is on the round part of the cam, so it is held slightly open through the compression and power strokes. (Assumption from the prompt: the parts grow more than the gap; how much parts grow on an engine is not in the course's sources)",
+        "(b) For the cylinder: the face is off the seat, so on compression and power the high-pressure gas leaks out past it into the exhaust port: low compression on that cylinder and lost power (L04, L07). For the valve: one of an exhaust valve's two main heat paths is through its face into the seat while it is closed (L07); held open, it loses that path while hot gas rushes past the face, so it runs hotter and can burn (TM 9-8000 says carbon that holds a valve partly open can make it burn). Full credit needs the valve held off its seat and both results with their reasons. If the learner gives one result, a follow-up such as 'anything else?' counts as a hint",
+        "(c) No, not as stated. Too much lash makes the valve open later, close earlier and open less, and makes noise (TM 9-8000: zero clearance reduces valve noise), but the valve still seats. Too little lash, once the gap is gone, holds the valve off its seat, which can burn it. So a tight setting can do more harm than a loose one, but neither is right. Full credit needs the comparison: loose changes timing and lift and makes noise, but the valve still seats, so it still seals and keeps its heat path through the seat ('it still seals and does not burn' is enough); tight holds it off its seat when hot. Credit, not required: the value, and whether it is set hot or cold, come from the manual"
+      ],
+      "common_misconceptions": [
+        "Thinks tight lash only makes the valve open a little wider",
+        "Says the valve stays shut more firmly when the lash is tight",
+        "Says less lash makes the valve open later, mixing up the direction",
+        "Thinks lash exists only to keep the valve train quiet",
+        "Says loose lash is always harmless"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "lesson_id": "L03",
+  "questions": [
+    {
+      "id": "Q12",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 1,
+      "depth": "D1",
+      "demands": [
+        "compute"
+      ],
+      "concept_ids": [
+        "pressure-force"
+      ],
+      "objective_ids": [
+        "L03-O1"
+      ],
+      "prompt": "A diesel piston has a 110 mm bore. At one instant the cylinder gauge pressure is 120 bar. (a) What force does the gas put on the piston, in kN? Show the unit conversions. (b) At the same pressure, roughly what bore would put twice that force on a piston?",
+      "answer_criteria": [
+        "Converts 120 bar to 1.2 x 10^7 Pa and 110 mm to 0.110 m before multiplying",
+        "Area = pi/4 x 0.110^2 = about 9.5 x 10^-3 m^2; force = about 114 kN (accept 110-115 kN)",
+        "Force scales with area, i.e. with bore squared, so doubling force needs bore x sqrt(2): about 156 mm (not 220 mm)"
+      ],
+      "common_misconceptions": [
+        "Leaves bore in mm (answer off by 10^6)",
+        "Uses radius as diameter or vice versa",
+        "Doubles the bore to double the force",
+        "Uses 1 bar = 1000 Pa"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 4,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "explain"
+      ],
+      "concept_ids": [
+        "piston-kinematics"
+      ],
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "prompt": "An engine has a 130 mm stroke and a connecting rod 3.8 times as long as its crank radius. It runs at 2000 rpm, and the parts that move up and down with each piston total about 3.2 kg (illustrative). (a) Estimate the piston's acceleration as it reverses at the top of the stroke, and the force the rod must supply to reverse those parts. (b) Is the reversal at the bottom of the stroke gentler or harsher, and why? (c) The engine is then run at 2600 rpm. Without redoing the whole calculation, by what factor does that force change, and why that factor?",
+      "answer_criteria": [
+        "Uses r = 0.065 m and omega = 2 pi x 2000/60 = about 209 rad/s; r x omega^2 = about 2850 m/s^2",
+        "Top: a = r omega^2 (1 + 1/3.8) = about 3600 m/s^2 (about 370 g); force = 3.2 x 3600 = about 11.5 kN (accept 10-13 kN)",
+        "Bottom is gentler: factor (1 - r/l) instead of (1 + r/l), about 2100 m/s^2. Causal chain: the rod's tilt shortens its vertical reach near both dead centers; near TDC this adds to the crankpin's downward motion, near BDC it opposes the crankpin's upward motion",
+        "Force scales with rpm squared: (2600/2000)^2 = 1.69, so about 19.5 kN",
+        "States or uses that force = mass x acceleration (the rod must decelerate and reverse the reciprocating mass)"
+      ],
+      "common_misconceptions": [
+        "Uses stroke instead of crank radius for r",
+        "Forgets to convert rpm to rad/s",
+        "Scales the force linearly with rpm (1.3x)",
+        "Says top and bottom reversals are equal"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 6,
+      "depth": "D2",
+      "demands": [
+        "evaluate-claim",
+        "diagnose",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "rod-loading",
+        "piston-kinematics",
+        "pressure-force"
+      ],
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "prompt": "A loaded machine ran away downhill in gear with the fuel cut, and the wheels drove the engine well above its governed speed. At the next teardown a mechanic finds a stretched connecting-rod cap bolt. The owner says: 'It can't have been the runaway: the engine wasn't making any power.' (a) Evaluate the owner's argument. If the runaway could have stretched the bolt, at what point in the four-stroke cycle, and through what mechanism? (b) The same engine works all day at governed speed under full load, with far higher cylinder pressures than during the runaway. Why is that less likely to stretch a cap bolt? (c) The owner then asks: 'So I can just fit a new bolt and carry on?' What would you tell him, and on what basis?",
+      "answer_criteria": [
+        "The argument fails: rod and cap-bolt loading does not need combustion",
+        "Location: the TDC between exhaust and intake (TDC on the exhaust stroke), where cylinder pressure is near atmospheric",
+        "Mechanism: the rod must decelerate and reverse the reciprocating mass (force = m x a); with no gas force to oppose it, the rod is in tension, and the cap and its bolts carry it",
+        "Inertia force grows with rpm squared, so an overspeed raises this tension sharply (e.g. 1.5x speed gives about 2.25x)",
+        "(b) High cylinder pressure pushes the rod in compression at firing TDC, which does not pull on the cap bolts; the tension at TDC on the exhaust stroke depends on rpm, not load, so at governed speed it stays at the design level",
+        "(c) Full credit: says a new bolt alone does not settle it, and leaves what else to inspect, whether the engine can run again, and the limits (including the governed speed) to the engine's service manual or the supervising mechanic. Also credited, not penalised: reasoning that the other rods' cap bolts saw the same overspeed load, so they may need checking too, as part of an answer that still defers the decision to the manual or the mechanic"
+      ],
+      "common_misconceptions": [
+        "No power means no load",
+        "Puts the worst bolt load at firing TDC",
+        "Scales with rpm, not rpm squared",
+        "Thinks higher cylinder pressure always means more load on every part",
+        "Decides whether the engine is fit to run again from the reasoning alone, without the manual or the mechanic"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 3,
+      "depth": "D2",
+      "demands": [
+        "tradeoff",
+        "evaluate-claim",
+        "quantify"
+      ],
+      "concept_ids": [
+        "bore-stroke-tradeoffs",
+        "piston-kinematics",
+        "pressure-force"
+      ],
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "prompt": "A backhoe engine will be rated at 2200 rpm whatever cylinder design is used. Two designs have nearly the same displacement per cylinder (about 1.1 L) and the same ratio of rod length to crank radius: design (i) has a 105 mm bore and 127 mm stroke; design (ii) has a 115 mm bore and 106 mm stroke. Both are expected to reach the same bmep. (a) Find the mean piston speed of each at 2200 rpm. Is either above the typical maximum range given in the lesson, and what does a value below that range mean here? (b) Which makes more torque? (c) Since the rpm is fixed by the machine, what does design (ii) gain and what does it cost? (d) A dealer says: 'Pick (i): a long stroke gives more leverage, so more torque.' Evaluate the argument.",
+      "answer_criteria": [
+        "Mean piston speed = 2 x L x N with N = 36.7 rev/s: (i) about 9.3 m/s, (ii) about 7.8 m/s; neither is above the typical 8-15 m/s maximum range; (ii) is slightly below it, which only means the design is not using all the speed its stroke would allow (not a fault)",
+        "Torque is about equal: same displacement and same bmep (T = bmep x V_D / 4 pi)",
+        "Gains of (ii): lower mean piston speed and about 17% lower peak acceleration (a proportional to r at fixed rpm), so lower inertia loads at the same reciprocating mass and lower speed-related losses",
+        "Costs of (ii): about 20% more piston area ((115/105)^2), so more gas force on piston, rod and bearings at the same cylinder pressure; plausibly a heavier piston (offsets some of the inertia gain); credit any well-argued cost",
+        "Dealer's argument is unsound here: the larger crank radius is cancelled by the smaller piston area at equal displacement and bmep; long stroke adds torque only by adding displacement (or bmep must differ)"
+      ],
+      "common_misconceptions": [
+        "Accepts 'leverage = torque' at equal displacement",
+        "Thinks design (ii) gives more torque because of the bigger piston",
+        "Forgets that rpm is fixed here, so the short stroke does not buy extra speed",
+        "Uses stroke in mm in 2LN without converting"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "quantify"
+      ],
+      "concept_ids": [
+        "bore-stroke-tradeoffs",
+        "piston-kinematics"
+      ],
+      "objective_ids": [
+        "L03-O4",
+        "L03-O2"
+      ],
+      "prompt": "An engine builder fits a crankshaft with 15% more stroke, keeping the same bore and the same ratio of rod length to crank radius. The engine's maximum speed is set so that its mean piston speed stays at the same limit as before, and bmep is unchanged. Predict the percentage change in: (a) maximum rpm, (b) displacement, (c) maximum torque, (d) maximum power, and (e) the peak piston acceleration at the new maximum rpm. Explain each from a governing relation rather than from 'leverage'.",
+      "answer_criteria": [
+        "(a) Maximum rpm = mean piston speed limit / (2L): falls to 1/1.15, about 13% lower",
+        "(b) Displacement is proportional to stroke at fixed bore: about 15% higher",
+        "(c) Torque = bmep x V_D / 4 pi: about 15% higher (via displacement)",
+        "(d) Power per piston area is proportional to bmep x mean piston speed; same bore, same piston speed limit and bmep, so maximum power is about unchanged (cross-check: torque +15% at rpm -13%)",
+        "(e) Acceleration is proportional to r x omega^2; at a fixed mean piston speed that is proportional to 1/L, so about 13% lower"
+      ],
+      "common_misconceptions": [
+        "Says power rises because torque rises",
+        "Keeps rpm fixed despite the piston-speed limit",
+        "Says acceleration rises because stroke rose",
+        "Explains torque by leverage instead of displacement"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 4,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "rod-loading",
+        "piston-kinematics",
+        "pressure-force"
+      ],
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "prompt": "A diesel cylinder has a 100 mm bore and 110 mm stroke, a rod 3.6 times the crank radius, and about 2.0 kg of reciprocating mass; it runs at 2400 rpm (illustrative numbers). Using the dead-center model, estimate the force in the connecting rod, and say whether it is pushing or pulling, at: (a) firing TDC with 90 bar gauge in the cylinder; (b) the other TDC, with the cylinder near atmospheric; (c) BDC at the end of the power stroke, with about 3 bar gauge left in the cylinder. (d) If the engine ran 25% faster with the same pressures at those three points, which of the three rod forces changes by the largest fraction, and in which direction does each change?",
+      "answer_criteria": [
+        "r = 0.055 m, omega = 251 rad/s, r omega^2 = about 3470 m/s^2; a_TDC = x(1 + 1/3.6) = about 4440 m/s^2, a_BDC = x(1 - 1/3.6) = about 2510 m/s^2; inertia forces about 8.9 kN (TDC) and 5.0 kN (BDC)",
+        "(a) gas force = 9.0e6 Pa x 7.85e-3 m^2 = about 70.7 kN; rod compression = 70.7 - 8.9 = about 62 kN (pushing)",
+        "(b) gas force about 0, so the rod is in tension of about 8.9 kN (pulling)",
+        "(c) gas force about 2.4 kN plus inertia 5.0 kN (acceleration now away from the crank adds compression): about 7.4 kN pushing",
+        "(d) inertia scales by 1.25^2 = 1.56: tension at TDC on the exhaust stroke rises to about 13.9 kN (+56%, the largest fractional change); BDC compression rises to about 10.2 kN (+38%); firing-TDC compression falls to about 56.8 kN (-8%)"
+      ],
+      "common_misconceptions": [
+        "Adds inertia to gas force at firing TDC",
+        "Treats the rod as always pushed",
+        "Uses the TDC acceleration factor at BDC",
+        "Scales inertia linearly with rpm"
+      ]
+    }
+  ]
+}

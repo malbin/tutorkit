@@ -1,0 +1,1389 @@
+{
+  "lesson_id": "L01",
+  "reviewed": "2026-11-12",
+  "reviewer": "independent LLM context (fresh), local sources",
+  "claims": [
+    {
+      "id": "L01-C01",
+      "text": "A stroke is one piston travel between TDC and BDC (180 deg of crank); a four-stroke cycle takes four strokes = two crank revolutions = 720 deg.",
+      "where": "Core definitions; Core mechanism; Q01",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, para 2-4, p. 2-2; para 2-15, p. 2-17"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Fundamentals of the Diesel Cycle, p. 22"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10 (scan 0020 L)"
+        }
+      ],
+      "note": "TM: TDC-to-BDC is one-half crank revolution; four strokes means two revolutions, expressed as 720 deg. DOE: four-stroke needs 720 deg of crank rotation. Heywood: four strokes = two crankshaft revolutions per power stroke."
+    },
+    {
+      "id": "L01-C02",
+      "text": "Stroke-by-stroke states: intake (down, intake open), compression (up, both closed), power (down, both closed, gas pushes piston), exhaust (up, exhaust open, gas pushed out); real valve events open/close before or after the dead centres.",
+      "where": "Core mechanism steps 1-4 and the schematic note after step 4 (the text chart was removed; its content is now figure FIG-L01 'strokes', claim FIG-L01-C31); Q01 criteria; Q01 criterion 6",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, paras 2-5 to 2-8, p. 2-4; para 2-13b, pp. 2-10 to 2-11"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, pp. 10-11 (scans 0020 L/R); sec. 6.1, p. 206 (scan 0118 L); sec. 6.3, p. 224 (scan 0127 L)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-25"
+        }
+      ],
+      "note": "All three describe the same sequence. Heywood p. 206/224 (numbers confirmed on page images): exhaust opens 40-60 / 50-60 deg before BC and intake closes 40-60 deg (p. 224) or 50-70 deg (p. 206) after BC, so the intake valve is open well into the 'compression' upstroke and the exhaust opens well before the end of 'power'. The lesson's 'schematic only' caveat and Q01's 'for most of that segment' wording are therefore necessary and adequate. | Validator r2 (claude-opus-5-5, 2026-11-12): Q01 v2 criterion 6 (both valves closed during power so gas pressure works on the piston instead of escaping) is covered by this claim; consistent with TM paras 2-5 to 2-8. | Cycle 3 (technical validator, delta since 067d36f): 'where' updated: the lesson's text chart was removed in this revision. Its schematic caveat (real valve events open and close before or after the dead centres) now appears only in the strokes figure caption and the cycle figure, not in the lesson text; the overlap definition and step 4 still imply it. | c3r2 (technical validator): the restored note 'real valves open before and close after the dead centres' is this claim's last clause; Heywood pp. 10-11 (scans 0020 L/R, text layer) and p. 206 support it."
+    },
+    {
+      "id": "L01-C03",
+      "text": "A diesel inducts air only; fuel is not carried in with the intake air.",
+      "where": "Core mechanism step 1; Spark vs compression ignition; Q03(a); misconception list",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1",
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 25 (scan 0027 R); sec. 6.1, p. 206"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(3), p. 2-10"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3"
+        }
+      ],
+      "note": "Heywood: in CI engines air alone is inducted. TM: diesel takes in only air; fuel is injected into the chamber. (TM's same paragraph 2-13a(2) loosely says a diesel compresses a 'fuel and air mixture'; its own (3) and (b) contradict that, so (3) is the reliable statement.)"
+    },
+    {
+      "id": "L01-C04",
+      "text": "On a naturally aspirated engine atmospheric pressure pushes air into the low-pressure cylinder; on a turbocharged engine the air arrives above atmospheric pressure.",
+      "where": "Core mechanism step 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, pp. 25 and 27 (scans 0027 R, 0028 R); sec. 6.1, p. 206"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Turbocharging, p. 16"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 20, slides 1-2"
+        }
+      ],
+      "note": "Heywood: NA engines induct atmospheric air; turbocharged engines compress inlet air with an exhaust-driven turbine-compressor; gas flows in once cylinder pressure falls below intake pressure. DOE and MIT: turbo raises intake pressure/charge density. TM (p. 2-4) phrases it as a 'vacuum' drawing air in; same physics."
+    },
+    {
+      "id": "L01-C05",
+      "text": "Valve overlap: around the exhaust-to-intake TDC the intake begins opening before the exhaust has finished closing, so both are briefly open.",
+      "where": "Core definitions; Core mechanism; Q01 criterion 5",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1",
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26d, p. 2-35"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 19 (scan 0024 R); sec. 6.1, p. 206 (scan 0118 L)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23"
+        }
+      ],
+      "note": "All define overlap as both valves open near TC between exhaust and intake strokes. Heywood p. 206 typical figures (exhaust closes 15-30 deg after TC, intake opens 10-20 deg before TC) confirmed on page image. DOE example: 51 deg of overlap. The lesson rightly gives no angles."
+    },
+    {
+      "id": "L01-C06",
+      "text": "Valve lash is a small designed gap in the valvetrain when the valve is fully closed (lifter on the cam base circle); hydraulic-lifter engines run at zero lash.",
+      "where": "Core definitions; Prerequisites (base circle); Q06 criteria",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, pp. 10-11"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13h, pp. 3-31 to 3-32; para 3-14d, pp. 3-33 to 3-34"
+        }
+      ],
+      "note": "DOE: lash is the 'give' in the valve train before the cam starts to open the valve, provided for thermal expansion. TM: mechanical (solid) lifters have adjustable clearance; hydraulic tappets maintain ZERO clearance. The term 'base circle' is not in the local sources (it is the lesson's own definition). Lesson should add the boundary that hydraulic-lifter valvetrains run at zero lash (Q06 already restricts itself to mechanically adjusted clearance). | Validator r1 (claude-opus-5-5, 2026-11-12): Lesson now carries the hydraulic-lifter zero-lash boundary (Core definitions); earlier 'should add' request is resolved. | c3r2 (technical validator): text changed from 'follower' to 'lifter' to match the lesson's lash definition (meaning unchanged: DOE ME-01 p. 22 calls the lifter the cam follower). The warm-up bullet still says 'follower' once."
+    },
+    {
+      "id": "L01-C07",
+      "text": "A cam lobe pushes the lifter (cam follower) to open the valve once per cam revolution; a spring closes it.",
+      "where": "Prerequisites (cam lobe)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1",
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, pp. 2-4 and 2-7"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (scan 0022 R)"
+        }
+      ],
+      "note": "TM: lobe lifts lifter and opens valve against the spring; spring closes it as the lobe passes. Heywood: one cam per valve; valve spring holds valve closed. | Generator, 2026-11-22: text says 'lifter' to match the lesson and glossary (DOE and TM call the lifter the cam follower); meaning unchanged."
+    },
+    {
+      "id": "L01-C08",
+      "text": "A four-stroke valve camshaft turns at half crank speed because each valve must open once per cycle and a cycle is 720 deg of crank; this is forced by function, not convention.",
+      "where": "Why the camshaft turns at half speed; Q02 criteria 1-2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (scan 0022 R)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 22"
+        }
+      ],
+      "note": "TM gives the lesson's exact argument: each valve opens once per cycle, the crank makes two revolutions per cycle, so cam speed must be one-half crank speed (crank gear has half the teeth of the cam gear). Heywood (confirmed on image) and DOE (1:2) state the half-speed fact. | Validator r1 (claude-opus-5-5, 2026-11-12): Re-confirmed on page image p0022R (p. 15): four-stroke camshafts turn at one-half crank speed; one cam per valve."
+    },
+    {
+      "id": "L01-C09",
+      "text": "Any cam turning at crank speed repeats its motion every crank revolution regardless of lobe shape, so a single-lobe cam must turn once per 720 deg; a multi-lobe cam could run slower.",
+      "where": "Q02 criteria 3-4",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15"
+        }
+      ],
+      "note": "Chain: a rigid cam's follower position is a function of cam angle only, so its lift pattern repeats every cam revolution; at crank speed that is every 360 deg, which would open the valve again during compression or power (cycle is 720 deg per C01). One lift per 720 deg therefore needs one lobe per cam turn at half speed (TM p. 2-7). With k identical lobes the cam would need 1/(2k) crank speed. Not stated in sources; follows from the periodicity argument."
+    },
+    {
+      "id": "L01-C10",
+      "text": "A two-stroke diesel completes a cycle every crank revolution; uniflow designs have exhaust valves in the head and intake ports in the liner (blower-fed), so the exhaust cam turns at crank speed. 'Cams always turn at half speed' is a four-stroke fact.",
+      "where": "Counterexamples (two-stroke); Worked examples and practice, item 6; Q02 misconception",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 The Two-Stroke Cycle, pp. 25-27"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-14, pp. 2-15 to 2-17"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (scan 0022 R); sec. 6.6.1, p. 235 (scan 0132 R)"
+        }
+      ],
+      "note": "DOE: in a two-stroke the camshaft is geared 1:1 with the crank; its example has intake ports and exhaust valves. TM: two-stroke diesel has exhaust valve(s) on top and intake ports in the cylinder wall, needs a (Roots) supercharger. Heywood: uniflow two-stroke CI engine with four head exhaust valves, liner inlet ports, Roots blower (an Electro-Motive engine in Fig. 1-5). | Cycle 3 (technical validator, delta since 067d36f): 'where' updated for the renamed section ('Worked examples and practice'); the two-stroke question is item 6."
+    },
+    {
+      "id": "L01-C11",
+      "text": "Detroit Diesel Series 53 engines are an example of the uniflow two-stroke with head exhaust valves.",
+      "where": "Counterexamples (two-stroke)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "Fig. 12-22, p. 700 (scan 0366 L)"
+        }
+      ],
+      "note": "Heywood Fig. 12-22 caption (confirmed on page image): the valve shown is an exhaust valve, one of four, from a DDA 4-53, a uniflow two-stroke direct-injection (DI) diesel. Liner inlet ports are implied by 'uniflow' per Heywood p. 235. | Validator r1 (claude-opus-5-5, 2026-11-12): Re-confirmed on page image p0366L (p. 700): caption names a two-stroke-cycle uniflow DDA 4-53 DI diesel with four exhaust valves. The lesson's 'Series 53 engines' generalises from this one model to its family; acceptable as an example, but the source names only the 4-53."
+    },
+    {
+      "id": "L01-C13",
+      "text": "During compression both valves are closed and the trapped air is squeezed into a small volume and becomes very hot.",
+      "where": "Core mechanism step 2; Worked example; Q01 criterion 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1",
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Compression, pp. 23-24"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028 R)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13b(3), p. 2-10"
+        }
+      ],
+      "note": "Heywood (confirmed on image): air compressed to about 4 MPa and about 800 K (1000 F). DOE walks through temperature rising as volume halves (ideal) and notes real pressures are lower due to heat loss. TM: up to about 500 psi and about 1000 F. Lesson gives no numbers, which is consistent with scope."
+    },
+    {
+      "id": "L01-C14",
+      "text": "Diesel compression ratios are typically about 12-24:1 (lesson revised from 14-23 to Heywood's range).",
+      "where": "Core mechanism step 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10 (scan 0020 L); sec. 1.7, p. 27 (scan 0028 R)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(2), p. 2-10"
+        }
+      ],
+      "note": "Heywood (confirmed on both page images): CI engines 12 to 24, depending on type and NA vs turbo. DOE: 14:1 to as high as 24:1. TM: about 20:1. The lesson's 'roughly 14-23' sits inside both ranges but matches neither; replace with Heywood's 12-24 (or DOE's 14-24) and drop the 'uncited secondary ranges' label and the Wikipedia reference. | Validator r1 (claude-opus-5-5, 2026-11-12): Lesson now reads 'about 12-24:1' citing Heywood p. 10; re-confirmed on page images p0020L (p. 10) and p0028R (p. 27). The 14-23 remark above is historical and resolved."
+    },
+    {
+      "id": "L01-C15",
+      "text": "Most gasoline engines have compression ratios of about 8-12:1.",
+      "where": "Core mechanism step 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10 (scan 0020 L)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(2), p. 2-10"
+        }
+      ],
+      "note": "Heywood (theory tier; confirmed on image): SI 8 to 12. Sources disagree with each other: DOE 1993 says gasoline ignites below 10:1 and the average car is 7:1; TM 1985 says about 8:1. These are older practice-tier figures and are outranked by Heywood; the lesson follows Heywood. | Validator r1 (claude-opus-5-5, 2026-11-12): Re-confirmed on page image p0020L (p. 10): SI 8 to 12."
+    },
+    {
+      "id": "L01-C17",
+      "text": "A gasoline engine's compression ratio must stay low enough to avoid autoignition of the premixed charge (knock); a diesel compresses air only, so it can use a much higher ratio.",
+      "where": "Spark ignition vs compression ignition",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.1, p. 492 (scan 0261 L)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 15, slides 2-3"
+        }
+      ],
+      "note": "Heywood: injection begins just before combustion, so no end-gas knock limit as in SI; hence higher CR. DOE: gasoline CR limited by the mixture entering; higher diesel CR possible because only air is compressed. MIT: no end-gas, avoids knock, high CR."
+    },
+    {
+      "id": "L01-C18",
+      "text": "Diesel fuel ignites because the compressed air is already hotter than the fuel's autoignition point; no spark ignition system is needed.",
+      "where": "Spark vs compression ignition; Q03 criterion 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028 R)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3 and summary p. 28"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(1), p. 2-10"
+        }
+      ],
+      "note": "Heywood: air temperature and pressure are above the fuel's ignition point, so autoignition follows a short delay. DOE: fuel injected into air heated by compression above the fuel's ignition point. TM: ignited by heat of compression; no ignition system."
+    },
+    {
+      "id": "L01-C19",
+      "text": "Fuel is injected late in the compression stroke, near TDC.",
+      "where": "Core mechanism step 3 (the former text chart is now figure FIG-L01 'strokes'); Q03 criterion 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1",
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028 R)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 16, slide 1"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Fuel Injection, p. 24"
+        }
+      ],
+      "note": "Heywood (confirmed on image): injection commences at about 20 deg before TC. MIT 2017: for best torque injection starts about 20 deg BTDC; late injection (around TDC) is a NOx strategy. DOE example: 28 deg BTDC to 3 deg ATDC. Sources differ in presentation: TM (pp. 2-10, 2-15, 5-8) simplifies to injection 'at the beginning of the power stroke'/at TDC; the theory sources outrank it and agree with the lesson. | Cycle 3 (technical validator, delta since 067d36f): 'where' updated after the text chart was removed; step 3 still states it."
+    },
+    {
+      "id": "L01-C20",
+      "text": "Injected fuel ignites by itself after a short delay (ignition delay).",
+      "where": "Core mechanism step 3",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27; sec. 10.6.4, p. 546 (scan 0289 L)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 15, slides 1 and 9"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-5, p. 5-1"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 24"
+        }
+      ],
+      "note": "All describe a delay between start of injection and autoignition, during which fuel atomizes, evaporates and mixes (TM calls it ignition lag; DOE notes vaporization cools the air, which must reheat)."
+    },
+    {
+      "id": "L01-C21",
+      "text": "Diesel power is traditionally controlled mostly by how much fuel is injected rather than by throttling the intake air.",
+      "where": "Spark vs compression ignition",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 25 (scan 0027 R); sec. 10.1, p. 492"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 15, slide 2"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(4), p. 2-10"
+        }
+      ],
+      "note": "Heywood: load control by varying fuel injected per cycle; air flow at a given speed essentially unchanged; unthrottled. MIT 2017: intake air not throttled; load controlled by amount of fuel. DOE and TM: speed/power set by fuel quantity, air constant (gasoline limits air)."
+    },
+    {
+      "id": "L01-C23",
+      "text": "Valve timing is set by the cam drive, which on heavy diesels is commonly a gear train with timing marks (belts and chains also exist).",
+      "where": "Two things are timed; Shop connection (timing marks)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7; para 3-13f, p. 3-31"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, p. 11"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15; Fig. 1-21, p. 34 (scan 0032 L)"
+        }
+      ],
+      "note": "TM: timing gears drive the cam; marks are aligned at assembly to set the crank-cam relation. DOE: camshaft driven from the crank through idler and timing gears. Heywood: camshafts are gear, belt or chain driven (p. 15); the small VW IDI diesel on p. 34 is belt driven. 'Most heavy diesels' is plausible but not quantified in any source; 'commonly' would be safer. | Validator r1 (claude-opus-5-5, 2026-11-12): Lesson now says 'commonly a gear train'; the wording request above is resolved."
+    },
+    {
+      "id": "L01-C24",
+      "text": "A mechanical injection pump is driven at camshaft (half-crank) speed and must be installed at the correct angle relative to the crank, because its phase sets the start of injection.",
+      "where": "Two things are timed (first bullet); Q04 setup",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-14b(1), p. 5-8; para 5-28/5-29, p. 5-33"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 29 (scan 0029 R); p. 34 (scan 0032 L); sec. 10.3, p. 519 (scan 0275 R)"
+        }
+      ],
+      "note": "TM: in-line pump camshaft is driven through gears at exactly one-half crank speed; pumps have a timing pointer/mark used in pump-timing procedures. Heywood: phase of the pump camshaft relative to the crankshaft controls start of injection (p. 29); a distributor pump driven off the camshaft at half crank speed by toothed belt (p. 34, 'half' confirmed on image); single-barrel pumps driven by an auxiliary cam on the engine camshaft (p. 519). Drive can be gear, belt, or the engine camshaft itself, not only 'the timing gears'. | Validator r1 (claude-opus-5-5, 2026-11-12): Lesson text now 'driven from the timing gears at camshaft speed': correct for gear-train engines; Heywood p. 34 shows a belt drive off the camshaft on a small engine, so the drive path varies."
+    },
+    {
+      "id": "L01-C25",
+      "text": "On electronically controlled systems (electronic unit injectors, common rail) injection timing is set electronically rather than by mechanical pump phase.",
+      "where": "Two things are timed (second bullet)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "technology-status",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.3, p. 520 (scan 0276 L)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 16, slides 2, 14, 15"
+        }
+      ],
+      "note": "Heywood 1988: in an electronic unit injector a solenoid control valve performs timing and metering (described as technology 'now available'). MIT 2017 lists electronic unit injectors and common rail as typical systems. Source-age difference: common rail appears only in MIT 2017, not Heywood 1988. | Validator r1 (claude-opus-5-5, 2026-11-12): Heywood p. 520 (OCR scan 0276): the electronic unit injector still uses camshaft/rocker-driven plungers to generate pressure; the solenoid sets timing and quantity within that cam-driven stroke. So on EUI engines the engine camshaft still drives the injectors and cam timing still matters. The lesson's line pairing EUI with common rail as electronically timed is true for start of injection but omits this; see validator finding A-1. | Validator r2 (claude-opus-5-5, 2026-11-12): The lesson now adds that EUIs are still pressurized by the engine camshaft (resolves r1 finding A-1), but see L01-C41 for the HEUI exception. | Validator r3 (claude-opus-5-5, 2026-11-12): The EUI sentence now carries the hydraulically actuated (HEUI) exception; see L01-C41 (cam-actuated EUI) and L01-C46 (HEUI)."
+    },
+    {
+      "id": "L01-C27",
+      "text": "With a separately driven injection pump, valve timing and injection timing are separate alignments (each can be right while the other is wrong); with cam-driven unit injectors, one cam timing sets both.",
+      "where": "Two things are timed (closing sentence); Common misconceptions; Q04 misconception list",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Engine Control / Fuel Injectors, p. 30; two-stroke injection, p. 26"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (scan 0022 R); sec. 10.3, p. 519 (scan 0275 R); p. 34 (scan 0032 L)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13g, p. 3-31"
+        }
+      ],
+      "note": "True only for pump-and-line engines whose pump is phased independently (the Q04 scenario). DOE: injectors are actuated by the engine camshaft, which provides the injection timing. Heywood p. 15: the uniflow two-stroke's injectors are driven by the camshaft through rocker arms (the lesson's own two-stroke example family); p. 519: unit injectors and pumps driven by an auxiliary cam on the engine camshaft; p. 34: pump driven off the camshaft. TM: on diesels the camshaft often operates the injection system. On those engines a cam-timing error DOES shift injection timing. Lesson should qualify the statement and the misconception (e.g., 'on engines with a separately timed injection pump...') and note that on cam-driven unit-injector engines one timing sets both. | Resolved 2026-11-12: lesson, misconception list and Q04 rewritten to make the separation conditional on a separately timed pump, matching DOE p. 30, Heywood pp. 15/34/519 and TM p. 3-31."
+    },
+    {
+      "id": "L01-C28",
+      "text": "High compression ratio leaves little piston-to-valve room at TDC, so many four-stroke diesels are interference engines; treat any diesel as interference unless its manual says otherwise and never force rotation against resistance.",
+      "where": "Counterexamples (interference); Q04(c) criterion 3",
+      "status": "reasoning",
+      "kind": "safety",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10 (rc definition, scan 0020 L); sec. 6.3, p. 224 (scan 0127 L)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 22 (example engine geometry)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-11, p. 5-4"
+        }
+      ],
+      "note": "Chain: rc = (Vd+Vc)/Vc, so Vc = Vd/(rc-1). For DOE's example (4 in stroke, 16:1) the whole clearance volume equals a full-bore slab only 4/15 = 0.27 in thick, and in bowl-in-piston designs much of Vc is in the bowl, leaving even less above the crown. Heywood: maximum valve lift is about 12% of bore (confirmed on image), about 0.42 in for a 3.5 in bore, larger than that slab. So a substantially open valve cannot coexist with the piston near TDC unless pockets/timing prevent it. TM notes 'very little clearance' between piston and head in turbulence-chamber diesels. No local source states the prevalence ('many'); the 'treat as interference' rule is a safety default, not a sourced fact."
+    },
+    {
+      "id": "L01-C29",
+      "text": "With the cam gear one tooth off, the pistons still follow the crank normally; only the valve events shift early or late relative to piston position.",
+      "where": "Counterexamples (off by one tooth); Q04(a)-(b) and Q19(a) criteria; misconception 'camshaft moves pistons'",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "paras 2-2 and 2-4, p. 2-2; para 2-9, pp. 2-4 and 2-7; para 2-26, p. 2-34"
+        }
+      ],
+      "note": "Chain: pistons are linked to the crank by connecting rods (TM p. 2-2); the cam is driven from the crank through timing gears and timing marks set their relative position (p. 2-7); valve events are defined in crank degrees (p. 2-34). A wrong mesh changes only the cam's angular offset to the crank, so piston motion is unchanged and valve events move relative to it. | Validator r3 (claude-opus-5-5, 2026-11-12): The reworded one-tooth bullet (valve events advanced or retarded relative to the piston by a fixed crank angle set by the cam-gear tooth count; contact risk engine-specific) matches this chain. Sound."
+    },
+    {
+      "id": "L01-C30",
+      "text": "A one-tooth cam-gear error shifts valve events by 720/N crank degrees for an N-tooth cam gear (36 teeth -> 20 deg; 72 teeth -> 10 deg).",
+      "where": "Counterexamples (off by one tooth), tutor note; Q04(a)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7"
+        }
+      ],
+      "note": "Chain: the cam gear turns once per 720 deg of crank (TM: crank gear has half the teeth of the cam gear), so one cam-gear tooth = 1/N cam rev = 720/N crank deg; a one-tooth error at an idler mesh gives the same shift because the crank gear tooth equals 360/(N/2). Formula holds. The numeric gloss is loose: 10-20 deg needs N of about 36-72; a 20- to 35-tooth gear gives about 20-36 deg. Suggest 'e.g., a 40-tooth cam gear gives 18 deg'. | Validator r1 (claude-opus-5-5, 2026-11-12): Formula re-derived: one cam-gear tooth = 360/N cam deg = 720/N crank deg; same result for a one-tooth error at a crank-gear or idler mesh because the overall ratio is 2:1. The lesson now uses 36 teeth -> 20 deg and 72 teeth -> 10 deg, both correct; the 'numeric gloss is loose' remark above is resolved. | Validator r2 (claude-opus-5-5, 2026-11-12): Formula now sits in a tutor-only note; Q04 v2 applies it to a 40-tooth gear (720/40 = 18 crank deg, re-computed), see L01-C43. | Validator r3 (claude-opus-5-5, 2026-11-12): Tutor-note numbers re-computed: 720/36 = 20 and 720/72 = 10 crank deg. The half-turn wording in the old 'where' field no longer applies."
+    },
+    {
+      "id": "L01-C31",
+      "text": "Worked example 4, claim 2: with a separately phased injection pump half a pump turn (one crank revolution) off the valve cam, whichever gear was moved, fuel is delivered near the TDC where that cylinder is in overlap, nothing is trapped or compressed there, and no fuel arrives at its TDC on the compression stroke, so the cylinder will not fire normally (an engine with every cylinder like this will not start). This needs pump and valve cam to be phased separately at assembly; with mechanical unit injectors on the valve camshaft it cannot happen. Plausibility: turns over freely but will not fire after the pump was refitted or the timing gears re-meshed points to it (not proof).",
+      "where": "Worked example 4 (claim 2, assumption, plausibility check)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4",
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-4, p. 2-2; para 2-9, p. 2-7; para 5-14b(1), p. 5-8 (in-line pump camshaft geared at exactly one-half crank speed); para 3-13g, p. 3-31"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 29 (scan 0029 R: pump-camshaft phase sets start of injection); p. 34 (scan 0032 L); sec. 10.3, p. 519 (scan 0275 R)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 four-stroke cycle, pp. 22-23; Engine Control / Fuel Injectors, p. 30"
+        }
+      ],
+      "note": "Chain: crank/piston position repeats every 360 deg, the cam pattern every 720 deg (TM p. 2-2); shifting the cam 360 crank deg swaps which TDC has both valves closed and which has overlap (DOE pp. 22-23), so valve lift at each TDC matches some correctly timed TDC. Start of injection is set by pump-cam phase (Heywood p. 29); if unchanged, injection now meets a cylinder in overlap with no trapped compressed charge. Pumps driven off the engine camshaft exist (Heywood pp. 34, 519; TM p. 3-31), in which case pump and valves shift together. Consistent with sources; no source states it directly. | Validator r1 (claude-opus-5-5, 2026-11-12): Re-checked: with the cam 360 crank deg off, each TDC shows the valve state of the other TDC, so piston-to-valve geometry is unchanged and fixed-phase injection meets the overlap TDC. Sound. | Validator r2 (claude-opus-5-5, 2026-11-12): The separate-pump branch is right only as a statement about the RELATIVE phase of cam and pump. A half cam turn relative to the crank alone is not a distinct physical state (see L01-C40): pistons repeat every 360 deg, so cam offsets phi and phi+180 cam deg trace identical crank-cam states, and gear marks 180 cam deg apart line up again after one more crank turn. Worked example 4 needs reframing; see L01-C40. | Validator r3 (claude-opus-5-5, 2026-11-12): Text rewritten: the old 'cam off half a turn' framing is gone from the lesson; this claim now covers worked example 4 claim 2. Chain: the pump turns at half crank speed (TM p. 5-8), so half a pump turn = 360 crank deg; start of injection is set by pump phase (Heywood p. 29); the cam pattern repeats every 720 deg while the crank repeats every 360 (TM pp. 2-2, 2-7), so a pump 360 crank deg off the valve cam delivers at the exhaust-intake TDC, where both valves are near overlap and no charge is trapped (DOE pp. 22-23). Injectors on the engine camshaft take their timing from it (DOE p. 30; Heywood pp. 15, 519), so the relative error cannot arise there. Sound as a relative-phase error. Caveat (note finding): 'cannot fire' is stronger than the chain supports, since fuel left in the cylinder can be carried into the next compression; 'will not fire normally / will not start' is safer. No local source states the case directly. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Lesson now says 'will not fire normally' and 'will not start' for the all-cylinder case; previous-cycle note F022 resolved. Claim 1 now also leads to this fault on a separate-pump engine (L01-C45), consistent with this chain. | Validator c2r2 (claude-opus-5-5, 2026-11-13): Claim 2 now opens 'the fault that matters, whichever gear was moved', the assumption says 'phased separately at assembly (each gear meshed to its own mark)', and the plausibility check covers a pump refit or a gear re-mesh. Re-derived: a cam re-mesh of +180 cam deg with the pump left alone and a pump re-mesh of -180 pump deg give the same relative state (L01-C45), so 'whichever gear was moved' is correct. Since injector lines are fixed per cylinder, a pump half a turn off puts every cylinder's delivery at its own overlap TDC. Heywood p. 29 (OCR, pump-camshaft phase sets start of injection) and TM para 3-13f, p. 3-31 (marks aligned at assembly) re-read. Sound; still no local source states the case directly. | Cycle 3 (technical validator, delta since 067d36f): wording only ('TDC on the compression stroke'). The lesson's claim-2 sentence still says 'At its compression TDC, no fuel arrives', so lesson and ledger wording differ; meaning unchanged."
+    },
+    {
+      "id": "L01-C32",
+      "text": "Cold-start aids vary by design: glow plugs (common on indirect-injection and smaller engines), intake-air heaters, ether, or nothing.",
+      "where": "Counterexamples (cold-start aids)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Starting, p. 38"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "Fig. 1-21 text, p. 34 (scan 0032 L)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Section VII Cold Weather Starting Aids, paras 5-31 to 5-33, p. 5-35; glossary 'Glow Plug', p. A-11"
+        }
+      ],
+      "note": "DOE: some engines, usually small to medium, have glowplugs; larger engines rely on block heating and powerful starters. Heywood: glow plug in the auxiliary chamber of a small IDI engine; IDI engines need higher CR than DI to start cold. TM 1985: intake-manifold flame heater and ether injection are the two popular aids. Note TM's intake heater is a fuel-burning flame heater, not an electric grid heater; the lesson's generic 'intake-air heaters' covers both. The lesson's References can drop this item from its 'still unverified' list. | Validator r1 (claude-opus-5-5, 2026-11-12): The lesson no longer has a 'still unverified' list; the 'where' field is updated."
+    },
+    {
+      "id": "L01-C33",
+      "text": "Glow plugs heat; they do not fire a timed spark for each combustion event.",
+      "where": "Counterexamples (cold-start aids); misconception list; Q03 misconception",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Starting, p. 38"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 34 (scan 0032 L)"
+        }
+      ],
+      "note": "DOE: glowplugs electrically heat an element to help ignite fuel in a cold engine and are switched off once running. Heywood: glow plug electrically heated before and during cold start-up to raise charge temperature."
+    },
+    {
+      "id": "L01-C34",
+      "text": "A diesel with badly worn rings is often hard to start cold because leakage lowers peak compression pressure and therefore air temperature below what autoignition needs; a gasoline engine relies on a spark and depends less on this.",
+      "where": "Q03(b) criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 23-24; Starting, p. 38"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.6.4, p. 546 (scan 0289 L)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(1), p. 2-10; para 5-31, p. 5-35"
+        }
+      ],
+      "note": "Chain: compression temperature rises as the trapped volume shrinks, and real pressures fall short of ideal because of losses (DOE pp. 23-24); losing trapped mass past the rings likewise lowers end-of-compression pressure and temperature. A cold engine can pull the compressed air below the fuel's ignition temperature (DOE p. 38), and starting conditions lengthen ignition delay through lower air temperature and pressure (Heywood p. 546). SI ignition is by spark (TM p. 2-10). No local source states the ring-wear link directly. Sources differ in emphasis on cold starting: TM p. 5-35 blames mainly low fuel volatility; DOE and Heywood emphasize low compressed-air temperature."
+    },
+    {
+      "id": "L01-C35",
+      "text": "If injection starts well before TDC, combustion pressure rises while the piston is still moving up, working against it: harsher/noisier combustion, higher peak pressure, wasted work; exact symptoms are engine-dependent.",
+      "where": "Q04(d) criterion 4; misconception 'earlier injection is always more power'",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 19 (scan 0024 R); p. 492 (scan 0261 L); p. 546 (scan 0289 L); p. 571 (scan 0301 R)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 15, slides 1 and 9"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Fuel Injection, p. 24"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-28, p. 5-33"
+        }
+      ],
+      "note": "Chain: earlier injection meets cooler, lower-pressure air, lengthening the delay (Heywood p. 546; 10-15 deg BTC minimum-delay band confirmed on image); fuel accumulated during the delay burns rapidly once ignited (MIT lec 15); that initial rapid heat release controls combustion noise (Heywood p. 571) and a short delay is needed to keep maximum cylinder pressure tolerable (p. 492). Combustion started too early in the compression stroke transfers work to the gas rather than the piston (Heywood p. 19, stated for SI timing; TM p. 5-33 says injection timing matters for the same reasons as spark timing). DOE: injection is timed so pressure acts neither too early nor too late."
+    },
+    {
+      "id": "L01-C36",
+      "text": "With the head off, 'TDC on the compression stroke' only names a phase; crank/piston position repeats every 360 deg so cannot tell the two TDCs apart; on a cam-in-block engine the lifters (both on base circle) or timing-gear/pump marks identify the phase; on an overhead-cam engine the cam leaves with the head, so the block alone cannot tell you.",
+      "where": "Q05 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-4, p. 2-2; para 2-9, p. 2-7"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (scan 0022 R); Fig. 1-21, p. 34 (scan 0032 L)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23"
+        }
+      ],
+      "note": "Chain: valves sit in the head (Heywood p. 15), so with it removed nothing is sealed or compressed; the cycle spans 720 deg while crank position repeats every 360 (TM p. 2-2); cycle phase is carried by the cam drive (TM p. 2-7); at compression TDC both valves are closed, i.e. both followers off the lobes (DOE pp. 22-23). Heywood p. 15 distinguishes side-camshaft pushrod engines from cams over the head. Caveat: the last criterion is too absolute. A cam-speed drive that stays on the block (e.g., a gear- or belt-driven injection pump with its marks, as in Heywood's OHC example on p. 34) can still show phase; reword to 'the block alone may not tell you unless a cam-speed drive such as the pump remains'. | Validator r1 (claude-opus-5-5, 2026-11-12): Q05 criterion 4 now carries the 'unless another cam-speed drive with marks remains' qualifier; the caveat above is resolved. | Validator r2 (claude-opus-5-5, 2026-11-12): Unchanged; Q05 remains the head-off transfer item and the lesson's tutor note now withholds only the head-off extension. | Cycle 3 (technical validator, delta since 067d36f): Q05 v2 criteria checked: criterion 3 ('both lifters on the base circle means number 1 is at the end of its compression stroke') follows from DOE pp. 22-23 (both valves closed around compression TDC, followers off the lobes). Criterion 1's new wording ('the position only corresponds to one stroke of the cycle') loses this claim's point that the label names only a position in the cycle; see the cycle-3 finding. | c3r2 (technical validator): Q05 v3 criterion 1 now says the head-off statement can only mean which TDC of the cycle the position matches (end of the compression or of the exhaust stroke); consistent with this claim and with criterion 3."
+    },
+    {
+      "id": "L01-C37",
+      "text": "If both rockers of a cylinder at TDC are loaded (no free play) and move in opposite senses as the crank is rocked, it is the TDC on the exhaust stroke; at TDC on the compression stroke both have lash; turn the crank 360 deg to reach TDC on the compression stroke; clearance is measured with the valve closed and the lifter on the base circle.",
+      "where": "Q06 v5 criteria (including the prediction of what the rockers do when the crank is rocked)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, p. 11; Four-stroke cycle, pp. 22-23"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-4, p. 2-2; paras 2-5 to 2-8, p. 2-4; para 3-13h, pp. 3-31 to 3-32"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118 L): exhaust valve closes about 15-30 deg after TC and the inlet valve opens about 10-20 deg before TC, so at the TDC on the exhaust stroke the exhaust is closing while the intake is already open and opening further"
+        }
+      ],
+      "note": "Chain: lash exists only while the valve is closed and the cam is off the lobe (DOE p. 11); around the exhaust-intake TDC both valves are partly open (overlap, DOE pp. 22-23), so lash is taken up and the rockers move in opposite senses as the crank rocks; at compression TDC both valves are closed (TM p. 2-4) so both have free play; the two TDCs are 360 crank deg apart (TM p. 2-2). Applies to mechanical lifters only: hydraulic tappets run at zero clearance (TM pp. 3-31 to 3-32). The lesson's manufacturer reference (Thermo King) is not in the catalog; the engine's own manual governs. | Validator r1 (claude-opus-5-5, 2026-11-12): The Thermo King reference mentioned above is no longer in the lesson. Re-checked the rocker logic: at overlap the exhaust is closing while the intake opens, so rocking the crank moves the two rockers in opposite senses. Sound. | Validator r2 (claude-opus-5-5, 2026-11-12): Lesson worked example 3 now states the governing fact and the 360-deg fix (L01-C39); its plausibility check also states the overlap signature (one valve closing as the other opens) that Q06 presents. | Validator r3 (claude-opus-5-5, 2026-11-12): Unchanged. Worked example 3's plausibility check still states the overlap signature (one valve closing as the other opens) that Q06 presents; r2 finding L01-F016 remains open as a note. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Unchanged; example 3's plausibility check still states the overlap signature that Q06 presents (previous-cycle note F016 carried over as a note). | Cycle 3 (technical validator, delta since 067d36f): Q06 v3 criteria are the same facts in the new terms; checked against DOE pp. 22-23 (overlap around the exhaust-intake TDC; valve lash taken up before the valve opens). | Generator, 2026-11-22 (F056/F069/F082): Q06 v5 no longer gives the rocking observation in the prompt; it asks the learner to predict it. Chain unchanged: around the exhaust-intake TDC the exhaust valve is closing while the intake opens, so the two rockers move in opposite senses as the crank rocks (DOE pp. 22-23). 'follower' in criterion 4 became 'lifter' (F084). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Q06 v5 criterion 5 re-derived and sound. Better support than DOE for 'exhaust closing, intake opening at that TDC': Heywood p. 206 (scan 0118 L, text) has the exhaust valve closing 15-30 deg after TC and the inlet opening 10-20 deg before TC, so at TC the exhaust's next event is closing and the intake has just opened; rocking the crank moves the two valves in opposite senses. DOE p. 23 literally says the exhaust valve 'will start to close' at about 12 deg ATDC, which read alone does not show it closing at TDC; consider adding the Heywood p. 206 citation. | Generator, 2026-11-22 (round 2): Heywood p. 206 citation added per the technical validator; I confirmed the wording in the Heywood OCR text (not re-read on the page image)."
+    },
+    {
+      "id": "L01-C38",
+      "text": "Engine-specific timing methods, valve-clearance values and procedures, and whether a wet-liner engine needs liner hold-down clamps before rotation are in the service manual; the lesson gives none.",
+      "where": "Two things are timed; Shop connection; Q06 criterion 4",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L01-O4",
+        "L01-O5"
+      ],
+      "citations": [],
+      "note": "Deliberately unspecified. Heywood p. 12 (sec. 1.4) confirms wet liners exist in heavy-duty engines but nothing local addresses hold-down; correctly left to the (not yet identified) engine manual."
+    },
+    {
+      "id": "L01-C39",
+      "text": "Crank, flywheel and its timing mark (and piston position) return to the same place every 360 deg while the cycle repeats every 720 deg, so they cannot tell TDC on the compression stroke from TDC on the exhaust stroke; parts at cam speed (valves, rockers, pump drive) carry the phase. With the piston rising, an intake valve that has just closed means the coming TDC is TDC on the compression stroke; an open exhaust valve means TDC on the exhaust stroke. At TDC on the compression stroke both valves stay closed for a while either side; at overlap one closes as the other opens. At the wrong TDC, turn one more crank revolution.",
+      "where": "Worked example 3 (which TDC); misconception list (crank-pulley/flywheel timing mark)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5",
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-4, p. 2-2; para 2-9, p. 2-7; paras 2-5 to 2-8, p. 2-4"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 four-stroke cycle, pp. 22-23"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118 L); sec. 6.3, p. 224 (scan 0127 L)"
+        }
+      ],
+      "note": "Chain: two crank revolutions per cycle and cam at half speed (TM pp. 2-2, 2-7); each valve opens once per cycle (TM p. 2-7); valve sequence by stroke (TM p. 2-4; DOE pp. 22-23). The intake closes some 40-70 deg after BC (Heywood pp. 206/224, confirmed on images per C02), i.e. early in the compression upstroke, so 'intake has just closed on this upstroke' identifies compression; overlap sits at the exhaust-intake TC (C05). One more crank turn moves the cam half a turn and swaps the phase. Sound. Caveat: the misconception line's claim that the mark comes round every 360 deg is true of a crank/flywheel/damper mark against a fixed pointer, but gear-to-gear timing marks (TM para 3-13f, p. 3-31) coincide only once per cam turn, i.e. every 720 deg; see validator r2 finding. | Validator r3 (claude-opus-5-5, 2026-11-12): The misconception line now names the crank-pulley or flywheel mark (every 360 deg) and separates gear-to-gear marks (see L01-C47); the caveat above is resolved. Residual wording: example 3's 'So a timing mark ... cannot tell you' generalises from the flywheel mark named in the previous clause; harmless in context. | Cycle 3 (technical validator, delta since 067d36f): text: the language pass left 'compression vs TDC on the exhaust stroke'; reworded to name both TDCs (meaning unchanged). Lesson example 3 checked against this claim after the wording pass: same chain. 'Only parts that turn at camshaft speed (the valves, the rocker arms, ...)' is loose (valves and rockers do not turn); see the cycle-3 note finding."
+    },
+    {
+      "id": "L01-C41",
+      "text": "Cam-actuated electronic unit injectors are still pressurized by the engine camshaft (cam/rocker-driven plungers), so cam timing still matters on them; the solenoid valve sets only the start and length of injection within that cam-driven stroke.",
+      "where": "Core mechanism: Two things are timed (second bullet)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.3, p. 520 (scan 0276 L); Fig. 10-18, p. 521 (scan 0276 R)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 16, p. 2 (typical systems), p. 14 (electronic unit injector: positive displacement, pressure rises with rpm)"
+        }
+      ],
+      "note": "Heywood 1988: the electronic unit injector shown uses camshaft/rocker-arm driven plungers to raise pressure; a solenoid valve sets timing and quantity (text layer; no numbers involved). That supports the sentence for cam-actuated EUIs. MIT 2017 lec 16 also lists hydraulic pressure amplification among typical systems and shows the Caterpillar Hydraulic Electronic Unit Injector (HEUI), pressurized by high-pressure engine oil through an intensifier, not by a cam lobe; on HEUI engines cam timing does not set injection. The lesson's blanket sentence therefore over-generalizes; per the order of authority MIT 2017 updates Heywood 1988 for technology status. Resolve by qualifying to cam-actuated electronic unit injectors and naming hydraulically actuated ones as the exception, or by deferring to the engine manual. | Validator r3 (claude-opus-5-5, 2026-11-12): Conflict resolved: the lesson now names hydraulically actuated unit injectors (Caterpillar HEUI) as the exception (L01-C46), so the sentence no longer over-generalizes. Heywood p. 520 (text layer): the unit shown uses camshaft/rocker-arm driven plungers for pressure; the solenoid valve performs timing and metering. MIT p. 14: positive-displacement system whose pressure follows plunger motion. Category changed to hardware-practice (how the injector is driven), for which Heywood has authority. Location fix: the 'typical systems' list is on lec 16 p. 2, not slide 13. Residual wording (note finding): the lesson's sentence still opens 'Electronic unit injectors are still pressurized by the engine camshaft' before the HEUI parenthetical; 'Cam-actuated' would remove the apparent contradiction. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Lesson sentence now opens 'Cam-actuated electronic unit injectors', so the apparent contradiction with the HEUI parenthetical is gone (F021 first part resolved)."
+    },
+    {
+      "id": "L01-C42",
+      "text": "Colder intake air gives a colder end-of-compression air temperature, bringing it closer to (or below) what the fuel needs to ignite; this hurts cold starting on a diesel but does not remove a gasoline engine's spark.",
+      "where": "Worked examples and practice, item 5 (cold air)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.6.6, Eq. (10.39a) and Fig. 10-43, p. 554 (scan 0293 L, confirmed on page image)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Starting, p. 38"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "Fig. 1-21 text, p. 34 (scan 0032 L)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(1), p. 2-10"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10 (scan 0020 L: rc = (Vd + Vc)/Vc)"
+        }
+      ],
+      "note": "Heywood Eq. (10.39a), confirmed on the page image: end-of-compression temperature = intake temperature x rc^(n-1) (polytropic model), so it scales with intake temperature and rises with compression ratio. Fig. 10-43 (image) shows it rising with rc (12, 16, 20) for both the warm engine and cold starting, and far lower at cold-start cranking than warm. DOE p. 38: a cold engine can drop the compressed air below the fuel's ignition temperature. Heywood p. 34: IDI engines need a higher CR to start cold. TM p. 2-10: spark ignition for gasoline. Q18 criterion 4's 'lower compression costs some efficiency and power' is not taught in L01 and was not checked here. | Validator r3 (claude-opus-5-5, 2026-11-12): Q18 v2 adds one geometric step: lower crowns enlarge the clearance volume Vc, and rc = (Vd + Vc)/Vc falls (Heywood p. 10, definition already image-confirmed per C28); derivable from the lesson's own statement that a high compression ratio needs a very small volume above the piston at TDC. Criterion 4's efficiency/power point is now marked as a bonus, so it no longer needs to be taught; still not source-checked here. | Cycle 3 (technical validator, delta since 067d36f): 'where' updated for the renamed section. | Generator, 2026-11-22 (F057/F068/F081): Q18 v3 no longer uses the lower-crown scenario (it duplicated the cold-air chain of Q03(b) and example 5), so the lower-crown clause and Q18 were removed from this claim's text and 'where'. The cold-air chain is unchanged."
+    },
+    {
+      "id": "L01-C43",
+      "text": "Q04 v2: a 40-tooth cam gear one tooth advanced shifts every valve event about 720/40 = 18 crank deg earlier; at the exhaust-intake TDC the intake is then further open (exhaust less open), raising contact risk; with a separately timed pump, injection is unchanged relative to the piston but about 18 deg late relative to the valve events.",
+      "where": "Q04 (a)-(c) criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7; para 2-26d, p. 2-35"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118 L)"
+        }
+      ],
+      "note": "Re-computed: one cam-gear tooth = 360/40 = 9 cam deg = 18 crank deg (cam at half speed, TM p. 2-7). Advance moves intake opening earlier (the intake is opening around overlap TDC; Heywood p. 206 has it opening 10-20 deg before TC), so it has more lift at that TDC; exhaust closing also moves earlier, so less lift. Injection stays fixed to the crank via the pump, so relative to the advanced valve events it is 18 deg later. Interference risk per C28. Sound."
+    },
+    {
+      "id": "L01-C44",
+      "text": "Q19: with the camshaft gear installed some teeth retarded, valve events are later relative to the piston on both engines; with a correctly timed separate pump, injection is unchanged relative to the piston (early relative to the valves); with mechanical unit injectors on the engine camshaft, injection is retarded along with the valves.",
+      "where": "Q19 criteria",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Engine Control / Fuel Injectors, p. 30"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.3, pp. 519-520 (scans 0275 R, 0276 L)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13g, p. 3-31"
+        }
+      ],
+      "note": "Same basis as C27 and C29: injectors actuated by the engine camshaft take their timing from it (DOE p. 30; Heywood p. 519, cam via rocker pushes the plunger); a separately phased pump keeps its phase to the crank. Criterion (c)'s 'which also matters' (injection early relative to the valve events) is not explained by the rubric or the lesson. | Validator r3 (claude-opus-5-5, 2026-11-12): Q19 v2: the prompt's gloss on 'retarded' is gone and 'which also matters' is removed; criterion (c)'s parenthetical (on A, injection now early relative to the valve events) follows from C29. New problem: criterion (a) says valve events are later 'by the same amount' on both engines, but the prompt gives no tooth counts and the shift is 720/N (C30), so equal amounts are not derivable. See r3 finding. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Q19 v3 prompt now gives a 40-tooth gear on both engines, so criterion (a) is derivable; previous-cycle finding F023 resolved. Re-computed 720/40 = 18. Same tooth count and arithmetic as Q04(a) (see c2r1 note finding). | Generator, 2026-11-22 (F058/F071/F083): Q19 v4 uses a 48-tooth gear two teeth retarded so it no longer repeats Q04(a)'s 40-tooth computation; the arithmetic moved to L01-C56 (reasoning); this claim now holds only the drive-layout facts, with the same citations."
+    },
+    {
+      "id": "L01-C45",
+      "text": "Worked example 4, claim 1: half a cam turn is one crank revolution and every piston repeats each revolution, so for the valves alone a cam gear re-meshed half a cam turn looks like the correctly timed engine one revolution later; on an engine with a separately driven injection pump left in place, the same re-mesh leaves pump and valves one revolution apart (claim 2's fault). A half-turn cam re-mesh is harmless only if nothing else at cam speed keeps its own phase; the one-tooth bullet contrasts this with a one-tooth error, which is always a valve-timing error.",
+      "where": "Worked example 4 (claim 1, assumption); Counterexamples (off by one tooth, opening clause)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4",
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-4, p. 2-2; para 2-9, p. 2-7; para 3-13f-g, p. 3-31; para 5-14b(1), p. 5-8"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 29 (scan 0029 R); p. 34 (scan 0032 L); sec. 10.3, p. 519 (scan 0275 R)"
+        }
+      ],
+      "note": "Validator r3 (claude-opus-5-5, 2026-11-12): the relation is right only in isolation and the conclusion is wrong for the engine the example names. Model: cam angle = crank/2 + a, pump angle = crank/2 + b. Shifting a by 180 cam deg is the same physical state as relabelling the crank one revolution on only if b shifts by 180 too. With a separately driven pump left in place (b unchanged), (a + 180, b) is the same state as (a, b - 180): the pump is half a pump turn off the valve cam, which is claim 2, the no-fire fault (L01-C31). Heywood p. 29 puts start of injection on pump-camshaft phase; TM p. 5-8 drives the pump through gears at half crank speed. So 'nothing is wrong' holds only when no other cam-speed member keeps its own phase: injectors on the valve camshaft (Heywood pp. 15, 519; DOE p. 30), a pump driven off the cam itself (Heywood p. 34), or a pump re-timed to the valve events afterwards. Left unverified until claim 1 is qualified; see r3 finding. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Lesson rewritten; previous-cycle finding F019 resolved in substance. Re-derived with cam = crank/2 + a, pump = crank/2 + b (cam deg): (a+180, b) relabelled one crank turn on is (a, b-180), so the valves are correct and the pump is half a pump turn off them, i.e. claim 2 (L01-C31). Pump phase sets start of injection (Heywood p. 29); pump geared at one-half crank speed (TM p. 5-8); cam speed and gear marks (TM p. 2-7, para 3-13f-g p. 3-31). Where the pump or injectors are driven off the valve camshaft (Heywood pp. 15, 34, 519; DOE p. 30) they move with the cam, so the re-mesh is harmless, as the lesson's 'only if nothing else at cam speed keeps its own phase' says. One cam-gear tooth = 720/N crank deg, never a multiple of 360 for a real gear, so the one-tooth contrast holds. Status raised to reasoning: no local source states the case directly. Residual framing (c2r1 minor finding): claim 2's 'This one is real' still reads as if claim 1 were not, and 'slip'/'drift apart' describes running slippage rather than assembly phasing. | Validator c2r2 (claude-opus-5-5, 2026-11-13): Lesson unchanged for claim 1; claim 2 now opens 'This is the fault that matters, whichever gear was moved' instead of 'This one is real', and the assumption bullet says 'phased separately at assembly' instead of 'slip'/'drift apart'. The residual framing issue (c2r1 finding F024) is resolved. Reasoning chain unchanged and re-checked."
+    },
+    {
+      "id": "L01-C46",
+      "text": "Hydraulically actuated unit injectors, such as Caterpillar's HEUI, are pressurized hydraulically, by oil acting through an intensifier, rather than by a cam lobe.",
+      "where": "Core mechanism: Two things are timed (second bullet, parenthetical)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "mit-2-61",
+          "loc": "lec 16, p. 16 (Caterpillar Hydraulic Electronic Unit Injector); p. 2 (typical systems: hydraulic pressure amplification)"
+        }
+      ],
+      "note": "Validator r3 (claude-opus-5-5, 2026-11-12): the lesson's citation location (lecture 16, slide p. 16) is correct. The slide's text layer names the HEUI and gives low-pressure oil, high-pressure oil and an intensifier area ratio as the pressure source, which supports oil pressurization through an intensifier. 'Engine oil' and 'instead of a cam lobe' are inferred: the text layer says only 'oil', and the slide's figure (SAE, copyrighted) could not be rendered here. Status reasoning, not verified, for that reason and because MIT is not listed as an authority for hardware-practice. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Unchanged in the lesson. MIT lec 16 p. 16 text layer re-read: names the HEUI and lists low- and high-pressure oil and a 7:1 intensifier area ratio; it does not say 'engine' oil or mention a cam lobe. Figure not rendered (no PDF rasterizer available). Remains reasoning; note finding carried over. | Validator c2r2 (claude-opus-5-5, 2026-11-13): Lesson now says 'by oil acting through an intensifier, rather than by a cam lobe'; 'engine oil' is gone (F025). MIT lec 16 p. 16 text layer re-read: HEUI with low- and high-pressure oil (up to 23 MPa), a 7:1 intensifier area ratio and injection pressure up to 150 MPa. Chain for 'rather than by a cam lobe': 23 MPa x 7 is about 160 MPa, enough for the stated 150 MPa, so the oil-plus-intensifier path is the pressure source and no cam stroke is needed; the slide text does not mention a cam. Figure still not rendered (no PDF rasterizer). Remains reasoning: MIT is not a hardware-practice authority here and no authoritative practice source covering HEUI is in the library (Heywood 1988 predates it)."
+    },
+    {
+      "id": "L01-C47",
+      "text": "Gear-to-gear timing marks on a 2:1 cam drive line up at most once every 720 deg of crank rotation; with idler gears in the train it can take many turns; unlike a crank-pulley or flywheel mark they carry the cycle phase; which mark to use is in the manual.",
+      "where": "Common misconceptions (timing mark, parenthetical); Shop connection (timing marks on the gears)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5",
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7 (crank gear has half the cam gear's teeth; marks set the shafts' relation); para 3-13f, pp. 3-30 to 3-31 (marks aligned at assembly)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, p. 11 (camshaft driven from the crank through idler gears and timing gears)"
+        }
+      ],
+      "note": "Validator r3 (claude-opus-5-5, 2026-11-12): chain: on a direct crank-to-cam mesh the crank-gear mark reaches the mesh every 360 crank deg and the cam-gear mark every 720, so both coincide once per 720 (TM p. 2-7). Correct for that layout. With an idler gear between them, the marks at the crank-idler and idler-cam meshes coincide together only when both shafts and the idler return, which can take many crank revolutions if the idler's tooth count does not divide evenly; 'at most once per 720 deg' is the general statement. No local source addresses idler mark periodicity; see the r3 minor finding. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Lesson parenthetical now reads 'at most once every 720 deg; with idler gears ... many turns'; previous-cycle finding F020 resolved. Chain re-checked: the cam-gear mark returns once per 720 crank deg, so any set of marks that includes it coincides at most that often; with an idler, all marks coincide only when the idler also returns. DOE p. 11 confirms idler gears in the cam drive. Edge case, not a finding: a single crank-to-idler mark pair can recur every 360 deg if the idler has the crank gear's tooth count, so 'at most once every 720 deg' is true of the set of marks, not of every individual pair."
+    },
+    {
+      "id": "L01-C48",
+      "text": "In a pushrod engine with the camshaft in the block, the cam lobe lifts the lifter, which pushes a pushrod, which tips a rocker arm that pushes the valve stem open against the valve spring. Valve lash is a small gap somewhere in the valve train; engines differ in where it is set (a screw on the rocker arm, a screw where the pushrod acts, or, on some overhead-camshaft engines, shims between the cam lobe and the lifter); the lesson's figure draws it between the rocker arm and the top of the valve stem.",
+      "where": "Core definitions (picturing the lash)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, pp. 2-4 and 2-7 (lobe, lifter, spring); para 3-14a, d, pp. 3-33 to 3-34 (pushrods and rocker arms link cam to valve; adjusting screw on the rocker arm or where the pushrod actuates; on some overhead-camshaft engines, shims between lobe and lifter)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, pp. 10-11 (valves, pushrods and rocker arms need a method of allowing for expansion: valve lash)"
+        }
+      ],
+      "note": "The last clause describes the lesson's own drawing (visuals/l01-3d.js: lash gap between rocker tip and stem top), not a sourced fact about engines."
+    },
+    {
+      "id": "L01-C49",
+      "text": "A cam is a round part with a raised bump (the lobe) on one side; the round part away from the bump is the base circle. The valve spring holds the valve shut. While the lifter rides the base circle the lash gap is fully open. As the bump starts to lift the lifter it first takes up the gap, and only then does the valve start to open.",
+      "where": "Core definitions (picturing the lash)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, p. 11 (lash is the give in the valve train before the cam actually starts to open the valve)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, pp. 2-4 and 2-7; para 3-13h, pp. 3-31 to 3-32"
+        }
+      ],
+      "note": "Chain: lash is 'give' before the cam starts to open the valve (DOE p. 11), so it is fully open while nothing is lifting, i.e. with the lifter on the base circle (C06, whose 'base circle' wording is the lesson's own definition); as the lobe lifts the lifter the gap closes first, then the valve moves (DOE p. 11; the DOE worked example in ME-01 likewise says the lash is taken up before the valve opens). Cam shape: TM p. 2-7 'raised piece on the camshaft' is called a lobe. | Generator, 2026-11-22 (F079): text refreshed to the current lesson wording (line 33); meaning unchanged."
+    },
+    {
+      "id": "L01-C50",
+      "text": "On a gear-driven engine, one gear is fixed on the crankshaft and another on the camshaft; they mesh directly or through an idler gear, and the crankshaft gear has half as many teeth as the camshaft gear. Each carries a timing mark, and the marks are aligned at assembly (as the manual shows); that fixes the camshaft's angle relative to the crank.",
+      "where": "Two things are timed (picturing the alignment, camshaft part); Shop connection (timing marks on the gears)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7 (timing gears; crankshaft gear exactly half as many teeth as camshaft gear; marks put camshaft and crankshaft in proper position to each other); para 3-13f, pp. 3-30 to 3-31 (marks aligned at assembly)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, p. 11 (camshaft driven from the crankshaft through idler gears and timing gears)"
+        }
+      ],
+      "note": "Marks as dots, lines or letters is illustrative; the manual says which marks to use (see C47, C38). The lesson's statement that the figures show the gear train at the front of the engine describes the figures themselves (the figure set's captions: a gear train on the front of the block, as in TM 9-8000; a tractor diesel with its timing cover off); it is not a general claim about engines. Pump clause moved to C54."
+    },
+    {
+      "id": "L01-C51",
+      "text": "The piston is at the top twice per 720 deg, at the end of the compression stroke and at the end of the exhaust stroke. These two TDCs are 360 deg of crank rotation apart, so the crankshaft and piston are in the same position at both; the camshaft has turned half a turn between them, so the camshaft's position is what differs.",
+      "where": "Core mechanism (two TDCs in one cycle)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5",
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-4, p. 2-2; para 2-9, p. 2-7"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 four-stroke cycle, pp. 22-23"
+        }
+      ],
+      "note": "Chain: TDC occurs at 0, 360 and 720 deg of the cycle (C01); the TDC at 360 deg ends compression and the one at 0/720 deg ends exhaust; crank and piston have returned after 360 deg (one revolution); the cam turns at half crank speed (C08), so it has turned 180 deg, half a turn, between them. Same fact as C39, stated as a picture."
+    },
+    {
+      "id": "L01-C52",
+      "text": "A poppet valve is opened by pushing it into the cylinder, so its head moves down from its seat in the cylinder head toward the piston. At TDC the top of the piston comes up close under the cylinder head, and valve overlap happens at TDC on the exhaust stroke, so then both valves are slightly open while the piston is at its highest. With correct timing the slightly open valves and the piston clear each other.",
+      "where": "Counterexamples and boundary conditions (Interference)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14a, c, p. 3-33 (rocker arm pushes the valve open); para 3-12, p. 3-27 (poppet valves)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (overlap near TC); sec. 6.3, p. 224 (valve lift about 12% of bore; see C28)"
+        }
+      ],
+      "note": "Chain: the rocker pushes the stem down (glossary: rocker arm; TM 3-14), and the valve head lies against its seat in the head, so opening moves it down into the cylinder; at TDC the piston top is within the clearance volume Vc of the head (C28); overlap is near the exhaust-to-intake TDC (C05); so both valves are a little open exactly when the piston is highest. Valve and piston pockets and the small valve lift near TDC are what keep them apart; this is engine-specific and the lesson gives no values. Applies to overhead-valve engines (valves in the head), as the lesson's counterexample section already assumes. The last sentence follows from the lesson's definition of an interference engine (open valve and piston can occupy the same space only if timing is wrong); what a timing error does is Q04 material and is not in the lesson text."
+    },
+    {
+      "id": "L01-C53",
+      "text": "Being off by one tooth means the cam gear is meshed one tooth round from where its mark meets its partner's mark.",
+      "where": "Counterexamples and boundary conditions (Off by one tooth)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13f, pp. 3-30 to 3-31 (marks aligned at assembly)"
+        }
+      ],
+      "note": "Chain: aligned marks (C50) mean the marked teeth meet at the mesh; one tooth off means the gear has been meshed one tooth along, so the marks sit one tooth apart. No numbers or shift direction are given (those are C30, C43, C44 and Q04/Q19)."
+    },
+    {
+      "id": "L01-C54",
+      "text": "A separate injection pump, where it is gear-driven, has its own gear in the timing gear train at camshaft speed; the gear mesh is part of its timing. The pump has its own timing step, whose method is in the manual; on pumps with a timing device, the manual's procedure reads a timing pointer against a mark on the timing device hub.",
+      "where": "Two things are timed (picturing the alignment, pump part); Shop connection (timing marks on the gears, 'where the injection pump is gear-driven')",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-14b(1), p. 5-8 (in-line pump driven through gears at one-half crank speed); paras 5-28 and 5-29, p. 5-33 (for pumps with a timing device: timing pointer read against the timing mark on the timing device hub during injection pump timing procedures)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 29 (phase of pump camshaft relative to crankshaft controls start of injection)"
+        }
+      ],
+      "note": "Split from C50 (finding F050). The engine's own pump timing method is engine-specific and deferred to the manual (C38). Belt-driven and camshaft-driven pumps also exist (see C24); the lesson says 'if gear-driven'. | Generator, 2026-11-22 (F080): the Shop-connection bullet now carries the same 'where the injection pump is gear-driven' hedge as the alignment paragraph."
+    },
+    {
+      "id": "L01-C55",
+      "text": "If a diesel were changed so that fuel is mixed into the intake air (injectors left in place but not supplied, so the cylinders stay sealed) and the compression ratio is unchanged, the compression stroke would squeeze a fuel–air mixture to the temperature that normally lights injected fuel. With the fuel already mixed through the charge for the whole stroke nothing sets when burning starts, so the charge can self-ignite during compression, either early (before the piston reaches the top) or all at once through the charge, at a time the engine does not control (a harsh knock). A diesel avoids this because fuel is injected only near the end of compression, so the timing of injection sets the start of burning; a gasoline engine, which does compress a mixture, keeps its compression ratio low enough to avoid self-ignition and starts burning with a timed spark.",
+      "where": "Q18 v4 criteria and misconceptions",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.1, p. 492 (scan 0261 L): injection starts just before combustion so there is no end-gas knock limit and a higher compression ratio can be used; injection timing controls combustion timing; sec. 1.7, p. 27 (scan 0028 R); see L01-C17, L01-C18, L01-C19"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 15, slides 2-3 (diesel has no end-gas, avoids the knock problem, so it can use a higher compression ratio; load controlled by the fuel injected)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40e(1), p. 4-55: supports only that raising a gasoline engine's compression ratio too high causes detonation from the extra heat of compression (the preignition sentence is not used: TM attributes preignition to a hot spot)"
+        }
+      ],
+      "note": "Chain, no source states the converted-diesel case: (1) the intake would carry fuel, so the compression stroke squeezes a fuel-air mixture, not air only (C03; the converse of C17). (2) The unchanged compression ratio still heats the charge above the fuel's autoignition point by the end of compression (C13, C18). (3) A mixture exposed to such temperatures self-ignites; this is the effect that limits the compression ratio of a spark-ignition engine to a low value (C17; TM p. 4-55 states that raising the ratio too high causes detonation from excess heat of compression, and that ignition during compression before the spark is preignition). A diesel's ratio (12-24:1, C14) is well above the gasoline range (8-12:1, C15) and diesel fuel ignites readily at diesel compression temperatures, so a premixed charge at that ratio is beyond the self-ignition limit. (4) In a real diesel only air is compressed and fuel arrives near the end of compression (C03, C19), so the start of injection decides when burning starts; ignition follows after a short delay (C20). (5) Burning that starts while the piston is still rising pushes against it (same reasoning as C35, kept as a bonus). Hedged: 'can ignite' because the exact timing depends on the fuel, speed and load; the hammering noise in the prompt is an illustrative symptom (C35: symptoms engine-dependent). Not claimed: that such an engine could be run or started; the item is a thought experiment. TM 9-8000 is a 1985 gasoline-and-diesel practice manual; the theory sources agree. Added by the generator, not independently reviewed. | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Chain checked and sound as reasoning. Heywood p. 492 (scan 0261 L, text): because injection starts just before combustion there is no end-gas knock limit, so a higher compression ratio can be used, and injection timing is used to control combustion timing. MIT lec 15 pp. 2-3 and TM p. 4-55 (para e(1): too high a ratio gives detonation from the heat of extra compression) agree. Two wording issues: (i) the text says 'the injector sets the start of burning', but Heywood p. 492 says injection timing does; on pump engines the pump sets it and the nozzle only opens on pressure (lesson lines 49-50, glossary 'Injection pump'); 'the timing of injection' is accurate. (ii) TM p. 4-55 attributes preignition to a hot spot (overheated exhaust valve, plug or carbon), not to compression heat, so it is weak support for step 3; the detonation sentence is the relevant one. Also: the scenario's 'injectors removed' leaves the injector bores open, which would remove compression; the injectors must stay fitted (or the bores be plugged). | Generator, 2026-11-22 (round 2 fixes): scenario now leaves the injectors fitted but unsupplied so the cylinders stay sealed; 'the injector sets the start of burning' replaced by 'the timing of injection' (a pump sets it on pump engines); the essential step accepts early ignition or the whole charge lighting at once; TM p. 4-55 now cited only for the detonation sentence, with Heywood p. 492 and MIT lec 15 as the main support."
+    },
+    {
+      "id": "L01-C56",
+      "text": "Q19 v4: a 48-tooth cam gear turns once per 720 crank degrees, so one tooth = 720/48 = 15 crank degrees and two teeth = 30 crank degrees; with the gear two teeth retarded every valve event is about 30 degrees later relative to the piston; with a separately timed pump, injection is then about 30 degrees early relative to the valve events but unchanged relative to the piston; with injectors driven by the engine camshaft, injection is also about 30 degrees late relative to the piston.",
+      "where": "Q19 v4 criteria (a) and (c)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7 (camshaft turns at half crank speed; crankshaft gear has half as many teeth as the camshaft gear)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (scan 0022 R); sec. 10.3, pp. 519-520"
+        }
+      ],
+      "note": "Re-derived from scratch: the cam turns at half crank speed (C08), so one cam revolution = 720 crank degrees; one cam revolution is 48 teeth of the cam gear, so one tooth = 720/48 = 15 crank degrees; two teeth = 2 x 15 = 30. Retarded means the cam is behind where it should be, so each valve event happens later relative to the piston (C29, C30). A separately phased pump keeps its phase to the crank (C27, C44), so its injection is unchanged relative to the piston; valve events are 30 degrees later, so injection is 30 degrees earlier relative to them. Injectors pushed by cam lobes are timed with the cam (C44), so they are retarded by the same 30 degrees as the valves. A cam gear with 48 teeth (crank gear 24) is an illustrative size, not a claim about any engine; 36 and 72 appear only in the lesson's tutor note and 40 only in Q04, so no part repeats another item's computation. The common wrong answer 360/N would give 7.5 degrees per tooth (15 degrees for two). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Re-computed independently: 720/48 = 15, x2 = 30; 360/48 = 7.5, x2 = 15. TM p. 2-7 confirmed (camshaft at half crank speed; crankshaft gear exactly half the teeth of the camshaft gear). Direction logic (retard = later relative to the piston; separately phased pump fixed to the crank, so about 30 deg early relative to the valve events; cam-driven injectors retarded with the valves) sound. 48 appears in no other L01 item."
+    },
+    {
+      "id": "L01-C57",
+      "text": "An engine (poppet) valve has a wide, round head on the end of a long, thin stem. When the valve is closed, its head rests on the valve seat, a ring-shaped surface in the cylinder head, and closes the opening between the port and the cylinder.",
+      "where": "Core definitions (Valve head); glossary valve-head, valve-stem, valve-seat",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12a to c and Figs. 3-46 and 3-48, pp. 3-27 to 3-28 (valve shapes; the face of the valve head meets the seat)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3.1 and Fig. 6-12, p. 220, scan 0125 L (head diameter, stem diameter and seat of a poppet valve)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12c, p. 3-27 (the seat matches the face of the valve head to form a seal; part of the cylinder head or a separate insert); Definition of Terms, entry 'Valve Seat'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (the point where the valve seals against the head)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12d and e, pp. 3-27 to 3-28 (the stem fits closely in the valve guide; the spring's retainer locks onto the stem); para 3-14a and c, pp. 3-32 to 3-33 (rocker arm works the valve)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (the stem moves in a valve guide; the spring is attached to the stem)"
+        }
+      ],
+      "note": "Generator 2026-12-13: text passages read in the TM, DOE and Heywood text layers; the shape checked by eye in TM Figs. 3-46 and 3-48 and Heywood Fig. 6-12 (a wide head, flaring from a much thinner stem). 'In the cylinder head' is for an engine with its valves in the head, the layout this lesson draws; TM para 2-9 also draws an engine with its valves beside the cylinder, where the seat is in the block. 'Ring-shaped': TM para 3-12c (seat concentric with the valve guide all round), Heywood Fig. 6-12 (inner seat diameter, seat width)."
+    },
+    {
+      "id": "L01-C58",
+      "text": "On an engine with its valves in the cylinder head, a valve opens by moving along its stem, straight down into the cylinder. The throttle valve in a carburetor opens differently: it is a plate that tilts.",
+      "where": "Core definitions (Valve head)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "Fig. 6-12, p. 220, scan 0125 L (valve lift measured along the stem's line, away from the seat); sec. 1.4, p. 15, scan 0022 R (the stem moves in a guide)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14a and c, pp. 3-32 to 3-33 (rocker arm pushes the valve open); para 4-13, p. 4-15 (a throttle valve is usually a plate that tilts with the throttle shaft)"
+        }
+      ],
+      "note": "Generator 2026-12-13: chain: the stem slides in its guide, so the valve can only move along its own line; the head lies on the cylinder side of its seat (L01-C57), so moving away from the seat takes it into the cylinder (same chain as L01-C52). 'Straight down' assumes an upright cylinder with upright valves, as drawn in this lesson; in some heads the valves are tilted. The contrast is there because a learner pictured an engine valve like the flap in a carburetor."
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-12",
+      "by": "authoring context (not independent)",
+      "change": "Applied reviewer fixes; removed claims L01-C12 (Series 71 example removed from lesson), L01-C16 ('some modern gasoline engines higher' removed), L01-C22 (emissions intake-throttle sentence removed), L01-C26 (sensor detail removed; electronic timing covered by C25); C27 resolved. Compression-ratio range, gear-train wording, tooth example, lash note and Q05 criterion updated per report; independent re-check of those edits still pending."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "independent validator, round 1 (claude-opus-5-5, fresh context)",
+      "change": "Spot-checked numbers and conflict-prone claims; re-confirmed Heywood pp. 10, 15, 27, 700 on page images (scans 0020L, 0022R, 0028R, 0366L). Added kind/category/objective_ids to every claim; appended resolution notes to C06, C11, C14, C15, C08, C23, C24, C30, C31, C32, C36, C37 where earlier notes had gone stale; added the EUI cam-drive caveat to C25. No status changes."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "independent validator, round 2 (claude-opus-5-5, fresh context)",
+      "change": "Added L01-C39 (worked example 3, reasoning), L01-C40 (worked example 4 half-turn framing, unverified: reasoning refutes it), L01-C41 (EUI cam-pressurization sentence, conflict with MIT 2017 HEUI), L01-C42 (cold air / lower CR lowers end-of-compression temperature, verified; Heywood Eq. 10.39a and Fig. 10-43 confirmed on page image p0293L), L01-C43 (Q04 v2 arithmetic, reasoning), L01-C44 (Q19, verified). Appended r2 notes to C02, C25, C30, C31, C36, C37."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "independent validator, round 3 (claude-opus-5-5, fresh context)",
+      "change": "Retired L01-C40 (the cam-half-a-turn framing is no longer in the lesson). Rewrote L01-C31 to cover worked example 4 claim 2 (reasoning). Narrowed L01-C41 to cam-actuated EUIs and resolved its conflict (verified, now hardware-practice; Heywood p. 520). Added L01-C45 (worked example 4 claim 1 'nothing is wrong' on a separate-pump engine: unverified, reasoning shows it is the claim-2 fault when the pump stays put), L01-C46 (HEUI oil pressurization, reasoning; MIT lec 16 p. 16), L01-C47 (gear-to-gear marks every 720 deg, reasoning with idler caveat). Updated L01-C42 for Q18 v2 (Heywood p. 10 rc definition). Appended r3 notes to C25, C29, C30, C37, C39, C44."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 2 round 1 (claude-opus-5-5, fresh context)",
+      "change": "Rewrote L01-C45 for the revised worked example 4 claim 1 and raised it from unverified to reasoning (phase model re-derived). Updated texts of L01-C31 ('will not fire normally'), L01-C44 (40-tooth gear, 18 deg) and L01-C47 (idler hedge; added DOE p. 11 citation). Appended c2r1 notes to C31, C37, C41, C44, C45, C46, C47. Re-confirmed Heywood p. 10 compression-ratio ranges on page image p0020L."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 2 round 2 (claude-opus-5-5, fresh context)",
+      "change": "Updated texts of L01-C31 (claim 2 'whichever gear was moved', separate phasing at assembly, pump refit or gear re-mesh in the plausibility check) and L01-C46 (oil acting through an intensifier, 'engine oil' removed). Appended c2r2 notes to C31, C45 and C46. No status changed."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator), language pass",
+      "change": "Wording only: glossary terms in 4 claim fields (TDC on the compression / exhaust stroke, timing pointer). Meaning unchanged."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 3 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Updated 'where' of L01-C02 and L01-C19 (text chart removed) and L01-C10, L01-C42 (section renamed); reworded the garbled comparison in L01-C39's text (meaning unchanged). Notes on C02, C10, C19, C31, C36, C37, C39, C42. No status changed."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator)",
+      "change": "Correction to the language-pass entry: only the TDC terms changed in this ledger; 'timing pointer' changed in the figure set's ledger, not here."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 3 round 2 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "L01-C06 text: 'follower' -> 'lifter' (matches the lesson; meaning unchanged). L01-C02 'where' adds the schematic note after step 4. c3r2 notes on C02, C06, C36. No status changed."
+    },
+    {
+      "date": "2026-11-21",
+      "by": "authoring context (generator)",
+      "change": "Added L01-C48 to C53 for the 'picture before measurement' breakdowns (valve lash, timing gears, two TDCs, interference engine, off by one tooth). Text only; no figures changed."
+    },
+    {
+      "date": "2026-11-21",
+      "by": "authoring context (generator)",
+      "change": "Revision for findings F050-F070: C50 narrowed to the camshaft gear marks, pump clause split into new C54; C48 shim wording corrected; C49 and C52 reworded."
+    },
+    {
+      "date": "2026-11-21",
+      "by": "authoring context (generator)",
+      "change": "Final revision (F074-F078): C54 narrowed to pumps with a timing device."
+    },
+    {
+      "date": "2026-11-22",
+      "by": "generator (authoring context, not independent)",
+      "change": "Leftover-finding fixes (F057/F068/F081, F058/F071/F083, F056/F069/F082/F084, F060/F072/F085, F080, F079): Q18 v3 (premixed-charge scenario; new claim L01-C55), Q19 v4 (48-tooth gear, two teeth; new claim L01-C56, L01-C44 trimmed to drive layout), Q06 v5 (prediction of the rocker motion asked for, 'lifter' wording; L01-C37), L01-C42 trimmed (lower-crown scenario removed), L01-C49 text refreshed, L01-C50/C54 'where' list the Shop-connection line, L01-C07 'lifter'. Not yet independently re-checked."
+    },
+    {
+      "date": "2026-11-22",
+      "by": "generator (authoring context, not independent)",
+      "change": "Round 2 fixes: Q18 v4 (sealed-cylinder scenario, essential step widened, timing-of-injection wording, hints removed, injection-timing concept added); L01-C55 reworded and TM citation narrowed; L01-C37 cites Heywood p. 206; lesson heading 'Prerequisites and warm-up' with a tutor note."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "generator (authoring context, not independent)",
+      "change": "Core definitions say what a valve looks like (valve head, valve stem, valve seat) and that it opens straight down into the cylinder: new claims L01-C57, L01-C58. Not yet independently checked."
+    }
+  ]
+}

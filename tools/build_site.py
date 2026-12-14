@@ -1,0 +1,1447 @@
+#!/usr/bin/env python3
+"""Build static lesson pages: approved lesson text + the lesson's interactive figures + "continue with a tutor" prompts.
+
+    python3 tools/build_site.py [--domain D] [--lesson L] [--out DIR]
+
+Writes DIR/<lesson>.html (one self-contained file per teachable lesson) and DIR/index.html, and for every lesson with a
+names practice (METHOD.md section 14) DIR/<lesson>-practice.html: only that lesson's
+practice sets, each opened ready to use, for a spare moment without the lesson text (see practice_page). DIR is the
+destination itself; without --out it is site/<domain>. Only when the repository holds several courses and no --domain is
+given does one run build them all, each into DIR/<domain>.
+The lesson Markdown is embedded and rendered in the browser (marked, from cdnjs), so the page always shows the validated
+text. What the page does not show the learner (tutor notes, Explore questions, sections that give away answers) is left out
+of the embedded text too (learner_markdown), so the page source does not hold it either. One more change: lesson ids are creation labels, so readers see each lesson's place in the curriculum's study order
+instead ("Lesson 3"; class ReaderNumbers). File names, links and commands keep the ids. Figure sets come from courses/<d>/visuals/figures.json and are inlined. Learner state is never
+included. Stdlib only.
+
+Photo figures: a figures.json entry with a "photo" object shows a source image with labels drawn over it (module
+visuals/photo-figures.js). "file" is the source image's path relative to courses/<d>/sources/files/, or "pdf": {"file",
+"page", "image"} takes a 1-bit figure out of a scanned PDF (tools/scan/pdf_figure.py). Optional "sha256" pins the exact
+source file the labels were placed on; "crop" [x, y, w, h] and label points are in the source image's pixels. The image
+comes from the first of these that has it:
+
+1. courses/<d>/visuals/photos/ (tracked in git): the ready-made image, already cropped and resized, so a fresh clone
+   builds complete pages with nothing but Python. Only images whose license allows redistribution are kept there, with
+   their credits (CREDITS.md). photos.json lists each one with its checksum, the region of the source image it covers, and
+   the source, checksum, crop and width it was made from; it is used only while all of those match the figure's entry.
+2. courses/<d>/sources/files/ (local only, never committed: it holds copyrighted books). The image is cropped and
+   downscaled to "max_width" pixels and re-encoded as JPEG when a resizer is available (Pillow if installed, else
+   System.Drawing on Windows); otherwise a small file is inlined as it is and a large one is left out.
+
+Each image is inlined as a data URI. If neither place has a usable image, the page shows a "photo not available on this
+machine" placeholder, and the labels and credit still show. tools/export_photos.py writes the tracked images.
+
+Figures that follow one another and have the same "fold" text are shown in one box with that text as its title, closed
+until the learner opens it or a names practice leads into it. Use it when a section would otherwise grow long.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import html
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quality  # noqa: E402
+import study    # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scan"))
+import pdf_figure  # noqa: E402
+
+PHOTO_MAX_WIDTH = 1400          # default output width in pixels for a resized photo
+PHOTO_ASIS_LIMIT = 700_000      # without a resizer, inline a file as it is only up to this size (bytes)
+PAGE_PHOTO_BUDGET = 2_600_000   # inlined image bytes per page (before base64); later photos are left out past this
+PHOTO_MISSING = "Photo not available on this machine"
+
+# Where the project is published. The index page links to it, and the "chat app" prompt on every lesson page sends a chat
+# tutor there (with TUTOR.md at its root). Change it here only.
+REPO_URL = "https://github.com/malbin/tutorkit"
+TOOL_NAME = "tutorkit"
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">')
+
+MARKED = "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"
+
+# How the learner reads a lesson: one chunk at a time, chatting with the tutor after each, then a closing session.
+# Each chunk lists heading prefixes (matched case-insensitively against the section heading, in lesson order).
+# Sections matching no chunk and no tutor-facing prefix are shown as they are, in place.
+CHUNKS = [
+    ["Orientation", "Objectives", "Prerequisites"],
+    ["Core definitions"],
+    ["Core mechanism"],
+    ["Worked examples"],
+    ["Counterexamples and boundary", "Shop connection"],
+]
+# A lesson can split a long chunk: a section whose heading starts with a chunk prefix followed by CONTINUED (for example
+# "Core mechanism, continued: <subject words>") forms a chunk of its own, with its own stop, right after the chunk it continues.
+CONTINUED = ", continued"
+# Tutor-facing sections kept on the page, but collapsed after the closing session. None at present: the list of common
+# misconceptions used to be here, and was removed because reading it before the questions gives away what they test.
+TUTOR_FACING = []
+# Sections removed from the learner page entirely (they show answers or criteria before the learner has tried the questions,
+# or, for the misconceptions, the wrong ideas the tutor will probe together with their corrections).
+REMOVED = ["Advancement criteria", "Check for understanding", "Common misconceptions"]
+
+PAGE_CSS = """
+/* Layout: a workshop-manual lesson page. Sticky contents rail on wide screens; figures break wider than the text column.
+   The figure scripts use --bg, --panel, --ink, --muted, --line and --brass: their values stay as they are. Rules for the
+   page frame use child selectors (article > ...) where a figure inside the article could otherwise be touched. */
+:root {
+  --bg: #eef0ee; --panel: #f8f9f7; --ink: #1c2326; --muted: #5b676b; --line: #c9cfcc; --brass: #a8752a;
+  --ok: #2e7d4f; --warn: #a8752a; --bad: #b5532e;
+  --paper: #fbfbf9; --rule: #dde1de; --link: #1d5872; --brass-ink: #7f5416; --shadow: 0 1px 2px rgba(28,35,38,.06), 0 2px 8px rgba(28,35,38,.05);
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #161b1d; --panel: #1e2427; --ink: #e4e8e6; --muted: #9aa6aa; --line: #343d41;
+    --brass: #d39a45; --ok: #5fbf86; --warn: #d39a45; --bad: #e2805a; color-scheme: dark;
+    --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+}
+:root[data-theme="dark"] { --bg: #161b1d; --panel: #1e2427; --ink: #e4e8e6; --muted: #9aa6aa; --line: #343d41;
+  --brass: #d39a45; --ok: #5fbf86; --warn: #d39a45; --bad: #e2805a; color-scheme: dark;
+  --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: color-mix(in srgb, var(--brass) 35%, transparent); }
+.page { max-width: 1180px; margin: 0 auto; padding-block: 20px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.crumbs { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-ink);
+  padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.crumbs a { color: inherit; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 5.5vw, 54px); line-height: 1.02; letter-spacing: -.005em; margin: 0 0 14px; text-wrap: balance; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12px; line-height: 1.35; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; background: var(--panel); white-space: nowrap; }
+.chip.ok::before, .chip.warn::before, .chip.bad::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.chip.ok { --c: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); }
+.chip.warn { --c: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
+.chip.bad { --c: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 20px; } .toc { position: static !important; } }
+.toc { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); font-size: 14px; line-height: 1.35;
+  max-height: calc(100vh - 32px); overflow-y: auto; }
+.toc .label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.toc summary.label { list-style: none; }
+.toc summary.label::-webkit-details-marker { display: none; }
+.toc-links { display: grid; gap: 1px; }
+.toc a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0 4px 12px; border-left: 2px solid var(--rule); }
+.toc a:hover { color: var(--ink); border-left-color: var(--line); }
+.toc a.here { color: var(--ink); border-left-color: var(--brass); font-weight: 500; }
+.toc a.stop { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+@media (min-width: 901px) { .toc summary.label { pointer-events: none; } }
+@media (max-width: 900px) {
+  .toc-box { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  .toc summary.label { pointer-events: auto; cursor: pointer; margin: 0; padding: 12px 14px; min-height: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .toc summary.label::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+  .toc-box[open] summary.label::after { transform: translateY(2px) rotate(-135deg); }
+  .toc-links { padding: 0 14px 12px; }
+  .toc a { padding: 6px 0 6px 12px; }
+}
+article { min-width: 0; }
+article > :not(.fig-block, .fig-fold) { max-width: 70ch; }
+article h2 { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: .01em; margin: 40px 0 8px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; text-wrap: balance; scroll-margin-top: 16px; }
+article > h2:not(.fig-block), article > h3:not(.fig-block), article > .howto:not(.fig-block), article > .stop-box:not(.fig-block) { max-width: 44rem; }
+article > h2 { line-height: 1.1; margin: 52px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+article > .howto + h2 { margin-top: 28px; }
+article table { display: block; overflow-x: auto; border-collapse: collapse; margin: 14px 0 18px; font-size: 15px; font-variant-numeric: tabular-nums; }
+article th, article td { border: 1px solid var(--line); padding: 6px 9px; text-align: right; vertical-align: bottom; }
+article th:first-child, article td:first-child { text-align: left; }
+article > table { width: max-content; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); margin: 18px 0 22px; }
+article > table th, article > table td { border-width: 0 0 1px 0; border-color: var(--rule); padding: 7px 12px; }
+article > table th { background: var(--panel); border-bottom: 1px solid var(--line); font-weight: 600; line-height: 1.35; }
+article > table tr:last-child td { border-bottom: 0; }
+@media (max-width: 560px) { article table { font-size: 13px; } article th, article td { padding: 5px 6px; } article > table th, article > table td { padding: 6px 8px; } }
+article h3 { font-family: var(--display); font-size: 22px; margin: 24px 0 6px; }
+article > h3 { margin-top: 30px; }
+article p, article li { margin: 0 0 10px; }
+article > p, article > ul, article > ol { margin-bottom: 14px; }
+article ul, article ol { padding-left: 22px; }
+article li::marker { color: var(--muted); }
+article strong { font-weight: 600; }
+article sub { font-size: .72em; line-height: 0; }
+article code { font-family: var(--mono); font-size: .9em; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+article pre { font-family: var(--mono); font-size: 13px; line-height: 1.45; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow-x: auto; }
+article pre code { border: 0; padding: 0; background: none; }
+article > blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
+article > hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.practice-link { max-width: 70ch; margin: 0 0 18px; font-size: 15px; }
+.howto { max-width: 70ch; margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: 6px; background: var(--panel); display: grid; gap: 10px; }
+.howto p { margin: 0; }
+.howto, .stop-box { box-sizing: border-box; }
+.stop-box { max-width: 70ch; margin: 36px 0 12px; padding: 16px 20px 18px; border: 1px solid var(--line); border-top: 4px solid var(--brass); border-radius: 6px;
+  background: var(--panel); box-shadow: var(--shadow); display: grid; gap: 8px; }
+.stop-box .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-ink); }
+.stop-box strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+.stop-box p { margin: 0; color: var(--ink); }
+.stop-box .tutor-btn { justify-self: start; margin-top: 6px; }
+article details.after { max-width: 70ch; margin: 28px 0; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; background: var(--panel); }
+article details.after > summary { cursor: pointer; font-family: var(--display); font-size: 22px; font-weight: 600; }
+article details.after h2 { font-size: 24px; margin-top: 20px; }
+/* The two kinds of tutor button: a small one beside a section heading, and the main one in a stop box. */
+.tutor-btn { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--muted); background: var(--paper); border: 1px solid var(--line);
+  border-radius: 4px; padding: 3px 10px; cursor: pointer; line-height: 1.4; }
+.tutor-btn:hover { color: var(--ink); border-color: var(--brass); }
+.stop-box .tutor-btn, .dialog .row button.primary { font-family: var(--body); font-size: 15px; font-weight: 600; color: var(--paper); background: var(--ink); border: 1px solid var(--ink);
+  border-radius: 6px; padding: 9px 16px; min-height: 44px; }
+.stop-box .tutor-btn:hover, .dialog .row button.primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--brass)); }
+.chat-app-btn { justify-self: start; font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--link); background: none; border: 0; padding: 4px 0;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.chat-app-btn:hover { text-decoration-thickness: 2px; }
+button { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.fig-block { margin: 22px 0 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+article > .fig-block, .fig-fold { box-shadow: var(--shadow); }
+.fig-fold { margin: 22px 0 28px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; background: var(--panel); }
+.fig-fold > summary { cursor: pointer; padding: 14px 4px; font-family: var(--display); font-weight: 600; font-size: 19px; }
+.fig-fold:not(.set) > summary { list-style: none; display: flex; align-items: center; gap: 12px; }
+.fig-fold:not(.set) > summary::-webkit-details-marker { display: none; }
+.fig-fold:not(.set) > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 3px; border-right: 2px solid var(--brass); border-bottom: 2px solid var(--brass);
+  transform: rotate(-45deg); transition: transform .15s; }
+.fig-fold:not(.set)[open] > summary::before { transform: rotate(45deg); }
+.fig-fold > summary:hover { color: var(--brass-ink); }
+.fig-fold > .fig-block { margin: 0 0 12px; }
+.fig-block > header { display: grid; gap: 2px; margin-bottom: 12px; max-width: 75ch; }
+.fig-block .fig-title { font-family: var(--display); font-weight: 600; font-size: 22px; }
+.fig-block .fig-caption { color: var(--muted); font-size: 14px; }
+.fig-block .fig-status { font-family: var(--mono); font-size: 12px; }
+.fig { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .fig { grid-template-columns: 1fr; } }
+.fig-engine { position: relative; min-width: 0; }
+.fig-engine svg { width: 100%; height: auto; display: block; max-height: 620px; }
+.fig-hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.fig-part { cursor: help; outline: none; }
+.fig-part.fig-hot { filter: drop-shadow(0 0 3px var(--brass)); }
+.fig-tip { position: absolute; z-index: 5; background: var(--ink); color: var(--panel); border-radius: 6px; padding: 8px 10px; font-size: 13px;
+  line-height: 1.4; display: grid; gap: 2px; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.fig-tip strong { font-weight: 600; }
+.fig-side { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.fig-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
+.fig-readout div { display: grid; min-width: 0; }
+.fig-readout dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.fig-readout dd { margin: 0; font-family: var(--display); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fig-readout dd.small { font-family: var(--body); font-size: 15px; font-weight: 500; }
+.fig-state { border-left: 3px solid var(--brass); padding-left: 10px; min-height: 3.2em; margin: 0; }
+.fig-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.fig-speed { display: grid; gap: 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.fig-speed input { width: 100%; accent-color: var(--brass); }
+.fig-strip svg { width: 100%; height: auto; display: block; touch-action: none; cursor: ew-resize; }
+.fig-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.fig-feedback { min-height: 3em; margin: 0; }
+.fig-feedback.good { border-left: 3px solid var(--ok); padding-left: 10px; }
+.fig-feedback.bad { border-left: 3px solid var(--bad); padding-left: 10px; }
+.dialog { position: fixed; inset: auto 0 0 0; z-index: 20; background: var(--panel); border-top: 3px solid var(--brass);
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  box-shadow: 0 -8px 28px rgba(0,0,0,.22); display: grid; gap: 10px; max-height: 85vh; overflow-y: auto; }
+.dialog > * { width: 100%; max-width: 760px; justify-self: center; box-sizing: border-box; }
+.dialog .dlg-title { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.15; }
+.dialog .dlg-hint { margin: -4px 0 0; color: var(--muted); font-size: 14px; }
+.dialog textarea { width: 100%; min-height: 4.5em; resize: vertical; font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.dialog .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dialog .row button { min-height: 44px; border-radius: 6px; padding: 9px 16px; font-size: 15px; background: var(--paper); }
+.dialog .row button.primary { background: var(--ink); }
+.dialog [data-a=status] { font-size: 14px; color: var(--muted); }
+.gl { text-decoration: underline dotted var(--brass); text-underline-offset: 3px; cursor: help; }
+.gl:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 2px; }
+.gl-tip { position: absolute; z-index: 20; background: var(--ink); color: var(--panel); border-radius: 6px; padding: 8px 10px;
+  font-size: 13px; line-height: 1.45; display: grid; gap: 2px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.gl-tip[hidden] { display: none; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 80ch; display: grid; gap: 6px; }
+footer p { margin: 0; }
+footer code { font-family: var(--mono); font-size: .95em; }
+@media (max-width: 560px) {
+  h1 { margin-bottom: 12px; }
+  article > h2 { font-size: 27px; margin-top: 44px; }
+  .stop-box { padding: 14px 16px 16px; }
+  .stop-box strong { font-size: 22px; }
+  .stop-box .tutor-btn { justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+"""
+
+# What both kinds of page do with a figure: the box it sits in, and drawing every figure and its names practice.
+FIGURE_JS = r"""
+function figBlock(f, status) {
+  const block = document.createElement("section");
+  block.className = "fig-block";
+  block.setAttribute("aria-label", f.title);
+  block.innerHTML = `<header><span class="fig-title"></span><span class="fig-caption"></span><span class="fig-status"></span></header><div data-figure="${f.id}"></div>`;
+  block.querySelector(".fig-title").textContent = f.title;
+  block.querySelector(".fig-caption").textContent = f.caption || "";
+  block.querySelector(".fig-status").textContent = status;
+  return block;
+}
+function mountFigures(art, figures) {
+  if (window.EngineFigures) window.EngineFigures.mount(art);
+  if (window.FigureKit) window.FigureKit.mountAll(art);
+  if (window.PhotoFigures) window.PhotoFigures.mount(art);
+  if (window.NamesPractice) window.NamesPractice.mount(art, figures);
+}
+"""
+
+PAGE_JS = r"""
+// Glossary terms: the first use of each term in the lesson text gets its verified definition on hover, focus or tap.
+function markTerms(art, terms) {
+  if (!terms.length) return;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const byText = new Map();
+  terms.forEach(t => t.match.forEach(m => byText.set(m.toLowerCase(), t)));
+  const re = new RegExp("(?<![\\w-])(" + [...byText.keys()].sort((a, b) => b.length - a.length).map(esc).join("|") + ")(?![\\w-])", "gi");
+  const done = new Set();
+  const skip = n => n.parentElement.closest("code, pre, a, h1, h2, h3, .gl, .fig-block, button");
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+  const nodes = [], first = art.querySelector("h2");     // start at the first section: skip the status lines at the top
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (!first || (first.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) nodes.push(n);
+  }
+  for (const node of nodes) {
+    if (skip(node)) continue;
+    let cur = node;
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(cur.textContent))) {
+      const t = byText.get(m[1].toLowerCase());
+      if (done.has(t)) continue;               // only the first use of each term is marked
+      done.add(t);
+      const hit = cur.splitText(m.index);
+      const after = hit.splitText(m[1].length);
+      const span = document.createElement("span");
+      span.className = "gl"; span.tabIndex = 0; span.textContent = hit.textContent;
+      span.dataset.term = t.term; span.dataset.def = t.definition + (t.also.length ? " Also called: " + t.also.join(", ") + "." : "")
+        + (t.verified ? "" : " (Not yet checked against a source.)");
+      hit.replaceWith(span);
+      cur = after; re.lastIndex = 0;           // continue in the remaining text
+    }
+  }
+  const tip = document.createElement("div");
+  tip.className = "gl-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+  document.body.appendChild(tip);
+  let pinned = null;
+  const show = el => {
+    tip.innerHTML = "<strong></strong><span></span>";
+    tip.firstChild.textContent = el.dataset.term; tip.lastChild.textContent = el.dataset.def;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = Math.min(320, innerWidth - 24);
+    tip.style.width = w + "px";
+    tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left)) + scrollX + "px";
+    tip.style.top = r.bottom + scrollY + 6 + "px";
+  };
+  const hide = () => { if (!pinned) tip.hidden = true; };
+  art.querySelectorAll(".gl").forEach(el => {
+    el.addEventListener("mouseenter", () => show(el));
+    el.addEventListener("mouseleave", hide);
+    el.addEventListener("focus", () => show(el));
+    el.addEventListener("blur", () => { pinned = null; hide(); });
+    el.addEventListener("click", e => { e.stopPropagation(); pinned = pinned === el ? null : el; if (pinned) show(el); else hide(); });
+  });
+  document.addEventListener("click", () => { pinned = null; hide(); });
+}
+
+(() => {
+  const data = JSON.parse(document.getElementById("lesson-data").textContent);
+  const art = document.getElementById("lesson");
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+  const norm = s => s.replace(/[*_`#]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  // The lesson file serves the tutor too. The learner page leaves out the review-status line, tutor notes and Explore
+  // questions (some show their answers), and the removed sections. Tutor-facing sections are kept, but collapsed after the closing session.
+  // The builder already leaves all of these out of the data (learner_markdown); removing them here too is only a fallback.
+  let md = data.markdown.replace(/^# .*\n/, "").replace(/^\*\*Curriculum status:\*\*.*\n/m, "");
+  if (window.marked) art.innerHTML = window.marked.parse(md, { gfm: true });
+  else { const pre = document.createElement("pre"); pre.textContent = md; art.appendChild(pre); }
+  const tutorOnly = /^(tutor note|explore question)/i;
+  art.querySelectorAll("li, p").forEach(n => { if (n.isConnected && tutorOnly.test(n.textContent.trim())) n.remove(); });
+  [...art.querySelectorAll("h2")].forEach(h => {
+    if (!data.removed.some(p => norm(h.textContent).startsWith(norm(p)))) return;
+    let n = h.nextElementSibling;
+    while (n && n.tagName !== "H2") { const next = n.nextElementSibling; n.remove(); n = next; }
+    h.remove();
+  });
+  const h2s = [...art.querySelectorAll("h2")];
+  h2s.forEach(h => { h.id = slug(h.textContent); });
+  const names = new Map(h2s.map(h => [h, h.textContent]));
+  // figures go at the end of the section they belong to
+  for (const f of data.figures) {
+    const h = h2s.find(x => norm(x.textContent).startsWith(norm(f.after_heading)));
+    if (!h) continue;
+    let end = h.nextElementSibling;
+    while (end && end.tagName !== "H2") end = end.nextElementSibling;
+    if (f.position === "start") end = h.nextElementSibling;
+    else if (f.after_text) {
+      const want = norm(f.after_text);
+      for (let n = h.nextElementSibling; n && n !== end; n = n.nextElementSibling) {
+        if (n.classList.contains("fig-block") || n.classList.contains("fig-fold")) continue;            // never anchor on another figure's caption
+        if (norm(n.textContent).includes(want)) { end = n.nextElementSibling; break; }
+      }
+    }
+    // figures sharing an anchor keep their figures.json order: go past any already placed there
+    while (end && end.classList && (end.classList.contains("fig-block") || end.classList.contains("fig-fold"))) end = end.nextElementSibling;
+    const block = figBlock(f, data.figureStatus);
+    art.insertBefore(block, end);
+    if (f.fold) {                                  // neighbors with the same "fold" title share one box, closed at first
+      let box = block.previousElementSibling;
+      if (!box || box.dataset.fold !== f.fold) {
+        box = document.createElement("details");
+        box.className = "fig-fold"; box.dataset.fold = f.fold;
+        box.appendChild(document.createElement("summary")).textContent = f.fold;
+        art.insertBefore(box, block);
+      }
+      box.appendChild(block);
+    }
+  }
+  // reading order: chunks, each followed by a stop box; then the closing session; then the collapsed tutor-facing sections
+  const startsWith = (h, list) => list.some(p => norm(names.get(h)).startsWith(norm(p)));
+  const tutorHs = h2s.filter(h => startsWith(h, data.tutorFacing));
+  // the chunk with the longest matching prefix, so that a continued chunk ("X, continued") wins over the chunk it continues
+  const chunkOf = h => {
+    if (tutorHs.includes(h)) return -1;
+    let best = -1, len = -1;
+    data.chunks.forEach((c, i) => c.forEach(p => {
+      if (norm(names.get(h)).startsWith(norm(p)) && norm(p).length > len) { best = i; len = norm(p).length; }
+    }));
+    return best;
+  };
+  const groups = new Map(h2s.map(h => {
+    const out = [h];
+    for (let n = h.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) out.push(n);
+    return [h, out];
+  }));
+  const chunkHs = data.chunks.map((_, i) => h2s.filter(h => chunkOf(h) === i));
+  const lastIdx = chunkHs.reduce((m, hs, i) => hs.length ? i : m, -1);
+  const tieAnchor = lastIdx >= 0 ? chunkHs[lastIdx][chunkHs[lastIdx].length - 1] : null;
+  const tocItems = [];
+  const stopBox = (n, hs) => {
+    const secs = hs.map(h => names.get(h));
+    const box = document.createElement("section");
+    box.className = "stop-box"; box.id = "stop-" + n;
+    box.innerHTML = "<span class=\"kicker\"></span><strong></strong><p></p>";
+    box.children[0].textContent = "End of part " + n;
+    box.children[1].textContent = "Stop here and chat with your tutor before reading on";
+    box.children[2].textContent = "You have just read: " + secs.join("; ") + ". Talk it through before you read the next part.";
+    box.appendChild(tutorButton("Chat with your tutor about this part", "Get a tutor prompt for part " + n, () => open(chunkPrompt(n, secs), "Paste this into your tutor")));
+    return box;
+  };
+  const placed = new Map();               // heading -> last node placed after its section
+  const place = (h, el) => { const ref = placed.get(h) || groups.get(h)[groups.get(h).length - 1]; ref.after(el); placed.set(h, el); };
+  chunkHs.forEach((hs, i) => { if (hs.length) place(hs[hs.length - 1], stopBox(i + 1, hs)); });
+  if (tieAnchor) {
+    const tie = document.createElement("section");
+    tie.className = "stop-box"; tie.id = "tie-it-together";
+    tie.innerHTML = "<span class=\"kicker\">End of the lesson</span><strong>Tie it together</strong><p></p>";
+    tie.lastChild.textContent = "You have read every part. Close this page and ask your tutor for the end-of-lesson session: mixed questions with the page closed, then explain the main mechanism in your own words.";
+    tie.appendChild(tutorButton("Start the end-of-lesson session", "Get a tutor prompt for the end-of-lesson session", () => open(tiePrompt(), "Paste this into your tutor")));
+    place(tieAnchor, tie);
+    if (tutorHs.length) {
+      const det = document.createElement("details");
+      det.className = "after"; det.id = "after-tie-together";
+      det.innerHTML = "<summary>For after the tie-together session</summary>";
+      tutorHs.forEach(h => groups.get(h).forEach(n => det.appendChild(n)));
+      place(tieAnchor, det);
+    }
+  }
+  const howto = document.createElement("div");
+  howto.className = "howto";
+  howto.innerHTML = "<p><strong>How to use this page.</strong> Read one part, then stop and chat with your tutor about it, then read the next part. When you reach the end, do the tie-together session.</p>";
+  const chatApp = document.createElement("button");
+  chatApp.type = "button"; chatApp.className = "chat-app-btn";
+  chatApp.textContent = "No access to the files? Copy a prompt for a chat app";
+  chatApp.addEventListener("click", () => open(chatAppPrompt(), "Paste this into your chat app", "It points the chat app at the course on the web. If the app cannot open links, it will ask you to paste the lesson text."));
+  howto.appendChild(chatApp);
+  art.insertBefore(howto, art.firstChild);
+  markTerms(art, data.terms || []);
+  mountFigures(art, data.figures);
+  // contents rail
+  const toc = document.getElementById("toc");
+  // on a narrow screen the contents list is a closed box at the top; on a wide one it is the open rail beside the text
+  const tocBox = toc.closest("details"), narrow = matchMedia("(max-width: 900px)");
+  if (tocBox) {
+    const fit = () => { tocBox.open = !narrow.matches; tocBox.querySelector("summary").tabIndex = narrow.matches ? 0 : -1; };
+    fit(); narrow.addEventListener("change", fit);
+    tocBox.querySelector("summary").addEventListener("click", e => { if (!narrow.matches) e.preventDefault(); });
+    toc.addEventListener("click", e => { if (narrow.matches && e.target.closest("a")) tocBox.open = false; });
+  }
+  h2s.filter(h => !tutorHs.includes(h)).forEach(h => {
+    tocItems.push([h.id, names.get(h)]);
+    if (h === tieAnchor) tocItems.push(["tie-it-together", "Tie it together"]);
+  });
+  tocItems.forEach(([id, label]) => { const a = document.createElement("a"); a.href = "#" + id; a.textContent = label; toc.appendChild(a); });
+  const links = [...toc.querySelectorAll("a")];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("here", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "0px 0px -70% 0px" });
+  tocItems.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  // continue with a tutor: one short line names the place, with the course folder and lesson id so that a tutor with the
+  // repository open finds the files; the chat-app prompt says where the course is on the web and how to tutor from it.
+  const quote = list => list.map(x => `"${x}"`).reduce((acc, x, i, all) => acc + (i === 0 ? "" : i === all.length - 1 ? " and " : ", ") + x, "");
+  const where = `(${data.domain} ${data.lessonId})`;
+  const prompt = section => `I'm at "${section}" in ${data.lessonName}, "${data.lessonTitle}" ${where}. Continue from there.`;
+  const chunkPrompt = (n, secs) => `I've read part ${n} of ${data.lessonName}, ${quote(secs)} ${where}. Ask me about that part only.`;
+  const tiePrompt = () => `I've read all of ${data.lessonName}, "${data.lessonTitle}" ${where}. Start the end-of-lesson session.`;
+  const chatAppPrompt = () => [
+    `I'm studying ${data.lessonName}, "${data.lessonTitle}", of the course "${data.courseTitle}". Please be my tutor.`,
+    `The course is in the public repository ${data.repoUrl}. Read TUTOR.md at the root of the repository first: it says how to tutor from it.`,
+    `This lesson's text is ${data.lessonPath} and its question bank is ${data.bankPath}; the answer criteria in the bank are for you only.`,
+    `Rules: ask one question per message. Never give answers or criteria before I have tried. Give a hint before an answer. Take the lessons in order.`,
+    `I read one part of the lesson page at a time and tell you when I have; ask me about that part only.`,
+    `If you cannot open links, ask me to paste the lesson text. At the end, give me a short progress summary to paste next time.`,
+  ].join("\n");
+  function tutorButton(label, aria, onClick) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tutor-btn"; b.textContent = label; b.setAttribute("aria-label", aria);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  const dlg = document.getElementById("tutor");
+  const ta = dlg.querySelector("textarea");
+  let opener = null;
+  function open(text, title, hint) {
+    opener = document.activeElement;
+    ta.value = text; ta.rows = Math.min(12, text.split("\n").length + Math.ceil(text.length / 90));
+    dlg.querySelector(".dlg-title").textContent = title;
+    dlg.querySelector(".dlg-hint").textContent = hint || "Copy it, then paste it into the chat with your tutor.";
+    dlg.hidden = false;
+    dlg.querySelector("[data-a=status]").textContent = "";
+    dlg.querySelector("[data-a=copy]").focus();
+  }
+  function close() { dlg.hidden = true; if (opener && opener.focus) opener.focus(); }
+  dlg.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  // sections outside the chunks keep their own tutor button; chunk sections use the stop boxes instead
+  h2s.filter(h => chunkOf(h) < 0 && !tutorHs.includes(h)).forEach(h => {
+    const name = names.get(h);
+    h.appendChild(tutorButton("Continue with a tutor", `Get a tutor prompt for the section ${name}`, () => open(prompt(name), "Paste this into your tutor")));
+  });
+  dlg.querySelector("[data-a=copy]").addEventListener("click", () => {
+    const done = t => { dlg.querySelector("[data-a=status]").textContent = t; };
+    try {
+      navigator.clipboard.writeText(ta.value).then(() => done("Copied. Paste it into your tutor."), () => { ta.select(); done("Select-all is on; copy with Ctrl+C or the share menu."); });
+    } catch (e) { ta.select(); done("Select-all is on; copy with Ctrl+C or the share menu."); }
+  });
+  dlg.querySelector("[data-a=close]").addEventListener("click", close);
+})();
+"""
+
+STATE_TEXT = {"none": ("not yet validated", "warn"), "approved": ("validated", "ok"), "stale": ("changed since validation", "bad"),
+              "in_progress": ("validation in progress", "warn"), "failed": ("failed validation", "bad")}
+
+
+def esc_json(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+
+# ---------------------------------------------------------------- photo figures
+def image_size(data: bytes):
+    """(mime, width, height, exif orientation or None) of a PNG or JPEG, read from its header."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = struct.unpack(">II", data[16:24])
+        return "image/png", w, h, None
+    if data[:2] != b"\xff\xd8":
+        raise ValueError("not a PNG or JPEG file")
+    i, orient, size = 2, None, None
+    while i + 4 <= len(data) and data[i] == 0xFF:
+        marker, n = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
+        if marker == 0xE1 and data[i + 4:i + 10] == b"Exif\x00\x00":
+            t = data[i + 10:i + 2 + n]
+            e = "<" if t[:2] == b"II" else ">"
+            off = struct.unpack(e + "I", t[4:8])[0]
+            for k in range(struct.unpack(e + "H", t[off:off + 2])[0]):
+                ent = t[off + 2 + 12 * k:off + 14 + 12 * k]
+                if struct.unpack(e + "H", ent[:2])[0] == 0x112:
+                    orient = struct.unpack(e + "H", ent[8:10])[0]
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            h, w = struct.unpack(">HH", data[i + 5:i + 9])
+            size = (w, h)
+        if marker == 0xDA or size:
+            break
+        i += 2 + n
+    if not size:
+        raise ValueError("JPEG without a frame header")
+    return "image/jpeg", size[0], size[1], orient
+
+
+def _resize_pillow(src, crop, out_w, out_h, dst, quality_=85):
+    from PIL import Image  # optional
+    with Image.open(src) as im:
+        x, y, w, h = crop
+        im.crop((x, y, x + w, y + h)).convert("RGB").resize((out_w, out_h), Image.LANCZOS).save(dst, "JPEG", quality=quality_)
+
+
+_PS_RESIZE = r"""
+Add-Type -AssemblyName System.Drawing
+$img = [System.Drawing.Image]::FromFile('{src}')
+$bmp = New-Object System.Drawing.Bitmap {ow}, {oh}
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+$g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+$attr = New-Object System.Drawing.Imaging.ImageAttributes
+$attr.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)
+$g.DrawImage($img, (New-Object System.Drawing.Rectangle 0, 0, {ow}, {oh}), {x}, {y}, {w}, {h}, [System.Drawing.GraphicsUnit]::Pixel, $attr)
+$codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object {{ $_.MimeType -eq 'image/jpeg' }}
+$ep = New-Object System.Drawing.Imaging.EncoderParameters 1
+$ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), ([long]{q})
+$bmp.Save('{dst}', $codec, $ep)
+$g.Dispose(); $bmp.Dispose(); $img.Dispose()
+"""
+
+
+def _resize_windows(src, crop, out_w, out_h, dst, quality_=85):
+    if os.name != "nt":
+        raise RuntimeError("System.Drawing resizer needs Windows")
+    q = lambda p: str(p).replace("'", "''")
+    x, y, w, h = crop
+    script = _PS_RESIZE.format(src=q(src), dst=q(dst), ow=out_w, oh=out_h, x=x, y=y, w=w, h=h, q=quality_)
+    enc = base64.b64encode(script.encode("utf-16-le")).decode()
+    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-EncodedCommand", enc],
+                       capture_output=True, text=True, timeout=180)
+    if r.returncode != 0 or not Path(dst).exists():
+        raise RuntimeError("System.Drawing resize failed: " + (r.stderr or r.stdout).strip()[:300])
+
+
+RESIZERS = [("pillow", _resize_pillow), ("system-drawing", _resize_windows)]
+
+
+def _resize(src, crop, out_w, out_h, cache, key):
+    """JPEG bytes of the cropped, resized image, from the cache or the first resizer that works; None if none does."""
+    dst = cache / f"{key}.jpg"
+    if dst.exists():
+        return dst.read_bytes()
+    cache.mkdir(parents=True, exist_ok=True)
+    for _, fn in RESIZERS:
+        try:
+            tmp = cache / f"{key}.part.jpg"
+            fn(src, crop, out_w, out_h, tmp)
+            tmp.replace(dst)
+            return dst.read_bytes()
+        except Exception:  # noqa: BLE001 - try the next resizer
+            continue
+    return None
+
+
+def _source_path(sources, rel):
+    p = (sources / rel).resolve()
+    if Path(rel).is_absolute() or ".." in Path(rel).parts or sources.resolve() not in p.parents:
+        raise ValueError(f"photo path {rel!r} must stay inside sources/files")
+    return p
+
+
+class PhotoMissing(Exception):
+    """Why a photo figure has no image; the text is shown on the page after PHOTO_MISSING."""
+
+
+def tracked_image(folder, spec):
+    """(mime, bytes, box) of the tracked, ready-made image for this photo entry, or None if there is none that was made
+    from exactly this source file, crop and width. folder: the course's visuals/photos folder."""
+    for e in quality.load_tracked_photos(folder):
+        if not quality.tracked_photo_matches(e, spec):
+            continue
+        path = folder / e["file"]
+        data = path.read_bytes() if path.exists() else b""
+        if hashlib.sha256(data).hexdigest() == e["sha256"]:
+            return image_size(data)[0], data, e["box"]
+    return None
+
+
+def source_image(sources, spec, cache):
+    """(mime, bytes, box) of a photo entry's image made from the course's source files. Raises PhotoMissing."""
+    pdf = spec.get("pdf")
+    try:
+        path = _source_path(sources, pdf["file"] if pdf else spec["file"])
+    except (ValueError, KeyError) as e:
+        raise PhotoMissing(f" (bad source path: {e}).")
+    if not path.exists():
+        raise PhotoMissing(": the source file is not on this computer (it is kept out of the repository).")
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if spec.get("sha256") and spec["sha256"] != digest:
+        raise PhotoMissing(": the file on this computer is not the one the labels were placed on (checksum differs).")
+    crop = spec.get("crop")
+    if pdf:
+        try:
+            data = pdf_figure.extract(path, int(pdf["page"]), int(pdf.get("image", 1)), tuple(crop) if crop else None,
+                                      int(pdf.get("scale", 1)))
+        except Exception as e:  # noqa: BLE001
+            raise PhotoMissing(f": the figure could not be read from the PDF ({e}).")
+        _, w, h, _ = image_size(data)
+        k = int(pdf.get("scale", 1))
+        x0, y0 = (crop[0], crop[1]) if crop else (0, 0)
+        return "image/png", data, [x0, y0, w * k, h * k]
+    try:
+        mime, W, H, orient = image_size(raw)
+    except ValueError as e:
+        raise PhotoMissing(f": {e}.")
+    if orient not in (None, 1):
+        raise PhotoMissing(f": rotated photos (EXIF orientation {orient}) are not supported.")
+    x, y, w, h = crop or (0, 0, W, H)
+    x, y = max(0, x), max(0, y)
+    w, h = min(w, W - x), min(h, H - y)
+    out_w = min(w, int(spec.get("max_width", PHOTO_MAX_WIDTH)))
+    out_h = max(1, round(h * out_w / w))
+    key = hashlib.sha256(f"{digest}|{x},{y},{w},{h}|{out_w}x{out_h}".encode()).hexdigest()[:24]
+    data = _resize(path, (x, y, w, h), out_w, out_h, cache, key) if (out_w < W or (w, h) != (W, H) or len(raw) > PHOTO_ASIS_LIMIT) else None
+    if data:
+        return "image/jpeg", data, [x, y, w, h]
+    if len(raw) <= PHOTO_ASIS_LIMIT:
+        return mime, raw, [0, 0, W, H]             # inlined whole; the drawing crops it with its frame
+    raise PhotoMissing(": it is too large to include without an image resizer on this computer (install Pillow, or build on Windows).")
+
+
+def photo_payload(sources, spec, cache, budget, tracked=None):
+    """What visuals/photo-figures.js needs for one photo figure: the image as a data URI (or a reason it is left out),
+    the region of the source image it covers, and the labels and credit unchanged. budget: [bytes left on the page].
+    tracked: the course's visuals/photos folder, whose ready-made image is preferred to the source file."""
+    out = {k: v for k, v in spec.items() if k not in ("file", "pdf", "sha256", "max_width")}
+    try:
+        mime, data, box = (tracked_image(Path(tracked), spec) if tracked else None) or source_image(sources, spec, cache)
+    except PhotoMissing as e:
+        out["missing"] = PHOTO_MISSING + str(e)
+        return out
+    if len(data) > budget[0]:
+        out["missing"] = f"{PHOTO_MISSING}: left out to keep this page small."
+        return out
+    budget[0] -= len(data)
+    out["src"] = f"data:{mime};base64," + base64.b64encode(data).decode()
+    out["box"] = box
+    return out
+
+
+def photo_data(sources, figures, cache, tracked=None):
+    budget = [PAGE_PHOTO_BUDGET]
+    return {f["id"]: photo_payload(Path(sources), f["photo"], cache, budget, tracked) for f in figures if f.get("photo")}
+
+
+# ---------------------------------------------------------------- lesson numbers
+# Never prose, so ids inside stay: code, link targets, URLs, file paths, and HTML attributes that scripts and links use.
+NOT_PROSE = (r"""```.*?```|`[^`\n]*`|\]\([^)]*\)|\w+://\S+|(?:[\w.-]+/)+[\w.-]*\.\w+"""
+             r"""|\b(?:id|class|href|src|for|name|data-[\w-]+)\s*=\s*(?:"[^"]*"|'[^']*')""")
+# Fields of figures.json entries that hold keys, selectors or citations rather than text for the reader.
+KEY_FIELDS = {"id", "figure", "file", "files", "part", "src", "setup", "mark", "accept", "ignore", "credit"}
+JS_REGEX = re.compile(r"/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\[\n])+/")
+JS_STRING = re.compile(r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'""", re.S)
+JS_WORD = re.compile(r"[\w$]+")
+JS_BEFORE_VALUE = {"return", "typeof", "case", "of", "in", "new", "delete", "void", "throw", "else", "do"}
+
+
+def js_text_spans(src):
+    """(start, end) of the text inside each string and template literal of a script; code and comments are left out."""
+    spans, nest, i, before = [], [], 0, ""            # nest: "`" inside template text, "{" inside braces; before: last token
+    while i < len(src):
+        c = src[i]
+        if nest and nest[-1] == "`":
+            j = i
+            while j < len(src) and src[j] != "`" and not src.startswith("${", j):
+                j += 2 if src[j] == "\\" else 1
+            spans.append((i, j))
+            if src.startswith("`", j):
+                nest.pop()
+                i, before = j + 1, "x"
+            else:
+                nest.append("{")
+                i, before = j + 2, "{"
+        elif src.startswith(("//", "/*"), i):
+            end, skip = ("\n", 0) if src[i + 1] == "/" else ("*/", 2)
+            j = src.find(end, i + 2)
+            i = len(src) if j < 0 else j + skip
+        elif c in "\"'" and (m := JS_STRING.match(src, i)):
+            spans.append((i + 1, m.end() - 1))
+            i, before = m.end(), "x"
+        elif c == "/" and (before in "(,=:[!&|?{};+-*%<>~^" or before in JS_BEFORE_VALUE) and (m := JS_REGEX.match(src, i)):
+            i, before = m.end(), "x"
+        elif m := JS_WORD.match(src, i):
+            i, before = m.end(), m.group() if m.group() in JS_BEFORE_VALUE else "x"
+        else:
+            if c in "`{":
+                nest.append(c)
+            elif c == "}" and nest:
+                nest.pop()
+            i, before = i + 1, before if c.isspace() else c
+    return spans
+
+
+class ReaderNumbers:
+    """Turns lesson ids in text for the reader into numbers that follow the study order: with lessons L01, L02, L04, L03,
+    "L04" reads "Lesson 3" and "L04-O1" reads "Lesson 3, objective 1" (on that lesson's own page, "objective 1").
+    Only a reference standing in prose is changed: a string that is nothing but an id is a key, and ids inside paths, URLs,
+    code, claim ids (L04-C02) and figure-set ids (FIG-L04) are left alone."""
+
+    def __init__(self, course):
+        self.course = course
+        self.ids = [l["id"] for l in course["lessons"]]
+        one = "(?:" + "|".join(re.escape(i) for i in sorted(self.ids, key=len, reverse=True)) + ")"
+        self.ref = re.compile(
+            rf"(?P<keep>{NOT_PROSE})|(?<![\w/#=.&?@-])(?P<word>[Ll]essons?\s+)?(?:(?P<one>{one})-(?P<objs>O\d+"
+            rf"(?:(?:, and | and | or | to |, |[–&-])(?:(?P=one)-)?O\d+)*)|(?P<ids>{one}(?:/{one})*))(?!\w|/\w|\.\w|-[A-Z0-9])", re.S)
+        self.defined = re.compile(rf"^(\s*(?:[-*+]|\d+\.)\s+\*\*)({one})-O(\d+)(?=\.?\*\*)", re.M)
+        self.any = re.compile(one)
+
+    def name(self, lesson_id):
+        return f"Lesson {study.lesson_number(self.course, lesson_id)}"
+
+    def place(self, lesson_id):
+        return f"{self.name(lesson_id)} of {len(self.ids)}"
+
+    def text(self, s, here=None):
+        """here: the id of the lesson whose page shows the text; its own objectives need no lesson number."""
+        if s in self.ids:
+            return s
+
+        def objectives(m):
+            items = re.split(r"(, and | and | or | to |, |[–&-](?=\w))", m["objs"].replace(m["one"] + "-", ""))
+            items = [re.sub(r"^O(?=\d)", "", x) for x in items]
+            if len(items) > 1 and set(items[1::2]) == {", "}:
+                items[-2] = " and "
+            return ("objectives " if len(items) > 1 else "objective ") + "".join(items)
+
+        def swap(m):
+            if m["keep"]:
+                return m[0]
+            if m["ids"]:
+                return "/".join(self.name(i) for i in m["ids"].split("/"))
+            if m["one"] != here:
+                return f"{self.name(m['one'])}, {objectives(m)}"
+            starts = re.search(r"(?:^|\n|[.!?]\s|(?:^|\n)\s*[-*+]\s)\s*$", s[:m.start()].rstrip("*_"))
+            return objectives(m).capitalize() if starts else objectives(m)
+
+        # The list that defines the objectives also gives the short form ("O1") that the rest of the lesson text uses. "O1"
+        # alone is not rewritten: it has no lesson id, and "O2" could as well be oxygen.
+        s = self.defined.sub(lambda m: f"{m[1]}Objective {m[3]} (O{m[3]})" if m[2] == here else m[0], s)
+        return self.ref.sub(swap, s)
+
+    def data(self, value, here=None):
+        """The same for every text inside figures.json data, glossary terms and photo labels."""
+        if isinstance(value, dict):
+            return {k: v if k in KEY_FIELDS else self.data(v, here) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self.data(v, here) for v in value]
+        return self.text(value, here) if isinstance(value, str) else value
+
+    def script(self, src, here=None):
+        """The same for the text a figure script draws: only inside string and template literals."""
+        if not self.any.search(src):
+            return src
+        out, at = [], 0
+        for a, b in js_text_spans(src):
+            out += [src[at:a], self.text(src[a:b], here)]
+            at = b
+        return "".join(out) + src[at:]
+
+
+# ---------------------------------------------------------------- formulas on a lesson page
+# Lesson files write a symbol's label after an underscore (a_TDC, V_s, S̄_p) and space their formulas ("F = m × a"). On the
+# page the label is set as a subscript, and the spaces round an operator do not break, so "1 + 1 ÷ R" stays on one line.
+# Only prose is touched. Left alone: code, links (text and target), raw HTML (tags, comments, script and style blocks),
+# URLs, file paths, headings (section names and anchors come from them) and tutor notes or Explore questions (with their
+# continuation lines), which the page leaves out.
+TYPESET_SKIP = re.compile(
+    r"```.*?```|`[^`\n]*`|<!--.*?-->|<(script|style)\b.*?</\1\s*>|<[^>\n]*>|!?\[[^\]\n]*\]\([^)\n]*\)|!?\[[^\]\n]*\]\[[^\]\n]*\]"
+    r"|\w+://\S+|(?:[\w.-]+/)+[\w.-]*\.\w+|^[ \t]*#[^\n]*"
+    r"|^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?[*_]*(?:tutor note|explore question)[^\n]*(?:\n(?![ \t]*(?:$|[-*+][ \t]|\d+[.)][ \t]|#))[^\n]*)*",
+    re.S | re.M | re.I)
+# One letter (a combining mark such as the bar of S̄ may follow), an underscore, then a label of letters or digits; Heywood's
+# two-part labels such as ρ_a,i keep their comma. Nothing word-like may touch either end: time_minutes and L_04_x stay.
+SUBSCRIPT = re.compile(r"(?<![\w\u0300-\u036f])([^\W\d_][\u0300-\u036f]?)_([^\W_]{1,10}(?:,[^\W_]{1,3})?)(?![\w\u0300-\u036f])")
+# A no-break space goes on both sides of = + − × ÷ · ≈ /. A run joined that way that is longer than FORMULA_RUN characters
+# may still break after its "=" or "≈" signs, as in print, so that a long worked line fits a phone screen.
+NBSP = "\u00a0"
+FORMULA_SPACE = re.compile(r"(?<=\S) ([=+\u2212\u00d7\u00f7\u00b7\u2248/]) (?=\S)")
+FORMULA_RUN = 24
+
+
+def typeset(md, found=None):
+    """md with the labels of symbols in prose as subscripts and no-break spaces round the operators of formulas (see
+    FORMULA_SPACE).
+    found: a list that gets each label as written (for example "a_TDC")."""
+    def prose(t):
+        def sub(m):
+            if found is not None:
+                found.append(m[0])
+            return f"{m[1]}<sub>{m[2]}</sub>"
+        def run(m):
+            return m[0] if len(re.sub("</?sub>", "", m[0])) <= FORMULA_RUN else re.sub(f"{NBSP}([=\u2248]){NBSP}", f"{NBSP}\\1 ", m[0])
+        def spaced(line):   # not in table rows: a cell that cannot wrap makes the table wider than a phone screen
+            return line if line.lstrip().startswith("|") else re.sub(r"[^ \t\n]+", run, FORMULA_SPACE.sub(f"{NBSP}\\1{NBSP}", line))
+        return "\n".join(spaced(line) for line in SUBSCRIPT.sub(sub, t).split("\n"))
+
+    out, at = [], 0
+    for m in TYPESET_SKIP.finditer(md):
+        out += [prose(md[at:m.start()]), m[0]]
+        at = m.end()
+    return "".join(out + [prose(md[at:])])
+
+
+# ---------------------------------------------------------------- what the learner page leaves out
+# The lesson file serves the tutor too. What the page does not show the learner is left out of the page source as well, so
+# that it cannot be read there before the tutor asks: the title and review-status lines, tutor notes and Explore questions
+# (a paragraph or list item whose text starts like TUTOR_ONLY, with all its continuation lines and nested content), and the
+# REMOVED sections. TUTOR_FACING sections (none at present) stay: the page shows them, folded, after the closing session. PAGE_JS still drops
+# the same things, so a block this misses is at least not shown.
+TUTOR_ONLY = re.compile(r"[*_\s]*(?:tutor note|explore question)", re.I)          # as tutorOnly in PAGE_JS, on a block's text
+LIST_ITEM = re.compile(r"[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
+H2 = re.compile(r" {0,3}##(?!#)(?:[ \t]+(.*?))?[ \t#]*$")
+# Lines that end a paragraph without a blank line before them (as in marked): headings, fences, quotes, list items that may
+# interrupt a paragraph, rules and HTML blocks.
+INTERRUPTS = re.compile(r"[ \t]*(?:#{1,6}(?:[ \t]|$)|```|~~~|>|(?:[-*+]|1[.)])(?:[ \t]|$)|(?:[-*_][ \t]*){3,}$"
+                        r"|<(?:!--|/?(?:div|p|pre|table|section|details|script|style|ul|ol|h[1-6])\b))", re.I)
+# Put where a paragraph was, so that the blocks on either side stay apart as they were (two lists stay two lists).
+GAP = "<!-- -->"
+
+
+def _indent(line):
+    s = line.expandtabs(4)
+    return len(s) - len(s.lstrip())
+
+
+def learner_markdown(md):
+    """md without what the learner page hides (see TUTOR_ONLY above). md: lesson Markdown with "\\n" line ends."""
+    md = re.sub(r"\A# .*\n", "", md)
+    md = re.sub(r"^\*\*Curriculum status:\*\*.*\n", "", md, count=1, flags=re.M)
+    lines, kept, fenced, gone = md.split("\n"), [], False, False
+    for line in lines:                                  # the REMOVED sections, each up to the next second-level heading
+        m = None if fenced else H2.match(line)
+        if m:
+            gone = any(_norm(m.group(1) or "").startswith(_norm(p)) for p in REMOVED)
+        fenced ^= line.lstrip().startswith("```")
+        if not gone:
+            kept.append(line)
+    lines, out, fenced, fresh, i = kept, [], False, True, 0     # fresh: the line before ends a block
+    while i < len(lines):
+        line = lines[i]
+        if fenced or line.lstrip().startswith("```"):
+            fenced ^= line.lstrip().startswith("```")
+            out.append(line)
+            fresh, i = not fenced, i + 1
+            continue
+        item = LIST_ITEM.match(line)
+        if line.strip() and (item or fresh) and TUTOR_ONLY.match(line[item.end():] if item else line):
+            j = i + 1
+            if item:                                    # the whole list item: deeper lines, lazy continuations, and blank
+                col = len(line[:item.end()].expandtabs(4))      # lines inside it
+                while j < len(lines):
+                    if not lines[j].strip():
+                        k = j
+                        while k < len(lines) and not lines[k].strip():
+                            k += 1
+                        if k < len(lines) and _indent(lines[k]) >= col:
+                            j = k
+                            continue
+                        break
+                    if _indent(lines[j]) < col and (LIST_ITEM.match(lines[j]) or INTERRUPTS.match(lines[j])):
+                        break
+                    j += 1
+            else:                                       # the paragraph, up to a blank line or a line that ends it
+                while j < len(lines) and lines[j].strip() and not INTERRUPTS.match(lines[j]):
+                    j += 1
+                out.append(line[:len(line) - len(line.lstrip())] + GAP)
+            fresh, i = False, j
+            continue
+        out.append(line)
+        fresh = not line.strip() or bool(re.match(r" {0,3}#{1,6}(?:[ \t]|$)", line))
+        i += 1
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- figures on a page
+def figure_assets(folder, sets):
+    """(figures without their photo source, scripts, styles) of a lesson's figure sets, as its pages inline them."""
+    figures, js, css = [], [], []
+    for s in sets:
+        figures += [{k: v for k, v in f.items() if k != "photo"} for f in s.get("figures", [])]
+        js += [(folder / f).read_text(encoding="utf-8") for f in s["files"] if f.endswith(".js") and (folder / f).read_text(encoding="utf-8") not in js]
+        cssf = folder / "visuals" / "figures.css"
+        if cssf.exists() and not css:
+            css.append(cssf.read_text(encoding="utf-8"))
+    return figures, js, css
+
+
+def figure_status(folder, course, numbers, here, sets):
+    """The line under each figure's title that says whether the lesson's figures are validated."""
+    status = ""
+    for s in sets:
+        ftext = STATE_TEXT[quality.approval_state(folder, course, s["id"])["state"]][0]
+        status = f"Figures for {numbers.name(here)}: {ftext}. Illustrative parts are labelled in the caption."
+    return status
+
+
+# ---------------------------------------------------------------- practice pages
+def practice_file(lesson_id):
+    return f"{lesson_id}-practice.html"
+
+
+def lesson_chunks(md):
+    """The reading chunks for one lesson: CHUNKS, with a chunk of its own for each section whose heading reads
+    "<prefix>, continued..." (see CONTINUED), inserted right after the chunk of the section before it in the lesson, so that
+    the stops follow the page order. The new chunk's prefix is "<prefix>, continued" when the lesson continues that prefix
+    once, and the section's whole heading when it continues it more than once (the page matches the longest prefix, so each
+    continued section then gets its own stop). A lesson without such a heading gets CHUNKS as it is."""
+    heads, fenced = [], False
+    for line in md.replace("\r\n", "\n").split("\n"):
+        fenced ^= line.lstrip().startswith("```")
+        m = None if fenced else re.match(r"^##\s+(.*)$", line)
+        if m:
+            heads.append(re.sub(r"[*_`]", "", m.group(1)).strip())
+    conts = [p + CONTINUED for c in CHUNKS for p in c]
+    cont_of = lambda h: next((c for c in conts if _norm(h).startswith(_norm(c))), None)
+    count = {c: sum(cont_of(h) == c for h in heads) for c in conts}
+    out = [list(c) for c in CHUNKS]
+    last = None                                         # index in out of the chunk holding the last section seen
+    for h in heads:
+        cont = cont_of(h)
+        if cont:
+            key = cont if count[cont] == 1 else h
+            base = next(i for i, c in enumerate(out) if any(_norm(cont).startswith(_norm(p)) for p in c))
+            at = (last if last is not None and last >= base else base) + 1
+            out.insert(at, [key])
+            last = at
+            continue
+        best = max(((len(_norm(p)), i) for i, c in enumerate(out) for p in c if _norm(h).startswith(_norm(p))), default=None)
+        if best:
+            last = best[1]
+    return out
+
+
+def _norm(s):
+    """As norm() in PAGE_JS: how a heading or a piece of lesson text is compared."""
+    return re.sub(r"\s+", " ", re.sub(r"[*_`#]", "", s)).strip().lower()
+
+
+def heading_slug(s):
+    """As slug() in PAGE_JS: the id of a section heading on the lesson page."""
+    return re.sub(r"\s+", "-", re.sub(r"[^a-z0-9\s-]", "", s.lower()).strip())
+
+
+def practice_sections(folder, course, lesson):
+    """[(section heading, [figure, ...])]: the lesson's figures that have a names practice, in the order they stand on the
+    lesson page, each under the heading of the lesson section it sits in. The placing follows PAGE_JS: a figure goes at
+    the start of its section, after the paragraph that holds its "after_text", or at the end. Empty if there is none."""
+    figures = [f for s in quality.load_figure_sets(folder).values() if s["lesson"] == lesson["id"] for f in s.get("figures", [])]
+    if not any(f.get("practice") for f in figures):
+        return []
+    sections, fenced = [], False                       # [heading, text under it]
+    for line in (folder / lesson["lesson_file"]).read_text(encoding="utf-8").replace("\r\n", "\n").split("\n"):
+        fenced ^= line.lstrip().startswith("```")
+        m = None if fenced else re.match(r"^##\s+(.*)$", line)
+        if m:
+            sections.append([re.sub(r"[*_`]", "", m.group(1)).strip(), ""])
+        elif sections:
+            sections[-1][1] += line + "\n"
+    sections = [s for s in sections if not any(_norm(s[0]).startswith(_norm(p)) for p in REMOVED)]
+    placed = []
+    for n, f in enumerate(figures):
+        at = next((i for i, s in enumerate(sections) if _norm(s[0]).startswith(_norm(f.get("after_heading", "")))), None)
+        if at is None:
+            continue                                   # the lesson page does not show it either
+        found = _norm(sections[at][1]).find(_norm(f["after_text"])) if f.get("after_text") else -1
+        where = (0, 0) if f.get("position") == "start" else (1, found) if found >= 0 else (2, 0)
+        placed.append((at, where, n, f))
+    out = []
+    for at, _, _, f in sorted(placed, key=lambda x: x[:3]):
+        if not f.get("practice"):
+            continue
+        if not out or out[-1][0] != sections[at][0]:
+            out.append((sections[at][0], []))
+        out[-1][1].append(f)
+    return out
+
+
+def practice_anchors(figure):
+    """[(anchor on the practice page, the key of the set's start button, text for a link)] for each practice set of a figure.
+    A figure with several sets is on the page once; its link texts add what each set's button says."""
+    sets = figure.get("practice") or []
+    return [(figure["id"] + (f"-{i + 1}" if i else ""), figure["id"] + (f"#{i}" if i else ""),
+             figure["title"] + (f" ({p.get('button') or 'set ' + str(i + 1)})" if len(sets) > 1 else ""))
+            for i, p in enumerate(sets)]
+
+
+PRACTICE_CSS = """
+.lead { max-width: 70ch; margin: 0 0 14px; }
+.jump { max-width: 70ch; margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid var(--brass); background: var(--panel); font-size: 15px; }
+.jump .label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.jump ol { margin: 4px 0 0; padding-left: 26px; display: grid; gap: 2px; }
+.jump li { margin: 0; } .jump a { display: inline-block; padding: 4px 0; }
+article h2 .in-lesson { font-family: var(--body); font-size: 14px; font-weight: 400; }
+.fig-fold.set { scroll-margin-top: 8px; margin: 12px 0; }
+.fig-fold.set > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 28px; }
+.fig-fold.set > summary::before { content: "+"; font-family: var(--mono); color: var(--brass); width: 12px; }
+.fig-fold.set[open] > summary::before { content: "\\2212"; }
+.fig-fold.set .set-n { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fig-fold.set[open]:has(.np-on) .set-title { display: none; }
+@media (max-width: 560px) { .fig-fold.set { padding: 0 6px; } .fig-fold.set > .fig-block { padding: 10px; } }
+"""
+
+# The practice page: every set sits in a box of its own; one box is open at a time, with its practice already started.
+# Starting a set presses the same button as on the lesson page, so the practice itself is names-practice.js unchanged.
+PRACTICE_JS = r"""
+(() => {
+  const data = JSON.parse(document.getElementById("lesson-data").textContent);
+  const root = document.getElementById("practice");
+  const boxes = [...root.querySelectorAll("details[data-set-figure]")];
+  const boxOf = id => boxes.find(b => b.dataset.setFigure === id);
+  // drawn while every box is open, so that each figure can measure itself
+  data.figures.forEach(f => { const box = boxOf(f.id); box.open = true; box.appendChild(figBlock(f, data.figureStatus)); });
+  mountFigures(root, data.figures);
+  const button = key => [...root.querySelectorAll("[data-np-figure]")].find(b => b.dataset.npFigure === key);
+  const only = box => boxes.forEach(b => { if (b !== box) b.open = false; });
+  function start(set, stay) {
+    const box = boxOf(set.figure), b = button(set.start), y = scrollY;
+    only(box);
+    if (b) b.click(); else box.open = true;      // no button: the photo is not on this machine, so the box only says so
+    if (stay) scrollTo(0, y);
+  }
+  boxes.forEach(box => {
+    const first = data.sets.find(s => s.figure === box.dataset.setFigure);
+    box.querySelector("summary").addEventListener("click", e => {
+      if (box.open || !button(first.start)) return;          // closing, or nothing to start: as any folded box
+      e.preventDefault();
+      start(first);
+    });
+    // a set can also lead on to the next one by itself; then too, only its box stays open, and it stays where it is on screen
+    box.addEventListener("toggle", () => {
+      if (!box.open) return;
+      const was = box.getBoundingClientRect().top;
+      only(box);
+      scrollBy(0, box.getBoundingClientRect().top - was);
+    });
+  });
+  const named = () => data.sets.find(s => s.anchor === decodeURIComponent(location.hash.slice(1)));
+  addEventListener("hashchange", () => { const s = named(); if (s) start(s); });
+  document.querySelectorAll(".jump a").forEach(a => a.addEventListener("click", () => { if (a.hash === location.hash && named()) start(named()); }));
+  if (named()) start(named()); else { only(null); if (data.sets.length) start(data.sets[0], true); }
+})();
+"""
+
+
+def practice_page(domain, folder, course, lesson, cache=None, sources=None):
+    """The lesson's names practice sets on a page of their own: the same figures, scripts and practice data as on the lesson
+    page, without the lesson text. Each set is in a box with its own anchor; the page opens one and starts it."""
+    numbers, here = ReaderNumbers(course), lesson["id"]
+    sets = [s for s in quality.load_figure_sets(folder).values() if s["lesson"] == here]
+    sections = [(numbers.text(h, here), [numbers.data({k: v for k, v in f.items() if k != "photo"}, here) for f in figs])
+                for h, figs in practice_sections(folder, course, lesson)]
+    figures = [f for _, figs in sections for f in figs]
+    wanted = {f["id"] for f in figures}
+    _, js, css = figure_assets(folder, sets)
+    photos = photo_data(sources or folder / "sources" / "files", [f for s in sets for f in s.get("figures", []) if f["id"] in wanted],
+                        Path(cache or (study.ROOT / "site" / ".cache")) / "photos", tracked=folder / "visuals" / "photos")
+    photos = numbers.data(photos, here)
+    photo_script = f'<script type="application/json" id="photo-data">{esc_json(photos)}</script>\n' if photos else ""
+    lesson_title, name = numbers.text(lesson["title"], here), numbers.name(here)
+    total = sum(len(f["practice"]) for f in figures)
+    used = {"practice", "practice-sets", "lesson-data", "photo-data"}
+
+    def unique(anchor):
+        while anchor in used:
+            anchor += "-set"
+        used.add(anchor)
+        return anchor
+
+    jump, body, page_sets, n = [], [], [], 0
+    for heading, figs in sections:
+        link = f'{lesson["id"]}.html#{heading_slug(heading)}'
+        body.append(f'<h2 id="{unique("section-" + heading_slug(heading))}">{html.escape(heading)} '
+                    f'<a class="in-lesson" href="{html.escape(link)}">Read this section in the lesson</a></h2>')
+        for f in figs:
+            anchors = [(unique(a), key, label) for a, key, label in practice_anchors(f)]
+            for a, key, label in anchors:
+                n += 1
+                page_sets.append({"anchor": a, "figure": f["id"], "start": key})
+                jump.append(f'<li><a href="#{html.escape(a)}">{html.escape(label)}</a></li>')
+            count = (f"Set {n}" if len(anchors) == 1 else f"Sets {n - len(anchors) + 1} to {n}") + f" of {total}"
+            more = "".join(f'<span id="{html.escape(a)}"></span>' for a, _, _ in anchors[1:])
+            body.append(f'<details class="fig-fold set" id="{html.escape(anchors[0][0])}" data-set-figure="{html.escape(f["id"])}">'
+                        f'<summary>{more}<span class="set-n">{count}</span> <span class="set-title">{html.escape(f["title"])}</span></summary></details>')
+    data = {"figures": figures, "figureStatus": figure_status(folder, course, numbers, here, sets), "sets": page_sets}
+    ids = " and ".join([f"lesson id <code>{html.escape(here)}</code>"] + [f"figure set <code>{html.escape(s['id'])}</code>" for s in sets])
+    return f"""<title>{html.escape(f"{name}: Practice the names")}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>{PAGE_CSS}
+{''.join(css)}{PRACTICE_CSS}</style>
+<div class="page">
+  <div class="crumbs">{html.escape(course["title"])} · {numbers.place(here)}</div>
+  <h1>Practice the names</h1>
+  <p class="lead">The names from <a href="{here}.html">{html.escape(f"{name}: {lesson_title}")}</a>, without the lesson text. Each picture starts with its names hidden. Nothing is saved or scored. <a href="index.html">All lessons</a></p>
+  <nav class="jump" id="practice-sets" aria-label="Practice sets"><div class="label">On this page</div><ol>{''.join(jump)}</ol></nav>
+  <article id="practice">
+{chr(10).join(body)}
+  </article>
+  <footer>
+    <p>The pictures and names are the ones on the lesson page. Nothing you do here is stored; your tutor asks separately.</p>
+    <p>For maintainers: {ids}. Files and records in the repository are named by these ids, not by the lesson number.</p>
+  </footer>
+</div>
+<script type="application/json" id="lesson-data">{esc_json(data)}</script>
+{photo_script}<script>{numbers.script(chr(10).join(js), here)}</script>
+<script>{FIGURE_JS}{PRACTICE_JS}</script>
+"""
+
+
+def lesson_page(domain, folder, course, lesson, cache=None, sources=None):
+    numbers, here = ReaderNumbers(course), lesson["id"]
+    sets = [s for s in quality.load_figure_sets(folder).values() if s["lesson"] == lesson["id"]]
+    lv = quality.approval_state(folder, course, lesson["id"])
+    ltext, lcls = STATE_TEXT[lv["state"]]
+    chips = [f'<span class="chip {lcls}">Lesson {ltext}{" (" + lv["outcome"].replace("_", " ").lower() + ")" if lv.get("outcome") else ""}</span>']
+    depth = quality.lesson_target(course, lesson)
+    if depth:
+        chips.append(f'<span class="chip">Target depth {html.escape(depth)}</span>')
+    if lesson.get("time_minutes"):
+        chips.append(f'<span class="chip">About {lesson["time_minutes"]} min</span>')
+    for s in sets:
+        ftext, fcls = STATE_TEXT[quality.approval_state(folder, course, s["id"])["state"]]
+        chips.append(f'<span class="chip {fcls}">Figures {ftext}</span>')
+    figures, js, css = figure_assets(folder, sets)
+    fig_status = figure_status(folder, course, numbers, here, sets)
+    md = learner_markdown((folder / lesson["lesson_file"]).read_text(encoding="utf-8").replace("\r\n", "\n"))
+    glossary = quality.load_glossary(folder)
+    terms = []
+    if glossary:
+        gv = quality.approval_state(folder, course, quality.GLOSSARY_ID)
+        gtext, gcls = STATE_TEXT[gv["state"]]
+        chips.append(f'<span class="chip {gcls}">Terms {gtext}</span>')
+        terms = [{"term": e["term"], "match": e.get("match", []), "definition": e["definition"],
+                  "also": e.get("also_called", []), "verified": e["status"] == "verified"}
+                 for e in quality.glossary_terms_in(md, glossary)]
+    figures, terms, lesson_title = numbers.data(figures, here), numbers.data(terms, here), numbers.text(lesson["title"], here)
+    data = {"domain": domain, "courseTitle": course["title"], "lessonId": lesson["id"], "lessonName": numbers.name(here), "lessonTitle": lesson_title,
+            "repoUrl": REPO_URL, "lessonPath": f"courses/{domain}/{lesson['lesson_file']}", "bankPath": f"courses/{domain}/{lesson['assessment_file']}",
+            "markdown": typeset(numbers.text(md, here)), "chunks": lesson_chunks(md), "tutorFacing": TUTOR_FACING, "removed": REMOVED, "figures": figures, "figureStatus": fig_status, "terms": terms}
+    photos = photo_data(sources or folder / "sources" / "files", [f for s in sets for f in s.get("figures", [])], Path(cache or (study.ROOT / "site" / ".cache")) / "photos",
+                        tracked=folder / "visuals" / "photos")
+    photos = numbers.data(photos, here)
+    photo_script = f'<script type="application/json" id="photo-data">{esc_json(photos)}</script>\n' if photos else ""
+    title = f"{numbers.name(here)}: {lesson_title}"
+    practice = (f'\n  <p class="practice-link"><a href="{practice_file(here)}">Practice the names from this lesson</a>, on a page of their own.</p>'
+                if practice_sections(folder, course, lesson) else "")
+    ids = " and ".join([f"lesson id <code>{html.escape(here)}</code>"] + [f"figure set <code>{html.escape(s['id'])}</code>" for s in sets])
+    return f"""<title>{html.escape(title)}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>{PAGE_CSS}
+{''.join(css)}</style>
+<div class="page">
+  <div class="crumbs"><a href="index.html">{html.escape(course["title"])}</a> · {numbers.place(here)}</div>
+  <h1>{html.escape(lesson_title)}</h1>
+  <div class="meta">{''.join(chips)}</div>{practice}
+  <div class="layout">
+    <nav class="toc" aria-label="Lesson sections"><details class="toc-box" open><summary class="label">In this lesson</summary><div class="toc-links" id="toc"></div></details></nav>
+    <article id="lesson"></article>
+  </div>
+  <footer>
+    <p>Generated from <code>{html.escape(lesson["lesson_file"])}</code>; the lesson text is shown exactly as validated, except that lessons are called by their number in the study order, the label written after an underscore in a symbol (a_TDC) is set small and low, and short formulas are kept on one line. Engine-specific values and procedures come only from the engine's service manual or the supervising mechanic.</p>
+    <p>No learner progress is stored on this page. The tutor buttons give you a one-line prompt for a tutor that has the course files open, where progress and evidence live; the chat-app button gives a fuller prompt that points a chat app at the course on the web (<a href="{REPO_URL}">{html.escape(REPO_URL.split("://")[-1])}</a>).</p>
+    <p>For maintainers: {ids}. Files and records in the repository are named by these ids, not by the lesson number.</p>
+  </footer>
+</div>
+<div class="dialog" id="tutor" hidden role="dialog" aria-labelledby="tutor-title">
+  <strong class="dlg-title" id="tutor-title">Paste this into your tutor</strong>
+  <p class="dlg-hint"></p>
+  <textarea id="tutor-text" readonly aria-label="Tutor prompt text"></textarea>
+  <div class="row"><button type="button" class="primary" data-a="copy">Copy</button><button type="button" data-a="close">Close</button><span data-a="status" aria-live="polite"></span></div>
+</div>
+<script src="{MARKED}"></script>
+<script type="application/json" id="lesson-data">{esc_json(data)}</script>
+{photo_script}<script>{numbers.script(chr(10).join(js), here)}</script>
+<script>{FIGURE_JS}{PAGE_JS}</script>
+"""
+
+
+INDEX_CSS = """
+.index-page { max-width: 1080px; }
+.intro { max-width: 70ch; }
+.intro .goal { font-size: 18px; line-height: 1.55; margin: 0 0 14px; }
+@media (max-width: 560px) { .intro .goal { font-size: 17px; } }
+.intro .about { margin: 0 0 10px; }
+.intro .repo { font-family: var(--mono); font-size: 13px; }
+.index-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px 44px; align-items: start; }
+.index-grid > .intro { grid-column: 1; grid-row: 1; }
+.index-grid > .start { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 16px; }
+.index-grid > .lessons { grid-column: 1; grid-row: 2; }
+@media (max-width: 900px) { .index-grid { grid-template-columns: 1fr; } .index-grid > * { grid-column: 1 !important; grid-row: auto !important; position: static !important; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.module { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+.module:first-child { margin-top: 0; }
+.index-page h2 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lesson { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; box-shadow: var(--shadow); position: relative; }
+.lesson:has(.lesson-title a:hover) { border-color: var(--brass); }
+.lesson .num { grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; color: var(--brass-ink);
+  font-variant-numeric: tabular-nums; text-align: right; padding-top: 2px; }
+.lesson-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.15; text-wrap: balance; }
+.lesson-title a { color: var(--ink); text-decoration: none; }
+.lesson-title a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.lesson-title a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
+.lesson-title a:focus-visible { outline: none; }
+.lesson:has(.lesson-title a:focus-visible) { outline: 2px solid var(--brass); outline-offset: 2px; }
+.lesson .info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; }
+.lesson .sub { color: var(--muted); font-size: 14px; margin-right: 4px; }
+.lesson .sets { position: relative; z-index: 1; grid-column: 2; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
+.lesson .sets > a { font-weight: 500; }
+.lesson .sets ol { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 4px 0 0; padding-left: 0; list-style-position: inside; color: var(--muted); }
+.lesson .sets li { margin: 0; }
+.start { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--brass); border-radius: 6px; padding: 16px 18px 18px; box-shadow: var(--shadow); }
+.start h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; line-height: 1.5; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps li::before { content: counter(step); font-family: var(--mono); font-size: 12px; font-weight: 500; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--brass); color: var(--brass-ink); display: grid; place-items: center; margin-top: 1px; }
+.steps code, .start code { font-family: var(--mono); font-size: .9em; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+.start .other { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+@media (max-width: 560px) { .lesson { grid-template-columns: 34px minmax(0, 1fr); padding: 14px; gap: 4px 12px; } .lesson .num { font-size: 30px; } .lesson-title { font-size: 21px; } .lesson .sets { grid-column: 1 / -1; } }
+"""
+
+
+def index_page(domain, folder, course, built, practice=()):
+    """The course's front page: what the course is and how to start with a tutor, then a card for each lesson in study
+    order. practice: ids of the lessons that have a practice page; each gets a link to it and to every set on it."""
+    numbers, groups, last_module = ReaderNumbers(course), [], None
+    modules = {m["id"]: m["title"] for m in course.get("modules", [])}
+    for l in course["lessons"]:
+        v = quality.approval_state(folder, course, l["id"])
+        t, c = STATE_TEXT[v["state"]]
+        n = study.lesson_number(course, l["id"])
+        title = html.escape(numbers.text(l["title"]))
+        link = f'<a href="{l["id"]}.html">{title}</a>' if l["id"] in built else title
+        sub = f'<span class="sub">About {l["time_minutes"]} min</span>' if l.get("time_minutes") else ""
+        badges = [f'<span class="chip {c}">{html.escape(t[:1].upper() + t[1:])}</span>',
+                  f'<span class="chip">{html.escape(l["status"].replace("_", " ").capitalize())}</span>']
+        if l["id"] not in built:
+            badges.append('<span class="chip">No page yet</span>')
+        sets = ""
+        if l["id"] in practice:
+            page = practice_file(l["id"])
+            links = [f'<li><a href="{page}#{html.escape(a)}">{html.escape(label)}</a></li>'
+                     for _, figs in practice_sections(folder, course, l) for f in figs for a, _, label in practice_anchors(numbers.data(f))]
+            sets = f'<div class="sets"><a href="{page}">Practice the names</a><ol>{"".join(links)}</ol></div>'
+        module = modules.get(l.get("module_id"))
+        if module and module != last_module:            # lessons of one module stand under its title, in study order
+            groups.append((html.escape(numbers.text(module)), []))
+        elif not groups:
+            groups.append(("", []))
+        last_module = module or last_module
+        groups[-1][1].append(f'<li class="lesson"><span class="num"><span class="sr">Lesson </span>{n}</span>'
+                             f'<h4 class="lesson-title">{link}</h4>'
+                             f'<div class="info">{sub}{"".join(badges)}</div>{sets}</li>')
+    rows = [(f'<h3 class="module">{m}</h3>' if m else "") + f'<ol class="lesson-list" start="{1 + sum(len(g[1]) for g in groups[:i])}">{"".join(items)}</ol>'
+            for i, (m, items) in enumerate(groups)]
+    first = next((l["id"] for l in course["lessons"] if l["id"] in built), None)
+    lesson1 = f'<a href="{first}.html">Lesson 1</a>' if first else "Lesson 1"
+    title, repo = html.escape(course["title"]), html.escape(REPO_URL)
+    ids = ", ".join(f'{numbers.name(l["id"])} is <code>{html.escape(l["id"])}</code>' for l in course["lessons"])
+    return f"""<title>{title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{html.escape(numbers.text(course["goal"]))}">
+{FONTS}
+<style>{PAGE_CSS}{INDEX_CSS}</style>
+<div class="page index-page">
+  <div class="crumbs">A {TOOL_NAME} course</div>
+  <div class="index-grid">
+  <header class="intro">
+    <h1>{title}</h1>
+    <p class="goal">{html.escape(numbers.text(course["goal"]))}</p>
+    <p class="about">{title} is a course built with <a href="{repo}">{TOOL_NAME}</a>, an open tool that pairs you with an AI tutor. You read one part of a lesson here, then the tutor asks you questions about it and keeps track of what you know.</p>
+    <p class="repo"><a href="{repo}">{html.escape(REPO_URL.split("://")[-1])}</a></p>
+  </header>
+    <section class="start" aria-labelledby="start-h">
+      <h2 id="start-h">Getting started</h2>
+      <ol class="steps">
+        <li><span>Sign up for Claude at <a href="https://claude.ai/">claude.ai</a>. Claude Code comes with the paid plans (<a href="https://claude.com/pricing">plans and prices</a>).</span></li>
+        <li><span>Install <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> (its guide shows how to open a terminal if you have never used one), or the <a href="https://claude.com/download">Claude desktop app</a> and use its <a href="https://code.claude.com/docs/en/desktop">Code tab</a>.</span></li>
+        <li><span>Install <a href="https://www.python.org/downloads/">Python</a>. The tutor uses it to keep your records; you never run it yourself.</span></li>
+        <li><span>Get the course: clone <a href="{repo}">the repository</a> with git, or on that page choose Code, then Download ZIP, and unzip it.</span></li>
+        <li><span>Open that folder in Claude Code and type <code>/teach {html.escape(domain)}</code>.</span></li>
+        <li><span>Read part 1 of {lesson1} here, then tell the tutor you have read it.</span></li>
+      </ol>
+      <p class="other">Using another chat app? That works on a best-effort basis: on any lesson page, choose "No access to the files? Copy a prompt for a chat app".</p>
+    </section>
+    <section class="lessons" aria-labelledby="lessons-h">
+      <h2 id="lessons-h">Lessons</h2>
+      {''.join(rows)}
+    </section>
+  </div>
+  <footer><p>Take the lessons in order: each one builds on the ones before it. No learner progress is stored on these pages; the tutor keeps it in the course folder.</p>
+  <p>For maintainers: files and records in the repository are named by lesson id. {ids}.</p></footer>
+</div>
+"""
+
+
+def document(body):
+    """A full HTML document for a web server (nginx); --bare keeps the fragment for hosts that add their own wrapper."""
+    head, _, rest = body.partition("<div class=\"page\">")
+    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n" + head
+            + "</head>\n<body>\n<div class=\"page\">" + rest + "</body>\n</html>\n")
+
+
+def build(domain, out, only=None, bare=False, sources=None, written=None):
+    """Writes the pages into the folder out and returns the paths of the lesson pages. sources: folder holding the course's source files
+    (default courses/<d>/sources/files), for photo figures that have no tracked image in visuals/photos. written: a list
+    that gets the path of every file written (lesson pages, practice pages, index)."""
+    wrap = (lambda b: b) if bare else document
+    folder, course = study.load_course(domain)
+    target = Path(out)
+    cache = study.ROOT / "site" / ".cache"                   # resized photos; kept out of the folder that gets served
+    target.mkdir(parents=True, exist_ok=True)
+    built, practice = [], []
+
+    def write(name, body):
+        (target / name).write_text(wrap(body), encoding="utf-8")
+        if written is not None:
+            written.append(target / name)
+
+    for l in course["lessons"]:
+        if l["status"] not in study.READY or (only and l["id"] != only):
+            continue
+        write(f"{l['id']}.html", lesson_page(domain, folder, course, l, cache, sources))
+        built.append(l["id"])
+        if practice_sections(folder, course, l):
+            write(practice_file(l["id"]), practice_page(domain, folder, course, l, cache, sources))
+            practice.append(l["id"])
+        elif (target / practice_file(l["id"])).exists():
+            (target / practice_file(l["id"])).unlink()          # the lesson had a practice page once; nothing links to it now
+    if not only:
+        write("index.html", index_page(domain, folder, course, built, practice))
+    return [target / f"{b}.html" for b in built]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--domain")
+    ap.add_argument("--lesson")
+    ap.add_argument("--out", help="the folder the pages go in (default: site/<domain>); with several courses and no --domain,"
+                    " each course goes in <out>/<domain>")
+    ap.add_argument("--bare", action="store_true", help="write fragments without <html>/<head>/<body> (for hosts that wrap pages)")
+    ap.add_argument("--sources", help="folder with the course source files (default: courses/<domain>/sources/files), for photo"
+                    " figures with no tracked image in visuals/photos; useful in a git worktree, which has no copy of the untracked files")
+    args = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    chosen = [args.domain] if args.domain else study.domains()
+    for d in chosen:
+        written = []
+        out = study.ROOT / "site" / d if not args.out else Path(args.out) / d if len(chosen) > 1 else Path(args.out)
+        build(d, out, args.lesson, args.bare, args.sources, written)
+        for p in written:
+            print(f"wrote {p}")
+
+
+if __name__ == "__main__":
+    main()

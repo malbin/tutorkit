@@ -1,0 +1,958 @@
+{
+  "lesson_id": "L04",
+  "reviewed": "2026-11-18",
+  "reviewer": "authoring context (generator), 2026-11-18: text layers of TM 9-8000 and DOE-HDBK-1018 read; TM pp. 3-3, 3-14 and DOE ME-01 p. 7 checked on rendered page images; Heywood pp. 14 (scan 0022 L), 195 (scan 0112 R) and 554 (scan 0293 L) checked on page images, other Heywood pages from the OCR text. Not yet checked by an independent validator. Independent validator (llm-fresh-context, claude-opus-5-5, technical focus), round 1, 2026-11-18: re-read TM 9-8000 paras 3-1, 3-2f(2), 3-5f, 3-6 and Fig. 3-3 (page image); DOE ME-01 pp. 6-8 with Fig. 5 (page image) and p. 38; Heywood pp. 12, 14, 195, 360-365 (Figs. 8-28 and 8-30 on page images), 554 (Fig. 10-43 page image) and 728-732; statuses unchanged, validator notes added to C05, C11, C17, C30, C32.",
+  "claims": [
+    {
+      "id": "L04-C01",
+      "text": "A cylinder is either machined (bored) directly into the block casting or formed by a separate sleeve (liner) fitted into the block; either way it confines the gas and guides the piston.",
+      "where": "Core definitions (cylinder liner); Core mechanism 6; Q20(e); Q23",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 6 (Cylinder Sleeve or Bore)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1c-d, p. 3-1; Definition of Terms, 'Cylinder Sleeve'"
+        }
+      ],
+      "note": "DOE: bored into the block casting or a machined steel sleeve pressed into the block. TM uses 'sleeves or liners' interchangeably."
+    },
+    {
+      "id": "L04-C02",
+      "text": "Liners give the pistons a wearing surface of a longer-wearing material than the block; cylinders wear more than any other part of the block, so at overhaul the block can be renewed by replacing the liners; liners are popular in large diesels with expensive blocks; heavy-duty and truck engines often use removable liners replaced when worn. Many liners, especially in large and heavy-duty engines, can be taken out and replaced; some are cast into the block (C34).",
+      "where": "Orientation; Core definitions (cylinder liner); Core mechanism 6; Q23(d) context; glossary cylinder-liner",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d(1)-(2), pp. 3-1 to 3-2"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (scan 0021 L, text layer)"
+        }
+      ],
+      "note": "TM: alloys of steel that wear longer; block renewed by replacing the sleeves; very popular in large diesel engines. Heywood: heavy-duty and truck engines often use removable sleeves that can be replaced when worn. | Validator c1r2 (technical, 2026-11-18): The lesson and glossary now say 'Most liners can be taken out and replaced'. TM para 3-1d lists press fit, flange and cast-in (cast-in popular in aluminum blocks) and Heywood p. 12 says heavy-duty engines often use removable sleeves; neither supports 'most' (validator note). | Generator c2 (2026-11-18): 'Most liners' replaced by 'Many liners, especially in large and heavy-duty engines, can be taken out and replaced; some are cast into the block' (L04-F025, GLOSSARY-F092/F095). Heywood p. 12 re-read on the page image (scan 0021 L): heavy-duty and truck engines often use removable sleeves that can be replaced when worn; iron liners may be inserted at the casting stage. No proportion is claimed. | Validator c2 (technical, delta since 7376d2f, 2026-11-18): Heywood p. 12 re-read on the page image (scan 0021 L): heavy-duty and truck engines often use removable sleeves replaced when worn; iron liners may be inserted at the casting stage. TM para 3-1d (text file, lines ~3163-3194): sleeves very popular in large diesels; casting in is popular in aluminum blocks. 'Many liners, especially in large and heavy-duty engines, can be taken out and replaced; some are cast into the block' is supported; no proportion claimed."
+    },
+    {
+      "id": "L04-C03",
+      "text": "A dry liner is supported along its whole length by the block and does not touch the coolant; because the block supports it, it can be very thin.",
+      "where": "Core definitions (dry liner); Core mechanism 6; guided practice 3; Q23(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, p. 3-2; Fig. 3-3, p. 3-3 (page image); Definition of Terms, 'Dry Sleeve'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 7"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12"
+        }
+      ]
+    },
+    {
+      "id": "L04-C04",
+      "text": "A wet liner touches the coolant directly: the water jacket is open in the block and the liner completes it, so the liner must fit so as to seal in the coolant; it gets no support from the block along its middle (supported at top and bottom), so it is thicker than a dry liner; coolant surrounds a large area of it.",
+      "where": "Core definitions (wet liner); Core mechanism 6; guided practice 3; figure",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, p. 3-2; Fig. 3-3, p. 3-3 (page image: 'supported at top and bottom', 'coolant surrounds large area')"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 7"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12"
+        }
+      ]
+    },
+    {
+      "id": "L04-C05",
+      "text": "A wet liner has seals near its bottom, between the liner and the block, below the water jacket; in the catalogued example (DOE Fig. 5) they sit in seal grooves in the liner.",
+      "where": "Core definitions (liner seals); Core mechanism 1, 6; Q20(c); Q25; figure",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7 (page image: labels 'water jacket' and 'lower seal grooves')"
+        }
+      ],
+      "note": "The source shows the grooves; it does not say what kind of seal ring fits in them. The lesson does not name a seal type (O-ring or other); that comes from the manual (C10). Validator r1: DOE Fig. 5 (page image) confirms lower seal grooves on that liner; it is one example, so the lesson's general wording that the grooves are on the liner is not established for all engines. | Generator c1r2 (2026-11-18): text narrowed (L04-F004): the lesson, glossary and figure now give the liner grooves as the source's example only; where the seals sit on a given engine, how many there are and their fitting defer to the manual (C10)."
+    },
+    {
+      "id": "L04-C06",
+      "text": "A liner can be secured by a flange at the top that is locked in place when the cylinder head is bolted down (the head presses on the flange).",
+      "where": "Core definitions (liner flange); Core mechanism 7",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d(2), p. 3-2; Fig. 3-3 'Flanged sleeve', p. 3-3 (page image)"
+        }
+      ],
+      "note": "TM lists three securing methods: friction (press fit), a top flange locked by the head, and casting in. Its figure shows the flange clamped by the head with no gasket drawn."
+    },
+    {
+      "id": "L04-C07",
+      "text": "However a liner is secured, it must fit tightly so it can pass its heat to the water jacket.",
+      "where": "Core mechanism 6 (dry liner); Q23(c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, p. 3-2"
+        }
+      ]
+    },
+    {
+      "id": "L04-C08",
+      "text": "On a liquid-cooled engine the head gasket seals the cylinder head to the block; rings line the cylinder openings to hold the pressure of the power stroke; holes in the gasket match the coolant and oil passages between block and head.",
+      "where": "Core definitions (head gasket); Core mechanism 1, 7; worked example 2; Q20(d); Q24; Q25(b); misconceptions",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2f(2), p. 3-4; Definition of Terms, 'Gasket'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 9 (cylinder heads provide the top seal for the bore or sleeve)"
+        }
+      ],
+      "note": "TM's description of the gasket material (soft steel sheets around an asbestos layer) is dated and is not used in the lesson."
+    },
+    {
+      "id": "L04-C09",
+      "text": "On a wet-liner engine with flanged liners, the head clamps the liner flange through the head gasket, so the same clamp holds the liner and squeezes the gasket around the cylinder; how far each liner top stands above the block surface therefore decides how the head's clamping force is shared between the liner tops and the rest of the block. Too low: that cylinder's gasket ring is squeezed less, so gas can escape across it and the liner is held less firmly. Too high: that flange and its gasket take more of the clamp, and neighboring liners and passages get less.",
+      "where": "Core mechanism 7; Q24 (criteria); Shop connection",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d(2), p. 3-2 and Fig. 3-3 (flange locked by the head); para 3-2f(2), p. 3-4 (head gasket between head and block)"
+        }
+      ],
+      "note": "Chain: (1) the head presses on the liner flange (C06); (2) the head gasket lies between head and block and seals the cylinder opening (C08); (3) the head bolts give a fixed clamp shared by every surface the head bears on through the gasket; (4) a surface that stands higher takes more of that clamp and a lower one takes less (load sharing between parallel stiff joints). The consequences in Q24 follow from (4) plus leak direction (C31). No catalogued source describes liner height or its failure modes; engine-specific details defer to the manual (C10)."
+    },
+    {
+      "id": "L04-C10",
+      "text": "Whether this engine has liners and of which type; which seals a wet liner uses and where; the liner height range, measuring method and any adjustment; ring gap values, gap positions, ring order and orientation; cylinder measurement limits and honing finish; and the method for checking compression come only from this engine's manual or the supervising mechanic.",
+      "where": "Core mechanism 3, 6, 7, 8; worked examples 1-2; Shop connection; References; Q22(c); Q23(d); Q24(c); Q25(b)",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L04-O2",
+        "L04-O3",
+        "L04-O4"
+      ],
+      "citations": [],
+      "note": "The engine model is not yet confirmed (state/learner.md), so the manual is not available. The lesson gives no values or procedures."
+    },
+    {
+      "id": "L04-C11",
+      "text": "This course uses the name 'liner protrusion' for the height of a flanged liner's top above the block; the lesson says the name is not yet confirmed in the sources and to use the manual's own term.",
+      "where": "Core mechanism 7; glossary entry liner-protrusion",
+      "status": "unverified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [],
+      "note": "No catalogued source uses the term. It is the name the learner will meet in the manual for this kind of measurement (author's knowledge), so the glossary entry is marked needs-source. To be confirmed when the engine manual or NAVEDTRA 14264C is acquired. Validator r1: grep of every catalogued text layer for protrusion, standout and liner height found no use of the term; remains unverified. | Generator c1r2 (2026-11-18): hedged on the page (L04-F005). Status unchanged: the name itself is still not found in a catalogued source."
+    },
+    {
+      "id": "L04-C12",
+      "text": "Piston rings fit into grooves cut in the piston and float freely in them; they are split for installation and expansion and press outward on the cylinder wall; there are two classes: compression rings (upper) that hold the combustion pressure and prevent blowby, and oil control rings (lower) that keep oil out of the combustion chamber. The metal between the grooves is the land.",
+      "where": "Core definitions (ring groove and land, compression ring, oil control ring); Core mechanism 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6b, p. 3-11; Definition of Terms, 'Compression Rings', 'Oil Control Rings', 'Piston Ring', 'Lands'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (scan 0022 L, page image)"
+        }
+      ]
+    },
+    {
+      "id": "L04-C13",
+      "text": "Rings seal the gas in (blowby wastes the gas force, which bypasses the piston instead of pushing it, and contaminates the oil), keep oil from reaching the combustion chamber, and carry heat from the piston to the wall; the crankcase must be vented to remove blowby gas and prevent pressure buildup.",
+      "where": "Orientation; Prerequisites 2 (crankcase vented); Core definitions (crankcase); Core mechanism 4",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6a, pp. 3-10 to 3-11"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (page image); sec. 13.6.3, p. 729"
+        }
+      ]
+    },
+    {
+      "id": "L04-C14",
+      "text": "Diesel pistons usually have 2 to 5 rings; diesels often have more compression rings than gasoline engines because their higher pressures make them more prone to blowby; the oil control ring is normally the lowest ring (some designs have two).",
+      "where": "Core definitions; figure (two compression rings and one oil control ring drawn)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6c, p. 3-11"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, p. 729 (larger diesels may use four rings)"
+        }
+      ],
+      "note": "DOE names the intermediate rings 'wiper' rings and the bottom ring an 'oiler' ring; TM and Heywood use compression rings and oil control (oil) rings. The lesson uses the TM/Heywood terms. | Generator c1r2 (2026-11-18): 'normally the lowest' (TM Definition of Terms 'Oil Ring'; para 3-6c(3) two oil control rings)."
+    },
+    {
+      "id": "L04-C15",
+      "text": "During compression and combustion, cylinder pressure acts on the top and the back of a compression ring; it holds the ring down on the lower side of its groove and, together with ring tension, presses it out against the cylinder wall; the gas pressure behind the ring increases the radial force.",
+      "where": "Core mechanism 2; Q21(a), (c); figure (ring close-up)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (page image); sec. 8.6, p. 362; sec. 13.6.3, p. 730 and Fig. 13-18, p. 731"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6d, p. 3-12; Fig. 3-21, p. 3-14 (page image: firing pressure pushes the ring down)"
+        }
+      ]
+    },
+    {
+      "id": "L04-C16",
+      "text": "The pressure above and behind the top ring is essentially cylinder pressure, with a substantial pressure drop across each ring; the second compression ring mainly reduces the pressure drop across the top ring and holds back blowby that got past it.",
+      "where": "Core mechanism 2; Q21(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, p. 362; sec. 13.6.3, pp. 729-730"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6g, p. 3-13"
+        }
+      ]
+    },
+    {
+      "id": "L04-C17",
+      "text": "Blowby is gas that flows from the combustion chamber past the rings into the crankcase: compressed charge (air in a diesel) as well as burned gas. If the compression rings contact the bore and the bottoms of their grooves well, the only leakage path of consequence is the ring gap; at a given speed and load blowby rises linearly with the smallest compression-ring gap area, extrapolating to nearly zero at zero gap; a rough bore, rings that do not contact the bore all around, or rings that lift off the groove bottom break that relationship.",
+      "where": "Core definitions (blowby); Core mechanism 3; worked example 1; Counterexamples 3; Q22(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, pp. 363-365, Fig. 8-30, p. 364"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, 'Blowby'"
+        }
+      ],
+      "note": "Fig. 8-30 data are for one cylinder of an automobile SI engine; the lesson uses only the proportionality, as a principle. Validator r1: Heywood p. 363 says blowby is controlled by the smallest of the compression-ring gap areas; the Q22(b) criterion applies the proportionality to one oversized ring without that qualifier (validator finding). | Generator c1r2 (2026-11-18): definition widened to the compressed charge (TM Definition of Terms 'Blowby': compressed fuel-air mixture or burned gases; Heywood p. 361: air or mixture forced into the ring crevices during compression); 'smallest' made explicit (L04-F001). | Validator c1r2 (technical, 2026-11-18): Heywood p. 361 ('unburned mixture or air' forced into the crevices during compression), p. 363 and TM Definition of Terms 'Blowby' (compressed mixture or burned gases) re-read: widened definition supported."
+    },
+    {
+      "id": "L04-C18",
+      "text": "The ring gap is needed to fit the ring on the piston and to allow for expansion as the ring heats; the gap must be large enough that the ends do not come together when hot, which would break the ring.",
+      "where": "Prerequisites 3; Core definitions (ring gap); Core mechanism 3; Q22(a), (c); misconceptions",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6f, pp. 3-12 to 3-13; Fig. 3-23, p. 3-15"
+        }
+      ],
+      "note": "The lesson states only the expansion allowance; what happens when the ends meet is left for Q22. Scuffing as an alternative outcome in the Q22 criteria is reasoning from the ring being forced against the wall (TM para 3-6k(2), p. 3-15 links excess local pressure to scuffing)."
+    },
+    {
+      "id": "L04-C19",
+      "text": "A significant share of the blowby at the top ring passes through its gap, so the top and second ring gaps are assembled offset from each other.",
+      "where": "Core mechanism 3; Shop connection",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6g, p. 3-13; Fig. 3-25, p. 3-15"
+        }
+      ],
+      "note": "TM gives an offset angle; the lesson gives none (gap positions defer to the manual, C10)."
+    },
+    {
+      "id": "L04-C20",
+      "text": "Oil control rings scrape the excess oil off the cylinder wall on the downstroke; the oil passes through slots in the ring and groove and drains back to the crankcase; oil control rings have substantially higher ring tension than compression rings.",
+      "where": "Core definitions (oil control ring); Core mechanism 5; Counterexamples 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6i, p. 3-13; Definition of Terms, 'Oil Ring'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14; sec. 13.6.3, p. 730"
+        }
+      ]
+    },
+    {
+      "id": "L04-C21",
+      "text": "On the downstroke the lower edge of a compression ring scrapes off oil that got past the oil control ring; on the upstrokes the ring glides over the oil film.",
+      "where": "Core mechanism 5",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6d, p. 3-12; Fig. 3-21, p. 3-14 (page image)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, p. 730 (bottom-edge contact scrapes oil on the downstroke)"
+        }
+      ]
+    },
+    {
+      "id": "L04-C22",
+      "text": "The tension in all the rings holds them out against the wall and contributes to friction, increased by the gas pressure behind the compression rings; piston assembly friction is dominated by ring friction; the cylinder wall carries an oil film that lets the rings and skirt carry thrust and gas loads.",
+      "where": "Core definitions (ring tension); Core mechanism 2, 5; Counterexamples 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, pp. 729-730"
+        }
+      ]
+    },
+    {
+      "id": "L04-C23",
+      "text": "Gas flowing into the crevices and leaking past the rings reduces cylinder pressure late in compression, during combustion and during expansion; in a well-designed and maintained engine the leakage is small, usually less than one percent of the charge.",
+      "where": "Core mechanism 4, 9; worked example 1 (start point)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L04-O2",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 195, item 4 (scan 0112 R, page image)"
+        }
+      ]
+    },
+    {
+      "id": "L04-C24",
+      "text": "Cylinder walls are finished with a hone, which leaves fine scratches; new rings wear in against them for a period of running until they conform to the wall. Ring and liner surface finish matters to the oil film and to blowby. TM uses 'break-in' for the engine as a whole (engine break-in, the break-in period); ring wear-in takes place during it, and the break-in procedure comes from the manual.",
+      "where": "Core definitions (hone, wear-in, break-in); Shop connection",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6k, p. 3-13"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, p. 365 (rough bore finish); p. 731 footnote (film thickness depends on liner and ring finish)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-5h, p. 3-10 ('engine break-in', 'break-in period')"
+        }
+      ],
+      "note": "The cross-hatch pattern that honing leaves is not described in any catalogued source, so the lesson does not name it. | Generator c2 (2026-11-18): break-in is no longer given as a synonym of ring wear-in (GLOSSARY-F093/F094). That ring wear-in happens during the engine's break-in is reasoning: both name the first period of running of the new parts. TM para 3-5h as cited and paraphrased in the glossary (checked by the cycle-4 glossary validator); the TM file was not present in this generator's checkout, so it was not re-opened in this revision. The procedure defers to the manual (C10). | Validator c2 (technical, delta since 7376d2f, 2026-11-18): TM para 3-5h, p. 3-10 re-opened in the restored TM text: coatings 'aid in engine break-in' and shorten 'the break-in period' (piston coatings). Supports break-in as the engine's first running period; that ring wear-in happens during it is reasoning, as stated. Procedure defers to the manual."
+    },
+    {
+      "id": "L04-C25",
+      "text": "A good cylinder must be round and have a uniform diameter along its whole length.",
+      "where": "Core mechanism 6, 8; Counterexamples 3",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1c, p. 3-1 (Fig. 3-2)"
+        }
+      ],
+      "note": "TM gives a roundness figure; the lesson gives no number (limits come from the manual, C10)."
+    },
+    {
+      "id": "L04-C26",
+      "text": "The angled connecting rod exerts a sideways force on the cylinder wall through the piston skirt (side thrust); the skirt is shaped to provide thrust surfaces; the lands and skirt carry this side load.",
+      "where": "Prerequisites 5; Core definitions (piston skirt, side thrust); Core mechanism 8; On your own 4",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (page image); sec. 13.6.3, p. 729; pp. 731-732, eq. 13.16"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-5f, p. 3-9 (skirt; thrust and non-thrust areas)"
+        }
+      ],
+      "note": "Generator c1r2 (2026-11-18): side thrust is no longer part of L04-O4 (L04-F013); the statement stays in the lesson as context for L03's deferral and an unassessed Explore question."
+    },
+    {
+      "id": "L04-C27",
+      "text": "During the power stroke the piston is pressed against the side of the bore away from the side the crankpin is on; during the compression stroke against the other side, with a smaller force because the gas pressure is lower; so the wall need not wear evenly all the way round.",
+      "where": "Core mechanism 8 (Explore question, tutor-side)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 731-732, eqs. 13.15-13.16 (axial and transverse force balance)"
+        }
+      ],
+      "note": "Chain: the rod is in compression while the gas pushes the piston down; the rod pushes on the pin along its own line, from the crankpin toward the pin. In the power stroke (crankpin on one side of the cylinder axis) that line points up and toward the opposite side, so the rod pushes the piston toward the opposite wall, and the wall pushes back. In the compression stroke the crankpin is on the other side, so the thrust is on the other wall; the force is smaller because the side force scales with the gas force (eq. 13.16, transverse force = axial force x tan(rod angle), ignoring inertia), and the gas pressure during most of compression is lower than in the power stroke. The step from uneven side load to uneven wear is reasoning, stated as 'need not wear evenly'. | Generator c1r2 (2026-11-18): the independent practice task on side thrust was replaced (L04-F009); the chain now answers the unassessed Explore question in mechanism 8."
+    },
+    {
+      "id": "L04-C28",
+      "text": "Compression ignition needs the air hot enough at the end of compression; a cold engine can take enough heat from the compressed air to stop ignition; end-of-compression air temperature in a cold diesel at cranking speeds is far lower than in a warm engine running at normal speeds.",
+      "where": "Prerequisites 4; Core mechanism 9",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 38"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.6.6, Fig. 10-43, p. 554 (scan 0293 L, page image)"
+        }
+      ],
+      "note": "Fig. 10-43 plots end-of-compression temperature against engine speed for a warm DI diesel (0-2500 rev/min) and for cold starting (0-200 rev/min); the cold-starting values are well below the warm running values. The figure does not split the cause between heat loss and leakage."
+    },
+    {
+      "id": "L04-C29",
+      "text": "Worn rings or walls make the leak paths bigger: more blowby (lost power, more crankcase fumes), more oil reaching the combustion chamber (higher oil use), and less air left at the end of compression, so lower pressure and temperature there; at cranking speed each stroke lasts longer, so the same opening lets out a bigger share of the air, which is why a worn diesel shows it first as a hard cold start.",
+      "where": "Core mechanism 9; worked example 2; Q25(a)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 195 (leakage lowers late-compression pressure); pp. 363-365 (blowby and gap area; worn contact adds paths); p. 554 Fig. 10-43"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6a, p. 3-10 (blowby bypasses the piston, contaminates oil; rings keep oil out of the combustion chamber); para 3-6j, p. 3-13 (ring expanders where cylinder wall wear is high)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 38"
+        }
+      ],
+      "note": "Chain: bigger gaps and poorer contact raise the leak rate (C17); leaked gas does not push the piston and goes to the crankcase (C13); poorer scraping and sealing let more oil up (C12, C20); leakage lowers late-compression pressure (C23) and so temperature; time per stroke is inversely proportional to rpm, so at cranking speed a given leak rate removes a larger share per stroke; with cold walls (C28) the margin to ignition is smallest at cranking. 'Higher oil use' and 'shows first as a hard cold start' are qualitative predictions, not sourced observations."
+    },
+    {
+      "id": "L04-C30",
+      "text": "Worked example 1: a rough model in which blowby is proportional to the smallest compression-ring gap area and the share of trapped air lost per millisecond is constant for a given gap; 0.5% per cycle at 1800 rpm (illustrative); every compression ring's gap area (and so the smallest) x3 gives 1.5%; at 150 rpm one revolution takes 0.4 s versus 0.033 s (x12), giving about 18% (worn) and 6% (healthy) per cycle by simple multiplication, about 17% when the 1.5% losses compound; the model overstates because the pressure falls as air leaks, and leaves out other cranking effects (lower gas loading of the rings, colder gas), so it gives a rough size, not a bound.",
+      "where": "Worked example 1; Counterexamples 6",
+      "status": "reasoning",
+      "kind": "illustrative-assumption",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, Fig. 8-30, p. 364 (blowby linear in gap area at given speed and load); p. 195 (usually under one percent)"
+        }
+      ],
+      "note": "Arithmetic: 3 x 0.5 = 1.5%; 60/150 = 0.4 s, 60/1800 = 0.0333 s, ratio 12; 12 x 1.5 = 18%; 12 x 0.5 = 6%. The constant-share assumption corresponds to choked flow through a fixed opening (mass flow proportional to pressure, so the fraction of the trapped mass lost per unit time is roughly independent of pressure at a given temperature); Heywood models ring leakage as flow through effective openings (sec. 8.6), but the constant share is the author's simplification, labelled as such in the lesson. The starting value 0.5% and the 150 rpm cranking speed are illustrative, chosen inside Heywood's 'usually less than one percent' and inside the 0-200 rev/min cold-starting range plotted in Fig. 10-43. Validator r1: arithmetic re-derived and correct. With a constant share per millisecond the loss compounds, 1 - 0.985^12 = 16.6% (worn) and 1 - 0.995^12 = 5.8% (healthy), so the linear 18% and 6% slightly overstate, as the lesson says. Calling the result an upper bound (Counterexamples) is not established: lower gas loading of the rings at cranking pressure and colder gas act in opposite directions (validator finding). | Generator c1r2 (2026-11-18): 'upper bound' replaced by 'rough size, not a prediction' and the compounding figure added (L04-F002): 1 - 0.985^12 = 0.166, 1 - 0.995^12 = 0.058. | Validator c1r2 (technical, 2026-11-18): arithmetic re-derived: 60/150 = 0.4 s, 60/1800 = 0.0333 s, ratio 12; 12 x 1.5 = 18%, 12 x 0.5 = 6%; compounding 1 - 0.985^12 = 0.166 (about 17%, as the page says) and 1 - 0.995^12 = 0.058. 'Rough size, not a prediction' is accurate. Step 1 says 'the gap area is three times' without saying every compression ring; since Q22(b) v2 hinges on the smallest-gap rule, saying 'every ring's gap' would keep the example consistent (validator note). | Generator c2 (2026-11-18): the relation now says 'smallest compression-ring gap area' and step 1 'every compression ring's gap area, and so the smallest' (L04-F023); arithmetic unchanged. | Validator c2 (technical, delta since 7376d2f, 2026-11-18): Arithmetic re-derived: 3 x 0.5 = 1.5%; 60/150 = 0.4 s, 60/1800 = 0.0333 s, ratio 12; 12 x 1.5 = 18%, 12 x 0.5 = 6%; 1 - 0.985^12 = 0.166, 1 - 0.995^12 = 0.058. With every compression-ring gap tripled, a series-orifice model also triples exactly, so the smallest-gap wording is consistent with Heywood p. 363 (blowby increases linearly with the smallest gap area)."
+    },
+    {
+      "id": "L04-C31",
+      "text": "Leaks run from high to low pressure; cylinder gas is at tens of bar by the end of compression and around a hundred bar or more once the fuel burns, the vented crankcase is near atmospheric, and a hot pressurized cooling system is above atmospheric but far below cylinder pressure; so failed gas seals push gas outward into the crankcase, coolant or oil passages, and a failed lower liner seal lets coolant run down into the crankcase.",
+      "where": "Prerequisites 1-2; Core mechanism 1; worked example 2; Counterexamples 4; Q20; Q24; Q25",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (crankcase vented); sec. 8.6, p. 363 (blowby forced through leakage paths by combustion chamber pressure)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 9-10a, p. 9-7 (pressurized cooling system)"
+        }
+      ],
+      "note": "Flow through an opening goes toward lower pressure (physics; no physics text catalogued). Cylinder pressures from L03 (claims L03-C01 and worked examples). Coolant lies above the lower liner seals and the crankcase below them, so a leak there carries coolant down by both pressure difference and gravity. During the intake and exhaust strokes the cylinder is near atmospheric, so the outward-gas rule is limited to the high-pressure part of the cycle (Counterexamples 4). | Generator c1r2 (2026-11-18): pressure wording (L04-F006): L03 uses 90-150 bar for firing pressure and about 37 bar for compression alone (claims L03-C16)."
+    },
+    {
+      "id": "L04-C32",
+      "text": "Worked example 2: two adjacent cylinders both low on compression, others normal and coolant steady; the boundary the two most plainly share is the head gasket strip between them (the head and block between them are shared too), so a gasket failure there explains the pair better than worn rings in both; a gasket leak between cylinders does not by itself add crankcase fumes or oil use.",
+      "where": "Worked example 2",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2f(2), p. 3-4 (gasket rings around each cylinder opening)"
+        }
+      ],
+      "note": "Chain: each cylinder's boundaries are its rings and wall (C12, C17), its valves (L01) and the head gasket (C08); a leak through the gasket between two openings connects the cylinders, so both lose compression; it does not route gas to the crankcase, so blowby and oil use are unaffected. The example is about reasoning from a pattern, not a diagnosis rule; the confirming test defers to the manual (C10). Validator r1: the two cylinders also share the cylinder head and the block deck between them, so the gasket is the most likely, not the only, shared boundary (validator finding). | Generator c1r2 (2026-11-18): wording no longer absolute (L04-F003): a crack in the head or block between the cylinders is named as another shared boundary."
+    },
+    {
+      "id": "L04-C33",
+      "text": "Late in the expansion stroke, when cylinder pressure falls below the pressure beneath the top ring, the ring shifts to seal against the upper surface of its groove (or flutters between the two); gas between the rings flows back into the cylinder and, as blowby, into the crankcase.",
+      "where": "Q21(b) criteria only (withheld from the lesson text)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, p. 362 and Fig. 8-28, p. 363; sec. 13.6.3, p. 730"
+        }
+      ]
+    },
+    {
+      "id": "L04-C34",
+      "text": "Aluminum is too soft to be the wearing surface, so aluminum blocks have steel or iron sleeves pressed or cast into the bores; casting the sleeve into the cylinder wall is popular in aluminum blocks; a cast-in sleeve is surrounded by block metal.",
+      "where": "Q23 (prompt and criteria)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1b(3), p. 3-1; para 3-1d(3), p. 3-2; Fig. 3-3 'Cast-in sleeve', p. 3-3 (page image)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (iron liners inserted at the casting stage in aluminum blocks)"
+        }
+      ],
+      "note": "That a cast-in liner cannot be removed and renewed like a wet liner (Q23(d)) is reasoning from 'block metal is cast around the sleeve'; repair options for such blocks are not covered by the sources and the item's criteria defer them to the manual."
+    },
+    {
+      "id": "L04-C35",
+      "text": "Some engines have an oil cooler or oil temperature regulator in which the oil circulates through a core exposed to the engine coolant, so oil and coolant meet across a wall there.",
+      "where": "Q25(b) criteria (an accepted alternative leak path)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 8-14b, p. 8-8"
+        }
+      ],
+      "note": "Not taught in the lesson; accepted in Q25 only as one possible path, not required."
+    },
+    {
+      "id": "L04-C36",
+      "text": "Common rectangular-section compression rings have their inner and outer edges chamfered (each corner cut away; the sources give no angle) partly to prevent sticking in the groove; the top ring groove is vulnerable to wear (heat and direct exposure to high pressure).",
+      "where": "Counterexamples 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, p. 729"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6h, p. 3-13"
+        }
+      ],
+      "note": "That a stuck ring or a worn groove defeats the pressure loading is reasoning from C15 and C17 (Heywood p. 365: rings that lift off the groove bottom add leakage). | Validator c1r2 (technical, 2026-11-18): Heywood p. 729 (text layer): on rectangular-section compression rings both corners are bevelled so the ring does not stick. The page's 'ring edges are cut at a slight angle' reads as a tapered face rather than a bevelled corner (validator note). | Generator c2 (2026-11-18): lesson wording now describes the bevelled corners of a rectangular ring, not a tapered face (L04-F022). Heywood sec. 13.6.3, p. 729 re-read on the page image (scan 0380): the usual profiles are a rectangular section with both the inner and the outer corner bevelled, so that the ring does not stick in its groove, or a barrel-shaped face. | Validator c2 (technical, delta since 7376d2f, 2026-11-18): Heywood sec. 13.6.3, p. 729 confirmed on the page image (scan 0380 R): a rectangular section with bevelled inner and outer corners, so the ring does not stick in its groove. The lesson's 'cut off at a small angle' says the angle is small; Heywood gives no angle, and a chamfer is a small cut, not necessarily a shallow angle (validator note). | Generator c3 (L04-F047/F057): lesson now says 'bevelled, that is, each corner is cut away' and asserts no angle; Heywood p. 729 gives none."
+    },
+    {
+      "id": "L04-C37",
+      "text": "The cylinder block holds the cylinders, the coolant and oil passages and the crankshaft bearings; the crankcase is the area around the crankshaft, closed at the bottom by the oil pan, which stores the oil; the water jacket surrounds cylinders and head and carries the coolant.",
+      "where": "Core definitions (cylinder block, crankcase, water jacket)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 6 (cylinder block; crankcase and oil pan)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1e-f, p. 3-2; Definition of Terms, 'Cylinder Block', 'Crankcase', 'Water Jacket'"
+        }
+      ]
+    },
+    {
+      "id": "L04-C38",
+      "text": "Metal parts grow when heated, so rings, pistons and liners are slightly larger at running temperature than when measured cold.",
+      "where": "Prerequisites 3; Q22(a)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6f, p. 3-13 (ring gap allows for expansion from heating); para 3-1b(4), p. 3-1 (aluminum expands more than iron when heated)"
+        }
+      ],
+      "note": "Thermal expansion is general physics; no physics text is catalogued, so recorded as reasoning with the practice citations that rely on it."
+    },
+    {
+      "id": "L04-C39",
+      "text": "In a cast-in (or dry) liner, heat must cross from the liner into the block metal before reaching the coolant; where the liner and block are poorly joined, heat crosses badly and that patch of wall runs hotter.",
+      "where": "Q23(c) criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, p. 3-2 (the sleeve must fit tightly to transfer its heat to the water jackets); Fig. 3-3 'Cast-in sleeve', p. 3-3"
+        }
+      ],
+      "note": "Chain: TM ties a tight fit to heat transfer; a poor joint is a poor heat path, so the local wall temperature rises for the same heat input. The consequence for the oil film and wear is a qualitative prediction, not a sourced observation. Added in revision c1r2 (L04-F017)."
+    },
+    {
+      "id": "L04-C40",
+      "text": "Total blowby is set mainly by the smallest compression-ring gap; if one ring's gap is oversized while the other is in range, the in-range ring carries more of the pressure drop and blowby rises at most to what the in-range ring's gap allows: much less than in proportion to the oversized gap when the two gaps were similar, more if the oversized ring had been the smaller gap. A gas leak across the head gasket flows fastest when cylinder pressure is high, so signs of gas getting into the coolant show mainly under load after combustion; but at cranking speed each stroke lasts much longer, so a compression check made while cranking can already show the leak as low compression in that cylinder (and its neighbor when the leak runs between them). A leak driven by coolant pressure or weight can show at any time.",
+      "where": "Q22(b) criteria; Q24(c) criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, p. 363 (blowby controlled by the smallest of the compression-ring gap areas, the greatest flow resistance); sec. 13.6.3, p. 729 (second ring reduces the pressure drop across the top ring)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 9-10a, p. 9-7 (pressurized cooling system)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, Fig. 8-30, p. 364 (blowby proportional to gap area at a given speed and load)"
+        }
+      ],
+      "note": "Chain for Q22(b): the leak path is a series of restrictions; the tightest one (smallest gap) carries most of the pressure drop and limits the flow, so enlarging a different, larger gap shifts pressure to the inter-ring space and the remaining ring without much change in total flow. Chain for Q24(c): leak flow needs a pressure difference (C31); cylinder pressure while cranking is compression only and lower at cranking speed (C28, Fig. 10-43), far below firing pressure (L03). Added in revision c1r2 (L04-F001, L04-F017). | Validator c1r2 (technical, 2026-11-18): Heywood p. 363 (text layer) confirms blowby is controlled by the greatest flow resistance, the smallest compression-ring gap area. Series-restriction check: with equal gaps, opening the top gap without limit raises the flow by about 23% (compressible, choked second gap) to 41% (incompressible), far less than proportional; but if the top ring was the smallest gap, blowby can rise up to what the in-range second gap allows. 'Much less than in proportion' and the note's 'a different, larger gap' cover only the first case; the Q22(b) criterion's 'the rise is limited' is correct for both (validator note). Q24(c) part: leak rate needs pressure, but at cranking speed each cycle lasts longer, so the share lost per cycle can still be large (C30); a compression check at cranking is how worked example 2 finds a gasket leak (validator finding). | Generator c2 (2026-11-18): first sentence widened to both cases (L04-F024): with the series-restriction chain, opening a gap that was not the smallest changes little; opening the one that was the smallest hands control to the other ring, so blowby rises up to what that in-range gap allows. Second sentence: Q24(c) v3 now credits the cranking compression check (L04-F020). Chain: the leak rate needs a pressure difference (C31), so gas forced into the coolant at a high rate needs firing pressure; but the share of air lost per cycle grows with the time per cycle (C30, worked example 1), and worked example 2 finds a gasket leak from compression readings (C32). | Validator c2 (technical, delta since 7376d2f, 2026-11-18): Series-restriction chain re-derived (incompressible): Q proportional to 1/sqrt(1/A1^2 + 1/A2^2). Equal gaps, top gap opened without limit: +41% (bounded by A2). Top gap half the second (A1 = 0.5 A2), opened without limit: Q rises from 0.447 A2 to A2, +124%. 'At most to what the in-range ring's gap allows' holds in both cases. Q24(c) chain (rate needs pressure; share per cycle grows with time per cycle, C30) is sound and hedged ('can'). | Generator c3 (L04-F045/F055): Q24 v4 prompt (c) asks how each predicted leak would show while cranking and how under load, and the criterion says what earns full credit; same chain as above, no new facts. | Generator c4 (L04-F066): Q24 v5 prompt (c) now reads 'For what you predicted in (a): how would it show while the engine is only being cranked over, and how once it runs under load?', naming no leak kind or number; criterion (c) says the gas leak is the expected prediction and any other predicted leak is judged by the same reasoning."
+    },
+    {
+      "id": "L04-C41",
+      "text": "Guided practice 3 and On your own 4 (worked example 2's method): a single low cylinder with no extra crankcase fumes and steady coolant fits a valve that does not seal best; worn rings are less likely but not excluded, since one cylinder's extra blowby is shared with the vent flow of all the cylinders and a ring leak costs more of the air at cranking speed than when running. When all four cylinders read low by about the same amount, with crankcase fumes unchanged and coolant steady, no single boundary is shared by all four, so one failed seal does not explain it and four separate equal faults at once are unlikely; what the cylinders share is the check itself (by worked example 1's rough model, slower cranking gives every cylinder's leaks more time per stroke, so all readings drop together, and a cold engine takes more heat from the air), so first confirm the check was done as the manual says; even wear of all rings and walls is possible but would be expected to raise crankcase fumes, so it fits less well and is not excluded.",
+      "where": "Worked examples and practice 3-4 (tutor notes)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6a, p. 3-10 (blowby goes to the crankcase); para 3-2f(2), p. 3-4 (head gasket boundaries)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (crankcase ventilated to remove blowby); p. 554, Fig. 10-43 (end-of-compression temperature, cold cranking versus warm running)"
+        }
+      ],
+      "note": "Chain for practice 3: each boundary predicts a second observation (rings: crankcase fumes, C13/C17; gasket to coolant: coolant loss, C08/C31; gasket to the neighbor: that cylinder low too, C32; valves: none of these, L01 valve sealing). The observations given rule the others out. Diagnosis practice only; the confirming checks defer to the manual (C10). | Revised c5 (L04-F067, coordinator decision): practice 4 replaced a third time (neighbors repeated worked example 2). Chain for the all-four-low pattern: the seals are separate per cylinder except the head gasket strips, which border only two cylinders each (C08, C32), so no one seal is shared by all four, and equal independent faults in all four are improbable; a shared factor is the compression check, whose result depends on cranking speed and metal temperature (C28, C29, C30: the share of air lost per stroke grows with stroke time, a rough model, and cold metal takes heat from the air), so a slow or cold crank lowers every reading together; the sources do not give how far, so no size is claimed and the method comes from the manual (C10); all rings and walls worn alike (C29) would raise fumes (C13/C17), which are unchanged, so less likely but not excluded. A shared valve-timing cause was left out: no L01 claim says how timing changes the trapped air. No values given. | Earlier history: added in revision c1r2 (L04-F009); validator c1r2/c2 notes on practice 3 (valves best, rings not excluded). DOE Fig. 5 not re-rendered; relied on the approved C05 check."
+    },
+    {
+      "id": "L04-C42",
+      "text": "The liner flange is a lip that sticks out sideways around the top edge of the liner tube, and it rests on a step (ledge) cut into the block's opening for the liner.",
+      "where": "Core definitions (liner flange)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d(2), p. 3-2; Fig. 3-3, p. 3-3"
+        }
+      ],
+      "note": "Layout wording added 2026-11-21 (picture-before-measurement pass). Chain: (1) The liner is a tube that fits inside the block's opening (C01, C04). (2) The flange is a lip at the top that sits on a ledge in the block and is clamped by the head (C06; TM para 3-1d(2), p. 3-2, Fig. 3-3 'Flanged sleeve'). (3) A lip that rests on a ledge and belongs to a tube inside a bore can only project outward from the tube, and the ledge is then a step where the block's opening widens at the top. No new fact beyond C06; this only states the geometry."
+    },
+    {
+      "id": "L04-C43",
+      "text": "Liner protrusion is the small height difference, seen side-on, between the top of a flanged liner and the block's flat top surface beside it; the head will rest on both.",
+      "where": "Core mechanism 7",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d(2), p. 3-2; para 3-2f(2), p. 3-4"
+        }
+      ],
+      "note": "Layout wording added 2026-11-21 (picture-before-measurement pass). Chain: (1) Glossary: protrusion is how far the liner top stands above the block's top surface. (2) The head presses on the liner flange through the gasket and on the block's top surface (C06, C08, C09). (3) So the quantity is the height step between those two flat surfaces, which is simplest to see from the side. No value, procedure or consequence is given; those defer to the manual (C10) and Q24."
+    },
+    {
+      "id": "L04-C44",
+      "text": "In cross-section, a compression ring's outer face reaches the cylinder wall, the groove is slightly taller than the ring, so there is a thin gap above the ring or below it, depending on which side of the groove the ring is pressed against (Heywood p. 361: the ring seals on the top or the bottom face of its groove; Fig. 13-18 and the lesson's Close-up A show it seated on the lower face with the gap above), and the space behind the ring lies between its inner face and the inner wall of the groove.",
+      "where": "Core mechanism 2",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, pp. 360-365; sec. 13.6.3, Fig. 13-18 (pressure on the top and back of the ring)"
+        }
+      ],
+      "note": "Layout wording added 2026-11-21 (picture-before-measurement pass). Chain: (1) Rings float freely in their grooves (C12). (2) Cylinder gas reaches the top and the back of the ring (C15), so there must be room above and behind it. (3) The ring presses outward on the cylinder wall (C12), so its outer face is at the wall. (4) Hence the three spaces named. No dimensions are given (they come from the manual, C10)."
+    },
+    {
+      "id": "L04-C45",
+      "text": "Seen from above, a ring is a circle with one cut in it (the gap); the gaps of the top and second rings being offset (not lined up) means the two cuts sit at different places round the piston, not one directly above the other.",
+      "where": "Core mechanism 3",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6g, p. 3-13; Fig. 3-25, p. 3-15"
+        }
+      ],
+      "note": "Layout wording added 2026-11-21 (picture-before-measurement pass). Chain: (1) The ring gap is the split in the ring (glossary; TM para 3-6, p. 3-11). (2) The top and second ring gaps are assembled offset from each other (C19; TM para 3-6g, p. 3-13, Fig. 3-25, p. 3-15). (3) The rings are stacked one above the other round the same piston, so 'offset' can only mean different positions round the circle, and 'lined up' the same position. No angle is given (C10)."
+    },
+    {
+      "id": "L04-C46",
+      "text": "The liner seals are rings that run right round the outside of a wet liner, held between the liner and the block below the water jacket (in the DOE example, in grooves in the liner).",
+      "where": "Core definitions (liner seals)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7"
+        }
+      ],
+      "note": "Layout wording added 2026-11-21 (picture-before-measurement pass). Chain: (1) Seals sit near the bottom of a wet liner, between liner and block, below the water jacket, in grooves in the liner in the DOE example (C05; DOE ME-01 Fig. 5, p. 7). (2) A seal that stops coolant passing between a round liner and its bore must close the whole circle, so it runs right round the liner. Seal type and number defer to the manual (C10)."
+    },
+    {
+      "id": "L04-C47",
+      "text": "Looking along the crankshaft, the piston is pushed against the wall on one side or the other, in the plane in which the connecting rod leans (at right angles to the piston pin).",
+      "where": "Core mechanism 8",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 731-732 (side thrust from the rod angle)"
+        }
+      ],
+      "note": "Layout wording added 2026-11-21 (picture-before-measurement pass). Chain: (1) The rod leans in the plane at right angles to the piston pin (the crank moves the rod end round in the plane perpendicular to the crankshaft; L02/L03). (2) So its sideways push on the piston acts in that plane, toward one of the two opposite walls (C26). (3) Looking along the crankshaft puts that plane in view. Which wall, and when, is withheld (C27, Explore question)."
+    }
+  ]
+}

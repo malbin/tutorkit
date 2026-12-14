@@ -1,0 +1,17 @@
+{
+  "_doc": "Illustrative D1 (Foundations) variant of L03, kept as data so tests can show that the depth profiles change requirements, not length: it validates against the D1 profile and fails the D2 profile. Not a teachable lesson; never referenced by curriculum.json.",
+  "lesson": {
+    "id": "L03", "target_depth": "D1",
+    "objectives": [
+      {"id": "L03-O1", "version": 1, "depth": "D1", "text": "Explain why a bigger piston feels a bigger force at the same cylinder pressure", "concept_ids": ["pressure-force"], "taught_in": ["Core mechanism"]},
+      {"id": "L03-O2", "version": 1, "depth": "D1", "text": "Explain why the rod must push and pull to stop and reverse the piston, and that this force grows as the engine speeds up", "concept_ids": ["piston-kinematics"], "taught_in": ["Core mechanism"]},
+      {"id": "L03-O4", "version": 1, "depth": "D1", "text": "Describe why a long-stroke engine usually has a lower rpm limit than a short-stroke one", "concept_ids": ["bore-stroke-tradeoffs"], "taught_in": ["Core mechanism"]}
+    ]
+  },
+  "items": [
+    {"id": "V1", "type": "unit", "version": 1, "depth": "D0", "demands": ["identify"], "objective_ids": ["L03-O1"], "concept_ids": ["pressure-force"], "prompt": "Which part does the gas push on directly?", "answer_criteria": ["The piston crown"]},
+    {"id": "V2", "type": "mechanism", "version": 1, "depth": "D1", "demands": ["explain"], "objective_ids": ["L03-O1"], "concept_ids": ["pressure-force"], "prompt": "Two pistons see the same pressure; one is wider. Which carries more force, and why?", "answer_criteria": ["The wider one: pressure acts on every bit of its larger area"]},
+    {"id": "V3", "type": "mechanism", "version": 1, "depth": "D1", "demands": ["explain", "predict"], "objective_ids": ["L03-O2"], "concept_ids": ["piston-kinematics"], "prompt": "Why does the connecting rod feel more force when the engine revs higher, even with no fuel burning?", "answer_criteria": ["The piston must be stopped and reversed more often and more quickly; that needs more force"]},
+    {"id": "V4", "type": "mechanism", "version": 1, "depth": "D1", "demands": ["explain"], "objective_ids": ["L03-O4"], "concept_ids": ["bore-stroke-tradeoffs"], "prompt": "Why can't a long-stroke engine usually rev as high as a short-stroke one?", "answer_criteria": ["At the same rpm the piston travels farther and faster each stroke, so speed and loads limit rpm sooner"]}
+  ]
+}

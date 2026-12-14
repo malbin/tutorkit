@@ -1,0 +1,574 @@
+{
+  "schema": 1,
+  "artifact": "FIG-L05",
+  "kind": "lesson",
+  "cycles": [
+    {
+      "started": "2026-12-13T18:29:35+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-13T18:29:35+00:00",
+          "content_hash": "c9c2cd381200c9fb1da409667f509213918bcc22f621e0b6ccce43bb868d24d5",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Gate A examined in depth; B-D light pass. Read l05-figures.js in full, the FIG-L05 registry entry, the claims ledger and the figure-kit sliderCrank; looked at the built page (R/site/engine-mechanics/L05.html) in headless Edge: driven by script through every control I could reach and screenshotted (dark theme, 1000 px). Six-crankshaft: 13 crank angles (0, 30, 60, 90, 120, 180, 240, 300, 360, 420, 480, 600, 720): pair at TDC (1-6 at 0/360/720, 2-5 at 120/480, 3-4 at 240/600), equal piston heights within each pair (throw pairs 1-6, 2-5, 3-4), end-view hands match TM Fig. 3-35 (1-6 up, 2-5 lower left, 3-4 lower right) and clockwise turning is consistent with order 1-5-3-6-2-4. Power ring: 1/4/6/8 cylinders give 720/575 gap, 180/35 gap, 120/25 overlap, 90/55 overlap and 0-1/0-1/1-2/1-2 pushing; strip chart runs checked. Stroke chart: initial rows 1, 5, 6 and, after uncovering, all six rows at 14 pointer positions (0 to 720) agree with my own arithmetic (own angle = x - 120k for firing place k of 1-5-3-6-2-4); push strips start at each power stroke and wrap. Photo figures: label dots compared with TM page images decoded from the PDF (Figs. 2-24, 2-26, 3-35); names-practice dots and 'where' texts checked against Fig. 3-35; crop [0,0,2112,900] keeps only the in-line four and six. Not done: phone-width and keyboard checks (light pass), light-theme screenshots.",
+                "scope": "full"
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 1, teaching focus. Gates B, C and D examined in depth on the built page R/site/engine-mechanics/L05.html, served locally and used in a browser at 1280 px and at 375 px (viewport emulation), in light and dark color schemes: every figure opened, every control used (six-crankshaft slider over 0-720 with its live text checked at 60/120/240/360/480/600/720 and Show pairs; ring buttons 1/4/6/8; stroke chart uncover buttons and the pointer that appears after), keyboard tried on the parts lists (arrow keys, visible focus, description shown) and the uncover buttons (focus moves to the revealed row), screen-reader names and live regions read from the DOM. The names practice was played to its end twice: on the lesson page at 1280 px light with the names hidden (including one deliberate miss, which marks the part and explains it), and on L05-practice.html at 375 px dark with 'Show me the names first'. Every tap was judged correctly and the set finished; during practice the drawing's labelled parts are hidden from screen readers. Stroke chart rows checked against the firing order 1-5-3-6-2-4 (3: intake, 240 before; 2: exhaust, 240 after; 4: power, 120 after, still pushing); six-crank pairs and TDC/BDC readouts checked. No page-level sideways scroll at 375 px. Assessment safety: no figure shows a 130 or 150 degree push, a three- or twelve-cylinder case, the order 1-4-2-6-3-5 or a dead cylinder; the stroke chart works the lesson's own guided example only after the learner uncovers each row, as intended. Gate A: only what I noticed; geometry not re-derived from the code beyond the readouts. Figure plan plans/L05-figures.md followed except where noted."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "tm-9-8000: Fig. 2-24 p. 2-18 (PDF p. 49 image 1), Fig. 2-26 p. 2-19 (PDF p. 50), Fig. 3-35 p. 3-21 (PDF p. 96), page images decoded; paras 2-15 a-c pp. 2-17 to 2-19; 2-19 a-c pp. 2-25 to 2-27; 3-9 c p. 3-18",
+            "heywood-1e: p. 20 page image scan 0025 (V banks 90 deg or more acute); sec. 2.2 p. 43 OCR (rod/crank ratio, for the drawn 3.5)",
+            "tm-9-8000: TM_9-8000_CHG-1.txt para 2-19 c, p. 2-27 (horizontally opposed engine)",
+            "repository: visuals/figures.json (FIG-L05), visuals/l05-figures.js header and layout code, visuals/photo-figures.js (dark-mode filter), visuals/names-practice.js (wording), plans/L05-figures.md, lessons/L05.md, assessments/L05.json; built pages L05.html and L05-practice.html; L02.html for comparison of drawing size at phone width"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All computed geometry and readouts are correct: the six-crankshaft pairs and end view, the power ring's gaps and overlaps for 1, 4, 6 and 8 cylinders, and every stroke-chart reading I tried match my own arithmetic for firing order 1-5-3-6-2-4 and throw pairs 1-6, 2-5, 3-4. Photo label dots and the names-practice answers sit on the parts named. Minor: the horizontally opposed panel draws both rods on one crankpin, which is a throw arrangement, while its note says none is shown. Also, the 'black arc' and 'dark block' wording is wrong when the drawings are inverted in dark theme. Two ledger notes misdescribe the figure. | The four drawn figures are clear without the text, their controls do something a learner can describe (turn the crankshaft and see which pistons rise together; choose a cylinder count and see gaps or overlap; uncover each cylinder's row after answering), they are keyboard-usable and give screen readers live text, and none gives away a bank answer. The names practice plays correctly to its end in both modes. Minor faults: the three manual drawings shrink to about 175-223 px wide at phone width, where their printed numbers cannot be read; in dark mode those drawings are inverted while their labels still say 'dark block' and 'black arc'; the stroke chart's covered-row text overflows its box at phone width and its 0 degrees is a different moment from the lesson's other figure.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "visuals/l05-figures.js:111 and :140 (cylinder-layouts, opposed panel); claims FIG-L05-C09 note",
+              "description": "The horizontally opposed panel joins both connecting rods to the same crankpin, so it depicts a definite throw arrangement (one shared crankpin per opposed pair). Its note says 'nothing is shown of how the throws of a whole engine are arranged', and the lesson (L05.md:57) says the sources say no more than TM's 'common crankshaft journal'. The ledger note misquotes TM as 'common crankpin' for this layout; TM uses 'crankpin' only for the V-type.",
+              "evidence": "TM para 2-19 c, p. 2-27: 'opposing cylinders sharing a common crankshaft journal'; para 2-19 b uses 'common crankpin' for the V. Code: rods drawn from each piston pin to the one `pin` point.",
+              "correction": "Either draw the opposed pair without committing to a shared crankpin, or say on the panel 'drawn with the pair on one crankpin, one reading of TM 9-8000's \"common crankshaft journal\"; our sources do not show how real opposed engines' throws are laid out'. Fix the FIG-L05-C09 note to quote TM's actual words.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F001",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json:1118 (power-strokes-tm label 'The black arc ...'), :1041 and :1077 ('Drawn ... as the dark block'), :1056-1059 (names-practice 'where' texts)",
+              "description": "In dark theme photo-figures.js inverts the manual's drawings (photo-figures.js:45-46), so the arc described as 'black' and the crankpins described as 'the dark block' show white. A learner in dark mode is told to look for the wrong shade, including in the names-practice hints.",
+              "evidence": "Headless Edge screenshots of the built page (dark theme): Fig. 2-26's power arcs and Fig. 3-35's crankpin blocks are white.",
+              "correction": "Describe them by shape or by 'shaded' (e.g. 'the thick shaded arc marked POWER 145 deg', 'the shaded block on each throw'), or stop inverting these drawings.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F002",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L05.json FIG-L05-C04 note (line 98)",
+              "description": "The ledger says the Power overlap dot is on the six's 25-degree overlap arrow; the figure puts it (source px 1463, 962) on the eight-cylinder ring's 55-degree overlap arrow. The label text (25 for six, 55 for eight) is correct either way.",
+              "evidence": "Fig. 2-26 page image: the eight-cylinder '55 deg OVERLAP' arrow lies at about x 1460-1500, y 950-990; the six's at about x 600-680, y 960-1010. Screenshot confirms the dot on the eight's arrow.",
+              "correction": "Correct the ledger note (or move the dot to the six's arrow if that was intended).",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F003",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:347 (six-crankshaft end view labels)",
+              "description": "At some crank angles a hand's label overlaps its own end dot (e.g. at 150 deg the '3 and 4' label at 9 o'clock runs into the dot).",
+              "evidence": "Screenshot at crank angle 150 deg with Show pairs on.",
+              "correction": "Increase the label radius (LR) or anchor the label away from the dot for left- and right-pointing hands.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F004",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:543 (stroke-chart axis headers)",
+              "description": "The axis headers ('0 deg TDC on the exhaust stroke', '360 deg TDC on the compression stroke') describe cylinder 1 only, but sit above all six bars, where other rows have different events at those angles. The hint line says the bars are drawn from cylinder 1's point of view, so it is not wrong, just easy to misread.",
+              "evidence": "At x = 0 the axis says 'TDC on the exhaust stroke' while cylinder 6's row reads 'TDC on the compression stroke'.",
+              "correction": "Prefix the headers with 'Cylinder 1:' or put them in cylinder 1's row only.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F005",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json FIG-L05 crank-angle-tm, crank-throws-tm, power-strokes-tm (layout from visuals/photo-figures.js)",
+              "description": "At 375 px the three TM 9-8000 drawings are drawn about 182x96, 223x95 and 175x167 CSS px, because the labels take the right-hand side. The manual's printed text (the degree marks on Fig. 2-24, the cylinder numbers and end-view numbers on Fig. 3-35, the firing orders and overlap values on Fig. 2-26) is a few pixels high and cannot be read, and the label text is about 5 px. The lesson points the learner at exactly those printed numbers. The plan asked for a phone-width check on Fig. 3-35 and cropping did not make it readable. The lesson's own drawn figures carry the same ideas and do work on a phone, and the drawings are folded, so this is not blocking. (The same layout gives similar sizes on the approved L02 page, so the root is in the shared layout.)",
+              "evidence": "Measured in the browser at 375 px: image widths 182, 223 and 175 px; label font about 5.4 px.",
+              "correction": "At narrow widths, put the labels under the drawing (full-width image) or add a tap-to-enlarge view for drawings; for Fig. 2-26 consider cropping to the six- and eight-cylinder rings only.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F006",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json lines 1041, 1056-1059, 1077, 1118 (crank-throws-tm practice line, where texts and label; power-strokes-tm label)",
+              "description": "In dark mode photo-figures.js inverts the manual drawings, so the crankpins that the text calls 'the dark block on each throw' show as light blocks, and the power arc called 'The black arc marked POWER 145°' shows light. A dark-mode learner is told to look for something dark that is drawn light. (Screen-reader where-texts are not affected by color, but the visible line is.)",
+              "evidence": "photo-figures.js:45 'filter: invert(0.9) hue-rotate(180deg)' under prefers-color-scheme: dark; seen at 375 and 1280 px dark.",
+              "correction": "Describe the parts by shape and place instead of color ('the short block across the end of each throw', 'the thick arc marked POWER 145°'), or stop inverting drawings that the text describes by color.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F007",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l05-figures.js stroke-chart (built figure 'Which stroke is each cylinder on?')",
+              "description": "At 375 px the text in each covered row ('Covered: work out which stroke cylinder 3 is on, then uncover.') wraps to two lines and its second line spills below the bottom edge of the box; the vertical 'now' line also runs through the row headings and status lines ('first in the firing order', 'Compression stroke, 120° before ...') and the header label, crossing words.",
+              "evidence": "Seen at 375 px, light and dark, before uncovering.",
+              "correction": "Let the covered box grow with its text (or shorten it to 'Work it out, then uncover.' on narrow screens), and draw the 'now' line only across the bars, behind or between the text lines.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F008",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js stroke-chart axis; six-crankshaft slider",
+              "description": "The stroke chart puts 0° at cylinder 1's TDC on the exhaust stroke, so 'now' (cylinder 1 at TDC on the compression stroke) sits at 360°, while the six-crankshaft figure starts at 0° with 1 and 6 at TDC, and the lesson's rules count each cylinder from its own TDC on the compression stroke. The chart is still correct and readable (a cylinder 240° before its TDC on the compression stroke has that TDC 240° to the right of 'now'), but a learner uneasy with numbers meets a different zero in each figure.",
+              "evidence": "Chart header: '0° TDC on the exhaust stroke ... 360° TDC on the compression stroke'; pointer 'now' at 360°.",
+              "correction": "Label the axis from 'now' (for example 360° before now to 360° after now, with 'now' at the center and the words 'before' and 'after'), or say in the chart's lead line that 'now' is 360° on this scale and why.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F009",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-throws-tm practice (where.throw, line 1057); names practice number buttons",
+              "description": "During Find the practice puts numbered circles 1 to 6 beside a drawing whose printed cylinder numbers are also 1 to 6 and 1-4, 2-3, 1-6, 2-5, 3-4; 'Tap its number' can be read as a cylinder number. Separately, the where-text for Crank throw, 'the upright bar just left of that dark block', points to a block that has not yet been described when it is read on its own (the meeting list shows it first).",
+              "evidence": "Practice at 1280 px: callouts 1-6 at the right edge; where.throw 'just left of that dark block'.",
+              "correction": "Use letters (A to F) for the practice callouts on drawings that print numbers, and make where.throw stand alone: 'the upright bar just left of the dark block at the top right of the six-cylinder drawing, next to the big disc'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F010",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js:114 (wording chosen when the figure contains an image)",
+              "description": "On the manual's line drawing the practice says 'Tap its dot on the photo' and 'find it on the photo'. It is a drawing; the figure's own credit says 'Drawing'.",
+              "evidence": "names-practice.js:114 pic = photo() ? 'photo' : 'drawing', and photo() is true for any embedded image.",
+              "correction": "Treat embedded images with kind 'drawing' (pf-drawing) as drawings in the practice wording.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F011",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:27 (PAIR colors)",
+              "description": "Show pairs colors the pairs with the course's intake blue and exhaust orange (plus green). Because the lesson's key point is that one of a pair is on its compression stroke and the other on its exhaust stroke, a learner may read the colors as stroke colors.",
+              "evidence": "PAIR = ['var(--intake)', 'var(--exhaust)', 'var(--ok)'].",
+              "correction": "Use three colors not used for strokes elsewhere in the course, or add 'colors mark pairs only' to the Show pairs legend.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F012",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:111 and :140 (cylinder-layouts, horizontally opposed drawing)",
+              "description": "For the technical reviewer: the horizontally opposed drawing joins both opposed rods to one crankpin, while its own note says nothing is shown of how the throws are arranged. This follows TM 9-8000's 'sharing a common crankshaft journal', but many horizontally opposed engines give each opposed cylinder its own crankpin. Flagged, not checked further.",
+              "evidence": "l05-figures.js:140 draws every cylinder's rod to the same pin; TM 9-8000 para 2-19 c, p. 2-27.",
+              "correction": "Technical reviewer to decide; if unsupported, draw the opposed pair without committing to one crankpin (for example the rods ending at the crankshaft outline) or say in the caption that the shared pin follows TM 9-8000's wording.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F013",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-13T19:00:56+00:00",
+          "content_hash": "7055f3d130a1fced8fd920c0589a0567a64a526d2b60c62a9ada156ecc406a20",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 2, technical focus. Gate A in depth: stroke chart re-derived from the code (own = x - 120k mod 720; scale label = x - 360 from now) and checked against screenshots of the built page at slider 20, 360 and 450 (desktop) and at 375 px; six-crankshaft end view checked at 90, 150 and 210 degrees with pairs on; opposed panel compared with TM para 2-19 c wording; Fig. 3-35 practice points overlaid on the extracted page image (PDF p. 96) to check every reworded where-text; Fig. 2-26 label dots checked on its page image (PDF p. 50). Gates B-D light pass. Names practice not replayed by hand (accept sets unchanged, only hint texts changed)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 2, teaching focus. Gates B and D examined in depth, C checked against the lesson's tutor notes, Gate A only for what I noticed. Rendered the built page in headless Edge (375 px iframe and 1280 px window, light and dark): stroke chart covered and fully uncovered with the pointer moved, cylinder layouts, six-crankshaft with Show pairs, the three manual drawings. Played the crank-throws names practice to its end at 375 px with a scripted run (one wrong tap, every Find and Name step, the alias round) and logged every prompt, note, number-button label and screen-reader 'Marked' text. Did not re-open source page images."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "tm-9-8000: Fig. 2-26, p. 2-19 (page image); Fig. 3-35, p. 3-21 (page image, crop 0,0,2112,900); para 2-15 a-b, pp. 2-17 to 2-18; para 2-19 b-c, pp. 2-26 to 2-27; para 3-9 c, p. 3-18",
+            "repository: visuals/l05-figures.js, visuals/figures.json (FIG-L05), claims/FIG-L05.json, built page site/engine-mechanics/L05.html rendered in headless Edge",
+            "repository: visuals/l05-figures.js, visuals/names-practice.js, visuals/figures.json (FIG-L05), claims/FIG-L05.json diff 45b3cc9..0882158",
+            "built page: R/site/engine-mechanics/L05.html rendered in headless Edge",
+            "tm-9-8000: Figs. 2-26 and 3-35 as reproduced on the built page (not re-checked against the page images)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The changed figures are correct. The stroke chart's before/after-now scale agrees with my arithmetic at every position checked (for example at 90 degrees after now: 1 power 90 after, 5 compression 30 before, 3 compression 150 before, 6 intake 270 before, 2 exhaust 330 after, 4 exhaust 210 after), and the pointer label and bar marks sit at the right place. The opposed panel no longer commits to a shared crankpin and quotes TM's words; the end-view labels clear their dots; the reworded where-texts match the drawing. Remaining open items are the unchanged teaching notes (phone size of the manual drawings, numbered tags, 'photo' wording, pair colors). | The fixes work as rendered: the stroke chart now counts from 'now' in the middle with a pointer mark inside each bar and covered rows that grow with their text at 375 px; the opposed panel no longer commits to a shared crankpin; drawings are described by shape, which reads correctly in dark theme. The names practice plays to its end, and its reworded where-texts ('the manual's printed 1') are unambiguous for screen-reader users; the visible numbered callouts beside the manual's printed numbers, the 'photo' wording and the stroke-coloured pair colours are unchanged notes. The manual's drawings are still too small to read at phone width (unchanged, minor). No figure states or rehearses a bank answer; nothing stops publication.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "visuals/l05-figures.js:111 and :140 (cylinder-layouts, opposed panel); claims FIG-L05-C09 note",
+              "description": "The horizontally opposed panel joins both connecting rods to the same crankpin, so it depicts a definite throw arrangement (one shared crankpin per opposed pair). Its note says 'nothing is shown of how the throws of a whole engine are arranged', and the lesson (L05.md:57) says the sources say no more than TM's 'common crankshaft journal'. The ledger note misquotes TM as 'common crankpin' for this layout; TM uses 'crankpin' only for the V-type.",
+              "evidence": "TM para 2-19 c, p. 2-27: 'opposing cylinders sharing a common crankshaft journal'; para 2-19 b uses 'common crankpin' for the V. Code: rods drawn from each piston pin to the one `pin` point.",
+              "correction": "Either draw the opposed pair without committing to a shared crankpin, or say on the panel 'drawn with the pair on one crankpin, one reading of TM 9-8000's \"common crankshaft journal\"; our sources do not show how real opposed engines' throws are laid out'. Fix the FIG-L05-C09 note to quote TM's actual words.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L05-F001",
+              "round_found": 1,
+              "resolution": "Opposed panel now draws no crankpin: rods end at a plain crankshaft disc (l05-figures.js defs pin: null), panel note and caption say how the rods join is not drawn and quote TM's 'a common crankshaft journal'; FIG-L05-C09 note quotes TM para 2-19 c correctly and adds the citation. Seen in the rendered page. | The opposed panel now draws the rods ending at a plain crankshaft outline with no crankpin, and the panel note and caption say how the rods join is not drawn and quote TM's 'a common crankshaft journal'; C09 note quotes TM correctly.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Opposed panel now draws no crankpin: rods end at a plain crankshaft disc (l05-figures.js defs pin: null), panel note and caption say how the rods join is not drawn and quote TM's 'a common crankshaft journal'; FIG-L05-C09 note quotes TM para 2-19 c correctly and adds the citation. Seen in the rendered page. | The opposed panel now draws the rods ending at a plain crankshaft outline with no crankpin, and the panel note and caption say how the rods join is not drawn and quote TM's 'a common crankshaft journal'; C09 note quotes TM correctly."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json:1118 (power-strokes-tm label 'The black arc ...'), :1041 and :1077 ('Drawn ... as the dark block'), :1056-1059 (names-practice 'where' texts)",
+              "description": "In dark theme photo-figures.js inverts the manual's drawings (photo-figures.js:45-46), so the arc described as 'black' and the crankpins described as 'the dark block' show white. A learner in dark mode is told to look for the wrong shade, including in the names-practice hints.",
+              "evidence": "Headless Edge screenshots of the built page (dark theme): Fig. 2-26's power arcs and Fig. 3-35's crankpin blocks are white.",
+              "correction": "Describe them by shape or by 'shaded' (e.g. 'the thick shaded arc marked POWER 145 deg', 'the shaded block on each throw'), or stop inverting these drawings.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L05-F002",
+              "round_found": 1,
+              "resolution": "No 'dark' or 'black' remains in the FIG-L05 registry entries; parts are described as 'the short filled-in block' and 'the filled-in stretch of the ring', which reads true in both themes. | Labels, alt text and where-texts now say 'filled-in block' / 'filled-in stretch'; checked in dark theme, where the inverted shapes still read as filled in.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "No 'dark' or 'black' remains in the FIG-L05 registry entries; parts are described as 'the short filled-in block' and 'the filled-in stretch of the ring', which reads true in both themes. | Labels, alt text and where-texts now say 'filled-in block' / 'filled-in stretch'; checked in dark theme, where the inverted shapes still read as filled in."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L05.json FIG-L05-C04 note (line 98)",
+              "description": "The ledger says the Power overlap dot is on the six's 25-degree overlap arrow; the figure puts it (source px 1463, 962) on the eight-cylinder ring's 55-degree overlap arrow. The label text (25 for six, 55 for eight) is correct either way.",
+              "evidence": "Fig. 2-26 page image: the eight-cylinder '55 deg OVERLAP' arrow lies at about x 1460-1500, y 950-990; the six's at about x 600-680, y 960-1010. Screenshot confirms the dot on the eight's arrow.",
+              "correction": "Correct the ledger note (or move the dot to the six's arrow if that was intended).",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L05-F003",
+              "round_found": 1,
+              "resolution": "FIG-L05-C04 note now puts the overlap dot on the eight-cylinder ring's right-hand 55-degree arrow (source px 1463, 962), which is where it is on the page image. | C04 note now places the Power overlap dot on the eight-cylinder ring's 55-degree arrow, matching the figure.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "FIG-L05-C04 note now puts the overlap dot on the eight-cylinder ring's right-hand 55-degree arrow (source px 1463, 962), which is where it is on the page image. | C04 note now places the Power overlap dot on the eight-cylinder ring's 55-degree arrow, matching the figure."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:347 (six-crankshaft end view labels)",
+              "description": "At some crank angles a hand's label overlaps its own end dot (e.g. at 150 deg the '3 and 4' label at 9 o'clock runs into the dot).",
+              "evidence": "Screenshot at crank angle 150 deg with Show pairs on.",
+              "correction": "Increase the label radius (LR) or anchor the label away from the dot for left- and right-pointing hands.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L05-F004",
+              "round_found": 1,
+              "resolution": "Side-pointing hands now get a start/end-anchored label at RH+18 and the viewBox was widened; screenshots at 90, 150 and 210 degrees show every label clear of its dot. | End-view box widened and side labels anchored away from their dots; '2 and 5' and '3 and 4' clear of their dots at 375 px dark.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Side-pointing hands now get a start/end-anchored label at RH+18 and the viewBox was widened; screenshots at 90, 150 and 210 degrees show every label clear of its dot. | End-view box widened and side labels anchored away from their dots; '2 and 5' and '3 and 4' clear of their dots at 375 px dark."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:543 (stroke-chart axis headers)",
+              "description": "The axis headers ('0 deg TDC on the exhaust stroke', '360 deg TDC on the compression stroke') describe cylinder 1 only, but sit above all six bars, where other rows have different events at those angles. The hint line says the bars are drawn from cylinder 1's point of view, so it is not wrong, just easy to misread.",
+              "evidence": "At x = 0 the axis says 'TDC on the exhaust stroke' while cylinder 6's row reads 'TDC on the compression stroke'.",
+              "correction": "Prefix the headers with 'Cylinder 1:' or put them in cylinder 1's row only.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L05-F005",
+              "round_found": 1,
+              "resolution": "The axis headers no longer name strokes; they read 360 deg before now, 180, now, 180, 360 deg after now. | Axis headers no longer name cylinder 1's strokes: '360 before now / 180 / now / 180 / 360 after now'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The axis headers no longer name strokes; they read 360 deg before now, 180, now, 180, 360 deg after now. | Axis headers no longer name cylinder 1's strokes: '360 before now / 180 / now / 180 / 360 after now'."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json FIG-L05 crank-angle-tm, crank-throws-tm, power-strokes-tm (layout from visuals/photo-figures.js)",
+              "description": "At 375 px the three TM 9-8000 drawings are drawn about 182x96, 223x95 and 175x167 CSS px, because the labels take the right-hand side. The manual's printed text (the degree marks on Fig. 2-24, the cylinder numbers and end-view numbers on Fig. 3-35, the firing orders and overlap values on Fig. 2-26) is a few pixels high and cannot be read, and the label text is about 5 px. The lesson points the learner at exactly those printed numbers. The plan asked for a phone-width check on Fig. 3-35 and cropping did not make it readable. The lesson's own drawn figures carry the same ideas and do work on a phone, and the drawings are folded, so this is not blocking. (The same layout gives similar sizes on the approved L02 page, so the root is in the shared layout.)",
+              "evidence": "Measured in the browser at 375 px: image widths 182, 223 and 175 px; label font about 5.4 px.",
+              "correction": "At narrow widths, put the labels under the drawing (full-width image) or add a tap-to-enlarge view for drawings; for Fig. 2-26 consider cropping to the six- and eight-cylinder rings only.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F006",
+              "round_found": 1,
+              "resolution": "photo-figures.js layout unchanged; the manual drawings are still small at 375 px. Not blocking (folded; drawn figures carry the ideas). | Unchanged by design (shared photo layout): at 375 px Fig. 3-35 is about 220 px wide with labels of a few pixels; the printed numbers are unreadable. Not blocking; the drawn figures carry the ideas.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "photo-figures.js layout unchanged; the manual drawings are still small at 375 px. Not blocking (folded; drawn figures carry the ideas). | Unchanged by design (shared photo layout): at 375 px Fig. 3-35 is about 220 px wide with labels of a few pixels; the printed numbers are unreadable. Not blocking; the drawn figures carry the ideas."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json lines 1041, 1056-1059, 1077, 1118 (crank-throws-tm practice line, where texts and label; power-strokes-tm label)",
+              "description": "In dark mode photo-figures.js inverts the manual drawings, so the crankpins that the text calls 'the dark block on each throw' show as light blocks, and the power arc called 'The black arc marked POWER 145°' shows light. A dark-mode learner is told to look for something dark that is drawn light. (Screen-reader where-texts are not affected by color, but the visible line is.)",
+              "evidence": "photo-figures.js:45 'filter: invert(0.9) hue-rotate(180deg)' under prefers-color-scheme: dark; seen at 375 and 1280 px dark.",
+              "correction": "Describe the parts by shape and place instead of color ('the short block across the end of each throw', 'the thick arc marked POWER 145°'), or stop inverting drawings that the text describes by color.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F007",
+              "round_found": 1,
+              "resolution": "Same fix as F002: shape-based descriptions in the practice line, where-texts and labels. | Same fix as F002; visible lines no longer name a shade.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same fix as F002: shape-based descriptions in the practice line, where-texts and labels. | Same fix as F002; visible lines no longer name a shade."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l05-figures.js stroke-chart (built figure 'Which stroke is each cylinder on?')",
+              "description": "At 375 px the text in each covered row ('Covered: work out which stroke cylinder 3 is on, then uncover.') wraps to two lines and its second line spills below the bottom edge of the box; the vertical 'now' line also runs through the row headings and status lines ('first in the firing order', 'Compression stroke, 120° before ...') and the header label, crossing words.",
+              "evidence": "Seen at 375 px, light and dark, before uncovering.",
+              "correction": "Let the covered box grow with its text (or shorten it to 'Work it out, then uncover.' on narrow screens), and draw the 'now' line only across the bars, behind or between the text lines.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F008",
+              "round_found": 1,
+              "resolution": "At 375 px the covered box grows with its two-line text and the now mark is drawn only inside the bars; the 'now' name sits under the last bar. Seen in screenshots. | At 375 px each covered row's box grows with its two-line text; the pointer is a mark inside the bars and no longer crosses headings or readings (a cosmetic remainder is noted separately).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "At 375 px the covered box grows with its two-line text and the now mark is drawn only inside the bars; the 'now' name sits under the last bar. Seen in screenshots. | At 375 px each covered row's box grows with its two-line text; the pointer is a mark inside the bars and no longer crosses headings or readings (a cosmetic remainder is noted separately)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js stroke-chart axis; six-crankshaft slider",
+              "description": "The stroke chart puts 0° at cylinder 1's TDC on the exhaust stroke, so 'now' (cylinder 1 at TDC on the compression stroke) sits at 360°, while the six-crankshaft figure starts at 0° with 1 and 6 at TDC, and the lesson's rules count each cylinder from its own TDC on the compression stroke. The chart is still correct and readable (a cylinder 240° before its TDC on the compression stroke has that TDC 240° to the right of 'now'), but a learner uneasy with numbers meets a different zero in each figure.",
+              "evidence": "Chart header: '0° TDC on the exhaust stroke ... 360° TDC on the compression stroke'; pointer 'now' at 360°.",
+              "correction": "Label the axis from 'now' (for example 360° before now to 360° after now, with 'now' at the center and the words 'before' and 'after'), or say in the chart's lead line that 'now' is 360° on this scale and why.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F009",
+              "round_found": 1,
+              "resolution": "Scale now counts from now (360 before to 360 after), with the lead line and caption saying so; the readouts are unchanged and correct. | Scale and caption now count crank angle before and after now, with now in the middle; the pointer readout says e.g. '40 after now'; readouts re-checked at 40 after now for all six cylinders.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Scale now counts from now (360 before to 360 after), with the lead line and caption saying so; the readouts are unchanged and correct. | Scale and caption now count crank angle before and after now, with now in the middle; the pointer readout says e.g. '40 after now'; readouts re-checked at 40 after now for all six cylinders."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-throws-tm practice (where.throw, line 1057); names practice number buttons",
+              "description": "During Find the practice puts numbered circles 1 to 6 beside a drawing whose printed cylinder numbers are also 1 to 6 and 1-4, 2-3, 1-6, 2-5, 3-4; 'Tap its number' can be read as a cylinder number. Separately, the where-text for Crank throw, 'the upright bar just left of that dark block', points to a block that has not yet been described when it is read on its own (the meeting list shows it first).",
+              "evidence": "Practice at 1280 px: callouts 1-6 at the right edge; where.throw 'just left of that dark block'.",
+              "correction": "Use letters (A to F) for the practice callouts on drawings that print numbers, and make where.throw stand alone: 'the upright bar just left of the dark block at the top right of the six-cylinder drawing, next to the big disc'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F010",
+              "round_found": 1,
+              "resolution": "where.throw now stands alone and the where-texts say 'the manual's printed 1/2/3/6', which reduces the confusion, but the practice tags are still numbers 1-6 beside a drawing with printed cylinder numbers (names-practice.js unchanged). | where.throw now stands alone and every where-text names 'the manual's printed' number, so the screen-reader labels ('Part 3: ... under the manual's printed 6') are unambiguous. The visible Find round still puts numbered callouts 1-6 beside the drawing's printed 1-6 and says 'or its number'; letters were not adopted. Residual, low harm.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "where.throw now stands alone and the where-texts say 'the manual's printed 1/2/3/6', which reduces the confusion, but the practice tags are still numbers 1-6 beside a drawing with printed cylinder numbers (names-practice.js unchanged). | where.throw now stands alone and every where-text names 'the manual's printed' number, so the screen-reader labels ('Part 3: ... under the manual's printed 6') are unambiguous. The visible Find round still puts numbered callouts 1-6 beside the drawing's printed 1-6 and says 'or its number'; letters were not adopted. Residual, low harm."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js:114 (wording chosen when the figure contains an image)",
+              "description": "On the manual's line drawing the practice says 'Tap its dot on the photo' and 'find it on the photo'. It is a drawing; the figure's own credit says 'Drawing'.",
+              "evidence": "names-practice.js:114 pic = photo() ? 'photo' : 'drawing', and photo() is true for any embedded image.",
+              "correction": "Treat embedded images with kind 'drawing' (pf-drawing) as drawings in the practice wording.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F011",
+              "round_found": 1,
+              "resolution": "names-practice.js unchanged: the practice still says 'photo' on the manual's line drawings. Note only. | Playthrough still says 'Tap its dot on the photo' on the manual's line drawing (names-practice.js unchanged).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "names-practice.js unchanged: the practice still says 'photo' on the manual's line drawings. Note only. | Playthrough still says 'Tap its dot on the photo' on the manual's line drawing (names-practice.js unchanged)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:27 (PAIR colors)",
+              "description": "Show pairs colors the pairs with the course's intake blue and exhaust orange (plus green). Because the lesson's key point is that one of a pair is on its compression stroke and the other on its exhaust stroke, a learner may read the colors as stroke colors.",
+              "evidence": "PAIR = ['var(--intake)', 'var(--exhaust)', 'var(--ok)'].",
+              "correction": "Use three colors not used for strokes elsewhere in the course, or add 'colors mark pairs only' to the Show pairs legend.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F012",
+              "round_found": 1,
+              "resolution": "PAIR colors still intake blue, exhaust orange and green, with no 'colors mark pairs only' in the legend. Note only. | Show pairs still uses the intake blue and exhaust orange (l05-figures.js:29) with no 'colours mark pairs only' line.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "PAIR colors still intake blue, exhaust orange and green, with no 'colors mark pairs only' in the legend. Note only. | Show pairs still uses the intake blue and exhaust orange (l05-figures.js:29) with no 'colours mark pairs only' line."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:111 and :140 (cylinder-layouts, horizontally opposed drawing)",
+              "description": "For the technical reviewer: the horizontally opposed drawing joins both opposed rods to one crankpin, while its own note says nothing is shown of how the throws are arranged. This follows TM 9-8000's 'sharing a common crankshaft journal', but many horizontally opposed engines give each opposed cylinder its own crankpin. Flagged, not checked further.",
+              "evidence": "l05-figures.js:140 draws every cylinder's rod to the same pin; TM 9-8000 para 2-19 c, p. 2-27.",
+              "correction": "Technical reviewer to decide; if unsupported, draw the opposed pair without committing to one crankpin (for example the rods ending at the crankshaft outline) or say in the caption that the shared pin follows TM 9-8000's wording.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F013",
+              "round_found": 1,
+              "resolution": "Decided as asked: the opposed drawing no longer joins both rods to one crankpin (see F001), consistent with TM's undecided wording and with real engines that give each opposed cylinder its own crankpin. | Same as F001: no shared crankpin is drawn for the opposed pair.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Decided as asked: the opposed drawing no longer joins both rods to one crankpin (see F001), consistent with TM's undecided wording and with real engines that give each opposed cylinder its own crankpin. | Same as F001: no shared crankpin is drawn for the opposed pair."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:256 and :261 (cylinder-layouts, opposed panel)",
+              "description": "The opposed panel places each piston at its mid-stroke height for a 90-degree crank angle but draws the rod straight along the cylinder axis to the disc edge, so the drawn rod is about 48 units long against a 77-unit rod in the other panels. This is a schematic hidden-joint drawing, not a kinematic one; harmless because the caption says how the rods join is not drawn, but the panel is not to the same scale rule as the code comment says ('rod length 3.5 x the crank radius').",
+              "evidence": "sliderCrank(90, A=22, L/A=3.5) gives a piston-pin distance of sqrt(77^2 - 22^2), about 74, from the center; the rod is drawn from there to radius A+4 = 26.",
+              "correction": "Optional: add to FIG-L05-C09 that the opposed panel's rods are drawn shortened into the crankshaft outline.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F014",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:605 (stroke chart covered row) and the .l5-mark style",
+              "description": "At 375 px the pointer mark shows through the covered-row message: the thin line runs between the letters of 'stroke' in 'Covered. Say which stroke cylinder 3 is on'. Cosmetic; the text stays readable.",
+              "evidence": "Headless Edge, 375 px iframe, light theme, rows for cylinders 3, 2 and 4.",
+              "correction": "Give the covered message a panel-coloured background, or leave the pointer mark out of covered rows.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F015",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:115 and the opposed-panel drawing (cylinder-layouts)",
+              "description": "The opposed panel's rods now run straight into a round disc on the crankshaft's axis. Without the caption, a novice could read it as the rods joining the shaft on its axis, with no crank offset, which contradicts L02's crank throw. The caption and panel note do say the joint is not drawn.",
+              "evidence": "Rendered at 375 px and 1280 px: both rods end at the disc's edge level with its center.",
+              "correction": "End each rod with a short break mark or dashed stretch before the disc, or put 'joint not drawn' on the drawing itself.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F016",
+              "round_found": 2
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-13T19:00:57+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "7055f3d130a1fced8fd920c0589a0567a64a526d2b60c62a9ada156ecc406a20",
+        "notes": "",
+        "open_findings": [
+          "FIG-L05-F006",
+          "FIG-L05-F010",
+          "FIG-L05-F011",
+          "FIG-L05-F012",
+          "FIG-L05-F014",
+          "FIG-L05-F015",
+          "FIG-L05-F016"
+        ]
+      }
+    }
+  ]
+}

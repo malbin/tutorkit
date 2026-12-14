@@ -1,0 +1,1127 @@
+{
+  "lesson_id": "L07",
+  "reviewed": "2026-12-13",
+  "reviewer": "authoring context (generator), claude-opus-5-5, 2026-12-13: TM 9-8000 text (paras 2-14, 2-18, 3-2 c-e, 3-12 a-f, 3-13 a-i, 3-14 a-d, 4-13, 4-16 b(1), p. 18-5; Definition of Terms) and figure page images (PDF pages 55-56: Figs. 2-37 to 2-39; 102-110: Figs. 3-46 to 3-60); Heywood page images (scan 0022 R: p. 15; scan 0384 R: p. 737 with Fig. 13-23; scan 0385 L: p. 738) and text layer (p. 14 Fig. 1-5); pp. 17, 220 and 222 page images checked in a second pass (scans 0023 R, 0125 L, 0126 L); DOE ME-01 text (pp. 9-11; its figures were not viewed); OpenStax College Physics 2e sec. 14.5 (printed pp. 600-603 = PDF pages 618-621; page images of pp. 601-603 rendered and checked in a second pass, 2026-12-13). Not yet checked by an independent validator. Reconciliation pass before round 2 (claude-opus-5-5, 2026-12-13): Heywood p. 737 (Fig. 13-23) and TM 9-8000 Fig. 2-38 and Fig. 3-49 page images viewed again against the figures as built.",
+  "claims": [
+    {
+      "id": "L07-C01",
+      "text": "The valves commonly used are of the poppet design; the word comes from the popping action of the valve; poppet valves are made in three basic shapes, mushroom, semitulip and tulip. Poppet valves are normal in four-stroke engines.",
+      "where": "Core definitions (Poppet valve)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 a, p. 3-27 (poppet design, popping action, three shapes); Fig. 3-46, PDF page 102, image 1 (page image checked)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (poppet valves; page image checked)"
+        }
+      ],
+      "note": "TM's Definition of Terms entry 'Poppet' is a different sense (a spring-loaded ball engaging a notch); the lesson uses the para 3-12 a sense only."
+    },
+    {
+      "id": "L07-C02",
+      "text": "The valve seat must match the valve face to seal, and must be concentric with the guide (the seating surface an equal distance from the guide's center all round); TM names common seat angles (30 and 45 degrees, face ground half to one degree different, sometimes an extra 15-degree angle). The lesson states that angles exist and that the engine's manual gives them, without giving numbers.",
+      "where": "Core definitions (Valve face; Valve seat: nearly the same angle, the face usually ground slightly differently; Valve guide: the seat centered on the guide); Q37",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 c, pp. 3-27 to 3-28 (seat matches face, concentric with guide, 30 and 45 degree seats, face ground 1/2 to 1 degree different, optional 15 degree angle); Definition of Terms 'Valve Seat' (surface the valve operating face rests against); Fig. 3-48, PDF page 103 (page image checked)"
+        }
+      ],
+      "note": "The face definition ('the angled band round the edge of the valve head that touches the seat') is the lesson's plain wording of TM's 'face of the valve' and 'valve operating face'. The numbers are left out of the learner page on purpose (learner scope: specifications are looked up); the angles for a given engine come from its manual (L07-C52). Round 1 (2026-12-13): the page said 'ground at matching angles', which contradicts TM's half-to-one-degree difference; it now says nearly the same angle, the face usually ground slightly differently to help the two seat quickly (TM's reason), and that the manual gives both angles. The centering sentence moved to the guide bullet so that 'guide' is not used before it is defined."
+    },
+    {
+      "id": "L07-C03",
+      "text": "Valve seats are either part of the cylinder head or separate inserts; an insert is a ring of a metal suited to the operating temperature; inserts are generally held in by an interference fit, fitted by heating the head in an oven, shrinking the insert in dry ice and pressing it in while the two are at opposite temperatures. Heywood: seats are cut in the head or are hard steel inserts pressed in.",
+      "where": "Core definitions (Valve seat insert; Interference fit: inserts generally held this way; one fitting method, deferred to the manual); Q37; Q39(b)-(c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1",
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 c, p. 3-28 (seats part of the head or separate inserts; interference fit; head heated in an oven, insert chilled in dry ice, pressed in); Definition of Terms 'Valve Seat Insert' (metal ring of special metal for the operating temperature); Fig. 3-48 image 3, PDF page 103 (labels INSERT, VALVE SEAT; page image checked)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (seats cut in the head or inserts pressed in; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C04",
+      "text": "An interference fit is one in which the part going in is slightly larger than its hole, so that it is held by being squeezed.",
+      "where": "Core definitions (Interference fit)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 c, p. 3-28 (interference fit; heat the head, chill the insert, press in)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 d, p. 3-28 (removable guides usually press fit)"
+        }
+      ],
+      "note": "TM uses the term without defining it. Chain: TM's procedure heats the head (its bore grows) and chills the insert (it shrinks) so that the insert can be pressed in; that is needed only if the insert is larger than its bore at the same temperature; when both return to the same temperature the insert is squeezed by the bore, and that squeeze holds it. The glossary entry carries the same definition."
+    },
+    {
+      "id": "L07-C05",
+      "text": "Valve guides support the valves in the head and are machined to a fit of a few thousandths of an inch clearance with the stem; the close clearance (1) keeps oil from being sucked into the combustion chamber past the intake valve stem during the intake stroke, (2) keeps exhaust gas from getting into the crankcase area past the exhaust valve stems during the exhaust stroke, (3) keeps the valve face in alignment with the seat; guides may be cast integrally with the head or be removable, usually press fit.",
+      "where": "Core definitions (Valve guide); Core mechanism; Worked examples and practice (worked example step 3; on your own, reasons (1)-(3)); Q38; Q43(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1",
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 d(1)-(3), p. 3-28 (PDF pages 102-103; text read); Fig. 3-49, PDF page 104, image 1 (integral and removable guides; page image checked)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (the stem moves in a valve guide, integral or a separate unit pressed in; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C06",
+      "text": "Before the spring and retainer are fitted, a seal is placed over the valve stem; it acts like an umbrella to keep the valve operating mechanism's oil from running down the stem into the combustion chamber.",
+      "where": "Core definitions (Valve stem seal); Core mechanism; Q37; Q38(b); Q43(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1",
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 e, p. 3-28 (seal over the stem before spring and retainer, like an umbrella); Fig. 3-50, PDF page 104, image 2 (label VALVE SEAL; page image checked)"
+        }
+      ],
+      "note": "The lesson's added sentences ('keeps most of the oil that runs down the stem away from the guide'; 'it does not hold the cylinder's pressure') are reasoning, L07-C09. Round 1 (2026-12-13): the earlier 'keeps the oil from reaching the guide at all' overstated TM, which says only that the seal keeps the oil from running down the stem into the combustion chamber; the guide is lubricated. Reconciliation before round 2, 2026-12-13: the definition in Core definitions now says first what the seal does in the lesson's own words ('keeps most of the oil running down the stem from the parts above away from the guide', reasoning L07-C09, the same words as the figures' hover and practice line and the glossary) and then gives TM's umbrella sentence as TM's."
+    },
+    {
+      "id": "L07-C07",
+      "text": "The valve spring keeps the valve normally closed; it is held in place by the retainer, which locks onto the valve stem with two wedge-shaped valve keepers. Heywood: the valve spring, attached with a spring washer and split keeper, holds the valve closed.",
+      "where": "Core definitions (Valve spring; Valve spring retainer; Valve keepers); Core mechanism; Q37; Q43(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 e, p. 3-28; Definition of Terms 'Valve Spring'; Fig. 3-50, PDF page 104, image 2 (labels VALVE KEEPERS, VALVE RETAINER, VALVE SPRING; page image checked)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (spring washer and split keeper; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C08",
+      "text": "It is common in heavy-duty applications to make the exhaust valves rotate, to keep carbon from building up between face and seat, which could hold the valve partially open and cause it to burn; the release-type rotator releases the spring tension from the valve while it is open, so that it rotates from engine vibration; the positive rotator is a two-piece retainer with balls rolling on machined ramps. Heywood: a valve rotator turns the valve a few degrees on each opening to wipe the seat and avoid local hot spots.",
+      "where": "Core definitions (Valve rotator); Core mechanism, continued: why exhaust valves are built differently (the rotator); Q37; Q39(c); Q43(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1",
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 f, pp. 3-28 to 3-29; Fig. 3-51, PDF page 105 (page image checked)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (rotators; page image checked)"
+        }
+      ],
+      "note": "Heywood also says the rotation helps prevent deposits building up in the valve guide; the lesson does not use that part."
+    },
+    {
+      "id": "L07-C09",
+      "text": "Three spaces meet at a valve: the cylinder, the port, and the oily space at the top of the guide under the valve cover (TM: the crankcase area). The face on the seat separates the cylinder from the port; the guide's close fit separates the port from the oily space; the stem seal keeps most of the oil running down the stem away from the guide, so little reaches the combustion chamber, and does not hold the cylinder's pressure; the spring closes the valve and the retainer and keepers hold the spring onto the stem. So only the face on the seat holds back the cylinder's full pressure (tens of bar or more, L04), while the guide's fit and the stem seal stand between the port and the oily space, where the pressures differ far less. When the valve is closed, a worn guide can pass only what is in the port, not the cylinder's gas. With the valve open (an exhaust valve on the exhaust stroke), the face is off the seat, so the cylinder and the port are joined, and the guide's fit still separates the port from the oily space.",
+      "where": "Core mechanism (the parts list, the closing paragraph and the tutor note); figure 'Three spaces at a valve'; worked example step 5; Common misconceptions; Q38; Q41; Q43(a)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O1",
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 d(1)-(2), p. 3-28 ('crankcase area'); para 3-12 e, p. 3-28 (seal over the stem, above the guide); Fig. 3-49, PDF page 104 (the guide's lower end opens into the port; page image checked)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (the point where the valve seals against the head is the valve seat)"
+        }
+      ],
+      "note": "Chain: the face closes on the seat, so with the valve closed it is the only boundary between cylinder and port (DOE; TM 3-12 c); the guide is the bore between the port (its lower end opens into the port, TM Fig. 3-49) and the space above the head, so its fit is the boundary between those two (TM d(1)-(2) name the leaks across it); the seal sits on the stem above the guide (TM: placed before the spring), so it acts on oil before the oil reaches the guide and is not in any path from the cylinder. A worn guide is outside the closed face-on-seat boundary, so it cannot let cylinder gas out unless the valve no longer seats (L07-C43). 'Space under the valve cover' for TM's 'crankcase area' is the lesson's plain wording. Round 1 (2026-12-13): 'keeps the oil from reaching the guide at all' corrected to 'most of the oil' (TM 3-12 e says only that the seal keeps the oil from running down the stem into the combustion chamber). 'The pressures differ far less' compares L04's cylinder pressures (L04-C31: tens of bar by the end of compression, a hundred bar or more after combustion) with ports that are near atmospheric, a little below it on the intake stroke (L07-C17) or above it while gas is pushed out (L07-C41). The open-valve case (tutor note) follows from the same boundaries: the face is the only thing between cylinder and port, and it is off the seat while the valve is open (L01-C02: the exhaust valve is open on the exhaust stroke)."
+    },
+    {
+      "id": "L07-C10",
+      "text": "Construction differs between intake and exhaust valves because of their temperatures: intake valves are kept cool by the incoming charge; exhaust valves are subject to intense heat from the burnt gases passing them and can exceed 1300 degrees F (704.4 degrees C); intake valves are made of a nickel-chromium alloy, exhaust valves of a silichrome alloy. Heywood: the exhaust valve operates at about 700 degrees C.",
+      "where": "Core mechanism, continued: why exhaust valves are built differently (big picture; different metal, stated as TM's 1985 wording); Common misconceptions",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 b, p. 3-27 (text read)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (exhaust valve about 700 degrees C; page image checked)"
+        }
+      ],
+      "note": "TM writes 'incoming intake mixture' (a gasoline engine); the lesson says 'fresh air' so that it fits a diesel too. The two temperatures are from different sources and agree (704.4 C is TM's conversion of 1300 F). Round 1 note (2026-12-13): the alloy names are marked on the page as TM's (1985) wording; no catalogued source gives current valve alloys, and no objective needs them."
+    },
+    {
+      "id": "L07-C11",
+      "text": "The exhaust valve head is heated on its cylinder side and gets rid of its heat mainly by conduction along two paths: through the face into the seat when the valve is closed and on into the cylinder head, which on a liquid-cooled engine has coolant passages; and up the stem into the guide. Heywood names good cooling of the exhaust valve's seat and guide as important. Some of the valve's heat also goes into the gas: Heywood says unburned mixture that has been near the hot exhaust valve during intake and compression can be heated by it. While the valve is open, the seat path carries nothing.",
+      "where": "Core mechanism, continued: why exhaust valves are built differently (Where its heat goes); figure 'Where an exhaust valve's heat goes'; Explore question; Q39",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 b, p. 3-27 (sodium carries heat to the stem, where it is transferred to the valve guide)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2 e(2), p. 3-4 (liquid-cooled heads have coolant passages cast in)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 220, scan 0125 L (page image checked in the second pass: for the exhaust port, 'the importance of good valve seat and guide cooling' leads to a different design)"
+        },
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 14.5, pp. 600-601 (conduction through contact between bodies; text layer)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.6.2, pp. 468-469, scans 0249 L-R (text layer: unburned mixture that has been close to the exhaust valve and piston during intake and compression can be hotter than adiabatically compressed mixture, from substantial heat transfer)"
+        }
+      ],
+      "note": "Chain: TM states the stem-to-guide path; Heywood stresses seat and guide cooling; conduction needs contact between bodies (OpenStax), and the face touches the seat only while the valve is closed, so the seat path works only then; the head is cooled by its coolant passages, so heat reaching the seat flows on into it. The sources do not say how the heat divides between the paths, so the lesson does not call either the main one. Round 1 (2026-12-13): 'along two paths' read as the only way out; the page now says 'mainly' and adds Heywood's point that the hot exhaust valve heats the fresh charge near it during intake and compression (Heywood describes a spark-ignition engine's unburned mixture; the page says 'fresh charge'). 'Mainly' compares the conduction paths with that heating of the gas; the sources give no split, and the lesson gives no numbers. Round 2 revision (2026-12-14): 'fresh charge' is not a glossary term; the page now says 'the fresh air (or mixture)'."
+    },
+    {
+      "id": "L07-C12",
+      "text": "In certain heavy-duty water-cooled and most air-cooled engines, the exhaust valves are hollowed out and partly filled with metallic sodium, which liquefies at operating temperature and splashes between the valve head, where it picks up heat, and the stem, where the heat is transferred to the valve guide. Heywood: valve cooling may be enhanced by a hollow stem partly filled with sodium which, through evaporation and condensation, carries heat from the hot head to the cooler stem.",
+      "where": "Core mechanism, continued: why exhaust valves are built differently (Sodium-filled valve); figure 'Exhaust valves, as the manual draws them'; Q39(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 b, p. 3-27; Fig. 3-47 B, PDF page 103, image 1 ('partially filled with metallic sodium'; page image checked); Definition of Terms 'Sodium Valve'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (page image checked)"
+        }
+      ],
+      "note": "The two sources describe the sodium's motion differently (splashing liquid; evaporation and condensation); the lesson gives both, attributed, and the bank credits either."
+    },
+    {
+      "id": "L07-C13",
+      "text": "Some exhaust valves use a special hard facing process that keeps the face of the valve from taking on the shape of the valve seat at high temperatures.",
+      "where": "Core mechanism, continued: why exhaust valves are built differently (Hard facing); Q43(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 b, p. 3-27; Fig. 3-47 A, PDF page 103, image 1 (hard faced valve; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C14",
+      "text": "Heat flows by conduction from hotter to colder; the rate is larger for a larger temperature difference, a larger area and a better-conducting material, and smaller for a thicker path; metals are good conductors and air a very poor one; OpenStax's Table 14.3 gives thermal conductivities, in J/(s·m·°C), of 80 for 'steel iron', 14 for 'steel (stainless)' and 0.023 for air, at temperatures near 0 degrees C (the table's footnote), so steels conduct hundreds to thousands of times better than air.",
+      "where": "Core mechanism, continued: why exhaust valves are built differently (How heat moves through solid parts); Q39(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 14.5 'Conduction', pp. 600-603 (heat flux from hot to cold, depends on temperature difference and area, p. 600; thickness, p. 601; conductivity and eq. 14.26, p. 601; Table 14.3, pp. 602-603, values near 0 degrees C; air's poor conductivity, p. 602)"
+        }
+      ],
+      "note": "Second pass, 2026-12-13: page images of printed pp. 601-603 (PDF pages 619-621) rendered and read. Table 14.3 (pp. 602-603) prints 'Steel iron' 80, 'Steel (stainless)' 14 and 'Air' 0.023, all in J/s·m·°C, with footnote 7 'At temperatures near 0 °C'; p. 601 gives the rate as proportional to area, temperature difference and conductivity and inversely proportional to thickness (eq. 14.26, Fig. 14.15); p. 602 names air's poor thermal conductivity. All values confirmed; the lesson now says the values share one unit and quotes the table's row name 'steel iron'. Arithmetic: 14 / 0.023 = 609 and 80 / 0.023 = 3 478, so 'hundreds to thousands of times'. The flame-and-rod picture is the lesson's own illustration."
+    },
+    {
+      "id": "L07-C15",
+      "text": "Heat passes well where metal parts are pressed tightly together and poorly across a gap filled with gas.",
+      "where": "Core mechanism, continued: why exhaust valves are built differently (How heat moves through solid parts, last point); Q39(b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "physics",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 14.5, pp. 600-603 (conduction through contact; Table 14.3)"
+        }
+      ],
+      "note": "Chain from L07-C14: across a pressed metal-to-metal joint the heat flows through metal over the contact area; across a gap it must cross gas, whose conductivity is hundreds to thousands of times lower (Table 14.3, air), so for the same area and temperature difference far less heat crosses; a gap also cuts the area of metal contact. Hot exhaust gas is not in the table; the lesson says so."
+    },
+    {
+      "id": "L07-C16",
+      "text": "A gasoline engine controls its speed and power with a throttle valve in its intake; when the power required is below the maximum, the intake flow is throttled to below atmospheric pressure by reducing the flow area; at idle the throttle valve is almost closed, which creates a high vacuum under it. A diesel is not throttled in this way: its power is traditionally controlled mostly by how much fuel is injected (L01-C21).",
+      "where": "Prerequisites 2 (third point, with the reminder that a diesel is not throttled in this way, from L01); Q38",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17, scan 0023 R (page image checked in the second pass: the throttle valve controls the engine output; the intake flow is throttled to below atmospheric pressure when the power required is below the maximum)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-13, p. 4-15 (throttle valve regulates speed and power output); para 4-16 b(1), p. 4-16 (throttle valve almost closed at idle; high vacuum under the throttle valve)"
+        }
+      ],
+      "note": "Heywood describes a carbureted engine. Diesels: L01-C21 (power controlled mostly by fuel, not throttling). Round 2 revision (2026-12-14): the prerequisite now ends with L01's statement that a diesel traditionally controls its power mostly by how much fuel is injected, not with a throttle; that sentence rests on L01-C21 (verified there: Heywood sec. 1.7 and 10.1, MIT 2.61 lec 15, DOE ME-01 p. 3, TM para 2-13a(4)) and is marked (L01) on the page. Change after approval (2026-12-14, round 3 note F053): the diesel clause is now part of this claim's text, so the page's sentence is mapped to a claim that states it; its support is L01-C21 (verified in L01), not the citations above, which are about the gasoline throttle."
+    },
+    {
+      "id": "L07-C17",
+      "text": "On the intake stroke of an engine without a turbocharger, atmospheric pressure pushes the air into the cylinder, so the intake port is then below atmospheric; the crankcase is vented and stays near atmospheric; the space at the top of the guides is assumed to be at about crankcase pressure, near atmospheric (TM 9-8000 counts it as part of the 'crankcase area'; no source gives its pressure).",
+      "where": "Prerequisites 2; Core mechanism (stated there as the lesson's assumption); worked example step 2; on your own; Q38; Q41",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 d(2), p. 3-28 (the space above the exhaust valve stems is the 'crankcase area')"
+        }
+      ],
+      "note": "Chain: L01-C04 (verified): on a naturally aspirated engine atmospheric pressure pushes air into the low-pressure cylinder; air flows from higher to lower pressure (L04-C31), so while it flows the port is below atmospheric. L04 Core definitions and L04-C31: the four-stroke crankcase is vented, near atmospheric. That the space under the valve cover is at about crankcase pressure is an assumption: TM's name for it ('crankcase area', para 3-12 d(2)) supports treating it with the crankcase, but no catalogued source gives its pressure or says how it connects to the crankcase. Second pass, 2026-12-13: the lesson now says so where it first uses it (Core mechanism 1), the worked example points back to that assumption, and Q38 and Q41's criteria call it an assumption. The chain is sound for a vented crankcase; a crankcase held below atmospheric by a ventilation system is not in the sources and not taught."
+    },
+    {
+      "id": "L07-C18",
+      "text": "TM 9-8000 calls an engine with its valves in the head and its camshaft in the block an overhead valve (ohv) engine and its layout the I-head, the cam working the valves through lifters, pushrods and rocker arms; a camshaft in the head is an overhead camshaft, single (one camshaft for intake and exhaust valves) or double (separate camshafts); overhead camshafts work the valves directly through lifters or through rocker arms. 'Overhead valve' is also used for any valve in the head whatever the camshaft's position: by Heywood, who also calls such engines valve-in-head or I-head, and by TM's Definition of Terms and para 3-2 d. Engines with the valves in the block (flatheads) are, in TM's words, virtually obsolete in all current automotive applications; Heywood says the L head is now used only in small engines.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (the names: Overhead valve engine, Overhead camshaft, flatheads); Q40",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-18 a, p. 2-22 (flathead engines virtually obsolete in all current automotive applications); para 2-18 b-b(3), pp. 2-23 to 2-25 (ohv engines have their camshafts in the block; I-head through lifter, push rod and rocker arm; single and double overhead camshaft); Figs. 2-37 to 2-39 (page images checked); para 3-2 d, p. 3-4 and Definition of Terms 'Overhead Valve' (the broad use: a valve in the head)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (overhead valve locations, sometimes called valve-in-head or I-head, for valves in the head; the L head now only used in small engines; in-head valve engines with the camshaft at the side use a push rod and rocker arm; overhead camshaft acting directly or through a pivoted follower; page image checked)"
+        }
+      ],
+      "note": "Round 1 (2026-12-13): the page cited TM and Heywood together for the narrow sense; Heywood (and TM in places) uses 'overhead valve' and 'I-head' for any valve in the head. The page now gives TM's narrow sense as the course meaning, says the broad use exists, cites Heywood only for the broad use and the pushrod-and-rocker arrangement with the camshaft at the side, and restores TM's limit 'in current automotive use' and Heywood's 'small engines' for flatheads."
+    },
+    {
+      "id": "L07-C19",
+      "text": "TM 9-8000 (1985) called the camshaft-in-block layout the most popular for current gasoline and diesel engines, being superseded by overhead camshafts in passenger cars; the DOE handbook says in-line diesels usually have the camshaft in the head or in the top of the block down one side, small and mid-size V engines in the block between the banks, larger engines in the heads.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (Camshaft in the block); Counterexamples (Dated statements)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-18 b(1)-(2), pp. 2-23 to 2-24"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (camshaft placement)"
+        }
+      ],
+      "note": "TM's statement is dated (1985); the lesson says so and says the sources do not give the present situation (MIT 2.61 would be the technology-status authority; not consulted for this)."
+    },
+    {
+      "id": "L07-C20",
+      "text": "Heywood's book draws five valve train arrangements (his drawing is not reproduced on the page): overhead camshaft acting directly, with an end-pivot rocker, with a center-pivot rocker, with a center-pivot rocker and lifter, and the pushrod layout; in his center-pivot rocker arrangement (type III) the cam is under one end of the rocker arm, which turns on a pivot in its middle, and the other end is over the valve stem, which is the arrangement the middle drawing of 'Three ways from cam to valve' follows. TM draws a single overhead camshaft working the valves directly through lifters (view A) or through rocker arms (view B), and a double overhead camshaft working them directly.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (Overhead camshaft; table; the closing paragraph); Core mechanism, continued: the lifters and the lash (layout practice); figures 'Three ways from cam to valve', 'An overhead camshaft, as the manual draws it', 'An overhead camshaft with end-pivot rockers'",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.5, p. 737, Fig. 13-23 (types I-V; page image checked)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-18 b(2)-(3), Fig. 2-38 views A and B, Fig. 2-39, PDF page 56 (page images checked)"
+        }
+      ],
+      "note": "TM's Fig. 2-38 view B labels the post under the rocker's pivot end 'LIFTER'; the layout practice's tutor note says so. Second pass, 2026-12-13: the photo figure now shows view A only, because view B, with the manual's printed CAMSHAFT, ROCKER ARM and LIFTER, is the end-pivot layout that the layout practice asks the learner to work out; the figure's caption says only that the figure's other view is not shown (since round 1 it no longer says why, so as not to point at the practice). PDF page 56, printed p. 2-25 and the figure number re-checked on the page image. Reconciliation before round 2, 2026-12-13: the lesson now says which of Heywood's arrangements the figure's middle drawing is (type III, the cam under one end of a rocker arm turning in its middle), checked on the page image of p. 737 against the drawing as built (FIG-L07-C17, C25); the lesson does not describe that drawing's screw, which only the figure claims."
+    },
+    {
+      "id": "L07-C21",
+      "text": "Rocker arms are made of steel, aluminum or cast iron; stamped steel is the most common, usually pivoting on a stud and ball, though some engines use a shaft; cast iron rocker arms are used in larger, low-speed engines and almost always pivot on a common shaft.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (Rocker arms)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14 c, pp. 3-32 to 3-33"
+        }
+      ],
+      "note": "Round 1 note (2026-12-13): the page no longer names the 'stud and ball' (a name with no picture or need for this learner); it says each stamped steel rocker arm usually has a pivot of its own, which is what TM's stud and ball is, against the shared shaft."
+    },
+    {
+      "id": "L07-C22",
+      "text": "On solid-tappet valve-in-head engines the clearance adjustment is usually a screw on the rocker arm; on pushrod engines usually a screw where the pushrod actuates the rocker; the screw is self-locking or has a jamnut; a few engines have an adjustable mounting pivot; on some overhead camshaft engines with the camshaft directly over the valve stems, selective shims of various thicknesses between lobe and lifter set the clearance (TM shows the shim there; the manual shows where it sits on a given engine); hydraulic lifters keep zero clearance automatically, so there is usually no lash adjustment (the manual says whether anything is set at assembly).",
+      "where": "Core mechanism, continued: the lifters and the lash (Valve adjusting screw; Valve shim; Where the lash is set; layout practice); figure 'Three ways from cam to valve' (lash labels); Counterexamples (hydraulic lifters); Q40(d)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14 d, pp. 3-33 to 3-34; Fig. 3-60, PDF page 110 (image 1 'SHIM IS PLACED HERE'; image 2 adjusting screws, rocker arm shafts, hydraulic lash adjuster; page images checked)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 h(2), pp. 3-31 to 3-32 (hydraulic tappet maintains zero clearance); Definition of Terms 'Hydraulic Valve Tappet'"
+        }
+      ],
+      "note": "TM's text (para 3-14 d) says 'jamnut'; its Fig. 3-55 prints 'LOCKNUT' on the adjustable lifter. The lesson and the glossary entry 'Adjusting screw' say 'locknut', the drawing's word, and the glossary gives 'jamnut' as TM's other word. Round 1 notes (2026-12-13): 'usually' added for hydraulic lifters, and the shim's place given as TM's with a pointer to the manual, because the sources are silent on other arrangements; nothing beyond TM is asserted."
+    },
+    {
+      "id": "L07-C23",
+      "text": "Comparison table: camshaft in the block: lifter, pushrod, rocker arm between lobe and valve, camshaft carried in the block; overhead camshaft through rocker arms: rocker arm (on some, a lifter too), camshaft in the head; overhead camshaft acting directly: lifter, camshaft in the head.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (table); figure 'Three ways from cam to valve'",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-18 b; para 3-2 d; para 3-14 a and d"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 737, Fig. 13-23"
+        }
+      ],
+      "note": "Compiled from L07-C18, C20 and C24; each cell is one of the sourced cases. Round 1 (2026-12-13): the lash row moved out of the table into the list 'Where the lash is set' in the next section (L07-C22), where the screw and the shim are named."
+    },
+    {
+      "id": "L07-C24",
+      "text": "The cylinder head on overhead valve configurations supports the valves and has the ports cast into it; on overhead camshaft configurations it also supports the camshaft.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (What has to come off); Q40(a)-(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2 d, p. 3-4, PDF page 79 (text read)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C25",
+      "text": "Whatever the head carries comes off with it and whatever the block carries stays behind; to see the lobes of an overhead camshaft, the valve cover comes off and the head can stay on. The order of work is in the manual.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (What has to come off); Core mechanism, continued: the lifters and the lash (layout practice step 3); Q40(a)-(b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2 d, p. 3-4"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (mechanical or hydraulic lifters slide in the block on camshaft-in-block engines; page image checked)"
+        }
+      ],
+      "note": "Chain from L07-C24: a part carried by the head is lifted with it; the camshaft-in-block engine's camshaft runs in the block and its lifters slide in bores in the block (Heywood), so both stay. On an overhead camshaft engine the camshaft is on the head under the valve cover, so removing the cover exposes the lobes. This pre-teaches part of L01's bank item Q05 (head off a pushrod diesel); the tutor note says later Q05 attempts count as review. Round 1 (2026-12-13): the page's sentence applying the rule to a camshaft-in-block engine (camshaft and lifters stay in the block) was removed, so that bank item Q40(a) asks for that step instead of quoting it; the rule itself is unchanged."
+    },
+    {
+      "id": "L07-C26",
+      "text": "Valve train loads at low speed are mainly the spring forces; at high speed they are mainly the inertia forces of the component masses.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (Moving mass); Q40(c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.5, p. 737 (text: valve train loads; the page image was viewed for Fig. 13-23)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C27",
+      "text": "Each part between lobe and valve adds mass that must be started, stopped and reversed every time the valve opens; so a layout with more parts between lobe and valve has more moving mass per valve, and its inertia loads, which dominate at high speed, are larger; a layout is a trade between moving mass and where the camshaft sits and how much must come apart to reach it.",
+      "where": "Core mechanism, continued: how the cam reaches the valve (Moving mass); Q40(c)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 737 (loads: spring forces at low speed, inertia at high speed)"
+        }
+      ],
+      "note": "Chain: every part in the push path moves with the valve (it is pushed by the lobe and returned by the spring), so each adds to the mass that must be accelerated; inertia force is mass times acceleration (L03); with more mass the inertia part of the load is larger, and Heywood says it is the main part at high speed. The 'trade' sentence combines this with L07-C25. Q40's credit-only remark that inertia forces grow with the square of the speed is L03's material, not taught here."
+    },
+    {
+      "id": "L07-C28",
+      "text": "Camshaft drives: gear drive, a crankshaft gear meshing directly with the camshaft gear (steel crankshaft gear; camshaft gear steel for heavy duty or aluminum or pressed fiber for quiet operation), helical because helical gears are stronger and tend to push the camshaft rearward to help control thrust; chain drive, sprockets linked by a continuous chain, silent link chains for standard and light duty and roller link chains (single or double row) for heavy duty; belt drive, a toothed neoprene belt reinforced with nylon or fiberglass against stretching, limited to overhead camshaft engines. Camshafts may also be driven through idler gears.",
+      "where": "Core mechanism, continued: driving and holding the camshaft (Sprocket; Timing chain; Timing belt; Three drives: chain kinds for standard and light duty and for heavy duty, without their names); figures 'Gears, chain and belt', 'Camshaft drives, as the manual draws them'; Q40; Q41; Q43(c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 d(1)-(3), pp. 3-29 to 3-30; Fig. 3-53, PDF page 106, image 1 (page image checked); Definition of Terms 'Timing Belt', 'Timing Chain'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (camshaft driven through idler and timing gears)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15 (camshafts gear, belt or chain driven; page image checked)"
+        }
+      ],
+      "note": "'Their teeth are cut at a slant' is the lesson's plain description of helical gears; TM refers to para 19-4 for helical gears (not used). Sprocket: TM uses the word for the toothed wheels on the shafts that the chain links and whose teeth the belt's teeth mesh with."
+    },
+    {
+      "id": "L07-C29",
+      "text": "Most engines with chain-driven and all with belt-driven camshafts use a tensioner, which pushes against the belt or chain to keep it tight, keep it from slipping on the sprockets, give more precise valve timing and compensate for stretch and wear; belt drives usually use a spring-loaded idler wheel; chain drives a fiber rubbing block, spring-loaded or hydraulic.",
+      "where": "Core mechanism, continued: driving and holding the camshaft (Tensioner; The tensioner: 'usually' for the idler wheel and the rubbing block); tutor note; Q40(a); Q43(c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 e, p. 3-30; Fig. 3-53 (TENSIONER labels; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C30",
+      "text": "A chain or belt can only pull: one side carries the pull from the crankshaft sprocket to the camshaft sprocket, and the other side comes back mostly loose.",
+      "where": "Core mechanism, continued: driving and holding the camshaft (The tensioner); figure 'Gears, chain and belt' (caption, labels 'pulling side' and 'loose side')",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [],
+      "note": "Chain: a chain or belt bends freely, so pushed along its length it folds and cannot pass a push; the crankshaft sprocket can turn the camshaft sprocket only by pulling on one run, which is therefore tight, while the other run carries no drive and comes back loose. Sound, and not sourced: no catalogued source states it. Second pass, 2026-12-13: the lesson now gives the reason (it bends freely, so a push would only fold it) and says in so many words that this is reasoning and that the sources say what the tensioner does (L07-C29). The lesson draws no consequence for timing beyond TM's. Which side the tensioner presses on is not stated in the lesson; the figure draws it on the loose side (FIG-L07-C19, reasoning). Round 1 note (2026-12-13): 'mostly' added: the camshaft's driving torque can reverse briefly (for example as a valve spring pushes back on a closing lobe), so the loose run can carry load for a moment; the page does not go further."
+    },
+    {
+      "id": "L07-C31",
+      "text": "The camshaft and crankshaft must always remain in the same relative position; the crankshaft member is half the size of the camshaft member; their initial relation is set at assembly by aligning timing marks.",
+      "where": "Core mechanism, continued: driving and holding the camshaft (Timing marks); Q40(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 f, pp. 3-30 to 3-31"
+        }
+      ],
+      "note": "Also L01 (timing marks, half speed)."
+    },
+    {
+      "id": "L07-C32",
+      "text": "The camshaft is supported and rotates in a series of bearings along its length, usually pressed in; in some aluminum engines it runs directly in its mountings without bearings; its back-and-forth movement is usually taken up by the thrust plate bolted to the front of the block; forward thrust loads are taken by the front camshaft bearing journal; the drive gear or sprocket is bolted to the front of the camshaft and its rear surface rides against the thrust plate to take up rearward thrust.",
+      "where": "Core mechanism, continued: driving and holding the camshaft (Camshaft bearing; Thrust plate; Holding it endwise); Counterexamples (aluminum engines); Q40(b); Q41",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 c, p. 3-29; Fig. 3-52, PDF page 105, image 2 (labels BEARINGS, THRUST PLATE, CAMSHAFT; page image checked)"
+        }
+      ],
+      "note": "The lesson's 'Forward pushes are taken by the front bearing journal against the plate' follows TM's two sentences in order; TM does not say in so many words that the journal bears on the plate, so 'against the plate' is a reading of the figure and the paragraph together."
+    },
+    {
+      "id": "L07-C33",
+      "text": "The camshaft also drives other components: on gasoline engines the oil pump and distributor from a common gear and a fuel pump from an extra lobe; on diesel engines it often operates the fuel injection system.",
+      "where": "Core mechanism, continued: driving and holding the camshaft (Other jobs)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 g, p. 3-31; Fig. 3-54, PDF page 106, image 2 (page image checked)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (one lobe for each valve and fuel injector on the engines described)"
+        }
+      ],
+      "note": "Round 1 note (2026-12-13): the page no longer names the distributor (a part with no picture or need in this lesson); it names the oil pump and the fuel pump's extra lobe, and the diesel injection system."
+    },
+    {
+      "id": "L07-C34",
+      "text": "Lifters link the camshaft to the valve mechanism; the bottom is hardened; TM classes lifters as mechanical and hydraulic; mechanical (solid) lifters are barrel-shaped pieces of metal; mushroom tappets have a wider bottom; roller tappets, listed by TM as a variation of the mechanical tappet, have a roller contacting the camshaft and are used mostly in heavy duty to reduce wear; hydraulic tappets, very popular in overhead valve engines, use oil under pressure from the lubrication system to keep zero clearance.",
+      "where": "Core mechanism, continued: the lifters and the lash (the lifter names; How lifters survive the rubbing); figures 'Lifter types', 'Lifters, as the manual draws them'; Q37; Q42",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 h, h(1)-(2), pp. 3-31 to 3-32; Fig. 3-55, PDF page 107 (adjustable, mushroom, nonadjustable, roller; page image checked); Definition of Terms 'Hydraulic Valve Tappet', 'Valve Tappet'"
+        }
+      ],
+      "note": "The hydraulic lifter's inner working is left to L08. Round 1 note (2026-12-13): the page defines the roller lifter as 'a lifter with a roller' and says TM lists it with the mechanical lifters, instead of defining it as a mechanical lifter; no catalogued source covers hydraulic roller lifters, so the page says nothing about them."
+    },
+    {
+      "id": "L07-C35",
+      "text": "The lobe is machined with a slight taper that mates with a crowned lifter face, and the lobe does not meet the tappet in the center of its face; this makes the tappet rotate, so that its face rolls and rotates on the lobe rather than slides, which greatly increases component life.",
+      "where": "Core mechanism, continued: the lifters and the lash (How lifters survive the rubbing); figure 'Lifter types'; Q42(a) (given there as a premise)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 i, p. 3-32; Fig. 3-57, PDF page 108, image 2 (page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C36",
+      "text": "The cam/lifter interface usually contributes the largest part of valve train friction; roller cam followers give the largest benefit, reductions of order 50 percent in valve train friction.",
+      "where": "Core mechanism, continued: the lifters and the lash (How lifters survive the rubbing); Q42",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.5, p. 738, scan 0385 L (page image checked); Fig. 13-25, p. 739 (roller followers)"
+        }
+      ],
+      "note": "The lesson's 'about half' is Heywood's 'of order 50%'."
+    },
+    {
+      "id": "L07-C37",
+      "text": "A roller turns on an axle, so it rolls along the lobe instead of sliding on it.",
+      "where": "Core mechanism, continued: the lifters and the lash (How lifters survive the rubbing); Q42(b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 h(1), p. 3-31 (a roller contacting the camshaft)"
+        }
+      ],
+      "note": "Chain: a wheel free on its axle can roll in the direction square to the axle; with the axle lined up with the camshaft, the lobe's surface moves in that direction, so the roller rolls and the contact does not slide. The lesson does not state the consequence of a turned roller (bank item Q42)."
+    },
+    {
+      "id": "L07-C38",
+      "text": "The valve cover is the cover over the top of the cylinder head that closes in the rocker arms or overhead camshaft and the oil splashed round them.",
+      "where": "Core mechanism (first use, the three spaces at a valve, with a defining clause in plain words: the cover over the top of the cylinder head that closes in the parts that work the valves); Core mechanism, continued: how the cam reaches the valve (Valve cover, referring back); Q40(b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 18-5 ('overhead valve covers', named in a list of bonding strap locations)"
+        }
+      ],
+      "note": "The term is in use in TM 9-8000 but not defined there; what it covers is reasoning from the layouts (rocker arms and overhead camshafts sit on top of the head, L07-C18, C24) and from the oil they run in (TM para 3-12 e: valve operating mechanism oil). The lesson says TM names it only in passing. A better source (an engine manual) should replace this when one is catalogued. Round 2 revision (2026-12-14): the term is first used in session 1 (the space at the top of the guide), so a defining clause is given there; the session-2 bullet refers back to it and names what it closes in on each layout."
+    },
+    {
+      "id": "L07-C39",
+      "text": "TM 9-8000 says each four-stroke cylinder must have one intake and one exhaust valve; Heywood describes heads with four valves per cylinder, which give more airflow than two, so TM's 'one' is read as at least one; the DOE handbook speaks of valves in the plural.",
+      "where": "Counterexamples (first point)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 a, p. 3-27"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 220, scan 0125 L (page image checked in the second pass: four valves compared with two allow higher maximum air flows for a given displacement); Table 6.1, p. 222, scan 0126 L (row 'Four-valve pent-roof'; page image checked in the second pass)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11 (valves)"
+        }
+      ],
+      "note": "Heywood p. 220 says four valves (or larger valves) allow higher maximum air flows for a given cylinder displacement; the lesson's 'more airflow than two' is that, shortened. Round 1 (2026-12-13): the page and this claim attributed 'at least one of each' to TM, whose sentence has no 'at least'; TM's wording is now quoted as it is, and the reading 'at least one' rests on Heywood."
+    },
+    {
+      "id": "L07-C40",
+      "text": "Some two-stroke diesels take their air through ports in the cylinder wall and have exhaust valves in the head (TM: two or four per cylinder), so they have no intake valves.",
+      "where": "Counterexamples (second point); Worked examples and practice (on your own)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-14, pp. 2-15 to 2-17 (intake ports, exhaust valves; two or four exhaust valves per cylinder, p. 2-17)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14, Fig. 1-5 (two-stroke CI engine with four exhaust valves in the head and air inlet ports in the liner)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 9 (ports in the lower part of the cylinder)"
+        }
+      ]
+    },
+    {
+      "id": "L07-C41",
+      "text": "Worked example: in a four-stroke engine with a worn exhaust guide, during the exhaust stroke the port is above atmospheric because the gas is pushed out through it to the outside air, and the space under the valve cover is near atmospheric, so exhaust gas is pushed up past the loose stem into the crankcase area; burnt gas in the crankcase dirties the oil and must be vented, so more fumes come from the crankcase vent; with the valve closed the face on its seat seals the cylinder, so the worn guide alone does not let compression out. If the wear grows, the gap round the stem is bigger and passes more gas at the same pressures (as blowby past the rings grows with their gap, L04), so more fumes come from the vent; the direction stays the same, because the pressures set it, not the size of the gap.",
+      "where": "Worked examples and practice (worked example, steps 1-6, and the expert's choices; on your own reuses its reasoning)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 d(2), p. 3-28 (exhaust gas into the crankcase area past the exhaust stems during the exhaust stroke)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, pp. 363-365, Fig. 8-30, p. 364 (blowby rises with the ring gap area; the source of L04-C17)"
+        }
+      ],
+      "note": "Chain: gas flows from higher to lower pressure (L04-C31); it flows out of the cylinder, through the port, to the atmosphere, so the port is above atmospheric while it flows; the top of the guide is near atmospheric (L07-C17); so the leak goes up the guide (TM's reason 2). L04 (Core mechanism 4): gas in the crankcase contaminates the oil and must be vented; L04-O4 lists crankcase fumes as an observation. The last point is L07-C09. Step 6 (round 1, 2026-12-13, so that the worked example changes one variable and follows it, as the D2 profile asks): L04-C17 (verified) says blowby past the rings rises with the smallest ring gap's area; the step applies the same reading to the gap round a valve stem (more opening, more flow at the same pressure difference: reasoning by the same chain, not a measured result for guides). The direction follows L04-C31 and does not depend on the gap. No amounts are given."
+    },
+    {
+      "id": "L07-C42",
+      "text": "Partly guided practice: carbon keeping an exhaust valve's face from closing fully joins the cylinder and the exhaust port; on the compression and power strokes, when the cylinder's pressure is high, gas leaks from the cylinder into the port; a compression check would show low compression on that cylinder. Also correct if a learner says it: on the intake stroke, while the cylinder is below the exhaust port's pressure, exhaust gas can be drawn back into the cylinder through the gap.",
+      "where": "Worked examples and practice (partly guided; tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 f, p. 3-28 (carbon between face and seat can hold the valve partially open)"
+        }
+      ],
+      "note": "Chain: face on seat is the cylinder-port boundary (L07-C09); a gap there joins them; the leak goes from the higher pressure (cylinder during compression and power) to the lower (L04-C31); L04 uses low compression as an observation of a leaking cylinder. The method and limits of a compression check come from the manual (L07-C52). The intake-stroke addition (round 1 note, 2026-12-13) follows L04-C31 with L07-C17: the cylinder is below atmospheric while air is drawn in, and the exhaust port, open to the exhaust pipe, is not below it; the tutor note accepts it as an addition, not as a required answer."
+    },
+    {
+      "id": "L07-C43",
+      "text": "A guide worn so that the valve can tip lets the face land unevenly round the seat; a gap on one side joins cylinder and port during compression and power, giving low compression on that cylinder; the guide, and then the seat and face, which must be centered on the guide, need putting right, with limits from the manual.",
+      "where": "Common misconceptions (a worn guide passes only what is in the port, unless it lets the valve tip); Q41 criteria (telling the candidates apart)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 d(3), p. 3-28 (the close clearance keeps the face aligned with the seat); para 3-12 c, p. 3-27 (seat concentric with the guide)"
+        }
+      ],
+      "note": "Chain: TM gives alignment as a reason for the close fit, so excess clearance lets the valve tip; a tipped face contacts the seat unevenly, leaving a gap; then as L07-C42. Round 1 (2026-12-13): no longer the page's independent problem (it repeated the partly guided answer); kept for the misconception line and Q41's corrected criterion."
+    },
+    {
+      "id": "L07-C44",
+      "text": "Layout practice (overhead camshaft with end-pivot rockers): the push passes from the lobe through the rocker arm to the valve (in Heywood's version no pushrod and no lifter between lobe and rocker); the post under the arm's other end carries its pivot and stays put while the arm moves; lash can be set at the pivot (an adjustable pivot, or a hydraulic adjuster there that keeps the gap at zero) or with a screw at one end of the rocker; the valve cover comes off to see the lobes and the head can stay on.",
+      "where": "Core mechanism, continued: the lifters and the lash (layout practice; tutor note); figure 'An overhead camshaft with end-pivot rockers'",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 737, Fig. 13-23 type II (overhead camshaft, end pivot rocker; page image checked)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14 d (adjustable mounting pivot; screw on the rocker arm); Fig. 3-60 image 2 (end-pivot rocker on a hydraulic lash adjuster; page image checked); Fig. 2-38 view B (post labelled LIFTER)"
+        }
+      ],
+      "note": "Chain: the parts follow the drawn layout; the post's role is read from the drawing (the arm turns on it; the lobe pushes the arm's middle and the far end pushes the valve, so the post does not travel with the valve); the lash places are TM's alternatives applied to this layout; what comes off is L07-C25. The manual decides for any real engine. Second pass, 2026-12-13: the lesson's description of the layout no longer states the push path (it gave step 1 away), step 1 asks for the path and the post's job from the unnamed drawing, and TM's view B is no longer shown on the page (L07-C20)."
+    },
+    {
+      "id": "L07-C45",
+      "text": "Keepers missing: nothing holds the retainer on the stem, so the spring cannot pull the valve shut; once pushed open, the valve is free to drop.",
+      "where": "Core definitions (tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 e, p. 3-28 (the retainer locks onto the stem with the keepers; the spring keeps the valve closed)"
+        }
+      ],
+      "note": "Chain: the spring closes the valve only through the retainer locked to the stem by the keepers; without the keepers the spring pushes on a retainer that is not attached, so no force pulls the valve shut."
+    },
+    {
+      "id": "L07-C46",
+      "text": "Q38: a worn intake guide draws oil from the top of the guide into the port, at least during the intake stroke, on both a throttled gasoline engine and an unthrottled naturally aspirated diesel, but more on the gasoline engine at idle, because the almost-closed throttle holds its whole intake far below atmospheric (so on that engine the pull also goes on between intake strokes), while the diesel's port is only a little below atmospheric while air flows in; without the stem seal more oil reaches the worn guide (TM says only that the seal acts like an umbrella; no amount) and more oil is used. Q38(c): carbon holding an intake valve's face off its seat on the throttled gasoline engine joins the cylinder and the intake port; on the compression and power strokes gas goes from the cylinder into the intake port; on the exhaust stroke, with the engine still at idle, the cylinder is above atmospheric while the gas is pushed out and the intake is below atmospheric, so burnt gas goes into the intake port too; what is needed is only that the cylinder is above the intake's pressure, and the almost-closed throttle, holding the intake far below atmospheric, makes the difference larger; the gas is drawn back in on the next intake stroke, by this cylinder or, through the shared intake, by other cylinders, and the cylinder loses compression.",
+      "where": "Q38 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2",
+        "L07-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 17 (throttled below atmospheric)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-16 b(1), p. 4-16 (almost closed at idle, high vacuum); para 3-12 d(1) and e, p. 3-28"
+        }
+      ],
+      "note": "Chain: L07-C17 (both ports below atmospheric on the intake stroke; top of guide assumed near atmospheric), L07-C16 (throttled engine well below at idle; TM 'high vacuum' under the almost-closed throttle, a standing condition, and the port is open to the intake behind the throttle whatever the intake valve is doing), L01-C21 (diesel not throttled); a larger pressure difference across the same clearance moves more oil (leaks run from high to low pressure, L04-C31; more difference, more flow is the lesson's qualitative reading). The guide joins the port and the space above it, not the cylinder, so the leak there does not depend on the valve being open; second pass, 2026-12-13: a misconception line that said a leak on the compression or power stroke was impossible because the valve is closed was wrong for that reason and now names the real error (crediting cylinder pressure with driving a guide leak). The sources give no amounts; the criteria stay qualitative. Smoke as a sign is not in the sources; the criterion says so. Chain for (c), round 1 (2026-12-13; added so that a seat that does not seal, with the leak's direction, has an essential criterion, objective L07-O2): L07-C09 (the face on its seat is the cylinder-port boundary), L04-C31 (high to low), L07-C41 (the cylinder, and its port, above atmospheric while the burnt gas is pushed out), L07-C16 (the intake behind an almost-closed throttle far below atmospheric, a standing condition), L01-C02 (stroke order), L04 (low compression). The page's partly guided practice works an exhaust seat on compression and power only; the exhaust-stroke flow into the intake is not on the page. Round 2 revision (2026-12-14): (c) restates that engine A is still at idle, so the part stands alone when asked as its own message; the exhaust-stroke direction rests only on the cylinder being above the intake's pressure (a cylinder pushing gas out is above atmospheric, L07-C41; an intake at idle, behind the almost-closed throttle, is below it, L07-C16), the throttle making the difference larger without being required; the gas pushed back into the intake can be drawn in by this cylinder or, through the shared intake, by others (reasoning: the cylinders of one engine draw from one intake), and either is credited; (b) says 'more oil', not 'much more', since TM's umbrella gives no amount."
+    },
+    {
+      "id": "L07-C47",
+      "text": "Q39: sodium carries heat by moving between the hot head and the cooler stem (splashing, TM; evaporating and condensing, Heywood), and moving needs room, so a hollow filled right up would leave no room for the movement the sources describe; a loose seat insert has gas-filled gaps and less contact with the head, so heat from the seat crosses into the head poorly and the insert and valve run hotter; a valve that does not close squarely leaks cylinder gas into the port on compression and power and can burn; a rotator cannot fix a loose insert.",
+      "where": "Q39 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12 b (sodium splashes), c (inserts held by interference fit), f (held partly open, valve burns)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 15 (evaporation and condensation)"
+        },
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 14.5, pp. 600-603 (area; Table 14.3, air)"
+        }
+      ],
+      "note": "Chain for (a): TM and Heywood describe the sodium as moving (splashing; evaporating and condensing), and moving needs space; a full hollow leaves none, so that movement stops. Round 1 (2026-12-13): the earlier ending ('little better than solid metal') was removed: no catalogued source compares a full hollow with a solid stem, and liquid sodium itself conducts heat (general knowledge, not in the sources), so the claim and the criterion end where the sources support them; other reasons a learner gives are neither confirmed nor corrected. Chain for (b): L07-C11 (seat path), L07-C15 (gas gaps conduct poorly; less contact area), L07-C42 (leak), TM 3-12 f (burning), L07-C08 (what a rotator does). The criteria give no amounts and defer the repair to the manual."
+    },
+    {
+      "id": "L07-C48",
+      "text": "Q40: on a double overhead camshaft engine the camshafts leave with the head, so the chain must be released and taken off their sprockets and the timing re-set with the marks at assembly, while on a camshaft-in-block engine the camshaft, its gear drive and the lifters on it stay; the in-block camshaft is not freed by taking the head off, but is reached from the front of the block, where its gear and the thrust plate are (removal with the gear attached also credited; endwise removal with the lifters kept clear is credited but not required); the in-block layout has more moving mass per valve, so over the same speeds its loads grow more from slow to fast; after seats are recut and faces ground, the valve sits further up, its stem tip rises toward what pushes it, and lash decreases on both, corrected with the screw or a thinner shim.",
+      "where": "Q40 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2 d; para 3-13 c, e, f; para 3-14 d (shims of various thicknesses)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 737 (spring and inertia loads)"
+        }
+      ],
+      "note": "Chain: L07-C24/C25 (what the head carries), L07-C28/C29 (chain and tensioner link crankshaft and camshaft sprockets, so the chain must be off the camshaft sprockets for the head to lift), L07-C31 and L01 (timing marks), L07-C32 (the gear and thrust plate are on the front of an in-block camshaft, so it comes out endwise once they are off; lifters ride on the lobes, so they must be clear), L07-C27 (moving mass), and geometry: the valve closes upward against its seat, so removing metal from seat and face lets it close further up and its stem tip stands higher, closing the gap; a thinner shim or backing the screw off restores it. Interference credit: L01. All procedures and values: manual. Round 1 (2026-12-13): (b) now asks only about the in-block engine (the overhead camshaft case was the page's layout practice); the order 'gear off, then plate' is not required, because on many engines the camshaft comes out with its gear attached (technical note); the same-speed condition is stated in the prompt, and a learner who raises the diesel's lower speed or the lobe shapes is credited."
+    },
+    {
+      "id": "L07-C49",
+      "text": "Q41: on a turbocharged engine under load the intake port is above the pressure at the top of the guides even on the intake stroke, so a worn intake guide would pass air upward, not draw oil down; at idle or light load with little boost it may draw oil; other oil paths include worn rings and external leaks; missing or worn stem seals and worn exhaust guides count only with a reason that fits the taught pressures, because a stem seal only lets more oil reach its guide and the guide passes oil into the port only when the port is below the space at the top of the guide (on intake valves mainly at idle or light load; on the exhaust stroke the exhaust port is above that space, which pushes gas up); candidates outside the sources, such as the turbocharger's oil seals, are neither confirmed nor corrected; any observation that follows from the taught pressures or the earlier lessons and separates the candidate oil paths is credited, one being enough: for example low compression points to rings or a seat, not a guide, because the closed face on its seat seals the cylinder, unless the guide is so worn that the valve tips and does not seat, or oil on the outside of the engine points to an external leak; given the thrust plate's job as a premise, leaving it out leaves nothing designed for it to take the helical gears' rearward push or hold the camshaft forward, so the camshaft can move endwise and parts that rub wear.",
+      "where": "Q41 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2",
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 c (thrust plate, rearward thrust taken by the gear's rear face on the plate), d(1) (helical gears push the camshaft rearward); para 3-12 d(2)"
+        }
+      ],
+      "note": "Chain: L01-C04 (turbocharged air above atmospheric), L07-C17 (top of the guide near atmospheric; stated as an assumption), L04-C31 (high to low), L04 Core mechanism 5 and worked examples (worn rings, oil use), L07-C09 (a guide is outside the closed face-on-seat boundary). Boost at idle is not given by the sources; the criterion says the lesson cannot say. The thrust-plate consequences are reasoning from L07-C32; what fails first is not stated. Round 1 (2026-12-13): 'whatever the guide's wear' replaced by the tipping exception (L07-C43), which the page's misconception line states; worn exhaust guides are no longer credited as an oil path without a reason consistent with the pressures (technical note); claim 2 now states the plate's job as the helper's premise, so the item asks for the consequences, not the job. Round 2 revision (2026-12-14): Q41 is asked in three lettered parts (claim 1; other oil paths and how to tell them apart; claim 2), and the prompt no longer says each claim has a right and a wrong part. Stem seals are now credited under the same pressure condition as the guides they sit on (L07-C06: the seal limits the oil reaching the guide; L07-C17 and L01-C04: the ports' pressures), not outright; the turbocharger's seals are not in the course's sources, so the tutor neither confirms nor corrects them. Change after approval (2026-12-14, round 3 note F052): Q41 version 4; the 'telling apart' criterion credits any observation that follows from the taught pressures or the earlier lessons and separates the candidate oil paths, one being enough, with low compression (L04 method) and oil on the outside of the engine (an external leak, a candidate named in the same criterion) as examples."
+    },
+    {
+      "id": "L07-C50",
+      "text": "Q42: given as a premise that a flat lifter is made to turn because the lobe meets its face off center, a lifter that cannot turn has the lobe sliding over one strip of its face, so the life increase that turning gives is lost and wear is faster (wear along one track is credited, not required); a roller whose axle swings away from the camshaft's line is dragged sideways and skids, so the contact slides again and the roller's lower friction and wear are lost.",
+      "where": "Q42 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 i (turning makes the face roll and rotate rather than slide; greatly increases life); para 3-13 h(1) (roller tappets reduce wear)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 738 (cam/lifter contact the largest friction; rollers about half)"
+        }
+      ],
+      "note": "Chain for (a): reverse of L07-C35: without turning, the off-center contact slides over the same strip. Chain for (b): from L07-C37: a roller rolls only square to its axle; any component of the lobe's motion along the axle must be taken by sliding. The appearance of a worn face is reasoning, credited qualitatively; how wear is judged is in the manual."
+    },
+    {
+      "id": "L07-C51",
+      "text": "Explore question: the face is off the seat while the valve is open, so the seat path carries no heat then; during the exhaust stroke, with the hottest gas passing, only the stem-and-guide path works.",
+      "where": "Core mechanism, continued: why exhaust valves are built differently (Explore question)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 14.5, p. 600 (conduction through contact)"
+        }
+      ],
+      "note": "Chain: conduction across the seat needs contact (L07-C11); the exhaust valve is open while the burnt gas is pushed out (L01), so during that time only the stem path conducts."
+    },
+    {
+      "id": "L07-C52",
+      "text": "Every value and procedure for a given engine (its layout and camshaft drive, guide clearance, seat and face angles, spring checks, valve lash, camshaft end movement, how parts are removed, fitted and checked, including how seat inserts are fitted, how a compression check is done, and how sodium-filled valves are handled and disposed of) comes from that engine's manual or the mechanic; the lesson gives none.",
+      "where": "Orientation; Core definitions (Valve seat; Interference fit); Shop connection (values; sodium-filled valves); References (Engine manual only); worked examples (tutor notes); Q39-Q41 criteria",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L07-O1",
+        "L07-O2",
+        "L07-O3"
+      ],
+      "citations": [],
+      "note": "Learner scope and CLAUDE.md: specifications are looked up, never invented. Round 1 notes (2026-12-13): the seat-insert fitting method is now deferred to the manual on the page, and the Shop connection points to the manual or the mechanic for handling sodium-filled valves; the page asserts nothing about the hazard itself, which no catalogued source covers."
+    },
+    {
+      "id": "L07-C53",
+      "text": "Positions in the valve assembly: the keepers are at the top of the stem and lock the retainer to it; the retainer sits on top of the spring; the stem seal sits on the stem at the top of the guide, put on before the spring; the guide is the bore the stem slides in, opening into the port at its lower end; the face is the angled band on the head that touches the seat.",
+      "where": "Core definitions (the names and their order); figure 'A valve and its parts' (names practice); Q37",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L07-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-50, PDF page 104, image 2 (page image checked: VALVE KEEPERS, VALVE RETAINER, VALVE SPRING, VALVE SEAL, VALVE); Fig. 3-49, PDF page 104, image 1 (guides); Fig. 3-48, PDF page 103 (seat and face); para 3-12 c-e"
+        }
+      ],
+      "note": "Positions are as drawn in TM's figures; the figure builder must place labels from these figures, not from memory."
+    },
+    {
+      "id": "L07-C54",
+      "status": "reasoning",
+      "text": "Two gears that mesh directly turn opposite ways, so with a direct crankshaft-to-camshaft gear pair the camshaft turns the other way from the crankshaft; a chain or belt wrapped round two sprockets carries them round the same way.",
+      "where": "Core mechanism, continued: driving and holding the camshaft (Three drives: gears, chain); figure 'Gears, chain and belt' (caption, note, animation)",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13 d(1)-(3), pp. 3-29 to 3-30 (gear drive meshes directly; chain and belt link the sprockets); Fig. 3-53, PDF page 106 (page image checked)"
+        }
+      ],
+      "note": "Chain: where two gears mesh, the teeth at the contact move together in the same direction, which on the two wheels means opposite senses of turning; a chain or belt round the outside of both sprockets moves each sprocket's rim the same way it runs, so both turn the same way. With an idler gear between (L01) the camshaft turns the same way as the crankshaft; the lesson does not say so and no bank item depends on turning direction. Added in the second pass, 2026-12-13, because the figure plan had said both shafts turn the same way in every panel; the figure builder drew the gears correctly."
+    },
+    {
+      "id": "L07-C55",
+      "text": "Independent practice: on a two-stroke diesel with exhaust valves only, taking the space under the valve cover to be near atmospheric as on a four-stroke engine (stated in the problem), a worn exhaust guide joins the exhaust port and the oily space at the top of the guide; while the exhaust valve is open and the burnt gas is pushed out, the port is above atmospheric, so gas goes up past the stem into the space under the valve cover; the exhaust valve opens once every crankshaft turn, so this happens once a turn, not once every two; of TM's three reasons for a close guide fit, (2) and (3) apply, reason (2), worded for the exhaust stroke, applying while the exhaust valve is open (a two-stroke engine has no separate exhaust stroke), and (1), oil sucked in past an intake valve's stem on the intake stroke, cannot, because the engine has no intake valves. A learner who questions the near-atmospheric assumption on a two-stroke engine, or who says the port may stay above atmospheric between openings so that the leak lasts longer, is credited.",
+      "where": "Worked examples and practice (on your own; tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L07-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-14, pp. 2-15 to 2-17 (two-stroke diesels: air through ports, exhaust valves in the head); para 3-12 d(1)-(3), p. 3-28 (the three reasons)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (uniflow two-stroke: the burned gases exhaust through valves in the head; air inlet ports in the liner)"
+        }
+      ],
+      "note": "Chain: L01-C10 (verified: a two-stroke completes a cycle every crankshaft turn; uniflow designs have exhaust valves in the head and intake ports in the liner, so the exhaust cam turns at crank speed); L07-C41 (while gas is pushed out through the port, the port is above atmospheric; the space at the top of the guide is assumed near atmospheric, L07-C17); L04-C31 (high to low). Replaces the earlier independent problem (a guide worn so that the valve tips, L07-C43), which gave the same answer as the partly guided one. Round 2 revision (2026-12-14): the near-atmospheric premise for the space under the valve cover rests on a vented four-stroke crankcase (L04; glossary 'Crankcase': vented on a four-stroke engine), so the problem now states it as an assumption; TM's reason (2) is worded 'during the exhaust stroke' (para 3-12 d(2)), and a two-stroke engine scavenges instead of having an exhaust stroke (TM para 2-14), so the note reads it as the time the exhaust valve is open; the guide joins the port to the space above whatever the valve is doing (L07-C46 note), so a learner who says the leak may go on between openings is credited. The sources give no pressures for either case."
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "lesson_id": "L01",
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 2,
+      "depth": "D1",
+      "demands": [
+        "describe",
+        "explain"
+      ],
+      "concept_ids": [
+        "tdc-bdc",
+        "four-stroke",
+        "valve-states"
+      ],
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "prompt": "Start with the piston at TDC at the beginning of the intake stroke and turn the crank 720 degrees. For each 180-degree segment, say which way the piston moves, which valve(s), if any, are open for most of that segment, and what the gas in the cylinder is doing. Where in the 720 degrees are the piston's TDC and BDC positions? Then explain why both valves must be closed during the power stroke.",
+      "answer_criteria": [
+        "0-180: down, intake open, air drawn or pushed in",
+        "180-360: up, both closed, air compressed and heated",
+        "360-540: down, both closed, combustion gas expanding and pushing piston",
+        "540-720: up, exhaust open, burned gas pushed out",
+        "TDC at 0/360/720 and BDC at 180/540; both valves briefly open near the 720/0 TDC (overlap) if discussed",
+        "Both valves closed during power: the expanding gas must push on the piston rather than escape, so its pressure does work on the piston"
+      ],
+      "common_misconceptions": [
+        "Says one valve is always open",
+        "Confuses piston direction with valve motion",
+        "Places the power stroke on every revolution"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "explain",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "four-stroke",
+        "cam-crank-timing"
+      ],
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "prompt": "Someone tells you: 'The 2:1 cam gear is just a design convention. A camshaft could turn at crank speed if the lobes were shaped differently.' (a) For a four-stroke engine with one lobe per valve, what is wrong with that claim? Explain what physical requirement fixes the speed, and why reshaping the lobe cannot get around it. (b) In a two-stroke diesel with exhaust valves in the head, what speed must the exhaust cam turn at, and why?",
+      "answer_criteria": [
+        "Each valve must open once per cycle",
+        "One four-stroke cycle takes two crank revolutions (720 degrees)",
+        "ESSENTIAL for score 2: periodicity. Anything turning at crank speed repeats its motion every 360 degrees whatever the lobe shape, so the valve would also open on the wrong stroke (compression or power); restating 'it is not a convention' without this step is partial",
+        "(b) Crank speed: a two-stroke completes a cycle every revolution, so each exhaust valve must open once per revolution",
+        "Noting that a multi-lobe cam could turn slower is a bonus, not required"
+      ],
+      "common_misconceptions": [
+        "Justifies by the gear ratio alone (circular)",
+        "Says four strokes means four revolutions",
+        "Believes all engines' cams turn at half speed (false for two-strokes)"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 2,
+      "depth": "D1",
+      "demands": [
+        "recall",
+        "explain",
+        "predict"
+      ],
+      "concept_ids": [
+        "compression-ignition",
+        "four-stroke"
+      ],
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "prompt": "(a) In a diesel cylinder, what is being compressed, and when does fuel arrive? (b) Use your answer to predict why a diesel with badly worn piston rings (the springy rings that seal the gap between the piston and the cylinder wall) is often hard to start on a cold morning, when a gasoline engine with similar wear might still start.",
+      "answer_criteria": [
+        "Air only is compressed; fuel is injected near the end of compression",
+        "Ignition depends on the compressed air being hot enough to ignite the injected fuel",
+        "Leakage past rings lowers peak compression pressure, so peak air temperature is lower (cold walls absorbing heat is a bonus point, not required)",
+        "Gasoline ignition comes from a spark, so it depends less on reaching autoignition temperature"
+      ],
+      "common_misconceptions": [
+        "Says diesels compress a premixed fuel-air charge",
+        "Treats glow plugs as spark plugs that fire each cycle",
+        "Says worn rings matter only for oil consumption"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "diagnose"
+      ],
+      "concept_ids": [
+        "cam-crank-timing",
+        "valve-states",
+        "injection-timing"
+      ],
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "prompt": "During reassembly of a gear-driven diesel with a separately driven mechanical injection pump, the cam gear goes in one tooth *advanced* from its timing mark (the cam gear has 40 teeth); the pump gear is correct. (a) By roughly how many crank degrees are the valve events now shifted, and in which direction relative to the piston? (b) At the TDC between the exhaust and intake strokes, which valve is now open further than designed, and why does that matter on a diesel? (c) Has injection timing relative to the piston changed? Has it changed relative to the valve events? (d) Now the reverse: the cam is right, but the pump is timed so that injection starts well before the piston reaches the top of compression. Predict what that cylinder experiences, and why.",
+      "answer_criteria": [
+        "(a) One cam turn = 720 crank degrees, so one tooth of 40 = 720/40 = 18 crank degrees; every valve event happens about 18 degrees earlier",
+        "(b) The intake valve: it opens earlier, so it is further open at that TDC (the exhaust closes earlier, so it is less open); clearances on a diesel are small, so the intake valve is closer to the piston, a contact risk; assume interference and never force rotation",
+        "(c) Injection relative to the piston is unchanged (pump is separately timed and correct); relative to the valve events it is now about 18 degrees late",
+        "(d) ESSENTIAL: combustion pressure rises while the piston is still moving up, so the pressure pushes against the piston and work is lost; extra effects (harsh or noisy running, higher peak pressure) are a bonus and engine-dependent"
+      ],
+      "common_misconceptions": [
+        "Claims the camshaft drives the pistons",
+        "Uses 360/N instead of 720/N",
+        "Assumes correct valve timing guarantees correct injection timing when the pump is timed separately",
+        "Thinks earlier injection is always more power"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 3,
+      "depth": "D2",
+      "demands": [
+        "diagnose",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "four-stroke",
+        "valve-states",
+        "cam-crank-timing",
+        "tdc-bdc"
+      ],
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "prompt": "The cylinder head is off a pushrod (cam-in-block) diesel on the bench. You rotate the crank and number 1 piston comes up to TDC. A helper says 'that's TDC on the compression stroke.' Is that statement meaningful with the head off? What could you look at to decide which TDC this corresponds to? What would be different if this were an overhead-cam engine?",
+      "answer_criteria": [
+        "With the head off there are no valves over the bore, so nothing is being compressed or exhausted; the statement can only mean which TDC of the cycle this position matches (the end of the compression stroke or of the exhaust stroke)",
+        "Crank and piston position alone repeat every 360 degrees, so they cannot distinguish the two TDCs",
+        "Which TDC it corresponds to is set by camshaft position: on a cam-in-block engine, check number 1's lifters or cam lobes (both lifters on the base circle means number 1 is at the end of its compression stroke) and/or the timing-gear and injection-pump marks",
+        "On an overhead-cam engine the camshaft leaves with the head, so the block alone usually cannot tell you, unless some other part driven at camshaft speed with timing marks (such as an injection pump) remains on the engine"
+      ],
+      "common_misconceptions": [
+        "Assumes upward motion means compression",
+        "Forgets the valves are in the head",
+        "Assumes a disassembled timing train is still in time"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 5,
+      "depth": "D2",
+      "demands": [
+        "diagnose",
+        "predict"
+      ],
+      "concept_ids": [
+        "valve-states",
+        "four-stroke",
+        "cam-crank-timing",
+        "tdc-bdc"
+      ],
+      "objective_ids": [
+        "L01-O5",
+        "L01-O1"
+      ],
+      "prompt": "The head is installed and the engine has mechanically adjusted valve clearance. You are asked to put cylinder 1 at TDC before checking its valve clearance. The timing mark lines up. When you try to wiggle number 1's two rocker arms, neither has any free play. What TDC is this most likely to be? If you then rocked the crank slightly back and forth, what would you expect the two rockers to do? What would you do next, and why does it matter for checking clearance?",
+      "answer_criteria": [
+        "This is TDC on the exhaust stroke (end of exhaust / start of intake), with the valves in overlap: both valves are slightly open, so the rockers are loaded",
+        "At TDC on the compression stroke both valves are closed and both rockers have free play (lash)",
+        "Rotate the crank one full turn (360 degrees) to reach TDC on the compression stroke for that cylinder, then re-check",
+        "Clearance must be measured with the valve closed and the lifter on the cam base circle; follow the engine's manual procedure",
+        "Rocking the crank slightly makes the two rockers move in opposite senses: around overlap one valve is closing while the other is opening (the exhaust closing, the intake opening)"
+      ],
+      "common_misconceptions": [
+        "Assumes the timing mark alone identifies TDC on the compression stroke",
+        "Turns only 180 degrees",
+        "Believes tight rockers mean the clearance is already zero and needs adjusting",
+        "Expects both rockers to move together in the same sense, or neither to move, when the crank is rocked"
+      ]
+    },
+    {
+      "id": "Q18",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 4,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "diagnose",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "compression-ignition",
+        "four-stroke",
+        "injection-timing"
+      ],
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "prompt": "A hobbyist leaves a diesel's injectors in place but stops supplying them with fuel. Instead he mixes fuel into the air going into the engine, so each cylinder now draws in a fuel–air mixture on the intake stroke. The pistons and cylinder head are the originals, so the compression ratio is unchanged. As soon as the engine runs under any load it makes a loud hammering noise. (a) Explain what is happening in the cylinder during the compression stroke, and why. (b) He tells you: 'The injection system only decides how much fuel goes in, and the high compression ratio is there to make the air hot enough to light it.' Evaluate that claim.",
+      "answer_criteria": [
+        "The intake stroke now carries fuel, so the compression stroke squeezes a fuel–air mixture instead of air only",
+        "The compression ratio is still the diesel's, so the charge is heated to a temperature at which the fuel ignites by itself (this is what a diesel's compression is for)",
+        "ESSENTIAL for score 2: because the fuel is mixed through the charge for the whole compression stroke, nothing controls when ignition starts. The mixture self-ignites as it heats, either early (before the piston reaches the top) or all at once through the charge, at a time the engine does not control; this uncontrolled self-ignition is the hammering. Accept either line when it is reasoned from the fuel being present throughout compression. 'Too much compression' or 'too much fuel' without the fuel being present throughout is partial",
+        "(b) The claim is incomplete: a diesel can use its high compression ratio only because the fuel is injected late, near the end of compression, so the timing of injection decides when burning starts as well as the amount of fuel delivered. With the fuel premixed, the same ratio is the cause of the trouble. Contrast: a gasoline engine does compress a mixture, so it keeps its ratio low enough to avoid self-ignition and starts the burning with a timed spark",
+        "Bonus, not required: burning that starts while the piston is still rising pushes against it, so it is harsh and loses work"
+      ],
+      "common_misconceptions": [
+        "Treats the injection system as only deciding how much fuel goes in, whose timing does not matter",
+        "Thinks the high compression ratio matters only for lighting the fuel, not for when it lights",
+        "Assumes a fuel–air mixture waits for the piston to reach the top (or for a spark) before it ignites"
+      ]
+    },
+    {
+      "id": "Q19",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 4,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "injection-timing",
+        "cam-crank-timing"
+      ],
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "prompt": "Two diesels, each with a 48-tooth camshaft gear, have that gear installed two teeth retarded. Engine A has a separately driven injection pump that was timed correctly. Engine B has mechanical unit injectors pushed by lobes on the engine camshaft. For each engine, predict what happens to (a) valve timing relative to the piston and (b) injection timing relative to the piston. (c) A mechanic says 'the cam is only two teeth out, so the injection is fine on both.' Evaluate.",
+      "answer_criteria": [
+        "(a) Both engines: one cam turn = 720 crank degrees, so one tooth of 48 = 720/48 = 15 crank degrees and two teeth = 30 crank degrees; every valve event is about 30 degrees later relative to the piston",
+        "(b) Engine A: injection relative to the piston unchanged (separately timed pump); Engine B: injection is also retarded, because the same camshaft drives the injectors",
+        "(c) True for A only; on B one cam timing sets both, so injection is retarded too. (On A, injection is now about 30 degrees earlier relative to the valve events, though still correct relative to the piston.)"
+      ],
+      "common_misconceptions": [
+        "Assumes cam timing never affects injection",
+        "Assumes cam timing always sets injection",
+        "Ignores the injection drive layout",
+        "Uses 360/N instead of 720/N, so gets half the shift"
+      ]
+    }
+  ]
+}

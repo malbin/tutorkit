@@ -1,0 +1,205 @@
+{
+  "lesson_id": "L06",
+  "questions": [
+    {
+      "id": "Q31",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 1,
+      "depth": "D1",
+      "demands": [
+        "identify",
+        "describe",
+        "explain"
+      ],
+      "concept_ids": [
+        "engine-balance",
+        "torsional-vibration"
+      ],
+      "objective_ids": [
+        "L06-O1",
+        "L06-O3"
+      ],
+      "prompt": "(a) Sort these into the parts that go round with the crankshaft and the parts that slide back and forth along the cylinder: the piston rings, the crankpin, the piston pin, the big end of the connecting rod, the two side pieces of a crank throw that hold the crankpin out from the main journals, the piston, the upper end of the connecting rod. (b) At which end of the crankshaft is the vibration damper fitted, and what is it there to do (one sentence)? (c) Why is a counterweight put on the opposite side of the crankshaft from its throw, and not somewhere else?",
+      "answer_criteria": [
+        "(a) Go round with the crankshaft: the crankpin, the throw's side pieces, the rod's big end. Slide back and forth (reciprocating): the piston, its rings, the piston pin, the rod's upper end. The rod itself is part of both: its big end goes round, its upper end slides",
+        "(b) At the end opposite the power output, away from the flywheel (in the course's drawing, the front end); it absorbs the twisting vibration of the crankshaft (torsional vibration). 'It balances the crankshaft' is not credited",
+        "(c) A part held off-center pulls the crankshaft outward toward its own side as it turns, in a direction that turns with it; a weight exactly opposite (180 degrees away) pulls the other way at every moment, so the two pulls cancel when they are the same size"
+      ],
+      "common_misconceptions": [
+        "Puts the whole connecting rod in one group",
+        "Calls the piston pin a rotating part because the rod swings on it",
+        "Says the damper is on the flywheel end, or that it balances the crankshaft like a counterweight",
+        "Says the counterweight is there to add weight or inertia, not to pull against the throw"
+      ]
+    },
+    {
+      "id": "Q32",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 4,
+      "depth": "D2",
+      "demands": [
+        "explain",
+        "quantify"
+      ],
+      "concept_ids": [
+        "engine-balance"
+      ],
+      "objective_ids": [
+        "L06-O1"
+      ],
+      "prompt": "A single-cylinder engine runs on a test bench at a steady speed. For its reciprocating parts, a calculation gives an up-and-down inertia force on the engine of 9.6 kN away from the crankshaft when the piston is at TDC, and 5.6 kN toward the crankshaft when it is at BDC. (a) Split each of these two values into its once-per-turn part and its twice-per-turn part. Explain, from the way each part points at TDC and at BDC, how you can make the split. (b) What is the engine's rod ratio? (c) Its stroke is 100 mm and its reciprocating mass 1.5 kg. About how fast, in rpm, is it running? Show each step. (d) The same engine is rebuilt with a longer connecting rod, on the same crankshaft (same stroke); take the reciprocating mass as unchanged, and it runs at the same speed. Which of your two parts from (a) changes, and which way? Why does the rod's length matter to that part and not to the other?",
+      "answer_criteria": [
+        "(a) Reasoning: at TDC both parts push the engine the same way, away from the crankshaft, so 9.6 kN = once-per-turn peak + twice-per-turn peak; at BDC the once-per-turn part pushes toward the crankshaft while the twice-per-turn part still pushes away, so the BDC value (5.6 kN, pointing to the crankshaft) is the once-per-turn peak minus the twice-per-turn peak",
+        "(a) Arithmetic: adding the two equations, twice the once-per-turn peak = 9.6 + 5.6 = 15.2 kN, so the once-per-turn peak is 7.6 kN; subtracting, twice the twice-per-turn peak = 9.6 - 5.6 = 4.0 kN, so it is 2.0 kN. At TDC: 7.6 away + 2.0 away = 9.6; at BDC: 7.6 toward and 2.0 away = 5.6 toward. (Working with signs, +9.6 and -5.6, gives the same: (9.6 - (-5.6)) / 2 = 7.6 and (9.6 + (-5.6)) / 2 = 2.0)",
+        "(b) The twice-per-turn peak is the once-per-turn peak divided by the rod ratio, so the rod ratio = 7.6 / 2.0 = 3.8. (Equivalent: (1 + 1/R) / (1 - 1/R) = 9.6 / 5.6, which gives R = (9.6 + 5.6) / (9.6 - 5.6) = 3.8)",
+        "(c) The once-per-turn peak is reciprocating mass x crank radius x angular speed squared. Crank radius 100 / 2 = 50 mm = 0.050 m; angular speed squared = 7 600 / (1.5 x 0.050) = about 101 300; angular speed = about 318 radians per second; / 6.2832 = about 50.7 turns per second; x 60 = about 3 040 rpm, about 3 000 rpm",
+        "(d) Scored on the reason, not the direction (a figure caption states the direction): the twice-per-turn part exists because the connecting rod tilts as the crank turns, which makes the piston move faster through the upper half of its stroke than through the lower half; a longer rod tilts less for the same crank radius, so that difference, and with it the twice-per-turn part, gets smaller (it is the once-per-turn peak divided by the rod ratio, which is now larger). The once-per-turn part is what the force would be with a rod so long that it hardly tilts, so it depends on the reciprocating mass, the crank radius and the speed, not on the rod's length, and stays 7.6 kN. 'The twice-per-turn part gets smaller' without the rod's tilt as the reason is not credited. If the answer gives only the formula's reason (the twice-per-turn part is the once-per-turn part divided by the rod ratio, and the rod ratio is now larger), ask once why the rod ratio appears in that part, without mentioning the tilt; credit the reason if the rod's tilt then comes; if it does not, the reason is not credited"
+      ],
+      "common_misconceptions": [
+        "Treats 9.6 and 5.6 kN as the two parts instead of as their sum and difference",
+        "Says both parts point the same way at BDC, so cannot split the values",
+        "Multiplies by the rod ratio instead of dividing, or takes the ratio of the totals (9.6 / 5.6) as the rod ratio",
+        "Leaves the stroke as the radius (0.100 m instead of 0.050 m; gives about 2 150 rpm)",
+        "Forgets the square root, or stops at radians per second without converting to rpm",
+        "Says the twice-per-turn part comes from a bent or out-of-round crankshaft, so the rod's length cannot change it",
+        "Says a longer rod changes the once-per-turn part too, or makes the twice-per-turn part larger"
+      ]
+    },
+    {
+      "id": "Q33",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "quantify"
+      ],
+      "concept_ids": [
+        "engine-balance"
+      ],
+      "objective_ids": [
+        "L06-O2",
+        "L06-O1"
+      ],
+      "prompt": "An in-line four-cylinder engine has throws 1 and 4 pointing one way and throws 2 and 3 pointing the opposite way. Its stroke is 90 mm, its rod ratio 3.2, and each cylinder's reciprocating mass should be 1.20 kg. After a careless repair, cylinder 3 has been given a piston and pin that make its reciprocating mass 1.35 kg; nothing else was changed. Compare the engine's up-and-down inertia forces at 1800 rpm and at 3600 rpm: which of them still cancel and which do not, how large each one that is left over is, how many times per crankshaft turn it comes, and what doubling the speed does to it. Does anything now rock the engine end to end? Explain why or why not.",
+      "answer_criteria": [
+        "Once-per-turn parts: each cylinder's is its own reciprocating mass x crank radius x angular speed squared, pointing with its throw. 1 and 4 against 2 and 3 cancelled only because the masses were equal; now cylinder 3's is larger, so the extra 0.15 kg leaves an uncancelled once-per-turn force of 0.15 x crank radius x angular speed squared (the counterweights are part of the unchanged crankshaft and do nothing new about it)",
+        "Numbers at 1800 rpm: 30 turns per second, angular speed about 188.5 radians per second, crank radius 0.045 m, crank radius x angular speed squared = about 1 600 m/s2; leftover once-per-turn force about 0.15 x 1 600 = 240 N, once per turn",
+        "Twice-per-turn parts: the four cylinders' twice-per-turn parts point the same way at every moment (doubling 0 and 180 degrees gives 0 and 360), so they add rather than cancel: (1.20 + 1.20 + 1.35 + 1.20) x 1 600 / 3.2 = about 2.5 kN at 1800 rpm, twice per turn (about 2.4 kN would be the figure with matched parts)",
+        "Doubling the speed multiplies every inertia force by 2 x 2 = 4: at 3600 rpm the leftover once-per-turn force is about 0.96 kN (once per turn, now 60 times a second) and the twice-per-turn total about 9.9 kN (120 times a second); the ratio between them stays the same",
+        "Rocking (essential): before the repair the front half mirrored the back half (cylinders 2 and 3 a matched pair), so nothing rocked; now the leftover once-per-turn force acts at cylinder 3, not at the middle of the engine, so the mirror image is broken and it rocks it end to end once per turn, as well as shaking it. Credit if given: cylinder 3's extra twice-per-turn part (0.15 x 1 600 / 3.2 = about 75 N at 1800 rpm) is off the middle too, so there is also a small twice-per-turn rocking"
+      ],
+      "common_misconceptions": [
+        "Says the once-per-turn forces still cancel because the throws are still 180 degrees apart",
+        "Says the counterweights take care of the heavier piston",
+        "Says the twice-per-turn forces cancel in an in-line four",
+        "Doubles the forces when the speed doubles",
+        "Computes the leftover from the whole 1.35 kg instead of the 0.15 kg difference",
+        "Says nothing rocks because the throws are still a mirror image, ignoring the unequal masses"
+      ]
+    },
+    {
+      "id": "Q34",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "evaluate-claim",
+        "tradeoff",
+        "quantify"
+      ],
+      "concept_ids": [
+        "engine-balance"
+      ],
+      "objective_ids": [
+        "L06-O2",
+        "L06-O1"
+      ],
+      "prompt": "At a vintage show, an old stationary single-cylinder four-stroke diesel runs at 500 rpm (stroke 200 mm, rod ratio 4.5, reciprocating mass 12 kg). Next to it a small in-line four-cylinder four-stroke car engine runs at 4000 rpm (stroke 80 mm, rod ratio 3.2, reciprocating mass 0.45 kg per cylinder, throws 1 and 4 opposite 2 and 3). A visitor says: 'The old single is much smoother; the four buzzes. So one big cylinder runs smoother than four small ones.' Evaluate the claim. Say what 'smoother' could mean here, compare the two engines on each meaning, using numbers where you can, and say what the comparison does and does not show about the number of cylinders.",
+      "answer_criteria": [
+        "Separates at least these meanings: the force that shakes the engine as a whole (how big, how often), and how evenly the power strokes push the crankshaft round (Lesson 5); crankshaft twist may be named but matters little for two short crankshafts",
+        "Single cylinder, shaking: nothing cancels its up-and-down inertia force; crank radius 0.1 m, angular speed about 52.4 radians per second, crank radius x angular speed squared about 274 m/s2, once-per-turn part about 12 x 274 = 3.3 kN and twice-per-turn part about 3.3 / 4.5 = 0.73 kN; counterweights can reduce the up-and-down once-per-turn part only partly (by trading it for a sideways one)",
+        "Four, shaking: the once-per-turn parts cancel; the four twice-per-turn parts add: crank radius 0.04 m, angular speed about 419 radians per second, crank radius x angular speed squared about 7 020 m/s2, per cylinder 0.45 x 7 020 / 3.2 = about 0.99 kN, total about 3.9-4.0 kN, twice per turn, about 133 times a second (the single's once-per-turn force comes about 8 times a second)",
+        "So the shaking forces are of the same size; the four's comes much more often. The big difference between the engines is speed, not cylinder count: forces grow with the square of rpm, and the same four at 500 rpm would have a twice-per-turn total of only about 1/64 of 3.9 kN, about 60 N",
+        "Power strokes: the single gets one push every 720 degrees and coasts on its flywheel the rest of the time; the four gets one every 180 degrees. On this meaning the four is far smoother",
+        "Verdict and trade-off: the claim mixes up speed with layout and is wrong as a general rule. One big cylinder has heavy reciprocating parts, so it has to run slowly to keep its inertia forces down; more, smaller cylinders allow a higher speed and give more even power strokes, but an in-line four still keeps an uncancelled twice-per-turn shake. Credit if given, not required (the lesson does not teach it): designers limit cylinder size for this reason (Heywood p. 20)"
+      ],
+      "common_misconceptions": [
+        "Accepts the claim because the single looks steadier, without separating meanings",
+        "Says more cylinders always shake less, or that an in-line four cancels all its inertia forces",
+        "Compares the two at their different speeds without noticing that speed, not cylinder count, sets most of the force",
+        "Forgets the square: scales the forces by 8 instead of 64 between 500 and 4000 rpm",
+        "Says counterweights cancel the single's inertia force completely"
+      ]
+    },
+    {
+      "id": "Q35",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 2,
+      "depth": "D2",
+      "demands": [
+        "explain",
+        "predict-change"
+      ],
+      "concept_ids": [
+        "torsional-vibration"
+      ],
+      "objective_ids": [
+        "L06-O3"
+      ],
+      "prompt": "A long in-line six-cylinder diesel (made up for this question) is built the other way round from the drawings in the lesson: its flywheel, and the coupling to the pump it drives, are at the end where cylinder 1 is, and the other end of its crankshaft, beyond cylinder 6, drives nothing. (a) Which cylinders' power strokes twist its crankshaft most, and why those? Explain how the twisting becomes a vibration. (b) At which end would you expect its vibration damper, and why there and not next to the flywheel? (c) The damper is the type whose two pieces are joined by bonded rubber. Predict what happens to its job, and to the crankshaft, in each of two cases: the rubber has gone hard with age and no longer gives; the rubber has torn away from one of the two pieces all round.",
+      "answer_criteria": [
+        "(a) The cylinders furthest from the flywheel, here cylinders 6 and 5 at the end away from cylinder 1: each power stroke pushes on its crankpin and twists the crankshaft along its length between that crankpin and the flywheel end, where the output is taken, and their push has to twist the longest length of shaft. As the push falls away the shaft unwinds; repeated with every power stroke, this winding and unwinding is a twisting (torsional) vibration, with the free end of the shaft getting ahead of and falling behind the rest. Naming cylinder 1 or the front cylinders of the lesson's drawings is not credited",
+        "(b) At the cylinder-6 end, the free end opposite the output (TM 9-8000: at the end opposite the output), because that is where the twisting motion is largest: the heavy flywheel and the pump hold the cylinder-1 end comparatively steady, so a damper next to the flywheel would have almost no twisting motion to work on",
+        "(c) The damper works because its outer piece tends to keep turning at a steady speed while the hub follows the crankshaft's end, and the rubber between them is squeezed and released as they move relative to each other, storing energy and giving it back. Hardened rubber: the two pieces turn as one solid lump, nothing is squeezed and released, so the twisting is no longer absorbed",
+        "(c) Rubber torn free: the outer piece is no longer linked to the hub (it may slip round on it), so it does nothing to the crankshaft's twisting either. In both cases the crankshaft twists and unwinds more freely, so the twisting vibration it was fitted to absorb returns; how a damaged damper is checked, and what else it may lead to, is for the engine manual"
+      ],
+      "common_misconceptions": [
+        "Says the damper balances the crankshaft or cancels the pistons' up-and-down forces",
+        "Puts the damper at the cylinder-1 end, or names cylinder 1, because the lesson's drawings have the damper by cylinder 1",
+        "Puts the twist at the flywheel end, or says all cylinders twist the shaft equally",
+        "Says hardened rubber makes the damper work better because it is stiffer",
+        "Invents consequences or inspection limits that the sources do not give"
+      ]
+    },
+    {
+      "id": "Q36",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 4,
+      "depth": "D2",
+      "demands": [
+        "diagnose"
+      ],
+      "concept_ids": [
+        "torsional-vibration",
+        "engine-balance"
+      ],
+      "objective_ids": [
+        "L06-O3",
+        "L06-O1",
+        "L06-O2"
+      ],
+      "prompt": "An in-line six-cylinder diesel ran without noticeable vibration before its rebuild. Afterwards it has a vibration that was not there before. Two things are known about the rebuild: the old vibration damper was refitted although its rubber was cracked, and one cylinder was given a replacement piston from a different supplier, which was not weighed. Reason about these candidates and any others you think of: what each would change in the engine, what you would expect to notice that would point to one rather than another, and what you would check, and where you would get the method and the limits.",
+      "answer_criteria": [
+        "Damper: if the cracked rubber no longer links the two pieces properly, the damper stops absorbing the twisting vibration from the power strokes, so the crankshaft's twisting vibration returns. It comes from the power strokes, which twist the shaft again and again, not from the weights of the moving parts",
+        "Unweighed piston: if its reciprocating mass differs from the others, that cylinder's up-and-down inertia force is no longer matched, so the in-line six's cancellation fails and an uncancelled once-per-turn force is left (with a smaller twice-per-turn part, the rod ratio times smaller; credit if given). Because it acts at one cylinder, off the middle, it also rocks the engine end to end. It is an inertia force, so it grows with the square of the speed",
+        "An observation that would tell the two apart, resting on what each one is: a shake of the whole engine that comes once per crankshaft turn and grows steadily with the square of the speed (twice the speed, four times the shake) fits anything out of balance that goes round or up and down once per crankshaft turn (something fitted to the flywheel end, for example); of these, the mismatched piston is the one the scenario supplies. A vibration that does not follow that pattern, for example one that does not come once per turn, points away from the piston, toward the other candidates (the power strokes, with the damper or a cylinder at fault, or the mountings). Credit, not required: an answer that the twisting vibration shows most at particular speeds (the lesson does not teach this and the course's sources do not cover it, so the tutor credits the idea without confirming or correcting it). A test such as changing the load at a steady speed is reasonable only if the learner notes that a weak or misfiring cylinder would also change with load, so it does not single out the damper",
+        "At least one other reasonable candidate is considered and fitted into the same scheme, for example a cylinder not firing or firing weakly (uneven power strokes, Lesson 5), loose engine mountings, or something fitted to the flywheel end",
+        "Checks and limits come from the engine manual or from the mechanic: how the damper is inspected and whether it must be replaced, and whether and how pistons and rods must be weight-matched; no limits or values are invented"
+      ],
+      "common_misconceptions": [
+        "Says the damper also balances the pistons, so a bad damper would cause a once-per-turn shake",
+        "Treats every vibration as one kind and proposes one cause without a way to tell them apart",
+        "Says an in-line six stays balanced whatever the piston weights, because its throws are 120 degrees apart",
+        "Treats a change with load as proof of a damper fault, forgetting that a weak cylinder changes with load too",
+        "Gives inspection limits or weight tolerances from memory"
+      ]
+    }
+  ]
+}

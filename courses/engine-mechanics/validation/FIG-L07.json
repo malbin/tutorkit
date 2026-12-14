@@ -1,0 +1,1845 @@
+{
+  "schema": 1,
+  "artifact": "FIG-L07",
+  "kind": "lesson",
+  "cycles": [
+    {
+      "started": "2026-12-13T23:33:37+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-13T23:33:37+00:00",
+          "content_hash": "0b6bc1c2d6b149025b84c806fa7e5d4057b1b93dac139696919fe2abc8512d1c",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 1, technical focus; Gate A in depth, gates B-D light (D only for the practice answer check). Read notes.md, CLAUDE.md, METHOD 13-14, the packet, lessons/L07.md, assessments/L07.json, plans/L07-figures.md, claims/FIG-L07.json and l07-figures.js in full. Drove the built page (rev-l07/site/engine-mechanics/L07.html, served on 127.0.0.1, headless Edge over CDP) at 1280 px and in a 375 px iframe, light and dark, every button state of valve-parts (seat, pulled-apart, rotator), lifter-types (3 passes: 75 degrees, matching 25 per pass), three-spaces (all four), end-pivot-ohc (hidden and shown). camshaft-drives sampled every 5 degrees from 0 to 720: readout 'Camshaft x/2', aria-valuetext and caption match my own arithmetic at all 145 positions; marks 'lined up' only at 0 and 720; Back/Forward wrap correctly; crank gear rotates +theta (clockwise on screen), cam gear -theta/2 (opposite), chain and belt sprockets both clockwise; links advance r1*theta along a loop of exactly 56 pitches; the right run feeds the driving sprocket, so 'pulling side' right and the tensioner on the loose left run are correct. TM 9-8000 page images extracted to my scratch folder for PDF pages 56, 102-108, 110 and compared with every label on the five manual drawings: all dots sit on the parts the manual's own leaders name (keepers, retainer, spring, seal, stem, head; adjusting screw, mushroom, roller; hard facing, sodium-filled valve, sodium; camshaft, lifter, spring in view A; timing gears, timing mark, sprocket, chain, both tensioners, belt). Fig. 2-38 crop [0,0,800,1197] holds all of view A and nothing of view B. Crops and credits of the three photos match visuals/photos/CREDITS.md and _meta.json (authors, CC BY-SA 3.0, SHA-256); the Valmet photo is the same crop and labels as FIG-L01. Claims ledger not written: the caller said to edit nothing in the repository. Could not check: the photos against their Commons pages online (I did not fetch them), and Heywood's page images (not opened; no Heywood number is shown on the figures)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 1, teaching focus; gates B, C and D in depth, Gate A only as noticed (the technical report covers it). Used every figure on the built page at 1280 px and in a 375 px iframe, light and dark, every control state (valve-parts seat/pulled-apart/rotator, lifter-types passes and reset, three-spaces four buttons, camshaft-drives slider, Back/Forward/Play, end-pivot hidden and shown). Measured rendered text at 375 px: drawn figures 11.8 px smallest, HTML controls and captions 12-13 px, photo/manual labels 5.41 px (known). No horizontal overflow at 375 px; no overlapping text boxes except stacked lines that only touch. Checked keyboard reach and the accessibility tree per figure, and the end-pivot hidden state (no names exposed except in script source). Read every caption, alt text and hover text against assessments/L07.json Q37-Q42 and the lesson's practices: no figure shows a Q38 intake leak, throttle or engine comparison, a Q39 fill level or loose insert, a Q40 removal sequence or shim comparison, a Q41 turbocharger or missing thrust plate, or a Q42 stuck lifter or skewed roller; the one leak is the roller hover text. Names practices: hidden-first Find/Name, tap by dot on photos, groups in physical order, names needed at a real engine (valve assembly parts; rocker arm, pushrod, spring, head on photos). Practice play itself not re-run (the repo's test_practice passes per notes). Not checked: a real phone or a real screen reader (judged from the accessibility tree), reduced-motion emulation (read from code: Play is hidden)."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "tm-9-8000: page images extracted for Figs. 2-38 (PDF p. 56), 3-46 (p. 102), 3-47 and 3-48 (p. 103), 3-49 and 3-50 (p. 104), 3-51/3-52 (p. 105), 3-53 (p. 106), 3-55 (p. 107), 3-56/3-57 (p. 108), 3-60 (p. 110); text of para 3-13 h-i and 3-14 a-d",
+            "commons-photos: _meta.json; Werkspoor_diesel_valve_train.jpg, Diesel_engine_valve_train.JPG, Valmet361jakopaa.jpg as rendered on the built page; visuals/photos/CREDITS.md",
+            "course files: visuals/l07-figures.js, figure-kit.js, photo-figures.js, names-practice.js (tap handling), figures.json FIG-L07, claims/FIG-L07.json, plans/L07-figures.md, lessons/L07.md, assessments/L07.json, glossary entries in the packet",
+            "built page rev-l07/site/engine-mechanics/L07.html at 1280 px and 375 px, light and dark, driven in headless Edge",
+            "course files: lessons/L07.md, assessments/L07.json, plans/L07-figures.md, visuals/figures.json FIG-L07, l07-figures.js, figure-kit.js, photo-figures.js, names-practice.js, METHOD.md sections 13-14, CLAUDE.md",
+            "built page rev-l07/site/engine-mechanics/L07.html at 1280 px and in a 375 px iframe, light and dark, driven in headless Edge (text sizes, focus order, aria labels measured in the page)",
+            "tm-9-8000: Figs. 3-46, 3-49, 2-38 page images (for the valve-orientation teaching finding)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "FAIL",
+            "B": "PASS_WITH_NOTES",
+            "C": "FAIL",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "FAIL",
+          "summary": "Technical: FAIL. The valve and its seat are drawn as a flathead's (valve head widest above the fire deck, throat narrower than the head), so in all five drawn valve figures and the sodium-filled valve the valve could only open upward into the port (critical). The overhead-cam rocker panel puts the cam above a centre-pivot rocker, which would lift the arm off the valve (major). The camshaft-drive animation, readouts, directions, timing marks, all manual-drawing labels, crops and credits check out. Minor: closed-valve gas hover, mechanical-lifter lash wording, an uncertain photo label, stem seal overlapping the spring, insert without a recess, valve head practice item not accepting the face. | Teaching: FAIL on alignment: the drawn valve can only open upward into the port, contradicting the lesson's 'straight down into the cylinder' and the learner's observed misconception probe (major; root cause in the technical report). Otherwise the figures support their sections, practices are real retrieval of the right names, and nothing gives away a bank item except the roller hover text (Q42b, minor). Minor: no keyboard access to part descriptions in five drawn figures, photo labels 5.4 px (known), phone caption says 'right-hand', three-spaces label and legend, leaders crossing manual print, an overprinted joint label.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "critical",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:156 (G.FACE), 163-165 (HEAD_UP, HEAD_LOW, PORT_VOID), 218 (SEAT_RING), 247-249 (valve outline and face band), 258 (cut seat), 558 (face outline in three-spaces), 623-627 (sodium-filled valve); used by valve-parts, three-spaces, exhaust-heat, valvetrain-layouts, end-pivot-ohc",
+              "description": "The valve head and its seat are drawn upside down for a valve in the cylinder head. The valve outline has its narrowest point at the fire deck (x = +-24 at y = 0) and its widest at the top of the face (x = +-31 at y = -7): the face slopes outward going up. The head metal matches: it reaches in to x = +-24 at the fire deck and steps back to +-31 above it, so the hole in the fire deck is narrower than the valve head sitting above it, and PORT_VOID puts the whole valve head inside the port. Drawn this way the valve could not move down into the cylinder at all; it could only open upward into the port, and cylinder pressure would push it off its seat instead of onto it. That contradicts the lesson's own prerequisite (the valve 'slides along its stem, straight down into the cylinder') and every source drawing of a valve in the head: TM 9-8000 Figs. 3-46 and 3-49 and Fig. 2-38 view A all show the head widest at its bottom, the face tapering inward going up, and the seat cone narrowing toward the port. The orientation matches TM Fig. 3-48 image 3, a flathead seat insert (valve opening upward), which the spec cites for the insert. The same inverted cone is used in all five drawn valve figures and in the sodium-filled valve (outer path: 30 wide at y = 0, 36 at y = -12). This is the central drawing of L07-O1, and the heavy 'Face on seat' outline in three-spaces traces the wrong cone.",
+              "evidence": "Code: FACE [[24,0],[31,-7]]; valve path 'L-31,-7 L-24,0 L24,0 L31,-7'; HEAD_UP ... [-31,-7],[-24,0],[-60,0]; sodium valve outer 'L30,0 L-30,0 L-36,-12'. Built page at 1280 px, zoomed 3x on valve-parts (installed): the head metal overhangs the valve's edge at the fire deck. Compared with TM 9-8000 PDF pages 102 (Fig. 3-46), 104 image 1 (Fig. 3-49), 56 (Fig. 2-38 view A) and 103 image 3 (Fig. 3-48, flathead insert).",
+              "correction": "Flip the cone: the valve head's largest diameter at its bottom (combustion) face, with a short margin, then the face rising inward (e.g. face from (31,0)/(31,-2) up to (24,-9)), then the fillet into the stem. Make the head metal's throat narrower than the valve head (the seat cone from about x = 31 at the deck narrowing to about 24 above it), so the valve visibly lifts off the seat by moving down. Update HEAD_UP, HEAD_LOW, PORT_VOID, SEAT_RING, the cut-seat dashes, the face band, the three-spaces face outline (line 558), the face heat arrow (line 605), label dots that sit on the face or seat, and the sodium valve's outer path and heavy face line. Add a test that the valve head's widest point is at its lower face and that the head's throat radius is smaller than the valve head's. Correct FIG-L07-C09/C10 notes, which call the drawing checked against Figs. 3-46 to 3-51.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F001",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "major",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:747-748 (p2: camAt above the arm at PX, rocker with pivot at PIV = 138 between PX = 98 and the valve at VX = 176), 745 (aria-label); claims/FIG-L07.json FIG-L07-C17",
+              "description": "Panel 'Overhead camshaft, through rocker arms' draws a centre-pivot rocker arm with the camshaft ABOVE its far end. A lobe pushing down on one end of a lever pivoted in the middle lifts the other end, so this arrangement would pull the rocker away from the valve stem and could never open the valve. A centre-pivot rocker needs the cam to push its end UP (cam below the arm, as in the pushrod panel and as in Heywood's centre-pivot overhead-cam types); with the cam above, the pivot must be at the end (the end-pivot layout of the practice figure, which is drawn correctly). TM 9-8000 Fig. 3-60, cited in C17, has no overhead-camshaft centre-pivot example to support the drawing.",
+              "evidence": "Built page, valvetrain-layouts at 1280 px: 'Cam lobe' and 'Camshaft' above the left end of the rocker arm, 'Rocker shaft' in the middle, 'Adjusting screw' and 'lash set here' over the valve. Code: camAt(svg, PX, L5Y.barTop - 16, 'up') puts the cam's round part on the top of the bar at x = 98; rocker(...) pivots at PIV = 138. TM 9-8000 Fig. 3-60 (PDF page 110, both images) and Fig. 2-38 viewed.",
+              "correction": "Put the camshaft under the rocker arm's far end (in the head, below the arm, its round part up), so the lobe pushes that end up and the screw end pushes the valve down; keep the screw over the valve. Or, if the cam must stay above, move the pivot (but that duplicates the practice layout, so the first is better). Update the panel's aria-label and C17's text, and add a test that, for each layout, a lobe push and the pivot position give a downward push on the valve stem.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F002",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:208 (VP.gas, hover text in exhaust-heat)",
+              "description": "The hover text for the burnt gas says it is 'leaving the cylinder, below the valve head and then past it into the port', but the panel is titled 'Exhaust valve, closed' and draws the valve on its seat. Gas cannot pass a closed valve; a learner reading the hover is told the opposite of what the face-on-seat boundary teaches.",
+              "evidence": "Hover text read from the built page and code; panel heading 'Exhaust valve, closed'.",
+              "correction": "'Hot burnt gas in the cylinder below the closed valve: it heats the valve head on its cylinder side.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F003",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:419 (VL.mech hover text)",
+              "description": "'Mechanical lifter ... The gap (lash) is set elsewhere.' TM 9-8000 para 3-13 h(1) says mechanical lifters in flathead engines have an adjusting screw to set the clearance, and the folded 'Lifters, as the manual draws them' right beside it shows that adjustable lifter with its adjusting screw and locknut. The statement is true of the overhead-valve layouts the lesson teaches, but stated flatly it contradicts the manual drawing on the same page.",
+              "evidence": "TM 9-8000 text at para 3-13 h(1), p. 3-31; Fig. 3-55 (PDF page 107) 'ADJUSTABLE' lifter with ADJUSTING SCREW and LOCKNUT.",
+              "correction": "'...It has no oil inside. On engines with the valves in the head the gap (lash) is set elsewhere in the valve train; old flathead engines had an adjusting screw in the lifter itself (TM 9-8000).' The glossary's 'Mechanical lifter' entry says the same and needs the same qualification.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F004",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-truck-diesel, label 'head' at [630, 1052] and practice item 'Cylinder head'",
+              "description": "The 'Cylinder head' dot sits in a dark, oily patch among bolt heads and a wiring loom, below the springs. I cannot tell from the photo that the point is on the head casting rather than on a bolt head, the loom or an injector part; my confidence is medium to low. The rocker arm and valve spring dots are clearly on those parts (high confidence). Because it is a names-practice target on a real engine photo, a doubtful point matters.",
+              "evidence": "Built page, photo zoomed 2.5x around the dot. The flat, lighter machined rim (the valve cover's sealing face) along the bottom edge of the crop is unmistakably head casting.",
+              "correction": "Move the dot onto the flat machined rim at the foot of the crop (around y 1130-1160 in the source pixels, clear of the bolt holes), and change the 'where' text to 'the flat edge of the oily casting at the foot of the picture'; or drop the item.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F005",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:235 (PIECE.seal)",
+              "description": "The valve stem seal is drawn flaring out to x = +-20 at y = -101, wider than the inside of the spring (coil centres at x = +-17, wire radius 2.7, so the inside is about +-14). In the installed views the seal's black shape overlaps the bottom coils, so the drawing shows the seal and spring occupying the same space. A real umbrella seal sits inside the spring.",
+              "evidence": "Built page, valve-parts and three-spaces at 1280 px: the seal's black wings overlap the lowest spring coils.",
+              "correction": "Keep the seal's outer radius under about 13 units (e.g. [stem,-124],[stem+5,-124],[stem+7,-112],[13,-104],[12,-100],[10,-101],[stem,-106]); update the three-spaces outline at line 560 to match.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F006",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:358-364 (pulled-apart view with 'Separate insert')",
+              "description": "With the insert, the pulled-apart head piece is still drawn as solid metal where the insert sits (HEAD_LOW includes the seat triangle), so the insert ring is shown beside a head with no recess to take it. The caption says the insert is 'pressed into the head'.",
+              "evidence": "Built page, valve-parts with 'Separate insert' and 'Shown': the head triangles are full; the insert is a separate small ring below them.",
+              "correction": "When the insert is shown apart, draw the head piece with the insert's recess cut out (subtract SEAT_RING from HEAD_LOW), so the ring visibly fits into it.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F007",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-parts practice, item 'Valve head' (mark ['valveHead'], no accept)",
+              "description": "The valve face is part of the valve head (glossary: 'the angled band round the edge of the valve head'; the TM drawing label in valve-assembly-tm says the face is the head's angled edge). Asked 'Tap the valve head', a learner who taps the face band is marked as having tapped the valve face, though the tap is on the head. METHOD 14: anything the name truly covers must be accepted.",
+              "evidence": "figures.json valve-parts practice items: 'Valve head' has no accept list; 'Valve face' is a separate piece on the same head.",
+              "correction": "Add accept: ['valveHead', 'valveFace'] to the 'Valve head' item (the face item keeps only valveFace).",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F008",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:884-896 (tensioners in camshaft-drives)",
+              "description": "The chain tensioner block is drawn 5.5 units outside the chain line (2.4 units clear of the rollers) and the belt wheel 0.8 units clear of the belt, so neither visibly presses on the run, though the hover and caption say it presses. Small, but the figure is about what the tensioner does.",
+              "evidence": "Built page, chain panel zoomed 2x at 0 and 37 degrees: visible gap between block and chain.",
+              "correction": "Bring the block and wheel into contact with the run (offset about 3.1 for the block, rr + 2.7 for the wheel) or deflect the loose run slightly where they press.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F009",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-truck-diesel caption",
+              "description": "'with the camshaft above the rocker arms and out of this picture' is not in the Commons description and no course source gives the engine's layout. The photo supports it (each rocker arm has a roller on its top, facing up), but the caption presents it as known.",
+              "evidence": "_meta.json for Diesel_engine_valve_train.JPG; photo zoomed at the rocker tops.",
+              "correction": "'...the rollers on top of the rocker arms show that the camshaft runs above them, out of this picture.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F010",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-old-diesel labels",
+              "description": "Label confidence from the photo: rocker arm (blue forked lever pivoting on the bronze shaft) high; valve spring (nested coils round an upright stem under the rocker's screw end) high; pushrod (plain grey rod whose capped top meets the rocker's down-turned end) medium-high. No change needed; recorded because the photo is identified only by its title.",
+              "evidence": "Photo zoomed 2.5x on the built page.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F011",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "major",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:156-165, 218, 247-249 (valve and seat geometry shared by valve-parts, three-spaces, exhaust-heat, valvetrain-layouts, end-pivot-ohc); lessons/L07.md:25-27 and 228",
+              "description": "The drawn valve cannot open the way the lesson teaches. The valve head is drawn widest above the fire deck with the head's metal overhanging its edge (a flathead-style seat), so the only way it could leave its seat is upward into the port. The lesson's first prerequisite says the valve 'slides along its stem, straight down into the cylinder', its tutor note probes exactly that, and 'A valve is a flap that tilts open' is an observed misconception of this learner. A novice who studies 'A valve and its parts' or 'Three spaces at a valve' closely and asks 'how does it open?' gets an answer from the drawing that contradicts the text. (Technical detail and the fix are in the technical report's critical finding; this records the teaching impact.)",
+              "evidence": "Built page, valve-parts and three-spaces at 1280 and 375 px; lesson Prerequisites 1 and Common misconceptions.",
+              "correction": "Redraw the valve head widest at its lower face with the face tapering inward going up and a seat throat narrower than the head (as TM 9-8000 Figs. 3-46, 3-49 and 2-38 view A draw it). Then the tutor's 'what would its edge do' question can be asked against the drawing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F012",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js: lifterTypes, threeSpaces, exhaustHeat, valveTrainLayouts, camshaftDrives (no partsKey; parts are role=img but not focusable)",
+              "description": "In five drawn figures the part descriptions (what a part does, 'Lash set here', 'Valve shim: sets the lash', the tensioner, the thrust plate, heat paths) appear only on mouse hover or tap. No part is focusable and there is no parts list, so a keyboard user gets nothing and a screen-reader user hears only the bare names from aria-label. valve-parts and the photo figures do have a keyboard parts list.",
+              "evidence": "Built page: focusable [data-part] elements and .fig-key lists per figure: lifter-types 0/0, three-spaces 0/0, exhaust-heat 0/0, valvetrain-layouts 0/0, camshaft-drives 0/0; valve-parts has a parts list.",
+              "correction": "Add the same 'List of the parts drawn, with what each does' (partsKey) under each of these figures, or make each [data-part] focusable with the tooltip on focus.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F013",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/photo-figures.js (shared label size), all eight photo and manual-drawing figures",
+              "description": "Known and handled site-wide; reported once as asked. At 375 px the added labels on the photo figures and manual drawings render at 5.4 px, and the manual's own printed words are as small or smaller. Only two of the five manual drawings say so in their captions.",
+              "evidence": "Measured in a 375 px iframe: smallest text 5.41 px on every photo and manual-drawing figure; drawn figures' smallest text 11.8 px; page text 12-13 px minimum.",
+              "correction": "As planned site-wide in photo-figures.js.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F014",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:390 (valve-parts caption 'The right-hand drawing shows...') and the installed view at phone width",
+              "description": "At phone width the pulled-apart view is stacked below the installed one, but the live caption still says 'The right-hand drawing shows the same parts pulled apart'. Also at 375 px the dots for valve seat, valve face and valve head sit within a few pixels of each other and the face band is about 5 px tall, so the practice's 'Tap the valve face' is hard to hit on a phone (the numbered buttons are the fallback).",
+              "evidence": "375 px screenshot of valve-parts (light).",
+              "correction": "Say 'The second drawing shows...' (or 'beside or below'); consider enlarging the installed view's lower part or the face band's tap area on narrow screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F015",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:273 and 565 (three-spaces cover-space pattern and its label); 542-544 (legend)",
+              "description": "The two-line label 'Space under the valve cover (the crankcase area)' is printed over the dashed pattern of that space, so its second line is crossed by the dashes. In the legend, the swatches for 'Cylinder' (dots) and 'Space under the valve cover' (short dashes) look almost the same at swatch size, so the patterns do not tell the spaces apart as intended.",
+              "evidence": "Three-spaces at 1280 px light and dark.",
+              "correction": "Start the cover-space pattern below the label (or give the label a panel-coloured halo), and use a more distinct pattern for one of the two spaces (e.g. diagonal crosshatch or wider dash spacing), with larger swatches.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F016",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), camshaft-drives-tm and valvetrains-tm labels",
+              "description": "On the manual drawings our leaders cross the manual's own words and other drawings: in valvetrains-tm the 'Camshaft' leader runs straight past the manual's printed LIFTER, so a novice sees 'LIFTER' next to our camshaft dot; in camshaft-drives-tm the leaders for the chain drive's sprocket, chain and tensioner run right across the belt drive C, close to its tensioner wheel.",
+              "evidence": "Both figures at 1280 px; zoomed views of Fig. 3-53.",
+              "correction": "Put the chain-drive labels on the left side (side: 'left') and the Fig. 2-38 camshaft label on the right, so no leader crosses a printed word or another drive.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F017",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:653-657 (valveSet ext: hatched strip at VX + 38.4 below the deck) and 707 (joint label)",
+              "description": "In 'Camshaft in the block' the 'cylinder head / block' words are printed on top of the hatched strip of block to the right of the cylinder.",
+              "evidence": "valvetrain-layouts at 1280 px, panel 1.",
+              "correction": "Move the joint label clear of the strip (or drop the strip).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F018",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:421 (VL.roller hover text in lifter-types)",
+              "description": "'The axle is parallel to the camshaft, so the roller rolls along the lobe instead of sliding on it.' Bank item Q42(b) asks the learner to predict what happens when the roller's axle no longer lines up with the camshaft, 'from how a roller works'. The hover hands over the causal link the item is built on (axle parallel to the camshaft is what makes it roll). The lesson text itself says only that the roller turns on an axle and rolls along the lobe.",
+              "evidence": "Hover text on the built page; Q42(b) prompt and criteria in assessments/L07.json.",
+              "correction": "'A lifter with a roller on an axle at its foot. The roller rolls along the lobe instead of sliding on it.' Keep the axle drawn end-on, as now.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F019",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:195, 994, 1034 (end-pivot-ohc names and 'shown' caption in the page's script)",
+              "description": "The layout practice's answers (the post the arm turns on, 'the lobe pushes down on its middle, and its far end pushes the valve open') are not on screen or in the accessibility tree until 'Show the names' is pressed (checked: generic labels only), but they are in the page source as script strings. Only a learner reading the source would see them.",
+              "evidence": "Hidden state: aria-labels 'A part of the drawing', block text shows no names; strings present in the inlined script.",
+              "correction": "None needed for routine use; acceptable as is.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F020",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:617 (exhaust-heat hover texts 'face' and 'stem')",
+              "description": "The hover 'Heat also goes up the stem into the guide, whether the valve is open or closed' answers half of the lesson's Explore question (which path is cut off while the valve is open). The lesson text and the caption already say the face path works 'when it is closed', so the figure adds little; not a bank item.",
+              "evidence": "Hover text; lesson Core mechanism 2 Explore question.",
+              "correction": "Optional: drop 'whether the valve is open or closed' so the learner reasons it out.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F021",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:529-531 (three-spaces state lines)",
+              "description": "'Face on seat: cylinder | port' uses a bar symbol where a novice needs words; the screen reader reads 'vertical line'.",
+              "evidence": "Live caption text.",
+              "correction": "'Face on seat: separates the cylinder from the port.' and 'Guide's close fit: separates the port from the space under the valve cover.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F022",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:729-730, 762-766 (valvetrain-layouts)",
+              "description": "In panel 1 'lash set here' points at the screw at the pushrod end, while the only visible gap is at the valve end; a novice may look for the gap at the screw. In panel 3 no gap is drawn at all (cam on shim, lifter on stem), though the note says 'The gaps are drawn larger than real ones'.",
+              "evidence": "valvetrain-layouts at 1280 px.",
+              "correction": "Panel 1: 'lash set here (with this screw)'; draw a small gap between cam and shim in panel 3, or reword the note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F023",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valvetrains-tm caption",
+              "description": "The caption says view B 'with a rocker arm' is left out because the layout practice 'asks about a layout like it', which tells the learner in advance that the practice layout has a rocker arm. The practice figure's own title already says 'end-pivot rockers', so nothing more is given away.",
+              "evidence": "Caption text.",
+              "correction": "None needed; optionally 'is left out here so as not to give away the layout practice later in this lesson'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F024",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-14T01:00:04+00:00",
+          "content_hash": "7414b7970c5c446d337039385ed7843248ff891542b206e6e3db711a72799c18",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 2, technical focus. Gate A in depth; gates B-D light (B only for F013-F018 and phone measurements, D only for the bank and practice check). Read notes.md, CLAUDE.md, METHOD 13-14, the packet with the diff and change manifest, l07-figures.js in full, the FIG-L07 claims for C04, C07-C10, C16, C17, C19, C24, C25, and assessments/L07.json Q37-Q43. Drove the built page R/site/engine-mechanics/L07.html (checked: every line of the current l07-figures.js, figure-kit.js, photo-figures.js and names-practice.js is in the page) in headless Edge through a same-origin iframe harness served on 127.0.0.1, at 1280 px and in a 375 px iframe, light and dark, with zoomed renders (2.4x to 7x) of every valve drawing: valve-parts (cut seat, insert, pulled apart with each, rotator with the pulled-apart view hidden), three-spaces (none, face, guide, seal, worn), exhaust-heat (closed valve and sodium-filled valve), valvetrain-layouts (each panel), end-pivot-ohc (hidden and shown), camshaft-drives (tensioner contact at 6x). Compared with TM 9-8000 Figs. 3-46, 3-47, 3-48, 3-49, 3-50 and 2-38 (page images extracted with tools/scan/pdf_figure.py to my scratch folder) and Heywood Fig. 13-23 (scan 0384 converted, cropped and rotated in my scratch folder). Re-derived the valve and seat geometry from valveGeom/headGeom by hand: lower-face edge (34,0), margin to A (34,-3), face up and inward to B (25,-12); seat slope x = 37 + y, so A and B lie on it; throat 23 at y = -14, narrower than the head's 34; the valve's neck curve is at x 22 where the throat is 23, so it clears; the valve can leave the seat only downward. Worked out each layout's motion from the rendered drawing (not the data attributes). Measured at 375 px: smallest drawn text 11.8 px, smallest HTML text 12 px, no text overlaps found by bounding boxes in any drawn figure, no horizontal overflow; photo and manual-drawing labels 5.41 px (F014). The claims ledger is not written: the caller said to edit nothing in the repository. Could not check: the photos against their Commons pages online (used the local _meta.json and the local source photo), a real phone, a screen reader."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 2, teaching focus. Gates B, C and D in depth; Gate A only as noticed (the technical report, by the same reviewer, covers it). Read notes.md, CLAUDE.md, METHOD 13-14, the packet with the diff and manifest, l07-figures.js, the lesson's layout-practice section and tutor note (L07.md 170-180), and assessments/L07.json Q37-Q43 in full. Used the built page (R/site/engine-mechanics/L07.html) in headless Edge through a same-origin iframe harness at 1280 px and in a 375 px iframe, light and dark, every control state of valve-parts, three-spaces and end-pivot-ohc, the layouts, exhaust-heat and drives figures, the changed manual drawings and photos. Measured at 375 px with bounding boxes: smallest drawn text 11.8 px, HTML text 12 px, no overlapping text in any drawn figure, no horizontal overflow; photo and manual-drawing labels 5.41 px (F014). Checked the new keyboard parts lists (closed by default, one button per drawn part, hidden while a names practice runs) and, with the valve-parts practice started, which words stay on screen. Read every caption, hover, list entry, alt text and label against Q37-Q43 and the page's practices. Not run: the full practice play (test_practice passes per notes); a real phone; a screen reader."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "tm-9-8000: Fig. 2-38 views A and B (PDF p. 56 image 1), Fig. 3-46 (PDF p. 102), Figs. 3-47, 3-48 (PDF p. 103 images 1 and 3), Figs. 3-49 and 3-50 (PDF p. 104 images 1 and 2), page images rendered locally; Fig. 3-53 and 3-55 as shown on the built page",
+            "heywood-1e: sec. 13.6.5, p. 737, Fig. 13-23 (scan 0384, page image)",
+            "commons-photos: Diesel_engine_valve_train.JPG (whole source photo and the page's crop), Werkspoor_diesel_valve_train.jpg (page's crop), _meta.json entries",
+            "tm-9-8000: Figs. 2-38, 3-46, 3-48, 3-49, 3-50 (page images rendered locally) for what the drawings should show",
+            "heywood-1e: Fig. 13-23, p. 737 (scan 0384)",
+            "commons-photos: Diesel_engine_valve_train.JPG, Werkspoor_diesel_valve_train.jpg as shown on the page"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The critical and major defects of round 1 are fixed in the built page: every drawn valve (valve-parts in all states, three-spaces, exhaust-heat and its sodium-filled valve, the three layouts, the end-pivot figure) now has its head at the bottom, widest at its lower face, the face sloping inward going up onto a seat whose throat is narrower than the head, so it can open only downward, as TM 9-8000 Figs. 3-46, 3-49 and 2-38 draw it; all four cam-to-valve drawings, worked out from the rendered positions, push the valve down when the lobe's nose comes round, and panel 2 matches Heywood Fig. 13-23 type III. Of the rest, one new minor technical defect: the truck photo's caption reads a camshaft position from the photo that the photo does not support, and the C24 ledger entry cites Heywood Fig. 13-23 for valve heads it does not draw. Nothing found should stop publication. | The teaching impact of round 1's critical defect is gone: every drawn valve now visibly opens downward into the cylinder, so the tutor's 'what would its edge do' question can be asked against the drawings, and the layouts all show a downward push on the valve. The new parts lists, captions, state sentences, lash labels, legend and tensioners work at 375 px and in both themes. Remaining issues are minor: in the valve-parts names practice the figure's own control rows and caption stay on screen and show the words 'seat' and 'retainer', and in the worn-guide worked example the gas arrows end inside the black stem seal. No figure gives away a bank item's reasoning; nothing should stop publication.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "critical",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:156 (G.FACE), 163-165 (HEAD_UP, HEAD_LOW, PORT_VOID), 218 (SEAT_RING), 247-249 (valve outline and face band), 258 (cut seat), 558 (face outline in three-spaces), 623-627 (sodium-filled valve); used by valve-parts, three-spaces, exhaust-heat, valvetrain-layouts, end-pivot-ohc",
+              "description": "The valve head and its seat are drawn upside down for a valve in the cylinder head. The valve outline has its narrowest point at the fire deck (x = +-24 at y = 0) and its widest at the top of the face (x = +-31 at y = -7): the face slopes outward going up. The head metal matches: it reaches in to x = +-24 at the fire deck and steps back to +-31 above it, so the hole in the fire deck is narrower than the valve head sitting above it, and PORT_VOID puts the whole valve head inside the port. Drawn this way the valve could not move down into the cylinder at all; it could only open upward into the port, and cylinder pressure would push it off its seat instead of onto it. That contradicts the lesson's own prerequisite (the valve 'slides along its stem, straight down into the cylinder') and every source drawing of a valve in the head: TM 9-8000 Figs. 3-46 and 3-49 and Fig. 2-38 view A all show the head widest at its bottom, the face tapering inward going up, and the seat cone narrowing toward the port. The orientation matches TM Fig. 3-48 image 3, a flathead seat insert (valve opening upward), which the spec cites for the insert. The same inverted cone is used in all five drawn valve figures and in the sodium-filled valve (outer path: 30 wide at y = 0, 36 at y = -12). This is the central drawing of L07-O1, and the heavy 'Face on seat' outline in three-spaces traces the wrong cone.",
+              "evidence": "Code: FACE [[24,0],[31,-7]]; valve path 'L-31,-7 L-24,0 L24,0 L31,-7'; HEAD_UP ... [-31,-7],[-24,0],[-60,0]; sodium valve outer 'L30,0 L-30,0 L-36,-12'. Built page at 1280 px, zoomed 3x on valve-parts (installed): the head metal overhangs the valve's edge at the fire deck. Compared with TM 9-8000 PDF pages 102 (Fig. 3-46), 104 image 1 (Fig. 3-49), 56 (Fig. 2-38 view A) and 103 image 3 (Fig. 3-48, flathead insert).",
+              "correction": "Flip the cone: the valve head's largest diameter at its bottom (combustion) face, with a short margin, then the face rising inward (e.g. face from (31,0)/(31,-2) up to (24,-9)), then the fillet into the stem. Make the head metal's throat narrower than the valve head (the seat cone from about x = 31 at the deck narrowing to about 24 above it), so the valve visibly lifts off the seat by moving down. Update HEAD_UP, HEAD_LOW, PORT_VOID, SEAT_RING, the cut-seat dashes, the face band, the three-spaces face outline (line 558), the face heat arrow (line 605), label dots that sit on the face or seat, and the sodium valve's outer path and heavy face line. Add a test that the valve head's widest point is at its lower face and that the head's throat radius is smaller than the valve head's. Correct FIG-L07-C09/C10 notes, which call the drawing checked against Figs. 3-46 to 3-51.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F001",
+              "round_found": 1,
+              "resolution": "Rendered and zoomed every valve drawing. All now come from valveGeom/headGeom: head at the bottom, widest at its lower face (R 34) with a 3-unit margin, face rising inward at 45 degrees from (34,-3) to (25,-12); the seat is the slope x = 37 + y in the head, so face and seat coincide; throat 23 at y = -14, narrower than the head. Same in valve-parts (cut, insert, pulled apart with each, rotator), three-spaces (all five states; the heavy 'Face on seat' outline lies on the face from A to B), exhaust-heat (face heat arrow crosses the face at about (30.4,-6.6) into the seat and on to the coolant passage), the sodium-filled valve (outline from the same geometry, head down, hollow wall at least about 4 units), the three layouts and the end-pivot figure. Guide, stem seal, spring, retainer, keepers and insert are in the order and places of TM Figs. 3-49 and 3-50. Label dots for seat, face and head sit on those shapes after the redraw. C09/C10 notes corrected. A side effect in the worn-guide view is reported separately (note). | Seen in every state of every valve drawing at 1280 and 375 px: head at the bottom, widest at its lower face, face sloping inward onto a seat narrower at the top; details in the technical report.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Rendered and zoomed every valve drawing. All now come from valveGeom/headGeom: head at the bottom, widest at its lower face (R 34) with a 3-unit margin, face rising inward at 45 degrees from (34,-3) to (25,-12); the seat is the slope x = 37 + y in the head, so face and seat coincide; throat 23 at y = -14, narrower than the head. Same in valve-parts (cut, insert, pulled apart with each, rotator), three-spaces (all five states; the heavy 'Face on seat' outline lies on the face from A to B), exhaust-heat (face heat arrow crosses the face at about (30.4,-6.6) into the seat and on to the coolant passage), the sodium-filled valve (outline from the same geometry, head down, hollow wall at least about 4 units), the three layouts and the end-pivot figure. Guide, stem seal, spring, retainer, keepers and insert are in the order and places of TM Figs. 3-49 and 3-50. Label dots for seat, face and head sit on those shapes after the redraw. C09/C10 notes corrected. A side effect in the worn-guide view is reported separately (note). | Seen in every state of every valve drawing at 1280 and 375 px: head at the bottom, widest at its lower face, face sloping inward onto a seat narrower at the top; details in the technical report."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "major",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:747-748 (p2: camAt above the arm at PX, rocker with pivot at PIV = 138 between PX = 98 and the valve at VX = 176), 745 (aria-label); claims/FIG-L07.json FIG-L07-C17",
+              "description": "Panel 'Overhead camshaft, through rocker arms' draws a centre-pivot rocker arm with the camshaft ABOVE its far end. A lobe pushing down on one end of a lever pivoted in the middle lifts the other end, so this arrangement would pull the rocker away from the valve stem and could never open the valve. A centre-pivot rocker needs the cam to push its end UP (cam below the arm, as in the pushrod panel and as in Heywood's centre-pivot overhead-cam types); with the cam above, the pivot must be at the end (the end-pivot layout of the practice figure, which is drawn correctly). TM 9-8000 Fig. 3-60, cited in C17, has no overhead-camshaft centre-pivot example to support the drawing.",
+              "evidence": "Built page, valvetrain-layouts at 1280 px: 'Cam lobe' and 'Camshaft' above the left end of the rocker arm, 'Rocker shaft' in the middle, 'Adjusting screw' and 'lash set here' over the valve. Code: camAt(svg, PX, L5Y.barTop - 16, 'up') puts the cam's round part on the top of the bar at x = 98; rocker(...) pivots at PIV = 138. TM 9-8000 Fig. 3-60 (PDF page 110, both images) and Fig. 2-38 viewed.",
+              "correction": "Put the camshaft under the rocker arm's far end (in the head, below the arm, its round part up), so the lobe pushes that end up and the screw end pushes the valve down; keep the screw over the valve. Or, if the cam must stay above, move the pivot (but that duplicates the practice layout, so the first is better). Update the panel's aria-label and C17's text, and add a test that, for each layout, a lobe push and the pivot position give a downward push on the valve stem.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F002",
+              "round_found": 1,
+              "resolution": "Panel 2 as rendered: cam below the rocker arm's left end, round part up touching the arm; rocker shaft between that end and the screw end; screw over the valve stem with a gap. Nose comes round to the top, pushes the left end up, the arm turns on its shaft, the screw end goes down, the valve opens downward. Matches Heywood Fig. 13-23 type III (cam under one end of a centre-pivot rocker, valve stem under the other). Panels 1 and 3 and the end-pivot figure also give a downward push (see C25). Aria-label and C17 updated. | Panel 2 now has the cam under the arm's far end; the arm turns on its middle shaft and its screw end pushes the valve down. The note under the figure says each layout pushes the valve down.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Panel 2 as rendered: cam below the rocker arm's left end, round part up touching the arm; rocker shaft between that end and the screw end; screw over the valve stem with a gap. Nose comes round to the top, pushes the left end up, the arm turns on its shaft, the screw end goes down, the valve opens downward. Matches Heywood Fig. 13-23 type III (cam under one end of a centre-pivot rocker, valve stem under the other). Panels 1 and 3 and the end-pivot figure also give a downward push (see C25). Aria-label and C17 updated. | Panel 2 now has the cam under the arm's far end; the arm turns on its middle shaft and its screw end pushes the valve down. The note under the figure says each layout pushes the valve down."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:208 (VP.gas, hover text in exhaust-heat)",
+              "description": "The hover text for the burnt gas says it is 'leaving the cylinder, below the valve head and then past it into the port', but the panel is titled 'Exhaust valve, closed' and draws the valve on its seat. Gas cannot pass a closed valve; a learner reading the hover is told the opposite of what the face-on-seat boundary teaches.",
+              "evidence": "Hover text read from the built page and code; panel heading 'Exhaust valve, closed'.",
+              "correction": "'Hot burnt gas in the cylinder below the closed valve: it heats the valve head on its cylinder side.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F003",
+              "round_found": 1,
+              "resolution": "Gas hover now 'Hot burnt gas in the cylinder, below the closed valve. It heats the valve head on its cylinder side.' | Gas hover now says the gas is below the closed valve and heats its head.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Gas hover now 'Hot burnt gas in the cylinder, below the closed valve. It heats the valve head on its cylinder side.' | Gas hover now says the gas is below the closed valve and heats its head."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:419 (VL.mech hover text)",
+              "description": "'Mechanical lifter ... The gap (lash) is set elsewhere.' TM 9-8000 para 3-13 h(1) says mechanical lifters in flathead engines have an adjusting screw to set the clearance, and the folded 'Lifters, as the manual draws them' right beside it shows that adjustable lifter with its adjusting screw and locknut. The statement is true of the overhead-valve layouts the lesson teaches, but stated flatly it contradicts the manual drawing on the same page.",
+              "evidence": "TM 9-8000 text at para 3-13 h(1), p. 3-31; Fig. 3-55 (PDF page 107) 'ADJUSTABLE' lifter with ADJUSTING SCREW and LOCKNUT.",
+              "correction": "'...It has no oil inside. On engines with the valves in the head the gap (lash) is set elsewhere in the valve train; old flathead engines had an adjusting screw in the lifter itself (TM 9-8000).' The glossary's 'Mechanical lifter' entry says the same and needs the same qualification.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F004",
+              "round_found": 1,
+              "resolution": "Mechanical lifter hover no longer says where the lash is set ('A solid lifter: a plain barrel ... It has no oil inside.'); nothing now contradicts the folded TM Fig. 3-55 with its adjusting screw. The glossary entry is reviewed with the glossary. | Mechanical lifter hover no longer says where the lash is set, so it no longer contradicts the folded manual drawing.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Mechanical lifter hover no longer says where the lash is set ('A solid lifter: a plain barrel ... It has no oil inside.'); nothing now contradicts the folded TM Fig. 3-55 with its adjusting screw. The glossary entry is reviewed with the glossary. | Mechanical lifter hover no longer says where the lash is set, so it no longer contradicts the folded manual drawing."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-truck-diesel, label 'head' at [630, 1052] and practice item 'Cylinder head'",
+              "description": "The 'Cylinder head' dot sits in a dark, oily patch among bolt heads and a wiring loom, below the springs. I cannot tell from the photo that the point is on the head casting rather than on a bolt head, the loom or an injector part; my confidence is medium to low. The rocker arm and valve spring dots are clearly on those parts (high confidence). Because it is a names-practice target on a real engine photo, a doubtful point matters.",
+              "evidence": "Built page, photo zoomed 2.5x around the dot. The flat, lighter machined rim (the valve cover's sealing face) along the bottom edge of the crop is unmistakably head casting.",
+              "correction": "Move the dot onto the flat machined rim at the foot of the crop (around y 1130-1160 in the source pixels, clear of the bolt holes), and change the 'where' text to 'the flat edge of the oily casting at the foot of the picture'; or drop the item.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F005",
+              "round_found": 1,
+              "resolution": "The 'Cylinder head' label and practice item are gone from the truck photo (it has two labels, rocker arm and valve spring, both clearly on those parts, and no practice). | Truck photo has no doubtful label and no practice now.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The 'Cylinder head' label and practice item are gone from the truck photo (it has two labels, rocker arm and valve spring, both clearly on those parts, and no practice). | Truck photo has no doubtful label and no practice now."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:235 (PIECE.seal)",
+              "description": "The valve stem seal is drawn flaring out to x = +-20 at y = -101, wider than the inside of the spring (coil centres at x = +-17, wire radius 2.7, so the inside is about +-14). In the installed views the seal's black shape overlaps the bottom coils, so the drawing shows the seal and spring occupying the same space. A real umbrella seal sits inside the spring.",
+              "evidence": "Built page, valve-parts and three-spaces at 1280 px: the seal's black wings overlap the lowest spring coils.",
+              "correction": "Keep the seal's outer radius under about 13 units (e.g. [stem,-124],[stem+5,-124],[stem+7,-112],[13,-104],[12,-100],[10,-101],[stem,-106]); update the three-spaces outline at line 560 to match.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F006",
+              "round_found": 1,
+              "resolution": "SEAL now reaches x = 13 at most, inside the spring's coil inner edge (17 - 2.7 = 14.3); rendered seal sits inside the coils in every installed view and caps the top of the guide. In the worn-guide view only, the unchanged seal now sits across the widened guide's wall (note below). | The seal sits inside the spring in the installed views.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "SEAL now reaches x = 13 at most, inside the spring's coil inner edge (17 - 2.7 = 14.3); rendered seal sits inside the coils in every installed view and caps the top of the guide. In the worn-guide view only, the unchanged seal now sits across the widened guide's wall (note below). | The seal sits inside the spring in the installed views."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:358-364 (pulled-apart view with 'Separate insert')",
+              "description": "With the insert, the pulled-apart head piece is still drawn as solid metal where the insert sits (HEAD_LOW includes the seat triangle), so the insert ring is shown beside a head with no recess to take it. The caption says the insert is 'pressed into the head'.",
+              "evidence": "Built page, valve-parts with 'Separate insert' and 'Shown': the head triangles are full; the insert is a separate small ring below them.",
+              "correction": "When the insert is shown apart, draw the head piece with the insert's recess cut out (subtract SEAT_RING from HEAD_LOW), so the ring visibly fits into it.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F007",
+              "round_found": 1,
+              "resolution": "Pulled-apart view with 'Separate insert': the head piece below the port has the stepped recess (out to x = 44, up to y = -17) and the gridded ring sits below it, as it is pressed in from the cylinder side; matches TM Fig. 3-48 image 3 (cutout to accept the insert). | The pulled-apart head piece shows the insert's recess.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Pulled-apart view with 'Separate insert': the head piece below the port has the stepped recess (out to x = 44, up to y = -17) and the gridded ring sits below it, as it is pressed in from the cylinder side; matches TM Fig. 3-48 image 3 (cutout to accept the insert). | The pulled-apart head piece shows the insert's recess."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-parts practice, item 'Valve head' (mark ['valveHead'], no accept)",
+              "description": "The valve face is part of the valve head (glossary: 'the angled band round the edge of the valve head'; the TM drawing label in valve-assembly-tm says the face is the head's angled edge). Asked 'Tap the valve head', a learner who taps the face band is marked as having tapped the valve face, though the tap is on the head. METHOD 14: anything the name truly covers must be accepted.",
+              "evidence": "figures.json valve-parts practice items: 'Valve head' has no accept list; 'Valve face' is a separate piece on the same head.",
+              "correction": "Add accept: ['valveHead', 'valveFace'] to the 'Valve head' item (the face item keeps only valveFace).",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F008",
+              "round_found": 1,
+              "resolution": "figures.json valve-parts practice: 'Valve head' item has accept ['valveHead', 'valveFace']; the face item keeps valveFace only. | A tap on the face counts for 'Valve head'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "figures.json valve-parts practice: 'Valve head' item has accept ['valveHead', 'valveFace']; the face item keeps valveFace only. | A tap on the face counts for 'Valve head'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:884-896 (tensioners in camshaft-drives)",
+              "description": "The chain tensioner block is drawn 5.5 units outside the chain line (2.4 units clear of the rollers) and the belt wheel 0.8 units clear of the belt, so neither visibly presses on the run, though the hover and caption say it presses. Small, but the figure is about what the tensioner does.",
+              "evidence": "Built page, chain panel zoomed 2x at 0 and 37 degrees: visible gap between block and chain.",
+              "correction": "Bring the block and wheel into contact with the run (offset about 3.1 for the block, rr + 2.7 for the wheel) or deflect the loose run slightly where they press.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F009",
+              "round_found": 1,
+              "resolution": "At 6x zoom the chain's rubbing block lies against the rollers (face 3.1 from the run's line, the roller radius) and the belt's idler wheel touches the belt's edge (rr + 2.7, half the belt's 5.4 width); both are on the outside of the loose left run. | Block and wheel visibly press on the loose run.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "At 6x zoom the chain's rubbing block lies against the rollers (face 3.1 from the run's line, the roller radius) and the belt's idler wheel touches the belt's edge (rr + 2.7, half the belt's 5.4 width); both are on the outside of the loose left run. | Block and wheel visibly press on the loose run."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-truck-diesel caption",
+              "description": "'with the camshaft above the rocker arms and out of this picture' is not in the Commons description and no course source gives the engine's layout. The photo supports it (each rocker arm has a roller on its top, facing up), but the caption presents it as known.",
+              "evidence": "_meta.json for Diesel_engine_valve_train.JPG; photo zoomed at the rocker tops.",
+              "correction": "'...the rollers on top of the rocker arms show that the camshaft runs above them, out of this picture.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F010",
+              "round_found": 1,
+              "resolution": "The requested rewording was applied (the caption now says the camshaft position is read from the photo). On looking at the photo itself, that reading does not hold up; reported as a new minor finding on the same caption. | Requested wording applied; the technical report raises a new doubt about the reading itself.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The requested rewording was applied (the caption now says the camshaft position is read from the photo). On looking at the photo itself, that reading does not hold up; reported as a new minor finding on the same caption. | Requested wording applied; the technical report raises a new doubt about the reading itself."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-old-diesel labels",
+              "description": "Label confidence from the photo: rocker arm (blue forked lever pivoting on the bronze shaft) high; valve spring (nested coils round an upright stem under the rocker's screw end) high; pushrod (plain grey rod whose capped top meets the rocker's down-turned end) medium-high. No change needed; recorded because the photo is identified only by its title.",
+              "evidence": "Photo zoomed 2.5x on the built page.",
+              "correction": "None required.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F011",
+              "round_found": 1,
+              "resolution": "Informational only; re-checked on the rendered crop: rocker arm dot on the blue forked lever, valve spring dot on the coil, pushrod dot on the plain upright rod. No action was needed. | Informational; old-diesel labels still on the right parts.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Informational only; re-checked on the rendered crop: rocker arm dot on the blue forked lever, valve spring dot on the coil, pushrod dot on the plain upright rod. No action was needed. | Informational; old-diesel labels still on the right parts."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "major",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:156-165, 218, 247-249 (valve and seat geometry shared by valve-parts, three-spaces, exhaust-heat, valvetrain-layouts, end-pivot-ohc); lessons/L07.md:25-27 and 228",
+              "description": "The drawn valve cannot open the way the lesson teaches. The valve head is drawn widest above the fire deck with the head's metal overhanging its edge (a flathead-style seat), so the only way it could leave its seat is upward into the port. The lesson's first prerequisite says the valve 'slides along its stem, straight down into the cylinder', its tutor note probes exactly that, and 'A valve is a flap that tilts open' is an observed misconception of this learner. A novice who studies 'A valve and its parts' or 'Three spaces at a valve' closely and asks 'how does it open?' gets an answer from the drawing that contradicts the text. (Technical detail and the fix are in the technical report's critical finding; this records the teaching impact.)",
+              "evidence": "Built page, valve-parts and three-spaces at 1280 and 375 px; lesson Prerequisites 1 and Common misconceptions.",
+              "correction": "Redraw the valve head widest at its lower face with the face tapering inward going up and a seat throat narrower than the head (as TM 9-8000 Figs. 3-46, 3-49 and 2-38 view A draw it). Then the tutor's 'what would its edge do' question can be asked against the drawing.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F012",
+              "round_found": 1,
+              "resolution": "Technical side: the drawn valve now opens only downward into the cylinder, as the lesson's prerequisite says; nothing in the drawings contradicts 'straight down into the cylinder'. | The drawn valve can now only leave its seat by moving down, as L07's prerequisite and tutor note say; a novice studying 'A valve and its parts' or 'Three spaces at a valve' gets the same answer from the drawing as from the text. Nothing in the drawings now supports the learner's recorded 'flap that tilts open' picture.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Technical side: the drawn valve now opens only downward into the cylinder, as the lesson's prerequisite says; nothing in the drawings contradicts 'straight down into the cylinder'. | The drawn valve can now only leave its seat by moving down, as L07's prerequisite and tutor note say; a novice studying 'A valve and its parts' or 'Three spaces at a valve' gets the same answer from the drawing as from the text. Nothing in the drawings now supports the learner's recorded 'flap that tilts open' picture."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js: lifterTypes, threeSpaces, exhaustHeat, valveTrainLayouts, camshaftDrives (no partsKey; parts are role=img but not focusable)",
+              "description": "In five drawn figures the part descriptions (what a part does, 'Lash set here', 'Valve shim: sets the lash', the tensioner, the thrust plate, heat paths) appear only on mouse hover or tap. No part is focusable and there is no parts list, so a keyboard user gets nothing and a screen-reader user hears only the bare names from aria-label. valve-parts and the photo figures do have a keyboard parts list.",
+              "evidence": "Built page: focusable [data-part] elements and .fig-key lists per figure: lifter-types 0/0, three-spaces 0/0, exhaust-heat 0/0, valvetrain-layouts 0/0, camshaft-drives 0/0; valve-parts has a parts list.",
+              "correction": "Add the same 'List of the parts drawn, with what each does' (partsKey) under each of these figures, or make each [data-part] focusable with the tooltip on focus.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F013",
+              "round_found": 1,
+              "resolution": "Every drawn figure now has a closed-by-default 'List of the parts drawn, with what each does' with one button per part drawn (lifter-types 8, three-spaces 14, exhaust-heat 18, layouts 19, camshaft-drives 12); the lists contain only parts present in the drawings (layouts list has no stem seal, which the note says is not drawn). | Each drawn figure has 'List of the parts drawn, with what each does' (a details element, focusable summary, one button per part) built from the parts actually drawn; it is hidden during names practice.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Every drawn figure now has a closed-by-default 'List of the parts drawn, with what each does' with one button per part drawn (lifter-types 8, three-spaces 14, exhaust-heat 18, layouts 19, camshaft-drives 12); the lists contain only parts present in the drawings (layouts list has no stem seal, which the note says is not drawn). | Each drawn figure has 'List of the parts drawn, with what each does' (a details element, focusable summary, one button per part) built from the parts actually drawn; it is hidden during names practice."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/photo-figures.js (shared label size), all eight photo and manual-drawing figures",
+              "description": "Known and handled site-wide; reported once as asked. At 375 px the added labels on the photo figures and manual drawings render at 5.4 px, and the manual's own printed words are as small or smaller. Only two of the five manual drawings say so in their captions.",
+              "evidence": "Measured in a 375 px iframe: smallest text 5.41 px on every photo and manual-drawing figure; drawn figures' smallest text 11.8 px; page text 12-13 px minimum.",
+              "correction": "As planned site-wide in photo-figures.js.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F014",
+              "round_found": 1,
+              "resolution": "Known and left open as stated: at 375 px the labels on all eight photo and manual-drawing figures are 5.41 px and their dots 7 px. | Still 5.41 px labels and 7 px dots on the photo and manual-drawing figures at 375 px (known, shared code).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Known and left open as stated: at 375 px the labels on all eight photo and manual-drawing figures are 5.41 px and their dots 7 px. | Still 5.41 px labels and 7 px dots on the photo and manual-drawing figures at 375 px (known, shared code)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, as notes.md says (site-wide, photo-figures.js): truck photo labels measure 5.41 px at 375 px. | Known, site-wide (photo-figures.js), left open as notes.md says: truck photo labels 5.41 px at 375 px."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:390 (valve-parts caption 'The right-hand drawing shows...') and the installed view at phone width",
+              "description": "At phone width the pulled-apart view is stacked below the installed one, but the live caption still says 'The right-hand drawing shows the same parts pulled apart'. Also at 375 px the dots for valve seat, valve face and valve head sit within a few pixels of each other and the face band is about 5 px tall, so the practice's 'Tap the valve face' is hard to hit on a phone (the numbered buttons are the fallback).",
+              "evidence": "375 px screenshot of valve-parts (light).",
+              "correction": "Say 'The second drawing shows...' (or 'beside or below'); consider enlarging the installed view's lower part or the face band's tap area on narrow screens.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F015",
+              "round_found": 1,
+              "resolution": "Live caption now names 'The same parts, pulled apart' instead of 'right-hand'. At 375 px the installed face band's tap area is about 10 px tall (was about 5) and the installed drawing is 1.2x larger; numbered buttons remain the fallback. | Caption names the second drawing by its heading; the face's tap area at 375 px is about 10 px tall in the installed view the practice uses (was about 5), and the numbered buttons remain.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Live caption now names 'The same parts, pulled apart' instead of 'right-hand'. At 375 px the installed face band's tap area is about 10 px tall (was about 5) and the installed drawing is 1.2x larger; numbered buttons remain the fallback. | Caption names the second drawing by its heading; the face's tap area at 375 px is about 10 px tall in the installed view the practice uses (was about 5), and the numbered buttons remain."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:273 and 565 (three-spaces cover-space pattern and its label); 542-544 (legend)",
+              "description": "The two-line label 'Space under the valve cover (the crankcase area)' is printed over the dashed pattern of that space, so its second line is crossed by the dashes. In the legend, the swatches for 'Cylinder' (dots) and 'Space under the valve cover' (short dashes) look almost the same at swatch size, so the patterns do not tell the spaces apart as intended.",
+              "evidence": "Three-spaces at 1280 px light and dark.",
+              "correction": "Start the cover-space pattern below the label (or give the label a panel-coloured halo), and use a more distinct pattern for one of the two spaces (e.g. diagonal crosshatch or wider dash spacing), with larger swatches.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F016",
+              "round_found": 1,
+              "resolution": "Cover space now drawn with upright lines (port horizontal lines, cylinder dots); its pattern starts below the haloed two-line label; legend swatches are 48 x 26 and clearly distinct, light and dark. | Label is haloed above the cover pattern; swatches are larger and the three patterns (dots, horizontal lines, upright lines) are easy to tell apart, light and dark.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Cover space now drawn with upright lines (port horizontal lines, cylinder dots); its pattern starts below the haloed two-line label; legend swatches are 48 x 26 and clearly distinct, light and dark. | Label is haloed above the cover pattern; swatches are larger and the three patterns (dots, horizontal lines, upright lines) are easy to tell apart, light and dark."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), camshaft-drives-tm and valvetrains-tm labels",
+              "description": "On the manual drawings our leaders cross the manual's own words and other drawings: in valvetrains-tm the 'Camshaft' leader runs straight past the manual's printed LIFTER, so a novice sees 'LIFTER' next to our camshaft dot; in camshaft-drives-tm the leaders for the chain drive's sprocket, chain and tensioner run right across the belt drive C, close to its tensioner wheel.",
+              "evidence": "Both figures at 1280 px; zoomed views of Fig. 3-53.",
+              "correction": "Put the chain-drive labels on the left side (side: 'left') and the Fig. 2-38 camshaft label on the right, so no leader crosses a printed word or another drive.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F017",
+              "round_found": 1,
+              "resolution": "valvetrains-tm: the Camshaft leader runs right from the cam's top, above the manual's printed CAMSHAFT, crossing no printed word. camshaft-drives-tm: the chain drive carries no labels; Sprocket, Tensioner and Timing belt are on the belt drive C with leaders to the right, Timing gears and Timing mark on the left. | No leader on the two manual drawings crosses a printed word or another drive.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "valvetrains-tm: the Camshaft leader runs right from the cam's top, above the manual's printed CAMSHAFT, crossing no printed word. camshaft-drives-tm: the chain drive carries no labels; Sprocket, Tensioner and Timing belt are on the belt drive C with leaders to the right, Timing gears and Timing mark on the left. | No leader on the two manual drawings crosses a printed word or another drive."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:653-657 (valveSet ext: hatched strip at VX + 38.4 below the deck) and 707 (joint label)",
+              "description": "In 'Camshaft in the block' the 'cylinder head / block' words are printed on top of the hatched strip of block to the right of the cylinder.",
+              "evidence": "valvetrain-layouts at 1280 px, panel 1.",
+              "correction": "Move the joint label clear of the strip (or drop the strip).",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F018",
+              "round_found": 1,
+              "resolution": "Panel 1's 'cylinder head / block' words are now below the hatched strip right of the cylinder; no overlap at 1280 or 375 px. | Joint label clear of the block strip.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Panel 1's 'cylinder head / block' words are now below the hatched strip right of the cylinder; no overlap at 1280 or 375 px. | Joint label clear of the block strip."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:421 (VL.roller hover text in lifter-types)",
+              "description": "'The axle is parallel to the camshaft, so the roller rolls along the lobe instead of sliding on it.' Bank item Q42(b) asks the learner to predict what happens when the roller's axle no longer lines up with the camshaft, 'from how a roller works'. The hover hands over the causal link the item is built on (axle parallel to the camshaft is what makes it roll). The lesson text itself says only that the roller turns on an axle and rolls along the lobe.",
+              "evidence": "Hover text on the built page; Q42(b) prompt and criteria in assessments/L07.json.",
+              "correction": "'A lifter with a roller on an axle at its foot. The roller rolls along the lobe instead of sliding on it.' Keep the axle drawn end-on, as now.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F019",
+              "round_found": 1,
+              "resolution": "Roller hover now 'A lifter with a roller on an axle at its foot, where it meets the lobe.'; nothing about the axle lining up with the camshaft remains in the figure, its parts list or the contact hover. | Roller hover no longer states the axle-parallel link that Q42(b) asks for.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Roller hover now 'A lifter with a roller on an axle at its foot, where it meets the lobe.'; nothing about the axle lining up with the camshaft remains in the figure, its parts list or the contact hover. | Roller hover no longer states the axle-parallel link that Q42(b) asks for."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:195, 994, 1034 (end-pivot-ohc names and 'shown' caption in the page's script)",
+              "description": "The layout practice's answers (the post the arm turns on, 'the lobe pushes down on its middle, and its far end pushes the valve open') are not on screen or in the accessibility tree until 'Show the names' is pressed (checked: generic labels only), but they are in the page source as script strings. Only a learner reading the source would see them.",
+              "evidence": "Hidden state: aria-labels 'A part of the drawing', block text shows no names; strings present in the inlined script.",
+              "correction": "None needed for routine use; acceptable as is.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F020",
+              "round_found": 1,
+              "resolution": "Unchanged and still acceptable: with the names hidden, the end-pivot drawing exposes only 'A part of the drawing'; the names and the shown caption are still in the page's script. | Unchanged note: names hidden on screen and in the accessibility tree until asked; still in the page's script, acceptable.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged and still acceptable: with the names hidden, the end-pivot drawing exposes only 'A part of the drawing'; the names and the shown caption are still in the page's script. | Unchanged note: names hidden on screen and in the accessibility tree until asked; still in the page's script, acceptable."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged and still acceptable as the finding said: the end-pivot names are only in the script, not on screen. | Unchanged; names still not on screen or in the accessibility tree before 'Show the names'; acceptable as the finding said."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:617 (exhaust-heat hover texts 'face' and 'stem')",
+              "description": "The hover 'Heat also goes up the stem into the guide, whether the valve is open or closed' answers half of the lesson's Explore question (which path is cut off while the valve is open). The lesson text and the caption already say the face path works 'when it is closed', so the figure adds little; not a bank item.",
+              "evidence": "Hover text; lesson Core mechanism 2 Explore question.",
+              "correction": "Optional: drop 'whether the valve is open or closed' so the learner reasons it out.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F021",
+              "round_found": 1,
+              "resolution": "Stem heat hover now 'From the valve head up the stem, and across into the guide.' | Stem hover no longer says the path works whether open or closed; the Explore question stays open.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Stem heat hover now 'From the valve head up the stem, and across into the guide.' | Stem hover no longer says the path works whether open or closed; the Explore question stays open."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:529-531 (three-spaces state lines)",
+              "description": "'Face on seat: cylinder | port' uses a bar symbol where a novice needs words; the screen reader reads 'vertical line'.",
+              "evidence": "Live caption text.",
+              "correction": "'Face on seat: separates the cylinder from the port.' and 'Guide's close fit: separates the port from the space under the valve cover.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F022",
+              "round_found": 1,
+              "resolution": "State lines are sentences: 'Face on seat: separates the cylinder from the port.' and 'Guide's close fit: separates the port from the space under the valve cover.' | State lines are plain sentences.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "State lines are sentences: 'Face on seat: separates the cylinder from the port.' and 'Guide's close fit: separates the port from the space under the valve cover.' | State lines are plain sentences."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:729-730, 762-766 (valvetrain-layouts)",
+              "description": "In panel 1 'lash set here' points at the screw at the pushrod end, while the only visible gap is at the valve end; a novice may look for the gap at the screw. In panel 3 no gap is drawn at all (cam on shim, lifter on stem), though the note says 'The gaps are drawn larger than real ones'.",
+              "evidence": "valvetrain-layouts at 1280 px.",
+              "correction": "Panel 1: 'lash set here (with this screw)'; draw a small gap between cam and shim in panel 3, or reword the note.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F023",
+              "round_found": 1,
+              "resolution": "Panel 1 labels the screw 'Adjusting screw: sets the lash' and the drawn gap at the valve end 'gap (lash)'; panel 3 draws a 4-unit gap between the cam's round part and the shim, labelled. | Lash labels point at the drawn gaps; panel 3 has a gap.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Panel 1 labels the screw 'Adjusting screw: sets the lash' and the drawn gap at the valve end 'gap (lash)'; panel 3 draws a 4-unit gap between the cam's round part and the shim, labelled. | Lash labels point at the drawn gaps; panel 3 has a gap."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valvetrains-tm caption",
+              "description": "The caption says view B 'with a rocker arm' is left out because the layout practice 'asks about a layout like it', which tells the learner in advance that the practice layout has a rocker arm. The practice figure's own title already says 'end-pivot rockers', so nothing more is given away.",
+              "evidence": "Caption text.",
+              "correction": "None needed; optionally 'is left out here so as not to give away the layout practice later in this lesson'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F024",
+              "round_found": 1,
+              "resolution": "valvetrains-tm caption now says only that the figure's other view is not shown here. | Caption no longer mentions the practice.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "valvetrains-tm caption now says only that the figure's other view is not shown here. | Caption no longer mentions the practice."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:1894 (valve-gear-truck-diesel caption); claims/FIG-L07.json FIG-L07-C08",
+              "description": "The caption says 'That the camshaft runs above the rocker arms, out of this picture, is read from the photo: each rocker arm has a roller on its top', and before that infers 'so it is an overhead camshaft engine' from the description's words 'camshaft and valve train'. The photo does not support the first reading and seems to show the opposite. It is taken looking down on the head: a camshaft above the rocker arms would lie between the camera and the arms and be in view, yet the rollers' upper surfaces are in plain view with nothing over them. Directly under and behind the rollers, at the top of the crop, a polished shaft with journals runs the length of the head, which is most likely the camshaft the rollers ride on, inside the picture; in the uncropped source photo that line of shafts runs to a large gear at the front end. The second inference is a non sequitur as worded (a description naming a camshaft does not by itself make an engine overhead-cam). A learner is told, as read from evidence, a layout that the evidence does not show.",
+              "evidence": "Source photo Diesel_engine_valve_train.JPG viewed whole and as cropped on the page (zoomed 1.8x): rollers unobstructed from above; a shaft runs beneath them across the crop. _meta.json says only that the camshaft is out of the picture, which the photo does not settle either. Confidence the caption's reading is unsupported: high; that it is wrong: medium-high.",
+              "correction": "Replace the two sentences with: 'The course's only source for it is that description, which says \"camshaft and valve train\". Which shaft is the camshaft and where it runs is not labelled: the photo alone does not settle it.' Keep the title only if 'overhead camshaft' is acceptable on the description alone (or retitle 'On a truck diesel'). Update C08's text and note to match.",
+              "reviewer": "technical",
+              "status": "open",
+              "id": "FIG-L07-F025",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/claims/FIG-L07.json FIG-L07-C24 (citation heywood-1e, sec. 13.6.5, p. 737, Fig. 13-23)",
+              "description": "C24 cites Heywood Fig. 13-23 for 'valve heads at the bottom in all five types; page image checked'. Fig. 13-23 draws only the tips of the valve stems under the cam or rocker in each type; no valve head is drawn in any of the five. The claim itself stands on the TM figures it also cites, but the ledger records a check of something the page does not show.",
+              "evidence": "Heywood scan 0384, right page, Fig. 13-23 (rotated and cropped): types I-V each show a short stem end with a center line; no valve head.",
+              "correction": "Change the citation's loc note to 'valve stems below the cam or rocker in all five types (the valve heads are not drawn)', or drop the Heywood citation from C24 and leave it on C25 where it supports the rocker arrangements.",
+              "reviewer": "technical",
+              "status": "open",
+              "id": "FIG-L07-F026",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:218 (SEAL), 331 (worn guide bore 11, outer 17), 354 (PIECE.seal drawn in the worn view), 614 (worn arrows)",
+              "description": "Side effect of the F006 fix: in the worked example's worn guide (bore 11, outer 17, stem 3), the unchanged seal shape, whose skirt reaches x = 10 to 13 at y = -104 to -100, now sits across the top of the widened guide's wall instead of over it, so seal and guide overlap in the drawing. The view is labelled as drawn far too large, so it misleads little; the teaching report covers the arrows that end in it.",
+              "evidence": "SEAL(3) vertices (3,-124) ... (13,-104), (12,-100), (10,-101), (3,-106); worn guide wall spans x 11 to 17 from y -106 down; rendered at 2.6x and 7x.",
+              "correction": "In the worn view scale the seal to the guide (skirt just outside x = 17) or leave the seal out of that view and say so in its line.",
+              "reviewer": "technical",
+              "status": "open",
+              "id": "FIG-L07-F027",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/validation/FIG-L07.changes.json:934 and 941 (entries '676,' and '868')",
+              "description": "The change manifest still maps the truck photo's 'Adjusting screw' dot coordinates to C08, though the reconciliation dropped that label; the lines no longer exist in figures.json. Harmless to the figures, but the manifest no longer describes the revision exactly.",
+              "evidence": "grep of figures.json finds no 676 or 868 coordinates; C08 note says the label was dropped again before round 2.",
+              "correction": "Drop the two stale entries, or mark them as removed lines.",
+              "reviewer": "technical",
+              "status": "open",
+              "id": "FIG-L07-F028",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/names-practice.js:52 (what the practice hides) with l07-figures.js:371-374 (Seat / Pulled-apart view / Retainer control rows) and 438-443 (live caption) in valve-parts",
+              "description": "While the valve-parts names practice runs, the practice hides the figure's header, labels and parts list, but the figure's own control rows and live caption stay on screen. With the practice's setup (cut seat, pulled-apart hidden, plain retainer) the learner sees 'Seat: Cut in the head', 'Retainer: Plain retainer' and the caption 'The seat is cut in the head itself, as many are. The retainer is the plain cup that holds the spring.' In the Name steps for the valve seat and the valve spring retainer, the key word of the answer is printed beside the drawing. Pre-existing, not introduced by this revision; the practice test does not catch it because it looks for the whole name.",
+              "evidence": "Started 'Practice the names' on the built page at 375 px and listed the visible text in the figure block: the block has class np-on, and the visible texts containing a practice name are 'Plain retainer' and the caption above.",
+              "correction": "Hide .l7-btns and .l7-cap inside a block while the practice is on (add them to the hide list at names-practice.js:52, or a rule in l07-figures.js's style: '.np-on .l7-btns, .np-on .l7-cap { display: none }'); the practice's setup already fixes the state.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L07-F029",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:614 (worn-guide arrows to y = -106) with 218 and 354 (the stem seal drawn over the guide's top)",
+              "description": "In 'Worked example: worn exhaust guide' the two arrows for gas going up the worn guide end at the guide's top, where the black stem seal is drawn; their tips disappear into the seal, so the drawing shows the gas stopping at the seal while the caption says it reaches the space under the valve cover. Since F006 the seal is also narrower than the widened guide and sits across its wall. A novice may read the seal as what stops the gas, the opposite of the 'Stem seal' state ('it does not hold the cylinder's pressure').",
+              "evidence": "Rendered at 2.6x and 7x: arrowheads (x = +-7, y -98 to -106) overlap the seal polygon (at y = -104 it spans x 5.8 to 13); nothing is drawn above the seal in the cover space.",
+              "correction": "Carry the arrows past the seal into the cover space (for example out between the seal's skirt and the spring, ending near y = -135), or end them below the seal and add a short arrow above it; and size the seal to the worn guide in that view (see the technical note).",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L07-F030",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:2083 (end-pivot-ohc caption) and the figure's title; lessons/L07.md:176",
+              "description": "The layout practice asks the learner to name the parts and say what the part under the arm's other end does, but the figure's title ('... with end-pivot rockers') and caption ('a rocker arm that pivots at one end') say both, as does the lesson's own lead-in. This is the lesson's design (validated with the lesson) and the drawing itself hides the names, so it is not a figure defect; the practice's remaining work is reading the push path from the drawing.",
+              "evidence": "Hidden state rendered at 1280 px: title and caption visible above the drawing; the practice list directly below.",
+              "correction": "Optional: title it 'An unfamiliar overhead camshaft layout' and caption it 'An overhead camshaft working the valve through one more part. A general example.', with the same change in L07.md:176, if the lesson wants the pivot to be found from the drawing.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L07-F031",
+              "round_found": 2
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "date": "2026-12-14T01:30:55+00:00",
+          "content_hash": "f1cf47d70dd55c0d5c3e2ee01852b702de1227e6e79aeeebdcb790c4e39a68a8",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 3 (last), technical focus. Gate A in depth; gates B-D light (B for phone measurements and the worn-view drawing, D for the bank and the names practice). Read notes.md, CLAUDE.md, METHOD 13-14, the packet with its diff and change manifest, git diff 0d479c5 ac4dedb for visuals, claims/FIG-L07.json and tools/test_fig_l07.py, l07-figures.js lines 20-660, names-practice.js, the FIG-L07 claims C08, C09, C15, C24, C25, lessons/L07.md (definitions, three spaces, worked example, photo paragraph) and assessments/L07.json Q37-Q43. Confirmed the built page R/site/engine-mechanics/L07.html contains every line of the current l07-figures.js, names-practice.js, figure-kit.js and photo-figures.js. Drove it in headless Edge through a same-origin iframe harness on 127.0.0.1, at 1280 px and in a 375 px iframe, light and dark: three-spaces in every state with zoomed renders of the worn view (3x at 375 px; 4x and 8x at 1280 px, light and dark); the SVG markup compared after none -> worn -> none, worn -> seal and worn -> face -> worn against a direct render of the end state (identical, so no leftover shapes); the truck photo figure at both widths. Re-derived the worn view from the code: stem 3, guide bore 9, outside 12, guide top -106; seal from y -124 to -106 over the stem and guide top, skirt x 12-13 down to -101, inside the coils (inner edge 14.3); lower arrows x = +/-6 from -38 (inside the guide's lower end, which reaches -34 into the port) to -103.5, 2.5 units below the seal; upper arrows from -125.5 (just above the seal's top at -124) to -142, under the retainer (-147), in the cover space. The valve is head down and seated as in TM 9-8000 Fig. 3-49 (PDF p. 104 image 1, extracted to my scratch folder and deleted afterwards). Checked the truck crop against the caption and labels. Measured at 375 px: drawn text 11.8 px minimum, HTML text 12 px, no text overlaps, no horizontal overflow; truck photo labels 5.41 px (F014). The names practice was played by script (see the teaching report): no answer visible at any Name step. study.py changes reports every factual change mapped. No repository file edited; the claims ledger is not written by me. Not checked: a real phone, a screen reader, the Commons page online (local _meta.json used)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 3 (last), teaching focus. Gates B, C and D in depth; Gate A only as noticed (the technical report, by the same reviewer, covers it). Read notes.md, CLAUDE.md, METHOD 13-14, the packet with its diff and manifest, names-practice.js, l07-figures.js (style, valve-parts, three-spaces), lessons/L07.md (definitions, three spaces, worked example and its tutor notes, the photo paragraph at 149) and assessments/L07.json Q37-Q43 in full. Built page R/site/engine-mechanics/L07.html (current code confirmed in it) driven in headless Edge through a same-origin iframe harness on 127.0.0.1, 1280 px and a 375 px iframe, light and dark. Names practice on valve-parts played by script: all three groups through Find and Name, the final in-order pass, and 'Name all 9 from memory', with some 'Not yet' answers; Find answered through the number buttons; at every Name step (37 steps per group run, 13 per memory run) all visible text in the figure block was collected, with every closed details box opened for the check, and searched for the asked name and its key word (seat, guide, face, seal, retainer, keeper, valve spring, valve stem, valve head): no hit in any of 6 runs. Switch rows, live caption and header hidden during the practice and back after finishing and after 'Leave practice' midway (at a Name step in group 2 at 1280 px, and in the memory run at 375 px); arrow keys move focus in the number list with one tab stop; focus returns to 'Practice the names' on leaving. After the practice the figure stays in the practice's set-up state (pulled-apart view hidden, 'Hidden' pressed, caption to match): consistent, pre-existing, not a finding. Read the changed figure text against Q37-Q43 and the lesson's practices. Measured at 375 px: drawn text 11.8 px minimum, HTML 12 px, no overlaps, no horizontal overflow. Not run: a real phone, a screen reader."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "tm-9-8000: Fig. 3-49 (PDF p. 104, image 1, page image rendered locally); para 3-12 c (face and seat angles, text) and d-e (guide fit, stem seal) in the local text",
+            "commons-photos: Diesel_engine_valve_train.JPG (the page's crop as rendered) and its _meta.json entry",
+            "course files: lessons/L07.md, assessments/L07.json Q37-Q43, glossary.json (valve face), claims/FIG-L07.json",
+            "course files: lessons/L07.md, assessments/L07.json Q37-Q43, glossary.json (valve face), figures.json practice data for valve-parts",
+            "tm-9-8000: para 3-12 c (face and seat angles), local text, for the seat wording"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The round-2 technical findings are fixed: the truck photo's title and caption now claim nothing about where its camshaft runs, C24 no longer cites Heywood Fig. 13-23, the stale manifest entries are gone, and the worn-guide view now draws the seal on the guide's top end with its skirt round the guide, inside the spring, while the gas arrows run up the clearance to just under the seal and on above it into the space under the valve cover, as the caption says. The valve is still head down and seated as in TM Fig. 3-49, and switching in and out of the worn view leaves the drawing exactly as before. Left: C08's note still opens with a sentence that no longer describes the caption (minor, ledger only), and in the worn view the stem is drawn thinner than in every other state (note). Nothing stops publication. | The two round-2 teaching findings on the changed figures are fixed: during the valve-parts names practice no text in or beside the figure gives the name being asked at any Name step, at either width and in either theme, and the switch rows and caption come back afterwards and after leaving midway; in the worked example the gas now visibly goes on past the seal into the space under the valve cover, so the drawing no longer suggests the seal stops it. The changed figure text gives away no bank answer. One small wording difference remains ('the manual gives both' where the lesson says the engine's manual), plus the known site-wide label size on photos and the two accepted notes. Nothing stops publication.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "critical",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:156 (G.FACE), 163-165 (HEAD_UP, HEAD_LOW, PORT_VOID), 218 (SEAT_RING), 247-249 (valve outline and face band), 258 (cut seat), 558 (face outline in three-spaces), 623-627 (sodium-filled valve); used by valve-parts, three-spaces, exhaust-heat, valvetrain-layouts, end-pivot-ohc",
+              "description": "The valve head and its seat are drawn upside down for a valve in the cylinder head. The valve outline has its narrowest point at the fire deck (x = +-24 at y = 0) and its widest at the top of the face (x = +-31 at y = -7): the face slopes outward going up. The head metal matches: it reaches in to x = +-24 at the fire deck and steps back to +-31 above it, so the hole in the fire deck is narrower than the valve head sitting above it, and PORT_VOID puts the whole valve head inside the port. Drawn this way the valve could not move down into the cylinder at all; it could only open upward into the port, and cylinder pressure would push it off its seat instead of onto it. That contradicts the lesson's own prerequisite (the valve 'slides along its stem, straight down into the cylinder') and every source drawing of a valve in the head: TM 9-8000 Figs. 3-46 and 3-49 and Fig. 2-38 view A all show the head widest at its bottom, the face tapering inward going up, and the seat cone narrowing toward the port. The orientation matches TM Fig. 3-48 image 3, a flathead seat insert (valve opening upward), which the spec cites for the insert. The same inverted cone is used in all five drawn valve figures and in the sodium-filled valve (outer path: 30 wide at y = 0, 36 at y = -12). This is the central drawing of L07-O1, and the heavy 'Face on seat' outline in three-spaces traces the wrong cone.",
+              "evidence": "Code: FACE [[24,0],[31,-7]]; valve path 'L-31,-7 L-24,0 L24,0 L31,-7'; HEAD_UP ... [-31,-7],[-24,0],[-60,0]; sodium valve outer 'L30,0 L-30,0 L-36,-12'. Built page at 1280 px, zoomed 3x on valve-parts (installed): the head metal overhangs the valve's edge at the fire deck. Compared with TM 9-8000 PDF pages 102 (Fig. 3-46), 104 image 1 (Fig. 3-49), 56 (Fig. 2-38 view A) and 103 image 3 (Fig. 3-48, flathead insert).",
+              "correction": "Flip the cone: the valve head's largest diameter at its bottom (combustion) face, with a short margin, then the face rising inward (e.g. face from (31,0)/(31,-2) up to (24,-9)), then the fillet into the stem. Make the head metal's throat narrower than the valve head (the seat cone from about x = 31 at the deck narrowing to about 24 above it), so the valve visibly lifts off the seat by moving down. Update HEAD_UP, HEAD_LOW, PORT_VOID, SEAT_RING, the cut-seat dashes, the face band, the three-spaces face outline (line 558), the face heat arrow (line 605), label dots that sit on the face or seat, and the sodium valve's outer path and heavy face line. Add a test that the valve head's widest point is at its lower face and that the head's throat radius is smaller than the valve head's. Correct FIG-L07-C09/C10 notes, which call the drawing checked against Figs. 3-46 to 3-51.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F001",
+              "round_found": 1,
+              "resolution": "Rendered and zoomed every valve drawing. All now come from valveGeom/headGeom: head at the bottom, widest at its lower face (R 34) with a 3-unit margin, face rising inward at 45 degrees from (34,-3) to (25,-12); the seat is the slope x = 37 + y in the head, so face and seat coincide; throat 23 at y = -14, narrower than the head. Same in valve-parts (cut, insert, pulled apart with each, rotator), three-spaces (all five states; the heavy 'Face on seat' outline lies on the face from A to B), exhaust-heat (face heat arrow crosses the face at about (30.4,-6.6) into the seat and on to the coolant passage), the sodium-filled valve (outline from the same geometry, head down, hollow wall at least about 4 units), the three layouts and the end-pivot figure. Guide, stem seal, spring, retainer, keepers and insert are in the order and places of TM Figs. 3-49 and 3-50. Label dots for seat, face and head sit on those shapes after the redraw. C09/C10 notes corrected. A side effect in the worn-guide view is reported separately (note). | Seen in every state of every valve drawing at 1280 and 375 px: head at the bottom, widest at its lower face, face sloping inward onto a seat narrower at the top; details in the technical report.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Rendered and zoomed every valve drawing. All now come from valveGeom/headGeom: head at the bottom, widest at its lower face (R 34) with a 3-unit margin, face rising inward at 45 degrees from (34,-3) to (25,-12); the seat is the slope x = 37 + y in the head, so face and seat coincide; throat 23 at y = -14, narrower than the head. Same in valve-parts (cut, insert, pulled apart with each, rotator), three-spaces (all five states; the heavy 'Face on seat' outline lies on the face from A to B), exhaust-heat (face heat arrow crosses the face at about (30.4,-6.6) into the seat and on to the coolant passage), the sodium-filled valve (outline from the same geometry, head down, hollow wall at least about 4 units), the three layouts and the end-pivot figure. Guide, stem seal, spring, retainer, keepers and insert are in the order and places of TM Figs. 3-49 and 3-50. Label dots for seat, face and head sit on those shapes after the redraw. C09/C10 notes corrected. A side effect in the worn-guide view is reported separately (note). | Seen in every state of every valve drawing at 1280 and 375 px: head at the bottom, widest at its lower face, face sloping inward onto a seat narrower at the top; details in the technical report."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "major",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:747-748 (p2: camAt above the arm at PX, rocker with pivot at PIV = 138 between PX = 98 and the valve at VX = 176), 745 (aria-label); claims/FIG-L07.json FIG-L07-C17",
+              "description": "Panel 'Overhead camshaft, through rocker arms' draws a centre-pivot rocker arm with the camshaft ABOVE its far end. A lobe pushing down on one end of a lever pivoted in the middle lifts the other end, so this arrangement would pull the rocker away from the valve stem and could never open the valve. A centre-pivot rocker needs the cam to push its end UP (cam below the arm, as in the pushrod panel and as in Heywood's centre-pivot overhead-cam types); with the cam above, the pivot must be at the end (the end-pivot layout of the practice figure, which is drawn correctly). TM 9-8000 Fig. 3-60, cited in C17, has no overhead-camshaft centre-pivot example to support the drawing.",
+              "evidence": "Built page, valvetrain-layouts at 1280 px: 'Cam lobe' and 'Camshaft' above the left end of the rocker arm, 'Rocker shaft' in the middle, 'Adjusting screw' and 'lash set here' over the valve. Code: camAt(svg, PX, L5Y.barTop - 16, 'up') puts the cam's round part on the top of the bar at x = 98; rocker(...) pivots at PIV = 138. TM 9-8000 Fig. 3-60 (PDF page 110, both images) and Fig. 2-38 viewed.",
+              "correction": "Put the camshaft under the rocker arm's far end (in the head, below the arm, its round part up), so the lobe pushes that end up and the screw end pushes the valve down; keep the screw over the valve. Or, if the cam must stay above, move the pivot (but that duplicates the practice layout, so the first is better). Update the panel's aria-label and C17's text, and add a test that, for each layout, a lobe push and the pivot position give a downward push on the valve stem.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F002",
+              "round_found": 1,
+              "resolution": "Panel 2 as rendered: cam below the rocker arm's left end, round part up touching the arm; rocker shaft between that end and the screw end; screw over the valve stem with a gap. Nose comes round to the top, pushes the left end up, the arm turns on its shaft, the screw end goes down, the valve opens downward. Matches Heywood Fig. 13-23 type III (cam under one end of a centre-pivot rocker, valve stem under the other). Panels 1 and 3 and the end-pivot figure also give a downward push (see C25). Aria-label and C17 updated. | Panel 2 now has the cam under the arm's far end; the arm turns on its middle shaft and its screw end pushes the valve down. The note under the figure says each layout pushes the valve down.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Panel 2 as rendered: cam below the rocker arm's left end, round part up touching the arm; rocker shaft between that end and the screw end; screw over the valve stem with a gap. Nose comes round to the top, pushes the left end up, the arm turns on its shaft, the screw end goes down, the valve opens downward. Matches Heywood Fig. 13-23 type III (cam under one end of a centre-pivot rocker, valve stem under the other). Panels 1 and 3 and the end-pivot figure also give a downward push (see C25). Aria-label and C17 updated. | Panel 2 now has the cam under the arm's far end; the arm turns on its middle shaft and its screw end pushes the valve down. The note under the figure says each layout pushes the valve down."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:208 (VP.gas, hover text in exhaust-heat)",
+              "description": "The hover text for the burnt gas says it is 'leaving the cylinder, below the valve head and then past it into the port', but the panel is titled 'Exhaust valve, closed' and draws the valve on its seat. Gas cannot pass a closed valve; a learner reading the hover is told the opposite of what the face-on-seat boundary teaches.",
+              "evidence": "Hover text read from the built page and code; panel heading 'Exhaust valve, closed'.",
+              "correction": "'Hot burnt gas in the cylinder below the closed valve: it heats the valve head on its cylinder side.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F003",
+              "round_found": 1,
+              "resolution": "Gas hover now 'Hot burnt gas in the cylinder, below the closed valve. It heats the valve head on its cylinder side.' | Gas hover now says the gas is below the closed valve and heats its head.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Gas hover now 'Hot burnt gas in the cylinder, below the closed valve. It heats the valve head on its cylinder side.' | Gas hover now says the gas is below the closed valve and heats its head."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:419 (VL.mech hover text)",
+              "description": "'Mechanical lifter ... The gap (lash) is set elsewhere.' TM 9-8000 para 3-13 h(1) says mechanical lifters in flathead engines have an adjusting screw to set the clearance, and the folded 'Lifters, as the manual draws them' right beside it shows that adjustable lifter with its adjusting screw and locknut. The statement is true of the overhead-valve layouts the lesson teaches, but stated flatly it contradicts the manual drawing on the same page.",
+              "evidence": "TM 9-8000 text at para 3-13 h(1), p. 3-31; Fig. 3-55 (PDF page 107) 'ADJUSTABLE' lifter with ADJUSTING SCREW and LOCKNUT.",
+              "correction": "'...It has no oil inside. On engines with the valves in the head the gap (lash) is set elsewhere in the valve train; old flathead engines had an adjusting screw in the lifter itself (TM 9-8000).' The glossary's 'Mechanical lifter' entry says the same and needs the same qualification.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F004",
+              "round_found": 1,
+              "resolution": "Mechanical lifter hover no longer says where the lash is set ('A solid lifter: a plain barrel ... It has no oil inside.'); nothing now contradicts the folded TM Fig. 3-55 with its adjusting screw. The glossary entry is reviewed with the glossary. | Mechanical lifter hover no longer says where the lash is set, so it no longer contradicts the folded manual drawing.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Mechanical lifter hover no longer says where the lash is set ('A solid lifter: a plain barrel ... It has no oil inside.'); nothing now contradicts the folded TM Fig. 3-55 with its adjusting screw. The glossary entry is reviewed with the glossary. | Mechanical lifter hover no longer says where the lash is set, so it no longer contradicts the folded manual drawing."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-truck-diesel, label 'head' at [630, 1052] and practice item 'Cylinder head'",
+              "description": "The 'Cylinder head' dot sits in a dark, oily patch among bolt heads and a wiring loom, below the springs. I cannot tell from the photo that the point is on the head casting rather than on a bolt head, the loom or an injector part; my confidence is medium to low. The rocker arm and valve spring dots are clearly on those parts (high confidence). Because it is a names-practice target on a real engine photo, a doubtful point matters.",
+              "evidence": "Built page, photo zoomed 2.5x around the dot. The flat, lighter machined rim (the valve cover's sealing face) along the bottom edge of the crop is unmistakably head casting.",
+              "correction": "Move the dot onto the flat machined rim at the foot of the crop (around y 1130-1160 in the source pixels, clear of the bolt holes), and change the 'where' text to 'the flat edge of the oily casting at the foot of the picture'; or drop the item.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F005",
+              "round_found": 1,
+              "resolution": "The 'Cylinder head' label and practice item are gone from the truck photo (it has two labels, rocker arm and valve spring, both clearly on those parts, and no practice). | Truck photo has no doubtful label and no practice now.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The 'Cylinder head' label and practice item are gone from the truck photo (it has two labels, rocker arm and valve spring, both clearly on those parts, and no practice). | Truck photo has no doubtful label and no practice now."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:235 (PIECE.seal)",
+              "description": "The valve stem seal is drawn flaring out to x = +-20 at y = -101, wider than the inside of the spring (coil centres at x = +-17, wire radius 2.7, so the inside is about +-14). In the installed views the seal's black shape overlaps the bottom coils, so the drawing shows the seal and spring occupying the same space. A real umbrella seal sits inside the spring.",
+              "evidence": "Built page, valve-parts and three-spaces at 1280 px: the seal's black wings overlap the lowest spring coils.",
+              "correction": "Keep the seal's outer radius under about 13 units (e.g. [stem,-124],[stem+5,-124],[stem+7,-112],[13,-104],[12,-100],[10,-101],[stem,-106]); update the three-spaces outline at line 560 to match.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F006",
+              "round_found": 1,
+              "resolution": "SEAL now reaches x = 13 at most, inside the spring's coil inner edge (17 - 2.7 = 14.3); rendered seal sits inside the coils in every installed view and caps the top of the guide. In the worn-guide view only, the unchanged seal now sits across the widened guide's wall (note below). | The seal sits inside the spring in the installed views.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "SEAL now reaches x = 13 at most, inside the spring's coil inner edge (17 - 2.7 = 14.3); rendered seal sits inside the coils in every installed view and caps the top of the guide. In the worn-guide view only, the unchanged seal now sits across the widened guide's wall (note below). | The seal sits inside the spring in the installed views."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:358-364 (pulled-apart view with 'Separate insert')",
+              "description": "With the insert, the pulled-apart head piece is still drawn as solid metal where the insert sits (HEAD_LOW includes the seat triangle), so the insert ring is shown beside a head with no recess to take it. The caption says the insert is 'pressed into the head'.",
+              "evidence": "Built page, valve-parts with 'Separate insert' and 'Shown': the head triangles are full; the insert is a separate small ring below them.",
+              "correction": "When the insert is shown apart, draw the head piece with the insert's recess cut out (subtract SEAT_RING from HEAD_LOW), so the ring visibly fits into it.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F007",
+              "round_found": 1,
+              "resolution": "Pulled-apart view with 'Separate insert': the head piece below the port has the stepped recess (out to x = 44, up to y = -17) and the gridded ring sits below it, as it is pressed in from the cylinder side; matches TM Fig. 3-48 image 3 (cutout to accept the insert). | The pulled-apart head piece shows the insert's recess.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Pulled-apart view with 'Separate insert': the head piece below the port has the stepped recess (out to x = 44, up to y = -17) and the gridded ring sits below it, as it is pressed in from the cylinder side; matches TM Fig. 3-48 image 3 (cutout to accept the insert). | The pulled-apart head piece shows the insert's recess."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-parts practice, item 'Valve head' (mark ['valveHead'], no accept)",
+              "description": "The valve face is part of the valve head (glossary: 'the angled band round the edge of the valve head'; the TM drawing label in valve-assembly-tm says the face is the head's angled edge). Asked 'Tap the valve head', a learner who taps the face band is marked as having tapped the valve face, though the tap is on the head. METHOD 14: anything the name truly covers must be accepted.",
+              "evidence": "figures.json valve-parts practice items: 'Valve head' has no accept list; 'Valve face' is a separate piece on the same head.",
+              "correction": "Add accept: ['valveHead', 'valveFace'] to the 'Valve head' item (the face item keeps only valveFace).",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F008",
+              "round_found": 1,
+              "resolution": "figures.json valve-parts practice: 'Valve head' item has accept ['valveHead', 'valveFace']; the face item keeps valveFace only. | A tap on the face counts for 'Valve head'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "figures.json valve-parts practice: 'Valve head' item has accept ['valveHead', 'valveFace']; the face item keeps valveFace only. | A tap on the face counts for 'Valve head'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:884-896 (tensioners in camshaft-drives)",
+              "description": "The chain tensioner block is drawn 5.5 units outside the chain line (2.4 units clear of the rollers) and the belt wheel 0.8 units clear of the belt, so neither visibly presses on the run, though the hover and caption say it presses. Small, but the figure is about what the tensioner does.",
+              "evidence": "Built page, chain panel zoomed 2x at 0 and 37 degrees: visible gap between block and chain.",
+              "correction": "Bring the block and wheel into contact with the run (offset about 3.1 for the block, rr + 2.7 for the wheel) or deflect the loose run slightly where they press.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F009",
+              "round_found": 1,
+              "resolution": "At 6x zoom the chain's rubbing block lies against the rollers (face 3.1 from the run's line, the roller radius) and the belt's idler wheel touches the belt's edge (rr + 2.7, half the belt's 5.4 width); both are on the outside of the loose left run. | Block and wheel visibly press on the loose run.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "At 6x zoom the chain's rubbing block lies against the rollers (face 3.1 from the run's line, the roller radius) and the belt's idler wheel touches the belt's edge (rr + 2.7, half the belt's 5.4 width); both are on the outside of the loose left run. | Block and wheel visibly press on the loose run."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-truck-diesel caption",
+              "description": "'with the camshaft above the rocker arms and out of this picture' is not in the Commons description and no course source gives the engine's layout. The photo supports it (each rocker arm has a roller on its top, facing up), but the caption presents it as known.",
+              "evidence": "_meta.json for Diesel_engine_valve_train.JPG; photo zoomed at the rocker tops.",
+              "correction": "'...the rollers on top of the rocker arms show that the camshaft runs above them, out of this picture.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F010",
+              "round_found": 1,
+              "resolution": "The requested rewording was applied (the caption now says the camshaft position is read from the photo). On looking at the photo itself, that reading does not hold up; reported as a new minor finding on the same caption. | Requested wording applied; the technical report raises a new doubt about the reading itself.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The requested rewording was applied (the caption now says the camshaft position is read from the photo). On looking at the photo itself, that reading does not hold up; reported as a new minor finding on the same caption. | Requested wording applied; the technical report raises a new doubt about the reading itself."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valve-gear-old-diesel labels",
+              "description": "Label confidence from the photo: rocker arm (blue forked lever pivoting on the bronze shaft) high; valve spring (nested coils round an upright stem under the rocker's screw end) high; pushrod (plain grey rod whose capped top meets the rocker's down-turned end) medium-high. No change needed; recorded because the photo is identified only by its title.",
+              "evidence": "Photo zoomed 2.5x on the built page.",
+              "correction": "None required.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F011",
+              "round_found": 1,
+              "resolution": "Informational only; re-checked on the rendered crop: rocker arm dot on the blue forked lever, valve spring dot on the coil, pushrod dot on the plain upright rod. No action was needed. | Informational; old-diesel labels still on the right parts.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Informational only; re-checked on the rendered crop: rocker arm dot on the blue forked lever, valve spring dot on the coil, pushrod dot on the plain upright rod. No action was needed. | Informational; old-diesel labels still on the right parts."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "major",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:156-165, 218, 247-249 (valve and seat geometry shared by valve-parts, three-spaces, exhaust-heat, valvetrain-layouts, end-pivot-ohc); lessons/L07.md:25-27 and 228",
+              "description": "The drawn valve cannot open the way the lesson teaches. The valve head is drawn widest above the fire deck with the head's metal overhanging its edge (a flathead-style seat), so the only way it could leave its seat is upward into the port. The lesson's first prerequisite says the valve 'slides along its stem, straight down into the cylinder', its tutor note probes exactly that, and 'A valve is a flap that tilts open' is an observed misconception of this learner. A novice who studies 'A valve and its parts' or 'Three spaces at a valve' closely and asks 'how does it open?' gets an answer from the drawing that contradicts the text. (Technical detail and the fix are in the technical report's critical finding; this records the teaching impact.)",
+              "evidence": "Built page, valve-parts and three-spaces at 1280 and 375 px; lesson Prerequisites 1 and Common misconceptions.",
+              "correction": "Redraw the valve head widest at its lower face with the face tapering inward going up and a seat throat narrower than the head (as TM 9-8000 Figs. 3-46, 3-49 and 2-38 view A draw it). Then the tutor's 'what would its edge do' question can be asked against the drawing.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F012",
+              "round_found": 1,
+              "resolution": "Technical side: the drawn valve now opens only downward into the cylinder, as the lesson's prerequisite says; nothing in the drawings contradicts 'straight down into the cylinder'. | The drawn valve can now only leave its seat by moving down, as L07's prerequisite and tutor note say; a novice studying 'A valve and its parts' or 'Three spaces at a valve' gets the same answer from the drawing as from the text. Nothing in the drawings now supports the learner's recorded 'flap that tilts open' picture.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Technical side: the drawn valve now opens only downward into the cylinder, as the lesson's prerequisite says; nothing in the drawings contradicts 'straight down into the cylinder'. | The drawn valve can now only leave its seat by moving down, as L07's prerequisite and tutor note say; a novice studying 'A valve and its parts' or 'Three spaces at a valve' gets the same answer from the drawing as from the text. Nothing in the drawings now supports the learner's recorded 'flap that tilts open' picture."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js: lifterTypes, threeSpaces, exhaustHeat, valveTrainLayouts, camshaftDrives (no partsKey; parts are role=img but not focusable)",
+              "description": "In five drawn figures the part descriptions (what a part does, 'Lash set here', 'Valve shim: sets the lash', the tensioner, the thrust plate, heat paths) appear only on mouse hover or tap. No part is focusable and there is no parts list, so a keyboard user gets nothing and a screen-reader user hears only the bare names from aria-label. valve-parts and the photo figures do have a keyboard parts list.",
+              "evidence": "Built page: focusable [data-part] elements and .fig-key lists per figure: lifter-types 0/0, three-spaces 0/0, exhaust-heat 0/0, valvetrain-layouts 0/0, camshaft-drives 0/0; valve-parts has a parts list.",
+              "correction": "Add the same 'List of the parts drawn, with what each does' (partsKey) under each of these figures, or make each [data-part] focusable with the tooltip on focus.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F013",
+              "round_found": 1,
+              "resolution": "Every drawn figure now has a closed-by-default 'List of the parts drawn, with what each does' with one button per part drawn (lifter-types 8, three-spaces 14, exhaust-heat 18, layouts 19, camshaft-drives 12); the lists contain only parts present in the drawings (layouts list has no stem seal, which the note says is not drawn). | Each drawn figure has 'List of the parts drawn, with what each does' (a details element, focusable summary, one button per part) built from the parts actually drawn; it is hidden during names practice.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Every drawn figure now has a closed-by-default 'List of the parts drawn, with what each does' with one button per part drawn (lifter-types 8, three-spaces 14, exhaust-heat 18, layouts 19, camshaft-drives 12); the lists contain only parts present in the drawings (layouts list has no stem seal, which the note says is not drawn). | Each drawn figure has 'List of the parts drawn, with what each does' (a details element, focusable summary, one button per part) built from the parts actually drawn; it is hidden during names practice."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/photo-figures.js (shared label size), all eight photo and manual-drawing figures",
+              "description": "Known and handled site-wide; reported once as asked. At 375 px the added labels on the photo figures and manual drawings render at 5.4 px, and the manual's own printed words are as small or smaller. Only two of the five manual drawings say so in their captions.",
+              "evidence": "Measured in a 375 px iframe: smallest text 5.41 px on every photo and manual-drawing figure; drawn figures' smallest text 11.8 px; page text 12-13 px minimum.",
+              "correction": "As planned site-wide in photo-figures.js.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F014",
+              "round_found": 1,
+              "resolution": "Unchanged, as notes.md says (site-wide, photo-figures.js): truck photo labels measure 5.41 px at 375 px. | Known, site-wide (photo-figures.js), left open as notes.md says: truck photo labels 5.41 px at 375 px.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Known and left open as stated: at 375 px the labels on all eight photo and manual-drawing figures are 5.41 px and their dots 7 px. | Still 5.41 px labels and 7 px dots on the photo and manual-drawing figures at 375 px (known, shared code)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, as notes.md says (site-wide, photo-figures.js): truck photo labels measure 5.41 px at 375 px. | Known, site-wide (photo-figures.js), left open as notes.md says: truck photo labels 5.41 px at 375 px."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:390 (valve-parts caption 'The right-hand drawing shows...') and the installed view at phone width",
+              "description": "At phone width the pulled-apart view is stacked below the installed one, but the live caption still says 'The right-hand drawing shows the same parts pulled apart'. Also at 375 px the dots for valve seat, valve face and valve head sit within a few pixels of each other and the face band is about 5 px tall, so the practice's 'Tap the valve face' is hard to hit on a phone (the numbered buttons are the fallback).",
+              "evidence": "375 px screenshot of valve-parts (light).",
+              "correction": "Say 'The second drawing shows...' (or 'beside or below'); consider enlarging the installed view's lower part or the face band's tap area on narrow screens.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F015",
+              "round_found": 1,
+              "resolution": "Live caption now names 'The same parts, pulled apart' instead of 'right-hand'. At 375 px the installed face band's tap area is about 10 px tall (was about 5) and the installed drawing is 1.2x larger; numbered buttons remain the fallback. | Caption names the second drawing by its heading; the face's tap area at 375 px is about 10 px tall in the installed view the practice uses (was about 5), and the numbered buttons remain.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Live caption now names 'The same parts, pulled apart' instead of 'right-hand'. At 375 px the installed face band's tap area is about 10 px tall (was about 5) and the installed drawing is 1.2x larger; numbered buttons remain the fallback. | Caption names the second drawing by its heading; the face's tap area at 375 px is about 10 px tall in the installed view the practice uses (was about 5), and the numbered buttons remain."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:273 and 565 (three-spaces cover-space pattern and its label); 542-544 (legend)",
+              "description": "The two-line label 'Space under the valve cover (the crankcase area)' is printed over the dashed pattern of that space, so its second line is crossed by the dashes. In the legend, the swatches for 'Cylinder' (dots) and 'Space under the valve cover' (short dashes) look almost the same at swatch size, so the patterns do not tell the spaces apart as intended.",
+              "evidence": "Three-spaces at 1280 px light and dark.",
+              "correction": "Start the cover-space pattern below the label (or give the label a panel-coloured halo), and use a more distinct pattern for one of the two spaces (e.g. diagonal crosshatch or wider dash spacing), with larger swatches.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F016",
+              "round_found": 1,
+              "resolution": "Cover space now drawn with upright lines (port horizontal lines, cylinder dots); its pattern starts below the haloed two-line label; legend swatches are 48 x 26 and clearly distinct, light and dark. | Label is haloed above the cover pattern; swatches are larger and the three patterns (dots, horizontal lines, upright lines) are easy to tell apart, light and dark.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Cover space now drawn with upright lines (port horizontal lines, cylinder dots); its pattern starts below the haloed two-line label; legend swatches are 48 x 26 and clearly distinct, light and dark. | Label is haloed above the cover pattern; swatches are larger and the three patterns (dots, horizontal lines, upright lines) are easy to tell apart, light and dark."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), camshaft-drives-tm and valvetrains-tm labels",
+              "description": "On the manual drawings our leaders cross the manual's own words and other drawings: in valvetrains-tm the 'Camshaft' leader runs straight past the manual's printed LIFTER, so a novice sees 'LIFTER' next to our camshaft dot; in camshaft-drives-tm the leaders for the chain drive's sprocket, chain and tensioner run right across the belt drive C, close to its tensioner wheel.",
+              "evidence": "Both figures at 1280 px; zoomed views of Fig. 3-53.",
+              "correction": "Put the chain-drive labels on the left side (side: 'left') and the Fig. 2-38 camshaft label on the right, so no leader crosses a printed word or another drive.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F017",
+              "round_found": 1,
+              "resolution": "valvetrains-tm: the Camshaft leader runs right from the cam's top, above the manual's printed CAMSHAFT, crossing no printed word. camshaft-drives-tm: the chain drive carries no labels; Sprocket, Tensioner and Timing belt are on the belt drive C with leaders to the right, Timing gears and Timing mark on the left. | No leader on the two manual drawings crosses a printed word or another drive.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "valvetrains-tm: the Camshaft leader runs right from the cam's top, above the manual's printed CAMSHAFT, crossing no printed word. camshaft-drives-tm: the chain drive carries no labels; Sprocket, Tensioner and Timing belt are on the belt drive C with leaders to the right, Timing gears and Timing mark on the left. | No leader on the two manual drawings crosses a printed word or another drive."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:653-657 (valveSet ext: hatched strip at VX + 38.4 below the deck) and 707 (joint label)",
+              "description": "In 'Camshaft in the block' the 'cylinder head / block' words are printed on top of the hatched strip of block to the right of the cylinder.",
+              "evidence": "valvetrain-layouts at 1280 px, panel 1.",
+              "correction": "Move the joint label clear of the strip (or drop the strip).",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F018",
+              "round_found": 1,
+              "resolution": "Panel 1's 'cylinder head / block' words are now below the hatched strip right of the cylinder; no overlap at 1280 or 375 px. | Joint label clear of the block strip.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Panel 1's 'cylinder head / block' words are now below the hatched strip right of the cylinder; no overlap at 1280 or 375 px. | Joint label clear of the block strip."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:421 (VL.roller hover text in lifter-types)",
+              "description": "'The axle is parallel to the camshaft, so the roller rolls along the lobe instead of sliding on it.' Bank item Q42(b) asks the learner to predict what happens when the roller's axle no longer lines up with the camshaft, 'from how a roller works'. The hover hands over the causal link the item is built on (axle parallel to the camshaft is what makes it roll). The lesson text itself says only that the roller turns on an axle and rolls along the lobe.",
+              "evidence": "Hover text on the built page; Q42(b) prompt and criteria in assessments/L07.json.",
+              "correction": "'A lifter with a roller on an axle at its foot. The roller rolls along the lobe instead of sliding on it.' Keep the axle drawn end-on, as now.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F019",
+              "round_found": 1,
+              "resolution": "Roller hover now 'A lifter with a roller on an axle at its foot, where it meets the lobe.'; nothing about the axle lining up with the camshaft remains in the figure, its parts list or the contact hover. | Roller hover no longer states the axle-parallel link that Q42(b) asks for.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Roller hover now 'A lifter with a roller on an axle at its foot, where it meets the lobe.'; nothing about the axle lining up with the camshaft remains in the figure, its parts list or the contact hover. | Roller hover no longer states the axle-parallel link that Q42(b) asks for."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:195, 994, 1034 (end-pivot-ohc names and 'shown' caption in the page's script)",
+              "description": "The layout practice's answers (the post the arm turns on, 'the lobe pushes down on its middle, and its far end pushes the valve open') are not on screen or in the accessibility tree until 'Show the names' is pressed (checked: generic labels only), but they are in the page source as script strings. Only a learner reading the source would see them.",
+              "evidence": "Hidden state: aria-labels 'A part of the drawing', block text shows no names; strings present in the inlined script.",
+              "correction": "None needed for routine use; acceptable as is.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F020",
+              "round_found": 1,
+              "resolution": "Unchanged and still acceptable as the finding said: the end-pivot names are only in the script, not on screen. | Unchanged; names still not on screen or in the accessibility tree before 'Show the names'; acceptable as the finding said.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged and still acceptable: with the names hidden, the end-pivot drawing exposes only 'A part of the drawing'; the names and the shown caption are still in the page's script. | Unchanged note: names hidden on screen and in the accessibility tree until asked; still in the page's script, acceptable."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged and still acceptable as the finding said: the end-pivot names are only in the script, not on screen. | Unchanged; names still not on screen or in the accessibility tree before 'Show the names'; acceptable as the finding said."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:617 (exhaust-heat hover texts 'face' and 'stem')",
+              "description": "The hover 'Heat also goes up the stem into the guide, whether the valve is open or closed' answers half of the lesson's Explore question (which path is cut off while the valve is open). The lesson text and the caption already say the face path works 'when it is closed', so the figure adds little; not a bank item.",
+              "evidence": "Hover text; lesson Core mechanism 2 Explore question.",
+              "correction": "Optional: drop 'whether the valve is open or closed' so the learner reasons it out.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F021",
+              "round_found": 1,
+              "resolution": "Stem heat hover now 'From the valve head up the stem, and across into the guide.' | Stem hover no longer says the path works whether open or closed; the Explore question stays open.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Stem heat hover now 'From the valve head up the stem, and across into the guide.' | Stem hover no longer says the path works whether open or closed; the Explore question stays open."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:529-531 (three-spaces state lines)",
+              "description": "'Face on seat: cylinder | port' uses a bar symbol where a novice needs words; the screen reader reads 'vertical line'.",
+              "evidence": "Live caption text.",
+              "correction": "'Face on seat: separates the cylinder from the port.' and 'Guide's close fit: separates the port from the space under the valve cover.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F022",
+              "round_found": 1,
+              "resolution": "State lines are sentences: 'Face on seat: separates the cylinder from the port.' and 'Guide's close fit: separates the port from the space under the valve cover.' | State lines are plain sentences.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "State lines are sentences: 'Face on seat: separates the cylinder from the port.' and 'Guide's close fit: separates the port from the space under the valve cover.' | State lines are plain sentences."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:729-730, 762-766 (valvetrain-layouts)",
+              "description": "In panel 1 'lash set here' points at the screw at the pushrod end, while the only visible gap is at the valve end; a novice may look for the gap at the screw. In panel 3 no gap is drawn at all (cam on shim, lifter on stem), though the note says 'The gaps are drawn larger than real ones'.",
+              "evidence": "valvetrain-layouts at 1280 px.",
+              "correction": "Panel 1: 'lash set here (with this screw)'; draw a small gap between cam and shim in panel 3, or reword the note.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F023",
+              "round_found": 1,
+              "resolution": "Panel 1 labels the screw 'Adjusting screw: sets the lash' and the drawn gap at the valve end 'gap (lash)'; panel 3 draws a 4-unit gap between the cam's round part and the shim, labelled. | Lash labels point at the drawn gaps; panel 3 has a gap.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Panel 1 labels the screw 'Adjusting screw: sets the lash' and the drawn gap at the valve end 'gap (lash)'; panel 3 draws a 4-unit gap between the cam's round part and the shim, labelled. | Lash labels point at the drawn gaps; panel 3 has a gap."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json (set FIG-L07), valvetrains-tm caption",
+              "description": "The caption says view B 'with a rocker arm' is left out because the layout practice 'asks about a layout like it', which tells the learner in advance that the practice layout has a rocker arm. The practice figure's own title already says 'end-pivot rockers', so nothing more is given away.",
+              "evidence": "Caption text.",
+              "correction": "None needed; optionally 'is left out here so as not to give away the layout practice later in this lesson'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F024",
+              "round_found": 1,
+              "resolution": "valvetrains-tm caption now says only that the figure's other view is not shown here. | Caption no longer mentions the practice.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "valvetrains-tm caption now says only that the figure's other view is not shown here. | Caption no longer mentions the practice."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:1894 (valve-gear-truck-diesel caption); claims/FIG-L07.json FIG-L07-C08",
+              "description": "The caption says 'That the camshaft runs above the rocker arms, out of this picture, is read from the photo: each rocker arm has a roller on its top', and before that infers 'so it is an overhead camshaft engine' from the description's words 'camshaft and valve train'. The photo does not support the first reading and seems to show the opposite. It is taken looking down on the head: a camshaft above the rocker arms would lie between the camera and the arms and be in view, yet the rollers' upper surfaces are in plain view with nothing over them. Directly under and behind the rollers, at the top of the crop, a polished shaft with journals runs the length of the head, which is most likely the camshaft the rollers ride on, inside the picture; in the uncropped source photo that line of shafts runs to a large gear at the front end. The second inference is a non sequitur as worded (a description naming a camshaft does not by itself make an engine overhead-cam). A learner is told, as read from evidence, a layout that the evidence does not show.",
+              "evidence": "Source photo Diesel_engine_valve_train.JPG viewed whole and as cropped on the page (zoomed 1.8x): rollers unobstructed from above; a shaft runs beneath them across the crop. _meta.json says only that the camshaft is out of the picture, which the photo does not settle either. Confidence the caption's reading is unsupported: high; that it is wrong: medium-high.",
+              "correction": "Replace the two sentences with: 'The course's only source for it is that description, which says \"camshaft and valve train\". Which shaft is the camshaft and where it runs is not labelled: the photo alone does not settle it.' Keep the title only if 'overhead camshaft' is acceptable on the description alone (or retitle 'On a truck diesel'). Update C08's text and note to match.",
+              "reviewer": "technical",
+              "status": "resolved",
+              "id": "FIG-L07-F025",
+              "round_found": 2,
+              "resolution": "figures.json title is 'On a truck diesel'; the caption says the only source is the Commons description ('camshaft and valve train') and that which shaft is the camshaft and where it runs is not labelled and the photo does not settle it. Looked at the crop: that is all it supports. C08 text matches; its note has one stale opening sentence (new finding). | Teaching side: the photo's title and caption no longer teach a camshaft position the photo does not show; the lesson's photo paragraph (L07.md:149) agrees.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "figures.json title is 'On a truck diesel'; the caption says the only source is the Commons description ('camshaft and valve train') and that which shaft is the camshaft and where it runs is not labelled and the photo does not settle it. Looked at the crop: that is all it supports. C08 text matches; its note has one stale opening sentence (new finding). | Teaching side: the photo's title and caption no longer teach a camshaft position the photo does not show; the lesson's photo paragraph (L07.md:149) agrees."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/claims/FIG-L07.json FIG-L07-C24 (citation heywood-1e, sec. 13.6.5, p. 737, Fig. 13-23)",
+              "description": "C24 cites Heywood Fig. 13-23 for 'valve heads at the bottom in all five types; page image checked'. Fig. 13-23 draws only the tips of the valve stems under the cam or rocker in each type; no valve head is drawn in any of the five. The claim itself stands on the TM figures it also cites, but the ledger records a check of something the page does not show.",
+              "evidence": "Heywood scan 0384, right page, Fig. 13-23 (rotated and cropped): types I-V each show a short stem end with a center line; no valve head.",
+              "correction": "Change the citation's loc note to 'valve stems below the cam or rocker in all five types (the valve heads are not drawn)', or drop the Heywood citation from C24 and leave it on C25 where it supports the rocker arrangements.",
+              "reviewer": "technical",
+              "status": "resolved",
+              "id": "FIG-L07-F026",
+              "round_found": 2,
+              "resolution": "C24 cites only TM Figs. 3-46, 3-49 and 2-38 view A; the Heywood citation is gone and the note says why. C25 keeps Heywood Fig. 13-23 for the rocker types, which it does show. | Ledger fix, checked in the technical report; nothing learner-facing.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "C24 cites only TM Figs. 3-46, 3-49 and 2-38 view A; the Heywood citation is gone and the note says why. C25 keeps Heywood Fig. 13-23 for the rocker types, which it does show. | Ledger fix, checked in the technical report; nothing learner-facing."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:218 (SEAL), 331 (worn guide bore 11, outer 17), 354 (PIECE.seal drawn in the worn view), 614 (worn arrows)",
+              "description": "Side effect of the F006 fix: in the worked example's worn guide (bore 11, outer 17, stem 3), the unchanged seal shape, whose skirt reaches x = 10 to 13 at y = -104 to -100, now sits across the top of the widened guide's wall instead of over it, so seal and guide overlap in the drawing. The view is labelled as drawn far too large, so it misleads little; the teaching report covers the arrows that end in it.",
+              "evidence": "SEAL(3) vertices (3,-124) ... (13,-104), (12,-100), (10,-101), (3,-106); worn guide wall spans x 11 to 17 from y -106 down; rendered at 2.6x and 7x.",
+              "correction": "In the worn view scale the seal to the guide (skirt just outside x = 17) or leave the seal out of that view and say so in its line.",
+              "reviewer": "technical",
+              "status": "resolved",
+              "id": "FIG-L07-F027",
+              "round_found": 2,
+              "resolution": "Worn view: guide bore 9, outside 12; SEAL_WORN sits on the guide's top end (y -106) with its skirt at x 12-13 round the guide's outside, down to -101. Seen at 8x, light and dark: no overlap with the guide wall, and it stays inside the coils (14.3). | The seal now sits on the worn guide's top end, inside the spring (see the technical report).",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Worn view: guide bore 9, outside 12; SEAL_WORN sits on the guide's top end (y -106) with its skirt at x 12-13 round the guide's outside, down to -101. Seen at 8x, light and dark: no overlap with the guide wall, and it stays inside the coils (14.3). | The seal now sits on the worn guide's top end, inside the spring (see the technical report)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/validation/FIG-L07.changes.json:934 and 941 (entries '676,' and '868')",
+              "description": "The change manifest still maps the truck photo's 'Adjusting screw' dot coordinates to C08, though the reconciliation dropped that label; the lines no longer exist in figures.json. Harmless to the figures, but the manifest no longer describes the revision exactly.",
+              "evidence": "grep of figures.json finds no 676 or 868 coordinates; C08 note says the label was dropped again before round 2.",
+              "correction": "Drop the two stale entries, or mark them as removed lines.",
+              "reviewer": "technical",
+              "status": "resolved",
+              "id": "FIG-L07-F028",
+              "round_found": 2,
+              "resolution": "validation/FIG-L07.changes.json is now this revision's manifest; no '676,'/'868' entries; 'Adjusting screw' only in its note. | Manifest replaced; stale entries gone.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "validation/FIG-L07.changes.json is now this revision's manifest; no '676,'/'868' entries; 'Adjusting screw' only in its note. | Manifest replaced; stale entries gone."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/names-practice.js:52 (what the practice hides) with l07-figures.js:371-374 (Seat / Pulled-apart view / Retainer control rows) and 438-443 (live caption) in valve-parts",
+              "description": "While the valve-parts names practice runs, the practice hides the figure's header, labels and parts list, but the figure's own control rows and live caption stay on screen. With the practice's setup (cut seat, pulled-apart hidden, plain retainer) the learner sees 'Seat: Cut in the head', 'Retainer: Plain retainer' and the caption 'The seat is cut in the head itself, as many are. The retainer is the plain cup that holds the spring.' In the Name steps for the valve seat and the valve spring retainer, the key word of the answer is printed beside the drawing. Pre-existing, not introduced by this revision; the practice test does not catch it because it looks for the whole name.",
+              "evidence": "Started 'Practice the names' on the built page at 375 px and listed the visible text in the figure block: the block has class np-on, and the visible texts containing a practice name are 'Plain retainer' and the caption above.",
+              "correction": "Hide .l7-btns and .l7-cap inside a block while the practice is on (add them to the hide list at names-practice.js:52, or a rule in l07-figures.js's style: '.np-on .l7-btns, .np-on .l7-cap { display: none }'); the practice's setup already fixes the state.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "FIG-L07-F029",
+              "round_found": 2,
+              "resolution": "Rule '.np-on .fig-l7 .l7-btns, .np-on .fig-l7 .l7-cap { display: none !important; }' at l07-figures.js:54; checked by play-through in the teaching report: hidden at every Name step, back afterwards. | Played every Name step (groups, final pass, from memory; 1280 and 375 px; light and dark): switch rows and caption hidden, no visible text contains the asked name or its key word; both come back after the end and after leaving midway.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Rule '.np-on .fig-l7 .l7-btns, .np-on .fig-l7 .l7-cap { display: none !important; }' at l07-figures.js:54; checked by play-through in the teaching report: hidden at every Name step, back afterwards. | Played every Name step (groups, final pass, from memory; 1280 and 375 px; light and dark): switch rows and caption hidden, no visible text contains the asked name or its key word; both come back after the end and after leaving midway."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:614 (worn-guide arrows to y = -106) with 218 and 354 (the stem seal drawn over the guide's top)",
+              "description": "In 'Worked example: worn exhaust guide' the two arrows for gas going up the worn guide end at the guide's top, where the black stem seal is drawn; their tips disappear into the seal, so the drawing shows the gas stopping at the seal while the caption says it reaches the space under the valve cover. Since F006 the seal is also narrower than the widened guide and sits across its wall. A novice may read the seal as what stops the gas, the opposite of the 'Stem seal' state ('it does not hold the cylinder's pressure').",
+              "evidence": "Rendered at 2.6x and 7x: arrowheads (x = +-7, y -98 to -106) overlap the seal polygon (at y = -104 it spans x 5.8 to 13); nothing is drawn above the seal in the cover space.",
+              "correction": "Carry the arrows past the seal into the cover space (for example out between the seal's skirt and the spring, ending near y = -135), or end them below the seal and add a short arrow above it; and size the seal to the worn guide in that view (see the technical note).",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "FIG-L07-F030",
+              "round_found": 2,
+              "resolution": "Arrows now end 2.5 units below the seal and continue from just above its top to y -142 in the cover space; caption says 'past the stem and its seal'. Seen at 1280 px (4x, 8x) and 375 px (3x). | Lower arrows stop just under the seal and upper arrows go on from its top into the cover space; caption 'past the stem and its seal' agrees, and agrees with the 'Stem seal' state and the lesson (L07.md:65, 108).",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Arrows now end 2.5 units below the seal and continue from just above its top to y -142 in the cover space; caption says 'past the stem and its seal'. Seen at 1280 px (4x, 8x) and 375 px (3x). | Lower arrows stop just under the seal and upper arrows go on from its top into the cover space; caption 'past the stem and its seal' agrees, and agrees with the 'Stem seal' state and the lesson (L07.md:65, 108)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:2083 (end-pivot-ohc caption) and the figure's title; lessons/L07.md:176",
+              "description": "The layout practice asks the learner to name the parts and say what the part under the arm's other end does, but the figure's title ('... with end-pivot rockers') and caption ('a rocker arm that pivots at one end') say both, as does the lesson's own lead-in. This is the lesson's design (validated with the lesson) and the drawing itself hides the names, so it is not a figure defect; the practice's remaining work is reading the push path from the drawing.",
+              "evidence": "Hidden state rendered at 1280 px: title and caption visible above the drawing; the practice list directly below.",
+              "correction": "Optional: title it 'An unfamiliar overhead camshaft layout' and caption it 'An overhead camshaft working the valve through one more part. A general example.', with the same change in L07.md:176, if the lesson wants the pivot to be found from the drawing.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L07-F031",
+              "round_found": 2,
+              "resolution": "Unchanged (optional, lesson's design): title and caption still say 'end-pivot rockers' / 'pivots at one end'. | Unchanged; optional, the lesson's design.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged (optional, lesson's design): title and caption still say 'end-pivot rockers' / 'pivots at one end'. | Unchanged; optional, the lesson's design."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/claims/FIG-L07.json:198 (FIG-L07-C08 note, first sentence)",
+              "description": "C08's note still opens with 'That this is an overhead camshaft engine rests only on the Commons description ... and the caption says according to that description'. The caption no longer says either thing, and the round-2 revision appended at the end of the same note says so. The ledger therefore states something false about the figure in the present tense before correcting it.",
+              "evidence": "figures.json valve-gear-truck-diesel caption: no 'overhead', no 'according to that description' (test_fig_l07.py asserts 'overhead' is absent). C08 note opening sentence as quoted.",
+              "correction": "Replace the first sentence with: 'The only source for the photo is its Commons description (\"Volvo D13A diesel engine camshaft and valve train\"); it is therefore reasoning. Earlier versions inferred an overhead camshaft from it; see the round 2 revision below.' Keep the dated history after it.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F032",
+              "round_found": 3
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:222 (WORN.stem 3) with 174 (G.STEM 4) and 277 (keepers from x = 4)",
+              "description": "In the worked example the valve stem is drawn with radius 3, in every other state of 'Three spaces at a valve' with 4. Switching to the worn view, the stem visibly gets about a quarter thinner, while the caption puts the extra clearance on the worn guide alone; the keepers, drawn from x = 4, then no longer sit on the stem (the gap is hidden only by the line widths). Pre-existing (the stem was 3 in round 2 too); minor in effect because the view is labelled as drawn far too large.",
+              "evidence": "section(): stem = worn ? WORN.stem : G.STEM, WORN = { bore: 9, outer: 12, stem: 3 }; G.STEM = 4; PIECE.keepers polygon starts at x = 4. Renders at 4x and 8x, 1280 px.",
+              "correction": "Draw the worn view with the normal stem (WORN.stem = G.STEM = 4; bore 9 still leaves a clearance of 5 units, far too large) and start SEAL_WORN's inner edge at 4; or say 'the stem is drawn thinner too' in the caption.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F033",
+              "round_found": 3
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l07-figures.js:233 (VP.valveSeat, shown in every figure that draws the seat and in its parts list)",
+              "description": "The seat line now says the angles are 'nearly the same; the manual gives both', where the lesson and the glossary say 'The engine's manual gives both angles'. In this figure set 'the manual' otherwise means TM 9-8000 (as in the title 'An overhead camshaft, as the manual draws it'), so a learner may read it as 'TM 9-8000 gives the angles for this engine'. Not wrong either way (TM para 3-12 c gives typical angles), but the point the lesson makes, look them up in the engine's own manual, is blurred.",
+              "evidence": "L07.md:39 'The engine's manual gives both angles.'; glossary valve face entry, same words; l07-figures.js:233 '...the manual gives both.'",
+              "correction": "Change the end of the line to '...ground at nearly the same angle; the engine's manual gives both.' and C09's note to match.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F034",
+              "round_found": 3
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-14T01:30:55+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 3,
+        "content_hash": "f1cf47d70dd55c0d5c3e2ee01852b702de1227e6e79aeeebdcb790c4e39a68a8",
+        "notes": "",
+        "open_findings": [
+          "FIG-L07-F014",
+          "FIG-L07-F020",
+          "FIG-L07-F031",
+          "FIG-L07-F032",
+          "FIG-L07-F033",
+          "FIG-L07-F034"
+        ]
+      }
+    },
+    {
+      "started": "2026-12-14T05:17:07+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-14T05:17:07+00:00",
+          "content_hash": "b80e62a2c3356a9a58202aba35705380ee9246afc31b8a3a728616d9b07fd9dd",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "57ee6d9",
+                "notes": "Delta review. Examined in depth: Gate A for the worn-guide geometry (l07-figures.js:220-224, :337, :622-625) re-derived from the code and checked rendered in the built page (R/site, stub for the CDN markdown library) at 375 px (iframe, 2x) and 1280 px, light and dark, plus zoomed copies of the drawing (seal region and guide region); state switching worn -> face; the Valve seat line (single VP entry used by every L07 figure that draws the seat, and by the parts lists); FIG-L07-C08, C09, C15 notes; the change manifest (study.py changes: every factual change mapped). B-D light pass. Commons file page for the truck photo not re-fetched: the description text is unchanged from the approved claim text."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "57ee6d9",
+                "notes": "Delta review. Examined in depth: gates B-D for the worn-guide view and the seat line, rendered at 375 px and 1280 px, light and dark; smallest text at 375 px measured in the frame: drawing labels 11.8 px, HTML text 13 px; no label overlaps or spill measured. Leftovers F014, F020, F031 re-checked."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "57ee6d9"
+          },
+          "sources_used": [
+            "visuals/l07-figures.js (worn view, VP.valveSeat, HEAT table)",
+            "built site/engine-mechanics/L07.html, L07-practice.html",
+            "claims/FIG-L07.json C08, C09, C15; L07-C02, L07-C06, L07-C09",
+            "lessons/L07.md:39; glossary.json Valve face",
+            "built L07.html at 375 and 1280 px, light and dark",
+            "METHOD §14",
+            "lessons/L07.md stop 3 and worked example"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "In the worn-guide worked example the stem now keeps radius 4 in every state; the keepers (from x = 4) sit on it and the seal's inner edge is on it. Only the bore is widened (9), the seal caps the clearance on the guide's top with its skirt outside the guide and inside the spring, and the arrows run midway in the clearance, stop just under the seal and continue from its top into the space under the valve cover without crossing metal. Switching states redraws from scratch (no leftover arrows or 'exhaust stroke' label). The seat line now says 'the engine's manual gives both', as the lesson does. | The worked-example view now reads as the caption says: only the guide is worn, the stem does not thin, the gas goes past the stem and its seal to the space under the valve cover. The seat line points the learner to the engine's own manual. Nothing in the change gives away a bank answer (the view is the page's own worked example).",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/validation/FIG-L07.changes.json (figures.json entries)",
+              "description": "The FIG-L08 lines inserted into the shared figures.json are listed as 'framing' with 'not FIG-L07' in each why. That is honest disclosure, and I confirmed the figures.json change since 57ee6d9 is a pure insertion (one hunk at :2083, no removed lines), but 'framing' normally means non-factual wording; these are factual lines approved in another artifact's cycle.",
+              "evidence": "git diff 57ee6d9 550e0e3 -- visuals/figures.json: one hunk @@ -2083,6 +2083,263 @@, no '-' lines",
+              "correction": "Tooling: let a manifest mark lines as belonging to another artifact (with that artifact's approval commit) instead of 'framing'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F035",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/FIG-L07.json:198 (FIG-L07-C08 note)",
+              "description": "The note now opens with what the photo's only source is and says the earlier overhead-cam inference was corrected; consistent with the claim text and the caption ('The course's only source for the photo is its Commons description'). Recorded so the resolution of F032 is explicit.",
+              "evidence": "figures.json:1894 caption",
+              "correction": "None.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F036",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); FIG-L07 photo and manual-drawing figures (leftover F014)",
+              "description": "Known site-wide issue, reported once as asked: labels on photo figures and manual drawings are too small at phone width (shared code visuals/photo-figures.js). Not re-measured; the touch-up does not touch it.",
+              "evidence": "notes.md: known and deliberately left open",
+              "correction": "Handled site-wide.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F037",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' at 375 px",
+              "description": "Smallest rendered drawing text is 11.8 px (labels 'Port', 'Cylinder', 'exhaust stroke'); unchanged by the touch-up, readable, no overlap.",
+              "evidence": "measured in a 375 px frame: px 11.8, HTML min 13",
+              "correction": "None.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F038",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l07-figures.js end-pivot-ohc names (leftover F020)",
+              "description": "Layout practice answers remain in the page source as script strings; only a source reader would see them.",
+              "evidence": "l07-figures.js:195, 994, 1034",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F039",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "figures.json end-pivot-ohc title and caption (leftover F031)",
+              "description": "Title and caption still say what the practice asks; the lesson's design.",
+              "evidence": "figures.json end-pivot-ohc",
+              "correction": "None.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F040",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-14T05:17:09+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "b80e62a2c3356a9a58202aba35705380ee9246afc31b8a3a728616d9b07fd9dd",
+        "notes": "",
+        "open_findings": [
+          "FIG-L07-F035",
+          "FIG-L07-F036",
+          "FIG-L07-F037",
+          "FIG-L07-F038",
+          "FIG-L07-F039",
+          "FIG-L07-F040"
+        ]
+      }
+    }
+  ]
+}

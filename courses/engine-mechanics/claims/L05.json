@@ -1,0 +1,946 @@
+{
+  "lesson_id": "L05",
+  "reviewed": "2026-12-13",
+  "reviewer": "authoring context (generator), claude-opus-5-5, 2026-12-13: TM 9-8000 text and figure page images (PDF pages 49, 50, 57, 96: Figs. 2-24, 2-25, 2-26, 2-41, 3-35), DOE ME-01 text (pp. 7, 17, 25), Heywood page images (scan 0025: p. 20; scan 0127: p. 224) and OCR (p. 17). Not yet checked by an independent validator.",
+  "claims": [
+    {
+      "id": "L05-C01",
+      "text": "A stroke is 180 degrees of crank rotation; a four-stroke cycle takes two turns, 720 degrees.",
+      "where": "Prerequisites 1; Core mechanism 1; all worked examples; Q26-Q30",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2",
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 a, p. 2-17 (each stroke 180 degrees; 720 degrees per four-stroke cycle)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 17 (180 degrees between TDC and BDC, one stroke)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C02",
+      "text": "Crank rotation is measured in degrees, one turn split into 360, counted from the piston at TDC; a position is given as so many degrees before or after TDC (or BDC).",
+      "where": "Prerequisites 2; figure 'Measuring crank rotation, as the manual draws it'",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2",
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 a, p. 2-17; Fig. 2-24, p. 2-18 (0 = TDC, 90, 180 = BDC, 270, 360; page image checked)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 17, 'Degree of Crankshaft Rotation'"
+        }
+      ]
+    },
+    {
+      "id": "L05-C03",
+      "text": "A piston is at TDC twice per cycle, at the end of the compression stroke and at the end of the exhaust stroke, 360 degrees apart; crankshaft, piston and a crank timing mark are in the same place at both, and only parts driven at camshaft speed (valves, rockers, injection pump drive) show which; at TDC on the compression stroke both valves are closed, at TDC on the exhaust stroke the valves are in overlap.",
+      "where": "Prerequisites 1; Core mechanism, continued, point 3; Shop connection; Q28",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7 (camshaft at exactly half crankshaft speed)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 a, p. 2-17 (720 degrees per cycle)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23 (both valves closed around TDC on compression; valve overlap around TDC between exhaust and intake)"
+        }
+      ],
+      "note": "Refresher of L01 (L01 claims ledger and worked example 3). Chain: the cycle spans 720 degrees and the piston reaches the top once per crank turn, so twice per cycle, 360 apart; the crank and anything on it repeats every 360, the camshaft (half speed) only every 720, so only camshaft-speed parts differ between the two TDCs. Valve states from DOE pp. 22-23 as recorded in L01's ledger; not re-read for this lesson."
+    },
+    {
+      "id": "L05-C04",
+      "text": "In an engine with more than one cylinder the power strokes are made to come at equal amounts of crank rotation (as uniform as possible), which reduces vibration and smooths the power delivered.",
+      "where": "Core mechanism 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-18 (cylinders give their power strokes in equal increments of crankshaft rotation)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 17, 'Firing Order' (power strokes as uniform as possible; reduces vibration, smoother)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C05",
+      "text": "A four-cylinder four-stroke can have a power stroke begin every 180 degrees; a four gives two torque pulses per crank turn and a six three.",
+      "where": "Core mechanism 1; Worked example (four)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-18 (four power strokes per 720 degrees, one every 180)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.6, p. 20 (two torque pulses per revolution for the in-line four, three for the six; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C06",
+      "text": "With n cylinders firing evenly, one power stroke begins every 720 / n degrees of crank rotation: 180 for four, 120 for six, 90 for eight.",
+      "where": "Core mechanism 1; Worked examples; Q26; Q27; Q28; Q30",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-18; Fig. 2-26, p. 2-19"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.6, p. 20"
+        }
+      ],
+      "note": "Chain: each cylinder gives one power stroke per 720-degree cycle (C01); equal increments (C04) of n strokes over 720 degrees are 720/n apart. Consistent with TM: four every 180 (C05); TM's 145-degree push with 25 degrees of overlap for six gives 145 - 25 = 120, and 55 for eight gives 145 - 55 = 90 (C10); Heywood's three pulses per turn for a six is 360/3 = 120."
+    },
+    {
+      "id": "L05-C07",
+      "text": "The useful push of a power stroke is shorter than 180 degrees because the exhaust valve begins to open about four-fifths of the way through the power stroke; TM's example value is about 145 degrees.",
+      "where": "Core mechanism 2; Worked examples; figures 'Power strokes around the 720 degree cycle' and 'Power strokes, as the manual draws them'",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-17 (exhaust valve opens about four-fifths of the way; power stroke about 145 degrees)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26, p. 2-19 ('POWER 145 degrees' on every ring; page image checked)"
+        }
+      ],
+      "note": "TM gives the exhaust valve opening at about four-fifths of the way through the power stroke and the push as about 145 degrees; it prints no 144. The lesson's own arithmetic is 4/5 x 180 = 144, and it then gives TM's about 145. An example value, not a property of every engine (see C38)."
+    },
+    {
+      "id": "L05-C08",
+      "text": "In a one-cylinder engine the flywheel, with energy stored from the power stroke, must carry the crankshaft through the remaining 575 degrees of the 720-degree cycle.",
+      "where": "Core mechanism 2 (table)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-17 (575 degrees carried by the flywheel)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C09",
+      "text": "With four cylinders and a 145-degree push, each power stroke is followed by a 35-degree gap that the flywheel carries, four times per cycle.",
+      "where": "Core mechanism 2 (table); Worked example (four)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-18 (four equally spaced periods of 35 degrees each)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C10",
+      "text": "With six cylinders the power strokes overlap by 25 degrees; with eight by 55 degrees.",
+      "where": "Core mechanism 2 (table); Worked examples (six, eight)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, pp. 2-18 to 2-19"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26, p. 2-19 (25 and 55 degrees of overlap; firing orders 1342, 153624, 18436572; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C11",
+      "text": "Power overlap: before one power stroke is finished another begins, so two or more cylinders push at once. It occurs whenever one push lasts longer than the spacing 720 / n; with TM's push of about 145 degrees that is every four-stroke engine with more than four cylinders. The number pushing at a moment is the number of pushes that started within the last push length.",
+      "where": "Core mechanism 2; glossary 'power overlap'; Q27; Q30",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-18 (power overlap defined; if the engine has more than four cylinders the power strokes overlap, stated with its 145-degree push)"
+        }
+      ],
+      "note": "Chain: pushes start every 720/n (C06) and each lasts P degrees; the next push starts before the last ends exactly when P > 720/n. TM's rule (more than four cylinders) is this condition for P = 145: 720/4 = 180 > 145 (no overlap), 720/5 = 144 < 145 (overlap), and the spacing only shrinks with more cylinders. For other push lengths the dividing line moves (C37, C38): with P = 130, five cylinders (144) still leave gaps. A cylinder pushes at moment t if its push started in (t - P, t], so the count at t is the number of starts in the last P degrees. Review round 1 fix: the earlier text stated TM's rule without its 145-degree condition."
+    },
+    {
+      "id": "L05-C12",
+      "text": "The flywheel stores energy from the power strokes and gives it back to the crankshaft, carrying the engine between power strokes so that it runs smoothly.",
+      "where": "Core mechanism 2; Q27; Q30",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-10 e, p. 2-7 (absorbs the thrust of the power stroke and releases it back to the crankshaft)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-11 a, p. 3-22 (stores energy from the power strokes)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C13",
+      "text": "The more cylinders, the smoother the power delivery; more frequent power strokes give much smoother torque.",
+      "where": "Prerequisites 3; Core mechanism 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O1",
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-19"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.6, p. 20 (increased frequency of power strokes, much smoother torque)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C14",
+      "text": "With gaps, the flywheel alone carries the crankshaft through each gap, so it slows a little in each gap and speeds up in each push; with overlap there is never a moment without a push and the flywheel has less to make up, but it is still needed because the push within each power stroke is not steady. The sources give no numbers for flywheel size or speed variation.",
+      "where": "Core mechanism 2; Common misconceptions; Q27(c); Q30(b)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-10 e, p. 2-7"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-11 a, p. 3-22"
+        }
+      ],
+      "note": "Chain: a flywheel that releases stored energy (C12) gives it up by slowing; between pushes nothing else drives the crankshaft against its load, so it slows; during a push it speeds up again. With overlap there is always at least one push, so the stretches where the flywheel alone drives are gone. The push within one power stroke still varies (L02: cylinder pressure falls as the gas expands and the lever arm changes with crank angle), so the flywheel still evens out speed. TM para 3-11 e (heavy cast-iron flywheels help large low-speed engines keep a steady speed) supports that it smooths speed; no source quantifies any of this, so the lesson keeps it qualitative."
+    },
+    {
+      "id": "L05-C15",
+      "text": "An upper limit on cylinder size comes from the inertia forces of accelerating and decelerating the piston and rod, which would limit the engine's maximum speed; so the displacement is spread over several smaller cylinders.",
+      "where": "Prerequisites 3; Q26(d)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.6, p. 20 (page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C16",
+      "text": "Each piston of a multicylinder engine weighs less than that of a comparable single-cylinder engine; a heavy piston's constant changes of direction cause more bearing wear; a single-cylinder engine is less smooth, which shortens the life of the engine and of the equipment it drives.",
+      "where": "Prerequisites 3; Q26(d)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 c, p. 2-19"
+        }
+      ]
+    },
+    {
+      "id": "L05-C17",
+      "text": "TM's statement that many small cylinders are the most practical way to increase power is read with L02/L03: torque is set by displacement and bmep, so the cylinder count adds no torque by itself; what smaller, lighter pistons allow is a higher speed before inertia limits it (more power at the same torque) and a smoother push.",
+      "where": "Prerequisites 3; Common misconceptions",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 c, p. 2-19"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, p. 57 (torque proportional to displaced volume at given efficiencies)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.6, p. 20"
+        }
+      ],
+      "note": "Chain: L03 (claims L03): T = bmep x V_D / (4 pi), independent of how V_D is divided; inertia force = m x a with a proportional to r omega^2, so a lighter piston gives a smaller inertia force at a given speed, allowing a higher speed; power = torque x rotational speed, so the same torque at a higher speed is more power. Heywood p. 20 gives the speed-limit reason directly (C15)."
+    },
+    {
+      "id": "L05-C18",
+      "text": "An in-line engine has all its cylinders in a single row; it is a very common arrangement in automotive and truck use, and each cylinder has its own crank throw.",
+      "where": "Core definitions",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'In-Line Engine'; para 2-19 a, p. 2-25"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 7"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-35, p. 3-21 (four throws for the in-line four, six for the in-line six; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C19",
+      "text": "A V-type engine has two banks of cylinders set at an angle to each other in a V, usually 90 degrees in TM's description (Heywood: 90 degrees or a more acute angle; his V-6 example uses 60); opposing cylinders, one from each bank, share a common crankpin, so each throw carries two connecting rods.",
+      "where": "Core definitions; figure 'Three ways to line up the cylinders'; Q26",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'V-Type Engine'; para 2-19 b, p. 2-26"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c (2), p. 3-18 (two cylinders operating off each throw)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.6, p. 20 (page image checked)"
+        }
+      ],
+      "note": "TM says the opposing cylinders share a common crankpin, and two cylinders operate off each throw; neither source used says how the two rods sit on the pin, so the lesson says only that each crankpin carries two connecting rods. DOE ME-01 p. 7 describes a variation where opposite cylinders sit directly opposite and one rod is forked around the other; the lesson does not go into rod arrangements."
+    },
+    {
+      "id": "L05-C20",
+      "text": "Each row of cylinders of a V-type engine is called a bank.",
+      "where": "Core definitions; Q26",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 7 (each group of cylinders making up one side of the V is a bank)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'V-Type Engine' (two banks of cylinders)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C21",
+      "text": "A horizontally opposed engine has its cylinders 180 degrees apart, on opposite sides of the crankshaft, with opposing cylinders sharing a common crankshaft journal; it fits where height is limited and is mostly air-cooled.",
+      "where": "Core definitions; Q26",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-19 c, p. 2-27 ('Horizontal Opposed')"
+        }
+      ],
+      "note": "TM's text says 'sharing a common crankshaft journal' and does not say whether that is one crankpin; its Fig. 2-41 (C) drawing is too small to show how the throws are arranged, so the lesson repeats only the text, says that TM does not settle whether it is one crankpin, and says the sources go no further. The layouts figure draws no crankpin for this layout. 'Boxer' and 'flat' are not in the catalogued sources and are not used."
+    },
+    {
+      "id": "L05-C22",
+      "text": "A radial engine has its cylinders in a circle around a crankshaft with a single throw; it is almost only an aircraft engine.",
+      "where": "Core definitions (one sentence)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-19 d, p. 2-27"
+        }
+      ]
+    },
+    {
+      "id": "L05-C23",
+      "text": "Throw arrangements: in an in-line four, throws 1 and 4 point 180 degrees away from throws 2 and 3; in an in-line six the throws lie on three planes 120 degrees apart, two throws in line on each, labelled 1 and 6, 2 and 5, 3 and 4 in TM's figure.",
+      "where": "Core definitions (crank throws); Core mechanism, continued, point 3; Worked examples; figures 'An in-line six crankshaft, from the side and from the end' and 'Crank throws, as the manual draws them'; Q28",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1",
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c (1), (3), p. 3-18"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-35, p. 3-21 (end views 1-4 / 2-3 and 1-6 / 2-5 / 3-4; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C24",
+      "text": "In TM's V-8 each throw carries two cylinders; the two end throws lie on one plane 180 degrees apart, the two centre throws on another, and the two planes are 90 degrees apart, so no two throws point the same way. A V-12 has throws arranged like an in-line six with two cylinders per throw.",
+      "where": "Core definitions (crank throws); Worked examples (on your own)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c (2), (4), p. 3-18"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-35, p. 3-21 (page image checked)"
+        }
+      ],
+      "note": "TM's V-6 (three throws at 120 degrees, two cylinders per throw, para 3-9 c (5)) is not taught: with shared crankpins its power strokes would be evenly spaced only for some bank angles, and Heywood's V-6 example is 60 degrees; the sources do not settle it. CAUTION for figure builders and item writers: the cylinder numbers on TM's Fig. 3-35 V-8 throws (1-5, 3-7, 2-6, 4-8) and the V-8 firing order in Fig. 2-26 (1-8-4-3-6-5-7-2) do not belong to one numbering scheme. For a 90-degree V with shared crankpins, crankpin partners must fire 90 or 450 degrees apart in the same sense for every pair; with Fig. 3-35's pairs, 1-5 and 2-6 fit that order one way and 3-7 and 4-8 the other way. The lesson therefore never combines the two figures' V-8 numbers."
+    },
+    {
+      "id": "L05-C25",
+      "text": "The arrangement of the throws goes with the firing order: it fixes which pistons move together and so limits which firing orders give even spacing.",
+      "where": "Core definitions; Worked example (four); Counterexamples",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c, p. 3-18 (the arrangement of the throws determines the firing order)"
+        }
+      ],
+      "note": "TM says 'determines'. The lesson shows (C33) that one in-line four throw arrangement admits two firing orders, so it says the throws limit the choice rather than fix it. Not treated as a conflict: TM's sentence is a general statement and gives no claim of uniqueness."
+    },
+    {
+      "id": "L05-C26",
+      "text": "The firing order is the order in which the cylinders deliver their power strokes.",
+      "where": "Core definitions",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Firing Order'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 17, 'Firing Order'"
+        }
+      ]
+    },
+    {
+      "id": "L05-C27",
+      "text": "TM's example firing orders are 1-3-4-2 for a four-cylinder engine, 1-5-3-6-2-4 for a six and 1-8-4-3-6-5-7-2 for an eight; none is the numerical order.",
+      "where": "Core definitions; Core mechanism, continued, points 3-4; Worked examples; figures; Q29",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26, p. 2-19 (printed as 1342, 153624, 18436572; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C28",
+      "text": "DOE gives 1-4-3-2 as an example of what a four-cylinder engine's firing order could be.",
+      "where": "Worked example (four), tutor note",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 17, 'Firing Order'"
+        }
+      ],
+      "note": "DOE gives no crankshaft or numbering with it. See C34."
+    },
+    {
+      "id": "L05-C29",
+      "text": "Two pistons on throws pointing the same way are always at the same height, so their cycles are either in step or 360 degrees apart; in step would make them fire together, which even spacing rules out; so when one is at TDC on the compression stroke the other is at TDC on the exhaust stroke.",
+      "where": "Core mechanism, continued, point 3; Worked examples; Q28",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c, p. 3-18; Fig. 3-35, p. 3-21"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-18 (equal increments)"
+        }
+      ],
+      "note": "Chain: piston height depends only on crank position (L02 slider-crank), and crank position repeats every 360 degrees, so two pistons on throws pointing the same way pass every height together, and their cycle positions differ by 0 or 360 degrees (the cycle is 720). A difference of 0 means both fire at the same moment, which contradicts equal spacing (C04, n > 1). So the difference is 360: one at TDC on the compression stroke, the other at TDC on the exhaust stroke (C03). Checked against TM: in 1-5-3-6-2-4 the pairs 1-6, 5-2, 3-4 sit three places (3 x 120 = 360 degrees) apart; in 1-3-4-2 the pairs 1-4 and 3-2 sit two places (2 x 180 = 360) apart."
+    },
+    {
+      "id": "L05-C30",
+      "text": "In a 90-degree V-8 with shared crankpins, the two cylinders that share a crankpin are in different banks and reach TDC a quarter turn (90 degrees) apart, so the piston that is at the top together with a given cylinder is not its crankpin partner; it is the cylinder 360 degrees away in the firing order.",
+      "where": "Core mechanism, continued, point 3 (V-type paragraph); Worked examples (on your own, tutor note); Q29",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O1",
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-19 b, p. 2-26 (banks usually 90 degrees apart, opposing cylinders sharing a crankpin)"
+        }
+      ],
+      "note": "Chain: a piston is at TDC when its crankpin points along its own cylinder's axis; the two banks' axes are 90 degrees apart, so one crankpin points along each in turn, 90 degrees of crank rotation apart, not at the same moment. Any cylinder whose cycle is 360 degrees from a given one is at TDC at the same moment (C29's first steps do not need shared throws: TDC events repeat every 360). The lesson identifies that cylinder only from the firing order, never from Fig. 3-35's V-8 labels (C24 caution). The lesson page states the mechanism (the shared crankpin points along one bank and then, a little later, along the other) and the firing-order rule; the 90-degree figure is left for the learner to work out in Q29."
+    },
+    {
+      "id": "L05-C31",
+      "text": "To find where another cylinder is: a cylinder that fires X degrees after cylinder 1 is X degrees before its own TDC on the compression stroke, which is the same as 720 - X degrees after it; relative to its own TDC on the compression stroke, 0-180 after is the power stroke, 180-360 after the exhaust stroke, 360-180 before the intake stroke and 180-0 before the compression stroke.",
+      "where": "Core mechanism, continued, point 4; Worked examples; Q28; Q29",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 a, p. 2-17 (180 degrees per stroke, 720 per cycle)"
+        }
+      ],
+      "note": "Chain: every cylinder runs the same cycle (four 180-degree strokes in the order intake, compression, power, exhaust; L01), shifted in time; a cylinder that will fire X degrees from now is X degrees short of its own firing TDC; the cycle repeats every 720 degrees so X before = 720 - X after. Strokes taken as exact 180-degree pieces as in L01; real valve events start and end a little before and after the dead centres (L01, Heywood p. 224)."
+    },
+    {
+      "id": "L05-C32",
+      "text": "Worked numbers: four (1-3-4-2, cylinder 1 at TDC on compression): 3 at BDC starting compression, 4 at TDC on exhaust, 2 at BDC starting exhaust; 140 of 720 degrees unpushed. Six (1-5-3-6-2-4): 5 on compression 120 before its TDC, 6 at TDC on exhaust, 3 on intake 240 before, 2 on exhaust 240 after, 4 on power 120 after (still pushing, so two cylinders push for 25 degrees). Eight (1-8-4-3-6-5-7-2): 3 on intake 270 before, 2 on power 90 after, 6 at TDC on exhaust, two cylinders pushing just after cylinder 1's TDC.",
+      "where": "Core mechanism, continued, point 4; Worked examples and tutor notes",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2",
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26, p. 2-19"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, pp. 2-17 to 2-19"
+        }
+      ],
+      "note": "Arithmetic from C31 with spacings 180/120/90 (C06), TM's firing orders (C27) and TM's 145-degree push (C07). Four: 3 fires 180 later (180 before = BDC, start of compression); 4 fires 360 later (TDC on exhaust); 2 fires 540 later = 180 after (BDC, end of power). 4 x 35 = 140. Six: 5 +120; 3 +240 (360-180 before: intake, 60 before BDC); 6 +360; 2 +480 = 240 after (exhaust, 60 past BDC); 4 +600 = 120 after (power, 120 < 145 so still pushing until 145, overlap 25). Eight: 3 +270 (intake, 90 into it); 2 +630 = 90 after (power, pushing until 145); 6 +360; 7 +540 = 180 after (push ended at 145). Plausibility: in the four, 1 and 4 at the top and 2 and 3 at the bottom matches the throws (C23)."
+    },
+    {
+      "id": "L05-C33",
+      "text": "With TM's in-line four throws (1 and 4 together, 2 and 3 together), the order 1-2-4-3 also keeps each pair 360 degrees apart, so more than one firing order fits one throw arrangement. The sources show only 1-3-4-2 for this crank.",
+      "where": "Worked example (four); Counterexamples",
+      "status": "reasoning",
+      "kind": "illustrative-assumption",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c (1), p. 3-18; Fig. 2-26, p. 2-19"
+        }
+      ],
+      "note": "Chain: by C29 the only requirement is that partners sit two places (360 degrees) apart in a four's order. Starting from 1, its partner 4 must be third; the second and fourth places then go to 2 and 3 in either order: 1-3-4-2 or 1-2-4-3. Whether a given engine uses either is for its manual; the lesson presents 1-2-4-3 only as an order the rule allows."
+    },
+    {
+      "id": "L05-C34",
+      "text": "DOE's example order 1-4-3-2 would make cylinders 1 and 3 reach TDC together, so it does not fit TM's in-line four as TM numbers it (1 and 4 together); it would need a different throw arrangement or numbering.",
+      "where": "Worked example (four), tutor note; Counterexamples",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 17"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c (1), p. 3-18"
+        }
+      ],
+      "note": "Chain: in 1-4-3-2 with 180-degree spacing, 3 fires 360 degrees after 1, so it is at TDC on the exhaust stroke when 1 is at TDC on the compression stroke (C31); then 1 and 3 must be on throws pointing the same way (C29), but TM's four has 1 with 4. DOE offers the order only as an example and draws no crank, so this is not a source conflict. DEVIATION from the blueprint, which said both orders fit the same throws."
+    },
+    {
+      "id": "L05-C35",
+      "text": "A two-stroke engine completes its cycle every crank turn and has a power stroke every downstroke, so evenly spaced power strokes come every 360 / n degrees.",
+      "where": "Counterexamples",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-14 a (1), p. 2-15 (cycle every crankshaft revolution; power stroke every downward stroke)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 25 (one rotation per cycle)"
+        }
+      ],
+      "note": "Chain: one power stroke per cylinder per 360-degree cycle; equal increments give 360/n. The cycle facts are verified; the spacing is the C06 argument with 360 in place of 720."
+    },
+    {
+      "id": "L05-C36",
+      "text": "In a two-stroke, every TDC is followed by a power stroke, so two pistons on throws pointing the same way would fire together; the half-cycle partner rule belongs to the four-stroke.",
+      "where": "Counterexamples, tutor note",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-14 a (1), p. 2-15"
+        }
+      ],
+      "note": "Chain: in a two-stroke the cycle is 360 degrees, so two pistons always at the same height are also at the same point of their cycles; both fire at each shared TDC. The lesson makes no claim about how real two-stroke crankshafts are arranged; the sources do not describe it."
+    },
+    {
+      "id": "L05-C37",
+      "text": "The 145-degree push depends on when the exhaust valve opens: Heywood gives exhaust valve opening 50 to 60 degrees before BDC for his engines and DOE's generic four-stroke diesel opens it 48 degrees before BDC.",
+      "where": "Counterexamples",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 224 (EVO 50 to 60 degrees before BC; page image checked)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 25 (exhaust valve starts to lift at 48 degrees BBDC, generic timing)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, p. 2-17"
+        }
+      ]
+    },
+    {
+      "id": "L05-C38",
+      "text": "Changing the length of the push changes the gaps and overlaps but not the 720 / n spacing.",
+      "where": "Counterexamples",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [],
+      "note": "Chain: the spacing comes only from the cycle length and equal increments (C06); the gaps and overlaps are the difference between spacing and push length (C08-C10), so only they move."
+    },
+    {
+      "id": "L05-C39",
+      "text": "In a spark-ignition engine with a distributor, the rotor sends the high-voltage surges to the spark plugs, which are connected in firing order to the cap's terminals.",
+      "where": "Core mechanism, continued, point 5 (gasoline contrast); References",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 15, ignition distributor, p. 15-6 (plugs connected in firing order to the outer terminals)"
+        }
+      ],
+      "note": "Dated: distributor ignition (1985). The lesson says only that the ignition system of TM's time hands out the sparks to the cylinders in firing order (the words distributor and spark plug are not used on the page), and that modern systems are for the manual."
+    },
+    {
+      "id": "L05-C40",
+      "text": "In a multiple-unit (in-line) diesel injection pump, a camshaft driven at half crankshaft speed works one pumping element per cylinder, its lobes arranged in the firing order of the engine.",
+      "where": "Core mechanism, continued, point 5 (diesel); References",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-14 b (1), p. 5-8"
+        }
+      ],
+      "note": "Dated (1985): electronically controlled systems (common rail, electronic unit injectors) are not described in the catalogued sources for this point; the lesson sends them to the manual. The page describes the multiple-unit pump in words already taught (a row of small pumps, one per cylinder; cam lobes) rather than as 'in-line injection pump' and 'pumping element'."
+    },
+    {
+      "id": "L05-C41",
+      "text": "None of the spacing or partner reasoning depends on the fuel: it holds for diesel and gasoline four-strokes alike.",
+      "where": "Core mechanism, continued, point 5",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2",
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15, pp. 2-17 to 2-19 (examples given without fuel type)"
+        }
+      ],
+      "note": "Chain: the argument uses only the four-stroke cycle length, equal spacing and the crank geometry (C01, C04, C29), none of which involves how the fuel is ignited."
+    },
+    {
+      "id": "L05-C42",
+      "text": "The learner's engine's firing order, cylinder numbering (which end is cylinder 1) and timing procedures are given by its manual or the supervising mechanic; the lesson's numbers are TM's examples.",
+      "where": "Core definitions; Counterexamples; Shop connection; Q30(c)",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [],
+      "note": "Engine model not yet identified (state/learner.md)."
+    },
+    {
+      "id": "L05-C43",
+      "text": "A one-cylinder engine coasts through one and a half turns of every cycle on its flywheel; TM draws the 720-degree cycle as one circle in its power-delivery figure.",
+      "where": "Orientation; figure 'Power strokes, as the manual draws them'",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-10 e, p. 2-7 (coast through one and one-half revolutions)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26, p. 2-19 (note: circles represent 720 degrees; page image checked)"
+        }
+      ]
+    },
+    {
+      "id": "L05-C44",
+      "text": "Scaling note (tutor, go deeper): a single cylinder of six times the volume, the same shape, is about 1.82 times larger in bore and stroke (1.82 x 1.82 x 1.82 is about 6), so at the same mean-piston-speed limit its top speed is about 1/1.82, about 55 percent, of the small cylinder's.",
+      "where": "Prerequisites 3, tutor note",
+      "status": "reasoning",
+      "kind": "illustrative-assumption",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eq. 2.9, p. 44 (mean piston speed = 2LN)"
+        }
+      ],
+      "note": "Chain: same shape means every length scales by the cube root of the volume ratio: 6^(1/3) = 1.817. Mean piston speed = 2 x stroke x turns per second (L02, L03); at a fixed limit, turns per second scale as 1/stroke: 1/1.817 = 0.55. Illustrative only; not on the learner page."
+    },
+    {
+      "id": "L05-C45",
+      "text": "The layout and number of cylinders of the learner's own engine are to be confirmed on the engine itself or in its manual; on an assembled engine the cylinders are out of sight, so the supervising mechanic can show the learner the layout; the lesson does not state them.",
+      "where": "Core definitions (after the layout list)",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L05-O1"
+      ],
+      "citations": [],
+      "note": "Review round 1 fix: the page had said the learner's engine is an in-line six, which no record in the repository supports (state/learner.md: engine model not yet confirmed). The learner is told how to check: see whether the cylinders stand in one row, and count them. Review round 2 note: on an assembled engine the cylinders are not visible, so the page adds that the supervising mechanic can show the layout; no visible sign of the layout is named, since none is sourced."
+    },
+    {
+      "id": "L05-C46",
+      "text": "Bank item Q29 (TM 9-8000's eight-cylinder example firing order 1-8-4-3-6-5-7-2, used here on a 90-degree V-8 with shared crankpins; cylinder 5 at TDC on the compression stroke): firings are 90 degrees apart, so no two cylinders fire at once and the next after 5 is 7; 5's crankpin partner is 90 degrees from its own TDC, not at the top; the pistons at BDC are the cylinders that fire 180 degrees after and 180 degrees before cylinder 5: cylinder 2, at the end of its intake stroke and about to start its compression stroke, and cylinder 3, at the end of its power stroke and about to start its exhaust stroke.",
+      "where": "assessments/L05.json Q29 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-26, p. 2-19 (firing order 18436572; page image checked)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-19 b, p. 2-26 (banks usually 90 degrees apart; opposing cylinders share a common crankpin)"
+        }
+      ],
+      "note": "Arithmetic from C06, C30 and C31: 720/8 = 90. Places after 5 in 1-8-4-3-6-5-7-2 (the list wraps round from 2 to 1): 7 (90), 2 (180), 1 (270), 8 (360), 4 (450), 3 (540), 6 (630). A cylinder that fires X after 5 is X before its own TDC on the compression stroke. BDC is 180 before or 180 after that TDC (720 - 540 = 180 after). Cylinder 2 fires 180 after 5: 180 before its TDC on the compression stroke, so at BDC at the end of its intake stroke, about to start its compression stroke. Cylinder 3 fires 540 after 5 (it fired 180 before 5): 180 after its own TDC on the compression stroke, so at BDC at the end of its power stroke, about to start its exhaust stroke. No other cylinder is 180 from its TDC. (Cylinder 8, 360 on, is at TDC on the exhaust stroke; the item does not ask for it.) Strokes taken as exact 180-degree pieces (C31); real valves open a little before BDC, so cylinder 3's exhaust valve may already be opening (C07). Checked by a script over all eight cylinders. Cylinders 90 from a TDC now: 7, 1, 4, 6; the crankpin partner is one of them, but which one is not given by any single TM figure (C24 caution), so the item never names it. Uses only Fig. 2-26's numbering; Fig. 3-35's V-8 throw numbers are not used."
+    },
+    {
+      "id": "L05-C47",
+      "text": "Bank arithmetic for other push lengths: with a 130-degree push, three cylinders leave 240 - 130 = 110-degree gaps three times per cycle, twelve cylinders have two or three pushing (three for 10 degrees after each start), and six is the fewest with no gap (720/n of 130 or less needs n of 5.54 or more); with a 150-degree push and one dead cylinder, six cylinders leave a 90-degree stretch with no push once per cycle and twelve have two 30-degree stretches with one cylinder pushing.",
+      "where": "assessments/L05.json Q27 and Q30 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L05-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-15 b, pp. 2-17 to 2-19"
+        }
+      ],
+      "note": "From C06 and C11 (count = starts within the last push length). 130 push, 60 spacing: at t in [0,10) after a start, starts at 0, -60, -120 are all within 130 (120 + t < 130), so 3; in [10,60), 2. 720/130 = 5.54; five give 144 (14-degree gaps), six give 120 (10-degree overlap). 150 push, dead cylinder's TDC at 0: six (spacing 120): the previous push (started -120) ends at 30, the next starts at 120: 90 degrees with none. Twelve (spacing 60): live starts at -120, -60, 60, 120: counts 0-30: 2; 30-60: 1; 60-90: 2; 90-120: 1; 120-150: 2; normally 3 and 2 alternating every 30. Checked degree by degree."
+    }
+  ]
+}

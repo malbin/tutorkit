@@ -1,0 +1,159 @@
+{
+  "lesson_id": "L02",
+  "questions": [
+    {
+      "id": "Q07",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 4,
+      "depth": "D1",
+      "demands": [
+        "compute",
+        "identify"
+      ],
+      "concept_ids": [
+        "crankshaft-conversion",
+        "displacement"
+      ],
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "prompt": "On a crankshaft, the center of a crankpin is 60 mm from the center of the main journals. What is the stroke of that cylinder? Then list, in order, the parts that carry the combustion force from the piston crown to the engine block.",
+      "answer_criteria": [
+        "Stroke = 2 x crank radius = 120 mm",
+        "Piston -> piston (wrist, gudgeon) pin -> connecting rod (upper end, rod, big end / rod bearing) -> crankpin -> the crank throw (its side pieces, by any standard name: 'crank throw' alone earns full credit) -> main journal -> main bearings -> block"
+      ],
+      "common_misconceptions": [
+        "Says stroke equals the crank radius (60 mm)",
+        "Has the rod attached to the main journal"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 3,
+      "depth": "D1",
+      "demands": [
+        "explain",
+        "predict"
+      ],
+      "concept_ids": [
+        "crankshaft-conversion"
+      ],
+      "objective_ids": [
+        "L02-O2"
+      ],
+      "prompt": "A single-cylinder engine is stopped with its piston exactly at TDC. Imagine you could put a large, steady pressure on top of the piston. Would the crankshaft start to turn? Explain why. If the crank were instead sitting at some other angle (turning in its normal direction of rotation), where would the same pressure give the most turning effect, and what sets that position?",
+      "answer_criteria": [
+        "No (or essentially no) turning: at TDC rod and throw are in line, so the rod force passes through the main-journal axis",
+        "Perpendicular distance (lever arm) is zero, so torque is zero regardless of force",
+        "The arm is largest roughly where rod and throw are near perpendicular, a bit before 90 degrees after TDC; the exact angle depends on rod length relative to the crank radius (no number required); credit the mirror position before TDC if the learner notes that pressure there would turn the crank backwards"
+      ],
+      "common_misconceptions": [
+        "Says it would turn because the force is large",
+        "Believes the lever arm is always equal to the crank radius",
+        "Puts maximum arm at TDC"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "unit",
+      "difficulty": 2,
+      "version": 1,
+      "depth": "D1",
+      "demands": [
+        "compute"
+      ],
+      "concept_ids": [
+        "displacement"
+      ],
+      "objective_ids": [
+        "L02-O3"
+      ],
+      "prompt": "A four-cylinder engine has a 4.0 in bore and a 5.0 in stroke. What is its displacement in cubic inches, and approximately in litres? (1 in = 2.54 cm; 1 L = 1000 cm^3.) Show the setup.",
+      "answer_criteria": [
+        "Piston area = pi/4 x 4.0^2 = 12.57 in^2",
+        "Per cylinder = 12.57 x 5.0 = 62.8 in^3",
+        "Total = 4 x 62.8 = 251 in^3, approximately 4.1 L (1 in^3 = 2.54^3 = 16.39 cm^3)"
+      ],
+      "common_misconceptions": [
+        "Uses bore x stroke without pi/4",
+        "Uses radius where diameter is meant (or vice versa)",
+        "Forgets to multiply by the cylinder count",
+        "Converts with 2.54 instead of 2.54 cubed"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 4,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "predict-change",
+        "tradeoff"
+      ],
+      "concept_ids": [
+        "compression-ratio",
+        "displacement"
+      ],
+      "objective_ids": [
+        "L02-O3",
+        "L02-O4"
+      ],
+      "prompt": "A cylinder with a 100 mm bore sweeps 900 cm^3 and has 60 cm^3 of clearance volume at TDC. (a) What is its compression ratio? (b) Suppose that during a rebuild the block deck were machined flat, bringing the head closer to the piston and removing 2 cm^3 of clearance volume (illustrative numbers). What is the new ratio, and roughly how much metal was machined off? Compare the size of that cut with the change it made to the compression ratio, and explain why so small a cut matters. (c) Beyond the number, what two physical consequences would concern you on a diesel? (d) If a manual told you to measure piston height relative to the deck before choosing the head-gasket thickness, why would that make sense?",
+      "answer_criteria": [
+        "CR = (900 + 60)/60 = 16:1",
+        "New CR = (900 + 58)/58 = about 16.5:1",
+        "Cut depth = 2 cm^3 / (pi/4 x 10^2 cm^2 = 78.5 cm^2) = about 0.025 cm = 0.25 mm; a quarter of a millimetre raised CR by about 3%, because the change is a noticeable fraction of the small clearance volume (CR = 1 + V_s/V_c)",
+        "Less piston-to-head and piston-to-valve clearance: contact risk in an engine whose clearances are already small",
+        "Higher compression pressure and temperature change combustion and mechanical loads (not 'free power')",
+        "(d) Piston height at TDC varies with machining and parts; measuring it lets the gasket choice restore the intended clearance volume and clearance; values and the procedure are engine-specific (manual)"
+      ],
+      "common_misconceptions": [
+        "Computes V_s/V_c (omits V_c from the numerator)",
+        "Thinks machining or a thinner gasket only adds power, with no downside",
+        "Thinks gasket thickness is arbitrary"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "transfer",
+      "difficulty": 3,
+      "version": 6,
+      "depth": "D2",
+      "demands": [
+        "quantify",
+        "predict-change",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "crankshaft-conversion",
+        "displacement",
+        "compression-ratio"
+      ],
+      "objective_ids": [
+        "L02-O4",
+        "L02-O2"
+      ],
+      "prompt": "Compare two designs of the same engine (illustrative numbers). The first has a compression ratio of 17. The second has a bore 8% wider and a crank radius 12% shorter, with rods and pistons chosen so the clearance volume at TDC is the same in both. Predict, with the size of each change from the first to the second: (a) the displacement; (b) the compression ratio; (c) the mean piston speed at a given RPM. (d) A friend says 'the stroke is shorter, so there is less leverage, so less torque.' Is that reasoning sound here? Explain. (e) Someone else claims: 'Two engines with the same displacement, one long-stroke and one short-stroke, will deliver the same torque at the crankshaft output, in every respect, at the same rpm.' Evaluate the claim.",
+      "answer_criteria": [
+        "Displacement rises by about 2.6% (about 3%): piston area goes as bore squared (1.08^2 = 1.166), the stroke is 0.88 times as long (stroke = 2 x crank radius), and 1.166 x 0.88 = 1.026; the cylinder count does not change the ratio",
+        "CR = (V_s + V_c)/V_c rises slightly, because V_s is about 2.6% larger and V_c is unchanged: V_s/V_c = 16 before, about 16.4 after, so CR is about 17.4 (accept 17.4 to 17.5; direction up and a small size, not the exact digits, is the essential point)",
+        "Mean piston speed falls by 12% at the same RPM (2 x S x N): the bore does not enter",
+        "(d) Not sound here. Full credit for one sound route with its reason; both are not required. Force-and-arm route: at the same gas pressure the force on the piston rises by about 17% (area goes as bore squared) while the lever arm falls by about 12% (proportional to the crank radius, to first order), so torque at a given crank angle changes by 1.166 x 0.88 = about +2.6%. Work route: work per cycle follows the swept volume, about 2.6% larger, and average torque = work / 4 pi. Either way the shortcut fails because it counts only the arm and ignores the piston area (to first order, ignoring the small CR change). A bare 'it depends on the bore' or 'the claim is false' without a reason is partial",
+        "(e) Partly right: with the same pressure-volume history the average torque from the gas work is the same; but the long-stroke engine has a higher mean piston speed at the same rpm, so more friction, so the torque left at the output can differ slightly; and the work argument says nothing about torque variation within a revolution"
+      ],
+      "common_misconceptions": [
+        "Adds the percentages (+8% and -12%) instead of scaling area with bore squared (a wider bore counts twice)",
+        "Says displacement falls because the stroke is shorter, ignoring the bore",
+        "Says mean piston speed changes with the bore",
+        "Accepts 'shorter stroke, less leverage, less torque' by counting the lever arm alone and leaving out the piston area",
+        "Says CR is unchanged or falls because the stroke is shorter, forgetting V_c is fixed and V_s changes",
+        "Concludes stroke is irrelevant to everything"
+      ]
+    }
+  ]
+}

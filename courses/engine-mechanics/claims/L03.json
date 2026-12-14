@@ -1,0 +1,632 @@
+{
+  "lesson_id": "L03",
+  "reviewed": "2026-11-12",
+  "reviewer": "authoring context (generator); refreshed by independent validator claude-opus-5-5 (fresh context) 2026-11-12 against Heywood page images (scans 0036 R, 0037 L/R, 0043 R, 0044 R, 0112 R, 0382 L) and MIT 2.61 lec. 15; round 2 refreshed by independent validator claude-opus-5-5 (fresh context) 2026-11-12 (scans 0036 R, 0037 L re-viewed; MIT 2.61 lec. 15 slide p. 8)",
+  "claims": [
+    {
+      "id": "L03-C01",
+      "text": "Gas force on the piston = cylinder gauge pressure x piston area (pi B^2/4); the crankcase side is near atmospheric.",
+      "where": "Prerequisites 1-3; Core definitions (gas force); Core mechanism 1; Worked 1; Q12; practice 5; Prerequisite 2 (going back from an area to a bore)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, eq. 13.15, p. 732 (scan 0382 L)"
+        }
+      ],
+      "note": "Eq. 13.15 writes the gas term as (pi B^2/4) p with p the cylinder gauge pressure. Confirmed on the page image. Plain-language rewrite (generator, 2026-12-13): the same relation is now given in words first (force = pressure x area; area = pi x radius x radius = (pi/4) x bore x bore), then in symbols with each letter named. No change of fact. Review fixes (generator, 2026-12-13): Prerequisite 2 now also shows the inverse step: since A = (pi/4) B^2, B = sqrt(A / (pi/4)), done as 'divide the area by pi/4 = 0.7854, then take the square root'. Example on a number used in no item or exercise: 0.0020 / 0.7854 = 0.0025465 (shown as 0.002546); sqrt(0.002546) = 0.050458, shown as 0.0505 m, about 50 mm (direct: sqrt(0.0020 / 0.785398) = 0.050463)."
+    },
+    {
+      "id": "L03-C02",
+      "text": "1 bar = 100 000 Pa; 1 Pa = 1 N/m^2; 1 kN = 1000 N; 1 m = 1000 mm, so 1 m^2 = 1 000 000 mm^2; F = m a with kg and m/s^2 giving N; acceleration is the change of speed per second (m/s^2); 1 g = 9.81 m/s^2, the acceleration of a dropped object, so a 1 kg mass weighs 9.81 N; a radian is a unit of angle with 2 pi (about 6.2832) radians in a full turn; angular speed omega (the rate of rotation) = 2 pi N in radians per second with N in turns per second (rpm / 60); 1 J = 1 N m is the unit of work; 1 W = 1 J/s is the unit of power and 1 kW = 1000 W; 1 L = 0.001 m^3; powers of ten as a short way to write numbers (10^5 = 100 000; 10^-3 = 0.001).",
+      "where": "Prerequisites 1, 2, 4, 5 and the optional note on powers of ten; Core definitions (bmep: joule); Core mechanism 5 (watt); Worked 1-4 unit steps; Prerequisite 2 (signs: the raised dot means times; the sign for about equal to)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L03-O1",
+        "L03-O2"
+      ],
+      "citations": [],
+      "note": "SI definitions and Newton's second law. No physics text is catalogued yet (openstax-university-physics not downloaded), so these are recorded as definitions rather than citations. Plain-language rewrite (generator, 2026-12-13): the rewrite states each unit in words and does every conversion as its own step, so the definitions it relies on are listed here: kilonewton, square-meter to square-millimeter factor (1000 x 1000), weight of 1 kg = 9.81 N (weight = m g; the lesson says 'about 10 newtons (9.81, to be exact)'), radian and 2 pi = 6.2832 (to 5 figures: 6.28319), joule, watt, kilowatt, liter to cubic meter, powers of ten. All are SI definitions or arithmetic; still no physics text catalogued, so they stay 'reasoning'. Example in Prerequisite 5: 1500 / 60 = 25 turns per second; 25 x 6.2832 = 157.08, about 157 rad/s. Optional note examples: 2.5 x 10^7 = 25 000 000; 5 x 10^-3 = 0.005. Heywood p. 46 (scan 0038 L, page image viewed 2026-12-13) calls 2 pi N the angular speed; the lesson and its figure say 'rotation rate'. Review fixes (generator, 2026-12-13): omega is now named by its standard term, angular speed (Heywood p. 46, scan 0038 L: power is 'the product of torque and angular speed', eq. 2.13a P = 2 pi N T), said once to be the rate of rotation; the figures' wording 'rotation rate' is named in the text and the figures are unchanged. Glossary entry 'angular-speed' added with that citation. Weight of 1 kg now 'about 9.81 newtons, so roughly 10' (standard gravity 9.80665 m/s^2; 9.81 is itself rounded). The raised dot and the sign for about equal to are explained at first use (notation only)."
+    },
+    {
+      "id": "L03-C03",
+      "text": "Piston acceleration at the dead centers: a_TDC = r omega^2 (1 + r/l) toward the crank and a_BDC = r omega^2 (1 - r/l) away from it.",
+      "where": "Core definitions (piston acceleration, in two steps: crank radius x angular speed squared r omega^2, then multiplied by 1 + 1/R at TDC or 1 - 1/R at BDC, working out 1/R first); Core mechanism 2-3; Worked 2, guided practice 3, Worked 4 part 4; Q13; Q17; practice 5 (designs X and Y)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, eq. 13.17, p. 732 (scan 0382 L)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eqs. 2.9-2.11, pp. 44-45 (scan 0037)"
+        }
+      ],
+      "note": "Eq. 13.17: dSp/dt = pi^2 N Sp_mean [cos theta + (R^2 cos 2theta + sin^4 theta)/(R^2 - sin^2 theta)^(3/2)]. At theta = 0 the bracket is 1 + 1/R; at theta = 180 deg it is -(1 - 1/R). With Sp_mean = 2LN = 4rN and omega = 2 pi N, pi^2 N Sp_mean = r omega^2. Sp is positive toward the crank (eq. 2.11 is positive for 0 < theta < 180 deg), so a positive dSp/dt at TDC is acceleration toward the crank. Derived by the author; equations confirmed on the page images. Independent validator (claude-opus-5-5, 2026-11-12): re-derived eq. 13.17 by differentiating eq. 2.11 and confirmed both on page images (scans 0037 R, 0382 L); the TDC/BDC reductions and the sign convention (Sp positive toward the crank) hold. For R < 4 the largest away-from-crank acceleration sits slightly off BDC (about 0.718 vs 0.714 r omega^2 at R = 3.5); negligible, and the lesson only states values at BDC. Plain-language rewrite (generator, 2026-12-13): the formula is unchanged. It is now reached in two steps: 'the basic reversal' r omega^2 (crank radius x rotation rate x rotation rate), then multiplied by 1 + 1/R at TDC or 1 - 1/R at BDC, using r/l = 1/R. 'The basic reversal' is a plain description used as a step label, not a technical term. The statement that r omega^2 is the acceleration at both dead centers for a very long rod follows from the two formulas as r/l tends to 0 (see C32). Review fixes (generator, 2026-12-13): the step labels 'the basic reversal' and 'the rod's share' are removed; the quantities are now named by description and symbol only ('crank radius x angular speed squared, r omega^2'; '1 / R'), as the figure does. The text now says to work out 1/R first (typed left to right, 1 + 1 / 4 on a basic calculator gives 0.5, not 1.25). 'Largest at TDC, and large again, pointing the other way, near BDC' follows the glossary entry and the R < 4 remark above (the away-from-crank maximum sits slightly off BDC)."
+    },
+    {
+      "id": "L03-C04",
+      "text": "Inertia force scales with rpm squared and, at fixed rpm and rod ratio, in proportion to stroke; at a fixed mean piston speed, peak acceleration scales as 1/stroke.",
+      "where": "Core mechanism 2; Worked 4; Q13(c); Q14; Q15(c); Q16(e); Q17(d)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2",
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "eq. 13.17, p. 732"
+        }
+      ],
+      "note": "From C03: a is proportional to r omega^2 with omega proportional to N. Substituting N = Sp_mean/(2L) gives a = pi^2 Sp_mean^2 (1 + 1/R)/(2L). Plain-language rewrite (generator, 2026-12-13): Core mechanism 2 now gives the reason in words. rpm squared: at twice the rpm every piston speed is doubled (speeds scale with omega at fixed geometry) and every time interval is halved (times scale with 1/omega), so the change of speed per unit time, the acceleration, is 4 times as large: the omega^2 in C03. Stroke: at fixed rpm and rod ratio the whole motion is scaled in length by the stroke ratio, so speeds scale with stroke while times are unchanged, and acceleration scales with stroke: the r in C03. Worked 4 part 4 gives the fixed-mean-piston-speed case in words (same average speed lost over a shorter stroke) and in the optional note r omega^2 = pi^2 Ubar^2 / (2 S), which is the substitution already recorded above written with S for the stroke; check: pi^2 x 144 / (2 x 0.127) = 5595 and / (2 x 0.096) = 7402 m/s^2, matching the direct calculations in C18."
+    },
+    {
+      "id": "L03-C05",
+      "text": "Typical rod ratio R = l/a is 3-4 for small and medium engines and 5-9 for large slow-speed CI engines; B/L is 0.8-1.2 for small and medium engines, decreasing to about 0.5 for large slow-speed CI engines.",
+      "where": "Core definitions (rod ratio); Core mechanism 3 (rod ratio 3.5, typically 3-4); Worked 4 table (bore / stroke)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L03-O2",
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036 R)"
+        }
+      ],
+      "note": "Numbers confirmed on the page image. Independent validator (claude-opus-5-5, 2026-11-12): re-confirmed on p. 43 (scan 0036 R). Plain-language rewrite (generator, 2026-12-13): rod ratio is now defined in words first (rod length divided by crank radius; a ratio of 4 means the rod is 4 times the crank radius), with the note that r/l = 1/R (for R = 4, 0.25). Page image of p. 43 viewed again by the generator (scan 0036, right-hand page)."
+    },
+    {
+      "id": "L03-C06",
+      "text": "Mean piston speed is 2LN. Its maximum lies within about 8-15 m/s, the limit being set by how freely gas can flow into the engine or by inertia stresses in the moving parts; car engines run near the top of that range, large marine diesels near the bottom.",
+      "where": "Core definitions (mean piston speed); Core mechanism 5; Counterexamples (8-15 range); Worked 2 part 2 and Worked 4 part 1; Q15(a); practice 5-6",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eq. 2.9 and text, pp. 44-45 (scans 0037 L/R)"
+        }
+      ],
+      "note": "Confirmed on the page image (p. 45). A 1988 typical range, so the lesson labels it a design envelope, not a limit for any particular engine. Independent validator (claude-opus-5-5, 2026-11-12): re-confirmed on pp. 44-45 (scans 0037 L/R). Eq. 2.9 (mean piston speed = 2LN) is on p. 44, not p. 45 as the lesson's reference list says. MIT 2.61 (2017) lec. 15 lists a large two-stroke marine diesel at 6.46 m/s, below 8, consistent with the range being typical rather than a floor. Round-2 validator (claude-opus-5-5, 2026-11-12): the lesson now cites eq. 2.9 on p. 44 and the range on p. 45 (references list); correct. Plain-language rewrite (generator, 2026-12-13): the lesson now writes the stroke as S (as L02 does), so the relation reads Ubar = 2 S N and N_max = Ubar_max / (2 S); Heywood's letter for the stroke is L (see C33). Same relation, same source."
+    },
+    {
+      "id": "L03-C07",
+      "text": "The bigger the engine, the lower its top rated speed, so that its top mean piston speed stays at about 8-15 m/s. Mean piston speed is a yardstick for how well a design copes with the loads from the inertia of its moving parts, from resistance to the air flow and from friction.",
+      "where": "Core mechanism 5",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.15, p. 59 (scan 0044 R)"
+        }
+      ],
+      "note": "Confirmed on the page image (p. 59, scan 0044 R, rendered by the independent validator 2026-11-12); consistent with p. 45."
+    },
+    {
+      "id": "L03-C08",
+      "text": "Average torque is proportional to displaced volume at a given mean effective pressure: T = mep x V_d / (4 pi) for a four-stroke engine.",
+      "where": "Core definitions (bmep, 'From bmep to torque' steps); Core mechanism 5; Worked 4 part 2; Q15(b); Q16(c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.14, eqs. 2.40-2.41, p. 57 (scan 0043 R)"
+        }
+      ],
+      "note": "Eq. 2.40 divided by eq. 2.41 gives T = mep V_d / 4 pi. Confirmed on the page image. Consistent with L02's work-per-cycle argument. Independent validator (claude-opus-5-5, 2026-11-12): re-confirmed on p. 57 (scan 0043 R). Plain-language rewrite (generator, 2026-12-13): the relation is now reached in three steps: work per cycle = bmep x displacement (definition, C31); a four-stroke cycle is two turns = 4 pi radians, about 12.57 (4 pi = 12.566); work = torque x angle, so average torque = work per cycle / 12.57. Same relation as eqs. 2.40-2.41."
+    },
+    {
+      "id": "L03-C09",
+      "text": "Power per unit piston area is proportional to mean effective pressure x mean piston speed (P/A_p = mep x Sp_mean / 4 for a four-stroke); so at the piston-speed limit and a given bmep, maximum power is proportional to total piston area.",
+      "where": "Core mechanism 5 (four numbered steps, then the formula); Worked 4 part 3; Q16(d)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.14, eqs. 2.42-2.43, p. 57 (scan 0043 R)"
+        }
+      ],
+      "note": "Eq. 2.43 with eq. 2.41 gives P/A_p = mep Sp_mean / 4; the 'so' step is direct substitution. Confirmed on the page image. Independent validator (claude-opus-5-5, 2026-11-12): re-confirmed on p. 57 (scan 0043 R). Plain-language rewrite (generator, 2026-12-13): the lesson now derives the relation in four steps instead of only stating it: work per cycle = bmep x piston area x stroke (one cylinder: displacement = area x stroke); cycles per second = turns per second / 2 (C31: two revolutions per power stroke); power = work per cycle x cycles per second = bmep x A x S x N / 2; with Ubar = 2 S N, S N = Ubar / 2, so P = bmep x A x Ubar / 4. This reproduces eq. 2.43 with eq. 2.41. 'Twice the piston area gives twice the power' restates the proportionality."
+    },
+    {
+      "id": "L03-C10",
+      "text": "Raising inlet air density (turbocharging or supercharging) increases the output of a given displacement; anything that changes bmep changes torque without changing bore or stroke.",
+      "where": "Counterexamples (torque follows displacement)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.14, eqs. 2.40-2.41 and list item 3, p. 57 (scan 0043 R)"
+        }
+      ],
+      "note": "Torque contains eta_f, eta_v, rho_a,i and F/A as factors alongside V_d."
+    },
+    {
+      "id": "L03-C11",
+      "text": "At a dead center, with friction neglected, rod compression = gas force - reciprocating mass x acceleration toward the crank. So inertia reduces rod compression at firing TDC, puts the rod in tension at TDC on the exhaust stroke (gas force near zero), and adds compression at BDC.",
+      "where": "Core mechanism 4 (cases in words, then 'In symbols'); Counterexamples (model valid only at the dead centers); Worked 2 part 3; guided practice 3; Q14; Q17; practice 5",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, eqs. 13.15 and 13.17, p. 732 (scan 0382 L)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "eq. 2.11, p. 45"
+        }
+      ],
+      "note": "Eq. 13.15: m dSp/dt = -F_r cos phi + (pi B^2/4) p -/+ F_f with F_r positive in compression. At a dead center phi = 0; neglecting F_f gives F_r = (pi B^2/4) p - m dSp/dt. dSp/dt is positive toward the crank (C03): positive at TDC, negative at BDC. Cylinder pressure at TDC on the exhaust stroke is near atmospheric, so gauge p is about 0 and F_r is about -m a (tension). Independent validator (claude-opus-5-5, 2026-11-12): equation and sign conventions confirmed on p. 732. Heywood's m is the piston-assembly mass; counting part of the rod mass is the lesson's labelled modelling choice. Round-2 validator (claude-opus-5-5, 2026-11-12): Q17 applies this at BDC with residual gauge pressure (F_rod = pA + m|a_BDC|); sign convention re-checked against eq. 13.15. Delta round 2 validator (claude-opus-5-5, fresh context, 2026-11-13): Core mechanism 4 now states the convention in words (a toward the crank: +a_TDC at TDC, -a_BDC at BDC, so the BDC term adds m a_BDC); consistent with eq. 13.15 and its F_r sign text on p. 732 (OCR re-read; page image previously confirmed). Plain-language rewrite (generator, 2026-12-13): Core mechanism 4 now gives the balance in words before the formula. At either TDC the piston's acceleration is toward the crank, so the net force on it must be m a toward the crank; the gas force acts toward the crank; if gas force > m a the rod carries the surplus in compression (p A - m a), and if gas force < m a the rod must pull, tension m a - p A. At BDC the acceleration is away from the crank, the gas force (if any) still acts toward the crank, so the rod must push with p A + m a_BDC. These are the three sign cases of F_r = (pi B^2/4) p - m dSp/dt already recorded above. The formula line names each symbol and says that a minus result means tension."
+    },
+    {
+      "id": "L03-C12",
+      "text": "The big-end cap and its bolts carry the rod's tension at TDC on the exhaust stroke.",
+      "where": "Core mechanism 4 (now including the big-end inertia caveat); Shop connection; Q14 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [],
+      "note": "At TDC the crankpin is at the top of its circle and must pull the rod (and piston) toward the crank. The pull bears on the half of the big-end bore on the far side of the crankpin from the piston, which is the cap, held on by its bolts. Geometry reasoning; tightening procedures are deferred to the manual (C20). Independent validator (claude-opus-5-5, 2026-11-12): geometry reasoning checked and correct. Simplification: the cap and bolts also carry the inertia of the rod's own big-end (rotating) mass, so their real load at TDC on the exhaust stroke exceeds m x a_TDC of the reciprocating parts. Round-2 validator (claude-opus-5-5, 2026-11-12): the lesson now states that the real bolt load is larger because the cap and bolts also carry the rod's big-end inertia. Q14(b) relies on the corollary that rod compression bears on the rod-side shell, not the cap bolts; same geometry reasoning. Delta round 2 validator (claude-opus-5-5, 2026-11-13): lesson and Q14/Q17 criteria now say 'TDC on the exhaust stroke' throughout."
+    },
+    {
+      "id": "L03-C13",
+      "text": "Between the dead centers the rod's angle produces a side thrust of the piston on the bore, carried by the rings and skirt, larger during expansion than during compression.",
+      "where": "Counterexamples (model valid only at dead centers)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, eq. 13.16 and following text, p. 732 (scan 0382 L)"
+        }
+      ],
+      "note": "Confirmed on the page image. Developed in L04. Independent validator (claude-opus-5-5, 2026-11-12): re-confirmed on p. 732."
+    },
+    {
+      "id": "L03-C14",
+      "text": "In a diesel, cylinder pressure rises to a peak some 5-10 deg after TC.",
+      "where": "Counterexamples (peak pressure vs peak inertia)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "ch. 5, 'Finite combustion time', p. 195 (scan 0112 R)"
+        }
+      ],
+      "note": "Confirmed on the page image. Independent validator (claude-opus-5-5, 2026-11-12): re-confirmed on p. 195 (scan 0112 R); applies to diesels (SI peak is about 15 deg after TC on the same page)."
+    },
+    {
+      "id": "L03-C15",
+      "text": "With R = 3.5, the instantaneous piston speed peaks before 90 deg after TC at about 1.6-1.65 times the mean piston speed; the TDC/BDC acceleration ratio is (1 + 1/R)/(1 - 1/R), about 1.8.",
+      "where": "Core mechanism 3 ('In numbers' steps); misconception list",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, Fig. 2-2, p. 45 (scan 0037 R)"
+        }
+      ],
+      "note": "Peak value read from the figure (about 1.65). The ratio is arithmetic on C03. Independent validator (claude-opus-5-5, 2026-11-12): computed from eq. 2.11: peak 1.63 x mean at about 75 deg for R = 3.5; ratio (1 + 1/3.5)/(1 - 1/3.5) = 1.80. Plain-language rewrite (generator, 2026-12-13): the ratio is now worked in steps: 1 / 3.5 = 0.286; 1 + 0.286 = 1.286; 1 - 0.286 = 0.714; 1.286 / 0.714 = 1.80."
+    },
+    {
+      "id": "L03-C16",
+      "text": "Simplified: inertia grows with rpm squared, while gas force at firing TDC is compression pressure plus what combustion adds (growing with load). In a diesel, compression pressure alone keeps firing-TDC gas force large even at light load, so inertia dominates mainly at TDC on the exhaust stroke and BDC at high rpm, or at firing TDC of a throttled petrol engine at part load; at low rpm and full load, gas force dominates near firing TDC.",
+      "where": "Core mechanism 1, 4 ('Speed and load (simplified)', now its own paragraph after the formula line)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O1",
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "eq. 13.15, p. 732 (scan 0382 L)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036 R): rc 12-24 for CI, 8-12 for SI"
+        }
+      ],
+      "note": "Reasoning chain: area scaling from C01; rpm scaling from C04; compression pressure from rc (p. 43): polytropic compression of 1 bar at rc = 16, n = 1.3 gives about 37 bar, about 32 kN on a 105 mm bore versus about 10 kN inertia in guided example 3. Throttling is introduced in L01 (diesels control power mainly by fuel quantity). Round-2 validator (claude-opus-5-5, 2026-11-12): the lesson now labels the statement 'simplified' and carries the diesel caveat; the round-1 objection is resolved. The SI part-load case is reasoning, not sourced. Plain-language rewrite (generator, 2026-12-13): wording only: 'grows with load' is now 'combustion adds more as the load rises'. Same statement."
+    },
+    {
+      "id": "L03-C17",
+      "text": "Reciprocating mass comprises the piston, rings, wrist pin and part of the connecting rod; how the rod mass is split is a modelling choice. A larger-bore piston is generally heavier.",
+      "where": "Core definitions; Counterexamples (mass grows with bore); Q15 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2",
+        "L03-O4"
+      ],
+      "citations": [],
+      "note": "The rod's upper end moves with the piston and its big end with the crankpin, so only part of its mass reciprocates. Heywood eq. 13.15 uses a single piston-assembly mass m. 'Heavier with bore' is general reasoning (more material); the item rubric credits it only as one acceptable cost. | Cycle 3 delta review (technical validator, claude-opus-5-5, 2026-11-20): 'upper end' matches Heywood p. 13 (scan 0021 R, 'rod upper end'). Wording only; status unchanged."
+    },
+    {
+      "id": "L03-C18",
+      "text": "Worked-example arithmetic. Worked 1: 100 bar = 10 000 000 Pa; 80 mm = 0.080 m; radius 0.040 m; area 3.1416 x 0.040 x 0.040 = 0.00503 m^2; force 50 300 N = 50.3 kN, about 50 kN; 50 300 / 9.81 = about 5 100 kg (about 5 tonnes). Shortcut: 105 / 80 = 1.31; 1.31 x 1.31 = 1.72; x 1.5 = 2.58; 2.58 x 50.3 = about 130 kN. Worked 2: 6000 rpm = 100 turns/s; omega = 628.3 rad/s; r = 0.039 m; r omega^2 = about 15 400 m/s^2; 1/3.5 = 0.286; a_TDC = 15 400 x 1.286 = about 19 800 m/s^2 (about 2 020 g); a_BDC = 15 400 x 0.714 = about 11 000 m/s^2 (about 1 120 g); mean piston speed 15.6 m/s; 0.5 kg gives 9 900 N = 9.9 kN (the weight of about one tonne); rod about 40 kN compression at firing TDC and about 10 kN tension at TDC on the exhaust stroke. Guided practice 3: about 4 000 m/s^2 (roughly 400 g), about 10 kN, gas force about 130 kN. Worked 4 (designs A 100 x 127 mm and B 115 x 96 mm, 12 m/s limit, illustrative bmep 10 bar = 1 000 000 Pa, displacement rounded to 1.0 L = 0.001 m^3): 47.24 and 62.5 turns/s, about 2 830 and 3 750 rpm; work per cycle 1000 J; torque 1000 / 12.57 = about 80 N m for both; 23.62 and 31.25 cycles/s give 23 620 W (about 23.6 kW) and 31 250 W (about 31 kW), ratio 1.32; piston-area ratio 1.15 x 1.15 = 1.32; r omega^2 = 0.0635 x 296.8^2 = about 5 590 and 0.048 x 392.7^2 = about 7 400 m/s^2, ratio 1.32 = 127 / 96.",
+      "where": "Worked 1, 2, 4; guided practice 3",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "physics",
+      "objective_ids": [
+        "L03-O1",
+        "L03-O2",
+        "L03-O3",
+        "L03-O4"
+      ],
+      "citations": [],
+      "note": "All inputs (pressures, masses, dimensions) are illustrative assumptions, not specifications. Arithmetic re-done by the author; validators should re-check. Independent validator (claude-opus-5-5, 2026-11-12): all arithmetic re-done and correct: 50.3 kN; 129.9 kN (ratio 2.58); omega 628 rad/s, r omega^2 15 397, a_TDC 19 796 m/s^2 (2 018 g), a_BDC 10 998 (1 121 g); 9.9 kN; Ubar 15.6 m/s; diesel 3 981 m/s^2 (406 g), 9.95 kN; displacements 0.997 and 0.997 L; 2 835 and 3 750 rpm; area and acceleration ratios 1.32. Plain-language rewrite (generator, 2026-12-13): all examples re-computed from scratch in Python and laid out as single calculator steps; each step uses the rounded figure shown in the step before. Inputs unchanged from the approved text except that Worked 4 now names an illustrative bmep (10 bar) so that torque and power can be worked as numbers. Results that differ from or add to the old text: Worked 1 shows 50 300 N / 50.3 kN before rounding to 50 kN and 'about 5 100 kg' (50 300 / 9.81 = 5 127); the scaling shortcut uses rounded factors 1.31 and 1.72 (exact 1.3125 and 1.7227) and still gives 2.58 and about 130 kN (direct: 15 000 000 x 0.008659 = 129 886 N). Worked 2: omega shown as 628.3 (old: 628); 0.039 x 628.3 x 628.3 = 15 396, shown as about 15 400; 15 400 x 1.286 = 19 804; 15 400 x 0.714 = 10 996; 19 800 / 9.81 = 2 018; 11 000 / 9.81 = 1 121; 9 900 N / 9.81 = 1 009 kg (new 'about one tonne' remark); 50 - 9.9 = 40.1. Worked 4: design A's maximum speed is shown as 47.24 turns/s (old text: 47) and 47.24 x 60 = 2 834, given as about 2 830 rpm as before; new numbers: torque 1000 / 12.57 = 79.6, about 80 N m (with the unrounded displacements 0.9975 and 0.9971 L: 79.4 and 79.3 N m); power 23 620 W and 31 250 W (with the unrounded displacements, or by bmep x A x Ubar / 4: 23 562 W and 31 161 W; ratio 1.3225 either way); r omega^2 5 594 (shown as about 5 590) and 7 402 (about 7 400), ratio 1.323; 127 / 96 = 1.323; (115/100)^2 = 1.3225. The two ratios are equal because the displacements are equal (piston area x stroke the same), as the text now says. The illustrative 10 bar bmep lies within the range Heywood quotes for turbocharged four-stroke diesels (1000 to 1200 kPa maximum, pp. 50-51, page image viewed 2026-12-13); the lesson does not present it as typical. Guided practice 3: 2200 / 60 = 36.67; omega 230.4; r omega^2 = 3 185; a_TDC 3 981 m/s^2 = 406 g; 2.5 x 3 981 = 9.95 kN (unchanged)."
+    },
+    {
+      "id": "L03-C19",
+      "text": "Spine claims checked: 'over 2000 g at 6000 rpm' holds for an assumed car-sized stroke (about 78 mm, R = 3.5); '200 reversals per second at 6000 rpm' is correct arithmetic.",
+      "where": "Worked 2 parts 1-2",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "eq. 13.17, p. 732"
+        }
+      ],
+      "note": "The spine states no stroke, so the 2000 g claim is checked conditionally. See spine/U03-inside-the-cylinder.md for the full claim audit. Independent validator (claude-opus-5-5, 2026-11-12): arithmetic confirmed (2 018 g with the assumed 78 mm stroke and R = 3.5; 200 reversals/s)."
+    },
+    {
+      "id": "L03-C20",
+      "text": "Reciprocating masses, governed speed, rod-bolt tightening, reuse and replacement, what to inspect after the engine has been run above its governed speed, and piston/rod weight-matching tolerances for the backhoe engine come only from its service manual (or the supervising mechanic).",
+      "where": "Shop connection (governed-speed bullet); Q14(c); References",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [],
+      "note": "The lesson gives no values. The engine-manual source is not yet acquired (engine model unconfirmed). Cycle 4 fix (F040/F049/F054): Q14 now has sub-part (c) that elicits this deferral, and the Shop-connection governed-speed bullet asks only where the manual gives the speed and its post-overspeed checks."
+    },
+    {
+      "id": "L03-C21",
+      "text": "The piston's distance from the crank axis is the crankpin's height plus the rod's vertical reach; rod tilt shortens that reach near both dead centers. Near TDC this adds to the crankpin's fall from the top of its circle (sharper reversal); near BDC it opposes the crankpin's rise from the bottom (gentler reversal). Hence the factors (1 + r/l) and (1 - r/l).",
+      "where": "Core mechanism 3; Q13(b) criterion 3; Core definitions (piston acceleration, step 2)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eq. 2.5 and Fig. 2-1, p. 44 (scan 0037 L)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "eq. 13.17, p. 732 (scan 0382 L)"
+        }
+      ],
+      "note": "Round-2 validator (claude-opus-5-5, 2026-11-12): eq. 2.5 (s = a cos theta + (l^2 - a^2 sin^2 theta)^(1/2)) confirmed on the page image. Expanding near theta = 0: s is about (a + l) - (a theta^2 / 2)(1 + a/l); near theta = 180 deg (phi = theta - 180): s is about (l - a) + (a phi^2 / 2)(1 - a/l). The crank term's curvature flips sign between the dead centers while the rod term's does not, which is the lesson's chain. Numerically at R = 3.5, 5 deg either side of a dead center, the rod-reach drop is identical (0.00109 a). The lesson's 'moving down' / 'rising' wording describes one side of each dead center; by symmetry the displacement argument holds on both."
+    },
+    {
+      "id": "L03-C22",
+      "text": "A very large, slow marine diesel (MIT 2.61 lecture 15 example) runs at a mean piston speed of about 6.5 m/s, below Heywood's typical 8-15 m/s maximum range; running below the range means unused speed capacity, not a fault.",
+      "where": "Core mechanism 5 (speed-limit sub-bullet); Q15(a) criterion 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "mit-2-61",
+          "loc": "lecture 15, slide p. 8 (Sulzer RLB 90 data)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 45 (scan 0037 R): large marine diesels at the low end of the range"
+        }
+      ],
+      "note": "Round-2 validator (claude-opus-5-5, 2026-11-12): lecture 15 slide p. 8 lists a 1.9 m stroke at 102 rev/min and a piston speed of 6.46 m/s (2 x 1.9 x 102/60 = 6.46). The example is a two-stroke crosshead engine; the lesson says only 'very large, slow marine diesel'. The 'not a fault' gloss is reasoning from Heywood's wording that the range limits the maximum mean piston speed."
+    },
+    {
+      "id": "L03-C23",
+      "text": "Item rubric arithmetic: Q12 about 114 kN and 156 mm; Q13 r omega^2 about 2850, a_TDC about 3600 m/s^2 (370 g), 11.5 kN, a_BDC about 2100, x1.69 gives 19.5 kN; Q15 Ubar 9.3 and 7.8 m/s, displacements 1.100 and 1.101 L, area ratio 1.20, acceleration ratio 0.835; Q16 max rpm x0.87; Q17 r omega^2 about 3470, a_TDC 4440, a_BDC 2510, inertia 8.9 and 5.0 kN, gas 70.7 kN at 90 bar and 2.4 kN at 3 bar, rod forces +61.8, -8.9, +7.4 kN, and at 1.25x speed +56.8 (-8%), -13.9 (+56%), +10.2 kN (+38%); practice 5 (rod 20% longer on the example 3 diesel, R 4 to 4.8) r omega^2 about 3185 m/s^2, a_TDC 3981 to 3848 m/s^2 (x0.967), a_BDC 2388 to 2521 m/s^2 (x1.056), tension at TDC on the exhaust stroke 9.95 to 9.62 kN (2.5 kg), mean piston speed 8.8 m/s and gas force 129.9 kN unchanged; practice 6 (illustrative: 0.75 L, 3000 rpm = 50 rev/s, 12 m/s limit) longest stroke 12/(2 x 50) = 0.120 m, piston area 7.5e-4/0.120 = 6.25e-3 m^2, bore sqrt(4 x 6.25e-3/pi) = 0.0892 m (89 mm).",
+      "where": "assessments/L03.json Q12-Q17 criteria; Worked 5 (practice); Worked 6 (practice)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "physics",
+      "objective_ids": [
+        "L03-O1",
+        "L03-O2",
+        "L03-O3",
+        "L03-O4"
+      ],
+      "citations": [],
+      "note": "Round-2 validator (claude-opus-5-5, 2026-11-12): every value re-computed in Python (scratchpad calc_r2.py) and matches the rubrics. All inputs are illustrative, not specifications. Cycle 4 fix (generator, F039/F048/F053): practice 5 changed from bore +10% at fixed displacement to a 20% longer rod (R 4 to 4.8) on the example 3 diesel, so it no longer shares Q15(b)-(c)'s operation; numbers re-computed in Python from scratch: omega 230.38 rad/s, r omega^2 3184.6, a_TDC 3980.7 and 3848.0, a_BDC 2388.4 and 2521.1, force 9.95 and 9.62 kN, 2 x 0.12 x 36.67 = 8.80 m/s, 1.5e7 x 8.659e-3 = 129.9 kN. The stroke-scaling and bore-squared arithmetic previously listed for practice 5 remains covered by Core mechanism 1 and worked examples 1 and 4. Round 5 fix: practice 6 numbers re-computed in Python from scratch (L 0.12000 m, A 6.2500e-3 m^2, B 0.089206 m; check pi/4 x B^2 x L = 7.5000e-4 m^3 and 2 x L x N = 12.0 m/s). Practice 5 is now a comparison of designs X (R 4) and Y (R 4.8); numbers unchanged. Plain-language rewrite (generator, 2026-12-13): practice 5 and 6 are restyled only (numbered questions; 'guided practice 3' for the former 'example 3'); the numbers and expected answers are unchanged. The practice 6 tutor note now writes the same answer without powers of ten: 0.75 L = 0.00075 m^3; 0.00075 / 0.120 = 0.00625 m^2; bore sqrt(4 x 0.00625 / pi) = 0.0892 m."
+    },
+    {
+      "id": "L03-C24",
+      "text": "Rod length l is measured center to center: each end of the rod has a round hole (the upper end round the piston pin, the big end round the crankpin), each pin has a center line along the middle of its length, and in the lesson's simple picture the two center lines are treated as parallel; l is the straight distance between them, so on a real rod it runs from the middle of one hole to the middle of the other. Seen looking along the pins it is the distance between two dots, and it is not the rod's overall length including the metal around the holes.",
+      "where": "Core definitions (Rod length)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 and Fig. 2-1, p. 44 (connecting rod length l, scan 0036 R / 0037 L)"
+        }
+      ],
+      "note": "Chain: a round pin has a single axis (center line) along its length. Both pins lie across the plane the rod swings in, parallel to the crankshaft axis (the crankpin is parallel to the main journals by the slider-crank definition in L02; the piston pin is the hinge that lets the rod swing in that same plane), so the two center lines are parallel to each other. The straight distance between two parallel lines is the same wherever it is measured, and looking along them it is the distance between two points: l in Heywood's Fig. 2-1. The rod's overall length is longer by the metal round each hole, so it is not the l of the formulas. Geometry; c1 (generator, 2026-11-21). Simplification: in the model both pin center lines are treated as exactly parallel (real rods and pins have small, manual-specified tolerances). | Revision (c2, 2026-11-21, findings F036/F046/F037/F047): the parallel statement is worded as part of the simple picture, matching the simplification above; the last sentence of the lesson bullet says only where l runs on a real rod (middle of one hole to the middle of the other), which follows directly from the definition above, with no measuring procedure implied."
+    },
+    {
+      "id": "L03-C25",
+      "text": "The rod is a link of fixed length l. In the model its top end (the piston pin) can move only along the cylinder's center line, because the piston is held in the bore, and the crankshaft axis lies on that line; its bottom end rides on the crankpin, which travels round a circle of radius r about the crankshaft axis. When the crankpin is on the cylinder's center line (directly above or below the axis, at TDC or BDC) the rod is upright and reaches its full length l up the cylinder. When the crankpin is off to one side by a sideways distance x, the rod must lean, and its vertical reach is the square root of (l squared minus x squared), which is less than l; so a leaning rod of fixed length reaches less far up the cylinder line.",
+      "where": "Core mechanism 3 (picture)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eq. 2.5 and Fig. 2-1, p. 44 (scan 0037 L)"
+        }
+      ],
+      "note": "Chain: the pin-to-pin distance is l and fixed (rigid rod). With the pin on the cylinder line and the crankpin a sideways distance x = r sin(theta) from it, the right triangle with hypotenuse l and horizontal side x gives a vertical side sqrt(l^2 - x^2), which is l only when x = 0 (theta = 0 or 180 deg) and smaller otherwise. This is the reach term of eq. 2.5 (s = r cos theta + sqrt(l^2 - r^2 sin^2 theta)), same as C21 and FIG-L03-C04. Simplified model: the piston pin and the crankshaft axis are on the cylinder's center line (no offset), as in Heywood's Fig. 2-1; engines with small offsets exist and are outside this lesson. The figure 'Piston acceleration over one turn' draws exactly this geometry with a crank slider (FIG-L03-C04). c1 (generator, 2026-11-21)."
+    },
+    {
+      "id": "L03-C26",
+      "text": "The big end is a ring round the crankpin, cut across into two halves. The upper half is part of the rod; the lower half is the separate rod cap, on the side of the crankpin away from the piston, held on by the rod bolts. At TDC on the exhaust stroke, to pull the piston back down the crankpin bears on the cap's half of the ring down and away from the piston, toward the crankshaft's center line (the crankpin is part of the crankshaft, so this means toward the line the crankshaft turns about), and the cap can pass that pull to the rest of the rod only through its bolts, so the bolts are pulled on.",
+      "where": "Core mechanism 4 (picture of the big-end cap)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Rod Cap', p. A-18 (PDF p. 755) (cap held on by bolts or nuts)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8, p. 3-17 (lower bearing hole split so it can be clamped to the crankshaft)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 a-b, pp. 3-20 to 3-21 (rod bearing inserts in upper and lower halves)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (big end split in half and bolted)"
+        }
+      ],
+      "note": "Chain (same as C12 and FIG-L03-C06, restated as a picture): the sources give a split big end with the cap bolted on. At TDC the crankpin is at the top of its circle and the piston has to be pulled toward the crank (C11, C12). A force on the rod directed toward the crankshaft can be applied by the crankpin only to the half of the bore that lies on the crankshaft side of the pin, which is the cap's half; the cap is joined to the rod body only through its bolts (the mating faces cannot pull), so the bolts are loaded in tension. The text does not say how many bolts or at what angle they run, which is engine-specific (C20). The real bolt load is larger than the reciprocating-mass model gives (C12). The statement does not contrast push and pull paths, and says nothing on rpm scaling, to keep clear of Q14. c1 (generator, 2026-11-21). | Revision (c2, 2026-11-21, F044): direction stated as down, away from the piston, toward the crankshaft's center line; the lesson text matches. At TDC with the rod upright this is straight down along the rod."
+    },
+    {
+      "id": "L03-C27",
+      "text": "Area grows with the square of the width: a square floor 100 units across (10 000 square units) made 10% wider in both directions (110 across) gains two edge strips (100 x 10 = 1 000 each) and one corner square (10 x 10 = 100): 10 000 + 1 000 + 1 000 + 100 = 12 100, which is 21% more. A circle's area, (pi/4) times the diameter squared, scales the same way, so a bore 10% larger gives 21% more piston area, and at the same pressure 21% more gas force; piston area, and so maximum power in the lesson's power-per-area relation, goes with bore squared.",
+      "where": "Prerequisite 2 (double the bore, four times the area); Core mechanism 1 and 5 (floor picture); matches L02 Core definitions area figure",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O1",
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, eq. 13.15, p. 732 (piston area (pi B^2/4); scan 0382 L)"
+        }
+      ],
+      "note": "Arithmetic and geometry: (100 + 10)^2 = 110^2 = 12 100 = 10 000 + 2 x 1 000 + 100 (two strips and a corner). For the circle, A = (pi/4) B^2 so scaling B by k scales A by k^2 (k = 1.1 gives 1.21). F = p x A (C01). The power statement restates C09 (power per unit piston area is proportional to mep x mean piston speed) with the area-bore relation. c1 (generator, 2026-11-21). | Revision (c2, 2026-11-21, F038/F043): numbers now match L02's figure 'A wider floor: strips and a corner' (floor 100 by 100, strips 1000 each, corner 100). 110^2 = 12 100."
+    },
+    {
+      "id": "L03-C28",
+      "text": "Practice 5 compares two designs of the same stroke and bore, one with a rod 20% longer and the block made taller to suit. It takes the reciprocating mass as the same (a simplification: a real longer rod is heavier, which would raise the inertia force somewhat and offset part of the roughly 3% drop in tension).",
+      "where": "Worked 5 (practice)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2",
+        "L03-O3"
+      ],
+      "citations": [],
+      "note": "Chain: at TDC the piston pin is at height r + l above the crankshaft axis (eq. 2.5 at theta = 0: s = a + l; Heywood Fig. 2-1, p. 44), so lengthening l from 4r = 0.24 m to 4.8r = 0.288 m with r = 0.06 m raises the pin at TDC by 0.048 m; a straight swap in the same block would put the piston about 48 mm higher, so the block (or piston crown height) must change. A longer rod of the same section has more material, hence more mass, and part of the rod's mass counts as reciprocating (C17), so F = m a at TDC rises somewhat; the 3% figure is from C23 with equal mass. Round 5 fix (generator, findings on practice 5 reframing). Independent validator (claude-opus-5-5, fresh context, 2026-11-22): eq. 2.5 and Fig. 2-1 confirmed on p. 44 (scan 0037 L page image); s = a + l at theta = 0, so the pin rises 0.048 m. Re-computed: tension 9.95 to 9.62 kN (-3.3%). With about a third of a ~1.2 kg rod counted as reciprocating, a 20% heavier rod adds about 0.08 kg (+3%), so the extra mass may offset all of the drop, not only part of it."
+    },
+    {
+      "id": "L03-C29",
+      "text": "Working backwards from a requirement: the mean piston speed limit gives the longest stroke, L_max = U_max / (2N); the displacement per cylinder is piston area times stroke, V_D = (pi/4) B^2 L, so the piston area is V_D / L and the bore is B = sqrt(4 V_D / (pi L)).",
+      "where": "Worked 6 (practice, O4)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [],
+      "note": "Chain: Ubar = 2LN (C06, eq. 2.9) solved for L at the limit Ubar = U_max. Swept volume of one cylinder is the bore area times the stroke by the definition of displacement (L02), so A = V_D/L and, with A = (pi/4) B^2 (C01), B = sqrt(4A/pi). The 12 m/s limit and the 0.75 L displacement are illustrative; 12 m/s lies inside Heywood's typical 8-15 m/s range (C06). Any shorter stroke also meets the limit, with a larger bore (not asked). Round 5 fix (generator). Independent validator (claude-opus-5-5, fresh context, 2026-11-22): eq. 2.9 (Sp_mean = 2LN) confirmed on p. 44 (scan 0037 L page image); re-computed L = 0.1200 m, A = 6.250e-3 m^2, B = 0.08921 m, check (pi/4) B^2 L = 7.500e-4 m^3 and 2LN = 12.0 m/s. Plain-language rewrite (generator, 2026-12-13): the lesson now writes the stroke as S: longest stroke = limit / (2 x turns per second), piston area = displacement / stroke. Same chain."
+    },
+    {
+      "id": "L03-C30",
+      "text": "In a multi-cylinder engine every piston reverses at the same rpm, so at each cylinder's own TDC on the exhaust stroke its rod is in tension with the same model (C11, C12); an overspeed therefore loads every rod's cap bolts, not only one.",
+      "where": "Q14(c) criterion 6 (credited reasoning)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O3"
+      ],
+      "citations": [],
+      "note": "Chain: all pistons are driven by one crankshaft at one rpm, so r omega^2 is the same for each; each cylinder passes TDC on its exhaust stroke once per cycle (L01 four-stroke cycle), where C11 gives tension about m a and C12 puts it on the cap bolts. Which cylinders and what to inspect is for the manual or mechanic (C20). Round 5 fix (generator). Independent validator (claude-opus-5-5, fresh context, 2026-11-22): chain holds under the lesson's model, given equal reciprocating masses per cylinder; used only as credited reasoning in Q14(c)."
+    },
+    {
+      "id": "L03-C31",
+      "text": "Mean effective pressure is the work per cycle divided by the displaced volume, and has the units of pressure (with work in joules and volume in cubic meters, pascals). Work per cycle = power x n_R / N, where n_R, the number of crank revolutions for each power stroke per cylinder, is 2 for a four-stroke; so power = work per cycle x N / 2 (cycles per second = turns per second / 2). 'Brake' quantities are those measured at the engine's output: brake power is the usable power delivered by the engine to the load. Power is the rate at which work is done, and equals torque x 2 pi N.",
+      "where": "Core definitions (bmep: 'brake', 'why it is called a pressure', 'From bmep to torque'); Core mechanism 5 (torque and power steps); Worked 4 parts 2-3",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, eq. 2.19a and text, p. 50 (scan 0040 L)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.3, eq. 2.13a and text, p. 46 (scan 0038 L)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.3, pp. 45-46 (scans 0037 R, 0038 L): dynamometer description"
+        }
+      ],
+      "note": "Generator (2026-12-13), page images of pp. 46 and 50 viewed: p. 50 defines mep as the work per cycle divided by the cylinder volume displaced per cycle, says it has units of force per unit area, gives work per cycle = P n_R / N with n_R two for four-stroke cycles, and eq. 2.19a mep = P n_R / (V_d N). p. 46: eq. 2.13a P = 2 pi N T; power is the rate at which work is done; brake power is the usable power delivered by the engine to the load. The lesson's wording 'measured at the crankshaft, as the engine's usable output' paraphrases the dynamometer description in sec. 2.3 (p. 46 viewed: the engine's shaft is connected to the dynamometer, which absorbs the power). Units: J / m^3 = N m / m^3 = N / m^2 = Pa. Not yet re-checked by an independent validator. Review fixes (generator, 2026-12-13): location corrected: the sentence that the engine's shaft is connected to the dynamometer rotor is at the foot of p. 45 (start of sec. 2.3, scan 0037 R); p. 46 (scan 0038 L) has the power absorbed by the dynamometer, eq. 2.13a and the brake power definition. Cite pp. 45-46 for the dynamometer description."
+    },
+    {
+      "id": "L03-C32",
+      "text": "In one turn the crankpin's center travels the circumference of its circle, 2 pi r, so its speed round the circle is 2 pi r N = r omega: with the angle in radians, angular speed x radius is a speed. The quantity r omega^2 (crank radius x angular speed x angular speed, in m/s^2 with r in meters and omega in radians per second) is the piston acceleration at both dead centers in the limit of a very long rod, which hardly tilts.",
+      "where": "Prerequisite 5 ('Why radians'); Core definitions (piston acceleration, step 1 'Crank radius x angular speed squared'); Core mechanism 2",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6, eq. 13.17, p. 732 (scan 0382 L)"
+        }
+      ],
+      "note": "Chain: circumference of a circle of radius r is 2 pi r; N turns per second gives a speed of 2 pi r N; omega = 2 pi N (C02), so the speed is r omega. From C03, a_TDC = r omega^2 (1 + r/l) and a_BDC = r omega^2 (1 - r/l); as l grows without limit r/l tends to 0 and both tend to r omega^2. This is the 'very long' rod curve in the figure 'Piston acceleration over one turn' (FIG-L03), whose caption gives accelerations in units of r omega^2. Units: m x (1/s) x (1/s) = m/s^2 (the radian carries no unit of its own). Generator, 2026-12-13. Review fixes (generator, 2026-12-13): omega is now called the angular speed in the text (C02); the figure caption's 'rotation rate' is named in Prerequisite 5."
+    },
+    {
+      "id": "L03-C33",
+      "text": "Notation: Heywood writes the bore as B, the stroke as L, the crank radius as a (L = 2a), the connecting rod length as l, the mean piston speed as S-bar-p (Sp with a bar), and uses a small s for the distance from the crank axis to the piston pin axis. The lesson writes the stroke as S and the crank radius as r, as L02 does (S = 2r), the mean piston speed as U-bar, and keeps B and l; the assessment bank's hidden criteria still use L for the stroke.",
+      "where": "Prerequisite 6 ('Letters for the lengths', including Heywood's small s and S-bar-p); References (note on Heywood's letters, and the Heywood entries written in Heywood's letters)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O2",
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eqs. 2.2-2.3 and 'L = 2a', p. 43 (scan 0036 R)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eq. 2.5 and Fig. 2-1 (s = distance between crank axis and piston pin axis), eq. 2.9 (S-bar-p = 2LN), p. 44 (scan 0037 L)"
+        }
+      ],
+      "note": "Generator (2026-12-13), page image of p. 43 viewed: R_bs = B/L (ratio of cylinder bore to piston stroke), R = l/a (ratio of connecting rod length to crank radius), and L = 2a. The lesson previously used L for the stroke; it now uses S so that L02 and L03 agree, and tells the reader that Heywood's L is the lesson's S. The bank (assessments/L03.json) was not changed, so its criteria still read 2 x L x N and V_D; that text is not shown to the learner. Review fixes (generator, 2026-12-13): p. 44 (page image viewed 2026-12-13, scan 0037): s is 'the distance between the crank axis and the piston pin axis' (eq. 2.5), and the mean piston speed is written S-bar-p = 2LN (eq. 2.9). The References entries now keep Heywood's letters throughout: S-bar-p for the mean piston speed, and a omega^2 (1 + 1/R) at theta = 0 for eq. 13.17, with this lesson's r omega^2 (1 + 1/R) named."
+    },
+    {
+      "id": "L03-C34",
+      "text": "Heywood gives typical bmep values at the speed of maximum torque and notes that at the maximum rated power bmep is lower (for naturally aspirated spark-ignition engines, 10 to 15 percent lower). Worked example 4 assumes, for illustration, that each design keeps the same 10 bar up to its speed limit; because both designs share the assumption, the ratios between them (power 1.32, acceleration 1.32) are unaffected.",
+      "where": "Worked 4 (assumption stated under the table); References (p. 50 entry)",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L03-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, p. 50 (scan 0040 L): typical bmep values; lower at maximum rated power"
+        }
+      ],
+      "note": "Generator (2026-12-13), page image of p. 50 viewed (scan 0040 L, sec. 2.7): 'At the maximum rated power, bmep values are 10 to 15 percent lower' (naturally aspirated SI), with lower bmep at maximum rated power also given for the other engine classes. The lesson says only 'somewhat lower', which holds for every class listed. Ratio check: power at the speed limit is proportional to bmep x piston area x mean piston speed (C09), so a common factor on bmep cancels in B / A; the acceleration ratio (C04, C18) does not involve bmep at all."
+    }
+  ]
+}

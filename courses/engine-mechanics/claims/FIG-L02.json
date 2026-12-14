@@ -1,0 +1,765 @@
+{
+  "artifact_id": "FIG-L02",
+  "reviewed": false,
+  "reviewer": null,
+  "claims": [
+    {
+      "id": "FIG-L02-C01",
+      "text": "Piston-pin height above the crank axis is s = a cos(theta) + sqrt(l^2 - a^2 sin^2(theta)) (slider-crank), drawn exactly for rod/crank-radius ratios 3, 3.5 and 4.",
+      "where": "figure-kit.js sliderCrank; l02-figures.js lever-arm drawing",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O1",
+        "L02-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 eq. 2.3 (R = l/a) and L = 2a (scan 0036R); p. 44 eq. 2.5 (s) and Fig. 2-1 (scan 0037L); page images"
+        }
+      ],
+      "note": "c1 (technical validator): code (figure-kit.js sliderCrank) matches eq. 2.5 term for term, confirmed on page image p0037L. The citation had pointed to eq. 2.3 on p. 43 for the s formula; eq. 2.3 is R = l/a and the formula is eq. 2.5 on p. 44, so the location was corrected. Drawing re-derived: rod drawn from pin to crankpin has length R x 55 px at every angle; R = 3, 3.5, 4 are inside Heywood's typical 3-4 (p. 43, page image)."
+    },
+    {
+      "id": "FIG-L02-C02",
+      "text": "The lever arm is the perpendicular distance from the crankshaft axis to the line of the rod's push, d = s * a * sin(theta) / l; torque = rod force x lever arm. It is zero at TDC and BDC and largest, equal to the crank radius, where the rod is square to the crank: at about 72, 74 and 76 deg after TDC for rod ratios 3, 3.5 and 4.",
+      "where": "l02-figures.js armOf(), state text, chart, PARTS arm/rodLine",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 44 Fig. 2-1 (geometry)"
+        }
+      ],
+      "note": "Chain: distance from O to the line through P = (0, s) and C = (a sin t, a cos t) is |P x C| / |C - P| = s a sin t / l. Its maximum over the line's directions through C is |OC| = a, reached when the line is perpendicular to OC (rod square to the crank). Numeric maxima: 71.6, 74.1, 76.0 deg for R = 3, 3.5, 4 (matches L02's computed values). Torque = force x perpendicular distance is the lesson's prerequisite (L02 warm-up). | c1 (technical validator): re-derived independently. d = s a sin(theta) / l is the distance from O to the line through P and C; d <= |OC| = a with equality only when the rod is square to the crank, i.e. OP^2 = a^2 + l^2, giving tan(theta) = R exactly: 71.57, 74.05, 75.96 deg for R = 3, 3.5, 4. The code's 1-deg search plus 0.1-deg refinement returns 71.6, 74.1, 76.0 and displays 72, 74, 76; arm at the rounded peak >= 0.99996 a (shown 1.00); at 90 deg 0.943, 0.958, 0.968. The foot of the perpendicular lies at 0.71-1.33 of PC, always inside the drawn dashed line (-0.15 to 1.7). Torque = force x perpendicular distance is a physics claim with no catalogued physics source; status stays reasoning. | Generator (2026-11-20, quick fixes): the dashed line of the rod's push now runs from 0.15 of the rod's length above the piston pin to max(1.1, t + 0.15) of it, where t is the foot of the perpendicular (was a fixed 1.7), so it no longer runs through the new labels; the foot is still always on the drawn line. The 'lever arm' text moved off the dashed line to just past the foot, on the side away from the axis, and shows once the arm is longer than 20 units (the readout always gives the value). Labels added on the drawing (piston, piston pin, connecting rod, crankpin, crank throw, main journal, cylinder wall), using the names already in the parts list. No change to the geometry or the numbers. Leader layout checked in headless Edge at every 3 degrees for rod ratios 3, 3.5 and 4: no leader crosses another leader or a label, and no labels overlap. | c4 (technical validator, delta since 9c3bcc6): re-derived: the foot of the perpendicular lies at t = 0.667-1.333 (R 3), 0.714-1.286 (R 3.5), 0.75-1.25 (R 4) of PC, so the new line end max(1.1, t + 0.15) always passes the foot; F.x >= O.x at every angle in (0, 180), so the 'lever arm' text at F.x + 16 is on the side away from the axis. The piston's bottom at BDC (R 3) is at y 240, inside the shortened wall (ends at 252). Stays reasoning."
+    },
+    {
+      "id": "FIG-L02-C03",
+      "text": "Bore is the cylinder diameter; stroke is the piston travel TDC to BDC, twice the crank radius; swept volume V_s = (pi/4) B^2 S; displacement = V_s x number of cylinders; clearance volume is the volume above the piston at TDC; compression ratio = (V_s + V_c) / V_c, the largest cylinder volume over the smallest.",
+      "where": "l02-figures.js cylinder-volumes (labels, VPARTS, side panel)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O1",
+        "L02-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43: eq. 2.1 (r_c = (V_d + V_c)/V_c, maximum over minimum cylinder volume), L = 2a, eq. 2.4 (V = V_c + (pi B^2/4)(l + a - s)) (scan 0036R, page image)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, p. 51 (scan 0040R, text layer): V_d = 4 (pi/4) B^2 L for a four-cylinder engine"
+        }
+      ],
+      "note": "Same content as L02's Core definitions (claims/L02.json). The drawing is not to scale; the caption says so. | c1 (technical validator): the citation had said 'eqs. 2.3-2.6'; the compression ratio is eq. 2.1 and the swept volume follows from eq. 2.4 (s goes from l + a to l - a) and is written out on p. 51, so the locations were corrected. Drawn proportions: V_c 40 px over V_s 162 px gives a drawn ratio of about 5, well below the 12-24 CI range (p. 43), consistent with the caption's 'not to scale'. Wording note raised: 'holds the most gas' can be read as amount of gas rather than volume."
+    },
+    {
+      "id": "FIG-L02-C04",
+      "text": "Exploded view, parts and how they join: the piston pin passes through the piston and the upper end of the connecting rod; the rod's lower end (big end) has a split bearing hole, larger than the upper one, closed by a removable bolted rod cap that clamps it round the crankpin; the rod bearing is a pair of precision shell halves, one in the big end and one in the rod cap, fed with oil through a drilled passage in the crankshaft. The piston rings fit in grooves near the top of the piston.",
+      "where": "l02-figures.js exploded-view (XPARTS piston, pin, rodUpper, rod, bigEnd, rodShellU, rodShellL, rodCap; side text)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8, p. 3-17 (upper end to piston pin; lower end split, clamped to crankshaft; larger hole for greater movement)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, 'Piston Pin' and 'Rod Cap'"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 a-b, p. 3-20 (rod bearings; precision inserts in upper and lower halves)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 e, p. 3-22 (rod bearings fed oil through a hole in the crankshaft journal)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6 b, p. 3-11 and para 3-6 h, p. 3-13 (piston rings fitted in grooves in the piston)"
+        }
+      ],
+      "note": "Drawn shapes are simplified and not to any engine's scale (caption says so). | c2 (technical validator, delta since 5344d92): TM para 3-8 b (p. 3-17) checked: upper end to the piston pin; lower bearing hole split so it may be clamped to the crankshaft; lower end has much greater movement than the upper, so its hole is much larger. TM Definition of Terms 'Piston Pin' (also called wrist pin) and 'Rod Cap' (lower detachable part, taken off by removing bolts or nuts) checked. TM para 3-10 b (p. 3-20: precision inserts in upper and lower halves) and 3-10 e (p. 3-22: rod bearings fit into the lower end of the rod, oil through a hole in the crankpin journal) checked. Not covered by this claim: 'piston rings fit in the grooves' (TM Definition of Terms 'Piston Ring' supports it) and 'turns against it on a film of oil' (Heywood Fig. 13-2, p. 716, scan 0374L, shows the supporting oil film in a journal bearing); both true, neither cited. | c3 (technical validator, round 2 of delta since 5344d92): new citation 'para 3-7, pp. 3-14 to 3-15' points at the wrong paragraph: TM para 3-7 is Piston Pins. Ring grooves are in para 3-6 b, p. 3-11 (rings fit into grooves cut into the piston) and 3-6 h, p. 3-13 (top ring groove, close to the piston head); Fig. 3-26 is on p. 3-15. TM para 3-10 e (p. 3-22, oil through a hole in the crankshaft journal) and 3-9 e (internal drilled passages feed the bearings) checked for the new oil wording; supported. The c2 remark that ring grooves and the oil film are uncited is now stale: the ring sentence is cited (wrong locator) and the oil-film wording was removed from the figure. | c4 (technical validator, round 3 of delta since 5344d92): corrected locator checked: TM para 3-6 b (p. 3-11, page footer checked) says the rings are secured on the pistons by fitting into grooves cut into the piston; para 3-6 h (p. 3-13) says the top ring groove is close to the piston head. Supports 'fit in grooves near the top of the piston'. c3 wrong-paragraph remark resolved."
+    },
+    {
+      "id": "FIG-L02-C05",
+      "text": "Exploded view, crankshaft support: the main journals lie on the crankshaft center line and turn in the main bearings; each main bearing is two precision shell halves, the upper half in the block and the lower half in a main bearing cap under the journal that holds the crankshaft in place. The crankpin is offset on the crank throw.",
+      "where": "l02-figures.js exploded-view (XPARTS mainJ, mainShell, mainCap, throw, crankpin, centerLine; side text)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 a, b, e, f, pp. 3-20 to 3-22 (main bearings; inserts in upper and lower halves; upper halves in the crankcase, lower in the caps; oil through drilled journals)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1 (crankpin offset from the shaft's center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (main bearings; precision inserts)"
+        }
+      ],
+      "note": "Only the lower main bearing half and its cap are drawn; the figure says the upper half is in the block. In the drawing the crankshaft is shown with a single throw, which is a simplification. | c2 (technical validator, delta): TM para 3-10 a (p. 3-20), f (p. 3-22: upper halves in the crankcase, lower halves in the caps that hold the crankshaft; journals drilled to feed the rod bearings), TM p. 2-1 (crankpin offset from the shaft's center) and Heywood sec. 1.4 p. 12 (scan 0021L: main bearings; crank throws; big-end bearings on the crank pin; steel-backed precision inserts) checked. 'Bolts to the block' for the main bearing cap is not stated in the cited text (Heywood Fig. 1-8, p. 14, only labels a main bearing cap); true in practice but uncited. | c3 (technical validator, round 2): 'bolts' removed; 'a main bearing cap under the journal that holds the crankshaft in place' checked against TM para 3-10 f (p. 3-22: upper halves in the crankcase, lower halves in the caps that hold the crankshaft in place); supported. The drilled-oil sentence moved to C04; the C05 citation description still mentions 'oil through drilled journals', harmless. | Generator c2 (2026-11-18): label anchors moved onto the visible parts (FIG-L02-F033, F035): main bearing shell to its lowest edge, rod bearing shell (lower) to its visible inner face, crankpin to the exposed pin between the webs; each checked in the browser by hit-testing a 6-unit square around the dot. Label groups no longer repeat the part's role and name for screen readers (aria-hidden, FIG-L02-F034, F036). No content change. | Validator c3 delta (2026-11-18, technical): anchor moves re-derived from the code. mainShell P(M,18,0,-60) lies on the shell's outer surface (r 26 about z -34, s 6-34) and no later-drawn part (main journal s 0-40 r 22, web s 40-58) projects over it; crankpin P(M,90,0,c+12) is inside the pin section (r 12 < 20, s 58-128) and neither the far web (s 128-146, would need z 120-138) nor the rod parts cover it; rodShellL P(M,92,-3,LS-21) is at r 21.2 between the shell radii 21 and 24, and the rod cap (lower half about LC) does not cover its projection. Packet screenshot agrees: all three dots sit on their parts. No content change; claim unchanged. | Generator (2026-11-20, quick fixes): hovering or tapping 'Crank throw' now also highlights the crankpin, since the crank throw is the crankpin and its two side pieces (XPARTS throw, glossary crank-throw); hovering the crankpin still highlights only the crankpin. The second side piece and the second main journal are hidden from screen readers (announced once). Labels: the main bearing shell (lower) and main bearing cap labels moved to a column on the left, so their leaders no longer cross the crankshaft; the cap's dot is on its front face; the rod cap's dot moved onto the cap's face (y 20, z LC - 20: radius 28, between the cap's 22 and 34). The drawing moved 50 units right to make room. No content change. | c4 (technical validator, delta since 9c3bcc6): checked in the rendered page: the rod-cap dot is now on the cap; the main bearing shell and cap labels are on the left and their leaders no longer cross the crankshaft; the cap dot P(M, 37, 30, -80) is inside the cap face (solid from z -94 to -60 at y 30). The crank-throw highlight adds the crankpin after the kit's own handlers (pointermove, pointerleave, click). Stays verified."
+    },
+    {
+      "id": "FIG-L02-C06",
+      "text": "Exploded view, dimension: the crank radius is the distance from the crankshaft center line to the crankpin center, and the stroke is twice it; the crank is drawn at TDC, with the crankpin straight above the center line.",
+      "where": "l02-figures.js exploded-view (XPARTS radius; side text)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43, L = 2a (scan 0036R)"
+        }
+      ],
+      "note": "Same fact as FIG-L02-C03 and the glossary entry crank-radius. At TDC the crankpin is in line with the piston's path above the axis (slider-crank geometry, FIG-L02-C01). | c2 (technical validator, delta): drawing checked from code: crankpin center at (y 0, z = c) above the center line, rod and piston on the same vertical line, brass radius line from axis to crankpin-center height. Supported."
+    },
+    {
+      "id": "FIG-L02-C07",
+      "text": "Same displacement, longer stroke: swept volume = piston area x stroke = piston area x 2 x crank radius, so with equal displacement piston area x crank radius is the same for both cylinders. At the same gas pressure, gas force = pressure x piston area, so gas force x crank radius is the same: the smaller piston area cancels the longer crank radius. Each cylinder is drawn where its rod is square to its crank, where the lever arm equals the crank radius; the rods are the same multiple of their crank radius, so at the same crank angle they lean at the same angle, and the push along each rod is in the same proportion to its gas force. So the turning effect (rod force x lever arm) is the same.",
+      "where": "l02-figures.js equal-displacement (DPARTS gas, piston, force, rod, arm, path, area; side text; the 'lay one rectangle on the other' state text); figures.json equal-displacement caption",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O4",
+        "L02-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036 R): L = 2a; eq. 2.4 V = V_c + (pi B^2/4)(l + a - s)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, p. 51 (scan 0040 R): V_d = 4 (pi/4) B^2 L for a four-cylinder engine"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "eqs. 13.15-13.16, p. 732 (scan 0382 L): gas force (pi B^2/4) p on the piston; rod force = piston force / cos(rod angle) (as used in L02-C24)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-30, p. 2-37: torque is the force multiplied by its distance from the axis"
+        }
+      ],
+      "note": "Chain: V_s = (pi/4) B^2 x 2a (p. 43, p. 51), so equal V_s means equal A x a. Gas force F = p A (eq. 13.15), so F x a = p (A a) = p V_s / 2: equal for equal p and V_s. With rod/crank-radius ratio R the same, the rod angle phi at crank angle theta is the same (sin phi = sin theta / R, Heywood Fig. 2-1 geometry), the rod force F / cos phi keeps the ratio of the gas forces, and the lever arm a sin(theta + phi) (L02-C07) keeps the ratio of the crank radii; so torque = p A a sin(theta + phi) / cos phi is equal at every crank angle for equal p. Drawn where tan theta = R, so theta + phi = 90 deg and the lever arm equals the crank radius (FIG-L02-C02). 'The same gas pressure' is stated as an assumption; with the same R and the same V_c the cylinder volume V(theta) = V_c + A a (R + 1 - s/a) is the same function of crank angle (eq. 2.4), consistent with the lesson's 'same pressure-vs-volume history' (L02-C13). Torque = force x distance (TM para 2-30) is a physics statement with no catalogued physics text, so the claim stays reasoning. Same teaching as L02's Core mechanism ('Same displacement, longer stroke', L02-C13), shown at one crank angle. Not shown on purpose: friction, heat loss, piston speed, inertia, and the larger gas force on the large-bore piston's rod and bearings (bank items L03 Q15 and Q16 ask about those; L02 Q11 (e) asks about friction). No numbers are shown. | c4 (technical validator, delta since 9c3bcc6): checked. Heywood p. 43 (scan 0036 R page image: L = 2a, eq. 2.4), p. 51 (scan 0040 R page image: V_d = 4 x (pi/4) B^2 L), p. 732 (scan 0382 L page image: eq. 13.15 axial balance with (pi B^2/4) p, so rod force = gas force / cos phi when inertia and friction are left out); TM para 2-30 (torque = force x distance from the axis). Re-derived: the rod is square to the crank when s = a / cos theta and s^2 = a^2 + l^2, so tan theta = R; with the same R the rod angle is the same, so rod force x lever arm = (F / cos phi) x a for both and equal F x a gives equal torque. Right-angle mark verified (ua . ur = a^2 - cz s = 0). Chain holds; stays reasoning. Correction to the generator note: the figure does show the larger gas force on the large-bore piston (longer arrow; 'bigger push'); only the consequence for the rod and bearings is not stated."
+    },
+    {
+      "id": "FIG-L02-C08",
+      "text": "Equal-displacement figure proportions (illustrative): crank radius 67.5 and 45 drawing units (ratio 1.5) with bores 98 and 120 units (area ratio 1.4996), so bore squared x stroke agrees within 0.05%; both rods 3.5 x their crank radius; drawn at the crank angle where tan(angle) = 3.5 (about 74 deg after TDC; the short-stroke cylinder is drawn as a mirror image); gas-force arrows and rectangle heights proportional to bore squared, scaled so the long-stroke rectangle (lever arm 67.5 x gas force 45) is the short-stroke one (45 x 67.47) turned a quarter turn. The difference in stroke is exaggerated (bore/stroke 0.73 and 1.33); the clearance, piston height and head are not to scale.",
+      "where": "l02-figures.js equal-displacement (engines a, B; RR; KF; rectangles; header comment); figures.json caption ('One example with the difference exaggerated; not to scale and not any engine')",
+      "status": "reasoning",
+      "kind": "illustrative-assumption",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036 R): R = l/a typically 3 to 4; B/L 0.8 to 1.2 for small and medium engines"
+        }
+      ],
+      "note": "Computed: 98^2 x 135 = 1,296,540 and 120^2 x 90 = 1,296,000 (ratio 1.0004). Force scale KF = 45/98^2, so F = 45 and 67.47 units; 67.47 x 45 = 3036 and 45 x 67.5 = 3037.5 (rectangles match within 0.03 units, invisible). tan(theta) = 3.5 gives 74.05 deg (FIG-L02-C02). B/L = 98/135 = 0.73 and 120/90 = 1.33, both outside Heywood's 0.8-1.2 for small and medium engines (larger engines go lower), so the caption says the difference is exaggerated. R = 3.5 is inside Heywood's 3-4. The gas-force arrows in the cylinders are drawn at half the scale of the rectangles (they would not fit above the short-stroke piston otherwise); within each scale they are proportional to bore squared. The front side piece of each crank throw is left off so the rod shows (said in the part's description). Three ring grooves near the top of each piston follow FIG-L02-C04. | c4 (technical validator, delta since 9c3bcc6): re-computed: 98^2 x 135 = 1,296,540 and 120^2 x 90 = 1,296,000 (ratio 1.00042); area ratio 14400/9604 = 1.4994 (the claim text and the code's header comment say 1.4996; F = 45 x 1.4994 = 67.47 is right); rectangles 67.5 x 45 = 3037.5 and 45 x 67.47 = 3036.2; theta = atan 3.5 = 74.05 deg; B/L 0.726 and 1.333 against Heywood p. 43 (page image: B/L 0.8 to 1.2 for small and medium engines; R = 3 to 4); gas-force arrows 22.5 and 33.7 units fit under the heads (gas columns 64.1 and 44.7 units). Stays reasoning."
+    },
+    {
+      "id": "FIG-L02-C09",
+      "text": "Crankcase photo labels: the dots mark a piston (its underside, seen from below), the connecting rod that joins it to the crankshaft, a rod bolt and the rod cap of that rod's big end, and the flywheel on the back end of the crankshaft, which smooths out the power pulses; the rod cap is the removable lower part of the big end, held on by the rod bolts.",
+      "where": "figures.json FIG-L02 crankcase-photo labels",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Mercedes-Benz_OM601_Diesel_Engine_Crankshaft_Compartment.JPG (Commons page)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entries 'Rod Cap' (p. A-18: cap held by bolts or nuts) and 'Flywheel'; para 3-8, p. 3-17"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 7-8 (piston, connecting rod; big end split and bolted)"
+        }
+      ],
+      "note": "Chain (photo zoomed to 1:1 around the labels): one piston's underside shows through the crankcase above a narrow rod that runs from it down to a big end with a 12-point bolt head at each end, the two bolts on a line square to the crankshaft axis (as a rod cap's two bolts are, one each side of the crankpin). Seen from below, the bolt heads sit on the part of the big end nearest the camera, which is the cap (glossary 'rod cap'); the rod-cap dot (2081, 1223) is on that part between the bolts. Flywheel: the large disc at the right (rear) end, opposite the timing chain at the front, with a toothed rim visible in the full photo. Not labelled: the other bar-shaped parts with bolts at both ends either side of this rod (likely main bearing caps, but rods look similar from below), counterweights, the oil pump and its strainer. | c5 technical validator (delta since 199db79, 2026-11-20): Photo viewed at 0.38x and 1.4x with the five points marked, and on the built page: piston dot on a piston underside (skirt and pin boss visible through the bore); rod dot on the narrow shank running down from it; bolt dot on a 12-point bolt head on the big end; cap dot on the part between that bolt head and the second one below it, the part nearest the camera; flywheel dot on the large disc at the rear end, opposite the timing chain (toothed rim visible in the full photo, mostly outside the crop). The bolt and cap calls rest on the view geometry: plausible, not certain. Commons description: 'An OM601 engine with a removed oil-pan. Overview of the crankshaft and piston rods.' TM Rod Cap entry (taken off by removing bolts or nuts) checked. Stays reasoning."
+    },
+    {
+      "id": "FIG-L02-C10",
+      "text": "Crankcase photo caption: looking up into a car diesel (Mercedes-Benz OM601, per the photo's title) with the oil pan off, not this engine; one piston shows through above its connecting rod; the other rods and the main bearing caps are present but not labelled because they cannot be told apart for certain from this angle.",
+      "where": "figures.json FIG-L02 crankcase-photo caption",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Mercedes-Benz_OM601_Diesel_Engine_Crankshaft_Compartment.JPG (Commons page title: diesel engine crankshaft compartment)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 f, p. 3-22 (main bearing caps hold the crankshaft)"
+        }
+      ],
+      "note": "Chain: engine and 'diesel' from the title; 'car diesel' is general knowledge about the OM601, not checked against a course source (only 'not this engine' matters). Oil pan off: the pan flange of the block runs round the opening and the crankshaft and big ends are exposed. Every engine has rods for each cylinder and main bearing caps under the main journals (glossary 'main bearing cap'), so they are present; the caption only says they are not labelled. | c5 technical validator (delta since 199db79, 2026-11-20): Commons description read (OM601, oil pan removed). TM para 3-10 f (p. 3-22: the lower main bearing halves sit in the caps that hold the crankshaft) checked. Stays reasoning."
+    },
+    {
+      "id": "FIG-L02-C11",
+      "text": "Crankshaft photo labels: the round section off to one side of the crankshaft's axis is a crankpin (the big end turns on it); the side piece next to it is part of its crank throw (the crankpin and its two side pieces); the round section on the axis, between two crank throws, is a main journal, which turns in a main bearing.",
+      "where": "figures.json FIG-L02 crankshaft-photo labels",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Marine_Motor_Crankshaft.jpg (the photo itself and its Commons page)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1 (crankpin offset from the shaft's center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12, scan 0021 L (crank throws, crank pins, main bearings)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 c, p. 3-18 (throw arrangements)"
+        }
+      ],
+      "note": "Generator 2026-12-13: the photo was replaced, so this claim was rewritten (it described Albero_motore_6L_diesel_di_gruppo_elettrogeno.jpg until then; the earlier text and review notes are in git). Chain, photo zoomed with a pixel grid: a line from the middle of the left end (170, 690) to the middle of the toothed wheel at the far end (2330, 380) is the axis. Along the shaft, round sections on that line (170, 598, 975, 1320, 1640 px) alternate with round sections off it (385 and 855 below, 1125 and 1460 above, 1845 below), each joined to the next by a side piece. On the line = main journal; off it = crankpin. The labelled crankpin (1125, 385) stands well above the line; the labelled main journal (598, 660) is on it. The throw dot (1258, 480) is on the right side piece of the labelled crankpin's throw."
+    },
+    {
+      "id": "FIG-L02-C12",
+      "text": "Crankshaft photo caption: one end of the chrome-plated crankshaft of a marine engine (per the photo's page), on a display stand, not this engine; the main journals line up on one axis and each crankpin sits off to one side of it.",
+      "where": "figures.json FIG-L02 crankshaft-photo caption",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Marine_Motor_Crankshaft.jpg (Commons description: 'A marine motor chrome-plated crankshaft')"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1 (crankpin offset from the shaft's center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12, scan 0021 L (crank throws, crank pins, main bearings)"
+        }
+      ],
+      "note": "Generator 2026-12-13: the photo was replaced, so this claim was rewritten (earlier text and review notes in git). 'Marine' and 'chrome-plated' come only from the Commons description; the page does not name the engine or say whether it is a diesel, and neither does the caption. The toothed wheel at the far end is cropped away and not named."
+    },
+    {
+      "id": "FIG-L02-C13",
+      "text": "Photo credits for FIG-L02, all from Wikimedia Commons, cropped, labels added: 'Mercedes-Benz OM601 Diesel Engine Crankshaft Compartment' by Didolevski, CC BY-SA 3.0; 'Marine Motor Crankshaft' by Marco Bernardini, CC BY-SA 3.0; 'Drijfstang' by Piero at Dutch Wikipedia, public domain; 'J31 866 Kurbelwelle mit Kolben' by Falk2, CC BY-SA 4.0; 'Crankshaft of an engine' by Seedlesslime, CC BY-SA 4.0; 'Valmet310laakerit' by Ks1030, CC BY-SA 3.0. The labelled CC BY-SA photos are shared under the same license.",
+      "where": "figures.json FIG-L02 photo credit objects; photo-figures.js credit(); visuals/photos/CREDITS.md",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "six files (Commons file pages; sources/catalog.json, entry commons-photos)"
+        }
+      ],
+      "note": "Generator 2026-12-13: title, author and license of the five new photos read from the Commons API on 2026-12-13; each local file's SHA-1 matches Commons, and its sha256 is pinned in the figure entry and in sources/catalog.json. Two are offered under more than one license: 'Drijfstang' (public domain release by its author, also GFDL and CC BY-SA 3.0) is used as public domain, 'Marine Motor Crankshaft' (also GFDL) under CC BY-SA 3.0. The OM601 credit is unchanged since its review (2026-11-20)."
+    },
+    {
+      "id": "FIG-L02-C14",
+      "text": "Crank end-on figure: seen from the end of the crankshaft, the main journal and the crankpin are circles and their center lines are points; r, drawn in brass, is the straight-across distance from the main-journal center to the crankpin center (journal sizes drawn arbitrarily; r does not depend on the journals' diameters); the crankpin's center goes round a dashed circle of radius r about the main-journal center, with dashed circles marking its top (TDC) and bottom (BDC) positions, and the top-to-bottom distance is 2r, which is the stroke; the crank angle is drawn from 0 to 180 degrees after TDC, with the crankpin on the right; the side piece of the throw is drawn as a bar joining the two centers. The figure is drawn with the cylinder straight above the crankshaft (so TDC and BDC are the top and bottom of the circle); the 2r dimension is joined to the top and bottom of the crankpin-center circle by extension lines; the main-journal center is labelled 'Main-journal center'.",
+      "where": "l02-figures.js crank-end-on (EPARTS, labels, side panel); figures.json crank-end-on caption",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036 R): L = 2a; Fig. 2-1, p. 44 (scan 0037 L): a = crank radius"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1: crankpin offset from the shaft's center"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Crankshaft, p. 8: the amount of offset determines the stroke"
+        }
+      ],
+      "note": "Same content as L02-C37 (claims/L02.json), drawn. Geometry in code: crankpin center C = O + R (sin th, -cos th), so |OC| = R for every th; TDC (th = 0) is the top of the circle and BDC (th = 180) the bottom, 2R apart vertically; the bar (stroke-width 38, round caps) runs O to C and is drawn under the two journal circles. The side piece's real shape is not drawn (a bar stands for it); the caption says simplified shapes. Only one of the two side pieces of a throw is drawn; the parts text says 'side piece of the crank throw' and does not claim the shape. Labels placed so that none overlaps another at any angle (checked by rendering, see the generator's rendering notes in validation/FIG-L02.changes.json). | c6 technical validator (delta since 3e6bad7, 2026-11-21): Heywood p. 43 page image (scan 0036 R) shows L = 2a; Fig. 2-1 caption (OCR p. 44) a = crank radius; TM p. 2-1 'crankpin offset from the shaft's center' and DOE ME-01 'amount of offset determines the stroke' found in the text files. Re-derived from code: C = O + 62 (sin th, -cos th), |OC| = 62 at all th; th 0 top (184, 83), 90 right (246, 145), 180 bottom (184, 207); the 2r dimension runs y 83 to 207 = 2R; crankpin on the right for 0 to 180, same side as the lever-arm figure (cx = a sin th). Parts texts correct. Two wording points reported (TDC/BDC drawn on the crankpin's circle assume the cylinder stands straight above the crankshaft; the on-drawing label 'Journal center line' does not say main journal, and the crankpin is also a journal). Chain holds; stays reasoning. | Generator (2026-11-21, revision round, F-findings 9-12, 14): label renamed to 'Main-journal center'; extension lines added from the top and bottom of the circle to the 2r dimension, whose label ('2r = stroke') is now set vertically beside the dimension, and the 'Crankpin' label sits beside the pin, clamped clear of the extension lines; caption and claim state the cylinder-above-the-crankshaft drawing; the changing angle readout is the live region; the figure takes the full width of its card. No geometry change: |OC| = R for every angle. | c6 round 2 technical validator (delta since 72fb9f3, 2026-11-21): Re-derived from the current code: O (176, 124), R 62, C = O + 62 (sin th, -cos th); TDC (176, 62), BDC (176, 186); dimension arrows tip at y 62 and 186 (2R = 124), extension lines at those heights from x 200 to 362, clear of the TDC/BDC circles (edge x 196). Caption sentence on the cylinder straight above the crankshaft is correct and resolves the earlier TDC/BDC point; label 'Main-journal center' matches the glossary and the parts list. Crankpin label (x = C.x + 28, baseline clamped to 80..178) stays clear of the extension lines and, at 90 deg, ends about 13 units before the vertical '2r = stroke'; at 0 and 180 deg the dashed path circle crosses its first letters (cosmetic). Screenshots viewed (light/dark, 900/400). Chain holds; stays reasoning."
+    },
+    {
+      "id": "FIG-L02-C15",
+      "text": "Swept-floor figure: a square floor 100 by 100 units (stand-in for the bore's circular floor) made wider by 1%, 5% or 10% is the original plus a strip along each of two edges (width g, length 100, area 100 g, i.e. g% of the original each) and a corner square (g x g, i.e. g^2/100 % of the original); total growth 2g + g^2/100 %: 2.01% at 1%, 10.25% at 5%, 21% at 10%. A circle drawn inside a square is the fixed share pi/4 (about 79%) of its square before and after, so it grows by the same factor as the square; pi/4 is that share, not the corner piece. At 1% the drawn strips and corner are given a minimum visible thickness (6 px, about 3.3 times the true 1.8 px) and the figure says so; the labels keep the true numbers. The edge-strip description says each strip is the added width times 100; the circle is in a second drawing beside the first.",
+      "where": "l02-figures.js swept-floor (FPARTS, labels, readout, state text); figures.json swept-floor caption",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "eq. 2.4, p. 43 (scan 0036 R): V = V_c + (pi B^2/4)(l + a - s)"
+        }
+      ],
+      "note": "Same content as L02-C38 (claims/L02.json), drawn; arithmetic recomputed there. Code: strip area = g x 100 units^2 over 10000 = g%; corner g x g over 10000 = g^2/100 %; labels print the products (e.g. 10 x 100 = 1000, 10 x 10 = 100), and 0.25% for the 5% corner is fmt(25/100). Panel 2 draws the circle at the square's inscribed size (diameter = side), so its area is pi/4 of the square's at both sizes. Drawn sizes use 1.8 px per unit for the floor and 90 px for the panel-2 square (before) and 90(1+g/100) px (after). The square is a stand-in: the bore's floor is a circle. No engine value. | c6 technical validator (delta since 3e6bad7, 2026-11-21): Heywood eq. 2.4 checked on the p. 43 page image (scan 0036 R): V = V_c + (pi B^2/4)(l + a - s). Re-derived: (1 + g/100)^2 - 1 = 2g/100 + g^2/10000, so 2.01%, 10.25%, 21%; code labels and readouts match (fmt gives 0.01, 0.25, 1); inscribed circle pi/4 = 0.785 of its square at both sizes, so it grows by the same factor. One wording error reported: the Edge strips text says 'Each strip is the new width times 100', but each strip is the added width (g) times 100, as the figure's own labels show (10 x 100 = 1000). Arithmetic and drawing correct; stays reasoning. | Generator (2026-11-21, revision round, findings 6-8): 'new width' corrected to 'added width'; caption now names the 1% button and says the circle is in the second drawing; at 1% the strips are drawn at least 6 px thick, with a note on the figure. Only drawn thickness changes: areas, labels and percentages are computed from g. | c6 round 2 technical validator (delta since 72fb9f3, 2026-11-21): Checked the current code: gp = max(1.8 g, 6) gives 6 px at 1% (3.3 x the true 1.8), 9 and 18 px at 5% and 10% (true); labels, readouts and panel 2 still use g (2.01%, 10.25%, 21%; panel 2 after square 90.9, 94.5, 99 px, not thickened); leaders follow gp. 'Added width times 100' is correct. The on-figure 1% note names only the strips, while the corner is also drawn at 6 x 6 (about 11 x its true area); the numbers carry the point. Caption's 'beside this one (under it on a narrow screen)' matches the 900 and 400 px screenshots. Stays reasoning."
+    },
+    {
+      "id": "FIG-L02-C16",
+      "text": "Names practice on the exploded view: each name marks the drawn pieces it covers. Piston; piston pin (wrist pin); connecting rod (a tap on its upper end, the big end or the rod cap is also right, since all are parts of the rod); big end = the rod's lower end, its hole split between the rod and the rod cap (marked: top half and cap together); connecting rod bearing (rod bearing) = two shell halves, one in the rod and one in the cap; crankpin (rod journal); rod cap; crank throw = the crankpin and the two side pieces; main journal; main bearing = two shell halves, of which only the lower one is drawn, and the line says so; main bearing cap. Closing line: the main bearings are carried by the block and its main bearing caps.",
+      "where": "figures.json exploded-view practice (items, where, closing)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 7 (piston and piston rings)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Piston Pin'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 13, scan 0021 R (steel piston pin through the rod upper end)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12, scan 0021 L (the connecting rod big-end bearings attach to the crank pin on each throw)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.8.1, p. 740, scan 0386L (oil branched to the main, big end and camshaft bearings)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8, p. 3-17 (lower end attached to the crankshaft; split, larger hole)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 a-b and e, pp. 3-20 to 3-22 (rods supported on the crankshaft by the rod bearings; precision inserts in upper and lower halves; oil through a hole in the journal)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1 (crankpin offset from the shaft's center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (crank pin on each throw)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Rod Cap'"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8, p. 3-17 (lower bearing hole split so it can be clamped to the crankshaft)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (eccentric portions, crank throws)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 d, p. 3-19 (crankshaft throws)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (main journal bearing)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (main bearings)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 f, p. 3-22 (crankshaft main bearings), fig. 3-44"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (main bearings; precision inserts)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 f, p. 3-22 (upper halves in the crankcase, lower halves in the caps that hold the crankshaft)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14, scan 0022L (figure label 'Main Bearing Cap')"
+        }
+      ],
+      "note": "Each line shortens the approved glossary definition of the same term and the figure's own part description (XPARTS); no new engine fact. Closing line restates L02-C01 (carried by the block) and the glossary entry main-bearing-cap (upper half in the block, lower half in the cap). Position texts describe the drawing only."
+    },
+    {
+      "id": "FIG-L02-C17",
+      "text": "Names practice on the crankshaft photo: crank throw (a crankpin and the two side pieces that join it to the main journals), crankpin (off the crankshaft's axis), main journal (on the axis, in line with the others). Three extra unlabelled points in the same photo: the other side piece of the labelled throw, at source pixels (1066, 500), one more crankpin, at (855, 700), and one more main journal, at (975, 560).",
+      "where": "figures.json crankshaft-photo practice (points, where, items)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1 (crankpin offset from the shaft's center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12, scan 0021 L (crank throws, crank pins, main bearings)"
+        },
+        {
+          "source": "commons-photos",
+          "loc": "Marine_Motor_Crankshaft.jpg (the photo itself and its Commons page)"
+        }
+      ],
+      "note": "Generator 2026-12-13: rewritten for the new photo (earlier text in git). Same axis reading as FIG-L02-C11: the crankpin at (855, 700) lies about 110 px below the axis line, between the main journals at 598 and 975, which lie on it. The names and their lines are the same as before."
+    },
+    {
+      "id": "FIG-L02-C18",
+      "text": "Names practice on the crankcase photo: piston (its underside), connecting rod (a tap on its cap is also right), rod bolt (one of the two that hold the rod cap on the big end), rod cap. The flywheel label is left out of the practice.",
+      "where": "figures.json crankcase-photo practice",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 7 (piston and piston rings)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Rod Cap', p. A-18 (PDF p. 755): the cap comes off by removing bolts or nuts"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (the large bore end of the rod is split in half and bolted, so the rod can be attached to the crankshaft)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Rod Cap'"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8, p. 3-17 (lower bearing hole split so it can be clamped to the crankshaft)"
+        }
+      ],
+      "note": "Same points and identifications as the approved photo labels; lines shorten those label texts. No new identification."
+    },
+    {
+      "id": "FIG-L02-C19",
+      "text": "Names practice on the volumes drawing: bore = diameter of the cylinder; stroke = distance the piston moves between TDC and BDC; swept volume = the volume the piston sweeps between TDC and BDC; clearance volume = the volume left above the piston at TDC, which the piston never sweeps.",
+      "where": "figures.json cylinder-volumes practice; l02-figures.js cylinder-volumes labels (same text and places as before, now one group per label)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Bore'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (cylinder bore B)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Stroke'"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-2 (each move between top and bottom dead center; half a crankshaft turn)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-21 (engine displacement)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 17"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, scan 0020L (displaced or swept volume)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 9, scan 0019R (clearance volume)"
+        }
+      ],
+      "note": "Glossary definitions shortened. 'The piston never sweeps it' follows from the definition: the piston's top goes no higher than TDC and the clearance volume lies above that."
+    },
+    {
+      "id": "FIG-L02-C20",
+      "text": "Piston-and-rod photo: the dots mark the piston, the end of the hollow piston pin in its hole, the connecting rod, the big end (the rod's lower end, its hole split between the rod and the rod cap), the rod cap (bolted on) and a rod bolt, seen at its nut. The crankpin goes through the large hole. The photo's page does not name the engine.",
+      "where": "figures.json piston-rod-photo caption, labels and practice",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8, p. 3-17 (upper end to the piston pin; lower end split, so it can be clamped to the crankshaft)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entries 'Piston Pin' and 'Rod Cap' (cap held by bolts or nuts)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (the large bore end of the rod is split in half and bolted)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 13, scan 0021 R (steel piston pin through the rod's upper end)"
+        },
+        {
+          "source": "commons-photos",
+          "loc": "Drijfstang.jpg (the photo itself and its Commons page)"
+        }
+      ],
+      "note": "Generator 2026-12-13: read from the photo at full size: the two parts of the big end meet at the dark line at about (640, 1660) and at a fainter line on the opposite side; the part away from the rod, with a nut at each side, is the cap. The ring inside the hole in the piston's side (about 875 to 1070, 390 to 475) is the end face of a hollow pin. The thin gray lining in the big end is not labelled. Extra practice point: the second nut, at (160, 1690)."
+    },
+    {
+      "id": "FIG-L02-C21",
+      "text": "Pistons-and-rods photo: the spare crankshaft of a four-cylinder diesel generator (per the photo's page) with its pistons and connecting rods on. The dots mark a piston, its neighbor's connecting rod, that rod's big end (the dot is on its upper part, the wide foot of the rod; the rest is bolted on below it), and a main journal: the smooth round section on the axis between two crank throws. The big ends hide the crankpins.",
+      "where": "figures.json rods-on-crankshaft-photo caption, labels and practice",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8, p. 3-17 (upper end to the piston pin; lower end split, so it can be clamped to the crankshaft)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1 (crankpin offset from the shaft's center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12, scan 0021 L (crank throws, crank pins, main bearings)"
+        },
+        {
+          "source": "commons-photos",
+          "loc": "J31_866_Kurbelwelle_mit_Kolben.jpg (Commons description, in German: a spare crankshaft for a four-cylinder diesel generator)"
+        }
+      ],
+      "note": "Generator 2026-12-13: read from the photo at full size. The smooth brown sections at about (1630, 3590), (2155, 3430) and (2585, 3220) lie on one straight line with the shaft's two ends and have no rod on them; each sits between the side pieces of two neighboring throws, so each is a main journal. The rods run down between the two side pieces of each throw, where the crankpins are. Left out as not certain or not needed: the round covers in the pistons' sides, where the big-end halves meet, the long bolts, and the small model piston at the left (cropped away). 'Its neighbor's': the labelled rod belongs to the first piston, whose lower end shows at the top left; the labelled piston is the second. | Generator (2026-12-13, after review round 1): the label now says that the dot is on the upper part of the big end. Seen in the photo: the foot of the rod ends in a joint line, below which the other half is held by the long bolts; TM para 3-8 (lower end split)."
+    },
+    {
+      "id": "FIG-L02-C22",
+      "text": "Crankshaft-in-block photo: an engine lying upside down with the crankshaft in place and some main bearing caps off. The dots mark a main bearing cap (bolted across the crankshaft over a main journal; it holds the crankshaft in place), a main journal whose cap is off, a crankpin with its oil hole, and the cylinder block, which carries the main bearings. The photo's page does not name the engine.",
+      "where": "figures.json crank-in-block-photo caption, labels and practice",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 f, p. 3-22 (the lower main bearing halves sit in the caps that hold the crankshaft; the upper halves sit in the crankcase)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 e, p. 3-22 (rod bearings fed oil through a hole in the crankshaft journal)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-1 (crankpin offset from the shaft's center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12, scan 0021 L (crank throws, crank pins, main bearings)"
+        },
+        {
+          "source": "commons-photos",
+          "loc": "Crankshaft_of_an_engine.jpg (the photo itself and its Commons page)"
+        }
+      ],
+      "note": "Generator 2026-12-13: read from the photo at full size. The axis runs from the bright end of the shaft at the lower right, (2560, 2180), to the flange at the upper left, (200, 420). Round sections on that line: (1800, 1640) and (1065, 1055), main journals. Off it: (1780, 2020), (1440, 960) and (1060, 725), crankpins; the one at (1440, 960) is not used, because its dot would touch the dot of the bearing cap on a phone. The bar with a bolt at each end at (1480, 1130) lies across the shaft in line with a cross wall of the block, so it is a main bearing cap; other cross walls show empty, machined seats with no cap. The flat rim with small bolt holes faces up, which is where the oil pan goes, so the engine is upside down. The loose bracket at the right is cropped away; the second cap under the person's hand is not used. | Generator (2026-12-13, after review round 1): position text of the second crankpin, at (1060, 725): now \"straight above the one that is between two pieces with round holes in their edges\", that is, above the main journal at (1065, 1055). The earlier text (nearest the top edge) also fitted a main journal in the top left corner, at about (496, 600)."
+    },
+    {
+      "id": "FIG-L02-C23",
+      "text": "Main-bearings photo: the empty, upside-down block of a Valmet D-310 engine (per the photo's page). The half-round shells are the main bearing halves that sit in the block, in line on the crankshaft's axis; a main journal turns in each main bearing, and the other half sits in the main bearing cap, which is off here. Four show.",
+      "where": "figures.json main-bearings-photo caption and labels (no names practice)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 f, p. 3-22 (the lower main bearing halves sit in the caps that hold the crankshaft; the upper halves sit in the crankcase)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 a-b, p. 3-20 (precision inserts in upper and lower halves)"
+        },
+        {
+          "source": "commons-photos",
+          "loc": "Valmet310laakerit.jpg (Commons description, in Finnish: 'D-310 runkolaakerit', D-310 main bearings; category Valmet tractors)"
+        }
+      ],
+      "note": "Generator 2026-12-13: four half-round shells in four cross walls, at about (950, 1700), (1000, 1190), (1000, 890) and (1000, 660). The photo has only two parts that can be named for certain with terms from the glossary, and a names practice needs at least three, so it has labels only. | Generator (2026-12-13, fixes after review round 1 of the lesson's Part 4 rewrite): the crankcase photo's practice ends with a line that points here. It now reads 'The next photo, after this one, shows the main bearings with the crankshaft out.' The old wording ('the last photo, just below this one') pointed at the crankcase photo itself, because the practice panel sits above its own photo. In figures.json this photo is the entry straight after crankcase-photo, under the same heading and fold, and its title is 'The main bearings with the crankshaft out'."
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 1 round 1, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C01-C03. Heywood pp. 43 and 44 confirmed on page images (scans 0036R, 0037L); p. 51 in the text layer. Citation locations corrected on C01 (eq. 2.5, p. 44) and C03 (eq. 2.1 and eq. 2.4, p. 43; p. 51). Lever-arm geometry and peak angles re-derived (tan theta = R). No status changed."
+    },
+    {
+      "date": "2026-11-18",
+      "by": "independent validator, delta review since 5344d92, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C04-C06 against TM 9-8000 para 3-8 b (p. 3-17), Definition of Terms ('Piston Pin', 'Rod Cap', 'Piston Ring'), para 3-10 a, b, e, f (pp. 3-20 to 3-22), p. 2-1, and Heywood p. 12 (scan 0021L), p. 14 (scan 0022L) and p. 43. c2 notes added on C04-C06 (uncited but true details: ring grooves, oil film, bolted main caps). No status or citation changed."
+    },
+    {
+      "date": "2026-11-18",
+      "by": "independent validator, delta review round 2 since 5344d92, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked the C04 and C05 changes against TM 9-8000 para 3-6 b and h (pp. 3-11, 3-13), para 3-9 e, para 3-10 e and f (p. 3-22). c3 notes added on C04 and C05; C04's new ring-groove citation has the wrong paragraph (3-7 is Piston Pins; rings are 3-6). No status or citation changed."
+    },
+    {
+      "date": "2026-11-18",
+      "by": "independent validator, delta review round 3 since 5344d92, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C04's corrected ring-groove citation against TM 9-8000 para 3-6 b (p. 3-11) and 3-6 h (p. 3-13); supported. c4 note added on C04. No status or citation changed."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "generator (claude-opus-5-5), figure build brief: P9 and FIG-L02 quick fixes",
+      "change": "Added C07 (equal displacement: smaller piston area cancels the longer crank radius; same turning effect at the same pressure) and C08 (the figure's illustrative proportions) for the new equal-displacement figure. Notes added on C02 (lever-arm labels and the shorter dashed rod line) and C05 (exploded-view label layout, rod-cap dot, crank-throw highlight includes the crankpin). No status changed; C07 and C08 are reasoning."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "independent validator, c4 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C02, C05, C07, C08 against Heywood pp. 43, 51, 732 (page images) and TM para 2-30; re-derived the equal-displacement geometry and the lever-arm line changes. Notes added. No status changed; the C08 area ratio is 1.4994, not 1.4996 (c4 finding)."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "generator (photo figures build, 2026-11-20); not yet reviewed",
+      "change": "Photo figures added: claims FIG-L02-C09, FIG-L02-C10, FIG-L02-C11, FIG-L02-C12, FIG-L02-C13 (labels, captions, credits)."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "independent validator, c5 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked the photo-figure claims against the photos (label points marked and zoomed), the built page in light and dark, the Commons file pages, _meta.json, and TM 9-8000, DOE ME-01 and Heywood where cited. Notes added. No status changed."
+    },
+    {
+      "date": "2026-11-21",
+      "by": "generator (claude-sonnet-5-5), picture-first breakdown for L02; not yet reviewed",
+      "change": "Added claims FIG-L02-C14 (crank-end-on figure) and FIG-L02-C15 (swept-floor figure) for two new figures placed in Core definitions. Same content as L02-C37 and L02-C38. No existing claim changed."
+    },
+    {
+      "date": "2026-11-21",
+      "by": "independent validator, c6 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked FIG-L02-C14 and FIG-L02-C15 against Heywood p. 43 (page image), Fig. 2-1, TM p. 2-1 and DOE ME-01; re-derived the end-on geometry and the widening arithmetic from the code; looked at the author's screenshots. Notes added. No status changed."
+    },
+    {
+      "date": "2026-11-21",
+      "by": "generator (claude-sonnet-5-5), revision round after independent review; not yet re-reviewed",
+      "change": "C14 and C15 texts and notes updated for the fixes (labels, extension lines, caption, minimum strip thickness at 1%). No status changed."
+    },
+    {
+      "date": "2026-11-21",
+      "by": "independent validator, c6 round 2 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Re-derived the changed end-on and swept-floor drawing code (positions, extension lines, label clamping, minimum strip thickness) and viewed the author's screenshots. Notes added to C14 and C15. No status changed."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "generator (authoring context, not independent)",
+      "change": "Four real-engine photos added with labels (three with names practice), and the crankshaft photo replaced: C11, C12, C13 and C17 rewritten, new claims C20 to C23. Not yet independently checked."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "generator (authoring context, not independent)",
+      "change": "Review round 1: position text of one crankpin, the big-end label on the pistons-and-rods photo, a closing line that points to the main-bearings photo; in the shared practice code, plural forms of an asked name, the reply to a tap beside the numbered parts, and dots that show on bright metal in both themes."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "generator (authoring context, not independent)",
+      "change": "Fix after review round 1 of the lesson's Part 4 rewrite: the closing line of the crankcase photo's practice no longer depends on where the practice panel sits (note on C23). No status changed."
+    }
+  ]
+}

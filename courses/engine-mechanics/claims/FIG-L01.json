@@ -1,0 +1,1106 @@
+{
+  "artifact_id": "FIG-L01",
+  "reviewed": "2026-11-13",
+  "reviewer": "independent validators, rounds 1-3 (claude-opus-5-5, fresh context each; round 3 technical reviewer), local sources",
+  "claims": [
+    {
+      "id": "FIG-L01-C01",
+      "text": "Piston position is computed from the slider-crank relation s = a cos(theta) + sqrt(l^2 - a^2 sin^2(theta)), with stroke = 2a (code: pistonS; A = 50, stroke 100 drawing units).",
+      "where": "engine-figures.js pistonS(), draw(); cycle720 caption ('computed from the geometry of the crank and connecting rod')",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (L = 2a; eq. 2.3) and p. 44 eq. 2.5 (scans 0036R, 0037L, page images)"
+        }
+      ],
+      "note": "Code matches eq. 2.5 term for term. Re-derived numerically: crown at y 233 at TDC and 333 at BDC (stroke 100); drawn rod length between wrist pin and crankpin equals l at every angle. Piston-direction readout uses the sign of ds/dtheta and is correct (down 0-180, up 180-360). | c3r2 (technical validator): the caption no longer says 'slider-crank equation'; 'where' updated. The new wording describes the same computation (Heywood p. 44 eq. 2.5); claim unchanged."
+    },
+    {
+      "id": "FIG-L01-C02",
+      "text": "Connecting rod length is 3.5 x the crank radius (R = l/a = 3.5), a representative value; the caption glosses the crank radius as the crankpin's offset from the crank axis.",
+      "where": "cycle720 caption ('rod 3.5 x the crank radius, the crankpin's offset from the crank axis'); engine-figures.js R",
+      "status": "verified",
+      "kind": "illustrative-assumption",
+      "category": "typical-range",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036R, page image): R = 3 to 4 for small and medium engines"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036R, page image): eq. 2.3, R = l/a, the ratio of connecting rod length to crank radius; p. 44 (scan 0037L, page image): Fig. 2-1, a = crank radius, drawn from the crank axis to the crankpin"
+        }
+      ],
+      "note": "3.5 sits inside the small/medium range; large slow-speed CI engines run 5-9, which is not the learner's engine class. | Generator c2r2 (2026-11-13): 'throw' replaced by Heywood's term 'crank radius' with a gloss (F026/F033). | Cycle 2 round 2 (technical validator): p. 43 eq. 2.3 and p. 44 Fig. 2-1 checked on the page images. 'a = crank radius' is the Fig. 2-1 caption on p. 44 (p. 43 names R the ratio of rod length to crank radius); the figure draws a from the crank axis to the crankpin, which supports the caption's gloss. Second citation corrected to name both pages. Code R unchanged."
+    },
+    {
+      "id": "FIG-L01-C03",
+      "text": "Valve events: intake opens 15 deg before TDC and closes 55 deg after BDC; exhaust opens 50 deg before BDC and closes 20 deg after TDC; these are representative values inside Heywood's typical ranges.",
+      "where": "engine-figures.js VALVES; timing strip bars; state text ('shuts 55 deg after BDC', 'about 15 deg before TDC'); cycle720 caption ('p. 206')",
+      "status": "verified",
+      "kind": "illustrative-assumption",
+      "category": "typical-range",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118L, page image): EVO 40-60 before BC, EVC 15-30 after TC, IVO 10-20 before TC, IVC 50-70 after BC"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028R, page image): diesel valve timings similar to SI engines"
+        }
+      ],
+      "note": "All four values lie inside the p. 206 ranges (confirmed on the page image). p. 206 states the ranges in an SI context; p. 27 extends them to diesels, so the caption's citation is adequate. DOE-HDBK-1018 ME-01 p. 22 uses a different generic set (intake opens 28 BTDC, exhaust closed 23 ATDC), which illustrates that the figure's values are generic, as the caption says ('Not this engine's timing'). Strip bars (intake 705-720 and 0-235; exhaust 490-740) match VALVES."
+    },
+    {
+      "id": "FIG-L01-C04",
+      "text": "Both valves are open together for a short overlap period around the exhaust-to-intake TDC (705 to 20 deg in the figure).",
+      "where": "timing strip 'overlap' label; state text (Overlap for w >= 705 or w < 20); readouts",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118L, page image): overlap period"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 22-23 (valve overlap)"
+        }
+      ],
+      "note": "Re-derived: overlap = 35 deg (IVO 705 to EVC 20). Round 2: describe() now uses exactly these boundaries; on a 0.1-deg grid the state text and the Open/Closed readouts agree everywhere except the zero-lift instants 490.0 and 705.0, where the text names the event that starts there."
+    },
+    {
+      "id": "FIG-L01-C05",
+      "text": "Injection starts about 20 deg before TDC on the compression stroke (marker at 340 deg).",
+      "where": "engine-figures.js SOI; strip marker; cycle720 caption ('p. 27')",
+      "status": "verified",
+      "kind": "illustrative-assumption",
+      "category": "typical-range",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028R, page image)"
+        }
+      ],
+      "note": "Heywood gives about 20 deg before TC for a typical naturally aspirated four-stroke CI engine. Caption says 'about' and 'Not this engine's timing'; adequate. | Cycle 3 (technical validator, delta since 067d36f): wording only ('TDC on the compression stroke'); SOI still 340, meaning unchanged. Not re-checked at the page beyond the earlier rounds. | c3r2 (technical validator): caption now says 'about 20 deg before TDC on the compression stroke (p. 27)'; same claim, glossary term. The manifest mapped this caption line to C01 and C02 only; this claim also covers it."
+    },
+    {
+      "id": "FIG-L01-C06",
+      "text": "Fuel is injected into the hot compressed air near the top of compression and ignites by itself after a short delay; the injector sprays fuel into that air.",
+      "where": "state text (340-360 deg); PARTS injector",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028R, page image): delay period, autoignition"
+        }
+      ]
+    },
+    {
+      "id": "FIG-L01-C07",
+      "text": "The camshaft turns at half crank speed: the drawn lobe turns half a degree per crank degree and the readout shows cam angle = crank angle / 2; each lobe opens its valve once per cam turn, i.e. once every two crank turns.",
+      "where": "draw() lobe angle; readout 'Cam angle (half speed)'; PARTS intakeCam, exhaustCam",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (one lobe per valve) and p. 22 (camshaft at half crank speed, 1:2)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7"
+        }
+      ],
+      "note": "Re-derived: lobe = -d/2 where d is crank degrees from mid-opening, so the lobe axis faces the stem at mid-opening and rotates at half speed; continuous across the wrap at d = +/-360."
+    },
+    {
+      "id": "FIG-L01-C08",
+      "text": "The cam outline is drawn so that its lift along the valve stem's centre line equals the valve lift; the raised-cosine lift shape and 250 deg durations are illustrative.",
+      "where": "engine-figures.js header comment; camProfile(), liftOf(); caption ('lift shape ... illustrative')",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [],
+      "note": "Re-derived: the outline radius on the stem axis is BASE + LIFT*0.5*(1+cos(2 pi d/dur)) = BASE + valve lift, and the stem top sits at CAM_Y + BASE + lift, so contact on the axis is exact (point-follower model). Off-axis, within the 5-unit stem width, the outline overlaps the stem top by up to about 2.2 drawing units (sampled numerically); a flat follower would lift slightly earlier. Imperceptible at drawing scale; recorded as a note. Round 2: the stem now ends at the valve face (HEAD + lift), inside the valve-head shape; the header comment still says 'at every angle' (code only). | Generator r3 (2026-11-13): text updated to the revised wording; to be re-checked by the round-3 reviewers. | Round 3 (technical validator): re-derived from the code. On the stem axis (b = 0, so alpha = d/2) camProfile gives BASE + LIFT*0.5*(1 + cos(2 pi d/dur)), the same expression as liftOf, and the drawn 4-deg polygon (coordinates rounded to 0.1) meets the stem top within 0.11 units at every crank angle (0.1-deg grid, both valves). Off-axis, within the 5-unit stem width, the outline still overlaps the stem top by up to 2.28 units, which is why the new 'along the valve stem's centre line' wording is the accurate one. Lobe turns -0.5 deg per crank deg. Header comment now matches."
+    },
+    {
+      "id": "FIG-L01-C09",
+      "text": "The drawn TDC clearance (6 units above a 100-unit stroke, equal bore) implies a compression ratio of (100 + 6)/6, about 17.7, inside the typical diesel range; no number is shown to the learner.",
+      "where": "engine-figures.js HEAD constant and comment ('about 17.7')",
+      "status": "verified",
+      "kind": "illustrative-assumption",
+      "category": "typical-range",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036R, page image): r_c = (V_d + V_c)/V_c, 12 to 24 for CI engines"
+        }
+      ],
+      "note": "Computed 17.67; the round-2 comment says about 17.7. Minimum drawn gap between a valve face and the crown over 720 deg is 4.9 units (at 714.6 deg, exhaust), so the drawing never shows valve-piston contact."
+    },
+    {
+      "id": "FIG-L01-C10",
+      "text": "Strokes occupy successive 180-deg segments (intake 0-180, compression 180-360, power 360-540, exhaust 540-720), with TDC at 0/360/720 and BDC at 180/540.",
+      "where": "timing strip labels; stroke readout; TDC/BDC ticks; strip labels 'overlap' (at 0 deg) and 'firing' (at 360 deg)",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, para 2-4, p. 2-2"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10"
+        }
+      ],
+      "note": "Stroke names follow piston travel while the valve bars cross the dead centres, matching the lesson's 'schematic only' caveat. Round 2: the 'firing' label marks the 360-deg TDC, near which injection starts and combustion begins after the delay (Heywood p. 27, see C05/C06); 'overlap' marks the 720/0 TDC (C04)."
+    },
+    {
+      "id": "FIG-L01-C11",
+      "text": "The intake valve lets air (only air, in a diesel) into the cylinder and the exhaust valve lets burned gas out; each is pushed open by its cam and closed by a spring.",
+      "where": "PARTS intakeValve, exhaustValve; state text 'draws in air only'",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11 (cam lobes open valves through followers; valves held closed by springs)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118L, page image): in diesels only air is inducted"
+        }
+      ]
+    },
+    {
+      "id": "FIG-L01-C12",
+      "text": "The cylinder head closes the top of the cylinder and carries the valves, their ports and the injector; the ports are passages in the head leading to and from the valves.",
+      "where": "PARTS head, intakePort, exhaustPort",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 9-10 (head provides the top seal and holds valves and injector; valves located in the head casting)"
+        }
+      ]
+    },
+    {
+      "id": "FIG-L01-C13",
+      "text": "The piston slides in the cylinder bore; some diesels use a replaceable liner (sleeve) there.",
+      "where": "PARTS wall",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 6-7 (bored block or pressed-in sleeve; wet and dry sleeves)"
+        }
+      ]
+    },
+    {
+      "id": "FIG-L01-C14",
+      "text": "Gas above the piston: air, then burning and burned gas. At the top of the compression stroke the air is squeezed into a very small space, which is why compression heats it so much.",
+      "where": "PARTS chamber (tooltip, shown in both figures)",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3",
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028R, page image): air compressed to about 4 MPa and 800 K during the compression stroke"
+        }
+      ],
+      "note": "Round 2: the TDC clause is now limited to the compression stroke, so it no longer applies to overlap TDC. Heywood p. 27 (page image re-checked in round 2) supports compression heating during the compression stroke; 'burning and burned gas' follows p. 27 (combustion, expansion) and p. 206 (burned gases discharged)."
+    },
+    {
+      "id": "FIG-L01-C15",
+      "text": "The piston takes the push of the gas and passes it to the connecting rod; piston rings seal the gap between piston and cylinder wall; the wrist (gudgeon) pin joins the piston to the rod's upper end; the rod links the piston to the crankpin.",
+      "where": "PARTS piston, rings, wristPin, rod",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 7-8 (piston, rings as seal, the rod's smaller top bore takes the piston (wrist) pin)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "paras 3-6 to 3-8, pp. 3-10, 3-16, 3-17 (rings seal; piston pin; connecting rods)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 13 (scan 0021 R, page image): steel piston pin through the rod upper end"
+        }
+      ],
+      "note": "Generator (2026-11-20, terminology revision): 'small end' replaced by 'upper end', the glossary term (Heywood p. 13, scan 0021 R, checked on the page image; 'small end' is not in the catalogued sources). The DOE locator now describes what DOE says (the smaller top bore takes the piston pin). Meaning unchanged. | Cycle 3 delta review (technical validator, claude-opus-5-5, 2026-11-20): confirmed in the Heywood text layer that the 'rod upper end' sentence is on p. 13 (scan 0021 R, page header 13) and that DOE ME-01 p. 8 describes the smaller top bore taking the piston pin. Status unchanged."
+    },
+    {
+      "id": "FIG-L01-C16",
+      "text": "The connecting rod carries force along its own length.",
+      "where": "PARTS rod",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [],
+      "note": "Chain: the rod is pinned at both ends (wrist pin, crankpin); neglecting friction at the pins and the rod's own inertia, a member loaded only at two pins carries force along the line joining them. This is the same simplification L02 states (L02 core mechanism step 1). No physics source is acquired (openstax not downloaded), so it stays 'reasoning'."
+    },
+    {
+      "id": "FIG-L01-C17",
+      "text": "The crankpin is the offset pin the rod's big end turns on, carried round in a circle by the side pieces of the crank throw; the main journal is the crankshaft's axis and turns in main bearings in the block.",
+      "where": "PARTS crankpin, mainJournal",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (rod bearings offset from the crank centre; offset sets the stroke; crankshaft rides on bearings in the block supports)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12 (scan 0021 L): the crank has eccentric portions (crank throws); the big-end bearings attach to the crank pin on each throw"
+        }
+      ],
+      "note": "Round 2: 'stroke = 2 x throw' was removed from the crankpin tooltip (left to L02), so the Heywood L = 2a citation is no longer needed for this text. | Generator (2026-11-20, terminology revision): 'crank web' replaced by 'the side pieces of the crank throw', as in the glossary and L02 ('crank web' is not in the catalogued sources); Heywood p. 12 cited for 'crank throw'. Meaning unchanged. | Cycle 3 delta review (technical validator, claude-opus-5-5, 2026-11-20): Heywood p. 12 (scan 0021 L, page header 12) has eccentric portions called crank throws and the big-end bearings on the crank pin of each throw. 'Side pieces' is a plain description (no source names them), consistent with glossary crank-throw and L02. Status unchanged."
+    },
+    {
+      "id": "FIG-L01-C18",
+      "text": "A side piece of the crank throw (an arm) joins the main journal to the crankpin; the crank throw is the offset part of the crank that carries the crankpin (the crankpin and its two side pieces); the heavy lobe on the opposite side is a counterweight that helps balance the crank.",
+      "where": "PARTS web; makeEngine() counterweight path",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-9 d(1), p. 3-19, Fig. 3-36 (one weight placed 180 deg from each throw)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (counterweights balance)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4 Engine Components, p. 12 (scan 0021L, text layer): the crank has eccentric portions (crank throws); the big-end bearings attach to the crank pin on each throw"
+        }
+      ],
+      "note": "Round 2: the rotate(180) was removed. Re-derived with the SVG endpoint-to-centre rules: arc centre (0, -31.57), arc through (0, +30.43), so the fan spans local y -8 to +30.4 while the throw arm spans y -62 to 0 and the crankpin sits at (0, -50): the counterweight is opposite the throw at every angle, matching the label. Largest counterweight radius 47.1 units; the piston skirt never comes closer than 85 units to the crank axis (at BDC: skirt bottom y 403, counterweight top y 457.6), so no overlap. Round 3: the code comment now cites 'TM 9-8000 para 3-9 d(1), p. 3-19'; confirmed in the text layer (para 3-9 Crankshaft, d. Crankshaft Vibration, (1) Vibration Due to Imbalance, Fig. 3-36; the counterweight sentence falls before the p. 3-19 footer; the list of figures places Fig. 3-36 itself on p. 3-20). Counterweight path unchanged since round 2. | Generator c2r2 (2026-11-13): defines 'crank throw' in the label (F026/F033); counterweight geometry unchanged. | Cycle 2 round 2 (technical validator): Heywood sec. 1.4 p. 12 (scan 0021L) confirmed in the text layer (terminology only, no numbers); 'sec. 1.x' corrected. The new label sentence ('the offset part of the crank that carries the crankpin is called a crank throw') matches it. Web leader anchor moved to radius 22: in the web's local frame (0, +22), inside the counterweight fan (fan half-width about 31 at that height), opposite the crankpin at every angle under rotate(th). | Generator (2026-11-20, terminology revision): label renamed 'Crank throw and counterweight'; 'crank web' replaced by 'side piece of the crank throw' (glossary crank-throw; not in the catalogued sources as 'crank web'). Drawing, leader anchor and counterweight geometry unchanged; the code key 'web' is an internal identifier and is not shown. | Cycle 3 delta review (technical validator, claude-opus-5-5, 2026-11-20): label and tooltip checked against Heywood p. 12 and TM para 3-9 d(1); the arm is correctly called one side piece of the throw. Status unchanged."
+    },
+    {
+      "id": "FIG-L01-C19",
+      "text": "The timing mark on a part that turns with the crankshaft lines up with a timing pointer at TDC and comes round once every crank turn (360 deg), while the cycle repeats only every 720 deg.",
+      "where": "PARTS mark, pointer",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, para 2-4, p. 2-2 (four strokes = two revolutions); ch. 5 timing pointer and mark (paras 5-28 to 5-29, p. 5-33)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10"
+        }
+      ],
+      "note": "Chain: a mark fixed to the crank returns to the pointer every revolution; the cycle needs two revolutions; so the mark alone cannot identify the phase. Same content as lesson L01 example 3 and misconception list. | Cycle 3 (technical validator, delta since 067d36f): the mark label now says the mark is 'on the flywheel or crankshaft pulley' and lines up with 'the timing pointer'. This claim's text says only 'on the crank side', and its TM citation (paras 5-28 to 5-29, p. 5-33) concerns the timing pointer and mark on the injection pump's timing device hub, not a crank-side mark. No catalogued source places TDC marks on the flywheel or crank pulley (searched TM 9-8000, DOE ME-01, Heywood text layer); the lesson uses the same wording as reasoning (L01-C39, L01-C47). Stays reasoning; the location is common practice, unsourced here. See the cycle-3 gate-A finding. | c3r2 (technical validator): the mark label and this claim now say only 'a part that turns with the crankshaft', so no unsourced location is asserted; the label, the claim and the glossary's generic wording agree. The pump-hub citation (p. 5-33) supports only the idea of a mark read against a pointer; the 360/720 chain is reasoning. Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C20",
+      "text": "Exhaust opens before BDC so cylinder pressure starts to escape before the piston turns back up; the intake is still open early in the compression upstroke.",
+      "where": "state text (490-540 and 180-235 deg)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118L, page image): blowdown before BC; intake open until 50-70 after BC"
+        }
+      ]
+    },
+    {
+      "id": "FIG-L01-C21",
+      "text": "Bench feedback, TDC on the compression stroke coming: on this upstroke the intake valve closes (here about 125 deg before the top) and then both valves stay shut, so the cylinder is sealed and the air is being compressed.",
+      "where": "whichTdc() answer(), compression branch",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118L, page image): inlet valve open until 50-70 after BC, i.e. it closes 110-130 deg before TC while the piston rises"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028R, page image): the inducted air is compressed during the compression stroke; the firing pressure is compared with the nonfiring engine level"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, para 2-6, p. 2-4 (Change 1): compression stroke, both valves remain closed as the piston moves toward TDC and the trapped charge is compressed"
+        }
+      ],
+      "note": "Round 2 (bench rebuilt). Re-derived over all 18 reachable states (start 150 deg before the top; Forward/Back 15 deg clamped to 20..150 gives 150, 140, 135, 125, ..., 30, 20). The intake closes at 235 deg, 125 deg before compression TDC, so from 125 deg before onward the statement is true. At 150, 140 and 135 deg before (the start state among them) the intake is still open (lift 1.34, 0.49, 0.22 units; readout 'Open'), so 'closed ... the cylinder is sealed' is false when the learner answers there. Left unverified until the feedback depends on the state (round-2 Gate D minor finding). | Generator r3 (2026-11-13): text updated to the revised wording; to be re-checked by the round-3 reviewers. Chain: in the figure the intake closes at 235 deg = 55 deg after BDC (inside Heywood p. 206's 50-70 deg), which is 125 deg before compression TDC at 360; the bench starts 150 deg before TDC with the intake open and closing and stops 20 deg before TDC, so the closing is always within the reachable range, and from 120 deg before TDC both valves read Closed (exhaust opens only at 490). Both valves closed while the piston rises means the trapped charge is compressed (L01 core mechanism; TM 9-8000 paras 2-5 to 2-8). The answer buttons are enabled only at the stop. | Round 3 (technical validator): re-derived. The answer buttons are disabled in the HTML, re-disabled by fresh(), and render() enables them only when before === 20, in both phases, so the feedback can be shown only at 20 deg before the top (crank 340). There the intake lift is 0 (closed at 235 = 55 deg after BDC, 125 deg before TDC, inside the 110-130 deg that p. 206 implies) and the exhaust lift is 0 (opens at 490), so every clause is true at the only state where it can appear; the learner always passes the closing on the way (forward path 150 'Open, closing', 135 'Open, closing', 120 'Closed'; 125 'Closed' on the Back path; the chain above says 'from 120', which is the forward-path value). TM 9-8000 para 2-6 (p. 2-4) states both valves closed while the piston rises compresses the trapped charge; Heywood p. 27 places air compression in the compression stroke and refers to a nonfiring pressure level, consistent with compression on a hand-turned engine. Upgraded from reasoning to verified. | Cycle 3 (technical validator, delta since 067d36f): wording only; the feedback text in answer() matches the new claim text; logic and buttons unchanged since round 3."
+    },
+    {
+      "id": "FIG-L01-C22",
+      "text": "Bench feedback, TDC on the exhaust stroke coming: the exhaust valve stays open all the way up; the piston is pushing gas out of the cylinder, so the top it is coming to is the TDC on the exhaust stroke; one more crank revolution brings TDC on the compression stroke.",
+      "where": "whichTdc() answer(), overlap branch",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118L, page image): after BC the cylinder is scavenged by the piston moving toward TC; exhaust closes 15-30 after TC"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 22 (camshaft at half crank speed)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, para 2-8, p. 2-4 (Change 1): exhaust stroke, as the piston moves up toward TDC it pushes the (on a running engine, burnt) gases out through the exhaust port"
+        }
+      ],
+      "note": "Round 2 (bench rebuilt). Re-derived: exhaust lift 3.25 to 14.0 units (readout 'Open') and intake 0 at all 18 reachable states (570 to 700 deg), so the feedback's evidence holds wherever the learner answers. 360 crank deg = 180 cam deg, so one more revolution reaches the other phase (L01 example 3). 'Burned gas' describes the running exhaust stroke; on the hand-turned bench there is no combustion (its caption), so it is air being pushed out (round-2 Gate D minor finding). | Generator r3 (2026-11-13): text updated to the revised wording; to be re-checked by the round-3 reviewers. 'burned' removed: the engine is turned by hand. Exhaust open 490-740 deg covers the whole reachable range 570-700 deg; one crank revolution = half a cam turn swaps the phase (L01 worked example 3). | Round 3 (technical validator): re-derived. The feedback can appear only at the stop (20 deg before the top = crank 700): exhaust lift 3.25 units, readout 'Open, closing'; intake 0 (opens at 705). 'Stays open all the way up' holds in the figure (exhaust open 490-740 covers the whole 540-720 upstroke) and for any engine inside Heywood p. 206's ranges (opens 40-60 before BC, closes 15-30 after TC; page image re-checked). 'Pushing gas out of the cylinder' matches p. 206 (piston scavenges the cylinder after BC) and TM 9-8000 para 2-8, and no longer says 'burned', which suits the hand-turned bench. 'One more crank revolution brings compression TDC' remains a derived step (DOE p. 22, 1:2 camshaft), so the claim stays reasoning. | Cycle 3 (technical validator, delta since 067d36f): the feedback now reads 'so this is the end of the exhaust stroke. One more crankshaft turn brings TDC on the compression stroke'; true at the only state where it shows (crank 700, exhaust 'Open, closing', intake closed). Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C23",
+      "text": "Spray duration (340-368 deg), the hot-gas colour band (345-470 deg) and the lift shape are illustrative.",
+      "where": "draw() gas colour and spray opacity; cycle720 caption ('spray and flame durations are illustrative'); draw(opts.neutral) in the which-TDC bench",
+      "status": "reasoning",
+      "kind": "illustrative-assumption",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028R, page image): injection then a delay period before combustion"
+        }
+      ],
+      "note": "Labelled illustrative in the cycle720 caption. Ordering (injection, then hot/burning gas, then burned gas after exhaust opens) is consistent with Heywood p. 27. Round 2: the bench calls draw(at, {neutral: true}), which uses one neutral fill (var(--panel)) and never shows the spray, so it gives no combustion cues; this matches the bench caption."
+    },
+    {
+      "id": "FIG-L01-C24",
+      "text": "The cams are drawn acting straight on the valves for simplicity; many engines have the camshaft in the block and work each valve through a lifter, pushrod and rocker.",
+      "where": "PARTS intakeCam, exhaustCam; cycle720 caption; makeEngine() cam and cover geometry; which-tdc caption ('the cams are under a cover')",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-18 b(1)-(2), p. 2-24 (camshaft in the block works the valves through lifter, push rod and rocker arm; an overhead camshaft may work the valves directly through the lifters)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11 (followers linked to valves through pushrods and rocker arms; overhead-cam arrangement also shown)"
+        }
+      ],
+      "note": "Round 2: 'as they would be on the engine' was removed; the layout is now labelled a simplification in the cycle720 caption and both cam tooltips. Neither says which parts leave with the head, so the Q05 head-off extension is still withheld."
+    },
+    {
+      "id": "FIG-L01-C25",
+      "text": "The figure's valve and injection timing is not this engine's; that comes from its manual.",
+      "where": "cycle720 caption",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [],
+      "note": "Correct deferral; no engine-specific value is presented as a spec."
+    },
+    {
+      "id": "FIG-L01-C26",
+      "text": "The pushrod-and-rocker layout works the valves with the same timing as the direct-acting drawing.",
+      "where": "cycle720 caption ('with the same timing'); PARTS intakeCam",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11 (pushrods and rocker arms transfer the lobe's motion to the valves)"
+        }
+      ],
+      "note": "Chain: the linkage only transmits the lobe's motion, so the valve opens and closes at the crank angles set by the lobe's phase on a half-speed camshaft, whatever the follower chain. Rocker ratio changes lift, not phase; lash shifts the effective events slightly, which the lesson treats separately. No source states 'same timing' directly."
+    },
+    {
+      "id": "FIG-L01-C27",
+      "text": "Which-TDC bench: an engine turned by hand shows no combustion; the piston starts 150 deg before a TDC and rising, the learner turns in 15-deg steps and decides at the 20-deg stop before the top (answer buttons work only there) from the valves (intake closing on this upstroke means TDC on the compression stroke is coming; exhaust open while rising means TDC on the exhaust stroke). Each valve readout says Closed, 'Open, opening' or 'Open, closing' according to the figure's lift curve at that crank angle.",
+      "where": "whichTdc() START/STOP, valveText(), render(), turn(); which-tdc caption and intro text",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.1, p. 206 (scan 0118L, page image): inlet closes 50-70 after BC; exhaust open from before BC to after TC"
+        }
+      ],
+      "note": "Re-derived for both phases at all 18 reachable states: piston rising everywhere ('Moving up' correct). Compression side: intake open at 150/140/135 deg before, closed from 125; exhaust closed throughout. Overlap side: exhaust open throughout (3.25-14.0 units); intake closed throughout (it opens 15 deg before the top, past the 20-deg stop). Nothing else on the drawing differs between the phases (neutral gas, no spray, cams covered, crank, piston and mark identical). The decision rule is L01 worked example 3's. | Round 3 (technical validator): the round-3 manifest maps the new direction readouts ('Open, closing' / 'Open, opening', from valveText's forward difference liftOf(at + 1) < liftOf(at)) to this claim, whose earlier text did not state them; text extended. Re-derived at all 18 reachable states (150, 140, 135, 125, 120, 110, 105, 95, 90, 80, 75, 65, 60, 50, 45, 35, 30, 20 deg before) against the true derivative of the lift curve: compression side, intake 'Open, closing' at 150/140/135 (lift 1.34/0.49/0.22 units, falling), 'Closed' from 125 on, exhaust 'Closed' throughout; overlap side, exhaust 'Open, opening' at 150-110 (9.98-13.94 units, rising), 'Open, closing' from 105 (615 deg, the peak of the symmetric curve, where the forward difference falls) to 20 (3.25 units), intake 'Closed' throughout. Every readout matches the model. The opening/closing split on the exhaust (peak at mid-event, 105 deg before overlap TDC) follows from the illustrative symmetric lift shape and would differ by engine; the decision state (20 deg before) reads exhaust 'Open, closing' and both valves closed on the other phase in any engine inside Heywood p. 206's ranges, so the practice does not depend on that split. Answer buttons: disabled in the HTML, by fresh(), and by render() at every state except 20, identically in both phases. | Cycle 3 (technical validator, delta since 067d36f): wording only; START/STOP, valveText and render unchanged. The fixed 150-deg start (open gate-B finding) is still present."
+    },
+    {
+      "id": "FIG-L01-C28",
+      "text": "Camshaft label: the camshaft is a long bar with a lobe for each valve it works and turns once for every two crank turns; an engine may have one camshaft for all its valves (and, on some diesels, its injectors) or separate camshafts, for example one for the intake and one for the exhaust valves, as drawn.",
+      "where": "PARTS camshaft; the two shaft circles at the cam centres; callout and key entry",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (camshaft: a long bar with lobes, one for each valve and fuel injector) and p. 11 (intake valves, exhaust valves and fuel injectors may share a common camshaft or have independent camshafts); p. 22 (half crank speed)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, p. 2-7"
+        }
+      ],
+      "note": "Half speed is the same fact as C07. DOE's wording is 'one lobe for each valve and fuel injector' (that engine has cam-driven injectors); the injector part is left out because L01 does not need it and bank item Q19 turns on cam-driven injectors (its prompt states them, so nothing leaks either way). 'Its own shaft' describes the drawing only and is labelled as a simplification in the text itself. | Cycle 2 round 1 (technical validator): DOE ME-01 p. 10 (long bar, one lobe per valve and injector), p. 22 (1:2) and TM 9-8000 para 2-9 p. 2-7 (exactly one-half crankshaft speed) confirmed in the text layer. The half-speed and 'shaft the cams are on' parts are supported. The framing is over-general: DOE p. 11, the page after the cited one, says an engine may have one or more camshafts and that intake and exhaust valves may share one or have independent camshafts. Separate intake and exhaust shafts, as drawn, are therefore a real arrangement, not only a drawing simplification, and an intake-only camshaft does not have a lobe for every valve. Open finding (minor, gate A); status left verified for the sourced facts only. | Generator c2r2 (2026-11-13): rewritten for F021/F030: the drawn two-shaft layout is a real arrangement (DOE p. 11), not only a simplification; injectors are mentioned because L01 discusses cam-driven injection (Q19's prompt states it, so nothing leaks). | Cycle 2 round 2 (technical validator): new label checked against DOE ME-01 p. 10 (long bar, one lobe for each valve and fuel injector), p. 11 (one or more camshafts; intake valves, exhaust valves and injectors may share a common camshaft or have independent camshafts) and p. 22 / TM para 2-9 p. 2-7 (half speed), text layer. Supported: 'a lobe for each valve it works', 'one camshaft ... or separate camshafts', injectors on some diesels. DOE attributes independent intake/exhaust camshafts to larger engines; the label's 'may' and 'for example' do not claim more. The earlier sentences of this note about leaving injectors out and 'its own shaft' being a simplification are superseded by the current text."
+    },
+    {
+      "id": "FIG-L01-C29",
+      "text": "Fuel spray label: fuel from the injector is sprayed into the hot, compressed air near the top of the compression stroke; how long it shows in the figure is illustrative.",
+      "where": "PARTS spray (shown, and hoverable, only while drawn: 340-368 deg in the cycle figure, never on the bench); spray callout leader and dot shown only then, badge dimmed otherwise",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (scan 0028R, page image): fuel injected into the cylinder near the end of compression"
+        }
+      ],
+      "note": "Same fact as C06; the displayed duration is C23 (illustrative). | Cycle 2 round 1 (technical validator): Heywood p. 27 (scan 0028R) re-read in the text layer: air compressed to about 4 MPa and 800 K, injection begins about 20 deg before TC. Supports the label. 'where' says cycle figure only, but the spray element is also built (always transparent) in the bench and still receives pointer hits there; see the open gate-B finding. | Cycle 2 round 2 (technical validator): 'where' checked against the code: SOI = 340, spray displayed for 340 <= w < 368 and never when opts.neutral (the bench); hidden with style.display, so it takes no pointer hits; the bench's callout list filters the spray out; in the cycle figure the spray leader and dot are display:none outside the window and the badge is at opacity 0.4. Correct."
+    },
+    {
+      "id": "FIG-L01-C30",
+      "text": "Timing-mark path label: the dashed circle is the path the timing mark travels round, once per crank turn; it is not a part.",
+      "where": "PARTS markPath; dashed circle (radius 76 drawing units about the crank axis) with callout and key entry",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [],
+      "note": "Chain: the timing mark is on the crank side (C19) and turns with the crank about its axis, so it moves on a circle once per crank turn. Drawing check: the mark is drawn from radius 64 to 78 about (CX, CY) at the crank angle, and the dashed circle has radius 76 about the same centre, so the mark runs along the circle. (The crankpin travels at radius A = 50, not on this circle, so the circle must not be labelled as the crankpin's path.) | Cycle 2 round 1 (technical validator): re-derived from the code. draw() puts the mark from radius 64 to 78 at angle th about (CX, CY); the dashed circle is radius 76 about the same centre, so the mark crosses it at every angle and goes round once per 360 crank degrees. The callout anchor (CX - 54, CY + 54) lies at radius 76.4, on the circle. Chain holds; stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C31",
+      "text": "Four strokes at a glance (schematic): intake TDC to BDC with the intake valve open; compression BDC to TDC with both valves closed, fuel injected near the top; power TDC to BDC with both valves closed, pushed by the burning gas; exhaust BDC to TDC with the exhaust valve open; one cycle is two crankshaft turns (720 deg). Valve events are drawn exactly at the dead centres, which the caption labels as schematic.",
+      "where": "strokes figure (STROKES table, panels and captions); figures.json strokes caption",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Glossary, entries 'Intake Stroke', 'Compression Stroke', 'Power Stroke', 'Exhaust Stroke', 'Four-Stroke-Cycle Engine'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 23 (valve overlap around TDC)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, para 2-4, p. 2-2 (four strokes, two crankshaft revolutions per cycle); paras 2-5 to 2-8, p. 2-4 (valve states in each stroke; para 2-7: both valves closed in the power stroke)"
+        }
+      ],
+      "note": "Replaces the lesson's text chart with the same content. Injection near the top of compression is C06; real valve timing is C03/C04 (cycle figure). The dashed outline (start position) and the arrows are drawing conventions. | Cycle 3 (technical validator, delta since 067d36f): checked. TM glossary (text layer): Intake Stroke TDC to BDC, intake valve open; Compression Stroke BDC to TDC, both valves closed; Power Stroke TDC to BDC, burning mixture forces the piston down (the glossary entry does not mention the valves; para 2-7 does, citation added); Exhaust Stroke BDC to TDC, exhaust valve open; Four-Stroke-Cycle Engine four strokes. Two revolutions per cycle: TM para 2-4 p. 2-2 (added). DOE ME-01 p. 23 (text layer): both valves open around TDC is valve overlap. Injection near the top: C06. Drawing re-derived: panels show the end-of-stroke piston (TDC y 62, BDC y 150) with a dashed start outline and a direction arrow matching each stroke; open valves drop 10 units; spray only in the compression panel. Stays verified. Caption wording 'a little early ... a little late' understates Heywood p. 206 (tens of degrees); see the cycle-3 note finding. | c3r2 (technical validator): the caption now says real valves open before and close after the dead centres, 'some by tens of degrees'; consistent with C03's Heywood p. 206 ranges (EVO 40-60 deg before BC, IVC 50-70 deg after BC) and Heywood pp. 10-11 (inlet opens shortly before TC and closes after BC; exhaust opens before BC, closes just after TC). This caption line was not in the c3r2 manifest."
+    },
+    {
+      "id": "FIG-L01-C32",
+      "text": "From cam to valve: in a pushrod (cam-in-block) layout the cam lobe lifts the lifter, the pushrod carries the motion to the rocker arm, the rocker arm turns the upward push into a downward push that opens the valve, and the valve spring closes it. The lobe first takes up the valve lash (a set gap, here between the rocker arm and the valve stem) before the valve moves. Lash size and the equal-armed rocker are illustrative.",
+      "where": "valve-train figure, now the isometric cutaway in l01-3d.js valveTrain3d() (lobe, lift h, rocker angle, lash gap and valve opening; state text; PARTS lobe, baseCircle, lifter, pushrod, rockerArm, valveSpring, lashGap); figures.json valve-train caption",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1",
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (pushrods and rocker arms transfer the lobe motion; springs close the valves; valve lash is the give in the valve train before the cam starts to open the valve)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Glossary, entries 'Rocker Arm', 'Valve Spring', 'Valve Tappet', and 'Tappet' (screw adjusting the clearance between valve stem and lifter or rocker arm)"
+        }
+      ],
+      "note": "Geometry re-derivable from the code: lift h at the lifter; valve opening v = max(0, h - LASH); gap = max(0, LASH - h). 'Base circle' is a needs-source glossary term (no catalogued source uses it). | Cycle 3 (technical validator, delta since 067d36f): checked. DOE ME-01 p. 11 (text layer): pushrods and rocker arms transfer the lobe motion; springs keep the valves closed and close them as the lobe rotates out from under the follower; valve lash is the give in the valve train before the cam starts to open the valve (for thermal expansion); pp. 22-23: as the lash is taken up the rocker pushes the valve down. TM glossary: Rocker Arm (upward pushrod motion to downward valve motion), Valve Spring, Valve Tappet, Tappet (clearance between valve stem and lifter or rocker arm). Re-derived from the code: lobe spans |a| < 75 cam deg, lifter lift h = 12(1 + cos(pi a/75)) up to 24; valve opens only for |a| < 43.5 deg (h > LASH = 9), peak valve lift 15; rocker rotated by atan(h/60) puts its centre line at x 220 exactly h lower (underside within 0.54 units of the code's tipY), so with equal arms the valve moves by h - 9 and the stem height stays 186; spring shortens 78 -> 63. Claim text holds; stays verified. Two display defects found (state text on the closing flank says the lobe is lifting and the valve has not moved; the 'base circle' leader points into the lobe at the default angle) and a drawing note (lift taken at the lifter centre line, so the cam flank overlaps the flat lifter by up to 6.3 units); see cycle-3 findings. | c3r2: the state text now depends on which side of the lobe is at the lifter (rising or falling flank). | c3r2 (technical validator): re-derived the new state text. The lobe tip is drawn at screen angle alpha (clockwise from the lifter) and Play increases alpha, so alpha in (180, 360) is the rising flank and (0, 180) the falling flank; lobeAhead = alpha mod 360 > 180 is right for forward rotation. Regions (1-deg grid): base circle 70-290; rising, lash only 291-316; rising, valve opening 317-359; falling, valve closing 0-43; falling, valve closed and gap reopening 44-69. Each text is true in its region for forward rotation; dragging the slider backwards reverses the motion but not the text (see c3r2 note finding). camshaftVT and headVT labels match the drawing (TM para 2-18 b(1): cam in block works the valves through lifter, push rod and rocker arm). Stays verified. | Generator 2026-11-20 (figure revision): the 2D figure was replaced by an isometric cutaway with the same lash logic. Re-derivable from the code: lobe R0 = 26, lift 20 over |a| < 75 cam deg (raised cosine); lift at the lifter h = lobeR(-beta) - R0; the equal-armed rocker (50 each side) turns by phi = asin(h/50), so its pushrod end rises h; its valve-end underside drops 50 sin(phi) + 7 cos(phi) - 7 = h - 7(1 - cos phi); the valve opens by v = max(0, that drop - LASH) with LASH = 8, and the gap is max(0, LASH - drop). So the valve starts to move only after the gap is closed; peak valve opening about 11.4 units. State texts unchanged from the 2D figure (same rising/falling-flank test). Claim text unchanged; reviewers to re-check against the new code. | c4 (technical validator, delta since a4831cb): re-derived from l01-3d.js. lobeR = 26 + 10(1 + cos(pi a/75)) for |a| < 75, so h peaks at 20; phi = asin(h/50); the valve-end underside (dy -50, dz -7) is at PZ - 50 sin phi - 7 cos phi, so the drop is h - 7(1 - cos phi); v = max(0, drop - 8), gap = max(0, 8 - drop): the valve moves only after the gap is closed. Peak v = 11.42 (phi 23.6 deg). Regions on a 1-deg grid (forward turning): base circle 70-290; rising, gap only 291-317; rising, valve opening 318-359; falling, closing 0-42; falling, closed and gap reopening 43-69. State texts are true in each region for forward rotation (still reversed when the slider is dragged backward). Drawing note: the contact point dy -50 slides about 7 units off the stem axis at peak lift; the rocker underside over the stem axis is about 3 units lower than tipZ, so the drawn opening is up to 3 units less than the rocker would give (hidden: the rocker is drawn over the stem). DOE ME-01 p. 11 and TM 3-13f / 3-14 re-read in the text layer. Claim text holds; stays verified."
+    },
+    {
+      "id": "FIG-L01-C33",
+      "text": "Timing gears: the crankshaft gear has half as many teeth as the camshaft gear, so the camshaft turns once per two crankshaft turns; an idler gear between them carries the drive without changing that ratio; the injection pump gear turns at camshaft speed; each meshing pair has timing marks lined up at assembly. With the illustrative counts 24/30/48/48, the crankshaft and camshaft are both back at their start every 2 crankshaft turns, the crankshaft-idler marks line up again every 5 turns, and the idler-camshaft and idler-pump marks every 10. The idler makes the driven gears turn the same way as the crankshaft.",
+      "where": "timing-gears figure (G, PAIRS, readouts, PARTS crankGear, idlerGear, camGear, pumpGear, gearMark); figures.json timing-gears caption",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O2",
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "p. 2-7 (crankshaft gear has exactly one-half as many teeth as the camshaft gear; timing marks); Definition of Terms, entries 'Idler Gear' (between driving and driven gear so they turn the same way; does not affect the gear ratio), 'Timing Gears', 'Timing Marks'; para 3-13f, pp. 3-30 to 3-31 (marks aligned at assembly)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (camshaft driven through idler and timing gears)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 34 (injection pump driven at camshaft speed)"
+        }
+      ],
+      "note": "Chain: speed ratio crank:cam = N_cam/N_crank = 48/24 = 2 whatever the idler (its teeth cancel). Return periods in crank degrees: crank 360, idler 360*30/24 = 450, cam and pump 720; a mark pair lines up when both gears are home: crank-idler lcm(360, 450) = 1800 (5 turns), idler-cam and idler-pump lcm(450, 720) = 3600 (10 turns); crank and cam lcm(360, 720) = 720 (2 turns). Tooth counts are illustrative; real trains vary (the lesson's misconceptions note says gear marks may take many turns to line up with idlers). | Cycle 3 (technical validator, delta since 067d36f): checked. TM para 2-9, p. 2-7 (text layer): crankshaft gear has exactly one-half as many teeth as the camshaft gear; timing marks put camshaft and crankshaft in the proper relation. TM para 3-13f, pp. 3-30 to 3-31: corresponding marks aligned at assembly. TM glossary Idler Gear: placed between driving and driven gear so they turn the same direction; does not affect the gear ratio. DOE ME-01 p. 11: camshaft driven from the crankshaft through idler gears and timing gears. Heywood p. 34 (scan 0032L, page image checked): distributor pump driven off the camshaft at half crankshaft speed by a toothed belt (supports camshaft speed; that example is belt-driven). Re-derived from the code: centre distances equal the sums of pitch radii (108, 156, 156); ratios crank 1, idler -0.8, cam and pump +0.5; mesh offsets keep f_a + f_b = 0.5 at every mesh for any th; alignment over the slider grid (0-3600 step 15, exact in floating point): all three pairs at 0 and 3600, crank-idler also at 1800, crank and cam both home at every multiple of 720. Matches the claim. The tooth-mark / gap-mark detail in the gearMark label is not in any catalogued source, and the drawn idler-camshaft and idler-pump marks sit 1/3 and 1/6 of a pitch off a tooth or gap centre; see the cycle-3 manifest finding. Stays reasoning. | c3r2 (technical validator): TM Definition of Terms 'Idler Gear' (text layer) confirmed: placed between a driving and a driven gear to make them rotate in the same direction; does not affect the gear ratio. The duplicate 'Glossary'/'Definition of Terms' citation of that entry merged (same appendix). Re-derived the new note line: shown when crankshaft and camshaft are both home and not every pair is lined up, i.e. at 720, 1440, 2160 and 2880 crank deg (idler at 216, 72, 288, 144 deg); not at 1800 (camshaft at 180) or 3600 (all lined up). 'They only matter at assembly' is reasoning and slightly overstated (see c3r2 note finding)."
+    },
+    {
+      "id": "FIG-L01-C34",
+      "text": "Isometric valve train (one example layout): the camshaft is in the cylinder block, running along one side of the engine, and turns once for every two crankshaft turns; each valve has its own cam lobe and lifter; the lifter rides on the lobe and the pushrod carries its motion to the rocker arm, which pushes the valve open; the valve spring closes it; the cylinder head is bolted on top of the block, closes the top of the cylinder and holds the valves and their ports (and, on a diesel, the injector); the valves open into the cylinder.",
+      "where": "l01-3d.js valveTrain3d() drawing; PARTS camshaft3, head3, block3, cylinder3, lifter, pushrod, rockerArm, valveSpring, intakeValve, exhaustValve, intakePort; figures.json valve-train caption",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1",
+        "L01-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (camshaft: a long bar with one lobe for each valve and injector; each lobe has a follower; followers connected to the valves through pushrods and rocker arms) and p. 11 (springs close the valves; in an in-line engine the camshaft is usually in the head or in the top of the block running down one side; Fig. 10 camshaft on the side of the engine)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 6 (block supports the camshaft bearings) and p. 9 (cylinder heads seal the top of the bore, hold the valves, injector and linkages; bolted to the block)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, pp. 2-4 to 2-7 (cam lobe pushes the lifter; valve spring holds the valve closed; camshaft at one-half crankshaft speed); para 2-18 b(1), p. 2-24 (camshaft in the block works the valves through lifter, push rod and rocker arm); para 3-14a, p. 3-32 (overhead valve engines use push rods and rocker arms)"
+        }
+      ],
+      "note": "Generator 2026-11-20 (figure revision): checked in the text layers (DOE ME-01 pp. 6, 9-11; TM paras 2-9 and 3-14a). 'One example layout, not to scale' in the caption covers sizes and positions. The drawing never shows the head off or separated from the pushrods (bank item Q05) and does not say which parts stay with the block when the head is removed. | c4 (technical validator, delta since a4831cb): checked. DOE ME-01 p. 10 (one lobe per valve and injector, each with a follower; pushrods and rocker arms), p. 11 (springs keep the valves closed; camshaft in the head or in the top of the block running down one side), p. 9 (heads seal the top of the bore, hold the valves, injector and linkages; bolted to the block), p. 6 (block supports the camshaft bearings); TM para 2-9 (cam lobe pushes the lifter, spring closes the valve, camshaft at half crankshaft speed), 2-18 b(1) (I-head: camshaft in the block, lifter, push rod, rocker arm), 3-14a. All supported; stays verified. Drawing note: the drawn bore (y -58 to 38 on the cut plane x = 90, its axis in that plane) has radius 48, while the exhaust valve is at x = -40, 130 units from the bore axis, so as drawn the exhaust valve would not be over this cylinder. Not visible (the block hides the bore's extent along the camshaft); see the c4 findings."
+    },
+    {
+      "id": "FIG-L01-C35",
+      "text": "With the camshaft in the block and the rocker arms above the cylinder head, the pushrod runs from the lifter up through passages in the block and the head to the rocker arm.",
+      "where": "l01-3d.js valveTrain3d(): lifter bore and pushrod passage in the cut faces; pushrod line; exhaust pushrod entering the head top",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-18 b(1), p. 2-24 (camshaft in the block works the valves through lifter, push rod and rocker arm)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 9-11 (valves held in the head; camshaft in the top of the block; pushrods and rocker arms link them)"
+        }
+      ],
+      "note": "Chain: the lifter rides on the lobe in the block (C34); the rocker arm works the valve stem, which is held in the head and stands above it (C34); the pushrod joins the two, so it must cross the block top and the head between them. Passage shapes and clearances are illustrative. | c4 (technical validator, delta since a4831cb): checked from the code: lifter bore y 100-130 from z 100 to the deck (200); pushrod passage in the head y 95-125 from the deck to the head top; pushrod from (y 115, lifter top) to the rocker end (y about 100, PZ - 7 + h). Chain holds; stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C36",
+      "text": "Rocker shaft label: the rocker arms pivot on a shared shaft; larger, slower engines almost always pivot their rocker arms on a shared shaft, while on many other engines each rocker arm pivots on its own stud and ball. The shaft's support is drawn simplified.",
+      "where": "l01-3d.js PARTS rockerShaft; rocker shaft segments and support in valveTrain3d(); glossary rocker-shaft",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14c, pp. 3-32 to 3-33 (rocker arms: stamped-steel ones usually pivot on a stud and ball, though some engines use a shaft; cast-iron rockers in larger, low-speed engines almost always pivot on a common shaft)"
+        }
+      ],
+      "note": "Generator 2026-11-20 (figure revision): checked in the TM text layer. The single support between the two rocker arms is a drawing simplification, said so in the label. | c4 (technical validator, delta since a4831cb): TM para 3-14c (text layer, pp. 3-32 to 3-33) checked: stamped-steel rockers usually pivot on a stud and ball, some engines use a shaft; cast-iron rockers in larger, low-speed engines almost always pivot on a common shaft. Supported; stays verified."
+    },
+    {
+      "id": "FIG-L01-C37",
+      "text": "Where the timing gears are (one layout): the gear train is on the front of the block; the camshaft gear is on the front end of the camshaft and is driven from the crankshaft gear through an idler gear; the injection pump gear is driven from the same train and turns the pump at camshaft speed; each meshing pair carries timing marks that are lined up at assembly; the crankshaft runs along the bottom of the block and the camshaft along one side.",
+      "where": "l01-3d.js timingGearsPlace() drawing; PARTS crankGear3, idlerGear3, camGear3, pumpGear3, gearMark3, crankshaft3, camshaft3b; figures.json timing-gears-place caption",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O2",
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-13c, p. 3-29 (thrust plate bolts to the front of the engine block; the drive gear is bolted to the front of the camshaft); para 3-13d(1) (gear drive: a gear on the crankshaft meshes with the gear on the camshaft); para 3-13f, pp. 3-30 to 3-31 (marks aligned at assembly)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-14b(1) (injection pump camshaft driven by the engine through gears at one-half crankshaft speed)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (camshaft driven from the crankshaft through idler gears and timing gears; camshaft in the top of the block running down one side) and p. 6 (crankcase, the area around the crankshaft, at the bottom of the block)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 34 (pump driven off the camshaft at half crankshaft speed, in that engine by a toothed belt)"
+        }
+      ],
+      "note": "Generator 2026-11-20 (figure revision): checked in the text layers. 'On the front end of the crankshaft' for the crankshaft gear follows from the camshaft gear being at the front and meshing (through the idler) with the crankshaft gear, so they lie in one plane. The caption says engines differ in where the gears and the pump sit and how the pump is driven, and names Heywood's belt-driven example. Gear sizes are illustrative; the 2:1 tooth ratio and the idler are the same facts as C33. Static figure: no tooth-shift control (bank items Q04, Q19). | c4 (technical validator, delta since a4831cb): checked. TM para 3-13c (thrust plate bolts to the front of the block; drive gear bolted to the front of the camshaft), 3-13d(1) (gear on the crankshaft meshes with a gear on the camshaft; no idler mentioned there), 3-13f (crankshaft drive member half the size; marks aligned at assembly), 5-14b(1) (multiple-unit pump camshaft driven through gears at exactly one-half crankshaft speed); DOE ME-01 p. 11 (idler gears and timing gears) and p. 6 (crankcase at the bottom of the block); Heywood p. 34 (scan 0032 L: distributor pump driven off the camshaft at half crankshaft speed by a toothed belt). Geometry re-derived: centre distances 64.8 (crank-idler) and 93.6 (idler-cam, idler-pump) equal the sums of pitch radii (module 2.4); the mesh offsets put a gap of one gear opposite a tooth of the other at every mesh; cam and pump gears clear each other (centres 157.9 apart, outer radii 60 + 60). Claim text supported; stays verified. Drawing defect: in the isometric view the crankshaft (y 0, z -70, x 0-280) runs behind the idler gear, the pump gear and the pump body; only its front stub and its rear end show, and the rear end (screen about 450, 237) sits just beyond the pump box's back face, so it reads as the pump's shaft. See the c4 findings."
+    },
+    {
+      "id": "FIG-L01-C38",
+      "text": "In the where-the-gears-are figure the injection pump is drawn bolted to the side of the block and driven from the timing gear train; this placement is one example chosen for the drawing, not a general rule.",
+      "where": "l01-3d.js PARTS pump3 ('In this layout ...'); pump body and drive shaft in timingGearsPlace(); figures.json timing-gears-place caption ('one layout', 'Engines differ ...')",
+      "status": "reasoning",
+      "kind": "illustrative-assumption",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-14b(1) (pump camshaft driven by the engine through gears)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 34 (distributor pump driven by a toothed belt, shown on the right of Fig. 1-21)"
+        }
+      ],
+      "note": "Chain: the catalogued sources show the pump driven through gears (TM) and by a belt (Heywood), so its drive and position vary between engines; the figure picks one gear-driven position and labels it 'in this layout', and the caption says engines differ. No engine-specific position is claimed. | c4 (technical validator, delta since a4831cb): checked: TM 5-14b(1) (gear drive) and Heywood p. 34 (belt drive) show that the drive varies; the pump description says 'In this layout' and the caption says engines differ. The pump body (y 74-124) sits 3.9 units outside the block's right face (y 70). Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C39",
+      "text": "Labels on the drawings name parts only: the strokes figure names the intake valve, exhaust valve, injector and piston in its first panel; the cycle and practice figures name their main parts in text and number the small ones; the parts that turn with the crank carry their numbers on the part. No new fact.",
+      "where": "engine-figures.js strokes() first-panel labels; makeEngine() TEXT, CALLOUTS, ONPART and the key",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [],
+      "note": "Chain: each label repeats the name of the part it points to, as already defined in PARTS and verified in C11, C12, C15, C17, C18, C19, C24 and C28. Leaders were checked in a browser at every crank degree (cycle, 720 states), every reachable practice state and every camshaft degree of the valve-train figure: no leader crosses another leader, a text label or a number badge. | c4 (technical validator, delta since a4831cb): checked the labels against PARTS and the rendered page (headless Edge: cycle figure at 350 deg, strokes figure, valve-train at 0, 200 and 330 deg): each text label names the part its dot is on; strokes first panel: intake valve dot on the stem at x 56, exhaust at x 104, injector at its top end. The every-degree leader check was not repeated here. Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C40",
+      "text": "Valve-train photo labels: the dots mark a rocker arm, a valve spring, a pushrod and the cylinder head; the rocker arm is pushed up at one end by the pushrod and pushes its valve open with the other; the valve spring, coiled round the valve stem under the rocker arm's valve end, closes the valve once the lobe has passed; the pushrod carries the lifter's motion up from the camshaft in the block; the rocker arms are mounted on the cylinder head, which holds the valves.",
+      "where": "figures.json FIG-L01 valve-train-photo labels",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Distribuzione_ad_aste_e_bilancieri_motore_Simca_1300_anni_70.jpg (Commons page; title: valve train with pushrods and rocker arms)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entries 'Rocker Arm', 'Valve Spring', 'Cylinder Head'; para 3-14c, pp. 3-32 to 3-33 (adjusting screw where the push rod works the rocker arm)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11 (pushrods, rocker arms, valve springs)"
+        }
+      ],
+      "note": "Chain: identified by looking at the photo (whole image and zooms at 2.2x, 2.5x). Rocker arm: the curved arm whose front end carries an adjusting screw and locknut over a vertical rod and whose back end sits on top of a valve and its spring; the dot (674, 352) is on the arm's body. Pushrod: the thin vertical rod under that adjusting screw, running down out of sight into the block (dot 618, 505), which is where TM para 3-14c puts the adjustment on a pushrod engine. Valve spring: the upright coil stack under a spring retainer, directly under a rocker arm's valve end (dot 770, 360). Cylinder head: the grey casting the rocker arms stand on, inside the valve-cover gasket face (dot 455, 455). Descriptions repeat the glossary definitions (verified there). The photo's own title names pushrods and rocker arms. Not labelled because not certain from the photo: the rocker shaft itself (hidden by the rocker arms and springs), the valves. Bank items Q05 (head off) and Q06 (rocker free play): the photo shows the head on and the labels name parts only; nothing about free play or which TDC. | c5 technical validator (delta since 199db79, 2026-11-20): photo viewed at 1:1 and 2x with the four points marked, and on the built page (light and dark): the rocker-arm dot is on an arm whose low end carries an adjusting screw and locknut over a pushrod and whose high end sits over a valve spring and retainer; the valve-spring dot is on that upright coil stack; the pushrod dot is on the inclined rod under an adjusting screw; the cylinder-head dot is on the grey casting between the pushrods. Commons description: 'pushrod and rocker arm valvetrain (OHV) of a 1970s Simca 1300 engine'. Locator: the adjusting screw 'where the push rod actuates it' is TM para 3-14 d (Adjusting Clearance), p. 3-33, not 3-14 c; para 3-14 c (p. 3-32) is the rocker arms and their stud-and-ball or shaft pivots. DOE ME-01 pp. 10-11 checked (pushrods, rocker arms; springs close the valves). Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C41",
+      "text": "Valve-train photo caption: a 1970s car engine (Simca 1300, per the photo's title), not this engine, with the same pushrod layout as the drawing; the camshaft, lifters and lower pushrod ends are inside the block, out of sight; the big coil springs lying along the row are on the rocker shaft between the rocker arms and are not valve springs.",
+      "where": "figures.json FIG-L01 valve-train-photo caption",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Distribuzione_ad_aste_e_bilancieri_motore_Simca_1300_anni_70.jpg (Commons page title: 'pushrod and rocker valve train, Simca 1300 engine, 1970s')"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-14c, pp. 3-32 to 3-33 (rocker arms pivot on a stud and ball or a common shaft)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11 (camshaft in the block driving lifters and pushrods)"
+        }
+      ],
+      "note": "Chain: engine and decade from the photo's title only. Pushrod (cam-in-block) layout: pushrods are visible going down into the block, so camshaft and lifters are in the block (glossary 'pushrod'). Coil springs: they lie horizontally along the line of the rocker arms' pivots, one between each pair of neighbouring rocker arms, so they are on the shaft the rockers pivot on (TM para 3-14c names this arrangement); the valve springs stand upright under the rocker arms' valve ends. Their purpose is not stated (no course source). | c5 technical validator (delta since 199db79, 2026-11-20): Commons description read (OHV pushrod and rocker valve train, 1970s Simca 1300; category 'Rocker arms'). The horizontal coil springs lie along the line of the rocker pivots between neighbouring arms, as stated; TM para 3-14 c (p. 3-32) names the shared-shaft pivot. Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C42",
+      "text": "Timing-gears photo labels: the big middle gear is an idler gear between the crankshaft gear and the gears it drives; the splined shaft end at the bottom, in the middle, is the front end of the crankshaft, whose gear drives the gear train.",
+      "where": "figures.json FIG-L01 timing-gears-photo labels",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Valmet361jakopää.jpg (Commons page)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entries 'Idler Gear' and 'Timing Gears'; p. 2-7"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 11 (camshaft driven from the crankshaft through idler and timing gears)"
+        }
+      ],
+      "note": "Chain: crankshaft: the lowest shaft, on the engine's centre line at the bottom of the timing case where the oil pan joins, with a splined end and a bore; in an in-line engine the crankshaft is below the cylinders on the centre line, and the gear train starts from it (TM 'Timing Gears'). Idler: the middle gear's shaft is almost straight above the crankshaft, within the width of a cylinder bore of the centre line, where no camshaft or pump shaft can run back through the block past the cylinders; it meshes with the gear on the crankshaft below and with both gears above, so it passes the drive on (TM 'Idler Gear'). This is the least direct identification in the set: flag for review. Not labelled: the two upper gears (camshaft gear and injection pump gear cannot be told apart from the photo), timing marks (too small to see), the second small gear in front of the crankshaft gear. Bank Q04/Q19: no tooth counts or tooth offsets are given. | c5 technical validator (delta since 199db79, 2026-11-20): Photo viewed at 2x and 3x with both points marked. Crankshaft: the dot is in the bore of the splined shaft end at the bottom centre of the timing case, by the pan flange. Idler: the dot is on the web of the large middle gear; that gear meshes with a gear on the crankshaft below and with both upper gears, which do not mesh with each other; its hub is a stub-shaft end with a two-hole retaining plate, not a shaft running back; and its centre sits almost straight above the crankshaft, where the connecting rods swing, so no camshaft or pump shaft can run back from it on an in-line engine. The two upper gears are about the same size, as two gears at camshaft speed would be. The Commons description (read 2026-11-20) names the engine 'D-310 -61 Sisu-Valmet' and calls the photo the Bosch version, which fits one upper gear driving a Bosch injection pump; that the D-310 is an in-line engine is general knowledge, not checked against a course source. The idler call is well supported but still an inference from the photo. TM Definition of Terms 'Idler Gear' and DOE ME-01 pp. 10-11 ('idler gears and timing gears') checked. Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C43",
+      "text": "Timing-gears photo caption: the front of a tractor diesel (Valmet 361, per the photo's title) with its timing cover off, one layout of many and not this engine; the crankshaft drives the big middle gear, which drives the two gears at the top; which top gear turns the camshaft and which the injection pump cannot be told from the photo.",
+      "where": "figures.json FIG-L01 timing-gears-photo caption",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Valmet361jakopää.jpg (Commons page; title: Valmet 361 timing gear end)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Timing Gears'; p. 2-7"
+        }
+      ],
+      "note": "Chain: 'Valmet 361' and 'timing gear end' (jakopää) come from the file title; that the Valmet 361 is a tractor with a diesel engine is general knowledge, not checked against a course source (the point the caption needs is only that it is not this engine). Meshing read from the photo: the gear on the crankshaft meets the middle gear, and the middle gear meets both upper gears; the two upper gears do not meet each other. Any timing marks are too small to make out at the photo's resolution (766 x 1023). | c5 technical validator (delta since 199db79, 2026-11-20): Commons description and category read: 'D-310 -61 Sisu-Valmet motor timing gears (for Bosch ...)', category 'Valmet tractors'. These support 'tractor diesel' and a gear-driven injection pump better than the title alone; consider citing the description. Meshing as stated (checked at 2x). Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C44",
+      "text": "Photo credits for FIG-L01: 'Distribuzione ad aste e bilancieri motore Simca 1300 anni 70' by Lapalmauz, CC BY-SA 4.0; 'Valmet361jakopää' by Ks1030, CC BY-SA 3.0; both from Wikimedia Commons; labels added (and the Valmet photo cropped); the labelled versions are shared under the same licenses.",
+      "where": "figures.json FIG-L01 photo credit objects; photo-figures.js credit()",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L01-O5"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "files/commons-photos/_meta.json and the two Commons file pages"
+        }
+      ],
+      "note": "Credit lines (title, author, license, Commons page) copied from files/commons-photos/_meta.json, which was read from the Commons API when the files were downloaded; each file's SHA-1 matched Commons and its sha256 is pinned in the figure entry and in sources/catalog.json, so the builder shows a placeholder if a different file is used. Author names are the Commons 'artist' field with the HTML removed. CC BY-SA photos are cropped and labelled (a derivative), so the credit says the labelled version is under the same license. | c5 technical validator (delta since 199db79, 2026-11-20): Credits checked against _meta.json, the two Commons file pages (author and license read 2026-11-20: Simca by Lapalmauz, CC BY-SA 4.0; Valmet by Ks1030, CC BY-SA 3.0) and the built page's credit lines and links. Correct. Stays reasoning."
+    },
+    {
+      "id": "FIG-L01-C45",
+      "text": "Valve parts in the valve-train drawing: the valve head is the wide, round end, which closes the opening between the port and the cylinder; the valve stem is the long, thin rod part, which runs up through the cylinder head and is pushed on its top end by the rocker arm; the valve seat is the ring-shaped surface in the cylinder head that the valve head rests on when the valve is closed. The valve opens by moving straight down, so the valve head leaves the valve seat.",
+      "where": "l01-3d.js PARTS valveHead, valveStem, valveSeat; valveTrain3d() groups and labels with those names",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12a to c and Figs. 3-46 and 3-48, pp. 3-27 to 3-28 (valve shapes; the face of the valve head meets the seat)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3.1 and Fig. 6-12, p. 220, scan 0125 L (head diameter, stem diameter and seat of a poppet valve)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12d and e, pp. 3-27 to 3-28 (the stem fits closely in the valve guide; the spring's retainer locks onto the stem); para 3-14a and c, pp. 3-32 to 3-33 (rocker arm works the valve)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 15, scan 0022 R (the stem moves in a valve guide; the spring is attached to the stem)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12c, p. 3-27 (the seat matches the face of the valve head to form a seal; part of the cylinder head or a separate insert); Definition of Terms, entry 'Valve Seat'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 10 (the point where the valve seals against the head)"
+        }
+      ],
+      "note": "Generator 2026-12-13: same facts as L01-C57 and L01-C58. The seat is drawn cut through, as two small pieces at the mouth of the port; its size and flat-sided shape are illustrative. The cut goes through the valve's axis, so the near half of the ring is cut away. The intake valve's stem is now one color from end to end (it was gray above the cylinder head). The cam is drawn in two parts so each can be pointed at: the round body goes with the camshaft, the raised part is the lobe; its outline is unchanged."
+    },
+    {
+      "id": "FIG-L01-C46",
+      "text": "Names practice on the valve-train drawing, one line per name: the camshaft carries the cam lobes; a cam lobe is the raised part of a cam and pushes the lifter up; the lifter (tappet) passes the motion to the pushrod; the pushrod carries it up to the rocker arm; the rocker arm, a lever on a pivot, pushes the valve down, open; the rocker arms pivot on the rocker shaft; the valve stem is pushed on its top end; the valve spring, coiled round the valve stem, closes the valve once the lobe has passed; the valve head closes the opening between port and cylinder; the valve seat is what it rests on when closed.",
+      "where": "figures.json FIG-L01 valve-train practice (names, lines, positions)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 10-11 (camshaft, lobes, followers, pushrods, rocker arms; springs close the valves)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-9, pp. 2-4 to 2-7 (cam lobe, lifter, valve spring); para 3-14a and c, pp. 3-32 to 3-33 (push rods, rocker arms, shaft); para 3-12c to e, pp. 3-27 to 3-28 (seat, stem, spring)"
+        }
+      ],
+      "note": "Generator 2026-12-13: the lines repeat what FIG-L01-C34, C36 and C45 already say. Base circle is left out: its glossary entry has no source. Valve lash is left out: it is a gap, not a part. Names follow the push, from the camshaft to the valve."
+    },
+    {
+      "id": "FIG-L01-C47",
+      "text": "Names practice on the valve-train photo: the pushrod carries the lifter's motion up from the camshaft in the block to the rocker arm, and only its top shows; the pushrod pushes up one end of the rocker arm and the other end pushes its valve open; the valve spring is coiled round the valve stem under the end of the rocker arm, and the big coils lying along the row are other springs, between the rocker arms; the rocker arms are mounted on the cylinder head, which holds the valves.",
+      "where": "figures.json FIG-L01 valve-train-photo practice (names, lines, positions)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Distribuzione_ad_aste_e_bilancieri_motore_Simca_1300_anni_70.jpg (the photo itself)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-12e, p. 3-28 (valve spring and retainer on the stem); para 3-14c, pp. 3-32 to 3-33 (rocker arms)"
+        }
+      ],
+      "note": "Generator 2026-12-13: repeats FIG-L01-C40 and C41 (labels and caption of the same photo), checked again by eye against the tracked photo. The four label points are unchanged."
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, round 1 (claude-opus-5-5, fresh context)",
+      "change": "Created. Heywood pp. 27, 43, 44 and 206 confirmed on page images (scans 0028R, 0036R, 0037L, 0118L); DOE-HDBK-1018 ME-01 and TM 9-8000 checked in the text layer. Geometry, valve lift, cam outline, clearance, readouts and bench feedback re-derived numerically from the code."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, round 2 (claude-opus-5-5, fresh context)",
+      "change": "Updated for the round-2 revision: C14 and C24 resolved to verified (text changed; Heywood pp. 27 and 206 re-checked on page images; TM 9-8000 paras 2-18 and 3-9 in the text layer); C17 text updated (stroke clause removed); C18 drawing re-derived and now consistent; C21 and C22 rewritten for the rebuilt bench (C21 left unverified: false at 3 of 18 reachable states); notes on C04, C08-C10, C19, C23 updated; C26 (same timing, reasoning) and C27 (bench states, reasoning) added."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator)",
+      "change": "C08, C21, C22 rewritten for the round-3 revision (claims-first); C21 unverified -> reasoning with chain. Reviewers to re-check."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, round 3, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Re-checked the round-3 revision. Heywood pp. 27, 43, 44 and 206 confirmed on page images (scans 0028R, 0036R, 0037L, 0118L); TM 9-8000 paras 2-6, 2-8 (p. 2-4) and 3-9 d(1) (p. 3-19), DOE-HDBK-1018 ME-01 p. 22 in the text layer. C08 re-derived (on-axis contact within 0.11 units); C18 note updated for the corrected code comment; C21 now true at the only state where it can be shown (answer buttons enabled only at the 20-deg stop), citations added (Heywood p. 27, TM para 2-6), reasoning -> verified; C22 re-derived, TM para 2-8 added, stays reasoning; C27 text extended to the new 'Open, opening' / 'Open, closing' readouts and the answer gating (the manifest mapped those lines to C27, which did not state them), re-derived at all 18 reachable states."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator)",
+      "change": "Cycle 2: numbered callouts and a parts key for every drawn component. New claims C28 (camshaft), C29 (fuel spray), C30 (timing-mark path, reasoning). Reviewers to check."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 2 round 1, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C28-C30. C28: DOE ME-01 pp. 10, 11, 22 and TM para 2-9 p. 2-7 in the text layer; p. 11 citation added; framing over-general (finding). C29: Heywood p. 27 text layer; note on the bench's hidden spray element. C30: re-derived from the code, stays reasoning."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator)",
+      "change": "Cycle 2 round 2: C28 rewritten (one or separate camshafts, DOE p. 11); C02 and C18 reworded to define the crank throw / crank radius; C29 'where' updated for the hidden-spray fix. Reviewers to check."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 2 round 2, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C02 (Heywood pp. 43-44 page images; citation corrected to name p. 44 Fig. 2-1), C18 (Heywood sec. 1.4 p. 12 text layer; 'sec. 1.x' corrected), C28 (DOE ME-01 pp. 10, 11, 22; TM para 2-9), C29 'where' against the code. All stay verified."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator), language pass",
+      "change": "Wording only: glossary terms in 5 claim fields (TDC on the compression / exhaust stroke, timing pointer). Meaning unchanged."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator)",
+      "change": "New figures: strokes (C31), valve-train (C32), timing-gears (C33). Reviewers to check."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 3 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked new claims C31 (TM glossary and paras 2-4 to 2-8; DOE p. 23), C32 (DOE pp. 11, 22-23; TM glossary) and C33 (TM pp. 2-7, 3-30 to 3-31, glossary; DOE p. 11; Heywood p. 34 page image) and re-derived the new figures' cam, lash and gear logic. Added a TM para 2-4 / 2-5 to 2-8 citation to C31. Notes on C05, C19 (new flywheel/pulley wording not covered by its citation), C21, C22, C27, C31, C32, C33. No status changed."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "authoring context (generator)",
+      "change": "Cycle 3 round 2: C19 wording (mark on a part that turns with the crankshaft), C33 idler direction (TM Definition of Terms 'Idler Gear'), C32 note on the state text."
+    },
+    {
+      "date": "2026-11-13",
+      "by": "independent validator, cycle 3 round 2 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Updated 'where' of C01 (caption reworded); merged C33's duplicate TM Definition of Terms citation and added para 3-13f; c3r2 notes on C01, C05, C19, C31, C32, C33. No status changed."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "authoring context (generator)",
+      "change": "Terminology revision: C15 'small end' -> 'upper end' (Heywood p. 13 cited, DOE locator reworded); C17 and C18 'crank web' -> side piece(s) of the crank throw (Heywood p. 12 cited on C17); web label renamed 'Crank throw and counterweight'. Meaning unchanged; reviewers to check."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "independent validator, cycle 3 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C15, C17, C18 against Heywood pp. 12-13 (scan 0021 L/R text layer) and DOE ME-01 p. 8; notes added. No status changed."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "authoring context (generator)",
+      "change": "Figure revision: valve-train redrawn as an isometric cutaway (C32 'where' and note updated; new C34, C35, C36); new where-the-gears-are figure (C37, C38); text labels and on-part number badges on the strokes, cycle and practice figures (C39). Reviewers to check."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "independent validator, c4 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked C32 and C34-C39 against DOE ME-01 pp. 6, 9-11, TM paras 2-9, 2-18 b(1), 3-13 c, d, f, 3-14 a, c, 5-14 b(1) and Heywood p. 34; re-derived the valve-train lash geometry and the gear-train geometry. Notes added. No status changed; two drawing defects recorded in the c4 findings (crankshaft hidden behind the pump in the where-the-gears-are figure; exhaust valve outside the drawn bore)."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "generator (photo figures build, 2026-11-20); not yet reviewed",
+      "change": "Photo figures added: claims FIG-L01-C40, FIG-L01-C41, FIG-L01-C42, FIG-L01-C43, FIG-L01-C44 (labels, captions, credits)."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "independent validator, c5 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked the photo-figure claims against the photos (label points marked and zoomed), the built page in light and dark, the Commons file pages, _meta.json, and TM 9-8000, DOE ME-01 and Heywood where cited. Notes added. No status changed."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "generator (authoring context, not independent)",
+      "change": "Names practice added to valve-train and valve-train-photo; valve head, valve stem and valve seat drawn as parts and labelled: new claims FIG-L01-C45, C46, C47. Not yet independently checked."
+    }
+  ]
+}

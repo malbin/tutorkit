@@ -1,0 +1,2074 @@
+{
+  "schema": 1,
+  "artifact": "L06",
+  "kind": "lesson",
+  "cycles": [
+    {
+      "started": "2026-12-13T20:33:51+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-13T20:33:51+00:00",
+          "content_hash": "47d20c92b41082d6de962a3c13172037a436c7629121860dac46002f85b43e4d",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 1, technical focus. Gate A examined in depth: every verified citation opened (TM 9-8000 text paras 2-19 b, 3-9 c-d, Definition of Terms; Heywood page images scan 0025 L = p. 20 and scan 0382 L = p. 732 eq. 13.17; DOE ME-01 pp. 8-9 text; College Physics 2e printed pp. 106-107, 116, 154, 160, 237-238, 363, 703-704 via the PDF text layer, not page images). Own scripts: eq. 13.17 checked against a numeric second derivative of the slider-crank position (agreement 1e-7); two-wave error max 0.82% at R = 4, 1.24% at 3.5, 1.65% at 3.2, at 90/270 degrees, zero at TDC/BDC; primary and secondary force and moment sums for I4 (forces 0 and 4, moments 0 and 0), I6 (all 0, both rotation senses), I3 (forces 0, moment amplitude sqrt 3 for both orders); worked example, partly guided table and Q32-Q34 numbers recomputed before reading criteria, all agree within stated rounding. Study-order lesson numbers in the bank (Lesson 3 = L03, Lesson 5 = L05) checked against curriculum.json. validate's answer-leakage warnings on Q31 ('go round with the crankshaft') and Q32 ('the twice per turn part') are false alarms: shared category labels, not answers. Gates B-D given a light pass. I did not write or refresh the claims ledger: the caller said to edit nothing in the repository."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 1, teaching focus. Gates B, C and D examined in depth; Gate A only as noticed (the technical reviewer covers it). Read CLAUDE.md, METHOD.md, state/learner.md, L06.md, the bank, L03.md and L05.md (prerequisite checks), the built page site/engine-mechanics/L06.html (rendered in headless Edge at 375 px in an iframe and at 1280 px, light and dark; every figure driven through its buttons and sliders by script, readouts recorded). Solved Q32-Q34 independently: Q32 7.57/2.16 kN, totals 9.73 and 5.40 kN, R 4.2 gives 1.80 kN, 9.37 and 5.76 kN; Q33 rw2 1599 m/s2, leftover 240 N, twice-per-turn 2.47 kN, x4 at 3600 rpm; Q34 single 3.29/0.73 kN at 8.3 Hz, four 3.95 kN at 133 Hz. All agree with the criteria. Seven reading stops on the built page: (1) Orientation + Objectives + Prerequisites, about 810 words; (2) Core definitions, about 480; (3) Core mechanism, about 680 with the symbols; (4) adding the arrows, about 410; (5) worked examples, about 380; (6) twisting and the damper, about 490; (7) counterexamples + shop connection, about 290; then the tie-together box. Chunk lengths are reasonable; chunk 3 is the densest. Every figure reference in the text uses the figure's exact title. Not checked: Heywood page images, the claims ledger citations, the glossary delta, a real screen reader (judged from aria labels, live regions and the parts lists), and touch input on a real phone."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "tm-9-8000: para 2-19 b(2) p. 2-26; para 3-9 c(1),(3) p. 3-18; para 3-9 d(1)-(3) pp. 3-18 to 3-20; Definition of Terms 'Counterbalance', 'Torsional Vibration', 'Vibration Damper'; Fig. 3-36 (PDF p. 97) and Fig. 3-37 (PDF p. 98) images",
+            "heywood-1e: sec. 1.6 p. 20 (page image scan 0025 L); sec. 13.6 eqs. 13.15-13.17 p. 732 (page image scan 0382 L)",
+            "doe-hdbk-1018-v1: ME-01 pp. 8-9 (counterweights; flywheel)",
+            "openstax-college-physics-2e: printed pp. 106-107, 116, 154, 160, 237-238, 363, 703-704 (PDF text layer)",
+            "lessons L03 (guided practice 3, 10 kN at 2200 rpm), curriculum.json (study order)",
+            "tm-9-8000: TM_9-8000_CHG-1.txt para 3-9 d(1)-(3), pp. 3-18 to 3-20 (counterweights, 'rotate elliptically', torsional vibration, damper types); Fig. 3-37 as rendered on the built page",
+            "course lessons (prerequisite check): L03.md (Core mechanism 3, guided practice 3, On your own 5), L05.md (power-stroke spacing, why smaller pistons allow higher speed, the load line 120)",
+            "built page: rev-l06/site/engine-mechanics/L06.html rendered at 375 px and 1280 px, light and dark"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Every cited page supports its claim, the two-wave form, its error bound, the arrow sums and rocking results for the in-line four, six and three, and every number in the worked example and in Q32-Q34 are correct. No specification, clearance or inspection procedure is invented; the lesson defers damper checks to the manual. Remaining issues are minor: the damper section presents TM's two link types as the whole range, the gas force is said to cancel inside the engine without mentioning its turning reaction on the block, a displayed 4 x 1.6 = 6.6, and an unsourced load-versus-speed test in the Q36 rubric. | A well-sequenced D2 lesson: each section opens with a plain picture, the prerequisites (arrows, turning-hand waves, L03's TDC/BDC values) are taught before use, the worked example shows the expert's choices and a plausibility check, and every mechanism section has a figure named by its exact title. The bank tests different operations per class and its integration and transfer items (Q33, Q34, Q36) cannot be answered by quoting the page. Weaker spots: Q32 largely re-runs the worked example and Q35 can be answered by recalling page sentences; the rocking part of O2 is never required by any criterion; and a few wording and pointer problems (an invented 'turn out of round', the manual drawing's 'flywheel' left unexplained, a repeated 'cos 0° = 1', no pointer from Core mechanism 1 to the figure that shows the pulls).",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:172-176 (also 63)",
+              "description": "'Every damper has two pieces ... They differ in how the two are linked', followed by only the friction and rubber types, presents TM 9-8000's 1985 automotive list as the complete set. Other designs exist, notably fluid-filled (viscous) dampers that are common on heavy diesels like the learner's, and the catalogued sources are silent on them. CLAUDE.md requires the lesson to say so where sources are silent.",
+              "evidence": "TM para 3-9 d(3) p. 3-20 says 'a few variations' and describes two links; no catalogued source mentions other types (grep of all source texts).",
+              "correction": "Say that TM describes two kinds of link (friction clutch, rubber), that other designs exist which our sources do not describe, and that the engine's manual says which kind this engine has and how it is checked. Do not describe the other types without a source.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F001",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:87 and 129; claims L06-C13",
+              "description": "The page says the gas pressure 'cancels inside' the engine, and the worked example repeats this. That holds for the force along the cylinder, but each power stroke's turning effect on the crankshaft is matched by an equal and opposite turning effect on the block, which rocks the engine on its mountings about the crankshaft's axis. That is how uneven power strokes (Counterexamples, Q34's 'power strokes' meaning, Q36's misfire candidate) reach the mountings. As written, a learner can conclude that combustion cannot shake the engine at all.",
+              "evidence": "Newton's third law, College Physics 2e p. 160; DOE ME-01 p. 9 (the flywheel reduces vibration by smoothing out the power strokes). The ledger note for C13 admits that the lesson makes no claim about the reaction on the mountings.",
+              "correction": "Limit the sentence to the force along the cylinder, and add one sentence (reasoning, Newton's third law): the turning push on the crankshaft is matched by an opposite turning push on the block, so uneven power strokes rock the engine about the crankshaft on its mountings. Add it to C13.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F002",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:146 and 152",
+              "description": "The table shows '4 x 1.6 = +6.6 kN', and the tutor note '4 x -1.6 = -6.6 kN'. As written, 4 x 1.6 = 6.4. The 6.6 comes from the unrounded 1 644 N (4 x 1 644 = 6 576 N), but a novice checking the arithmetic will find it wrong.",
+              "evidence": "4 x 1.6 = 6.4; 4 x 1.644 = 6.58 (own script; ledger L06-C17 note concedes the rounding).",
+              "correction": "Write '4 x 1 644 N = 6 576 N, about +6.6 kN' (and the same for the tutor note), or '4 x 1.6 = 6.4, about 6.6 with the unrounded 1 644 N'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F003",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 answer_criteria 1 and 3",
+              "description": "The rubric presents a diagnostic test (hold speed and change load: a change with load points to the damper, no change points to the inertia forces) as the way to tell the candidates apart. No source gives it, and no claim records it. Physically, torsional vibration is usually strongly speed-dependent (it peaks at particular speeds), which neither the lesson nor its sources teach. A misfire also changes with load, so the test does not separate the damper from the 'other candidate' the rubric asks for. A learner who answers 'the damper fault shows at particular speeds' could be wrongly marked down.",
+              "evidence": "No catalogued source discusses symptoms of a failed damper (L06-C31 note: 'No source describes further consequences'). Lesson L06-C29 note: resonance is not taught.",
+              "correction": "Mark the load test as reasoning in the ledger and in the criterion. Accept any observation that separates inertia forces (once per turn, grows with the square of speed, independent of load) from power-stroke effects. Drop 'not only on speed' as a defining sign of the damper, or add 'or at particular speeds' as also creditable. Note that a weak cylinder also changes with load.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F004",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:174 (and rubber-isolator wording)",
+              "description": "TM's account of the rubber type (stores energy as it speeds up, gives it back as it unwinds) is reproduced faithfully. Taken literally, though, a perfect spring that returns all its energy absorbs nothing. Real rubber dampers also lose some energy as heat in the rubber, and work by the outer ring's motion opposing the twist. The simplification is not labelled.",
+              "evidence": "TM para 3-9 d(3) p. 3-20; the sources go no further.",
+              "correction": "Optionally add 'as TM describes it; our sources do not explain the rubber type further'. Do not add physics without a source.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F005",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:178",
+              "description": "'A damper is round and centered ... it is not a counterweight' is absolute. Some engines carry a deliberate balance weight on the damper or flywheel. The sources are silent, and this hardly matters for an in-line six, but the misconception list (line 201) and the Q31(b) criterion treat any balancing role as wrong.",
+              "evidence": "No catalogued source covers external balance weights.",
+              "correction": "Hedge: 'A damper is normally round and centered...; whether anything on your engine's damper or flywheel is a balance weight comes from its manual.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F006",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:104",
+              "description": "'No part turns twice as fast' is true of the engines drawn, but some in-line fours carry balance shafts that turn at twice crankshaft speed precisely to cancel the twice-per-turn force. The sources do not describe them: Heywood sec. 13.6.4 (scan 0383 L, about p. 734) only names balance shaft bearings.",
+              "evidence": "Heywood sec. 13.6.4 (OCR scan 0383 L): balance shaft bearings named, nothing more.",
+              "correction": "Say 'no part of these engines turns twice as fast' (or 'of the crankshaft').",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F007",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q34 answer_criteria 6; claims/L06.json",
+              "description": "The criterion says that limiting cylinder size is the designers' reason ('the reason designers limit cylinder size'). Heywood p. 20 supports it (an upper limit on cylinder size is set by the reciprocating masses' inertia forces), but no ledger claim records it, and the lesson does not teach it, so it should stay creditable but not required.",
+              "evidence": "Heywood p. 20 (page image): 'An upper limit on cylinder size is dictated by dynamic considerations'.",
+              "correction": "Add a claim citing Heywood p. 20 and keep this part of the verdict optional in the rubric.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F008",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 answer_criteria 2",
+              "description": "A mismatched piston in an in-line six leaves a twice-per-turn residual (mass difference x r x omega^2 / R), and its rocking, as well as the once-per-turn residual. The criterion names only the once-per-turn part. It is still correct as far as it goes, since the once-per-turn part is R times larger.",
+              "evidence": "Own sums: the residual of one cylinder with extra mass dm is dm r w^2 (cos theta + cos 2theta / R) at its throw.",
+              "correction": "Optionally add 'and a smaller twice-per-turn part' so that a learner who says so is credited.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F009",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:49",
+              "description": "'TM 9-8000 says the offset throws make the crankshaft tend to turn out of round' is the lesson's own paraphrase (the ledger note says so) of TM's 'rotate elliptically', yet it is attributed to TM. 'Out of round' is a standard shop term for a journal worn oval, and the lesson and bank use it in that sense as a wrong cause: line 200 and Q32(a)'s criterion ('A bent or out-of-round crankshaft is not credited'). A novice who takes line 49 at its word could give the page's own phrase and be marked down.",
+              "evidence": "TM_9-8000_CHG-1.txt (para 3-9 d(1)): 'tend to make the crankshaft rotate elliptically'; claims/L06.json C02 note; L06.md:200; assessments/L06.json Q32 criterion (a).",
+              "correction": "Say it plainly and keep 'out of round' for wear: e.g. 'TM 9-8000 says the weight of the offset throws makes the crankshaft tend to whirl off its center as it turns (it says rotate elliptically), and the piston and rod make that worse.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F010",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 (b)-(d); lessons/L06.md:125-139",
+              "description": "Q32 is the only D2 mechanism item for O1, but parts (b) and (c) are the worked example's eight steps with new numbers (turns per second, angular speed, crank radius, r·ω², once-per-turn peak, ÷ R, add at TDC, subtract at BDC). Part (a) is answered by restating L06.md:26 or :59. Part (d)'s direction is stated in the 'One curve, two waves' caption ('A longer rod ... makes the twice-per-turn wave smaller'), and its setup (a rod 20% longer, block made taller) is L03's On your own 5. Not a copy of a worked case, so not blocking, but it gives little evidence of independent causal reasoning beyond the unit-level computation.",
+              "evidence": "L06.md:130-137 against Q32 criteria (b)-(c); L03.md:251-253; figures.json FIG-L06 two-waves caption.",
+              "correction": "Replace (b)-(c) with an operation the page does not work, for example: give the TDC and BDC totals (9.7 and 5.4 kN) and ask for the rod ratio and the once-per-turn peak, with the reasoning. Keep (d), or ask which total changes more and why. Do not use 90°/270° (that is the tutor's go-deeper question at L06.md:99).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F011",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q35 (a), (b); lessons/L06.md:165-170",
+              "description": "Q35(a) ('which cylinders do most of it') and (b) ('why is the damper at the front') can be answered by recalling page sentences: 'It comes from the cylinders furthest from the output end...' and 'That is where the twisting motion is largest: the heavy flywheel and the load hold the other end'. Only (c), hardened rubber, needs an application. As the only mechanism item for O3, it mostly tests recall of an explanation.",
+              "evidence": "L06.md:167 and :170 against Q35 criteria (a) and (b); the 'A crankshaft twisting' figure also compares a front push with a rear push.",
+              "correction": "Change the configuration so the rule has to be applied, not recited: e.g. a stationary engine whose flywheel and load are at the timing-gear end. Where should the damper go, which cylinders twist the shaft most, and why?",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F012",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q33 criterion 5, Q34 criterion 1, Q36 criterion 2; curriculum L06-O2",
+              "description": "O2 asks the learner to separate shaking forces, end-to-end rocking, the spacing of power strokes and crankshaft twist, and to predict cancellation in an in-line four and an in-line six. No item requires rocking as an essential step: Q33 credits it only as 'Not essential', Q34 asks for shaking and power strokes only, and Q36 mentions it in parentheses. The in-line six prediction appears only inside Q36, which is not tagged O2. The page teaches rocking carefully (plank picture, mirror-image argument, V-6, in-line three practice), so the bank under-samples part of the objective.",
+              "evidence": "Q33 answer_criteria[4] 'Not essential, credit if given'; Q34 answer_criteria[0]; L06.md:61, 111, 116, 118, 157.",
+              "correction": "Make Q33's rocking criterion essential (cylinder 3's extra mass is off the middle, so the mirror image is broken and a once-per-turn rocking is left), or add a required rocking element to Q34 or Q36 and tag Q36 to O2 if its in-line six cancellation is meant to count.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F013",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:70-79 (Core mechanism 1)",
+              "description": "Core mechanism 1 explains the counterweight's pull and its limit (a heavier counterweight trades an up-and-down force for a sideways one) without pointing to any figure. The figure that draws exactly this, 'Parts that go round and parts that go up and down' with its 'Show the pulls' and 'Heavier counterweight' controls (leftover pull 0.50: up-and-down 0.50 at 0°, sideways 0.50 at 90°), sits in Core definitions, a chunk earlier, where the pulls have not been explained yet.",
+              "evidence": "Built page: the figure is placed after L06.md:55; Core mechanism 1 has no 'The figure ...' sentence; figure readouts recorded at 0°, 90° and 180° with both boxes ticked.",
+              "correction": "Add to Core mechanism 1: 'In the figure \"Parts that go round and parts that go up and down\", tick \"Show the pulls\", then \"Heavier counterweight\", and turn the crankshaft from 0° to 90°.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F014",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:176 and :180; figures.json FIG-L06 dampers-tm caption",
+              "description": "TM 9-8000's damper drawing, which the page sends the learner to, calls the outer piece of the riveted-rubber type a 'small flywheel' that 'can move independently of flange'. The lesson has just defined the flywheel as the heavy wheel at the output end and put the damper 'away from the flywheel'. Neither the text nor the caption says the manual uses the word for the damper's outer piece. Q31(b) and Q35(b) rest on 'away from the flywheel'.",
+              "evidence": "Built page at 1280 px, 'Vibration dampers, as the manual draws them': the printed labels 'SMALL FLYWHEEL HELD TO STEEL FLANGE BY WASHER AND RIVETS' and 'FLYWHEEL CAN MOVE INDEPENDENTLY OF FLANGE'.",
+              "correction": "Add one sentence to L06.md:176 or the caption: 'In the riveted-rubber type the manual calls the outer piece a small flywheel; it is the damper's weight, not the engine's flywheel at the other end.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F015",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:97",
+              "description": "The check against Lesson 3 reads 'cos 0° = 1 and cos 0° = 1' and 'cos 180° = −1 and cos 360° = 1' without saying that the second of each pair is cos 2θ. A math-uneasy reader sees a sentence that repeats itself and a 360° that comes from nowhere, in the one place where the formula is tied back to numbers they know.",
+              "evidence": "Built page at 375 px, Core mechanism, 'In symbols (optional)', last bullet.",
+              "correction": "Write 'cos θ = cos 0° = 1 and cos 2θ = cos 0° = 1' and 'cos θ = cos 180° = −1 and cos 2θ = cos 360° = 1'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F016",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q31, Q32 (validate answer-leakage warnings)",
+              "description": "Judged as false alarms. Q31's shared phrase 'go round with the crankshaft' is the name of a category the prompt has to give to ask for the sorting. Q32's 'the twice per turn part' is a premise the prompt states so that it can ask where the part comes from. Neither gives an answer away; Q32's weakness is rehearsal (separate finding), not leakage.",
+              "evidence": "study.py validate output: WARN Q31 ('go round with the crankshaft'), WARN Q32 ('the twice per turn part').",
+              "correction": "None needed for the warnings.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F017",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 criterion 1",
+              "description": "The damper criterion builds in 'it should depend on how hard the engine is working (load)'. The page never says that a power stroke's push grows with load (L05:120 only notes that the load changes). Criterion 3 also accepts the once-per-turn rhythm as the discriminator, so the item stays fair if the load clause is not treated as essential.",
+              "evidence": "Q36 answer_criteria[0] and [2]; L06.md:164-168; L05.md:120.",
+              "correction": "Mark the load clause as one acceptable discriminator, not an essential step, or say on the page that a power stroke pushes harder when the engine works harder.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F018",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 criteria 1 and 3",
+              "description": "For the technical reviewer: the proposed test (a change with load points to the damper; growth with speed but not with load points to the piston) presents twisting vibration as load-driven. Twisting vibration from a failed damper is usually strongest near particular speeds. The course deliberately does not teach that, and the criteria hedge with 'not only on speed', but the test may mislead in the shop. Unverified against the course sources.",
+              "evidence": "Q36 criterion 1 'should depend on how hard the engine is working (load), not only on speed'; the figure tests forbid 'resonance' (tools/test_fig_l06.py FORBIDDEN).",
+              "correction": "Check against the sources. If they do not support load as the discriminator, use only the once-per-turn rhythm, and leave the rest to the manual or the mechanic.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F019",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32, Q33, Q34",
+              "description": "All three D2 balance items run through the same chain: rpm to turns per second, to angular speed, to r·ω², times mass, divided by R. One arithmetic habit (for example leaving the stroke as the radius) would sink three items at once for a learner uneasy with math. The criteria list the numbers separately from the reasoning, so the tutor can still credit the causal steps.",
+              "evidence": "Q32 criterion (b), Q33 criterion 2, Q34 criteria 2-3.",
+              "correction": "Tutor guidance: score the reasoning criteria separately from arithmetic slips, and note a repeated arithmetic error as such rather than as a mechanism gap.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F020",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:191 (Shop connection)",
+              "description": "'If it has, it is on the end of the crankshaft away from the flywheel' states a general TM rule as fact about the learner's engine, which the repository does not identify (state/learner.md: model not confirmed).",
+              "evidence": "state/learner.md 'Shop context'; L06.md:170 (TM: at the end opposite the output).",
+              "correction": "Hedge it: 'TM 9-8000 puts it at the end away from the flywheel; the manual shows where it is on this engine.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F021",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:4 (Duration)",
+              "description": "'About 50 minutes for a confident learner' looks optimistic for about 3 900 learner words, seven chat stops, one worked calculation, a fill-in table and an independent exercise. L05, with a comparable load, says 60. The novice advice (two sessions) is sound.",
+              "evidence": "Word counts of the learner markdown embedded in the built page; L05.md:4.",
+              "correction": "Say about 60 to 70 minutes for a confident learner, or leave the two-session advice to carry the estimate.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F022",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:155 (On your own, step 1)",
+              "description": "The independent step 'show with arrows that both totals are zero with cylinder 1 at 0° and at 30°' can be read straight off the 'Adding the arrows' figure: choose In-line six, set 30° and show the sums. As a self-check that is useful, but used first it turns the independent step into a readout.",
+              "evidence": "Figure readout with the sums shown: 'In-line six ... once per turn 0.00; twice per turn 0.00'.",
+              "correction": "Tutor note: ask for the learner's own arrow sketch before they uncover the sums.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F023",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-13T21:09:29+00:00",
+          "content_hash": "fad395bb731a97156268071a92b99343d57c47758bf53a9a068fe06d56b7dfab",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 2, technical focus. Examined in depth: Gate A (every changed lesson line, claims C02, C12, C13, C17, C25-C30, C41-C44 against their sources) and the technical correctness of the changed bank items Q32-Q36 (Q32 and Q33 solved by my own script before reading the criteria: Q32 P = 7.6 kN, S = 2.0 kN, R = 3.8, 3 040 rpm, 2 149 rpm with the stroke as radius; Q33 r w^2 = 1 599 m/s2, leftover 240 N, twice-per-turn total 2 473 N (2 398 matched), extra 75 N, x4 at 3 600 rpm; moments about the middle checked). Gates B-D light pass. Page images opened: Heywood p. 20 (scan 0025, for C43) and p. 732 (scan 0382, eq. 13.17); TM Fig. 3-37 (repository crop fig-l06-dampers-tm.png, labels 'small flywheel', 'hub', 'rubber isolator'); TM para 3-9 d(1) and d(3) text; DOE ME-01 p. 9 text; College Physics 2e sec. 4.4 located in the text (p. 160 page image not re-rendered: no PDF renderer available). Lesson read at commit 5877551; nothing in the repository edited."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 2, teaching focus. Gates B, C and D examined in depth on the changes since 6f96f60 (git diff 6f96f60 5877551) and on every round 1 finding; Gate A light pass only (what I noticed; the technical reviewer covers it). Solved Q32, Q33, Q35 and Q36 as the learner before reading their criteria (Q32: P = 7.6 kN, S = 2.0 kN, R = 3.8, about 3 040 rpm; Q33: 240 N and 2.5 kN at 1800 rpm, x4 at 3600 rpm, once-per-turn rocking; Q35: cylinders 6 and 5, damper at the cylinder-6 end). Built page R/site/engine-mechanics/L06.html checked in headless Edge at 375 px (iframe) and 1280 px, light and dark: seven chat stops plus the tie-together box, in the planned places; learner-text words per chunk from the markdown: prerequisites chunk about 770, Core definitions 505, Core mechanism 814 (was 712), arrows 426, worked examples 441, twisting 591, counterexamples and shop 307. Stated 70 minutes judged realistic for a confident learner. Source pages were not re-read; claims checked only against the ledger text.",
+                "scope": "full"
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "tm-9-8000: para 3-9 d(1) pp. 3-18 to 3-19, para 3-9 d(3) pp. 3-19 to 3-20 (text), Fig. 3-37 p. 3-23 (page image via the repository crop)",
+            "heywood-1e: sec. 1.6 p. 20 (page image scan 0025), sec. 13.6 eq. 13.17 p. 732 (page image scan 0382)",
+            "doe-hdbk-1018-v1: ME-01 p. 9 (flywheel; text)",
+            "openstax-college-physics-2e: sec. 4.4 Newton's third law (text location only)",
+            "courses/engine-mechanics/lessons/L06.md (current, and diff against 6f96f60)",
+            "courses/engine-mechanics/assessments/L06.json (current, and diff)",
+            "courses/engine-mechanics/claims/L06.json: L06-C13, C27, C30, C41-C44 (ledger text only)",
+            "courses/engine-mechanics/lessons/L03.md: lines 31 and 261-264 (square root and working backwards already taught)",
+            "courses/engine-mechanics/validation/L06.changes.json",
+            "state/learner.md (profile only)",
+            "R/site/engine-mechanics/L06.html rendered in headless Edge, 375 px and 1280 px, light and dark"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All 23 round 1 findings are resolved: the damper's two links are attributed to TM with the manual deferred to, the gas-force sentence is limited to the force along the cylinder, the arithmetic is shown from 1 644 N, Q32, Q33 and Q35 now require operations the page does not work, and Q36 no longer rests on an unsourced load test. My own computations agree with every number in Q32 v2, Q33 v2 and claims C41-C43, and C43 is supported on the Heywood p. 20 page image. One new minor defect: the new turning-reaction sentence calls the push on the mountings 'small' although the same sentence makes it equal to the push that turns the crankshaft. One note on Q36's discriminator. Nothing blocks publication. | All 23 round 1 findings are resolved in the current files. The reworked Q32, Q33, Q35 and Q36 are fair for this learner, need application rather than quotation, and keep the four classes on different operations; Q33 now requires the end-to-end rocking. One new minor gap: with the old Q32(a) gone, no bank item now asks where the twice-per-turn part comes from (the rod's tilt), which L06-O1 names explicitly. Remaining points are notes.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:172-176 (also 63)",
+              "description": "'Every damper has two pieces ... They differ in how the two are linked', followed by only the friction and rubber types, presents TM 9-8000's 1985 automotive list as the complete set. Other designs exist, notably fluid-filled (viscous) dampers that are common on heavy diesels like the learner's, and the catalogued sources are silent on them. CLAUDE.md requires the lesson to say so where sources are silent.",
+              "evidence": "TM para 3-9 d(3) p. 3-20 says 'a few variations' and describes two links; no catalogued source mentions other types (grep of all source texts).",
+              "correction": "Say that TM describes two kinds of link (friction clutch, rubber), that other designs exist which our sources do not describe, and that the engine's manual says which kind this engine has and how it is checked. Do not describe the other types without a source.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F001",
+              "round_found": 1,
+              "resolution": "L06.md:174 now: TM says there are a few variations, all two-piece, and describes two links; other kinds not covered; the manual says which kind. Matches TM para 3-9 d(3) text ('a few variations', 'two-piece design'). C26 updated. | L06.md:174 now attributes the two-piece design and the two links to TM 9-8000, says other kinds of damper are not covered by the sources, and defers to the engine's manual; glossary 'Vibration damper' says the same.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:174 now: TM says there are a few variations, all two-piece, and describes two links; other kinds not covered; the manual says which kind. Matches TM para 3-9 d(3) text ('a few variations', 'two-piece design'). C26 updated. | L06.md:174 now attributes the two-piece design and the two links to TM 9-8000, says other kinds of damper are not covered by the sources, and defers to the engine's manual; glossary 'Vibration damper' says the same."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:87 and 129; claims L06-C13",
+              "description": "The page says the gas pressure 'cancels inside' the engine, and the worked example repeats this. That holds for the force along the cylinder, but each power stroke's turning effect on the crankshaft is matched by an equal and opposite turning effect on the block, which rocks the engine on its mountings about the crankshaft's axis. That is how uneven power strokes (Counterexamples, Q34's 'power strokes' meaning, Q36's misfire candidate) reach the mountings. As written, a learner can conclude that combustion cannot shake the engine at all.",
+              "evidence": "Newton's third law, College Physics 2e p. 160; DOE ME-01 p. 9 (the flywheel reduces vibration by smoothing out the power strokes). The ledger note for C13 admits that the lesson makes no claim about the reaction on the mountings.",
+              "correction": "Limit the sentence to the force along the cylinder, and add one sentence (reasoning, Newton's third law): the turning push on the crankshaft is matched by an opposite turning push on the block, so uneven power strokes rock the engine about the crankshaft on its mountings. Add it to C13.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F002",
+              "round_found": 1,
+              "resolution": "L06.md:89 and :131 limit the cancellation to the push along the cylinder and add the turning reaction on the block and mountings (C13, reasoning, Newton's third law cited). The wording of the added sentence has a new minor defect ('small'), filed separately. | L06.md:89 limits the cancellation to the push along the cylinder and adds the opposite turning push on the block that reaches the mountings; C13 carries it as reasoning; :131 and References updated to 'along the cylinder'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:89 and :131 limit the cancellation to the push along the cylinder and add the turning reaction on the block and mountings (C13, reasoning, Newton's third law cited). The wording of the added sentence has a new minor defect ('small'), filed separately. | L06.md:89 limits the cancellation to the push along the cylinder and adds the opposite turning push on the block that reaches the mountings; C13 carries it as reasoning; :131 and References updated to 'along the cylinder'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:146 and 152",
+              "description": "The table shows '4 x 1.6 = +6.6 kN', and the tutor note '4 x -1.6 = -6.6 kN'. As written, 4 x 1.6 = 6.4. The 6.6 comes from the unrounded 1 644 N (4 x 1 644 = 6 576 N), but a novice checking the arithmetic will find it wrong.",
+              "evidence": "4 x 1.6 = 6.4; 4 x 1.644 = 6.58 (own script; ledger L06-C17 note concedes the rounding).",
+              "correction": "Write '4 x 1 644 N = 6 576 N, about +6.6 kN' (and the same for the tutor note), or '4 x 1.6 = 6.4, about 6.6 with the unrounded 1 644 N'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F003",
+              "round_found": 1,
+              "resolution": "L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN' and the tutor note '4 x -1 644 N = -6.6 kN'; checked 4 x 1 644 = 6 576. | L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN'; tutor note :154 '4 x -1 644 N = about -6.6 kN'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN' and the tutor note '4 x -1 644 N = -6.6 kN'; checked 4 x 1 644 = 6 576. | L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN'; tutor note :154 '4 x -1 644 N = about -6.6 kN'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 answer_criteria 1 and 3",
+              "description": "The rubric presents a diagnostic test (hold speed and change load: a change with load points to the damper, no change points to the inertia forces) as the way to tell the candidates apart. No source gives it, and no claim records it. Physically, torsional vibration is usually strongly speed-dependent (it peaks at particular speeds), which neither the lesson nor its sources teach. A misfire also changes with load, so the test does not separate the damper from the 'other candidate' the rubric asks for. A learner who answers 'the damper fault shows at particular speeds' could be wrongly marked down.",
+              "evidence": "No catalogued source discusses symptoms of a failed damper (L06-C31 note: 'No source describes further consequences'). Lesson L06-C29 note: resonance is not taught.",
+              "correction": "Mark the load test as reasoning in the ledger and in the criterion. Accept any observation that separates inertia forces (once per turn, grows with the square of speed, independent of load) from power-stroke effects. Drop 'not only on speed' as a defining sign of the damper, or add 'or at particular speeds' as also creditable. Note that a weak cylinder also changes with load.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F004",
+              "round_found": 1,
+              "resolution": "Q36 v2 criterion 1 drops the load clause; criterion 3 rests on once-per-turn growth with speed squared, credits 'particular speeds' unconfirmed, and accepts a load test only with the weak-cylinder caveat; C44 records it as reasoning. | Q36 v2 criterion 3 rests the discriminator on the once-per-turn, square-of-speed pattern; 'particular speeds' is creditable without confirmation; a load test counts only with the weak-cylinder caveat; C44 records it as reasoning and replaces the v1 test.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q36 v2 criterion 1 drops the load clause; criterion 3 rests on once-per-turn growth with speed squared, credits 'particular speeds' unconfirmed, and accepts a load test only with the weak-cylinder caveat; C44 records it as reasoning. | Q36 v2 criterion 3 rests the discriminator on the once-per-turn, square-of-speed pattern; 'particular speeds' is creditable without confirmation; a load test counts only with the weak-cylinder caveat; C44 records it as reasoning and replaces the v1 test."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:174 (and rubber-isolator wording)",
+              "description": "TM's account of the rubber type (stores energy as it speeds up, gives it back as it unwinds) is reproduced faithfully. Taken literally, though, a perfect spring that returns all its energy absorbs nothing. Real rubber dampers also lose some energy as heat in the rubber, and work by the outer ring's motion opposing the twist. The simplification is not labelled.",
+              "evidence": "TM para 3-9 d(3) p. 3-20; the sources go no further.",
+              "correction": "Optionally add 'as TM describes it; our sources do not explain the rubber type further'. Do not add physics without a source.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F005",
+              "round_found": 1,
+              "resolution": "L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.' C26 note explains why. | L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.'",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.' C26 note explains why. | L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.'"
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:178",
+              "description": "'A damper is round and centered ... it is not a counterweight' is absolute. Some engines carry a deliberate balance weight on the damper or flywheel. The sources are silent, and this hardly matters for an in-line six, but the misconception list (line 201) and the Q31(b) criterion treat any balancing role as wrong.",
+              "evidence": "No catalogued source covers external balance weights.",
+              "correction": "Hedge: 'A damper is normally round and centered...; whether anything on your engine's damper or flywheel is a balance weight comes from its manual.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F006",
+              "round_found": 1,
+              "resolution": "L06.md:180 'normally round and centered' and 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 updated. | L06.md:180 'normally round and centered' plus 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 matches.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:180 'normally round and centered' and 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 updated. | L06.md:180 'normally round and centered' plus 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 matches."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:104",
+              "description": "'No part turns twice as fast' is true of the engines drawn, but some in-line fours carry balance shafts that turn at twice crankshaft speed precisely to cancel the twice-per-turn force. The sources do not describe them: Heywood sec. 13.6.4 (scan 0383 L, about p. 734) only names balance shaft bearings.",
+              "evidence": "Heywood sec. 13.6.4 (OCR scan 0383 L): balance shaft bearings named, nothing more.",
+              "correction": "Say 'no part of these engines turns twice as fast' (or 'of the crankshaft').",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F007",
+              "round_found": 1,
+              "resolution": "L06.md:106 'No part of these engines turns twice as fast'; C12 note names balance shafts as outside the sources. (The figure 'Adding the arrows' still has the unhedged wording; filed in the FIG-L06 review.) | L06.md:106 'No part of these engines turns twice as fast'. (The adding-arrows figure heading and hover text still say it absolutely; reported in the FIG-L06 review.)",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:106 'No part of these engines turns twice as fast'; C12 note names balance shafts as outside the sources. (The figure 'Adding the arrows' still has the unhedged wording; filed in the FIG-L06 review.) | L06.md:106 'No part of these engines turns twice as fast'. (The adding-arrows figure heading and hover text still say it absolutely; reported in the FIG-L06 review.)"
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q34 answer_criteria 6; claims/L06.json",
+              "description": "The criterion says that limiting cylinder size is the designers' reason ('the reason designers limit cylinder size'). Heywood p. 20 supports it (an upper limit on cylinder size is set by the reciprocating masses' inertia forces), but no ledger claim records it, and the lesson does not teach it, so it should stay creditable but not required.",
+              "evidence": "Heywood p. 20 (page image): 'An upper limit on cylinder size is dictated by dynamic considerations'.",
+              "correction": "Add a claim citing Heywood p. 20 and keep this part of the verdict optional in the rubric.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F008",
+              "round_found": 1,
+              "resolution": "C43 added (Heywood p. 20, checked on the page image scan 0025: upper limit on cylinder size from dynamic considerations); Q34 criterion 6 makes it creditable, not required. | C43 cites Heywood p. 20 (page image checked by the generator); Q34 criterion 6 now marks the cylinder-size reason 'Credit if given, not required'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "C43 added (Heywood p. 20, checked on the page image scan 0025: upper limit on cylinder size from dynamic considerations); Q34 criterion 6 makes it creditable, not required. | C43 cites Heywood p. 20 (page image checked by the generator); Q34 criterion 6 now marks the cylinder-size reason 'Credit if given, not required'."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 answer_criteria 2",
+              "description": "A mismatched piston in an in-line six leaves a twice-per-turn residual (mass difference x r x omega^2 / R), and its rocking, as well as the once-per-turn residual. The criterion names only the once-per-turn part. It is still correct as far as it goes, since the once-per-turn part is R times larger.",
+              "evidence": "Own sums: the residual of one cylinder with extra mass dm is dm r w^2 (cos theta + cos 2theta / R) at its throw.",
+              "correction": "Optionally add 'and a smaller twice-per-turn part' so that a learner who says so is credited.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F009",
+              "round_found": 1,
+              "resolution": "Q36 v2 criterion 2 credits the smaller twice-per-turn part, 'the rod ratio times smaller' (correct: dm r w^2 / R against dm r w^2). | Q36 criterion 2 now credits 'a smaller twice-per-turn part, the rod ratio times smaller'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q36 v2 criterion 2 credits the smaller twice-per-turn part, 'the rod ratio times smaller' (correct: dm r w^2 / R against dm r w^2). | Q36 criterion 2 now credits 'a smaller twice-per-turn part, the rod ratio times smaller'."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:49",
+              "description": "'TM 9-8000 says the offset throws make the crankshaft tend to turn out of round' is the lesson's own paraphrase (the ledger note says so) of TM's 'rotate elliptically', yet it is attributed to TM. 'Out of round' is a standard shop term for a journal worn oval, and the lesson and bank use it in that sense as a wrong cause: line 200 and Q32(a)'s criterion ('A bent or out-of-round crankshaft is not credited'). A novice who takes line 49 at its word could give the page's own phrase and be marked down.",
+              "evidence": "TM_9-8000_CHG-1.txt (para 3-9 d(1)): 'tend to make the crankshaft rotate elliptically'; claims/L06.json C02 note; L06.md:200; assessments/L06.json Q32 criterion (a).",
+              "correction": "Say it plainly and keep 'out of round' for wear: e.g. 'TM 9-8000 says the weight of the offset throws makes the crankshaft tend to whirl off its center as it turns (it says rotate elliptically), and the piston and rod make that worse.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F010",
+              "round_found": 1,
+              "resolution": "L06.md:49 now 'swing off its center line as it turns (its words: rotate elliptically)'; TM para 3-9 d(1) reads 'rotate elliptically'; 'out of round' no longer used for this. | L06.md:49 now says the crankshaft tends to 'swing off its center line as it turns (its words: rotate elliptically)'; 'out of round' is used only for the wrong cause at :202.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:49 now 'swing off its center line as it turns (its words: rotate elliptically)'; TM para 3-9 d(1) reads 'rotate elliptically'; 'out of round' no longer used for this. | L06.md:49 now says the crankshaft tends to 'swing off its center line as it turns (its words: rotate elliptically)'; 'out of round' is used only for the wrong cause at :202."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 (b)-(d); lessons/L06.md:125-139",
+              "description": "Q32 is the only D2 mechanism item for O1, but parts (b) and (c) are the worked example's eight steps with new numbers (turns per second, angular speed, crank radius, r·ω², once-per-turn peak, ÷ R, add at TDC, subtract at BDC). Part (a) is answered by restating L06.md:26 or :59. Part (d)'s direction is stated in the 'One curve, two waves' caption ('A longer rod ... makes the twice-per-turn wave smaller'), and its setup (a rod 20% longer, block made taller) is L03's On your own 5. Not a copy of a worked case, so not blocking, but it gives little evidence of independent causal reasoning beyond the unit-level computation.",
+              "evidence": "L06.md:130-137 against Q32 criteria (b)-(c); L03.md:251-253; figures.json FIG-L06 two-waves caption.",
+              "correction": "Replace (b)-(c) with an operation the page does not work, for example: give the TDC and BDC totals (9.7 and 5.4 kN) and ask for the rod ratio and the once-per-turn peak, with the reasoning. Keep (d), or ask which total changes more and why. Do not use 90°/270° (that is the tutor's go-deeper question at L06.md:99).",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F011",
+              "round_found": 1,
+              "resolution": "Q32 v2 works backward from TDC/BDC totals to the two parts, the rod ratio and the speed; the page never works this direction. Numbers re-derived by script. | Q32 v2 works backward from the two totals (9.6 and 5.6 kN) to the two parts, the rod ratio and the speed, an operation the page does not work and that is not the 90/270 go-deeper question. A side effect (the rod-tilt cause is no longer asked anywhere) is a new finding.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q32 v2 works backward from TDC/BDC totals to the two parts, the rod ratio and the speed; the page never works this direction. Numbers re-derived by script. | Q32 v2 works backward from the two totals (9.6 and 5.6 kN) to the two parts, the rod ratio and the speed, an operation the page does not work and that is not the 90/270 go-deeper question. A side effect (the rod-tilt cause is no longer asked anywhere) is a new finding."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q35 (a), (b); lessons/L06.md:165-170",
+              "description": "Q35(a) ('which cylinders do most of it') and (b) ('why is the damper at the front') can be answered by recalling page sentences: 'It comes from the cylinders furthest from the output end...' and 'That is where the twisting motion is largest: the heavy flywheel and the load hold the other end'. Only (c), hardened rubber, needs an application. As the only mechanism item for O3, it mostly tests recall of an explanation.",
+              "evidence": "L06.md:167 and :170 against Q35 criteria (a) and (b); the 'A crankshaft twisting' figure also compares a front push with a rear push.",
+              "correction": "Change the configuration so the rule has to be applied, not recited: e.g. a stationary engine whose flywheel and load are at the timing-gear end. Where should the damper go, which cylinders twist the shaft most, and why?",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F012",
+              "round_found": 1,
+              "resolution": "Q35 v2 puts the flywheel at the cylinder-1 end, so the rule must be applied (cylinders 6 and 5; damper at the cylinder-6 end); consistent with C25, C28, C29 and TM's 'end opposite the output'. | Q35 v2 puts the flywheel and load at the cylinder-1 end, so (a) and (b) need the rule applied to a new layout (cylinders 6 and 5; damper at the cylinder-6 end) and the lesson-drawing answer is a listed misconception.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q35 v2 puts the flywheel at the cylinder-1 end, so the rule must be applied (cylinders 6 and 5; damper at the cylinder-6 end); consistent with C25, C28, C29 and TM's 'end opposite the output'. | Q35 v2 puts the flywheel and load at the cylinder-1 end, so (a) and (b) need the rule applied to a new layout (cylinders 6 and 5; damper at the cylinder-6 end) and the lesson-drawing answer is a listed misconception."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q33 criterion 5, Q34 criterion 1, Q36 criterion 2; curriculum L06-O2",
+              "description": "O2 asks the learner to separate shaking forces, end-to-end rocking, the spacing of power strokes and crankshaft twist, and to predict cancellation in an in-line four and an in-line six. No item requires rocking as an essential step: Q33 credits it only as 'Not essential', Q34 asks for shaking and power strokes only, and Q36 mentions it in parentheses. The in-line six prediction appears only inside Q36, which is not tagged O2. The page teaches rocking carefully (plank picture, mirror-image argument, V-6, in-line three practice), so the bank under-samples part of the objective.",
+              "evidence": "Q33 answer_criteria[4] 'Not essential, credit if given'; Q34 answer_criteria[0]; L06.md:61, 111, 116, 118, 157.",
+              "correction": "Make Q33's rocking criterion essential (cylinder 3's extra mass is off the middle, so the mirror image is broken and a once-per-turn rocking is left), or add a required rocking element to Q34 or Q36 and tag Q36 to O2 if its in-line six cancellation is meant to count.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F013",
+              "round_found": 1,
+              "resolution": "Q33 v2 asks about rocking and makes it essential (mirror image broken by cylinder 3's extra mass); physics checked: a once-per-turn force at cylinder 3 has a moment about the middle, the matched engine none. | Q33 v2 asks 'Does anything now rock the engine end to end?' and its rocking criterion is marked essential (mirror image broken by cylinder 3's extra mass). The in-line six prediction is still sampled only in Q36, which is not tagged O2: a separate note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q33 v2 asks about rocking and makes it essential (mirror image broken by cylinder 3's extra mass); physics checked: a once-per-turn force at cylinder 3 has a moment about the middle, the matched engine none. | Q33 v2 asks 'Does anything now rock the engine end to end?' and its rocking criterion is marked essential (mirror image broken by cylinder 3's extra mass). The in-line six prediction is still sampled only in Q36, which is not tagged O2: a separate note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:70-79 (Core mechanism 1)",
+              "description": "Core mechanism 1 explains the counterweight's pull and its limit (a heavier counterweight trades an up-and-down force for a sideways one) without pointing to any figure. The figure that draws exactly this, 'Parts that go round and parts that go up and down' with its 'Show the pulls' and 'Heavier counterweight' controls (leftover pull 0.50: up-and-down 0.50 at 0°, sideways 0.50 at 90°), sits in Core definitions, a chunk earlier, where the pulls have not been explained yet.",
+              "evidence": "Built page: the figure is placed after L06.md:55; Core mechanism 1 has no 'The figure ...' sentence; figure readouts recorded at 0°, 90° and 180° with both boxes ticked.",
+              "correction": "Add to Core mechanism 1: 'In the figure \"Parts that go round and parts that go up and down\", tick \"Show the pulls\", then \"Heavier counterweight\", and turn the crankshaft from 0° to 90°.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F014",
+              "round_found": 1,
+              "resolution": "L06.md:79 points to the figure 'Parts that go round and parts that go up and down', 'Show the pulls', 'Heavier counterweight', 0 to 90 degrees. | L06.md:79 points to 'Parts that go round and parts that go up and down' with the exact control names 'Show the pulls' and 'Heavier counterweight' and the 0 to 90 degree turn.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:79 points to the figure 'Parts that go round and parts that go up and down', 'Show the pulls', 'Heavier counterweight', 0 to 90 degrees. | L06.md:79 points to 'Parts that go round and parts that go up and down' with the exact control names 'Show the pulls' and 'Heavier counterweight' and the 0 to 90 degree turn."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:176 and :180; figures.json FIG-L06 dampers-tm caption",
+              "description": "TM 9-8000's damper drawing, which the page sends the learner to, calls the outer piece of the riveted-rubber type a 'small flywheel' that 'can move independently of flange'. The lesson has just defined the flywheel as the heavy wheel at the output end and put the damper 'away from the flywheel'. Neither the text nor the caption says the manual uses the word for the damper's outer piece. Q31(b) and Q35(b) rest on 'away from the flywheel'.",
+              "evidence": "Built page at 1280 px, 'Vibration dampers, as the manual draws them': the printed labels 'SMALL FLYWHEEL HELD TO STEEL FLANGE BY WASHER AND RIVETS' and 'FLYWHEEL CAN MOVE INDEPENDENTLY OF FLANGE'.",
+              "correction": "Add one sentence to L06.md:176 or the caption: 'In the riveted-rubber type the manual calls the outer piece a small flywheel; it is the damper's weight, not the engine's flywheel at the other end.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F015",
+              "round_found": 1,
+              "resolution": "L06.md:178 explains the manual's 'small flywheel' (label confirmed on TM Fig. 3-37); C27 updated. | L06.md:178 and the dampers-tm caption both explain the manual's 'small flywheel' as the damper's weight, not the engine's flywheel.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:178 explains the manual's 'small flywheel' (label confirmed on TM Fig. 3-37); C27 updated. | L06.md:178 and the dampers-tm caption both explain the manual's 'small flywheel' as the damper's weight, not the engine's flywheel."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:97",
+              "description": "The check against Lesson 3 reads 'cos 0° = 1 and cos 0° = 1' and 'cos 180° = −1 and cos 360° = 1' without saying that the second of each pair is cos 2θ. A math-uneasy reader sees a sentence that repeats itself and a 360° that comes from nowhere, in the one place where the formula is tied back to numbers they know.",
+              "evidence": "Built page at 375 px, Core mechanism, 'In symbols (optional)', last bullet.",
+              "correction": "Write 'cos θ = cos 0° = 1 and cos 2θ = cos 0° = 1' and 'cos θ = cos 180° = −1 and cos 2θ = cos 360° = 1'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F016",
+              "round_found": 1,
+              "resolution": "L06.md:99 labels cos theta and cos 2theta at TDC and BDC; values correct (cos 360 = 1). | L06.md:99 now reads 'cos theta = cos 0 = 1 and cos 2theta = cos 0 = 1' and 'cos theta = cos 180 = -1 and cos 2theta = cos 360 = 1'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:99 labels cos theta and cos 2theta at TDC and BDC; values correct (cos 360 = 1). | L06.md:99 now reads 'cos theta = cos 0 = 1 and cos 2theta = cos 0 = 1' and 'cos theta = cos 180 = -1 and cos 2theta = cos 360 = 1'."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q31, Q32 (validate answer-leakage warnings)",
+              "description": "Judged as false alarms. Q31's shared phrase 'go round with the crankshaft' is the name of a category the prompt has to give to ask for the sorting. Q32's 'the twice per turn part' is a premise the prompt states so that it can ask where the part comes from. Neither gives an answer away; Q32's weakness is rehearsal (separate finding), not leakage.",
+              "evidence": "study.py validate output: WARN Q31 ('go round with the crankshaft'), WARN Q32 ('the twice per turn part').",
+              "correction": "None needed for the warnings.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F017",
+              "round_found": 1,
+              "resolution": "No change was needed; the warnings remain false alarms, and Q31/Q32 v2 prompts give no answer away. | No change was needed. Re-run of study.py validate: the Q32 warning is gone with the new prompt; the Q31 warning remains and is still a false alarm (category name).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "No change was needed; the warnings remain false alarms, and Q31/Q32 v2 prompts give no answer away. | No change was needed. Re-run of study.py validate: the Q32 warning is gone with the new prompt; the Q31 warning remains and is still a false alarm (category name)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 criterion 1",
+              "description": "The damper criterion builds in 'it should depend on how hard the engine is working (load)'. The page never says that a power stroke's push grows with load (L05:120 only notes that the load changes). Criterion 3 also accepts the once-per-turn rhythm as the discriminator, so the item stays fair if the load clause is not treated as essential.",
+              "evidence": "Q36 answer_criteria[0] and [2]; L06.md:164-168; L05.md:120.",
+              "correction": "Mark the load clause as one acceptable discriminator, not an essential step, or say on the page that a power stroke pushes harder when the engine works harder.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F018",
+              "round_found": 1,
+              "resolution": "Load clause removed from Q36 criterion 1. | The load clause is gone from Q36 criterion 1; load appears only as a conditional, non-essential test in criterion 3.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Load clause removed from Q36 criterion 1. | The load clause is gone from Q36 criterion 1; load appears only as a conditional, non-essential test in criterion 3."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 criteria 1 and 3",
+              "description": "For the technical reviewer: the proposed test (a change with load points to the damper; growth with speed but not with load points to the piston) presents twisting vibration as load-driven. Twisting vibration from a failed damper is usually strongest near particular speeds. The course deliberately does not teach that, and the criteria hedge with 'not only on speed', but the test may mislead in the shop. Unverified against the course sources.",
+              "evidence": "Q36 criterion 1 'should depend on how hard the engine is working (load), not only on speed'; the figure tests forbid 'resonance' (tools/test_fig_l06.py FORBIDDEN).",
+              "correction": "Check against the sources. If they do not support load as the discriminator, use only the once-per-turn rhythm, and leave the rest to the manual or the mechanic.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F019",
+              "round_found": 1,
+              "resolution": "Q36 no longer presents load as the discriminator; sources (TM, Heywood, DOE) contain nothing on critical speeds, and the rubric credits that idea only as unconfirmed. | Load is no longer the discriminator; particular-speed answers are credited without the tutor confirming them; C44 states the reasoning.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q36 no longer presents load as the discriminator; sources (TM, Heywood, DOE) contain nothing on critical speeds, and the rubric credits that idea only as unconfirmed. | Load is no longer the discriminator; particular-speed answers are credited without the tutor confirming them; C44 states the reasoning."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32, Q33, Q34",
+              "description": "All three D2 balance items run through the same chain: rpm to turns per second, to angular speed, to r·ω², times mass, divided by R. One arithmetic habit (for example leaving the stroke as the radius) would sink three items at once for a learner uneasy with math. The criteria list the numbers separately from the reasoning, so the tutor can still credit the causal steps.",
+              "evidence": "Q32 criterion (b), Q33 criterion 2, Q34 criteria 2-3.",
+              "correction": "Tutor guidance: score the reasoning criteria separately from arithmetic slips, and note a repeated arithmetic error as such rather than as a mechanism gap.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F020",
+              "round_found": 1,
+              "resolution": "Check for understanding now tells the tutor to score reasoning separately from arithmetic slips for Q32-Q34. | L06.md:214 tells the tutor to score reasoning separately from arithmetic slips and to record a repeated arithmetic error as such.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Check for understanding now tells the tutor to score reasoning separately from arithmetic slips for Q32-Q34. | L06.md:214 tells the tutor to score reasoning separately from arithmetic slips and to record a repeated arithmetic error as such."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:191 (Shop connection)",
+              "description": "'If it has, it is on the end of the crankshaft away from the flywheel' states a general TM rule as fact about the learner's engine, which the repository does not identify (state/learner.md: model not confirmed).",
+              "evidence": "state/learner.md 'Shop context'; L06.md:170 (TM: at the end opposite the output).",
+              "correction": "Hedge it: 'TM 9-8000 puts it at the end away from the flywheel; the manual shows where it is on this engine.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F021",
+              "round_found": 1,
+              "resolution": "Shop connection attributes the location to TM and says the manual shows where it is on this engine. | L06.md:193 'TM 9-8000 puts it on the end ... away from the flywheel (the front, in its drawing); the manual shows where it is on this engine.'",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Shop connection attributes the location to TM and says the manual shows where it is on this engine. | L06.md:193 'TM 9-8000 puts it on the end ... away from the flywheel (the front, in its drawing); the manual shows where it is on this engine.'"
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:4 (Duration)",
+              "description": "'About 50 minutes for a confident learner' looks optimistic for about 3 900 learner words, seven chat stops, one worked calculation, a fill-in table and an independent exercise. L05, with a comparable load, says 60. The novice advice (two sessions) is sound.",
+              "evidence": "Word counts of the learner markdown embedded in the built page; L05.md:4.",
+              "correction": "Say about 60 to 70 minutes for a confident learner, or leave the two-session advice to carry the estimate.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F022",
+              "round_found": 1,
+              "resolution": "Duration about 70 minutes; curriculum time_minutes 70. | Duration 70 minutes on L06.md:4 and time_minutes 70 in curriculum.json; built page chip shows 'About 70 min'. Realistic for about 3 600 learner words, seven stops, a worked calculation and a table.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Duration about 70 minutes; curriculum time_minutes 70. | Duration 70 minutes on L06.md:4 and time_minutes 70 in curriculum.json; built page chip shows 'About 70 min'. Realistic for about 3 600 learner words, seven stops, a worked calculation and a table."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:155 (On your own, step 1)",
+              "description": "The independent step 'show with arrows that both totals are zero with cylinder 1 at 0° and at 30°' can be read straight off the 'Adding the arrows' figure: choose In-line six, set 30° and show the sums. As a self-check that is useful, but used first it turns the independent step into a readout.",
+              "evidence": "Figure readout with the sums shown: 'In-line six ... once per turn 0.00; twice per turn 0.00'.",
+              "correction": "Tutor note: ask for the learner's own arrow sketch before they uncover the sums.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F023",
+              "round_found": 1,
+              "resolution": "On-your-own tutor note asks for the learner's own sketch before the figure's sums. | Tutor note L06.md:161 asks for the learner's own arrow sketch before the sums are shown in 'Adding the arrows'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "On-your-own tutor note asks for the learner's own sketch before the figure's sums. | Tutor note L06.md:161 asks for the learner's own arrow sketch before the sums are shown in 'Adding the arrows'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:89; claims/L06.json L06-C13 text",
+              "description": "The new sentence says the push that turns the crankshaft 'is matched by an equal push the opposite way on the block, so each power stroke also gives the engine a small turning push on its mountings'. 'Small' contradicts 'equal' in the same sentence: the turning push on the block and mountings is as large as the turning push on the crankshaft, which is the engine's whole torque (that reaction is what the mountings exist to carry). No source gives a size, and the C13 note itself says 'No sizes are claimed'. A learner can take away that the torque reaction is negligible.",
+              "evidence": "Newton's third law (College Physics 2e sec. 4.4, cited in C13): equal in magnitude. C13 note: 'No sizes are claimed.' The reaction reaches the block through the piston side thrust on the liner (Heywood p. 732, eq. 13.16, page image) and the main bearings; nothing makes it smaller than the turning push itself.",
+              "correction": "Delete 'small' in L06.md:89 and in the C13 text (e.g. 'each power stroke also gives the engine a turning push on its mountings, against the crankshaft's turn, as large as the push that turns the crankshaft'); no source-free size beyond 'equal'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F024",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json:188 (Q36 v2 criterion 3); claims L06-C44",
+              "description": "The criterion reads a once-per-turn shake growing with speed squared as pointing to the mismatched piston, and 'a vibration that does not follow that pattern' as pointing 'toward the power strokes (the damper or a cylinder)'. Both inferences are wider than the reasoning supports: anything out of balance that turns with the crankshaft (criterion 4's 'something fitted to the flywheel end') gives the same once-per-turn, speed-squared pattern, and a vibration that is not once per turn may equally come from loose mountings, also listed in criterion 4. Fair as a discriminator between the two named candidates, which is what the item asks, so it does not mis-score; but the rubric states the second inference as the expected one.",
+              "evidence": "Q36 criterion 4 lists 'loose engine mountings, or something fitted to the flywheel end' as other candidates; C42/C14: any rotating or reciprocating imbalance gives a force proportional to the square of speed.",
+              "correction": "Optional: '... points away from the piston, toward the other candidates (the power strokes, the damper or a cylinder, or the mountings); a once-per-turn pattern also fits anything out of balance that turns with the crankshaft.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F025",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 v2; curriculum L06-O1; lessons/L06.md:18 and :202",
+              "description": "Replacing Q32 removed the bank's only question on why there is a twice-per-turn part at all. L06-O1 says the learner explains why the force has the two parts, 'the second coming from the rod's tilt', and the page lists the bent or out-of-round crankshaft as a misconception to probe, but no item (Q31-Q36) now asks for the cause or probes that misconception. Q32 v2 uses the directions of the two parts at TDC and BDC, not their origin, so O1 can be judged shown without the causal link it names.",
+              "evidence": "No criterion in Q31-Q36 mentions the rod's tilt; Q32 v1 criterion (a) did ('From the connecting rod's tilt ...').",
+              "correction": "Add a short part to Q32 that needs the cause applied, not recited, for example: '(d) A rebuilt version has a longer connecting rod, everything else the same, at the same speed. Which of your two parts changes, which way, and why does the rod's length matter to it? What happens to the TDC and BDC totals?' Criterion: the twice-per-turn part comes from the rod's tilt; a longer rod tilts less, so it shrinks (divided by the larger R) and the once-per-turn part is unchanged; the TDC total falls and the BDC total rises. Accept that the 'One curve, two waves' caption states the direction (FIG-L06-F013), so score the reason, not the direction.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F026",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 (a); lessons/L06.md:83-87, :138-139",
+              "description": "Q32(a) asks the learner to undo a sum and a difference (P + S = 9.6, P - S = 5.6). The page only works forward (add at TDC, subtract at BDC). Solving the pair is fair for D2, and L03 has already taught working backwards, but for a learner uneasy with math it is the step most likely to stall, and the bank gives the tutor no first hint.",
+              "evidence": "L03.md:261 (working backwards) exists; nothing on L06 models recovering two parts from their sum and difference.",
+              "correction": "Optional tutor guidance in Check for understanding: first hint 'What is the gap between 9.6 and 5.6 made of?' (two twice-per-turn peaks); count it as a hint.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F027",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 objective_ids; curriculum L06-O2",
+              "description": "L06-O2 asks for a prediction of what cancels in an in-line four and an in-line six. Q33 and Q34 (tagged O2) both use an in-line four; the in-line six cancellation is needed only in Q36, which is tagged O3 and O1, so O2 evidence never includes the six. The rocking part of O2 is now covered by Q33.",
+              "evidence": "Q33 and Q34: in-line four; Q36: in-line six, objective_ids [L06-O3, L06-O1].",
+              "correction": "Tag Q36 with L06-O2 as well (its criterion 2 needs the six's cancellation and its failure), or accept the gap explicitly in the advancement criteria.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F028",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:61, :113, :159; assessments/L06.json Q33 criterion 5",
+              "description": "Q33's essential rocking step involves a single leftover force away from the middle, which both shakes and rocks the engine. The page defines rocking only with equal and opposite pushes (the plank) and shows 'no mirror image, so it rocks' only for the in-line three, where the totals cancel. The criterion's mirror-image argument is derivable from the page, but a learner may reasonably say 'one force, so it shakes, not rocks'.",
+              "evidence": "L06.md:61 'equal and opposite forces at two places along its length rock it end to end'.",
+              "correction": "Optional: add one sentence to the rocking definition, e.g. 'A single push away from the middle does both: it shakes the plank and rocks it.' Otherwise the tutor should treat 'shakes and also tilts, because it is not at the middle' as meeting the criterion.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F029",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:83-101 (Core mechanism chunk)",
+              "description": "The added gas-turning sentences and figure pointer bring the Core mechanism chunk from about 710 to about 815 learner words, plus the optional symbols block and two figures. Still within the plan's 'no reading chunk much over 800 words', but it is now the longest chunk and the densest for this learner.",
+              "evidence": "Word count of the section text without tutor notes: 712 at 6f96f60, 814 at 5877551.",
+              "correction": "None required; if it reads heavy in a session, the optional 'In symbols' block can be folded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F030",
+              "round_found": 2
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "date": "2026-12-13T21:32:12+00:00",
+          "content_hash": "d4a28c277fb8c86a248778a90e8080612f6d70d6b1e7e99fba5b1da7f605a54a",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 3 technical review of the changes since 0bcf142 (git diff 0bcf142 5129538; f675283 changes only GLOSSARY.json). Gate A examined in depth: Q32 v3 part (d) and its criterion and misconceptions re-derived from the two-wave form (C10) and Heywood p. 20 (C09); Q36 v3 criterion 3 checked against what each candidate produces; the three changed lesson sentences (rocking definition, turning push without 'small', Check for understanding) and claims C09, C10, C13, C44, C45 checked; C45's citations read in College Physics 2e pp. 362-364 (PDF 380-382: first condition, hockey-stick Figs. 9.4/9.5, torque and its zero case Fig. 9.6(f)). Gates B-D light pass. Unchanged material not re-audited. No course file edited."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 3 (last), teaching focus. Gates B, C and D examined in depth on the changes since round 2 (git diff 0bcf142 5129538) and on every open round 2 finding; Gate A light pass only (the technical reviewer covers it). Read CLAUDE.md, METHOD.md, the current L06.md, the bank (Q31-Q36, Q32 and Q36 at version 3), the changed claims (C09, C10, C13, C44, new C45), L03's 'On your own 5' (longer rod) and the 'One curve, two waves' figure code (its rod-ratio slider and hover texts) to judge Q32 (d) against what the learner has read. Q32 (d) solved as the learner before reading its criterion. Rendered the built page (rev-l06c/site/engine-mechanics/L06.html) in headless Edge at 375 px (in an iframe) and 1280 px: seven reading stops plus the tie-together box. No source files opened this round; nothing in the repository edited."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "openstax-college-physics-2e: sec. 9.1-9.2, printed pp. 362-365 (PDF 380-383), text file",
+            "heywood-1e: sec. 1.6 p. 20 and eq. 13.17 p. 732 as recorded in C09/C10 (claims unchanged in substance; not re-imaged this round)",
+            "lessons L03.md (Core mechanism 3, On your own 5) and L06.md for what was taught",
+            "courses/engine-mechanics/lessons/L06.md (current, commit f675283; diff 0bcf142..5129538)",
+            "courses/engine-mechanics/assessments/L06.json (Q31-Q36, current)",
+            "courses/engine-mechanics/claims/L06.json (C09, C10, C13, C44, C45)",
+            "courses/engine-mechanics/lessons/L03.md (Core mechanism 3; On your own 5, a longer rod)",
+            "courses/engine-mechanics/visuals/l06-figures.js (two-waves rod-ratio slider and hover texts) and figures.json captions",
+            "built page rev-l06c/site/engine-mechanics/L06.html at 375 px and 1280 px"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All round 2 fixes are in place and technically correct. Q32 (d) asks the right causal question and its criterion is sound: the twice-per-turn part comes from the rod's tilt and shrinks as 1/R with a longer rod, while the once-per-turn part (m r omega^2) is unchanged at 7.6 kN. Q36's criterion 3, the rocking sentence (C45, citations check out) and the turning-push sentence are correct. Only notes remain; nothing blocks publication. | The round 2 fixes land: 'small' is gone from the turning push, Q32 (d) restores an item on why the twice-per-turn part exists and probes the bent-crankshaft misconception, Q36 is tagged L06-O2 and its criterion 3 is hedged correctly, the first hint for Q32 (a) is in place, and the rocking definition now covers a single push off the middle. Nothing blocks publication. Three new notes: the tutor note after Core definitions now contradicts the new rocking sentence if read generally; Q32 (d)'s direction and reason are both stated on the page and the figure, so it shows recall of the cause rather than its use and its 'predict-change' label is not earned; and the criterion does not say what to do with an answer that gives only the divide-by-R reason.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:172-176 (also 63)",
+              "description": "'Every damper has two pieces ... They differ in how the two are linked', followed by only the friction and rubber types, presents TM 9-8000's 1985 automotive list as the complete set. Other designs exist, notably fluid-filled (viscous) dampers that are common on heavy diesels like the learner's, and the catalogued sources are silent on them. CLAUDE.md requires the lesson to say so where sources are silent.",
+              "evidence": "TM para 3-9 d(3) p. 3-20 says 'a few variations' and describes two links; no catalogued source mentions other types (grep of all source texts).",
+              "correction": "Say that TM describes two kinds of link (friction clutch, rubber), that other designs exist which our sources do not describe, and that the engine's manual says which kind this engine has and how it is checked. Do not describe the other types without a source.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F001",
+              "round_found": 1,
+              "resolution": "L06.md:174 now: TM says there are a few variations, all two-piece, and describes two links; other kinds not covered; the manual says which kind. Matches TM para 3-9 d(3) text ('a few variations', 'two-piece design'). C26 updated. | L06.md:174 now attributes the two-piece design and the two links to TM 9-8000, says other kinds of damper are not covered by the sources, and defers to the engine's manual; glossary 'Vibration damper' says the same.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:174 now: TM says there are a few variations, all two-piece, and describes two links; other kinds not covered; the manual says which kind. Matches TM para 3-9 d(3) text ('a few variations', 'two-piece design'). C26 updated. | L06.md:174 now attributes the two-piece design and the two links to TM 9-8000, says other kinds of damper are not covered by the sources, and defers to the engine's manual; glossary 'Vibration damper' says the same."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:87 and 129; claims L06-C13",
+              "description": "The page says the gas pressure 'cancels inside' the engine, and the worked example repeats this. That holds for the force along the cylinder, but each power stroke's turning effect on the crankshaft is matched by an equal and opposite turning effect on the block, which rocks the engine on its mountings about the crankshaft's axis. That is how uneven power strokes (Counterexamples, Q34's 'power strokes' meaning, Q36's misfire candidate) reach the mountings. As written, a learner can conclude that combustion cannot shake the engine at all.",
+              "evidence": "Newton's third law, College Physics 2e p. 160; DOE ME-01 p. 9 (the flywheel reduces vibration by smoothing out the power strokes). The ledger note for C13 admits that the lesson makes no claim about the reaction on the mountings.",
+              "correction": "Limit the sentence to the force along the cylinder, and add one sentence (reasoning, Newton's third law): the turning push on the crankshaft is matched by an opposite turning push on the block, so uneven power strokes rock the engine about the crankshaft on its mountings. Add it to C13.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F002",
+              "round_found": 1,
+              "resolution": "L06.md:89 and :131 limit the cancellation to the push along the cylinder and add the turning reaction on the block and mountings (C13, reasoning, Newton's third law cited). The wording of the added sentence has a new minor defect ('small'), filed separately. | L06.md:89 limits the cancellation to the push along the cylinder and adds the opposite turning push on the block that reaches the mountings; C13 carries it as reasoning; :131 and References updated to 'along the cylinder'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:89 and :131 limit the cancellation to the push along the cylinder and add the turning reaction on the block and mountings (C13, reasoning, Newton's third law cited). The wording of the added sentence has a new minor defect ('small'), filed separately. | L06.md:89 limits the cancellation to the push along the cylinder and adds the opposite turning push on the block that reaches the mountings; C13 carries it as reasoning; :131 and References updated to 'along the cylinder'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:146 and 152",
+              "description": "The table shows '4 x 1.6 = +6.6 kN', and the tutor note '4 x -1.6 = -6.6 kN'. As written, 4 x 1.6 = 6.4. The 6.6 comes from the unrounded 1 644 N (4 x 1 644 = 6 576 N), but a novice checking the arithmetic will find it wrong.",
+              "evidence": "4 x 1.6 = 6.4; 4 x 1.644 = 6.58 (own script; ledger L06-C17 note concedes the rounding).",
+              "correction": "Write '4 x 1 644 N = 6 576 N, about +6.6 kN' (and the same for the tutor note), or '4 x 1.6 = 6.4, about 6.6 with the unrounded 1 644 N'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F003",
+              "round_found": 1,
+              "resolution": "L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN' and the tutor note '4 x -1 644 N = -6.6 kN'; checked 4 x 1 644 = 6 576. | L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN'; tutor note :154 '4 x -1 644 N = about -6.6 kN'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN' and the tutor note '4 x -1 644 N = -6.6 kN'; checked 4 x 1 644 = 6 576. | L06.md:148 '4 x 1 644 N = 6 576 N, about +6.6 kN'; tutor note :154 '4 x -1 644 N = about -6.6 kN'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 answer_criteria 1 and 3",
+              "description": "The rubric presents a diagnostic test (hold speed and change load: a change with load points to the damper, no change points to the inertia forces) as the way to tell the candidates apart. No source gives it, and no claim records it. Physically, torsional vibration is usually strongly speed-dependent (it peaks at particular speeds), which neither the lesson nor its sources teach. A misfire also changes with load, so the test does not separate the damper from the 'other candidate' the rubric asks for. A learner who answers 'the damper fault shows at particular speeds' could be wrongly marked down.",
+              "evidence": "No catalogued source discusses symptoms of a failed damper (L06-C31 note: 'No source describes further consequences'). Lesson L06-C29 note: resonance is not taught.",
+              "correction": "Mark the load test as reasoning in the ledger and in the criterion. Accept any observation that separates inertia forces (once per turn, grows with the square of speed, independent of load) from power-stroke effects. Drop 'not only on speed' as a defining sign of the damper, or add 'or at particular speeds' as also creditable. Note that a weak cylinder also changes with load.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F004",
+              "round_found": 1,
+              "resolution": "Q36 v2 criterion 1 drops the load clause; criterion 3 rests on once-per-turn growth with speed squared, credits 'particular speeds' unconfirmed, and accepts a load test only with the weak-cylinder caveat; C44 records it as reasoning. | Q36 v2 criterion 3 rests the discriminator on the once-per-turn, square-of-speed pattern; 'particular speeds' is creditable without confirmation; a load test counts only with the weak-cylinder caveat; C44 records it as reasoning and replaces the v1 test.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q36 v2 criterion 1 drops the load clause; criterion 3 rests on once-per-turn growth with speed squared, credits 'particular speeds' unconfirmed, and accepts a load test only with the weak-cylinder caveat; C44 records it as reasoning. | Q36 v2 criterion 3 rests the discriminator on the once-per-turn, square-of-speed pattern; 'particular speeds' is creditable without confirmation; a load test counts only with the weak-cylinder caveat; C44 records it as reasoning and replaces the v1 test."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:174 (and rubber-isolator wording)",
+              "description": "TM's account of the rubber type (stores energy as it speeds up, gives it back as it unwinds) is reproduced faithfully. Taken literally, though, a perfect spring that returns all its energy absorbs nothing. Real rubber dampers also lose some energy as heat in the rubber, and work by the outer ring's motion opposing the twist. The simplification is not labelled.",
+              "evidence": "TM para 3-9 d(3) p. 3-20; the sources go no further.",
+              "correction": "Optionally add 'as TM describes it; our sources do not explain the rubber type further'. Do not add physics without a source.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F005",
+              "round_found": 1,
+              "resolution": "L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.' C26 note explains why. | L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.'",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.' C26 note explains why. | L06.md:176 adds 'That is as far as TM 9-8000 explains the rubber type; our sources go no further.'"
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:178",
+              "description": "'A damper is round and centered ... it is not a counterweight' is absolute. Some engines carry a deliberate balance weight on the damper or flywheel. The sources are silent, and this hardly matters for an in-line six, but the misconception list (line 201) and the Q31(b) criterion treat any balancing role as wrong.",
+              "evidence": "No catalogued source covers external balance weights.",
+              "correction": "Hedge: 'A damper is normally round and centered...; whether anything on your engine's damper or flywheel is a balance weight comes from its manual.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F006",
+              "round_found": 1,
+              "resolution": "L06.md:180 'normally round and centered' and 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 updated. | L06.md:180 'normally round and centered' plus 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 matches.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:180 'normally round and centered' and 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 updated. | L06.md:180 'normally round and centered' plus 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'; C30 matches."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:104",
+              "description": "'No part turns twice as fast' is true of the engines drawn, but some in-line fours carry balance shafts that turn at twice crankshaft speed precisely to cancel the twice-per-turn force. The sources do not describe them: Heywood sec. 13.6.4 (scan 0383 L, about p. 734) only names balance shaft bearings.",
+              "evidence": "Heywood sec. 13.6.4 (OCR scan 0383 L): balance shaft bearings named, nothing more.",
+              "correction": "Say 'no part of these engines turns twice as fast' (or 'of the crankshaft').",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F007",
+              "round_found": 1,
+              "resolution": "L06.md:106 'No part of these engines turns twice as fast'; C12 note names balance shafts as outside the sources. (The figure 'Adding the arrows' still has the unhedged wording; filed in the FIG-L06 review.) | L06.md:106 'No part of these engines turns twice as fast'. (The adding-arrows figure heading and hover text still say it absolutely; reported in the FIG-L06 review.)",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:106 'No part of these engines turns twice as fast'; C12 note names balance shafts as outside the sources. (The figure 'Adding the arrows' still has the unhedged wording; filed in the FIG-L06 review.) | L06.md:106 'No part of these engines turns twice as fast'. (The adding-arrows figure heading and hover text still say it absolutely; reported in the FIG-L06 review.)"
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q34 answer_criteria 6; claims/L06.json",
+              "description": "The criterion says that limiting cylinder size is the designers' reason ('the reason designers limit cylinder size'). Heywood p. 20 supports it (an upper limit on cylinder size is set by the reciprocating masses' inertia forces), but no ledger claim records it, and the lesson does not teach it, so it should stay creditable but not required.",
+              "evidence": "Heywood p. 20 (page image): 'An upper limit on cylinder size is dictated by dynamic considerations'.",
+              "correction": "Add a claim citing Heywood p. 20 and keep this part of the verdict optional in the rubric.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F008",
+              "round_found": 1,
+              "resolution": "C43 added (Heywood p. 20, checked on the page image scan 0025: upper limit on cylinder size from dynamic considerations); Q34 criterion 6 makes it creditable, not required. | C43 cites Heywood p. 20 (page image checked by the generator); Q34 criterion 6 now marks the cylinder-size reason 'Credit if given, not required'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "C43 added (Heywood p. 20, checked on the page image scan 0025: upper limit on cylinder size from dynamic considerations); Q34 criterion 6 makes it creditable, not required. | C43 cites Heywood p. 20 (page image checked by the generator); Q34 criterion 6 now marks the cylinder-size reason 'Credit if given, not required'."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 answer_criteria 2",
+              "description": "A mismatched piston in an in-line six leaves a twice-per-turn residual (mass difference x r x omega^2 / R), and its rocking, as well as the once-per-turn residual. The criterion names only the once-per-turn part. It is still correct as far as it goes, since the once-per-turn part is R times larger.",
+              "evidence": "Own sums: the residual of one cylinder with extra mass dm is dm r w^2 (cos theta + cos 2theta / R) at its throw.",
+              "correction": "Optionally add 'and a smaller twice-per-turn part' so that a learner who says so is credited.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F009",
+              "round_found": 1,
+              "resolution": "Q36 v2 criterion 2 credits the smaller twice-per-turn part, 'the rod ratio times smaller' (correct: dm r w^2 / R against dm r w^2). | Q36 criterion 2 now credits 'a smaller twice-per-turn part, the rod ratio times smaller'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q36 v2 criterion 2 credits the smaller twice-per-turn part, 'the rod ratio times smaller' (correct: dm r w^2 / R against dm r w^2). | Q36 criterion 2 now credits 'a smaller twice-per-turn part, the rod ratio times smaller'."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:49",
+              "description": "'TM 9-8000 says the offset throws make the crankshaft tend to turn out of round' is the lesson's own paraphrase (the ledger note says so) of TM's 'rotate elliptically', yet it is attributed to TM. 'Out of round' is a standard shop term for a journal worn oval, and the lesson and bank use it in that sense as a wrong cause: line 200 and Q32(a)'s criterion ('A bent or out-of-round crankshaft is not credited'). A novice who takes line 49 at its word could give the page's own phrase and be marked down.",
+              "evidence": "TM_9-8000_CHG-1.txt (para 3-9 d(1)): 'tend to make the crankshaft rotate elliptically'; claims/L06.json C02 note; L06.md:200; assessments/L06.json Q32 criterion (a).",
+              "correction": "Say it plainly and keep 'out of round' for wear: e.g. 'TM 9-8000 says the weight of the offset throws makes the crankshaft tend to whirl off its center as it turns (it says rotate elliptically), and the piston and rod make that worse.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F010",
+              "round_found": 1,
+              "resolution": "L06.md:49 now 'swing off its center line as it turns (its words: rotate elliptically)'; TM para 3-9 d(1) reads 'rotate elliptically'; 'out of round' no longer used for this. | L06.md:49 now says the crankshaft tends to 'swing off its center line as it turns (its words: rotate elliptically)'; 'out of round' is used only for the wrong cause at :202.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:49 now 'swing off its center line as it turns (its words: rotate elliptically)'; TM para 3-9 d(1) reads 'rotate elliptically'; 'out of round' no longer used for this. | L06.md:49 now says the crankshaft tends to 'swing off its center line as it turns (its words: rotate elliptically)'; 'out of round' is used only for the wrong cause at :202."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 (b)-(d); lessons/L06.md:125-139",
+              "description": "Q32 is the only D2 mechanism item for O1, but parts (b) and (c) are the worked example's eight steps with new numbers (turns per second, angular speed, crank radius, r·ω², once-per-turn peak, ÷ R, add at TDC, subtract at BDC). Part (a) is answered by restating L06.md:26 or :59. Part (d)'s direction is stated in the 'One curve, two waves' caption ('A longer rod ... makes the twice-per-turn wave smaller'), and its setup (a rod 20% longer, block made taller) is L03's On your own 5. Not a copy of a worked case, so not blocking, but it gives little evidence of independent causal reasoning beyond the unit-level computation.",
+              "evidence": "L06.md:130-137 against Q32 criteria (b)-(c); L03.md:251-253; figures.json FIG-L06 two-waves caption.",
+              "correction": "Replace (b)-(c) with an operation the page does not work, for example: give the TDC and BDC totals (9.7 and 5.4 kN) and ask for the rod ratio and the once-per-turn peak, with the reasoning. Keep (d), or ask which total changes more and why. Do not use 90°/270° (that is the tutor's go-deeper question at L06.md:99).",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F011",
+              "round_found": 1,
+              "resolution": "Q32 v2 works backward from TDC/BDC totals to the two parts, the rod ratio and the speed; the page never works this direction. Numbers re-derived by script. | Q32 v2 works backward from the two totals (9.6 and 5.6 kN) to the two parts, the rod ratio and the speed, an operation the page does not work and that is not the 90/270 go-deeper question. A side effect (the rod-tilt cause is no longer asked anywhere) is a new finding.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q32 v2 works backward from TDC/BDC totals to the two parts, the rod ratio and the speed; the page never works this direction. Numbers re-derived by script. | Q32 v2 works backward from the two totals (9.6 and 5.6 kN) to the two parts, the rod ratio and the speed, an operation the page does not work and that is not the 90/270 go-deeper question. A side effect (the rod-tilt cause is no longer asked anywhere) is a new finding."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q35 (a), (b); lessons/L06.md:165-170",
+              "description": "Q35(a) ('which cylinders do most of it') and (b) ('why is the damper at the front') can be answered by recalling page sentences: 'It comes from the cylinders furthest from the output end...' and 'That is where the twisting motion is largest: the heavy flywheel and the load hold the other end'. Only (c), hardened rubber, needs an application. As the only mechanism item for O3, it mostly tests recall of an explanation.",
+              "evidence": "L06.md:167 and :170 against Q35 criteria (a) and (b); the 'A crankshaft twisting' figure also compares a front push with a rear push.",
+              "correction": "Change the configuration so the rule has to be applied, not recited: e.g. a stationary engine whose flywheel and load are at the timing-gear end. Where should the damper go, which cylinders twist the shaft most, and why?",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F012",
+              "round_found": 1,
+              "resolution": "Q35 v2 puts the flywheel at the cylinder-1 end, so the rule must be applied (cylinders 6 and 5; damper at the cylinder-6 end); consistent with C25, C28, C29 and TM's 'end opposite the output'. | Q35 v2 puts the flywheel and load at the cylinder-1 end, so (a) and (b) need the rule applied to a new layout (cylinders 6 and 5; damper at the cylinder-6 end) and the lesson-drawing answer is a listed misconception.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q35 v2 puts the flywheel at the cylinder-1 end, so the rule must be applied (cylinders 6 and 5; damper at the cylinder-6 end); consistent with C25, C28, C29 and TM's 'end opposite the output'. | Q35 v2 puts the flywheel and load at the cylinder-1 end, so (a) and (b) need the rule applied to a new layout (cylinders 6 and 5; damper at the cylinder-6 end) and the lesson-drawing answer is a listed misconception."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q33 criterion 5, Q34 criterion 1, Q36 criterion 2; curriculum L06-O2",
+              "description": "O2 asks the learner to separate shaking forces, end-to-end rocking, the spacing of power strokes and crankshaft twist, and to predict cancellation in an in-line four and an in-line six. No item requires rocking as an essential step: Q33 credits it only as 'Not essential', Q34 asks for shaking and power strokes only, and Q36 mentions it in parentheses. The in-line six prediction appears only inside Q36, which is not tagged O2. The page teaches rocking carefully (plank picture, mirror-image argument, V-6, in-line three practice), so the bank under-samples part of the objective.",
+              "evidence": "Q33 answer_criteria[4] 'Not essential, credit if given'; Q34 answer_criteria[0]; L06.md:61, 111, 116, 118, 157.",
+              "correction": "Make Q33's rocking criterion essential (cylinder 3's extra mass is off the middle, so the mirror image is broken and a once-per-turn rocking is left), or add a required rocking element to Q34 or Q36 and tag Q36 to O2 if its in-line six cancellation is meant to count.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F013",
+              "round_found": 1,
+              "resolution": "Q33 v2 asks about rocking and makes it essential (mirror image broken by cylinder 3's extra mass); physics checked: a once-per-turn force at cylinder 3 has a moment about the middle, the matched engine none. | Q33 v2 asks 'Does anything now rock the engine end to end?' and its rocking criterion is marked essential (mirror image broken by cylinder 3's extra mass). The in-line six prediction is still sampled only in Q36, which is not tagged O2: a separate note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q33 v2 asks about rocking and makes it essential (mirror image broken by cylinder 3's extra mass); physics checked: a once-per-turn force at cylinder 3 has a moment about the middle, the matched engine none. | Q33 v2 asks 'Does anything now rock the engine end to end?' and its rocking criterion is marked essential (mirror image broken by cylinder 3's extra mass). The in-line six prediction is still sampled only in Q36, which is not tagged O2: a separate note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:70-79 (Core mechanism 1)",
+              "description": "Core mechanism 1 explains the counterweight's pull and its limit (a heavier counterweight trades an up-and-down force for a sideways one) without pointing to any figure. The figure that draws exactly this, 'Parts that go round and parts that go up and down' with its 'Show the pulls' and 'Heavier counterweight' controls (leftover pull 0.50: up-and-down 0.50 at 0°, sideways 0.50 at 90°), sits in Core definitions, a chunk earlier, where the pulls have not been explained yet.",
+              "evidence": "Built page: the figure is placed after L06.md:55; Core mechanism 1 has no 'The figure ...' sentence; figure readouts recorded at 0°, 90° and 180° with both boxes ticked.",
+              "correction": "Add to Core mechanism 1: 'In the figure \"Parts that go round and parts that go up and down\", tick \"Show the pulls\", then \"Heavier counterweight\", and turn the crankshaft from 0° to 90°.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F014",
+              "round_found": 1,
+              "resolution": "L06.md:79 points to the figure 'Parts that go round and parts that go up and down', 'Show the pulls', 'Heavier counterweight', 0 to 90 degrees. | L06.md:79 points to 'Parts that go round and parts that go up and down' with the exact control names 'Show the pulls' and 'Heavier counterweight' and the 0 to 90 degree turn.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:79 points to the figure 'Parts that go round and parts that go up and down', 'Show the pulls', 'Heavier counterweight', 0 to 90 degrees. | L06.md:79 points to 'Parts that go round and parts that go up and down' with the exact control names 'Show the pulls' and 'Heavier counterweight' and the 0 to 90 degree turn."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:176 and :180; figures.json FIG-L06 dampers-tm caption",
+              "description": "TM 9-8000's damper drawing, which the page sends the learner to, calls the outer piece of the riveted-rubber type a 'small flywheel' that 'can move independently of flange'. The lesson has just defined the flywheel as the heavy wheel at the output end and put the damper 'away from the flywheel'. Neither the text nor the caption says the manual uses the word for the damper's outer piece. Q31(b) and Q35(b) rest on 'away from the flywheel'.",
+              "evidence": "Built page at 1280 px, 'Vibration dampers, as the manual draws them': the printed labels 'SMALL FLYWHEEL HELD TO STEEL FLANGE BY WASHER AND RIVETS' and 'FLYWHEEL CAN MOVE INDEPENDENTLY OF FLANGE'.",
+              "correction": "Add one sentence to L06.md:176 or the caption: 'In the riveted-rubber type the manual calls the outer piece a small flywheel; it is the damper's weight, not the engine's flywheel at the other end.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F015",
+              "round_found": 1,
+              "resolution": "L06.md:178 explains the manual's 'small flywheel' (label confirmed on TM Fig. 3-37); C27 updated. | L06.md:178 and the dampers-tm caption both explain the manual's 'small flywheel' as the damper's weight, not the engine's flywheel.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:178 explains the manual's 'small flywheel' (label confirmed on TM Fig. 3-37); C27 updated. | L06.md:178 and the dampers-tm caption both explain the manual's 'small flywheel' as the damper's weight, not the engine's flywheel."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:97",
+              "description": "The check against Lesson 3 reads 'cos 0° = 1 and cos 0° = 1' and 'cos 180° = −1 and cos 360° = 1' without saying that the second of each pair is cos 2θ. A math-uneasy reader sees a sentence that repeats itself and a 360° that comes from nowhere, in the one place where the formula is tied back to numbers they know.",
+              "evidence": "Built page at 375 px, Core mechanism, 'In symbols (optional)', last bullet.",
+              "correction": "Write 'cos θ = cos 0° = 1 and cos 2θ = cos 0° = 1' and 'cos θ = cos 180° = −1 and cos 2θ = cos 360° = 1'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F016",
+              "round_found": 1,
+              "resolution": "L06.md:99 labels cos theta and cos 2theta at TDC and BDC; values correct (cos 360 = 1). | L06.md:99 now reads 'cos theta = cos 0 = 1 and cos 2theta = cos 0 = 1' and 'cos theta = cos 180 = -1 and cos 2theta = cos 360 = 1'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L06.md:99 labels cos theta and cos 2theta at TDC and BDC; values correct (cos 360 = 1). | L06.md:99 now reads 'cos theta = cos 0 = 1 and cos 2theta = cos 0 = 1' and 'cos theta = cos 180 = -1 and cos 2theta = cos 360 = 1'."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q31, Q32 (validate answer-leakage warnings)",
+              "description": "Judged as false alarms. Q31's shared phrase 'go round with the crankshaft' is the name of a category the prompt has to give to ask for the sorting. Q32's 'the twice per turn part' is a premise the prompt states so that it can ask where the part comes from. Neither gives an answer away; Q32's weakness is rehearsal (separate finding), not leakage.",
+              "evidence": "study.py validate output: WARN Q31 ('go round with the crankshaft'), WARN Q32 ('the twice per turn part').",
+              "correction": "None needed for the warnings.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F017",
+              "round_found": 1,
+              "resolution": "No change was needed; the warnings remain false alarms, and Q31/Q32 v2 prompts give no answer away. | No change was needed. Re-run of study.py validate: the Q32 warning is gone with the new prompt; the Q31 warning remains and is still a false alarm (category name).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "No change was needed; the warnings remain false alarms, and Q31/Q32 v2 prompts give no answer away. | No change was needed. Re-run of study.py validate: the Q32 warning is gone with the new prompt; the Q31 warning remains and is still a false alarm (category name)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 criterion 1",
+              "description": "The damper criterion builds in 'it should depend on how hard the engine is working (load)'. The page never says that a power stroke's push grows with load (L05:120 only notes that the load changes). Criterion 3 also accepts the once-per-turn rhythm as the discriminator, so the item stays fair if the load clause is not treated as essential.",
+              "evidence": "Q36 answer_criteria[0] and [2]; L06.md:164-168; L05.md:120.",
+              "correction": "Mark the load clause as one acceptable discriminator, not an essential step, or say on the page that a power stroke pushes harder when the engine works harder.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F018",
+              "round_found": 1,
+              "resolution": "Load clause removed from Q36 criterion 1. | The load clause is gone from Q36 criterion 1; load appears only as a conditional, non-essential test in criterion 3.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Load clause removed from Q36 criterion 1. | The load clause is gone from Q36 criterion 1; load appears only as a conditional, non-essential test in criterion 3."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 criteria 1 and 3",
+              "description": "For the technical reviewer: the proposed test (a change with load points to the damper; growth with speed but not with load points to the piston) presents twisting vibration as load-driven. Twisting vibration from a failed damper is usually strongest near particular speeds. The course deliberately does not teach that, and the criteria hedge with 'not only on speed', but the test may mislead in the shop. Unverified against the course sources.",
+              "evidence": "Q36 criterion 1 'should depend on how hard the engine is working (load), not only on speed'; the figure tests forbid 'resonance' (tools/test_fig_l06.py FORBIDDEN).",
+              "correction": "Check against the sources. If they do not support load as the discriminator, use only the once-per-turn rhythm, and leave the rest to the manual or the mechanic.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F019",
+              "round_found": 1,
+              "resolution": "Q36 no longer presents load as the discriminator; sources (TM, Heywood, DOE) contain nothing on critical speeds, and the rubric credits that idea only as unconfirmed. | Load is no longer the discriminator; particular-speed answers are credited without the tutor confirming them; C44 states the reasoning.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q36 no longer presents load as the discriminator; sources (TM, Heywood, DOE) contain nothing on critical speeds, and the rubric credits that idea only as unconfirmed. | Load is no longer the discriminator; particular-speed answers are credited without the tutor confirming them; C44 states the reasoning."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32, Q33, Q34",
+              "description": "All three D2 balance items run through the same chain: rpm to turns per second, to angular speed, to r·ω², times mass, divided by R. One arithmetic habit (for example leaving the stroke as the radius) would sink three items at once for a learner uneasy with math. The criteria list the numbers separately from the reasoning, so the tutor can still credit the causal steps.",
+              "evidence": "Q32 criterion (b), Q33 criterion 2, Q34 criteria 2-3.",
+              "correction": "Tutor guidance: score the reasoning criteria separately from arithmetic slips, and note a repeated arithmetic error as such rather than as a mechanism gap.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F020",
+              "round_found": 1,
+              "resolution": "Check for understanding now tells the tutor to score reasoning separately from arithmetic slips for Q32-Q34. | L06.md:214 tells the tutor to score reasoning separately from arithmetic slips and to record a repeated arithmetic error as such.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Check for understanding now tells the tutor to score reasoning separately from arithmetic slips for Q32-Q34. | L06.md:214 tells the tutor to score reasoning separately from arithmetic slips and to record a repeated arithmetic error as such."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:191 (Shop connection)",
+              "description": "'If it has, it is on the end of the crankshaft away from the flywheel' states a general TM rule as fact about the learner's engine, which the repository does not identify (state/learner.md: model not confirmed).",
+              "evidence": "state/learner.md 'Shop context'; L06.md:170 (TM: at the end opposite the output).",
+              "correction": "Hedge it: 'TM 9-8000 puts it at the end away from the flywheel; the manual shows where it is on this engine.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F021",
+              "round_found": 1,
+              "resolution": "Shop connection attributes the location to TM and says the manual shows where it is on this engine. | L06.md:193 'TM 9-8000 puts it on the end ... away from the flywheel (the front, in its drawing); the manual shows where it is on this engine.'",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Shop connection attributes the location to TM and says the manual shows where it is on this engine. | L06.md:193 'TM 9-8000 puts it on the end ... away from the flywheel (the front, in its drawing); the manual shows where it is on this engine.'"
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:4 (Duration)",
+              "description": "'About 50 minutes for a confident learner' looks optimistic for about 3 900 learner words, seven chat stops, one worked calculation, a fill-in table and an independent exercise. L05, with a comparable load, says 60. The novice advice (two sessions) is sound.",
+              "evidence": "Word counts of the learner markdown embedded in the built page; L05.md:4.",
+              "correction": "Say about 60 to 70 minutes for a confident learner, or leave the two-session advice to carry the estimate.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F022",
+              "round_found": 1,
+              "resolution": "Duration about 70 minutes; curriculum time_minutes 70. | Duration 70 minutes on L06.md:4 and time_minutes 70 in curriculum.json; built page chip shows 'About 70 min'. Realistic for about 3 600 learner words, seven stops, a worked calculation and a table.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Duration about 70 minutes; curriculum time_minutes 70. | Duration 70 minutes on L06.md:4 and time_minutes 70 in curriculum.json; built page chip shows 'About 70 min'. Realistic for about 3 600 learner words, seven stops, a worked calculation and a table."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:155 (On your own, step 1)",
+              "description": "The independent step 'show with arrows that both totals are zero with cylinder 1 at 0° and at 30°' can be read straight off the 'Adding the arrows' figure: choose In-line six, set 30° and show the sums. As a self-check that is useful, but used first it turns the independent step into a readout.",
+              "evidence": "Figure readout with the sums shown: 'In-line six ... once per turn 0.00; twice per turn 0.00'.",
+              "correction": "Tutor note: ask for the learner's own arrow sketch before they uncover the sums.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F023",
+              "round_found": 1,
+              "resolution": "On-your-own tutor note asks for the learner's own sketch before the figure's sums. | Tutor note L06.md:161 asks for the learner's own arrow sketch before the sums are shown in 'Adding the arrows'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "On-your-own tutor note asks for the learner's own sketch before the figure's sums. | Tutor note L06.md:161 asks for the learner's own arrow sketch before the sums are shown in 'Adding the arrows'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:89; claims/L06.json L06-C13 text",
+              "description": "The new sentence says the push that turns the crankshaft 'is matched by an equal push the opposite way on the block, so each power stroke also gives the engine a small turning push on its mountings'. 'Small' contradicts 'equal' in the same sentence: the turning push on the block and mountings is as large as the turning push on the crankshaft, which is the engine's whole torque (that reaction is what the mountings exist to carry). No source gives a size, and the C13 note itself says 'No sizes are claimed'. A learner can take away that the torque reaction is negligible.",
+              "evidence": "Newton's third law (College Physics 2e sec. 4.4, cited in C13): equal in magnitude. C13 note: 'No sizes are claimed.' The reaction reaches the block through the piston side thrust on the liner (Heywood p. 732, eq. 13.16, page image) and the main bearings; nothing makes it smaller than the turning push itself.",
+              "correction": "Delete 'small' in L06.md:89 and in the C13 text (e.g. 'each power stroke also gives the engine a turning push on its mountings, against the crankshaft's turn, as large as the push that turns the crankshaft'); no source-free size beyond 'equal'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F024",
+              "round_found": 2,
+              "resolution": "'small' is gone from L06.md:89 and from the C13 text; the C13 note records the change and the third-law reason. No other 'small turning push' in the lesson, bank or claims. | L06.md:89 now reads 'gives the engine a turning push on its mountings, against the crankshaft's turn'; 'small' is gone from the C13 text too, and the C13 note records why. The sentence is clear and uses nothing it has not explained ('mountings' is everyday shop language).",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "'small' is gone from L06.md:89 and from the C13 text; the C13 note records the change and the third-law reason. No other 'small turning push' in the lesson, bank or claims. | L06.md:89 now reads 'gives the engine a turning push on its mountings, against the crankshaft's turn'; 'small' is gone from the C13 text too, and the C13 note records why. The sentence is clear and uses nothing it has not explained ('mountings' is everyday shop language)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json:188 (Q36 v2 criterion 3); claims L06-C44",
+              "description": "The criterion reads a once-per-turn shake growing with speed squared as pointing to the mismatched piston, and 'a vibration that does not follow that pattern' as pointing 'toward the power strokes (the damper or a cylinder)'. Both inferences are wider than the reasoning supports: anything out of balance that turns with the crankshaft (criterion 4's 'something fitted to the flywheel end') gives the same once-per-turn, speed-squared pattern, and a vibration that is not once per turn may equally come from loose mountings, also listed in criterion 4. Fair as a discriminator between the two named candidates, which is what the item asks, so it does not mis-score; but the rubric states the second inference as the expected one.",
+              "evidence": "Q36 criterion 4 lists 'loose engine mountings, or something fitted to the flywheel end' as other candidates; C42/C14: any rotating or reciprocating imbalance gives a force proportional to the square of speed.",
+              "correction": "Optional: '... points away from the piston, toward the other candidates (the power strokes, the damper or a cylinder, or the mountings); a once-per-turn pattern also fits anything out of balance that turns with the crankshaft.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F025",
+              "round_found": 2,
+              "resolution": "Q36 v3 criterion 3 now says a once-per-turn, speed-squared shake fits anything out of balance that moves once per turn (the piston being the one the scenario supplies) and that another pattern points to the other candidates, mountings included; C44 matches. Technically correct. | Q36 v3 criterion 3 now says the once-per-turn, speed-squared pattern fits anything out of balance that moves once per turn, the piston being the one the scenario supplies, and that a different pattern points to the other candidates, mountings included. C44 matches. The criterion is fair to both named candidates and no longer states a wider inference as the expected one.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Q36 v3 criterion 3 now says a once-per-turn, speed-squared shake fits anything out of balance that moves once per turn (the piston being the one the scenario supplies) and that another pattern points to the other candidates, mountings included; C44 matches. Technically correct. | Q36 v3 criterion 3 now says the once-per-turn, speed-squared pattern fits anything out of balance that moves once per turn, the piston being the one the scenario supplies, and that a different pattern points to the other candidates, mountings included. C44 matches. The criterion is fair to both named candidates and no longer states a wider inference as the expected one."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 v2; curriculum L06-O1; lessons/L06.md:18 and :202",
+              "description": "Replacing Q32 removed the bank's only question on why there is a twice-per-turn part at all. L06-O1 says the learner explains why the force has the two parts, 'the second coming from the rod's tilt', and the page lists the bent or out-of-round crankshaft as a misconception to probe, but no item (Q31-Q36) now asks for the cause or probes that misconception. Q32 v2 uses the directions of the two parts at TDC and BDC, not their origin, so O1 can be judged shown without the causal link it names.",
+              "evidence": "No criterion in Q31-Q36 mentions the rod's tilt; Q32 v1 criterion (a) did ('From the connecting rod's tilt ...').",
+              "correction": "Add a short part to Q32 that needs the cause applied, not recited, for example: '(d) A rebuilt version has a longer connecting rod, everything else the same, at the same speed. Which of your two parts changes, which way, and why does the rod's length matter to it? What happens to the TDC and BDC totals?' Criterion: the twice-per-turn part comes from the rod's tilt; a longer rod tilts less, so it shrinks (divided by the larger R) and the once-per-turn part is unchanged; the TDC total falls and the BDC total rises. Accept that the 'One curve, two waves' caption states the direction (FIG-L06-F013), so score the reason, not the direction.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F026",
+              "round_found": 2,
+              "resolution": "Q32 v3 part (d) (longer rod, same reciprocating mass and speed) requires the rod's tilt as the cause; criterion scores the reason; misconceptions include the bent/out-of-round crankshaft. Physics checked: secondary peak = primary/R falls as R rises; primary m r omega^2 independent of rod length, stays 7.6 kN. | Q32 v3 part (d) (longer rod) requires the rod's tilt as the reason and lists the bent or out-of-round crankshaft misconception, so L06-O1's causal link is now asked for. The application half of the suggestion (what happens to the TDC and BDC totals) was not taken up; see the new note on Q32 (d).",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Q32 v3 part (d) (longer rod, same reciprocating mass and speed) requires the rod's tilt as the cause; criterion scores the reason; misconceptions include the bent/out-of-round crankshaft. Physics checked: secondary peak = primary/R falls as R rises; primary m r omega^2 independent of rod length, stays 7.6 kN. | Q32 v3 part (d) (longer rod) requires the rod's tilt as the reason and lists the bent or out-of-round crankshaft misconception, so L06-O1's causal link is now asked for. The application half of the suggestion (what happens to the TDC and BDC totals) was not taken up; see the new note on Q32 (d)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 (a); lessons/L06.md:83-87, :138-139",
+              "description": "Q32(a) asks the learner to undo a sum and a difference (P + S = 9.6, P - S = 5.6). The page only works forward (add at TDC, subtract at BDC). Solving the pair is fair for D2, and L03 has already taught working backwards, but for a learner uneasy with math it is the step most likely to stall, and the bank gives the tutor no first hint.",
+              "evidence": "L03.md:261 (working backwards) exists; nothing on L06 models recovering two parts from their sum and difference.",
+              "correction": "Optional tutor guidance in Check for understanding: first hint 'What is the gap between 9.6 and 5.6 made of?' (two twice-per-turn peaks); count it as a hint.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F027",
+              "round_found": 2,
+              "resolution": "Check for understanding (L06.md:214) now gives the first hint for Q32 (a), counted as a hint. | L06.md:214 now gives the first hint for Q32 (a), 'What is the gap between 9.6 and 5.6 made of?', and says to count it.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Check for understanding (L06.md:214) now gives the first hint for Q32 (a), counted as a hint. | L06.md:214 now gives the first hint for Q32 (a), 'What is the gap between 9.6 and 5.6 made of?', and says to count it."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q36 objective_ids; curriculum L06-O2",
+              "description": "L06-O2 asks for a prediction of what cancels in an in-line four and an in-line six. Q33 and Q34 (tagged O2) both use an in-line four; the in-line six cancellation is needed only in Q36, which is tagged O3 and O1, so O2 evidence never includes the six. The rocking part of O2 is now covered by Q33.",
+              "evidence": "Q33 and Q34: in-line four; Q36: in-line six, objective_ids [L06-O3, L06-O1].",
+              "correction": "Tag Q36 with L06-O2 as well (its criterion 2 needs the six's cancellation and its failure), or accept the gap explicitly in the advancement criteria.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F028",
+              "round_found": 2,
+              "resolution": "Q36 now tagged L06-O3, L06-O1, L06-O2; criterion 2 needs the six's cancellation failing and the rocking. | Q36 now carries L06-O2. Its criterion 2 needs the in-line six's cancellation, how one heavier piston breaks it, and the rocking; criterion 3 needs the shaking forces kept apart from the power strokes and the twist (O2's 'smoother' half). This samples O2 for the six, though not by drawing the arrows; the arrow prediction for the six is practised in 'On your own' 1 and asked in the bank only for the four (Q33, Q34). Acceptable at this depth.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Q36 now tagged L06-O3, L06-O1, L06-O2; criterion 2 needs the six's cancellation failing and the rocking. | Q36 now carries L06-O2. Its criterion 2 needs the in-line six's cancellation, how one heavier piston breaks it, and the rocking; criterion 3 needs the shaking forces kept apart from the power strokes and the twist (O2's 'smoother' half). This samples O2 for the six, though not by drawing the arrows; the arrow prediction for the six is practised in 'On your own' 1 and asked in the bank only for the four (Q33, Q34). Acceptable at this depth."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:61, :113, :159; assessments/L06.json Q33 criterion 5",
+              "description": "Q33's essential rocking step involves a single leftover force away from the middle, which both shakes and rocks the engine. The page defines rocking only with equal and opposite pushes (the plank) and shows 'no mirror image, so it rocks' only for the in-line three, where the totals cancel. The criterion's mirror-image argument is derivable from the page, but a learner may reasonably say 'one force, so it shakes, not rocks'.",
+              "evidence": "L06.md:61 'equal and opposite forces at two places along its length rock it end to end'.",
+              "correction": "Optional: add one sentence to the rocking definition, e.g. 'A single push away from the middle does both: it shakes the plank and rocks it.' Otherwise the tutor should treat 'shakes and also tilts, because it is not at the middle' as meeting the criterion.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F029",
+              "round_found": 2,
+              "resolution": "Rocking definition (L06.md:61) adds that a single push away from the middle rocks as well as moves the engine; claim C45 (reasoning) supports it and its College Physics citations (pp. 362-364) say what is claimed. | L06.md:61 adds 'A single push away from the engine's middle also rocks it end to end, as well as moving it as a whole.' Clear, uses only words already explained, and gives Q33's rocking criterion and Q36 criterion 2 a stated basis (C45). It changes the meaning of the tutor note at :67; see the new note.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Rocking definition (L06.md:61) adds that a single push away from the middle rocks as well as moves the engine; claim C45 (reasoning) supports it and its College Physics citations (pp. 362-364) say what is claimed. | L06.md:61 adds 'A single push away from the engine's middle also rocks it end to end, as well as moving it as a whole.' Clear, uses only words already explained, and gives Q33's rocking criterion and Q36 criterion 2 a stated basis (C45). It changes the meaning of the tutor note at :67; see the new note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:83-101 (Core mechanism chunk)",
+              "description": "The added gas-turning sentences and figure pointer bring the Core mechanism chunk from about 710 to about 815 learner words, plus the optional symbols block and two figures. Still within the plan's 'no reading chunk much over 800 words', but it is now the longest chunk and the densest for this learner.",
+              "evidence": "Word count of the section text without tutor notes: 712 at 6f96f60, 814 at 5877551.",
+              "correction": "None required; if it reads heavy in a session, the optional 'In symbols' block can be folded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F030",
+              "round_found": 2,
+              "resolution": "Unchanged and none required: the Core mechanism chunk is still about 815 learner words (one word fewer); stays a note. | Unchanged and still true: the Core mechanism chunk is about 815 learner words plus the optional symbols block and two figures, the longest chunk. Round 2 asked for no change; this stays a note for the tutor (fold 'In symbols' if it reads heavy).",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged and none required: the Core mechanism chunk is still about 815 learner words (one word fewer); stays a note. | Unchanged and still true: the Core mechanism chunk is about 815 learner words plus the optional symbols block and two figures, the longest chunk. Round 2 asked for no change; this stays a note for the tutor (fold 'In symbols' if it reads heavy)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json:53 (Q32 v3 prompt, part (d))",
+              "description": "Part (d) says the engine is rebuilt with a longer connecting rod and fixes the reciprocating mass and speed, but does not say the crankshaft (crank radius, stroke) is unchanged, which the criterion assumes ('for the same crank radius'). 'The same engine' implies it, so the item is not wrong, but a careful learner could ask.",
+              "evidence": "Criterion (d) depends on R = rod length / crank radius rising, which needs the crank radius fixed.",
+              "correction": "Optional: '... rebuilt with a longer connecting rod on the same crankshaft (same stroke); take the reciprocating mass as unchanged ...'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F031",
+              "round_found": 3
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:61; claims/L06.json L06-C45",
+              "description": "'A single push away from the engine's middle' is correct if 'middle' means the engine's center of mass (the point a single force must act through to move it without turning it); the book's torque is about a chosen pivot. For D2 the simplification is fine and the plank picture makes 'middle' natural; it is stated here only so the tutor does not overclaim it as the geometric midpoint for an engine whose mass is not even along its length (heavy flywheel end).",
+              "evidence": "College Physics 2e p. 364: torque depends on the distance from the pivot to where the force acts; C45 note: applying it to a free engine is reasoning.",
+              "correction": "None required; optionally add to the C45 note that 'middle' stands for the engine's center of mass.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F032",
+              "round_found": 3
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:67 (tutor note after Core definitions)",
+              "description": "The tutor note's expected answer says 'forces at the same place cannot rock it'. Six lines above, the new sentence at :61 says a single push away from the middle does rock the engine. Read in the plank's frame (two equal and opposite pushes) the note is still true, because such pushes at one place cancel. Read generally it contradicts the page, and a tutor could mark down a learner who correctly says 'one push near the end would rock it too'.",
+              "evidence": "L06.md:61 'A single push away from the engine's middle also rocks it end to end'; L06.md:67 'forces at the same place cannot rock it'",
+              "correction": "Make the expected answer say: '(Expected: at different places along its length; two equal and opposite pushes at the same place cancel and cannot rock it. Accept also: a single push away from the middle rocks it as well as shaking it.)'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F033",
+              "round_found": 3
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 v3 part (d) and its demands",
+              "description": "Both halves of part (d) are given to the learner before the item. The direction comes from the 'One curve, two waves' caption ('A longer rod (larger rod ratio) makes the twice-per-turn wave smaller'), the figure's rod-ratio slider and L03 'On your own 5'. The reason comes from L06.md:26 ('The difference comes from the rod's tilt'), :58 ('a very long rod that hardly tilts') and the figure's hover texts for the two waves. So (d) shows the learner can recall and join two stated sentences. That is fair for O1's 'explain why', and the criterion rightly scores only the reason. But it does not ask the learner to use the cause on a new case, and the added 'predict-change' demand is earned only by a direction the caption states. Q32 stays D2 through (a) to (c), so no proficiency decision changes.",
+              "evidence": "figures.json two-waves caption; l06-figures.js:510-511 hover texts ('It comes from the rod's tilt'); L03.md:251-258 On your own 5",
+              "correction": "Either drop 'predict-change' from Q32's demands, or restore the part round 2 proposed so that the cause has to be used: '... What then happens to the forces at TDC and at BDC?' Criterion: the twice-per-turn part shrinks and the once-per-turn part stays 7.6 kN, so the TDC total falls and the BDC total (toward the crankshaft) rises. They move toward each other, the very-long-rod limit.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F034",
+              "round_found": 3
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json Q32 v3 criterion (d)",
+              "description": "The criterion credits nothing without 'the rod's tilt' as the reason. A learner may answer from the formula the page teaches: 'the twice-per-turn part is the once-per-turn part divided by the rod ratio, a longer rod raises the rod ratio, and the once-per-turn peak (m·r·ω²) has no rod in it'. That is a correct reason at the formula level, and the criterion lists it only in brackets as support. The criterion does not say whether to ask a follow-up or score it as missing. METHOD §3 has the tutor clarify before scoring, but the rubric should say so.",
+              "evidence": "Criterion (d): 'without the rod's tilt as the reason is not credited'; L06.md:91 'divided by the rod ratio R'",
+              "correction": "Add to criterion (d): 'If the learner gives only the divide-by-R reason, ask once why the rod ratio appears there (what the rod does that a very long rod would not), without hinting at the tilt; credit if the tilt then comes, unprompted.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F035",
+              "round_found": 3
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-13T21:32:13+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 3,
+        "content_hash": "d4a28c277fb8c86a248778a90e8080612f6d70d6b1e7e99fba5b1da7f605a54a",
+        "notes": "",
+        "open_findings": [
+          "L06-F030",
+          "L06-F031",
+          "L06-F032",
+          "L06-F033",
+          "L06-F034",
+          "L06-F035"
+        ]
+      }
+    },
+    {
+      "started": "2026-12-13T21:48:43+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-13T21:48:43+00:00",
+          "content_hash": "366db07b2c7cc4f9c28dae239ee0ff52a87789dab0e50b25785394e4f47a0ee5",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "fec7df8",
+                "notes": "Delta review of L06 since fec7df8, technical focus; Gate A examined in depth (the tutor note, Q32 v4 prompt, demands and criterion (d), the C45 note, the manifest mappings), B-D light pass. Re-derived Q32: (9.6+5.6)/2 = 7.6 kN, (9.6-5.6)/2 = 2.0 kN, R = 3.8, omega^2 = 7600/(1.5 x 0.050) = 101 333, omega = 318.3 rad/s, 50.66 rev/s, about 3 040 rpm. With the same crank radius (now stated) and a longer rod, the twice-per-turn peak m r omega^2 / R falls and the once-per-turn peak m r omega^2 stays 7.6 kN; criterion (d)'s physics is right. Tutor note: two equal and opposite pushes at one place cancel (zero net force, zero moment); a single push off the center of mass both moves and turns a free body (C22, C45; OpenStax 9.1-9.2), so the accepted answers are correct. study.py changes: 5 changed lines, every factual one mapped; the diff touches nothing else in the lesson, bank or ledger. Leftover F030 (B) is reported in the teaching-focus report; F031, F032, F033 are fixed in the current files."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "fec7df8",
+                "notes": "Delta review of L06 since fec7df8, teaching focus; gates B, C and D examined in depth, Gate A only as noticed (the technical report holds A). Checked: the tutor note at L06.md:67 now agrees with :61 and accepts the single-push answer, so a learner who says 'one push near the end rocks it too' is not marked down (F033 fixed). Q32 v4: (d) names the same crankshaft (F031 fixed); the demands are now explain + quantify, so the item is still D2 on 'quantify' (D2 in the vocabulary), honestly labelled, and still a mechanism item (it reasons from the direction of each part to the split, which differs from Q31's identify/describe, Q33's adding arrows across cylinders and Q34/Q36's transfer). Objective coverage is unchanged: O1 is still covered by Q31-Q34, and 'predict-change' is still exercised by Q33 and Q35. Criterion (d) now says what to do with a formula-only reason (F035 addressed). The lesson text at :214 still describes Q32 correctly. F032 and F034 are settled by the C45 note and the label change."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "fec7df8"
+          },
+          "sources_used": [
+            "openstax-college-physics-2e: sec. 9.1-9.2 pp. 362-364 (as cited in C45); sec. 6.5 p. 247 (center of mass definition, checked for the C45 note)",
+            "claims/L06.json: C09, C10, C22, C41, C45",
+            "lessons/L06.md 55-67, 214; assessments/L06.json Q32",
+            "METHOD.md sections 3, 5, 11",
+            "lessons/L06.md 55-67, 83-101, 214",
+            "assessments/L06.json Q31-Q36",
+            "claims/L06.json C22, C45"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All changed lines are technically correct. The tutor note's expected answer now holds in general, Q32 (d) fixes the crankshaft so its criterion's 'same crank radius' is given, and criterion (d)'s physics and the formula-only route are right. Two notes: the C45 note now relies on 'center of mass' without citing where the book defines it, and C41's 'where' still names Q32 version 2. | The changes resolve the round 3 notes they target. The tutor note is now fair, Q32 (d) is unambiguous and labelled honestly at D2, and the objectives are still covered. One note: the new follow-up in criterion (d) does not say whether it counts as a hint. The older chunk-length note is unchanged.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json:942 (L06-C45 note)",
+              "description": "The new sentence defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. That is correct for a free body, but neither of C45's citations (sec. 9.1, 9.2) defines center of mass.",
+              "evidence": "OpenStax College Physics 2e sec. 6.5, printed p. 247, introduces the center of mass and says a system responds to external forces as if its mass were concentrated there.",
+              "correction": "Add the citation 'sec. 6.5, p. 247 (printed): center of mass', or mark the sentence as reasoning from it.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F036",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json:843 (L06-C41 where)",
+              "description": "C41 is mapped to the changed Q32 prompt, but its 'where' still reads 'Q32 (version 2)'; the item is now version 4. The numbers C41 checks are unchanged and still correct.",
+              "evidence": "assessments/L06.json Q32 \"version\": 4; C41 \"where\": \"Q32 (version 2)\".",
+              "correction": "Change C41's 'where' to 'Q32 (a)-(c)' or 'Q32 (version 4)'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F037",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json:58 (Q32 v4 criterion (d), last sentence)",
+              "description": "After a formula-only answer, the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes. It does not say whether that question is the uncounted clarifying question of METHOD section 3 or a counted hint, and so whether a tilt that comes after it counts as independent. Section 3 allows an uncounted question only if it adds no information and does not point at the missing step. This question only repeats the prompt's own 'why' one level down, so it probably qualifies, but tutors could record it differently.",
+              "evidence": "METHOD.md:65 (a clarifying question is not a hint only if it adds no information and does not point at the missing step); the criterion says 'ask once why the rod ratio appears in that part'.",
+              "correction": "Add a few words, for example '(this is the neutral clarifying question of METHOD section 3, not a hint)', or say it counts as one hint.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F038",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:83-101 (Core mechanism chunk)",
+              "description": "Still present (former L06-F030; this chunk is unchanged). The Core mechanism chunk is about 815 learner words plus the optional symbols block and two figures: the longest and densest chunk for this learner, though still within the plan's 'not much over 800 words'.",
+              "evidence": "git diff fec7df8 6583715 does not touch lines 83-101.",
+              "correction": "Optional: move the optional symbols block into a fold, or split the chunk with a chat stop.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F039",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-13T21:48:44+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "366db07b2c7cc4f9c28dae239ee0ff52a87789dab0e50b25785394e4f47a0ee5",
+        "notes": "",
+        "open_findings": [
+          "L06-F036",
+          "L06-F037",
+          "L06-F038",
+          "L06-F039"
+        ]
+      }
+    },
+    {
+      "started": "2026-12-14T16:26:15+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-14T16:26:15+00:00",
+          "content_hash": "fe0956f8f9a5457dacb7b446ab400f8a24cb50c24969cc060cc4f37c35234b8e",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "cca6930",
+                "notes": "Delta review against cca6930 (content hash fe0956f8... confirmed on the current files). Examined in depth: Gate A (the new paragraph at L06.md:180, claim L06-C46, the change manifest's mapping, the cited TM 9-8000 locations, a grep of every acquired source text for the name, and consistency with C28-C31 and the 'What it is not' paragraph). Gates B-D light pass only: no bank item or figure changed; the new line does not alter any item's answer. Leftover findings are split by gate between this report and the teaching report so that merged rounds do not duplicate them: the Gate A leftovers (former L06-F036, F037) are re-reported here; former F038 (D) and F039 (B) are in L06-teaching.json. Not checked: whether mechanics really 'often' say 'harmonic balancer' (no catalogued source covers shop usage; the validator's general knowledge agrees, which is not evidence); NAVEDTRA 14264C and the engine manual are not acquired, so whether they use the name is unknown. No Heywood page images were needed (no Heywood number changed). Nothing in the repository was edited."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "cca6930",
+                "notes": "Delta review against cca6930 (content hash confirmed). Examined in depth: Gates B, C and D as they bear on the one added paragraph (L06.md:180): placement in the twisting chunk, load (that chunk is about 650 learner words after the change, under the plan's 800), plain language, whether it answers or leaks any bank item (Q31(b), Q35, Q36 checked: it restates what the approved 'What it is not' paragraph already teaches, so it adds no leakage), and the term marking it now gets from the glossary. Gate A: light pass only. Leftover findings are split by gate with the technical report: former L06-F038 (D) and F039 (B) are re-reported here; F036 and F037 (A) are in L06-technical.json. Not examined: items, figures and chunks the change does not touch. Nothing in the repository was edited."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "cca6930"
+          },
+          "sources_used": [
+            "tm-9-8000: Definition of Terms entry 'Vibration Damper' (text lines near 24336); para 3-9 d(3), PDF page 95 = printed p. 3-20 (two-piece damper, friction-clutch and rubber links, absorbs torsional vibration)",
+            "all acquired source texts (tm-9-8000, doe-hdbk-1018-v1, heywood-1e OCR, mit-2-61 lec1/2/15/16/19/20, openstax-college-physics-2e): grep for 'harmonic balanc' and 'balancer', no hit",
+            "spine/M04-camshaft-and-valvetrain.md line 22 (curriculum framing: 'harmonic balancer' listed as a common shop term not found in the catalogued sources)",
+            "course files read: lessons/L06.md (twisting section and surroundings), claims/L06.json (C24, C28-C31, C41, C45, C46), claims/L08.json (L08-C05 precedent), assessments/L06.json (Q31, Q32, Q35, Q36), plans/L06.md, plans/L06-figures.md, plans/L07-figures.md, glossary.json (vibration-damper)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The one added paragraph is accurate as far as the course's sources can show: TM 9-8000 names the part 'vibration damper' and gives its purpose as absorbing vibration (p. 3-20 and Definition of Terms), and no acquired source text uses 'harmonic balancer'. The page says plainly that the name is unsourced, and the manifest's mapping to L06-C46 is correct. Remaining points are notes: C46's status label for a usage statement, 'none of the catalogued sources' covering sources that were never searched, a categorical 'not to balance' that the next paragraph hedges, and two unchanged ledger notes carried from the last cycle. | The added paragraph is short, plain and well placed: it names the shop term once, says it is unsourced, tells the learner to check the manual's name, and leads straight into 'What it is not', which explains why the damper is not a counterweight. It gives away nothing a bank item asks that the approved page did not already teach, and it meets the learner's need to talk to mechanics. The only open points are the two unchanged notes carried from the last cycle.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 status and kind)",
+              "description": "C46 is 'reasoning' / 'simplified-model', but its first sentence (mechanics often call the part a harmonic balancer) does not follow from any cited principle: it is the tutor's general knowledge, as the note itself says. sources/README.md defines 'reasoning' as following from cited principles with the chain written out. Only the last sentence ('can mislead ... not to balance') is reasoning, from C30. The honesty is all in the note and on the page, and L08-C05 set the same pattern, so this is a labelling point only.",
+              "evidence": "sources/README.md, How a reviewer checks a lesson, step 5 (statuses); C46 note: 'The usage itself is the tutor's general knowledge'",
+              "correction": "Optional: cite spine/M04-camshaft-and-valvetrain.md line 22 (which records the name as a common shop term absent from the catalogued sources) as the curriculum-framing basis, and say in the note that the usage half is unverified while the 'not to balance' half is reasoning from C30. Keep seeking NAVEDTRA 14264C or the engine manual, as the note already says.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F040",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 text); lessons/L06.md:180",
+              "description": "C46 says 'none of the catalogued sources uses it', but the catalog includes three sources that are not acquired (engine-manual, navedtra-14264c, openstax-university-physics) and so were never searched; the grep in the note covers the acquired texts only. The page's 'none of our sources uses it' has the same reach. The lesson's own advice to check the engine manual's name makes the gap harmless for the learner.",
+              "evidence": "Packet source list: engine-manual and navedtra-14264c 'NOT ACQUIRED'; grep of the six acquired source folders: no 'harmonic balanc'",
+              "correction": "Recommended wording in C46: 'none of the source texts the course has on file uses it'. The page can stay as it is or say 'none of the sources this course has read'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F041",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:180 (last sentence of 'A name you will hear')",
+              "description": "'The damper's job is to absorb twisting, not to balance the crankshaft' is stated without qualification, while C30 and C46's note record that some engines are said to carry a balance weight on the damper; on such an engine the part does both. The very next paragraph ('normally', balance weight from the manual) supplies the hedge, so a reader of the whole chunk is not misled.",
+              "evidence": "C30 note: 'some engines are said to carry a deliberate balance weight on the damper or flywheel'; L06.md next paragraph: 'Whether anything on your engine's damper or flywheel is a balance weight comes from its manual'",
+              "correction": "Optional: 'its job is to absorb twisting; it is not there to balance the crankshaft (see below)'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F042",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C45 note)",
+              "description": "Still present (former L06-F036; C45 is unchanged since cca6930): the note defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. Correct for a free body, but neither cited section (OpenStax 9.1, 9.2) defines center of mass.",
+              "evidence": "C45 citations: sec. 9.1 pp. 362-363 and sec. 9.2 p. 364 only",
+              "correction": "Add the OpenStax location that defines center of mass, or say in the note that this step is reasoning.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F043",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C41 where)",
+              "description": "Still present (former L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4. The numbers C41 checks are unchanged and correct.",
+              "evidence": "claims/L06.json L06-C41 where: 'Q32 (version 2)'; assessments/L06.json Q32 version: 4",
+              "correction": "Change the 'where' to 'Q32 (version 4)' or drop the version.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F044",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json (Q32 v4, criterion (d), last sentence)",
+              "description": "Still present (former L06-F038; the bank is unchanged since cca6930): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes, but does not say whether that question is METHOD section 3's uncounted clarifying question or a counted hint, so tutors could record the same answer differently.",
+              "evidence": "git diff cca6930..HEAD shows no change to assessments/L06.json",
+              "correction": "Add 'this question is a clarification, not a hint' (or the opposite) to the criterion.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F045",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md (Core mechanism chunk)",
+              "description": "Still present (former L06-F039/F030; this chunk is unchanged): the Core mechanism chunk is about 810 learner words plus the optional symbols block and two figures, the longest and densest chunk, though still within the plan's 'not much over 800 words'. The changed twisting chunk is about 650 words, so the change does not add to this.",
+              "evidence": "word count of the section, tutor-note lines left out: about 813",
+              "correction": "Optional: move the symbols block behind a 'for later' note or split the chunk at the two-wave picture.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F046",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-14T16:26:20+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "fe0956f8f9a5457dacb7b446ab400f8a24cb50c24969cc060cc4f37c35234b8e",
+        "notes": "",
+        "open_findings": [
+          "L06-F040",
+          "L06-F041",
+          "L06-F042",
+          "L06-F043",
+          "L06-F044",
+          "L06-F045",
+          "L06-F046"
+        ]
+      }
+    },
+    {
+      "started": "2026-12-14T18:26:17+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-14T18:26:17+00:00",
+          "content_hash": "a985116d3568f0ce75e8f030f3d48f1e005803ff93b9559c2be0a07923808178",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "teaching",
+            "scope": "delta",
+            "since": "31ac6c5",
+            "notes": "Delta review: lesson-id renumbering (L04 -> L03 for the forces lesson) in 13 lesson lines and 10 claim fields, the mechanic's name in L06.md:195 and Q36's last criterion, and Q36 version 3 -> 4. Gates examined in depth: B, C and D; Gate A light pass. Verified against the current L03.md: the figure 'Piston acceleration over one turn' and Core mechanism 3 (line 90), guided practice 3 (the tractor-type diesel, line 199), the weight-matching question in its Shop connection (line 284) and the inertia-force values 1 + 1/R and 1 - 1/R; claims L03-C03, C04, C11, C21 and C32 exist with the content the L06 notes cite. curriculum.json lists L03 as an L06 prerequisite and L06-O1 requires L03-O2 (piston acceleration and inertia force). Q36's version bump is correct for a changed criterion; Q36's scoring is unchanged. L06-F046 re-checked because the diff touched its chunk (ids only). Leftover Gate A notes F040-F044 are left to the technical reviewer. Not checked: no source page re-read; figures not rendered. Follow-up from the coordinator: no technical reviewer shares this round for this artifact, so the Gate A leftover notes are now included here too, carried by the packet's rule, or re-checked where the diff touched their material. Gate A is PASS_WITH_NOTES because of those notes only; the changed material itself raises no Gate A finding."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "31ac6c5"
+          },
+          "sources_used": [
+            "sources/README.md (authority rules)",
+            "lessons/L03.md (lines 8, 90, 131, 199, 284)",
+            "claims/L03.json (C03, C04, C11, C21, C32)",
+            "curriculum.json (L06 prerequisites)",
+            "lessons/L06.md, assessments/L06.json (current)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Every renumbered reference now points to the forces lesson, L03, and the figure, practice and questions it names are there. The name change and Q36's version bump are correct. No new findings; two teaching-focus leftover notes remain.",
+          "findings": [
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json (Q32 v4, criterion (d), last sentence)",
+              "description": "Carried, not re-checked (former L06-F045): Still present (former L06-F038; the bank is unchanged since cca6930): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes, but does not say whether that question is METHOD section 3's uncounted clarifying question or a counted hint, so tutors could record the same answer differently.",
+              "evidence": "Leftover note on material the delta does not touch; evidence, sources and pages not re-read (delta rule).",
+              "correction": "As recommended in the former finding; optional.",
+              "status": "open",
+              "id": "L06-F047",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md (Core mechanism chunk)",
+              "description": "Still present (former L06-F046): Still present (former L06-F039/F030; this chunk is unchanged): the Core mechanism chunk is about 810 learner words plus the optional symbols block and two figures, the longest and densest chunk, though still within the plan's 'not much over 800 words'. The changed twisting chunk is about 650 words, so the change does not add to this.",
+              "evidence": "Re-checked (the diff touched this chunk): only lesson ids changed in it ('L03's curve', 'Check against L03'), so its length and density are as before.",
+              "correction": "As recommended in the former finding.",
+              "status": "open",
+              "id": "L06-F048",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 status and kind)",
+              "description": "Carried, not re-checked (former L06-F040): C46 is 'reasoning' / 'simplified-model', but its first sentence (mechanics often call the part a harmonic balancer) does not follow from any cited principle: it is the tutor's general knowledge, as the note itself says. sources/README.md defines 'reasoning' as following from cited principles with the chain written out. Only the last sentence ('can mislead ... not to balance') is reasoning, from C30. The honesty is all in the note and on the page, and L08-C05 set the same pattern, so this is a labelling point only.",
+              "evidence": "Leftover note on material the delta does not touch; evidence, sources and pages not re-read (delta rule).",
+              "correction": "As recommended in the former finding; optional.",
+              "status": "open",
+              "id": "L06-F049",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 text); lessons/L06.md:180",
+              "description": "Carried, not re-checked (former L06-F041): C46 says 'none of the catalogued sources uses it', but the catalog includes three sources that are not acquired (engine-manual, navedtra-14264c, openstax-university-physics) and so were never searched; the grep in the note covers the acquired texts only. The page's 'none of our sources uses it' has the same reach. The lesson's own advice to check the engine manual's name makes the gap harmless for the learner.",
+              "evidence": "Leftover note on material the delta does not touch; evidence, sources and pages not re-read (delta rule).",
+              "correction": "As recommended in the former finding; optional.",
+              "status": "open",
+              "id": "L06-F050",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:180 (last sentence of 'A name you will hear')",
+              "description": "Carried, not re-checked (former L06-F042): 'The damper's job is to absorb twisting, not to balance the crankshaft' is stated without qualification, while C30 and C46's note record that some engines are said to carry a balance weight on the damper; on such an engine the part does both. The very next paragraph ('normally', balance weight from the manual) supplies the hedge, so a reader of the whole chunk is not misled.",
+              "evidence": "Leftover note on material the delta does not touch; evidence, sources and pages not re-read (delta rule).",
+              "correction": "As recommended in the former finding; optional.",
+              "status": "open",
+              "id": "L06-F051",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C45 note)",
+              "description": "Carried, not re-checked (former L06-F043): Still present (former L06-F036; C45 is unchanged since cca6930): the note defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. Correct for a free body, but neither cited section (OpenStax 9.1, 9.2) defines center of mass.",
+              "evidence": "Leftover note on material the delta does not touch; evidence, sources and pages not re-read (delta rule).",
+              "correction": "As recommended in the former finding; optional.",
+              "status": "open",
+              "id": "L06-F052",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C41 where)",
+              "description": "Carried, not re-checked (former L06-F044): Still present (former L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4. The numbers C41 checks are unchanged and correct.",
+              "evidence": "Leftover note on material the delta does not touch; evidence, sources and pages not re-read (delta rule).",
+              "correction": "As recommended in the former finding; optional.",
+              "status": "open",
+              "id": "L06-F053",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-14T18:26:30+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "a985116d3568f0ce75e8f030f3d48f1e005803ff93b9559c2be0a07923808178",
+        "notes": "",
+        "open_findings": [
+          "L06-F047",
+          "L06-F048",
+          "L06-F049",
+          "L06-F050",
+          "L06-F051",
+          "L06-F052",
+          "L06-F053"
+        ]
+      }
+    }
+  ]
+}

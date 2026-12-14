@@ -1,0 +1,636 @@
+{
+  "artifact_id": "FIG-L04",
+  "reviewed": false,
+  "reviewer": "Independent validator (llm-fresh-context, claude-opus-5-5, technical focus), round 1, 2026-11-18: figure code re-derived (groove, ring, flange, jacket and seal coordinates; arrow and gap-width formulas); TM Fig. 3-3 and DOE ME-01 Fig. 5 on page images; Heywood pp. 14, 362-365 (Figs. 8-28, 8-30 page images) and 730. Statuses unchanged; validator notes added to C01 and C07.",
+  "claims": [
+    {
+      "id": "FIG-L04-C01",
+      "text": "Cross-section layout of a wet-liner cylinder: the liner forms the inner wall of the block's water jacket, is supported near its top (a flange on a ledge in the block, under the head gasket) and near its bottom (a lower bore in the block), and carries seal rings in grooves near its bottom, between the water jacket and the crankcase.",
+      "where": "l04-figures.js cylinderModel (wet), drawMain (cut-away and pulled-apart views) and drawCloseups B, CPARTS wetLiner, flange, ledge, seals, jacketWet; caption",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, p. 3-2; Fig. 3-3, p. 3-3 (page image: wet sleeve supported at top and bottom; flanged sleeve held by the head)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7 (page image: water jacket, lower seal grooves)"
+        }
+      ],
+      "note": "Schematic. Real liners differ in where the flange sits, how many seals there are and whether there are seals at the top too; the parts text defers the seal type and fitting to the manual. Two seal rings are drawn as an example; DOE Fig. 5 shows grooves without giving a count for all engines. Validator r1: geometry checked: flange (y 74-92) sits on the ledge (y 92-96), jacket ends at y 330 above the lower bore, both seal rings (y 350, 372) lie in the lower bore between jacket and crankcase; liner top drawn flush with the deck, as the caption says. | Generator c1r2 (2026-11-18): liner-seal text now says the drawn grooves in the liner are one example and that location, number, type and fitting come from the manual (FIG-L04-F002); close-up B draws the seals enlarged in liner grooves. | Generator figure build (2026-11-20): the main view is now an isometric drawing of the same layout as bodies of revolution with the near quarter cut away (cylinderModel): bore radius 62, wet liner 62-74 with its flange out to 86 sitting on a ledge in the block (r 74-86, z -20 to -14), water jacket 74-108 ending at z -200 above the lower bore (z -240 to -200), seals in liner grooves at z -231 to -225 and -218 to -212, inside the lower bore; liner top flush with the deck as before. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): isometric model re-derived from cylinderModel: flange r 62-86, z -14..0 on the ledge r 74-86, z -20..-14; jacket r 74-108 ends at z -200 above the lower bore (z -240..-200); seal grooves z -232..-224 and -219..-211 hold seals z -231..-225 and -218..-212 (r 70.5-74), inside the lower bore; liner top flush with the deck as captioned. TM para 3-1d text (wet sleeve completes the jacket, must seal in the coolant; flange locked by the head) re-read. Screenshots of all three types, both views, checked."
+    },
+    {
+      "id": "FIG-L04-C02",
+      "text": "Dry liner: a thin liner pressed into a full cylinder in the block, supported along its whole length, with block metal between it and the coolant; no liner seals. Cylinder bored in the block: no liner; the block is the wear surface.",
+      "where": "l04-figures.js cylinderModel (dry, bored), drawMain, CPARTS dryLiner, boredWall, jacketDry; TYPES state text",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1c-d, pp. 3-1 to 3-2; Fig. 3-3, p. 3-3; Definition of Terms, 'Dry Sleeve'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 6-7"
+        }
+      ],
+      "note": "The dry liner is drawn without a top flange; TM Fig. 3-3 shows one dry sleeve with a lip, so designs vary. The state text 'heat must cross from the liner into the block, so the fit must be tight' is TM para 3-1d, p. 3-2."
+    },
+    {
+      "id": "FIG-L04-C03",
+      "text": "The head gasket lies between head and block, with a ring around the cylinder opening that holds in the combustion gas and holes that match coolant passages between the block's and the head's water jackets.",
+      "where": "l04-figures.js cylinderModel (head gasket with a steel ring round the cylinder opening; one coolant hole through deck, gasket and head; head water jacket), CPARTS gasket, headJacket",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2f(2), p. 3-4; Definition of Terms, 'Water Jacket'"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2f(2), p. 3-4 and Fig. 3-9 (B), p. 3-6 (page image: head gasket between head and block, sealing rings round the cylinder openings, coolant and lubrication feed holes)"
+        }
+      ],
+      "note": "Oil passages through the gasket are mentioned in the text but not drawn. | Generator figure build (2026-11-20): in the isometric view one coolant hole (r 92-100, 335-360 degrees) runs through the deck, the gasket and the bottom of the head, and the cut passes through it; the steel ring round the cylinder opening follows TM para 3-2f(2) ('steel rings ... line the cylinder openings'). Checked on the Fig. 3-9 page image (extracted from the catalogued PDF into a scratch folder)."
+    },
+    {
+      "id": "FIG-L04-C04",
+      "text": "Ring set drawn: two compression rings and one oil control ring (two rails with drain slots between them) in grooves, separated by lands; skirt below the rings; diesels usually have 2 to 5 rings.",
+      "where": "l04-figures.js cylinderSeals rings, lands, grooves, skirt; side hint text; CPARTS",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6b-c, p. 3-11; para 3-6i, p. 3-13; Definition of Terms, 'Lands'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (usually 2 to 5 rings)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, Fig. 13-17, p. 729"
+        }
+      ],
+      "note": "The three-ring set is TM's most common configuration; many diesels have more compression rings (TM para 3-6c)."
+    },
+    {
+      "id": "FIG-L04-C05",
+      "text": "Part descriptions: combustion gas is at tens of bar by the end of compression and around a hundred bar or more once the fuel burns, far above coolant and crankcase pressures; on a four-stroke engine the crankcase is vented and near atmospheric; liner seals keep coolant from running down into the crankcase; the oil control ring scrapes oil back through slots; the skirt keeps the piston from rocking and carries the side thrust from the leaning rod; oil above the rings burns.",
+      "where": "l04-figures.js CPARTS gas, crankcase, seals, oilRing, skirt, rod, oilFilm",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (crankcase vented; skirt carries the rod's side force; oil rings scrape oil back)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6a, p. 3-10; para 3-6i, p. 3-13; para 9-10a, p. 9-7"
+        }
+      ],
+      "note": "Same statements as lesson claims L04-C13, C20, C26 and C31 (claims/L04.json); the leak-direction statements are reasoning there. | Generator c1r2 (2026-11-18): gas pressure wording (FIG-L04-F004, F012). | Validator c1r2 (technical, 2026-11-18): CPARTS crankcase still says 'It is vented' without the 'on a four-stroke engine' qualifier the glossary and lesson now carry (validator note). | Generator c2 (2026-11-18): CPARTS crankcase now says 'On a four-stroke engine it is vented' (FIG-L04-F013), matching the glossary and L04. | Validator c2 (technical, delta since 7376d2f, 2026-11-18): CPARTS.crankcase now carries 'On a four-stroke engine'; matches the glossary and L04 Core definitions; Heywood p. 14 (crankcase must be ventilated to remove blowby) checked in the OCR text."
+    },
+    {
+      "id": "FIG-L04-C06",
+      "text": "Ring close-up: during compression and combustion, gas at nearly cylinder pressure reaches the top and the back of the top compression ring; the pressure on top holds the ring down on the lower side of its groove and the pressure behind adds to ring tension in pushing it out against the wall; both pushes grow with cylinder pressure; the space between the rings is at much lower pressure.",
+      "where": "l04-figures.js ringSealing: ring position, push arrows, tension arrow, interRing fill, state text; RPARTS",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (page image); sec. 8.6, p. 362; sec. 13.6.3, p. 730 and Fig. 13-18, p. 731"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-21, p. 3-14 (page image)"
+        }
+      ],
+      "note": "Arrow thickness is a linear function of the slider (relative, no values). Below 15% of the slider the ring is drawn centered in its groove and the state text says its position is then set by forces not shown; the figure claims nothing about ring position at low pressure. The figure shows only rising pressure up to the peak; it does not show the late-expansion pressure reversal (withheld for bank item Q21). | Generator c1r2 (2026-11-18): the gas fill above and behind the ring now fades with the slider (opacity 0.15 + 0.85 p) (FIG-L04-F009); on-drawing labels name the gas push and ring tension arrows (FIG-L04-F007)."
+    },
+    {
+      "id": "FIG-L04-C07",
+      "text": "With the ring sealed on its groove and on the wall, the ring gap is the main leak path; at the same speed and load blowby grows in proportion to the smallest compression-ring gap area, so with every compression ring's gap twice the area there is about twice the leak.",
+      "where": "l04-figures.js ringSealing side view at the gap, leak arrow, gap buttons, state text; RPARTS gapView, leak",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, p. 363 (only leakage path of consequence is the ring gap); Fig. 8-30, p. 364"
+        }
+      ],
+      "note": "The drawn gap width is 3x for 'worn'; the leak arrow width is proportional to gap width x slider, capped for drawing, so it shows direction and rough proportion only. The 'worn' setting is the same factor as worked example 1 (practice, not a bank item). Validator r1: the leak arrow width is min(gap width - 1, 18) x pressure, so worn/new = 17/5 = 3.4, not exactly 3; the state and tooltip text drop Heywood's qualifier that the relation is with the smallest compression-ring gap area (validator finding). | Generator c1r2 (2026-11-18): 'smallest' added and the setting changed to 'Worn rings (each gap 2 x the area)' (FIG-L04-F001, F010); the leak arrow width is now 5 x gap x slider, so worn/new is exactly 2 at any pressure (FIG-L04-F003). | Validator c1r2 (technical, 2026-11-18): leak arrow width 5 x gap x p and gap width 6 x gap re-derived: worn/new is exactly 2 at any pressure, and the arrow (at most 10 units) fits the drawn worn gap (12 units); the state text and tooltip now carry Heywood's 'smallest compression-ring gap area' (p. 363)."
+    },
+    {
+      "id": "FIG-L04-C08",
+      "text": "Layout: every part has an on-drawing label with a dashed leader drawn on a top layer; close-up A (rings, grooves, lands at the right-hand wall) and close-up B (bottom of the right-hand wall; liner seals on a wet liner) are schematic enlargements of the framed areas, not exact scale-ups; parts-key entries highlight their part in the drawings; the ring close-up's side view, drawn below the cross-section and titled as such, is the same top ring seen at its gap.",
+      "where": "l04-figures.js labelColumn, linkKey, drawMain callout frames, drawCloseups, ringSealing layout and labels (RSHORT); captions",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-21, p. 3-14 (ring in groove at the wall); Fig. 3-3, p. 3-3"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7"
+        }
+      ],
+      "note": "Added in revision c1r2 (FIG-L04-F006, F007, F008). The close-ups redraw the same parts in the same order (top land, top ring, second ring, oil control ring with two rails and a slot, skirt; liner, seals, block, jacket) at about five times the size; proportions are illustrative and the captions say so. No dimensions are implied. | Validator c1r2 (technical, 2026-11-18): label anchors re-derived against the drawn rectangles for all three cylinder types (main view and close-ups A and B): every anchor lies on its part; close-up B draws both seals below the jacket bottom (y 360) in grooves in the liner, as the seal text says; linkKey names match partsKey order. In close-up A the lands meet the oil film (x 296), so no land-to-wall clearance is drawn (validator note). | Generator c2 (2026-11-18): ring figure re-laid out (FIG-L04-F017, F018): wall-side labels in a left column and piston-side labels in a right column, each in the same order as its anchors, so no leaders cross; the side view moved below the cross-section with a two-line title, and the dashed connector between them removed; label text 13 units (about 14 px on a desktop page); main-view labels 14 units. Close-up A's 'ring land' anchor moved to the land between the top and second grooves (FIG-L04-F019). Label groups are hidden from screen readers (the parts themselves are announced). Push and leak arrows outlined in ink for contrast with the gas fill (FIG-L04-F015). No content change. | Validator c2 (technical, delta since 7376d2f, 2026-11-18): Ring figure label geometry re-derived (CS = 216, SV = [11, 340]): every anchor lies on its part at both pressure states and both gap settings; left column y 170/191/222/262/300 (loaded) and right column y 60/131/155/187/290 keep anchor order, the right-column leaders are horizontal, and no two leaders cross; side-view labels clear the leak arrow (max half-width 8 at x 331). Close-up A: 'ring land' anchor (252,129) is on the land between the top and second grooves. But the wall/liner leader from (330,140) to (190,170) runs under the second ring and passes within 0.1 unit of the second-ring anchor dot at (262,157), so it appears to start at that ring (validator finding). Phone: at about 309 px drawn width the ring figure's 13-unit labels render near 6.4 px and the main view's near 7.2 px (validator finding). | Generator figure build (2026-11-20): close-up A wall/liner anchor moved to the top of the wall (318, 38), above the gas, so its leader no longer runs under the ring anchors (FIG-L04 quick fix: no leader crosses or passes within 3 units of another label's dot, checked in headless Edge for all three cylinder types). Ring-sealing labels 'gas push (red arrows)' and 'ring tension (brass arrow)' now read 'gas push' and 'ring tension', with their leaders to the arrows. Main-view frames A and B are now drawn on the cut face of the isometric view (A round the rings at r 44-72, z -94 to -34; B round the bottom of the wall at r 54-114, z -252 to -190). | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): close-up A wall anchor now (318,38); its leader to (190,40) passes about 10 units from the gas dot and crosses no leader. A headless-Edge sweep of every L04 label set (cylinder views x3 types x2 views, side thrust every 3 deg revealed, oil control down and up, ring figure at 4 pressures, ring gaps both states) found no leader crossing and none within 3.4 units of another label's dot. The 'ring groove' dot (248,115) still sits on the top ring's lower-left corner (finding). | Generator c4 revision (2026-11-20): close-up A 'ring groove' dot moved to (272, 93), in the room above the top ring, so it sits on the groove, not on the ring (F036, F046). Assembled cutaway: the liner flange dot moved to the flange over the liner top (r 67, z -7) and the ledge dot to the ledge's outer foot (r 84, z -18.5), about 30 px apart on a desktop page instead of 6 (F044). Labels larger: cylinder main view, ring gaps and side thrust 16 units (680 wide), ring sealing 15 (624 wide), close-ups 13 (400 wide), oil control 17 (500 wide); on a desktop page that is 15-17 px; on a 375 px phone (about 309 px drawing width) about 7.3 px for the 680-wide figures, 7.4 for ring sealing, 10 for the close-ups and 10.5 for oil control (F035, F045, partly fixed). The parts lists of the three ring figures are folded away under their drawings (the parts stay labelled on the drawings), and the ring-sealing list moved below its controls (F038, F048). A headless-Edge sweep of every state found no leader crossing another leader or a label and no text overlap. | Validator c4r2 (technical, delta since 7fd2ae3, 2026-11-20): close-up A 'ring groove' dot (272,93) lies in the open groove (y 90-96) above the top ring (y 96-118); assembled flange dot (r 67, z -7) is on the flange (r 62-86, z -14 to 0) and ledge dot (r 84, z -18.5) on the ledge (r 74-86, z -20 to -14). Oil-control anchors re-derived: every dot lies on its part (rings p+37-57, p+87-107; upper rail p+134-142; hole x 372-400, y p+150-162; wall x 470-496; film at y 490 below the lowest skirt position 476). Headless Edge at a 1060-px window: the cylinder main view renders about 460 px wide beside the close-ups, so its 16-unit labels show near 11 px, not 15-17 px as noted above (validator finding)."
+    },
+    {
+      "id": "FIG-L04-C09",
+      "text": "Isometric cut-away of one cylinder: the head, head gasket, block with its water jacket, the liner (wet or dry) or a cylinder bored in the block, and the piston with its rings are bodies of revolution about the cylinder axis; with the near quarter cut away, the cut faces show the same layout as the flat cross-section (claims C01-C04). In the pulled-apart view each part is lifted along the cylinder axis, the axis it goes in on.",
+      "where": "l04-figures.js isoFacets, isoPaint, isoProj, cylinderModel, drawMain; cylinder-seals caption in figures.json",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, pp. 3-1 to 3-2; Fig. 3-3, p. 3-3 (page image: a sleeve shown going down into the block along its axis; wet sleeve supported at top and bottom; flanged sleeve held by the head pressing on the flange)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2f(2), p. 3-4; Fig. 3-9 (B), p. 3-6 (page image: head, head gasket and block pulled apart along the cylinder axes)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7 (wet sleeve with lower seal grooves)"
+        }
+      ],
+      "note": "Generator figure build (2026-11-20): schematic and not to scale; one coolant hole stands for the gasket's coolant holes; valves, injector, piston pin and connecting rod are left out (caption says so). Drawn with a painter's ordering of small faces (depth x + y + z toward the viewer); checked in headless Edge screenshots, light and dark, all three cylinder types, both views. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): projection checked: isoProj sx = 0.866(x - y), sy = 0.5(x + y) - z, viewer along (1,1,1), depth x + y + z painted ascending; cut faces at 90 deg and 360 deg are the visible ones (sin a0 - cos a0 > 0, cos a1 - sin a1 > 0); label anchors at angle 0 lie on the cut face and on their parts. Pulled-apart offsets L 267/262, G = L + 30, H = G + 35 keep each part clear of the one below; parts move only along the axis."
+    },
+    {
+      "id": "FIG-L04-C10",
+      "text": "Order in which the parts go together, shown in the pulled-apart view: on a wet liner the liner seals go into their grooves on the liner first, then the liner goes down into the block until its flange sits on the ledge, then the head gasket goes on the block, then the head goes on and is bolted down, clamping the flange through the gasket; a dry liner is pressed into the cylinder in the block before the gasket and head; a cylinder bored in the block takes only the gasket and the head. This engine's steps, what the seals are fitted with and the checks before the head goes on come from its manual.",
+      "where": "l04-figures.js STEPS, drawMain (pulled apart: step numbers), draw (state text)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7 (seal grooves on the outside of the liner, low down)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d(2), p. 3-2 and Fig. 3-3, p. 3-3 (flange on the block locked by the head when it is bolted down; sleeve presses into the cylinder); para 3-2f(2), p. 3-4 (gasket between head and block)"
+        }
+      ],
+      "note": "Generator figure build (2026-11-20). Chain: (1) in the example the seals sit in grooves on the liner's outside, inside the block's lower bore (DOE Fig. 5; C01), so they can only be fitted while the liner is out; (2) the flange sits on the ledge and the head clamps it through the gasket (TM para 3-1d(2); L04-C06, L04-C09), so the liner must be in before the gasket goes on; (3) the gasket lies between head and block (TM para 3-2f(2)), so it goes on before the head. The order shows only what the geometry forces; the piston is left out, and no engine-specific step, sealant or measurement is given (L04-C10 defers them to the manual). Bank item Q24 (liner height): only the correct assembly is drawn, with no high or low liner, no clamping arrows and no leak paths. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): chain checked against TM para 3-1d(2) and 3-2f(2): the order shown is one the shapes force. The state text leaves out where the piston goes in and any trial fit before the seals are fitted (engine-specific, not in the catalogued sources); note raised, not a defect in what is shown. | Generator c4 revision (2026-11-20, FIG-L04-F032): the pulled-apart state text now says the piston is left out and so is when the pistons and rods go in; no order for them is given, because none is in the catalogued sources (deferred to the manual with the other steps). | Validator c4r2 (technical, 2026-11-20): new state text checked: it says the piston, and when the pistons and rods go in, are left out, and gives no order for them; consistent with the catalogued sources (none gives one)."
+    },
+    {
+      "id": "FIG-L04-C11",
+      "text": "Ring gaps: each piston ring is split at one place and the gap goes right through it; gas that gets through the top ring's gap fills the narrow space between the rings and leaves through the second ring's gap, so with the gaps offset it must travel round the piston between the rings first, which is why the top and second ring gaps are assembled offset; where each gap goes comes from the manual. The oil control ring is drawn with two rails and slots between them.",
+      "where": "l04-figures.js ringGaps, GPARTS, ringAt; ring-gaps caption in figures.json",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6b, p. 3-11 (rings split for installation and expansion, float in their grooves); para 3-6f-g, pp. 3-12 to 3-13 and Fig. 3-25, p. 3-15 (page image: staggered ring gaps; a significant share of the blowby at the top ring goes through its gap, so the top and second ring gaps are assembled offset)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, p. 361 and Fig. 8-27, p. 362 (volumes between piston, rings and wall linked by the ring gaps and side clearances)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6i, p. 3-13 and Fig. 3-27, p. 3-16 (page image: slotted oil control rings, steel rails)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, p. 730 (oil control ring: usually two thin steel wiping rings; slotted or composite rings)"
+        }
+      ],
+      "note": "Generator figure build (2026-11-20): gap positions are one example (top ring gap at 0 degrees, second at 100 degrees when offset; both at 0 when lined up); TM gives an offset angle but the figure gives none, and the caption defers gap positions to the manual (L04-C10). Rings stand 3 units proud of the lands and gaps are drawn far wider than real (caption). Bank items Q21/Q22: no gap-size control, no ring motion in the groove, and nothing about which ring carries the pressure drop; the lined-up state says only that the gas goes almost straight on through the second gap. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): TM para 3-6g re-read: 'a significant amount of the total blowby at the top ring' is from the gap, so the top and second gaps are assembled offset (TM gives 60 deg; the figure uses 100 deg as one example and defers to the manual). Path re-derived: from z 168 down the top gap (0 deg) to z 123 between the rings, round to 100 deg, down the second gap to z 100; all on the visible side (cos a + sin a > 0). The 'ring land' label is anchored on the land below the second ring (z 94-108), while GPARTS.land says the gas from the top ring's gap fills the space beside 'this land' (finding). | Generator c4 revision (2026-11-20, FIG-L04-F031, F043): the 'ring land' label now points to the land between the top and second rings (z 116-130), beside which the drawn path runs (z 123); the ring anchors moved to z 136 and 110 to keep the three dots apart, and the land description says it is the land just below the top ring. | Validator c4r2 (technical, 2026-11-20): 'ring land' anchor W(90,-25,123) is on the land z 116-130, beside the drawn path (z 123); ring anchors z 136 and 110 on their rings; labelColumn sorts by anchor height, so the column order is top ring, ring land, second ring; no crossing in the rendered page."
+    },
+    {
+      "id": "FIG-L04-C12",
+      "text": "Side thrust: the connecting rod pushes on the piston pin along its own line, from the crankpin toward the pin; that push splits into a part along the bore and a sideways part, and the skirt passes the sideways part to the wall, so the piston presses on the wall on the side away from the crankpin. The sideways part is zero at TDC and BDC, where the rod is in line with the bore, and reverses when the crankpin crosses to the other side or when the rod pulls instead of pushing.",
+      "where": "l04-figures.js sideThrust, TPARTS; side-thrust caption in figures.json",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 731-732, eqs. 13.15-13.16 (axial and transverse force balance on the piston; side thrust changes direction at top and bottom center)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (the skirt carries the rod's side force to the wall)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-5f, p. 3-9 (skirt keeps the piston from rocking; thrust and non-thrust areas)"
+        }
+      ],
+      "note": "Generator figure build (2026-11-20). Chain: with friction and inertia left out, the transverse force balance (eq. 13.16) makes the side force the part of the rod force across the bore, so it grows with the rod's lean and is zero when the rod is in line with the bore; the rod pushes from the crankpin end toward the pin, so its sideways part points away from the crankpin's side, and the wall pushes back on the skirt. The arrows are the exact components of one rod-push vector of fixed drawn length (150 units) at the rod angle from FigureKit.sliderCrank, rod 3.5 crank radii (illustrative); their sizes are relative. Leak risk: the lesson's Explore question (answer in L04-C27) asks which side the piston presses on in the power and compression strokes and which push is larger. The figure names no stroke, compares no sizes between strokes, shows no wear, and shows the arrows only after the learner picks a wall; they hide again when the crankpin crosses the cylinder's center line. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): re-derived: push unit vector from crankpin to pin; with the crankpin right (theta 0-180, clockwise) the push leans left and the thrust arrow points into the left wall, and vice versa; sideways part = F sin(phi) with sin(phi) = sin(theta)/3.5 (theta 50: phi 12.6 deg, sideways 32.8 of 150 units). Rotation arrow (120 to 190 deg) runs clockwise on screen. Heywood p. 732 (eq. 13.16; transmitted via rings and skirt; changes direction at the dead centers) and p. 14 (via the skirt) re-read."
+    },
+    {
+      "id": "FIG-L04-C13",
+      "text": "Oil control in normal running: oil from the crankcase wets the wall below the piston; on the way down the oil control ring's rails scrape the extra oil off the wall and it drains through the slots in the ring and a hole in the bottom of its groove into the piston and falls back to the crankcase; the compression rings' lower edges wipe off oil that got past it; on the way up the rings ride over the oil film, so only a thin film is left above the rings.",
+      "where": "l04-figures.js oilControl, OPARTS, foldedKey; oil-control caption in figures.json",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6i, p. 3-13 and Fig. 3-27, p. 3-16 (page image: on the downstroke the oil ring's scraping edge collects the oil, which passes through the drain slot in the groove bottom and falls into the crankcase; the wall above is left clean)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6d, p. 3-12 and Fig. 3-21, p. 3-14 (page image: on the downstroke the compression ring's lower edge scrapes oil from the wall; on the compression and exhaust strokes it rides on a film of oil)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, p. 730 (bottom-edge contact scrapes oil on the downstroke; the oil control ring meters the oil thrown onto the liner by the crankshaft system and returns the excess to the sump)"
+        }
+      ],
+      "note": "Generator figure build (2026-11-20): the film is drawn far thicker than real and its thicknesses (11, 4 and 2 units) are illustrative, as are the amounts of oil and the drawn part of the stroke (150 units); the caption says so. Bank item Q20(b): only normal operation is shown, nothing about oil getting past worn rings. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): TM para 3-6d(2)-(3) and 3-6i and Heywood p. 730 re-read; scrape offsets (91, 76, 49, 27 below the piston top) match the drawn lower edges of the rails and the tapered compression rings. During a fast downward slider drag, drops spawned at the drain hole can lag into the solid crown (drawing artefact, note). | Generator c4 revision (2026-11-20, FIG-L04-F042, F037): redrawn as a large close-up (viewBox 500 wide; labels 17 units, about 17 px on a desktop page): compression rings 20 units high and about 60 wide with the sloped face; oil control ring rails 8 units high joined by a slotted back piece; drain hole through the groove bottom into the hollow inside of the piston. Film thicknesses now 20 (below the skirt), 9 (left by the oil ring) and 4 (left by the compression rings) units, all illustrative; drawn stroke 180 units. Scrape offsets (lower edges below the crown top) 178 and 142 (rails), 107 and 57 (compression rings). Moving down, the oil the rails scrape off is drawn gathering between the rails and running through the slot and the hole (TM Fig. 3-27: the scraping edge collects the oil, which passes through the slot in the groove bottom), and what a compression ring wipes off shows as a bead under its lower edge. Moving up, the film is drawn running in under each compression ring's sloped face and under the rails, which sit on it (TM para 3-6d(3) and Fig. 3-21: the ring glides over the oil on the upward strokes); the lift (3 and 2 units) is illustrative. Drops are carried down with the piston when it moves faster than they fall, so none is drawn above the drain hole (F037). Only normal operation; nothing about worn rings (Q20(b), Q25). | Validator c4r2 (technical, delta since 7fd2ae3, 2026-11-20): re-derived from the code: scrape offsets 178/142 (rail lower edges p+170+8, p+134+8) and 107/57 (compression ring lower edges) match the drawing; the slot in the back piece (p+150-162) lines up with the hole; drops are clamped to y >= p+166 at x 360, inside the hollow (x < 372), so none is drawn in the crown. TM para 3-6d(2)-(3), 3-6i and Heywood p. 730 re-read in the text layer (page images of Figs. 3-21 and 3-27 could not be rendered this round). Two points (validator findings): (1) TM para 3-6d(3) says the compression ring glides over the oil on the compression and exhaust strokes; no catalogued source says the oil control ring does, Heywood p. 730 says oil rings run under boundary lubrication because of their higher tension, and the lesson says the oil control ring presses hard against the wall; the new drawing lifts the rails onto the film on the way up. (2) In the model the lower rail meets the 20-unit film first and leaves 9, so the upper rail never scrapes anything; all the oil drawn gathering between the rails is scraped by the lower rail, whose scraping edge faces down, so it is drawn on the far side of the edge that removed it."
+    },
+    {
+      "id": "FIG-L04-C14",
+      "text": "Piston photo labels: top compression ring (the top ring; seals the gas in the cylinder), its ring gap, the ring land between the top and second ring grooves, the second compression ring (holds back gas that gets past the top ring), the ring groove seen through the second ring's gap, the oil control ring (the lowest ring, slotted, scraping extra oil off the wall, with a coil spring behind it that shows at its gap and presses it out), and the piston skirt below the rings.",
+      "where": "figures.json FIG-L04 piston-photo labels",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Nüral_piston_H268X_-3985.jpg (Commons page)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6g, p. 3-13 (second compression ring holds back blowby past the top ring); para 3-6i and j, p. 3-13 (oil control rings drain through slots; expanders fit behind a ring and force it out); Definition of Terms, 'Lands', 'Oil Ring'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (piston, rings, lands, skirt)"
+        }
+      ],
+      "note": "Chain (photo zoomed to 1:1 around the rings): three rings in grooves; the top two are plain bands, the lowest is a thin slotted ring with a coil spring visible behind it in its gap, which is an oil control ring with its expander (TM 3-6i, 3-6j; glossary: normally the lowest ring). So the top two are the compression rings, top and second (glossary 'compression ring'). The dark gap in the top ring is its ring gap; through the second ring's gap the groove behind it is visible. The band between the top and second rings is a ring land. The skirt dot is below the oil control ring, beside the pin boss. Not labelled because not certain: what is in the pin bore (the piston pin, or something else), the holes below the oil ring. Bank Q21/Q22: nothing about gap size or what a wrong gap does. | c5 technical validator (delta since 199db79, 2026-11-20): Photo viewed at 0.33x and 0.9x with the seven points marked, and on the built page: each dot is on the part named (top ring; its open gap; the land between top and second ring; second ring; the dark groove seen through the second ring's gap; the thin slotted ring with the coil expander showing at its gap; the lower body below the pin boss). The skirt dot is on the pin-boss side of the piston, below the rings, which fits the glossary definition. TM para 3-6 g, i, j (p. 3-13), TM 'Lands', and Heywood p. 14 (scan 0022 L OCR: piston skirt is the region below the rings) checked. Stays reasoning."
+    },
+    {
+      "id": "FIG-L04-C15",
+      "text": "Piston photo caption: a used piston (Nüral, per the photo's title), not this engine; off the engine the rings spring out wider than the piston so their gaps stand wide open, and in the cylinder they are squeezed in and the gaps close up; here all three gaps face the camera, while fitted in an engine they are set apart round the piston where the manual says; the thin dark line down its front is a crack, so this piston is damaged.",
+      "where": "figures.json FIG-L04 piston-photo caption",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1",
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Nüral_piston_H268X_-3985.jpg (Commons page)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6g, p. 3-13 (gaps of the top and second rings offset); Fig. 3-25, p. 3-15"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, pp. 361-363 (ring pressed out against the wall; gap)"
+        }
+      ],
+      "note": "Chain: in the photo every ring stands out beyond the piston's outline, which a springy ring does when nothing squeezes it (glossary 'ring tension': it holds itself out against the wall); in the bore it must close to the bore's size, so its gap closes up (compare FIG-L04 ring-gap-photo). All three gaps line up at the front in the photo, unlike an installed set (TM para 3-6g). The crack: a thin dark line runs straight down through the crown edge, both lands and into the pin boss, crossing machining marks; the figure brief says the photo's author marks the piston as cracked (the Commons description was not re-read here: flag for review). Used: wear and deposits on the top land. | c5 technical validator (delta since 199db79, 2026-11-20): Commons description read 2026-11-20: 'side view with piston rings and boss, showing a crack across the piston crown (marked)'; it also says the piston was used in a Diesel engine (Citroen Jumper 2.2 HDi). The crack flag is resolved. In the full photo every ring stands out beyond the piston's outline; the figure's crop (x 900-3300) cuts off the piston's sides, so that is not visible on the page. TM para 3-6 g (60-degree offset) checked. Stays reasoning."
+    },
+    {
+      "id": "FIG-L04-C16",
+      "text": "Ring-gap photo: a small engine (Briggs & Stratton, per the photo's title), not this engine, with one piston ring pushed down into its cylinder on its own and a thin gauge blade in the ring gap; labels: the ring gap (the split, with the blade in it), the piston ring (outer face against the cylinder wall all round), the cylinder wall (the bore the piston and rings slide in); in the cylinder the ring is squeezed in, so its gap is small; how this engine's gaps are checked, and the values, come from its manual.",
+      "where": "figures.json FIG-L04 ring-gap-photo caption and labels",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "Jeu_a_la_coupe_segment_-_piston_ring_end_gap_-_Briggs_Stratton_engine.png (Commons page title: piston ring end gap, Briggs & Stratton engine)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6f, pp. 3-12 to 3-13 and Fig. 3-23, p. 3-15 (ring gap)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 8 (piston rings against the cylinder wall)"
+        }
+      ],
+      "note": "Chain: the photo looks down into a bore; a lighter band runs all the way round inside it at one depth, and it is split at exactly the place where the gauge blade's tip goes in, so the band is a ring and the split its gap. The ring is alone in the bore (the crankshaft and rod show further down). The wall dot is on the bore surface between the ring and the top of the bore. 'Gauge blade' is plain wording; 'feeler gauge' is not in the glossary and no course source was found for it, so it was not added. The caption does not describe a checking procedure or give values (lesson: method and values come from the manual) and says nothing about a gap being too small or too large (bank Q22). | c5 technical validator (delta since 199db79, 2026-11-20): Photo viewed at 0.4x and 1.2x with the three points marked: gap dot at the split where the blade enters; ring dot on the lighter band; wall dot on the bore between the ring and the top of the bore (nearer the camera). Commons description: 'Piston ring end gap measurement in cylinder, on Briggs & Stratton OHV'; its category is 'Feeler gauges' (not a course source). Stays reasoning."
+    },
+    {
+      "id": "FIG-L04-C17",
+      "text": "TM 9-8000 Fig. 3-25 (Staggered Ring Gaps, p. 3-15) draws a piston whose two ring gaps are marked 60 degrees apart; the text (para 3-6g, p. 3-13) says the top and second compression rings are fitted with their gaps offset 60 degrees; the lowest ring in the drawing is an oil control ring (its openings are its slots).",
+      "where": "figures.json FIG-L04 staggered-gaps-tm caption and labels",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-25, p. 3-15 (PDF page 90, image 3, rendered with tools/scan/pdf_figure.py); para 3-6g, p. 3-13 (PDF page 88); para 3-6i, p. 3-13 (slots in oil control rings)"
+        }
+      ],
+      "note": "Checked on the decoded page image: the printed '60°' and the two vertical lines to the two gaps are the manual's own. Which ring each gap is on cannot be read reliably at the scan's resolution, so our label says only 'the gap of one of the two compression rings'. The drawing's lowest band has a row of openings like the slotted oil ring of TM Fig. 3-27. The caption says the engine manual gives this engine's gap positions (lesson: gap positions come from the manual); the 60 degrees is TM's example, not a value to learn. | c5 technical validator (delta since 199db79, 2026-11-20): Page image extracted with tools/scan/pdf_figure.py (PDF page 90, image 3, crop 120,1760,760,840) and viewed at 1.8x: the printed 60-degree arc and two lines end at a gap in each of two upper rings; the lowest band has rectangular openings; the gap dot is in the left gap, the oil-ring dot on the slotted band. TM text p. 3-13 para 3-6 g: top and second compression ring gaps 60 degrees offset; TM list of figures: Fig. 3-25 Staggered Ring Gaps, p. 3-15. Verified."
+    },
+    {
+      "id": "FIG-L04-C18",
+      "text": "Photo credits for FIG-L04: 'Nüral piston H268X -3985' by Raimond Spekking, CC BY-SA 4.0, and 'Jeu a la coupe segment - piston ring end gap - Briggs Stratton engine' by Kakoula10, CC BY-SA 4.0, both from Wikimedia Commons, cropped, labels added, labelled versions under the same license; TM 9-8000 Fig. 3-25 by Headquarters, Department of the Army, a US government work in the public domain, cropped from PDF page 90 with labels added.",
+      "where": "figures.json FIG-L04 photo credit objects; photo-figures.js credit()",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "commons-photos",
+          "loc": "files/commons-photos/_meta.json and the two Commons file pages"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "catalog entry (license: US government work); PDF page 90"
+        }
+      ],
+      "note": "Credit lines (title, author, license, Commons page) copied from files/commons-photos/_meta.json, which was read from the Commons API when the files were downloaded; each file's SHA-1 matched Commons and its sha256 is pinned in the figure entry and in sources/catalog.json, so the builder shows a placeholder if a different file is used. Author names are the Commons 'artist' field with the HTML removed. CC BY-SA photos are cropped and labelled (a derivative), so the credit says the labelled version is under the same license. | c5 technical validator (delta since 199db79, 2026-11-20): Credits checked against _meta.json, both Commons pages (Raimond Spekking, CC BY-SA 4.0; Kakoula10, CC BY-SA 4.0) and the built page; TM catalog entry: US government work. Correct. Stays reasoning."
+    },
+    {
+      "id": "FIG-L04-C19",
+      "text": "Names practice on the cylinder drawing (wet liner, put together): cylinder head, head gasket, cylinder block (the ledge is block metal, so a tap on it is right), wet liner (wet sleeve), liner flange (sits on a ledge in the block), liner seals (between liner and block, near the bottom), water jacket (round the cylinder and in the head), crankcase (the space around the crankshaft, where the oil collects). Lines give place and shape only: not what each seal separates, which way a leak goes, or that the head clamps the flange.",
+      "where": "figures.json cylinder-seals practice, set 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Cylinder Head'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, pp. 9-10 (cylinder heads and valves)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-2f(2), p. 3-4; Definition of Terms, entry 'Gasket'"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 6 (The Cylinder Block)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Cylinder Block'; para 3-1f, p. 3-2"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, p. 3-2; Fig. 3-3, p. 3-3"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 7 and Fig. 5"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d(2), p. 3-2; Fig. 3-3 ('flanged sleeve'), p. 3-3"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7 (label 'lower seal grooves' on a wet sleeve)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, p. 3-2 (a wet sleeve completes the water jacket and must seal in the coolant)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Water Jacket'; para 3-1d, p. 3-2"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Fig. 5, p. 7 (label 'water jacket')"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Crankcase'; para 3-1e, p. 3-2"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 6 (Crankcase and Oil Pan)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (crankcase ventilated to remove blowby gases)"
+        }
+      ],
+      "note": "Glossary definitions shortened. The function of each seal is left to the lesson text and to the bank items that ask for it (Q20, Q24)."
+    },
+    {
+      "id": "FIG-L04-C20",
+      "text": "Names practice on close-up A: compression rings (the top and second rings here), oil control ring (normally the lowest; slots through it), ring groove, ring land (metal between two grooves, or above the top groove: the top land), piston skirt (the part below the rings).",
+      "where": "figures.json cylinder-seals practice, set 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Compression Rings'; para 3-6b and d, pp. 3-11 to 3-12"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14; sec. 13.6.3, p. 729"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entries 'Oil Control Rings' and 'Oil Ring' (normally the bottom ring); para 3-6c(3), p. 3-11 (two oil control rings); para 3-6i, p. 3-13"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14; sec. 13.6.3, p. 730"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6b, p. 3-11; para 3-6h, p. 3-13"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14; sec. 8.6, p. 361"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Lands'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, pp. 729-730 (piston lands, p. 729; ring-land width, p. 730); sec. 8.6, Fig. 8-27, p. 362 (label 'Top land crevice')"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (the region below the piston rings)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-5f, p. 3-9"
+        }
+      ],
+      "note": "Glossary definitions shortened; place and shape only."
+    },
+    {
+      "id": "FIG-L04-C21",
+      "text": "Names practice on the piston photo: compression rings (top and second), ring gap (the split; lets the ring be fitted and leaves room for it to grow as it heats; a tap on the second ring's gap is also right), ring land, oil control ring, piston skirt. The ring groove label is left out, because it sits in the second ring's gap and 'ring gap' would be a fair answer there.",
+      "where": "figures.json piston-photo practice",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L04-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Compression Rings'; para 3-6b and d, pp. 3-11 to 3-12"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14; sec. 13.6.3, p. 729"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-6f, pp. 3-12 to 3-13; Fig. 3-23, p. 3-15"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, pp. 361-363"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entry 'Lands'"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, pp. 729-730 (piston lands, p. 729; ring-land width, p. 730)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, entries 'Oil Control Rings' and 'Oil Ring' (normally the bottom ring); para 3-6c(3), p. 3-11 (two oil control rings); para 3-6i, p. 3-13"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14; sec. 13.6.3, p. 730"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 14 (the region below the piston rings)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-5f, p. 3-9"
+        }
+      ],
+      "note": "Same points and identifications as the approved photo labels; glossary definitions shortened."
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-20",
+      "by": "generator (photo figures build, 2026-11-20); not yet reviewed",
+      "change": "Photo figures added: claims FIG-L04-C14, FIG-L04-C15, FIG-L04-C16, FIG-L04-C17, FIG-L04-C18 (labels, captions, credits)."
+    },
+    {
+      "date": "2026-11-20",
+      "by": "independent validator, c5 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
+      "change": "Checked the photo-figure claims against the photos (label points marked and zoomed), the built page in light and dark, the Commons file pages, _meta.json, and TM 9-8000, DOE ME-01 and Heywood where cited. Notes added. No status changed."
+    }
+  ]
+}

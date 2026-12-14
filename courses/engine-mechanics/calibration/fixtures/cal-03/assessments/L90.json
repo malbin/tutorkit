@@ -1,0 +1,77 @@
+{
+  "lesson_id": "L90",
+  "questions": [
+    {
+      "id": "Q921",
+      "type": "unit",
+      "difficulty": 1,
+      "version": 1,
+      "depth": "D1",
+      "demands": [
+        "compute"
+      ],
+      "concept_ids": [
+        "avg-torque"
+      ],
+      "objective_ids": [
+        "L90-O1"
+      ],
+      "prompt": "A four-stroke single cylinder delivers 600 J of net work per cycle. What is its average torque?",
+      "answer_criteria": [
+        "T = 600/(4 pi) = 47.7 N m"
+      ],
+      "common_misconceptions": [
+        "Divides by 2 pi"
+      ]
+    },
+    {
+      "id": "Q922",
+      "type": "mechanism",
+      "difficulty": 2,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "explain",
+        "quantify"
+      ],
+      "concept_ids": [
+        "avg-torque"
+      ],
+      "objective_ids": [
+        "L90-O1"
+      ],
+      "prompt": "Explain where the 4 pi comes from when converting work per cycle into average torque for a four-stroke engine, and estimate the torque of a 3.0 L engine at an mep of 0.9 MPa.",
+      "answer_criteria": [
+        "Two crank revolutions per cycle = 4 pi radians; work = torque x angle",
+        "T = 0.9e6 x 3.0e-3 / (4 pi) = 215 N m"
+      ],
+      "common_misconceptions": [
+        "2 pi"
+      ]
+    },
+    {
+      "id": "Q923",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "quantify"
+      ],
+      "concept_ids": [
+        "avg-torque"
+      ],
+      "objective_ids": [
+        "L90-O2"
+      ],
+      "prompt": "A turbocharger raises the mep of a 4.5 L engine by 30% with no change in displacement. Predict the change in average torque and explain using the relation.",
+      "answer_criteria": [
+        "Torque rises about 30%, proportional to mep at fixed displacement"
+      ],
+      "common_misconceptions": [
+        "Says torque is unchanged because displacement is unchanged"
+      ]
+    }
+  ]
+}

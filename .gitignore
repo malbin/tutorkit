@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.swp
+
+# Course source files (PDFs etc.) are local-only; the catalog is tracked. Never commit anything from here. The freely
+# licensed images that photo figures show are kept, cropped, in courses/*/visuals/photos/ (tools/export_photos.py).
+courses/*/sources/files/
+
+# The learner's own record (answers, profile, resume point, feedback, journal, notes) stays on the learner's machine.
+# The tools create these folders on first use (templates/ holds the starting files); back them up with
+# `python tools/study.py backup`, not git.
+state/
+notes/
+
+# Generated lesson pages (tools/build_site.py)
+site/

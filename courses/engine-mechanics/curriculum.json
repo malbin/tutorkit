@@ -1,0 +1,1586 @@
+{
+  "id": "engine-mechanics",
+  "title": "Engine Mechanics and Rebuilding",
+  "goal": "Gas and diesel engine 101: explain, predict and reason about engine mechanisms, and know which specifications exist, why they matter and where to look them up; participate knowledgeably in an expert-led diesel rebuild.",
+  "modules": [
+    {
+      "id": "M01",
+      "title": "The four-stroke cycle and its timing",
+      "status": "in_progress",
+      "lesson_ids": [
+        "L01"
+      ],
+      "spine_refs": [
+        "hew-car-engines/hew-02"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Inside the cylinder: pistons, rods, crank and liners",
+      "status": "in_progress",
+      "lesson_ids": [
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "spine_refs": [
+        "hew-car-engines/hew-03"
+      ],
+      "planned_topics": [
+        {
+          "topic": "Cylinder block and cylinder head construction; head gasket and head sealing",
+          "sources": [
+            "tm-9-8000 ch. 3 sec. I",
+            "doe-hdbk-1018-v1 ME-01 pp. 7-10"
+          ]
+        },
+        {
+          "topic": "Main and connecting-rod bearings (precision inserts) and flywheel construction (ring gear, mounting)",
+          "sources": [
+            "tm-9-8000 ch. 3 sec. II (paras 3-10, 3-11)",
+            "heywood-1e sec. 1.4",
+            "doe-hdbk-1018-v1 ME-01 p. 8"
+          ],
+          "note": "The vibration damper and torsional vibration moved to M03 (L06) on 2026-12-13, where balance and crankshaft twist are taught together, as in TM 9-8000 para 3-9 d. The flywheel's job of carrying the engine between power strokes is taught in L05."
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Many cylinders: layouts, firing order and balance",
+      "status": "planned",
+      "lesson_ids": [
+        "L05",
+        "L06"
+      ],
+      "spine_refs": [
+        "hew-car-engines/hew-04"
+      ],
+      "plan_note": "Two lessons (2026-12-13): L05 firing intervals and firing order (needs L01's TDC on the compression or exhaust stroke), L06 balance and crankshaft twist (needs L03's inertia force). Blueprints in plans/L05.md and plans/L06.md; analysis in spine/U04-many-cylinders.md."
+    },
+    {
+      "id": "M04",
+      "title": "Camshaft and valvetrain",
+      "status": "planned",
+      "lesson_ids": [
+        "L07",
+        "L08"
+      ],
+      "supplemental": true,
+      "supplemental_rationale": "The web-course spine is a short gasoline-car survey with no valvetrain unit; it treats valves only inside its four-stroke unit (hew-02, 'Valves keep the time'). Valve construction, valvetrain layouts, cam lobe motion, valve timing angles and lash are needed for the rebuild and follow TM 9-8000 ch. 2 paras 2-18 and 2-26 and ch. 3 sec. III. Placed right after M03 in the TM 9-8000 order chosen by the owner (2026-12-13).",
+      "plan_note": "Two lessons (2026-12-13): L07 the valve and its parts, valvetrain layouts and camshaft drives (many new part names); L08 how the lobe moves the valve, timing angles, lobe phasing and lash (needs L05's firing order). Blueprints in plans/L07.md and plans/L08.md; analysis in spine/M04-camshaft-and-valvetrain.md."
+    },
+    {
+      "id": "M05",
+      "title": "Air, fuel and diesel combustion",
+      "status": "draft",
+      "lesson_ids": [],
+      "spine_refs": [
+        "hew-car-engines/hew-06",
+        "hew-car-engines/hew-07",
+        "hew-car-engines/hew-08"
+      ],
+      "planned_topics": [
+        {
+          "topic": "Combustion chamber types: direct and indirect injection",
+          "sources": [
+            "tm-9-8000 ch. 5 sec. IV",
+            "heywood-1e ch. 10"
+          ]
+        },
+        {
+          "topic": "Diesel fuel properties (ignition quality, cold flow)",
+          "sources": [
+            "tm-9-8000 ch. 5 sec. III"
+          ]
+        },
+        {
+          "topic": "Fuel supply: lift pump, filters, water separator, bleeding air from the fuel system",
+          "sources": [
+            "tm-9-8000 ch. 5 sec. VI"
+          ]
+        },
+        {
+          "topic": "Governors: how engine speed is controlled",
+          "sources": [
+            "tm-9-8000 ch. 5 sec. VII",
+            "doe-hdbk-1018-v1 ME-01 (speed, fuel controls and protection)"
+          ]
+        },
+        {
+          "topic": "Exhaust system and emission controls (scope to confirm for this engine)",
+          "sources": [
+            "tm-9-8000 ch. 7",
+            "heywood-1e ch. 11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Lubrication and cooling",
+      "status": "draft",
+      "lesson_ids": [],
+      "spine_refs": [
+        "hew-car-engines/hew-09"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Measurement and engine assembly",
+      "status": "draft",
+      "lesson_ids": [],
+      "supplemental": true,
+      "supplemental_rationale": "Measurement, inspection and assembly practice for the rebuild; absent from the spine. Values and procedures come only from the engine manual."
+    },
+    {
+      "id": "M08",
+      "title": "Starting and troubleshooting",
+      "status": "draft",
+      "lesson_ids": [],
+      "supplemental": true,
+      "supplemental_rationale": "Starting systems and fault diagnosis for a diesel backhoe; absent from the spine.",
+      "planned_topics": [
+        {
+          "topic": "Engine protection and gauges: oil pressure, coolant temperature, overspeed shutdown",
+          "sources": [
+            "doe-hdbk-1018-v1 ME-01 (engine protection)"
+          ]
+        },
+        {
+          "topic": "Batteries and the charging system, alongside starting",
+          "sources": [
+            "tm-9-8000 chs. 12-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "Performance and drivetrain",
+      "status": "draft",
+      "lesson_ids": [],
+      "spine_refs": [
+        "hew-car-engines/hew-05",
+        "hew-car-engines/hew-10"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "tdc-bdc",
+      "title": "Top and bottom dead center",
+      "prerequisites": []
+    },
+    {
+      "id": "four-stroke",
+      "title": "Four-stroke operating cycle",
+      "prerequisites": [
+        "tdc-bdc"
+      ]
+    },
+    {
+      "id": "valve-states",
+      "title": "Intake/exhaust valve functions, overlap and lash",
+      "prerequisites": [
+        "four-stroke"
+      ]
+    },
+    {
+      "id": "compression-ignition",
+      "title": "Compression ignition vs spark ignition",
+      "prerequisites": [
+        "four-stroke"
+      ]
+    },
+    {
+      "id": "cam-crank-timing",
+      "title": "Camshaft/crankshaft synchronization",
+      "prerequisites": [
+        "four-stroke",
+        "valve-states"
+      ]
+    },
+    {
+      "id": "injection-timing",
+      "title": "Injection timing as a separate crank-synchronized event",
+      "prerequisites": [
+        "compression-ignition",
+        "cam-crank-timing"
+      ]
+    },
+    {
+      "id": "crankshaft-conversion",
+      "title": "Slider-crank: piston force and motion to crank torque",
+      "prerequisites": [
+        "tdc-bdc"
+      ]
+    },
+    {
+      "id": "displacement",
+      "title": "Bore, stroke and displacement",
+      "prerequisites": [
+        "tdc-bdc"
+      ]
+    },
+    {
+      "id": "compression-ratio",
+      "title": "Clearance volume and compression ratio",
+      "prerequisites": [
+        "displacement"
+      ]
+    },
+    {
+      "id": "wet-liners",
+      "title": "Wet cylinder liners and seals",
+      "prerequisites": [
+        "tdc-bdc"
+      ]
+    },
+    {
+      "id": "pressure-force",
+      "title": "Pressure, area and force (with units)",
+      "prerequisites": []
+    },
+    {
+      "id": "piston-kinematics",
+      "title": "Piston speed, acceleration and inertia force",
+      "prerequisites": [
+        "crankshaft-conversion",
+        "displacement"
+      ]
+    },
+    {
+      "id": "rod-loading",
+      "title": "Combined gas and inertia loads on the rod across the cycle",
+      "prerequisites": [
+        "piston-kinematics",
+        "pressure-force",
+        "four-stroke"
+      ]
+    },
+    {
+      "id": "bore-stroke-tradeoffs",
+      "title": "Bore/stroke trade-offs: speed limits, torque and power per piston area",
+      "prerequisites": [
+        "piston-kinematics",
+        "displacement",
+        "crankshaft-conversion"
+      ]
+    },
+    {
+      "id": "part-names",
+      "title": "Names of the engine parts",
+      "prerequisites": [],
+      "target_depth": "D0",
+      "depth_rationale": "Saying what a part is called is recall by nature. Kept apart from the mechanism concepts (2026-12-12) so that forgetting a label does not count as losing the mechanism; the D2 targets of those concepts are unchanged."
+    },
+    {
+      "id": "cylinder-layout",
+      "title": "Cylinder arrangements and how the cylinders share the crankshaft",
+      "prerequisites": [
+        "crankshaft-conversion"
+      ]
+    },
+    {
+      "id": "firing-order",
+      "title": "Crank degrees between power strokes, firing order, and which stroke each cylinder is on",
+      "prerequisites": [
+        "cylinder-layout",
+        "four-stroke",
+        "valve-states"
+      ]
+    },
+    {
+      "id": "engine-balance",
+      "title": "Shaking forces: rotating imbalance, primary and secondary inertia forces, and how the cylinder layout cancels them",
+      "prerequisites": [
+        "cylinder-layout",
+        "piston-kinematics"
+      ]
+    },
+    {
+      "id": "torsional-vibration",
+      "title": "Crankshaft twist under the power strokes, and the vibration damper",
+      "prerequisites": [
+        "firing-order",
+        "crankshaft-conversion"
+      ]
+    },
+    {
+      "id": "valve-assembly",
+      "title": "The valve and the parts that seat, guide, seal, close and turn it",
+      "prerequisites": [
+        "valve-states"
+      ]
+    },
+    {
+      "id": "valvetrain-layout",
+      "title": "Valvetrain layouts: where the camshaft sits, how it is driven, and the parts between cam and valve",
+      "prerequisites": [
+        "valve-assembly",
+        "cam-crank-timing"
+      ]
+    },
+    {
+      "id": "cam-lobe-motion",
+      "title": "From lobe to valve: lift, the rocker arm as a lever, the spring against inertia, timing angles in crank and cam degrees, and where the lobes point",
+      "prerequisites": [
+        "valvetrain-layout",
+        "cam-crank-timing",
+        "crankshaft-conversion",
+        "piston-kinematics",
+        "firing-order"
+      ]
+    },
+    {
+      "id": "lash-effects",
+      "title": "Valve lash and hydraulic lifters: why the gap exists, what too much or too little does, and when it can be checked",
+      "prerequisites": [
+        "cam-lobe-motion",
+        "valve-states",
+        "firing-order"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L01",
+      "module_id": "M01",
+      "title": "The four-stroke diesel cycle and its timing",
+      "status": "review_candidate",
+      "concept_ids": [
+        "tdc-bdc",
+        "four-stroke",
+        "valve-states",
+        "compression-ignition",
+        "cam-crank-timing",
+        "injection-timing"
+      ],
+      "prerequisite_lesson_ids": [],
+      "objectives": [
+        {
+          "id": "L01-O1",
+          "text": "Trace the 720-degree cycle: piston direction, valve states incl. overlap, gas behaviour",
+          "concept_ids": [
+            "tdc-bdc",
+            "four-stroke",
+            "valve-states"
+          ],
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "taught_in": [
+            "Core definitions",
+            "Core mechanism"
+          ],
+          "references": [
+            "L01-C01",
+            "L01-C02",
+            "L01-C03",
+            "L01-C04",
+            "L01-C05",
+            "L01-C07",
+            "L01-C13",
+            "L01-C19",
+            "L01-C39"
+          ]
+        },
+        {
+          "id": "L01-O2",
+          "text": "Explain from the cycle why the four-stroke cam turns at half crank speed",
+          "concept_ids": [
+            "four-stroke",
+            "cam-crank-timing"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "taught_in": [
+            "Core mechanism",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L01-C07",
+            "L01-C08",
+            "L01-C09",
+            "L01-C10",
+            "L01-C11"
+          ]
+        },
+        {
+          "id": "L01-O3",
+          "text": "Explain compression ignition and contrast with spark ignition",
+          "concept_ids": [
+            "compression-ignition"
+          ],
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice"
+          ],
+          "references": [
+            "L01-C03",
+            "L01-C13",
+            "L01-C14",
+            "L01-C15",
+            "L01-C17",
+            "L01-C18",
+            "L01-C19",
+            "L01-C20",
+            "L01-C21",
+            "L01-C32",
+            "L01-C33",
+            "L01-C34",
+            "L01-C42"
+          ]
+        },
+        {
+          "id": "L01-O4",
+          "text": "Predict consequences of cam or injection timing errors at reassembly",
+          "concept_ids": [
+            "cam-crank-timing",
+            "injection-timing",
+            "valve-states"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L01-C23",
+            "L01-C24",
+            "L01-C25",
+            "L01-C27",
+            "L01-C28",
+            "L01-C29",
+            "L01-C30",
+            "L01-C31",
+            "L01-C35",
+            "L01-C38",
+            "L01-C41",
+            "L01-C43",
+            "L01-C44",
+            "L01-C46",
+            "L01-C47"
+          ]
+        },
+        {
+          "id": "L01-O5",
+          "text": "Decide whether a piston at TDC, or coming up to it, is on the compression stroke or the exhaust stroke, using evidence other than piston position",
+          "concept_ids": [
+            "valve-states",
+            "cam-crank-timing",
+            "tdc-bdc"
+          ],
+          "version": 2,
+          "depth": "D2",
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice",
+            "Common misconceptions"
+          ],
+          "references": [
+            "L01-C05",
+            "L01-C06",
+            "L01-C31",
+            "L01-C36",
+            "L01-C37",
+            "L01-C38",
+            "L01-C39",
+            "L01-C47"
+          ],
+          "history": [
+            {
+              "version": 1,
+              "text": "Determine compression vs overlap TDC from evidence other than piston position",
+              "changed": "2026-11-13",
+              "why": "wording only: standard terms (TDC on the compression / exhaust stroke) replace 'compression vs overlap TDC'",
+              "depth": "D2"
+            }
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L01.md",
+      "assessment_file": "assessments/L01.json",
+      "time_minutes": 35,
+      "reviews": [
+        {
+          "date": "2026-11-12",
+          "reviewer": "independent LLM context (fresh, web sources)",
+          "scope": "original seed L01",
+          "verdict": "revise",
+          "notes": "Q05 premise wrong (valves leave with head); injection timing missing; interference understated; items echoed lesson text; no references. Addressed in revision."
+        },
+        {
+          "date": "2026-11-12",
+          "reviewer": "independent LLM context (fresh, web sources)",
+          "scope": "revised L01",
+          "verdict": "pass with minor revisions",
+          "notes": "Fixed: Q06 rocker description, 180-deg cam caveats (pump phase, cylinder cannot fire), Q02 periodicity credit, base circle defined, Q04(d) and Q05 de-echoed from lesson text. No human expert review yet."
+        },
+        {
+          "date": "2026-11-12",
+          "reviewer": "independent LLM context (fresh), local catalogued sources incl. Heywood page images",
+          "scope": "claim-by-claim source check (claims/L01.json)",
+          "verdict": "revise (1 conflict, 4 unverified) -> fixed",
+          "notes": "Injection/valve timing separation made conditional on separately timed pump; Series 71, modern-gasoline CR, emissions-throttle and sensor details removed; diesel CR now Heywood 12-24; tooth example, gear-train wording, lash and Q05 criterion corrected. Ledger: 24 verified, 9 reasoning, 1 defers-to-manual. Fixes applied by authoring context, not re-checked independently; no human expert review."
+        }
+      ],
+      "spine_refs": [
+        "hew-car-engines/hew-02"
+      ]
+    },
+    {
+      "id": "L02",
+      "module_id": "M02",
+      "title": "Piston, rod and crank: force, motion and displacement",
+      "status": "review_candidate",
+      "concept_ids": [
+        "crankshaft-conversion",
+        "displacement",
+        "compression-ratio"
+      ],
+      "prerequisite_lesson_ids": [
+        "L01"
+      ],
+      "objectives": [
+        {
+          "id": "L02-O1",
+          "text": "Identify slider-crank parts and relate stroke to crank radius",
+          "concept_ids": [
+            "crankshaft-conversion",
+            "displacement"
+          ],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "text": "Identify slider-crank parts and relate stroke to crank throw",
+              "depth": "D1",
+              "concept_ids": [
+                "crankshaft-conversion",
+                "displacement"
+              ],
+              "changed": "2026-11-18",
+              "why": "wording only: the distance is called the crank radius and 'crank throw' names the offset part, as in the glossary (FIG-L02-F017/F024)"
+            }
+          ],
+          "depth": "D1",
+          "role": "foundation",
+          "taught_in": [
+            "Core definitions"
+          ],
+          "references": [
+            "L02-C01",
+            "L02-C02"
+          ]
+        },
+        {
+          "id": "L02-O2",
+          "text": "Explain how piston force becomes crank torque and why the lever arm varies with crank angle",
+          "concept_ids": [
+            "crankshaft-conversion"
+          ],
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "taught_in": [
+            "Core mechanism"
+          ],
+          "references": [
+            "L02-C05",
+            "L02-C06",
+            "L02-C07",
+            "L02-C08",
+            "L02-C09",
+            "L02-C23",
+            "L02-C24",
+            "L02-C26",
+            "L02-C33"
+          ]
+        },
+        {
+          "id": "L02-O3",
+          "text": "Compute displacement and compression ratio from dimensions",
+          "concept_ids": [
+            "displacement",
+            "compression-ratio"
+          ],
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "taught_in": [
+            "Core definitions",
+            "Worked examples and practice"
+          ],
+          "references": [
+            "L02-C03",
+            "L02-C04",
+            "L02-C16",
+            "L02-C20",
+            "L02-C22",
+            "L02-C28",
+            "L02-C29",
+            "L02-C31",
+            "L02-C32",
+            "L02-C35"
+          ]
+        },
+        {
+          "id": "L02-O4",
+          "text": "Predict effects of bore, stroke or clearance-volume changes without the 'more leverage = more torque' shortcut",
+          "concept_ids": [
+            "crankshaft-conversion",
+            "displacement",
+            "compression-ratio"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "taught_in": [
+            "Core mechanism",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L02-C06",
+            "L02-C10",
+            "L02-C11",
+            "L02-C12",
+            "L02-C13",
+            "L02-C14",
+            "L02-C15",
+            "L02-C17",
+            "L02-C18",
+            "L02-C19",
+            "L02-C20",
+            "L02-C21",
+            "L02-C25",
+            "L02-C27",
+            "L02-C28",
+            "L02-C29",
+            "L02-C30",
+            "L02-C32",
+            "L02-C33",
+            "L02-C34",
+            "L02-C35"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L02.md",
+      "assessment_file": "assessments/L02.json",
+      "time_minutes": 45,
+      "reviews": [
+        {
+          "date": "2026-11-12",
+          "reviewer": "independent LLM context (fresh, web sources)",
+          "scope": "new L02",
+          "verdict": "revise",
+          "notes": "Fixed: circular bmep argument replaced with work-per-cycle argument; mep moved to go-deeper; V_s vs V_D symbols; Q08/Q10/Q11 given new scenarios; unit conversion given in Q09. Revised version not yet re-reviewed."
+        }
+      ],
+      "spine_refs": [
+        "hew-car-engines/hew-03"
+      ]
+    },
+    {
+      "id": "L03",
+      "module_id": "M02",
+      "title": "Forces in the running engine: gas load, inertia and the bore/stroke trade-off",
+      "status": "review_candidate",
+      "spine_refs": [
+        "hew-car-engines/hew-03"
+      ],
+      "concept_ids": [
+        "pressure-force",
+        "piston-kinematics",
+        "rod-loading",
+        "bore-stroke-tradeoffs"
+      ],
+      "prerequisite_lesson_ids": [
+        "L02"
+      ],
+      "objectives": [
+        {
+          "id": "L03-O1",
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "text": "Convert a cylinder pressure into the force on the piston with consistent units, and scale it with bore (force grows with bore squared)",
+          "concept_ids": [
+            "pressure-force"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Worked examples and practice"
+          ],
+          "references": [
+            "L03-C01",
+            "L03-C02",
+            "L03-C16",
+            "L03-C18"
+          ]
+        },
+        {
+          "id": "L03-O2",
+          "version": 1,
+          "depth": "D2",
+          "text": "Estimate peak piston acceleration and inertia force from stroke, rod ratio, rpm and reciprocating mass, and predict how they scale with rpm and stroke",
+          "concept_ids": [
+            "piston-kinematics"
+          ],
+          "requires": [
+            "L03-O1"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice"
+          ],
+          "references": [
+            "L03-C02",
+            "L03-C03",
+            "L03-C04",
+            "L03-C05",
+            "L03-C15",
+            "L03-C17",
+            "L03-C18",
+            "L03-C19"
+          ]
+        },
+        {
+          "id": "L03-O3",
+          "version": 2,
+          "depth": "D2",
+          "text": "Predict how gas force and inertia force combine on the connecting rod at TDC on the compression stroke (firing TDC), TDC on the exhaust stroke and BDC, and how the balance shifts with speed and load",
+          "concept_ids": [
+            "rod-loading",
+            "piston-kinematics",
+            "pressure-force"
+          ],
+          "requires": [
+            "L03-O1",
+            "L03-O2"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L03-C11",
+            "L03-C12",
+            "L03-C13",
+            "L03-C14",
+            "L03-C16",
+            "L03-C18",
+            "L03-C20"
+          ],
+          "history": [
+            {
+              "version": 1,
+              "text": "Predict how gas force and inertia force combine on the connecting rod at firing TDC, overlap TDC and BDC, and how the balance shifts with speed and load",
+              "depth": "D2",
+              "changed": "2026-11-13",
+              "why": "wording only: standard terms (TDC on the compression / exhaust stroke)"
+            }
+          ]
+        },
+        {
+          "id": "L03-O4",
+          "version": 1,
+          "depth": "D2",
+          "text": "Evaluate a bore/stroke choice for a stated duty using the mean-piston-speed limit, torque proportional to displacement and power per piston area, and judge when 'long stroke = torque' is a sound or unsound argument",
+          "concept_ids": [
+            "bore-stroke-tradeoffs",
+            "piston-kinematics"
+          ],
+          "requires": [
+            "L02-O4",
+            "L03-O2"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L03-C04",
+            "L03-C05",
+            "L03-C06",
+            "L03-C07",
+            "L03-C08",
+            "L03-C09",
+            "L03-C10",
+            "L03-C17",
+            "L03-C18"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L03.md",
+      "assessment_file": "assessments/L03.json",
+      "time_minutes": 70
+    },
+    {
+      "id": "L04",
+      "module_id": "M02",
+      "title": "Liners, rings and sealing",
+      "status": "review_candidate",
+      "spine_refs": [
+        "hew-car-engines/hew-03"
+      ],
+      "concept_ids": [
+        "wet-liners"
+      ],
+      "prerequisite_lesson_ids": [
+        "L03"
+      ],
+      "objectives": [
+        {
+          "id": "L04-O1",
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "text": "Name and locate the sealing parts of a cylinder (compression and oil control rings, ring grooves and lands, wet or dry liner or a cylinder bored in the block, water jacket, liner seals, head gasket), say which two spaces each keeps apart, and which way a leak at each would go",
+          "concept_ids": [
+            "wet-liners"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core definitions",
+            "Core mechanism"
+          ],
+          "references": [
+            "L04-C01",
+            "L04-C04",
+            "L04-C05",
+            "L04-C08",
+            "L04-C12",
+            "L04-C14",
+            "L04-C20",
+            "L04-C31",
+            "L04-C37"
+          ]
+        },
+        {
+          "id": "L04-O2",
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L04-O1"
+          ],
+          "text": "Explain how cylinder pressure loads a compression ring down onto its groove and out against the wall, why the ring gap is then the main leak path (blowby), and predict how leakage changes with gap size, wear and engine speed",
+          "concept_ids": [
+            "wet-liners"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L04-C12",
+            "L04-C13",
+            "L04-C15",
+            "L04-C16",
+            "L04-C17",
+            "L04-C18",
+            "L04-C19",
+            "L04-C20",
+            "L04-C21",
+            "L04-C22",
+            "L04-C23",
+            "L04-C24",
+            "L04-C30",
+            "L04-C33",
+            "L04-C36",
+            "L04-C38",
+            "L04-C40"
+          ]
+        },
+        {
+          "id": "L04-O3",
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L04-O1"
+          ],
+          "text": "Compare wet liners, dry liners and cylinders bored in the block by support, contact with coolant, seals and trade-offs, and explain why the height of a flanged liner's top above the block is a specification, without giving a value",
+          "concept_ids": [
+            "wet-liners"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L04-C01",
+            "L04-C02",
+            "L04-C03",
+            "L04-C04",
+            "L04-C05",
+            "L04-C06",
+            "L04-C07",
+            "L04-C08",
+            "L04-C09",
+            "L04-C10",
+            "L04-C11",
+            "L04-C25",
+            "L04-C34",
+            "L04-C39",
+            "L04-C40"
+          ]
+        },
+        {
+          "id": "L04-O4",
+          "version": 2,
+          "depth": "D2",
+          "requires": [
+            "L04-O2",
+            "L04-O3",
+            "L01-O3"
+          ],
+          "text": "Reason from observations (crankcase fumes, oil use, low compression, hard cold starts, coolant loss, rising oil level) to the seal most likely at fault and to an observation that would tell the candidates apart, using leak direction and which boundaries could produce the pattern, deferring checks and values to the manual",
+          "concept_ids": [
+            "wet-liners"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice",
+            "Shop connection"
+          ],
+          "references": [
+            "L04-C08",
+            "L04-C10",
+            "L04-C13",
+            "L04-C23",
+            "L04-C25",
+            "L04-C28",
+            "L04-C29",
+            "L04-C30",
+            "L04-C31",
+            "L04-C32",
+            "L04-C35",
+            "L04-C41"
+          ],
+          "history": [
+            {
+              "version": 1,
+              "text": "Reason from observations (crankcase fumes, oil use, low compression, hard cold starts, coolant loss, rising oil level) to the seal most likely at fault and to an observation that would tell the candidates apart, using leak direction and side thrust, deferring checks and values to the manual",
+              "depth": "D2",
+              "changed": "2026-11-18",
+              "why": "side thrust dropped from the objective: no bank item tested it (validation round 1, L04-F013); it stays in the lesson as an unassessed Explore question"
+            }
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L04.md",
+      "assessment_file": "assessments/L04.json",
+      "time_minutes": 40
+    },
+    {
+      "id": "L05",
+      "module_id": "M03",
+      "title": "Many cylinders: layouts, power strokes and firing order",
+      "status": "review_candidate",
+      "spine_refs": [
+        "hew-car-engines/hew-04"
+      ],
+      "concept_ids": [
+        "cylinder-layout",
+        "firing-order"
+      ],
+      "prerequisite_lesson_ids": [
+        "L02"
+      ],
+      "objectives": [
+        {
+          "id": "L05-O1",
+          "text": "Name the common cylinder arrangements (in-line, V-type, horizontally opposed), say for each how the pistons share the crank throws, and explain why engines spread their displacement over several smaller cylinders instead of one large one",
+          "concept_ids": [
+            "cylinder-layout"
+          ],
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core definitions",
+            "Core mechanism"
+          ],
+          "references": [
+            "L05-C13",
+            "L05-C15",
+            "L05-C16",
+            "L05-C17",
+            "L05-C18",
+            "L05-C19",
+            "L05-C20",
+            "L05-C21",
+            "L05-C22",
+            "L05-C23",
+            "L05-C24",
+            "L05-C44",
+            "L05-C45"
+          ]
+        },
+        {
+          "id": "L05-O2",
+          "text": "Work out how many crank degrees separate the power strokes of a four-stroke engine with a given number of cylinders, compare that with how long one power stroke really lasts, and predict how the gaps or overlaps between power strokes change the job the flywheel has to do",
+          "concept_ids": [
+            "firing-order",
+            "cylinder-layout"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L05-O1"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Worked examples and practice",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L05-C01",
+            "L05-C02",
+            "L05-C04",
+            "L05-C05",
+            "L05-C06",
+            "L05-C07",
+            "L05-C08",
+            "L05-C09",
+            "L05-C10",
+            "L05-C11",
+            "L05-C12",
+            "L05-C13",
+            "L05-C14",
+            "L05-C35",
+            "L05-C37",
+            "L05-C38",
+            "L05-C43",
+            "L05-C47"
+          ]
+        },
+        {
+          "id": "L05-O3",
+          "text": "From a crankshaft's throw arrangement, say which pistons move together and why one piston of each such pair is near TDC on the compression stroke while the other is near TDC on the exhaust stroke; given a firing order and the stroke of one cylinder, work out the stroke of every other cylinder, taking the engine's own firing order and cylinder numbering from its manual",
+          "concept_ids": [
+            "firing-order",
+            "cylinder-layout"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L05-O2",
+            "L01-O5"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Core mechanism, continued: which cylinder is where",
+            "Worked examples and practice",
+            "Common misconceptions"
+          ],
+          "references": [
+            "L05-C03",
+            "L05-C23",
+            "L05-C24",
+            "L05-C25",
+            "L05-C26",
+            "L05-C27",
+            "L05-C28",
+            "L05-C29",
+            "L05-C30",
+            "L05-C31",
+            "L05-C32",
+            "L05-C33",
+            "L05-C34",
+            "L05-C36",
+            "L05-C39",
+            "L05-C40",
+            "L05-C41",
+            "L05-C42",
+            "L05-C46"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L05.md",
+      "assessment_file": "assessments/L05.json",
+      "time_minutes": 60,
+      "plan_note": "Lesson page lessons/L05.md written from the blueprint plans/L05.md; figure spec in plans/L05-figures.md. Awaiting /validate."
+    },
+    {
+      "id": "L06",
+      "module_id": "M03",
+      "title": "Shaking and twisting: balance, counterweights and the vibration damper",
+      "status": "review_candidate",
+      "spine_refs": [
+        "hew-car-engines/hew-04"
+      ],
+      "concept_ids": [
+        "engine-balance",
+        "torsional-vibration"
+      ],
+      "prerequisite_lesson_ids": [
+        "L05",
+        "L03"
+      ],
+      "objectives": [
+        {
+          "id": "L06-O1",
+          "text": "Explain the two sources of shaking force in a running engine, the parts that turn with the crank and the parts that go up and down, how counterweights deal with the first, and why the up-and-down inertia force has a once-per-turn (primary) part and a twice-per-turn (secondary) part that comes from the angle of the connecting rod",
+          "concept_ids": [
+            "engine-balance"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L03-O2"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core definitions",
+            "Core mechanism",
+            "Worked examples and practice"
+          ],
+          "references": [
+            "L06-C02",
+            "L06-C03",
+            "L06-C04",
+            "L06-C05",
+            "L06-C06",
+            "L06-C08",
+            "L06-C09",
+            "L06-C10",
+            "L06-C11",
+            "L06-C13",
+            "L06-C14",
+            "L06-C15",
+            "L06-C30",
+            "L06-C37",
+            "L06-C38",
+            "L06-C39",
+            "L06-C41"
+          ]
+        },
+        {
+          "id": "L06-O2",
+          "text": "Predict, by adding the pistons' inertia forces as arrows, which primary and secondary forces cancel in an in-line four and an in-line six, and evaluate claims that one layout is 'smoother' by separating shaking forces, end-to-end rocking, the spacing of power strokes and crankshaft twist",
+          "concept_ids": [
+            "engine-balance"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L06-O1",
+            "L05-O1"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core mechanism, continued: adding the arrows to see which forces cancel",
+            "Worked examples and practice",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L06-C07",
+            "L06-C08",
+            "L06-C12",
+            "L06-C14",
+            "L06-C16",
+            "L06-C17",
+            "L06-C18",
+            "L06-C19",
+            "L06-C20",
+            "L06-C21",
+            "L06-C22",
+            "L06-C23",
+            "L06-C33",
+            "L06-C34",
+            "L06-C35",
+            "L06-C36",
+            "L06-C39",
+            "L06-C40",
+            "L06-C42",
+            "L06-C43"
+          ]
+        },
+        {
+          "id": "L06-O3",
+          "text": "Explain how the power strokes twist a long crankshaft and let it spring back, why the vibration damper sits at the end away from the flywheel, how its rubber or friction link absorbs the twisting, and what a damaged damper could lead to, taking inspection methods and limits from the manual",
+          "concept_ids": [
+            "torsional-vibration"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L05-O2"
+          ],
+          "taught_in": [
+            "Core definitions",
+            "Core mechanism, continued: twisting (torsional vibration) and the vibration damper",
+            "Counterexamples and boundary conditions",
+            "Shop connection"
+          ],
+          "references": [
+            "L06-C01",
+            "L06-C24",
+            "L06-C25",
+            "L06-C26",
+            "L06-C27",
+            "L06-C28",
+            "L06-C29",
+            "L06-C30",
+            "L06-C31",
+            "L06-C32",
+            "L06-C33",
+            "L06-C38",
+            "L06-C39",
+            "L06-C44"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L06.md",
+      "assessment_file": "assessments/L06.json",
+      "time_minutes": 70,
+      "plan_note": "Lesson page lessons/L06.md (about 3 800 words on the learner page, seven chat stops) written from the blueprint plans/L06.md; bank Q31-Q36; figure spec in plans/L06-figures.md, figures in FIG-L06. Deviations from the blueprint: bank items C and D moved to cases the page does not work (a heavier piston in an in-line four; a slow single cylinder against a fast four); Core mechanism 3 and 4 are their own sections, each headed 'Core mechanism, continued: ...' (adding the arrows; twisting) so that each has its own chat stop and no reading chunk is much over 800 words. Awaiting /validate."
+    },
+    {
+      "id": "L07",
+      "module_id": "M04",
+      "title": "Valves and valvetrains: the parts and how they are laid out",
+      "status": "review_candidate",
+      "concept_ids": [
+        "valve-assembly",
+        "valvetrain-layout",
+        "part-names"
+      ],
+      "prerequisite_lesson_ids": [
+        "L01",
+        "L04"
+      ],
+      "objectives": [
+        {
+          "id": "L07-O1",
+          "text": "Name and locate the parts of a valve assembly (valve head and face, stem, valve seat or seat insert, valve guide, valve spring, retainer, keepers, stem seal, rotator) and say what each does, including which leak each close fit or seal prevents",
+          "concept_ids": [
+            "valve-assembly",
+            "part-names"
+          ],
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core definitions",
+            "Core mechanism"
+          ],
+          "references": [
+            "L07-C01",
+            "L07-C02",
+            "L07-C03",
+            "L07-C04",
+            "L07-C05",
+            "L07-C06",
+            "L07-C07",
+            "L07-C08",
+            "L07-C09",
+            "L07-C45",
+            "L07-C53"
+          ]
+        },
+        {
+          "id": "L07-O2",
+          "text": "Explain why exhaust valves are built differently from intake valves (where the heat goes, sodium-filled stems, hard facing, rotators) and predict the effect of a worn valve guide, a failed stem seal or a seat that does not seal, including how the pressure on each side decides which way a leak goes",
+          "concept_ids": [
+            "valve-assembly"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L07-O1"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core mechanism",
+            "Core mechanism, continued: why exhaust valves are built differently",
+            "Worked examples and practice",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L07-C03",
+            "L07-C05",
+            "L07-C06",
+            "L07-C08",
+            "L07-C09",
+            "L07-C10",
+            "L07-C11",
+            "L07-C12",
+            "L07-C13",
+            "L07-C14",
+            "L07-C15",
+            "L07-C16",
+            "L07-C17",
+            "L07-C40",
+            "L07-C41",
+            "L07-C42",
+            "L07-C43",
+            "L07-C46",
+            "L07-C47",
+            "L07-C49",
+            "L07-C51",
+            "L07-C55"
+          ]
+        },
+        {
+          "id": "L07-O3",
+          "text": "Compare valvetrain layouts (camshaft in the block with lifters, pushrods and rocker arms; overhead camshaft with rocker arms or acting directly on the valve) and camshaft drives (gears, chain or belt, with a tensioner on chains and belts, and a thrust plate holding the camshaft endwise) by the parts between cam and valve, the moving mass, where the valve lash is set and what has to come off to reach the camshaft and lifters; name the lifter types (mechanical or solid, mushroom, roller, hydraulic)",
+          "concept_ids": [
+            "valvetrain-layout",
+            "part-names"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L07-O1",
+            "L01-O2"
+          ],
+          "taught_in": [
+            "Core mechanism, continued: how the cam reaches the valve",
+            "Core mechanism, continued: the lifters and the lash",
+            "Core mechanism, continued: driving and holding the camshaft",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L07-C18",
+            "L07-C19",
+            "L07-C20",
+            "L07-C21",
+            "L07-C22",
+            "L07-C23",
+            "L07-C24",
+            "L07-C25",
+            "L07-C26",
+            "L07-C27",
+            "L07-C28",
+            "L07-C29",
+            "L07-C30",
+            "L07-C31",
+            "L07-C32",
+            "L07-C33",
+            "L07-C34",
+            "L07-C35",
+            "L07-C36",
+            "L07-C37",
+            "L07-C38",
+            "L07-C39",
+            "L07-C44",
+            "L07-C48",
+            "L07-C49",
+            "L07-C50",
+            "L07-C52"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L07.md",
+      "assessment_file": "assessments/L07.json",
+      "time_minutes": 90,
+      "plan_note": "Lesson page lessons/L07.md (about 4 900 words on the learner page, nine chat stops) written from the blueprint plans/L07.md; bank Q37-Q43; figure spec in plans/L07-figures.md, figures built as FIG-L07. Deviations from the blueprint: duration 90 minutes for a confident learner and two sessions of about 90 minutes for a novice, divided by subject (session 1 the valve assembly, stops one to five; session 2 the valve train, stops six to nine), not 40 minutes; L04 added as a prerequisite lesson (leak direction); each group of names sits at the top of the section that draws and explains it, with its figure before the list, so Core mechanism is continued four times (exhaust valves; how the cam reaches the valve; the lifters and the lash; driving and holding the camshaft) and the valve-train sections come after the session-1 worked examples; the worked example is a worn exhaust guide, not an intake guide, with a sixth step that grows the wear, and the independent problem is the same fault on a two-stroke engine with exhaust valves only; the blueprint's independent example (worn intake guide under boost) and its counterexample 'worn intake guides always burn oil' were moved off the page into bank items Q38 and Q41; a bank item on lifters (Q42) replaces the optional item F; the unit item is split into Q37 (names only, recorded on part-names) and Q43 (what the parts do, hard facing, which drives use a tensioner), because one item is recorded on one set of concepts; objective L07-O3 reworded before any evidence (lifter types as TM 9-8000 names them, tensioner and thrust plate added), version unchanged. Review round 1 findings addressed; awaiting round 2 of /validate."
+    },
+    {
+      "id": "L08",
+      "module_id": "M04",
+      "title": "How the cam opens the valve: lift, timing angles and lash",
+      "status": "review_candidate",
+      "concept_ids": [
+        "cam-lobe-motion",
+        "lash-effects"
+      ],
+      "prerequisite_lesson_ids": [
+        "L07",
+        "L05",
+        "L03"
+      ],
+      "objectives": [
+        {
+          "id": "L08-O1",
+          "text": "Trace one valve opening from the base circle to the top of the lobe and back through each link of the valvetrain; explain how the rocker arm's two arm lengths set the valve lift from the lifter's lift, and why the valve spring must keep the lifter on the lobe and needs more force as engine speed rises",
+          "concept_ids": [
+            "cam-lobe-motion"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L07-O3",
+            "L02-O2",
+            "L03-O2"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core definitions",
+            "Core mechanism",
+            "Core mechanism, continued: the spring and engine speed"
+          ],
+          "references": [
+            "L08-C04",
+            "L08-C05",
+            "L08-C06",
+            "L08-C07",
+            "L08-C08",
+            "L08-C09",
+            "L08-C10",
+            "L08-C16",
+            "L08-C17",
+            "L08-C18",
+            "L08-C19",
+            "L08-C20",
+            "L08-C21",
+            "L08-C22",
+            "L08-C23",
+            "L08-C24",
+            "L08-C25",
+            "L08-C26",
+            "L08-C27",
+            "L08-C52",
+            "L08-C55",
+            "L08-C56"
+          ]
+        },
+        {
+          "id": "L08-O2",
+          "text": "Convert valve opening and closing points between crank degrees and cam degrees, work out duration and overlap, find the angle between one cylinder's intake and exhaust lobes from its valve timing, and the angle between the same lobes of cylinders that follow each other in the firing order",
+          "concept_ids": [
+            "cam-lobe-motion"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L08-O1",
+            "L05-O3",
+            "L01-O2"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core definitions",
+            "Worked examples and practice",
+            "Core mechanism, continued: where each lobe points",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L08-C01",
+            "L08-C02",
+            "L08-C03",
+            "L08-C11",
+            "L08-C12",
+            "L08-C13",
+            "L08-C14",
+            "L08-C15",
+            "L08-C28",
+            "L08-C29",
+            "L08-C30",
+            "L08-C31",
+            "L08-C32",
+            "L08-C33",
+            "L08-C34",
+            "L08-C35",
+            "L08-C36",
+            "L08-C37",
+            "L08-C41",
+            "L08-C48",
+            "L08-C49",
+            "L08-C50",
+            "L08-C53",
+            "L08-C54",
+            "L08-C57",
+            "L08-C58",
+            "L08-C61",
+            "L08-C62",
+            "L08-C63",
+            "L08-C64"
+          ]
+        },
+        {
+          "id": "L08-O3",
+          "text": "Explain why valve lash exists and how it makes a valve open later and close earlier; predict what too little or too much lash, or a hydraulic lifter that does not fill, does to valve timing, lift, sealing and valve temperature; and reason out which valves can be checked with one cylinder at TDC on the compression stroke, taking values and the procedure from the manual",
+          "concept_ids": [
+            "lash-effects",
+            "cam-lobe-motion"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L08-O1",
+            "L05-O3",
+            "L01-O5"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core mechanism, continued: what lash changes",
+            "Core mechanism, continued: the hydraulic lifter",
+            "Worked examples, continued: which valves can be checked",
+            "Counterexamples and boundary conditions",
+            "Shop connection"
+          ],
+          "references": [
+            "L08-C03",
+            "L08-C04",
+            "L08-C27",
+            "L08-C28",
+            "L08-C32",
+            "L08-C33",
+            "L08-C38",
+            "L08-C39",
+            "L08-C40",
+            "L08-C41",
+            "L08-C42",
+            "L08-C43",
+            "L08-C44",
+            "L08-C45",
+            "L08-C46",
+            "L08-C47",
+            "L08-C51",
+            "L08-C55",
+            "L08-C58",
+            "L08-C59",
+            "L08-C60",
+            "L08-C64",
+            "L08-C65"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L08.md",
+      "assessment_file": "assessments/L08.json",
+      "time_minutes": 90,
+      "plan_note": "Lesson page lessons/L08.md (ten chat stops since review round 1) written from the blueprint plans/L08.md; bank Q44-Q50; figure spec in plans/L08-figures.md, figures to be built as FIG-L08. Deviations from the blueprint: duration 90 minutes for a confident learner and two sessions of about 80 minutes for a novice, divided by subject (session 1 the push from cam to valve and the timing numbers, stops one to five; session 2 where the lobes point, lash and which valves can be checked, stops six to ten), not 45 minutes; each group of names sits in the section that pictures and uses it, so Core mechanism is continued four times (the spring and engine speed; where each lobe points; what lash changes; the hydraulic lifter) and the worked examples are split: session 1 durations and overlap (DOE worked, with a changed opening point; TM partly guided; a DOE two-stroke exhaust valve on your own), session 2 'Worked examples, continued: which valves can be checked' (DOE timing on TM's six worked, with the crank 20 degrees too far as the change; TM timing partly guided; the second crank position on your own); the lobe-angle worked example (blueprint worked 2) moved into 'where each lobe points', and finding the lobe angle from TM's timing (blueprint partly guided 3) moved to bank item Q47 so the page does not answer it; the rocker practice is a worked example in Core mechanism with no gap, and the gap at either end of the lever is bank item Q45; bank item C no longer asks why the problem is worst near the top of the lobe (no source) and the weak-spring consequence is on the page, so Q46 asks the highest speed a spring margin of 1.8 allows (the square rule run backwards) and the cost of stiffer springs; bank item F asks for a claim evaluation instead of a test to tell causes apart (no sourced diagnostic rule); item E is an in-line four firing 1-3-4-2 with the DOE timing; a seventh item (Q49: too much lash, and a hydraulic lifter that does not fill) covers those parts of L08-O3; the IVO/IVC/EVO/EVC abbreviations are listed in the glossary but not taught; no 'zero lash' glossary entry (hydraulic-lifter already defines zero clearance); 'base circle' stays needs-source and the page says 'the round part of the cam'; TM's halfway piston-speed statement is not mentioned; Heywood's two sets of typical timing ranges (pp. 206 and 224) are both acknowledged; the three hydraulic lifter part names are taught with their figure but not assessed on their own (no names item); objectives' learner-page wording says 'the round part of the cam' (curriculum text unchanged, version 1). Round 1 revision (2026-12-14): the lash section is split, 'Core mechanism, continued: what lash changes' and '...: the hydraulic lifter', so session 2 has five stops; a partly guided lobe-angle practice from Heywood's problem 6.4 timing is on the page; Q47 now asks what a camshaft set 4 camshaft degrees late does (points, durations and overlap, lobe angle, one crank position), and the four-cylinder lobe spacing moved to Q44(d); Q45 gains a trace of one opening (O1); Q46 asks the highest speed a 1.8 margin allows; Q48 states its timing and needs the four-cylinder working for the second position; the textbook-cycle label is gone. Round 2 revision: Q48 needs each checkable valve's distance from its nearest opening or closing and asks the second position neutrally; Q49(b) also asks about the seal and temperature, and Q50(a) needs the larger lift; the manual is credit, not required, in Q46, Q48 and Q50, and taking values and procedure from the manual is checked in the chat at the end of the teach-back."
+    }
+  ],
+  "sources": "sources/catalog.json",
+  "target_depth": "D2",
+  "depth_rationale": "Learner goal is gas/diesel engine 101 for participating in an expert-led rebuild: explain interacting mechanisms, predict effects of changes, reason quantitatively where it helps, evaluate trade-offs. Specs are looked up, never memorized (state/learner.md).",
+  "spines": [
+    "spine/howengineswork-car-engines.json"
+  ],
+  "coverage_review": {
+    "date": "2026-11-13",
+    "method": "Contents-level comparison of the spine (How Engines Work, car engines) and the curriculum modules with the tables of contents of TM 9-8000 (chs. 2-14), DOE-HDBK-1018 ME-01 and Heywood (chapters). Not a line-by-line check.",
+    "finding": "The spine is gasoline car-engine oriented; the supplemental modules (M04, M07, M08) cover most rebuild needs. Topics the sources cover that had no home are now planned_topics on M02, M05 and M08. Exhaust and emissions scope is to be confirmed for this engine."
+  },
+  "module_order_decision": {
+    "date": "2026-12-13",
+    "decided_by": "course owner (the learner)",
+    "order": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09"
+    ],
+    "rationale": "Remaining modules follow the order of the mechanics' manual TM 9-8000 rather than the web-course spine: engine operation and cylinder arrangements (ch. 2), rotating and reciprocating parts (ch. 3 sec. II), valves and operating mechanisms (ch. 3 sec. III), diesel fuel systems (ch. 5), exhaust (ch. 7), lubrication (ch. 8), cooling (ch. 9). This reverses the 2026-11-12 lubrication-first order (spine deviation DEV-04).",
+    "checked_against": "TM 9-8000 table of contents and chapter openings (local text, checked 2026-12-13): ch. 2 secs. I-VII (para 2-15 multicylinder engines and power overlap, para 2-18 valve arrangement, para 2-19 cylinder arrangement, para 2-26 valve timing), ch. 3 secs. I-III (para 3-9 crankshaft throws, counterweights, vibration damper; paras 3-12 to 3-14 valves, camshafts and tappets, valve operating mechanism), ch. 4 gasoline fuel (turbochargers are its sec. VIII), ch. 5 diesel fuel, ch. 6 propane, ch. 7 exhaust and emission control, ch. 8 lubrication, ch. 9 cooling. DOE-HDBK-1018 ME-01 orders it differently: components incl. valve train and support systems (lubrication, cooling) first, then the diesel cycle, then speed and fuel controls.",
+    "notes": "At paragraph level TM 9-8000 classifies engines by valve arrangement (2-18) just before cylinder arrangement (2-19) and gives valve timing (2-26) in ch. 2; M04 gathers those paragraphs with ch. 3 sec. III. M03's balance and damper material is TM ch. 3 sec. II, which TM also puts before ch. 3 sec. III."
+  }
+}

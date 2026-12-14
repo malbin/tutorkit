@@ -1,0 +1,79 @@
+{
+  "id": "pilot",
+  "title": "Engine fundamentals pilot",
+  "goal": "Introductory engine mechanics",
+  "target_depth": "D2",
+  "modules": [
+    {
+      "id": "M90",
+      "title": "Cylinder basics",
+      "status": "draft",
+      "lesson_ids": [
+        "L90"
+      ],
+      "supplemental": true,
+      "supplemental_rationale": "pilot module outside any curriculum spine"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "disp",
+      "title": "Displacement",
+      "prerequisites": []
+    },
+    {
+      "id": "comp-ratio",
+      "title": "Compression ratio",
+      "prerequisites": [
+        "disp"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L90",
+      "module_id": "M90",
+      "title": "Cylinder fundamentals",
+      "status": "review_candidate",
+      "concept_ids": [
+        "disp",
+        "comp-ratio"
+      ],
+      "prerequisite_lesson_ids": [],
+      "objectives": [
+        {
+          "id": "L90-O1",
+          "version": 1,
+          "depth": "D1",
+          "role": "foundation",
+          "text": "Compute swept volume, displacement and compression ratio",
+          "concept_ids": [
+            "disp",
+            "comp-ratio"
+          ],
+          "taught_in": [
+            "Core definitions",
+            "Worked → partially guided → independent"
+          ]
+        },
+        {
+          "id": "L90-O2",
+          "version": 1,
+          "depth": "D2",
+          "text": "Predict how bore, stroke or clearance changes move displacement and compression ratio, and explain CR's sensitivity to clearance volume",
+          "concept_ids": [
+            "disp",
+            "comp-ratio"
+          ],
+          "taught_in": [
+            "Core mechanism"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L90.md",
+      "assessment_file": "assessments/L90.json",
+      "time_minutes": 30
+    }
+  ],
+  "sources": "sources/catalog.json"
+}
