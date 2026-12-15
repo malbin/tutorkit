@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "artifact": "L09",
+  "kind": "lesson",
+  "cycles": [
+    {
+      "started": "2026-12-15T19:53:59+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T19:53:59+00:00",
+          "content_hash": "7cc0fb45c32ece3c582efa4bbbfc0e4e1b54d80e8f48ce454465347a8adeb93e",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 1, technical focus. Gate A examined in depth: every number, range and causal statement on the page, in the tutor notes and in the bank criteria checked against the cited source pages; Heywood numbers confirmed on page images rendered from the TIF scans into a scratch folder (pp. 16, 17, 27, 374, 375, 394, 170, 196, 197; OCR text layer read for pp. 8, 10, 14, 19, 25, 37-38, 47, 168-169, 224, 280-281, 371-373, 450-453, 470, 492, 856-857). TM 9-8000 text layer read for paras 2-13, 2-24 c, 2-25, 2-26, 4-11 to 4-13, 4-16, 4-25, 4-26, 4-28, 4-37 d, 4-40, 5-5, 15-8 and the Definition of Terms entries. DOE ME-01 p. 3 and MIT 2.61 lecture 1 read. All arithmetic redone by script (worked examples 2, 5, 7, partly guided 3 and 6, tutor checks, Q51, Q52, Q55). Each bank item was solved from its prompt before its criteria were read; my answers matched the criteria on every part (Q53(b) see finding). Gates B, C and D given a light pass only; the teaching reviewer covers them. Figures (FIG-L09) are a separate artifact and were not reviewed; the page was not built. The claims ledger was not written or edited: the caller's brief makes the repository read-only, so ledger corrections are given as findings instead.",
+                "scope": "full"
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Gates B, C and D examined in depth; Gate A only as noticed (all arithmetic on the page and in the bank re-done: WE2, PG3, WE5, PG6, WE7, Q51, Q52, Q55 correct). Built the page with tools/build_site.py (commit c4d886b, worktree l09) and read it as a learner at desktop width and at 375 px (viewport emulation); operated every toggle (F1 three cases, F3 idle/part/full, F4 two intake pressures) and swept the burn slider 0-40 degrees; opened every fold and parts list; checked the copy-to-tutor messages (no lesson content or bank text) and the embedded page data (no tutor notes, misconceptions section or criteria). Solved Q51-Q56 from their prompts before reading criteria; my answers matched the criteria except where noted. Sources not opened (teaching focus); source-dependent rubric points are left to the technical reviewer. Browser pane was shared with another reviewer late in the session, so the phone-width check of F5 (knock/preignition) and F8 (efficiency curve) relied on measured widths (no horizontal overflow at 375 px; all SVGs fit) rather than a screenshot."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "heywood-1e: pp. 8, 10, 14, 16, 17, 19, 25, 27, 37-38, 47, 168-170, 196-197, 224, 280-281, 371-375, 394, 450-453, 470, 492, 856-857 (page images for 16, 17, 27, 170, 196, 197, 374, 375, 394)",
+            "tm-9-8000: paras 2-13 a, 2-24 c, 2-25 a-d, 2-26, 4-11 to 4-13, 4-16 b, 4-25, 4-26 b, 4-28, 4-37 d, 4-40 b-e, 5-5, 15-8 a-d; Definition of Terms (Air-Fuel Ratio, ATDC, BTDC, Carburetor, Centrifugal Advance, Detonation, Fuel Injection, Ignition Distributor, Ignition Timing, Intake Manifold, Knock, Lean Mixture, Octane Rating, Ping, Preignition, Rich Mixture, Spark Plug, Throttle, Vacuum Advance)",
+            "doe-hdbk-1018-v1: ME-01 p. 3",
+            "mit-2-61: lecture 1, p. 3 (peak pressure 14-17 degrees after TC)",
+            "L09 page as built (desktop and 375 px)",
+            "lessons L01, L02, L03, L06, L07, L08 (prerequisite checks by search)",
+            "assessments L01 (Q18), L07 (Q38), L08 (Q44)",
+            "state/learner.md",
+            "plans/L09.md plan note via packet"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The page, tutor notes and bank are technically sound: every checked number (30-90 crank degrees, 16 and 10 degrees ATDC, 10-40 degrees BTDC, 5 percent fuel, 1.6 times for 4 times the speed, gamma 1.25-1.3, about 14, 8-12 and 12-24, 9:1-17:1) matches its source, and all arithmetic reproduces. Three minor defects remain: a misconception line says the sources do not teach the ignition-temperature explanation when DOE does, partly guided 6's expected answer overstates how much less than in proportion the advance grows, and Q53(b) labels as 'expected' the leaner-mixture direction that Heywood's own direct data contradict. The rest are citation and paraphrase notes. | A well-sequenced D2 lesson: mechanisms are causal (one travelling flame, the race, pumping work from L03's pressure x volume), worked -> partly guided -> own practice is present in both sessions, and the bank items are mostly independent of the page, with deliberate omissions that hold. No major defects. Minor issues: a fractional-power calculation is used without being taught; 'mixture strength' in L09-O2 is neither taught nor discriminated by Q53(b); 'more advance at higher speed' rests only on D1 Q51(d), which partly guided 6 rehearses; the prerequisite check rehearses Q51(a); Q56(d) asks 'help' ambiguously while its rubric requires a power point; Q52(b)'s essential diesel reason is phrased in a way the page does not teach.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L09.md:198",
+              "description": "The misconception line says the low compression ratio from gasoline's lower ignition temperature is not taught by 'our sources'. One catalogued source teaches exactly that: DOE ME-01 p. 3 puts the limit on gasoline's lower ignition temperature. The ledger itself records this (L09-C67). TM para 2-24 c also frames the limit as a fuel that will not ignite itself from the heat of compression.",
+              "evidence": "DOE-HDBK-1018 ME-01 p. 3: 'The lower ignition temperature of gasoline will cause it to ignite'; claims L09-C67.",
+              "correction": "Say which source teaches it and which do not, e.g. 'One older handbook explains it that way; Heywood and TM para 4-40 put the limit on the unburned mixture ahead of the flame lighting itself.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F001",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L09.md:160 (partly guided 6, expected answer 3); claims L09-C57",
+              "description": "The expected answer says the advance grows 'much less than in proportion' to the speed. Heywood's factor is for the burn angle: about 1.6 times for 4 times the speed. Because the target peak (about 16 degrees ATDC) is subtracted, the advance grows faster than the burn angle. Scaled to the exercise's doubling of speed (a 1.6 power law gives about 1.26), the advance goes from 14 to about 22 degrees BTDC, about 1.57 times, against 28 if it grew in proportion. So 'less than in proportion' is right, but 'much less' overstates it, and a tutor could wrongly mark down a learner who works this out.",
+              "evidence": "Heywood p. 394 (scan 0212 L, page image): both intervals increase by about 1.6 for a factor of 4 in speed. Calculation: 30 x 1.265 = 37.9 crank degrees; 37.9 - 16 = 21.9 degrees BTDC; 21.9 / 14 = 1.57.",
+              "correction": "Expected answer: 'it grows with speed, but less than in proportion; the burn angle itself grows much less than the speed.' Optionally accept an estimate of roughly 20-25 degrees BTDC with its reasoning.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F002",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/assessments/L09.json Q53(b); claims L09-C37 note",
+              "description": "The criterion gives 'more likely' (a slower burn) as the expected direction for a leaner mixture and 'less likely' only as also acceptable. Heywood is the authority for principles (sources/README.md), and his direct data go the other way from the point of most knock: making the mixture richer or leaner than that point lowers the octane requirement 'substantially', and lean mixtures allow substantially higher knock-limited compression ratios. The ledger note says the 'less likely' reasoning is 'the lesson's, not a source's statement', but Heywood states that direction. The 'more likely' case rests on TM's hedged list ('under certain conditions') and an inference from Heywood p. 453. Scoring is not wrong, because both directions are accepted with reasoning. But a tutor who follows 'Expected' will treat the answer Heywood's data support as second-best.",
+              "evidence": "Heywood Table 15.2, p. 856 (fuel/air ratio richer or leaner than that producing maximum knock: requirement goes down); p. 857, scan 0444 R (highest requirement slightly rich; leaner decreases it substantially; Fig. 15-20); TM para 4-40 e(1), p. 4-55 ('under certain conditions').",
+              "correction": "Make the expected answer 'it depends on where the mixture starts', with either direction full credit when reasoned through the race. Cite Heywood pp. 856-857 for 'less likely'. Correct the L09-C37 note so that it does not call that direction unsourced.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F003",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L09.json Q52(b) (ESSENTIAL criterion)",
+              "description": "The essential reason for the diesel ('the fuel burns where it has found enough air') is technically right (Heywood p. 27: the flame spreads through that part of the injected fuel which has mixed with enough air). But the page deliberately leaves it out (ledger L09-C15 note), and L01 does not teach spray mixing either. The learner must infer it from 'a spray into hot air' (line 56) plus 'a flame from one point needs fuel already spread through the air' (line 61). For the teaching reviewer: check that this is a fair inference for a mechanism item rather than an untaught concept.",
+              "evidence": "Heywood p. 27 (scan 0028 R); L09.md:56, :61; grep of L01.md for spray or mixing finds nothing.",
+              "correction": "None required for accuracy. If the teaching review judges it untaught, add one sentence that diesel fuel burns as it mixes, without stating the overall-lean consequence.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F004",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L09.md:113 (tutor note, practice 4)",
+              "description": "The tutor note gives Heywood p. 224 as saying that the exhaust valve's closing controls how much exhaust 'flows back into the intake'. Heywood p. 224 says the gas flows back into the combustion chamber through the exhaust valve, under the intake manifold vacuum. Backflow into the intake manifold is on p. 19. The expected answer itself is right.",
+              "evidence": "Heywood p. 224 (scan 0127 L): exhaust gases flow back into the combustion chamber through the exhaust valve under intake manifold vacuum; p. 19 (scan 0024 R): backflow of burned gases into the intake manifold.",
+              "correction": "Paraphrase p. 224 as 'exhaust drawn back into the cylinder through the exhaust valve', and keep p. 19 for backflow into the intake.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F005",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L09.json L09-C65",
+              "description": "The citation gives sec. 1.8 for Heywood pp. 37-38. Stratified-charge engines are sec. 1.9 (sec. 1.8 is the examples of diesel engines). The pages are right.",
+              "evidence": "Heywood p. 37 (scan 0033 R, text layer): '1.9 STRATIFIED-CHARGE ENGINES'.",
+              "correction": "Change the loc to sec. 1.9.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F006",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L09.json L09-C12 note",
+              "description": "The note says the glossary entry 'throttle' still cites para 4-16 b(1) at p. 4-16 (reported, not changed). The glossary on this branch now cites p. 4-17, so the note is out of date.",
+              "evidence": "glossary.json throttle citations (GLOSSARY delta diff); TM text layer puts para 4-16 before the printed '4-17' page footer.",
+              "correction": "Drop or update the parenthetical.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F007",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L09.md:162-168 (worked example 7); Q55(b)",
+              "description": "The ideal-efficiency formula needs a non-whole power (r^0.3), which no earlier lesson teaches and this page only states as results ('8^0.3 ≈ 1.866'). Earlier lessons explain each new calculator operation (L03 the √ key, L06 the COS key); a novice is given no meaning of r^0.3 or the key to press, and Q55(b) requires computing 9^0.3 and 11^0.3.",
+              "evidence": "L03.md:31 and L06.md:95 explain the square-root and COS keys; L09 has no equivalent for x^y.",
+              "correction": "Add one sentence in WE7: what raising to the power 0.3 means in words, and that the calculator's x^y (or ^) key does it, with 8^0.3 keyed as an example.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F008",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "L09-O2 ('mixture strength'); lessons/L09.md:121; Q53(b)",
+              "description": "The objective says the learner will predict how mixture strength changes knock risk, but the page never teaches how a leaner or richer mixture changes burn speed or temperature (it leaves 'the others' to be reasoned from the race), and Q53(b)'s rubric accepts either direction if reasoned. The only coverage of this objective part therefore cannot show a correct prediction, and the premise each accepted chain needs (lean burns slower; lean burns cooler) is untaught.",
+              "evidence": "L09.md:121 'the others are for you to reason out from the race'; Q53(b) criterion: 'also accept less likely when it is reasoned through the race'.",
+              "correction": "Either teach the two competing effects of mixture strength in one or two sentences (Heywood p. 281 slower burn; p. 857 tendency by mixture) and keep Q53(b) as 'explain which effect wins and why', or reword L09-O2 to 'explain how mixture strength can change the risk' and say in the coverage list that the item tests reasoning, not a direction.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F009",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "lessons/L09.md:155-160 (partly guided 6) vs Q51(d); Check for understanding coverage L09-O3",
+              "description": "Partly guided 6 step 1 performs Q51(d)'s operation: keep the burn time fixed at a higher speed, convert to crank degrees, and see the burn stretch further past TDC (it computes 60 degrees and 44° BTDC). Q51(d) then asks the same with the spark held fixed. Q51(d) is also the only item covering 'why the spark is advanced at higher speed', and Q51 is D1, so that D2 objective part has no independent D2 evidence.",
+              "evidence": "PG6: 'If the burn still took 2.5 ms, how many crank degrees would it cover'; coverage: 'more advance at higher speed, Q51(d)'.",
+              "correction": "Give the speed-advance part an item outside the worked path (e.g. a D2 part on why the advance grows less than in proportion, or a speed change combined with load in Q54), or change PG6 so it does not run the fixed-burn-time case that Q51(d) asks.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F010",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "lessons/L09.md:33 (prerequisite tutor check 2) vs Q51(a)",
+              "description": "The prerequisite check uses Q51(a)'s scenario: cylinder 1 at TDC with both valves a little open, and the expected answer that the compression TDC is 360 degrees later with both valves closed. With 'TDC on the compression stroke' stated in the spark-timing section, Q51(a) becomes a replay of a question the learner answered in part 1.",
+              "evidence": "Check: 'Cylinder 1 is at TDC with both valves a little open'; Q51(a): 'cylinder 1 is at TDC with both of its valves slightly open'.",
+              "correction": "Change the prerequisite check to a different cue (e.g. a position given in crank degrees, or 'which stroke follows overlap'), not the valves-at-TDC picture Q51(a) uses.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F011",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "Q56(d)",
+              "description": "The prompt asks 'Would a fuel of higher octane help?' after a helper's claims about both the ping and power. The natural reading is 'help the ping'; the rubric requires both 'the right fuel can stop the knock' and 'above design, no gain in power' for full credit, so a correct answer about the ping alone is only partial for a point the prompt did not clearly ask.",
+              "evidence": "Criterion: 'above what the engine is designed for, a higher octane brings no gain in power ... Full credit needs both.'",
+              "correction": "Ask two things explicitly, e.g. 'Would it stop the ping? Would it give more power, as the helper expects?', or make the power point credit-not-required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F012",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "Q52(b) essential criterion",
+              "description": "The essential diesel half ('the fuel burns where it has found enough air, so the cylinder as a whole can hold much more air') is a mechanism the page never states; the page only asserts that a diesel burns far leaner and 'still burns it', and that its spray lights itself in hot air. A learner reasoning from what was taught ('no flame has to cross the whole charge; the spray lights itself wherever it is') may be scored partial against wording they could not have met.",
+              "evidence": "L09.md:56 'the fuel comes in as a spray into hot air and lights by itself in that air'; L09.md:66 'and it still burns it'.",
+              "correction": "State in the criterion that 'the diesel needs no flame to travel through the whole charge: each part of the spray lights itself in the hot air' earns the essential point, or add one sentence on local burning around the spray to the throttle section.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F013",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "Q55(a)-(b) vs prerequisite check 1 and worked example 7",
+              "description": "Q55(a) repeats the prerequisite check's operation (compression ratio from swept and clearance volume) and Q55(b) repeats WE7 with new ratios. The D2 evidence of Q55 rests on (c) and (d). Acceptable for a computational objective part, but the labels 'integration' and D2 apply mainly to (c)-(d).",
+              "evidence": "Tutor check: '(450 + 50) ÷ 50 = 10'; WE7 r = 8, 10, 16 with γ = 1.3.",
+              "correction": "None required; when recording, treat (a)-(b) as D1 compute and rely on (c)-(d) for D2.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F014",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L09.md:143 (spark-timing tutor check) and figure 'How much has burned'",
+              "description": "The check's first half ('does more or less burn while the piston is still rising' from 20 to 30° BTDC) is read straight off the figure's readout (16.9 % to 46.5 % burned before TDC); only the second half requires reasoning.",
+              "evidence": "Slider readouts at 20 and 30: 'Burned before TDC: 16.9 %' and '46.5 %'.",
+              "correction": "Optional: ask the reasoning half first, or ask for a prediction before the learner moves the slider.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F015",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Throttle figure ('Less power: close the throttle, or cut the fuel') at phone width",
+              "description": "At 375 px the gasoline and diesel panels stack, so the side-by-side comparison the figure exists for needs scrolling between them; the readout lines under each panel keep it usable.",
+              "evidence": "Viewed at 375 px: 'Gasoline engine' panel and its readout, then 'Diesel' below.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F016",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

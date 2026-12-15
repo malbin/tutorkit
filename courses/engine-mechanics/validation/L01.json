@@ -445,6 +445,397 @@
           "L01-F148"
         ]
       }
+    },
+    {
+      "started": "2026-12-15T19:54:01+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T19:54:01+00:00",
+          "content_hash": "bb2d8ff28e7abba44b9ad5aff6fc61c1cd2228997511106b2aac6319c1f7cc75",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "notes": "Delta review, technical focus; Gate A examined in depth, Gates B-D given a light pass (the teaching pass is a separate report by the same reviewer). Checked every new sentence at line 62 against TM 9-8000 para 2-25: 2-25 a (timing of the spark at the plug gap relative to the piston) and b (stated as a crankshaft position in degrees, baseline the TDC that ends the compression stroke, btdc/atdc) are on printed pp. 2-32 to 2-33 (PDF 63-64); 2-25 c (spark desirable before TDC because pressure takes time to rise) runs from p. 2-33 to p. 2-34 (PDF 65). C59 and C60 are supported with their qualifiers; 'normally' in C60 is consistent with TM's 'desirable'. C61 correctly defers values to the manual and the paragraph gives none. TM was read in the PDF's real text layer, not as a rendered page image (no renderer installed); Fig. 2-51 was not viewed. Interaction with banks: solved L01 Q03, Q04, Q18 and L09 Q51-Q56 from their prompts first. The paragraph gives the fact behind Q51(a) (timing counted from TDC on the compression stroke), but L09 states the same fact itself (L09.md:130) and the omitted TM clause about the exhaust-stroke TDC keeps the discriminating step (recognising overlap TDC, L01-O5) for the learner, so Q51(a) is not answered. It gives no value or reason, so it does not pre-empt L09-O3, Q51(b)-(d), Q54 or Q56. L01 Q04(d) asks about injection 'well before' TDC; the new 'spark normally before TDC' does not answer or contradict it. No L01 item changes. Carried notes: the caller's brief says this reviewer is the only one for L01 this round, so by the packet rule every leftover note is carried in this report whatever its gate (the teaching report carries the same set). The leftovers include pairs that repeat one another (F137/F139, F138/F140, F141/F146, F142/F147, F143/F148); each is carried under its own id. Built the page (tools/build_site.py, scratch folder): the note renders as its own paragraph after 'Spark ignition vs compression ignition' with glossary pop-ups on ignition timing, spark plug and TDC on the compression stroke; 'L09' renders as 'Lesson 9'. Phone width not separately checked for this plain paragraph.",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c406933"
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "notes": "Delta review, teaching focus; Gates B, C and D examined in depth, Gate A given a light pass (the technical pass is a separate report by the same reviewer, which records one minor Gate A finding on the exclusive wording 'the other thing timed to the crank'; it is not repeated here so it is recorded once). Gate B: the note is four short sentences placed right after the spark-vs-compression-ignition contrast it extends, uses glossary terms that pop up on the page (ignition timing, spark plug, TDC on the compression stroke), adds no figure demand and little load for a 35-minute lesson; it points forward to L09 for the reason instead of half-explaining it. Gates C and D: solved L01 Q01-Q06, Q18, Q19 and L09 Q51-Q56 from their prompts before reading criteria. No L01 item or objective changes; the note is tagged L01-O3 and is orientation, not a new assessed ability. It does not rehearse any L01 item. For L09, it states the definition Q51(a) relies on, which L09 teaches itself (L09.md:130); the discriminating step of Q51(a) (that a TDC with both valves slightly open is the exhaust-stroke TDC) is L01-O5 material the note leaves out, so Q51(a) stays a real integration of L01 and L09. It gives no reason or values, so L09-O3 items (Q51(b)-(d), Q54, Q56) are not pre-empted. Carried notes: per the caller's brief this reviewer is the only one for L01 this round, so every leftover note is carried here whatever its gate (the technical report carries the same set); duplicate pairs among them (F137/F139, F138/F140, F141/F146, F142/F147, F143/F148) are carried under their own ids. Built page viewed at desktop width.",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c406933"
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "tm-9-8000: para 2-25 a-c, printed pp. 2-32 to 2-34 (PDF pp. 63-65), read in the PDF's own text layer (no PDF page renderer was available; practical-notes says the text layer is real); Fig. 2-51 not viewed as an image",
+            "courses/engine-mechanics/lessons/L09.md and assessments/L09.json: lines 24, 33, 51, 60, 129-143, 181, 214; items Q51-Q56 solved from their prompts",
+            "courses/engine-mechanics/lessons/L01.md and assessments/L01.json (all items solved from prompts before reading criteria); built page L01.html viewed in a browser at desktop width"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The new 'On a gasoline engine.' paragraph is supported by TM 9-8000 para 2-25 (definition from TDC on the compression stroke, BTDC/ATDC, spark normally before TDC) and defers the value to the manual. One minor wording issue: the first sentence calls the spark 'the other thing' timed to the crank, an exclusivity the claim and source do not support. The paragraph does not answer or rehearse any L01 or L09 bank item. | The added paragraph is short, well placed after the spark-versus-compression-ignition contrast, uses glossary terms, and points to L09 for the reason. It changes no objective or item and neither answers nor rehearses any L01 or L09 bank item; Q51(a) still needs the learner's own step of recognising the exhaust-stroke TDC. Only carried notes remain under gates B-D.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L01.md:62 ('On a gasoline engine.', first sentence); manifest mapping to L01-C59",
+              "description": "'Besides the valves, the other thing timed to the crank is the spark' says the spark is the only other timed event on a gasoline engine. C59 and TM para 2-25 support only 'as well as the valves', not 'the other (only) thing'. A gasoline engine that injects fuel into the cylinder, which L09's Counterexamples names from TM and Heywood, must time that injection in the cycle just as the diesel paragraph above (line 52) teaches. A learner reading the two paragraphs side by side could conclude that gasoline engines have no injection timing. The manifest maps the sentence to C59, which does not carry the exclusive wording.",
+              "evidence": "C59 text: 'timed to the crank as well as the valves'; TM 2-25 a-b defines ignition timing only; L09.md:181 (in-cylinder injection in TM and Heywood). That in-cylinder injection is timed is reasoned from the diesel case, not checked on a source page.",
+              "correction": "Reword without exclusivity, e.g. 'On a gasoline engine the spark is also timed to the crank.' The rest of the paragraph can stay as written.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F149",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "Author's change manifest for L01 (packet), field 'note'",
+              "description": "The manifest note is stale: it says 'since' stays 53f17c0 and that no claim was added or changed, while the manifest's own 'since' is c406933 and this revision adds three claims. Its framing entries (Why it matters, the manual wording, L07/L08 pointer) are not in this diff; they belong to the earlier, already approved delta. Record-keeping only; nothing on the learner page is affected.",
+              "evidence": "Manifest: \"'since' stays 53f17c0\"; packet scope: revision c406933 holds the approved version; L01.err: 53f17c0 'does not hold the approved version'.",
+              "correction": "Rewrite the manifest note for this revision only (the added paragraph and its claims) and drop the framing entries already covered by the approval.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F150",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F136): Carried, not re-checked (former L01-F123): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F151",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F137): Carried, not re-checked (former L01-F124): Carried (F103, F108), still present: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F152",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F138): Carried, not re-checked (former L01-F125): Carried (F109), still present: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F153",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F139): Carried, not re-checked (former L01-F126): Carried from L01-F103, L01-F108: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F154",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F140): Carried, not re-checked (former L01-F127): Carried from L01-F109: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F155",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F141): Carried, not re-checked (former L01-F128): Carried (F092, F102, F105), still present: Carry-over of F086, unchanged. The caption shown with the lesson still says 'dead centres' (British spelling), while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F156",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5; lessons/L01.md:65",
+              "description": "Carried, not re-checked (former L01-F142): Carried, not re-checked (former L01-F129): Carried (F093, F099, F106), still present: Carry-over of F082, now narrower. Q06 no longer gives away the rocker motion in the prompt. However, the prediction it now asks for is stated almost word for word in example 3's plausibility check: one valve closing as the other opens. So criterion 5 checks recall of a worked fact, not new inference. The item is still a valid integration item through its other criteria.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F157",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F143): Carried, not re-checked (former L01-F130): Carried (F094, F100, F107), still present: Carry-over of F070, unchanged (not touched by this delta). The Interference paragraph already gives the 'why it matters' half of Q04(b). The distinctive step, working out which valve is further open, is still untaught and still has to be reasoned out.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F158",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F144): Carried, not re-checked (former L01-F131): The contrast \"like the throttle valve in a carburetor\" helps only a reader who knows that part. Neither term is in the glossary, and the lesson does not use them elsewhere. The sentence is still clear without the comparison.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F159",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F145): Carried, not re-checked (former L01-F132): One bullet brings in valve head, valve stem and valve seat and uses \"port\", which the lesson text does not explain, and the drawing that shows them comes later in the section. The glossary pop-up explains port, so nothing is missing, but it is the densest of the definitions.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F160",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F146): Carried, not re-checked (former L01-F133): Carried from L01-F092, L01-F102, L01-F105: Carry-over of F092/F102, unchanged: the caption shown with the lesson says 'dead centres' while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F161",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5 (line 189); lessons/L01.md:65",
+              "description": "Carried, not re-checked (former L01-F147): Carried, not re-checked (former L01-F134): Carried from L01-F093, L01-F099, L01-F106: Residual of F056/F069/F082. Removing the rocking observation from the prompt makes the TDC identification depend on lash alone, which is a real improvement. The new prediction sub-question, though, asks for a fact stated almost verbatim in example 3's plausibility check ('one is closing as the other opens'), so that part is close to recall of the worked example. The item stays a valid integration item.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F162",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F148): Carried, not re-checked (former L01-F135): Carried from L01-F094, L01-F100, L01-F107: Leftover F070, unchanged: the Interference bullet states that at TDC on the exhaust stroke both valves are slightly open and share the small space with the piston, which gives most of the 'why does that matter' half of Q04(b). The distinctive step (which valve is further open when the cam is advanced) is still untaught and must be worked out.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F163",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F136): Carried, not re-checked (former L01-F123): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F164",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F137): Carried, not re-checked (former L01-F124): Carried (F103, F108), still present: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F165",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F138): Carried, not re-checked (former L01-F125): Carried (F109), still present: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F166",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F139): Carried, not re-checked (former L01-F126): Carried from L01-F103, L01-F108: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F167",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F140): Carried, not re-checked (former L01-F127): Carried from L01-F109: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F168",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F141): Carried, not re-checked (former L01-F128): Carried (F092, F102, F105), still present: Carry-over of F086, unchanged. The caption shown with the lesson still says 'dead centres' (British spelling), while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F169",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5; lessons/L01.md:65",
+              "description": "Carried, not re-checked (former L01-F142): Carried, not re-checked (former L01-F129): Carried (F093, F099, F106), still present: Carry-over of F082, now narrower. Q06 no longer gives away the rocker motion in the prompt. However, the prediction it now asks for is stated almost word for word in example 3's plausibility check: one valve closing as the other opens. So criterion 5 checks recall of a worked fact, not new inference. The item is still a valid integration item through its other criteria.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F170",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F143): Carried, not re-checked (former L01-F130): Carried (F094, F100, F107), still present: Carry-over of F070, unchanged (not touched by this delta). The Interference paragraph already gives the 'why it matters' half of Q04(b). The distinctive step, working out which valve is further open, is still untaught and still has to be reasoned out.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F171",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F144): Carried, not re-checked (former L01-F131): The contrast \"like the throttle valve in a carburetor\" helps only a reader who knows that part. Neither term is in the glossary, and the lesson does not use them elsewhere. The sentence is still clear without the comparison.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F172",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F145): Carried, not re-checked (former L01-F132): One bullet brings in valve head, valve stem and valve seat and uses \"port\", which the lesson text does not explain, and the drawing that shows them comes later in the section. The glossary pop-up explains port, so nothing is missing, but it is the densest of the definitions.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F173",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F146): Carried, not re-checked (former L01-F133): Carried from L01-F092, L01-F102, L01-F105: Carry-over of F092/F102, unchanged: the caption shown with the lesson says 'dead centres' while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F174",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5 (line 189); lessons/L01.md:65",
+              "description": "Carried, not re-checked (former L01-F147): Carried, not re-checked (former L01-F134): Carried from L01-F093, L01-F099, L01-F106: Residual of F056/F069/F082. Removing the rocking observation from the prompt makes the TDC identification depend on lash alone, which is a real improvement. The new prediction sub-question, though, asks for a fact stated almost verbatim in example 3's plausibility check ('one is closing as the other opens'), so that part is close to recall of the worked example. The item stays a valid integration item.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F175",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F148): Carried, not re-checked (former L01-F135): Carried from L01-F094, L01-F100, L01-F107: Leftover F070, unchanged: the Interference bullet states that at TDC on the exhaust stroke both valves are slightly open and share the small space with the piston, which gives most of the 'why does that matter' half of Q04(b). The distinctive step (which valve is further open when the cam is advanced) is still untaught and must be worked out.",
+              "evidence": "Carried note on material the delta does not touch; evidence not re-read (packet carried-notes rule).",
+              "correction": "As in the former finding; no new action from this delta.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F176",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

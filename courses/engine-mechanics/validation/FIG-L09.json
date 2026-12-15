@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "artifact": "FIG-L09",
+  "kind": "lesson",
+  "cycles": [
+    {
+      "started": "2026-12-15T19:53:59+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T19:53:59+00:00",
+          "content_hash": "4676d247099aa8156636cdde4b49805700e2b3b1cebd1d7d5ef906d04ed04f04",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Full review of FIG-L09, round 1. Gate A examined in depth; gates B to D given a light pass (the instruction, alignment and assessment observations are in the teaching report written in the same run). Every drawn figure was judged from the rendered drawing in every state: F1 (intake stroke at 90 degrees after TDC: piston going down, intake valve open downward into the cylinder, exhaust valve closed on its seat, head on top; carburetor fuel joins above the throttle; port injector tip in the port roof just before the valve, mixture from there on; diesel air only, injector tip inside the chamber, closed), F2 (four moments in order: spark at 20 BTDC with piston rising, kernel at 6 BTDC with the piston higher, front about halfway at 11 ATDC and near the far wall at 36 ATDC with the piston going down; front a circle centred on the gap), F3 (throttle almost closed / partly open / edge-on, dot spacing 10/7/5 after it, diesel air the same and spray growing), F4 (exhaust arrow from BDC to TDC at 1.05 bar, intake arrow back at 0.40 or 0.95 bar; area hatched), F5 (knock pocket at the far side after a normal spark; preignition flame from the exhaust valve head, burning start marked at 40 BTDC before the spark mark at 20 BTDC, now at 28 BTDC, piston rising). Recomputed independently: F6 readouts 0.0/2.3/16.9/46.5/77.3 % and half burned 31.1 ATDC to 8.9 BTDC (half burned always 31.05 degrees after the spark); F7 model: compression ratio 10.0, best spark 22 BTDC (work ratio 1.000), its peak at 16.25 ATDC, half burned 9.05 ATDC (Heywood's rule: 16 and 10), early 45 BTDC peaks highest at 3 ATDC (82 % of best work), late 0 peaks lower at 37 ATDC (88 %); without the heat loss the best would be 31 BTDC peaking at 11 ATDC, as the ledger says; F8 0.464, 0.499, 0.565; F4 32.5 J and 5 J. Illustrative labelling: every drawn figure says it is illustrative or general on the figure, and no chart reads as measured data (F6 says the curve is a fitted formula; F7 has no scale). Manual drawings: right figure, right page (2-12, 2-33, 4-53, 4-54, 4-55), labels on the right parts (checked at full size against the coordinates), credit and licence lines present and correct. No figure, caption, label or readout gives away a bank item (Q51 to Q56 solved and compared). Claims ledger: the packet asks the validator to write it, but this run was told to stay read-only on the repository, so the ledger was not edited; the cited pages for C04, C06, C08, C09, C10 and C11 to C14 were read and support the claims (see the note finding). Limits: the Browser pane tab was shared with another agent, so rendering was done in headless Edge (phone width through a 390 px iframe); no real phone, no screen reader; bank criteria were read together with the prompts rather than after solving them; unit tests were not re-run (reported as passing on this commit)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Full review of FIG-L09, round 1, done after the technical pass in the same run. Gates B, C and D examined in depth; Gate A only noticed here (its findings are in the technical report; the one Gate A minor, the folded TM intake-stroke drawing showing diesel injection on the intake stroke with no word that it really comes near the end of compression, is also an alignment point for gate C and is not repeated here as a separate finding). Placement: each figure sits after the sentence that introduces it and supports that section. Controls: buttons with aria-pressed, a labelled slider with aria-valuetext, live captions that change only with state, no animation (nothing for reduced motion to stop); keyboard use judged from the code (native buttons and range input), not tested with a screen reader. Phone: at 390 px every drawn figure stacks into one column and its words stay readable; the manual drawings' printed words and our labels are small, which the captions acknowledge. Dark theme checked for F1, F2, F5, F6, F7 and two manual drawings: patterns and words stay legible. Alignment: the figures follow Heywood over TM where the lesson does (peak after TDC), avoid what the tutor notes hold back (no causes of knock beyond the race, no plug position, no timing by load, no Q52 throttle-open case), and the burn slider's 5-degree steps keep off Q51's 18 degrees. Assessment safety: Q51 to Q56 compared with every caption, label, readout and parts text; no answer is given away and no item is rehearsed (details in the D note). Limits: rendering in headless Edge (the Browser pane tab was shared with another agent); no real phone; no screen reader; bank criteria read with the prompts."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "visuals/l09-figures.js, figure-kit.js, photo-figures.js (read in full or in the parts used); figures.json FIG-L09 entry; claims/FIG-L09.json; lessons/L09.md; assessments/L09.json; assessments/L01.json Q18",
+            "Rendered page: tools/build_site.py --lesson L09 into a scratch folder, served on 127.0.0.1; every figure captured in headless Edge at 800 px (desktop) and in a 390 px iframe (phone), light and dark themes; every toggle state (F1 carb/port/diesel, F3 idle/part/full, F4 part/diesel), the burn slider at 0, 20 and 40; manual drawings with their labels in light and dark",
+            "visuals/photos/fig-l09-*.png viewed at full size against the label coordinates; photos.json and CREDITS.md entries for the six drawings",
+            "tm-9-8000: PDF text layer pp. 2-10 to 2-12 (para 2-13 a(3), a(4); Figs 2-17, 2-18 on PDF page 43, printed 2-12), p. 2-33 (Fig. 2-51, PDF page 64), pp. 4-53 to 4-55 (para 4-37 d, 4-40 b to e; Figs 4-76 to 4-78, PDF pages 163 to 165), p. 5-1 (para 5-5)",
+            "heywood-1e (OCR text, scan-page markers checked): p. 10 (compression ratios 8 to 12 and 12 to 24), p. 17 (throttle just after the venturi; port injection), pp. 374-375 (burn 30 to 90 crank degrees; MBT; Fig. 9-3 shapes; peak about 16 after TC, half burned about 10 after; knock as a race; surface ignition), p. 390 (Wiebe function, a = 5, m = 2, theta0 = start of combustion), pp. 196-197 (indicated efficiency essentially constant above about 14)",
+            "Independent recomputation in Python (scratch model.py): Wiebe readouts at every slider step, the F7 cylinder model (best spark, peaks, torque ratios, compression ratio 10), F8 efficiencies, F4 pumping work"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The drawn mechanisms are the right way up, move the right way and put fuel and air where the sources put them; every chart and readout recomputes exactly, and the spark-timing model's best timing lands on Heywood's 16 and 10 degrees after TDC. The six manual drawings are the right figures on the right pages, with correct labels, credit and licence. One minor: the folded TM intake-stroke drawing shows the diesel's fuel being injected on the intake stroke, and the caption does not say that the injection really comes near the end of compression. The rest are notes. | The figures support their sections, at a novice's level, and work on a phone and in the dark theme. Nothing in them gives away or rehearses a bank item. Two minor findings: the parts text in 'Less power' mentions a piston arrow that is not drawn, and (already known) the labels on the manual drawings are small at phone width. The rest are notes, among them the TM intake-stroke caption reported in the technical report.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "figures.json FIG-L09 intake-strokes-tm (caption, alt, Injector label)",
+              "description": "TM's Fig. 2-17 draws the diesel's fuel spray and fuel-air mixing in the chamber on what it titles the intake stroke; the caption describes the diesel as '(air only)' and nothing says that the injection shown actually comes near the end of the compression stroke, as the drawn figure just above it and the lesson say.",
+              "evidence": "Exported PNG at full size: the diesel panel's printed labels read 'fuel is injected here' and 'fuel and air mix in combustion chamber', with the piston near the top. TM para 2-13 a(3) uses the figure to show where fuel meets air, not when; 'Where the fuel meets the air' (diesel state) says the injector is closed on the intake stroke.",
+              "correction": "Add one sentence to the caption (or the Injector label text): the manual draws the diesel's spray in the same picture to show where its fuel meets the air; the spray itself comes near the end of the compression stroke.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F001",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l09-figures.js F5P knock panel (at 11, r 0.5) and the knock-preignition caption",
+              "description": "The knock panel shows the self-lit pocket when the front is only about halfway across (about half the mixture burned by the figure's own burn curve), while the caption and TM speak of the last of the unburned mixture, in the final stage.",
+              "evidence": "Wiebe as used in F6: 31 degrees after the spark gives 50 % burned; TM para 4-40 c: detonation in the third stage, the unburned gases ahead of the flame; Heywood p. 375: end gas.",
+              "correction": "Optional: draw the knock moment later (front about three quarters across), so the pocket is visibly the last of the mixture.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F002",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l09-figures.js fuelMeetsAir (density 'full' after a 50-degree throttle)",
+              "description": "In 'Where the fuel meets the air' the throttle is drawn part-open but the mixture after it is drawn as dense as above it, while the shared parts text says closer dots mean more mixture in the same space and 'Less power' draws it sparser after a part-open throttle.",
+              "evidence": "Rendered carb and port states; VP.mixture text; F3 part load uses spacing 7 after a 40-degree throttle.",
+              "correction": "Optional: draw the F1 throttle wide open, or use the part-load density after it.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F003",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l09-figures.js pumpingWork, note under the chart",
+              "description": "The note 'The lesson's worked example: swept volume 0.5 L, exhaust at 1.05 bar absolute; the intake pressures are illustrative' can be read as saying 0.5 L and 1.05 bar are not illustrative; the lesson marks all of them illustrative. The caption's 'Pressures illustrative' covers it only in part.",
+              "evidence": "L09.md worked example 2: '0.5 L (illustrative)', '1.05 bar absolute (both illustrative)'.",
+              "correction": "Optional: 'The lesson's worked example, all values illustrative: ...'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F004",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L09.json C01 to C10, C15 (status 'reasoning', notes 'not re-read in this build'); C09 text",
+              "description": "Ledger housekeeping: the cited pages were read in this review and support C04, C06, C08, C09 and C10 (Heywood pp. 10, 17, 374-375, 390, 196-197; TM pp. 2-10 to 2-12, 4-53 to 4-55), so those notes and statuses can be updated. C09 says the model's heat loss is in proportion to how far the pressure is above the no-burning pressure; the code uses that difference times the volume.",
+              "evidence": "l09-figures.js cycle(): loss = h × (p × v0 − p_motored × v0) × step.",
+              "correction": "Update the ledger notes and statuses with this review's page checks, and say 'pressure times volume' in C09. Not edited here: the run was read-only.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F005",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l09-figures.js VP.piston, used in throttle-or-fuel (F3)",
+              "description": "In 'Less power: close the throttle, or cut the fuel' the piston's description says 'The arrow shows which way it is moving', but no arrow is drawn: both pistons sit at BDC.",
+              "evidence": "Rendered F3 in all three states: no piston arrow; the parts list includes Piston, and its text (shown on focus or tap) is the shared VP.piston text.",
+              "correction": "Give F3 its own piston text ('At BDC, at the end of the intake stroke'), or drop the arrow sentence where no arrow is drawn.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F006",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); intake-strokes-tm, power-control-tm, normal-combustion-tm, detonation-tm, preignition-tm, spark-timing-tm",
+              "description": "Known site-wide issue, reported once as the notes allow: at 390 px the manual drawings and our labels on them are small (the TM intake-stroke drawing is about 240 px wide, its printed words unreadable without zoom). The captions tell the learner to turn the phone or open the picture larger.",
+              "evidence": "Phone capture of intake-strokes-tm in a 390 px frame.",
+              "correction": "As recorded for the shared code; no change needed in FIG-L09 itself.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F007",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js throttleOrFuel, diesel panel spray",
+              "description": "The diesel's spray is drawn into a cylinder shown at BDC at the end of the intake stroke; the dash and the note explain that it comes near the end of compression, but the picture still puts two moments together, just after 'Where the fuel meets the air' stressed that the injector is closed on the intake stroke.",
+              "evidence": "Rendered F3, all states; note under the figure.",
+              "correction": "Optional: show the amount of fuel as a small drawn gauge or a spray beside the injector outside the cylinder, labelled 'fuel per cycle, injected later'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F008",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js sparkBest torque panel (TQ.LO = 0.7)",
+              "description": "The torque axis starts at 70 % of the best torque with no break mark, so the fall on the early side (to 82 %) looks like more than half the height; the text says the torque changes little near the best timing, which the top of the curve does show.",
+              "evidence": "Recomputed model: work at 0, 22 and 45 degrees advance = 0.88, 1.00 and 0.82 of the best. Heywood's own Fig. 9-3b axis is also cut off.",
+              "correction": "Optional: a break mark on the torque axis, or a note 'the axis does not start at zero'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F009",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "figures.json FIG-L09 intake-strokes-tm",
+              "description": "Alignment side of the technical report's Gate A minor: with no comment, the manual's diesel 'intake stroke' picture, with fuel being injected, sits right after the drawn figure that shows the injector closed on the intake stroke, which is the timing point L01's Q18 depends on.",
+              "evidence": "See the technical report (Gate A, minor); L09.md tutor note on Q18.",
+              "correction": "The caption sentence proposed in the technical report closes both.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F010",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "knock-preignition (F5) and spark-best (F7) against Q56; pumping-work (F4) against Q52(c); compression-efficiency (F8) against Q55(b)",
+              "description": "Checked, no action: F5 draws what lights the mixture and when for knock and preignition, which is the content of Q56(a), but the lesson text teaches the same in words, and Q56 stays transfer through the hill scenario and parts (b) to (d); F7's torque panel shows no gain past the best timing, also stated in the lesson. F4 shows 0.40 bar forward from the worked example, while Q52(c) runs the inverse with other numbers (answer 0.38 and 0.83 bar). F8 can be read at ratios 9 and 11 only to about 0.01, while Q55(b) asks for the formula's values.",
+              "evidence": "Q51 to Q56 prompts and criteria against every caption, label, readout and parts text.",
+              "correction": "None needed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F011",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
