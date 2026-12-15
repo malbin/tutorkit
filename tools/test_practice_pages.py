@@ -98,9 +98,9 @@ class MadeUpCourse(Box):
         return (self.out / name).read_text(encoding="utf-8")
 
     def test_only_a_lesson_with_practice_gets_a_page(self):
-        self.assertEqual(self.build(), ["L1.html", "L1-practice.html", "L0.html", "index.html"])
+        self.assertEqual(self.build(), ["L1.html", "L1-practice.html", "L0.html", "index.html", "about.html"])
         self.assertFalse((self.out / "L0-practice.html").exists())
-        self.assertIn('href="L1-practice.html"', self.read("L1.html"))
+        self.assertEqual(data_of(self.read("L1.html"))["practiceUrl"], "L1-practice.html")     # the closing box links to it
         for page in ("L0.html", "index.html"):
             self.assertNotIn("L0-practice", self.read(page))
         for page in ("L1.html", "L1-practice.html", "index.html"):
@@ -128,7 +128,7 @@ class MadeUpCourse(Box):
         self.assertTrue(set(s["anchor"] for s in sets) <= set(ids(page)))
         self.assertIn("Picture c (Lesson 2) (Names 2)", visible(jump))
         index = self.read("index.html")
-        self.assertEqual([h for h in links(index) if "practice" in h], ["L1-practice.html"] + ["L1-practice.html#" + s["anchor"] for s in sets])
+        self.assertEqual([h for h in links(index) if "practice" in h], ["L1-practice.html"])      # one link per lesson; the page lists its sets
 
     def test_an_anchor_never_repeats_another_id_on_the_page(self):
         reg = json.loads((self.folder / "visuals" / "figures.json").read_text(encoding="utf-8"))
@@ -139,6 +139,21 @@ class MadeUpCourse(Box):
         page = self.read("L1-practice.html")
         self.assertEqual(len(ids(page)), len(set(ids(page))))
         self.assertEqual(links(page.split('<nav class="jump"')[1].split("</nav>")[0]), ["#" + s["anchor"] for s in data_of(page)["sets"]])
+
+    def test_one_line_says_nothing_is_saved(self):
+        """The practice panel itself says nothing is saved; the page around it does not say it again."""
+        self.build()
+        page = self.read("L1-practice.html")
+        shown = visible(page)
+        self.assertNotRegex(shown, r"(?i)nothing (is|you do here is) (saved|stored)")
+        self.assertIn('<a href="about.html">About this course</a>', page)
+        self.assertNotIn("For maintainers", page)
+
+    def test_lesson_page_offers_the_practice_page_in_its_closing_box(self):
+        self.build()
+        self.assertEqual(data_of(self.read("L1.html"))["practiceUrl"], "L1-practice.html")
+        self.assertIsNone(data_of(self.read("L0.html"))["practiceUrl"])
+        self.assertIn("practice the names on their own page", build_site.PAGE_JS)
 
     def test_readers_see_lesson_numbers(self):
         self.build()
@@ -158,7 +173,9 @@ class MadeUpCourse(Box):
         on_lesson = {f["id"]: f for f in data_of(lesson)["figures"]}
         for f in data_of(page)["figures"]:
             self.assertEqual(f, on_lesson[f["id"]])
-        self.assertEqual(data_of(page)["figureStatus"], data_of(lesson)["figureStatus"])
+        for text in (page, lesson):                         # no validation line under the figures
+            self.assertNotIn("figureStatus", text)
+            self.assertNotIn("fig-status", text)
         for script in ("/* figure */", "/* engine */", "function figBlock(", "function mountFigures("):
             self.assertIn(script, page)
             self.assertIn(script, lesson)
@@ -179,9 +196,10 @@ class MadeUpCourse(Box):
         for f in reg["sets"][0]["figures"]:
             f.pop("practice", None)
         (self.folder / "visuals" / "figures.json").write_text(json.dumps(reg), encoding="utf-8")
-        self.assertEqual(self.build(), ["L1.html", "L0.html", "index.html"])
+        self.assertEqual(self.build(), ["L1.html", "L0.html", "index.html", "about.html"])
         self.assertFalse((self.out / "L1-practice.html").exists())
         self.assertNotIn("practice.html", self.read("L1.html") + self.read("index.html"))
+        self.assertIsNone(data_of(self.read("L1.html"))["practiceUrl"])
 
     def test_photo_figures_come_with_their_image(self):
         import pdf_figure
@@ -230,7 +248,7 @@ class RealCourses(unittest.TestCase):
             with self.subTest(domain=domain, lesson=l["id"]):
                 self.assertEqual(page.exists(), bool(sets))
                 lesson, index = (out / f"{l['id']}.html").read_text(encoding="utf-8"), (out / "index.html").read_text(encoding="utf-8")
-                self.assertEqual(f'href="{page.name}"' in lesson, bool(sets))
+                self.assertEqual(data_of(lesson)["practiceUrl"], page.name if sets else None)
                 self.assertEqual(f'href="{page.name}"' in index, bool(sets))
                 if sets:
                     text = page.read_text(encoding="utf-8")
