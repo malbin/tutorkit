@@ -118,6 +118,23 @@ class HiddenTextLeftOut(unittest.TestCase):
                     for p in found:
                         self.assertFalse(p in text, f"{d}/{name} (bare={bare}) holds {p!r}, from the answer criteria of {q}")
 
+    def test_tutor_lines_are_not_in_any_page(self):
+        """The labelled lines learner_markdown drops (session plan, lesson links, where it connects) are in no page source:
+        no run of 8 words from one of them is found, unless the page shows those words elsewhere anyway."""
+        for d, lessons, mds, _, _, pages in self.courses:
+            folder, course = study.load_course(d)
+            ids = re.compile("|".join(re.escape(l["id"].lower()) for l in course["lessons"]))
+            numbers = build_site.ReaderNumbers(course)
+            shown = norm("\n".join([build_site.TUTOR_LINE.sub("", md) for md in mds.values()]
+                                    + strings(json.loads((folder / "curriculum.json").read_text(encoding="utf-8")))))
+            found = {lid: [p for m in build_site.TUTOR_LINE.finditer(md) for p in phrases(re.sub(r'["\u201c\u201d]', "", numbers.text(m[0].split(":**", 1)[1], lid)), 8, ids)
+                           if p not in shown] for lid, md in mds.items()}
+            self.assertTrue(any(found.values()), d)
+            for (bare, name), text in pages.items():
+                for lid, ps in found.items():
+                    for p in ps:
+                        self.assertFalse(p in text, f"{d}/{name} (bare={bare}) holds {p!r}, from a tutor line in {lid}")
+
     def test_removed_sections_are_not_in_any_page(self):
         for d, lessons, _, _, _, pages in self.courses:
             for (bare, name), text in pages.items():
@@ -132,8 +149,14 @@ class LearnerMarkdownTests(unittest.TestCase):
         "# L9: title",
         "",
         "**Curriculum status:** `draft`.",
+        "**Duration:** about 40 minutes; plan two sessions, a tenth secret.",
+        "**Prerequisite lessons:** L8, an eleventh secret. **Leads to:** L10.",
         "",
         "## Orientation",
+        "**What this is:** shown orientation line.",
+        "**Where it connects:** a twelfth secret.",
+        "**Why it matters:** shown second line.",
+        "",
         "*Tutor note:* first secret",
         "that goes on here.",
         "",
@@ -172,14 +195,21 @@ class LearnerMarkdownTests(unittest.TestCase):
         self.assertNotIn("secret", out)
         self.assertNotIn("title", out)
         self.assertNotIn("Curriculum status", out)
+        for label in ("Duration", "Prerequisite lessons", "Leads to", "Where it connects"):
+            self.assertNotIn(label, out)
         self.assertNotIn("misconception", out.lower())
-        for kept in ("Shown paragraph.", "1. Item one.", "   - Shown sub-item.", "2. Item two.", "3. Item three, mentioning a tutor note in passing.",
+        for kept in ("**What this is:** shown orientation line.", "**Why it matters:** shown second line.", "Shown paragraph.", "1. Item one.", "   - Shown sub-item.", "2. Item two.", "3. Item three, mentioning a tutor note in passing.",
                      "*Tutor note:* shown, as code", "## References", "- Shown reference."):
             self.assertIn(kept, out.split("\n"), kept)
 
     def test_a_paragraph_leaves_a_gap_so_the_blocks_around_it_stay_apart(self):
         out = build_site.learner_markdown("1. a\n\n*Tutor note:* x\n\n1. b\n")
         self.assertEqual(out, f"1. a\n\n{build_site.GAP}\n\n1. b\n")
+
+    def test_a_tutor_line_goes_only_at_the_start_of_a_line(self):
+        md = "Text that mentions **Duration:** in passing.\n**Why it matters for the rebuild:** stays, under either label.\n"
+        self.assertEqual(build_site.learner_markdown(md), md)
+        self.assertEqual(build_site.learner_markdown("a\n**Where it connects:** x"), "a\n")
 
     def test_a_continuation_line_is_not_a_block(self):
         md = "Some text\n*Tutor note:* stays, part of the paragraph above\n"

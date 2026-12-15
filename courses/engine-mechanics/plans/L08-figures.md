@@ -1,6 +1,6 @@
 # L08 figure spec (for the figure builder)
 
-Figure set: **FIG-L08** (lesson L08, `lessons/L08.md`), to be built in `visuals/figures.json` and a new `visuals/l08-figures.js`, with its claims (`claims/FIG-L08.json`) and its validation as its own artifact, the way FIG-L05 to FIG-L07 were built. Written 2026-12-13 with the lesson text, before any review. Nothing here is built yet.
+Figure set: **FIG-L08** (lesson L08, `lessons/L08.md`), to be built in `visuals/figures.json` and a new `visuals/l08-figures.js`, with its claims (`claims/FIG-L08.json`) and its validation as its own artifact, the way FIG-L05 to FIG-L07 were built. Written 2026-12-13 with the lesson text, before any review. The set has since been built from it and approved by validation; where this spec and the built figures differ, the figures and their claims are the record.
 
 The lesson page refers to each figure by the exact title below, in quotes. Keep the titles word for word, or change the lesson text in the same commit. There are eleven: eight drawn figures the lesson teaches from, one photograph and two folded "as the manual draws it" figures.
 

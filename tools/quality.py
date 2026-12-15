@@ -717,6 +717,11 @@ def check_report(report):
     for r in report.get("renamed", []):
         if not (isinstance(r, dict) and r.get("from") and r.get("last_rev")):
             raise ValueError(f"{report['artifact']}: each 'renamed' entry needs from (the old id) and last_rev")
+    t = report.get("trimmed")
+    if t is not None and not (isinstance(t, dict) and isinstance(t.get("cycles"), int) and t["cycles"] > 0
+                              and isinstance(t.get("last_finding_number"), int) and t["last_finding_number"] >= 0
+                              and report.get("history_note")):
+        raise ValueError(f"{report['artifact']}: 'trimmed' needs cycles (> 0) and last_finding_number, and a history_note")
     for ci, cycle in enumerate(report["cycles"], 1):
         rounds = cycle.get("rounds", [])
         if not rounds:
@@ -788,7 +793,8 @@ def add_round(folder, course, lesson_id, data, deterministic, now=None):
             f.setdefault("history", []).append({"round": len(rounds) + 1, "status": v["status"], "note": v.get("note", "")})
         merged.append(f)
     used = {f["id"] for c in report["cycles"] for r in c["rounds"] for f in r["findings"]}
-    n = len(used)
+    # A report whose earlier cycles were removed records the highest finding number they used, so ids are not reused.
+    n = max(len(used), (report.get("trimmed") or {}).get("last_finding_number", 0))
     for f in data["findings"]:
         f = dict(f)
         f.setdefault("status", "open")

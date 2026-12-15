@@ -145,18 +145,16 @@ See `/plan` for the required lesson sections and METHOD.md for mode switching, s
 
 ## Scope
 ### Implemented
-- Spines, depth profiles, crosswalk, versioned evidence, validation reports with bounded rounds, calibration fixtures, learner-outcome insights. The reference unit is spine unit 03 (`spine/U03-inside-the-cylinder.md`: L02, L03, L04 outline).
-
-### V0 (now)
-- Claude Code, or any file-capable LLM, reads METHOD.md and the skills. Humans confirm scoring, and deterministic Python validates and schedules.
-- Pilot: three real lessons, including a shop debrief. Then reassess friction before building more.
+- Spines, depth profiles, crosswalk, versioned evidence, validation reports with bounded rounds, calibration fixtures, learner-outcome insights. The reference unit is spine unit 03 (`spine/U03-inside-the-cylinder.md`: L02, L03, L04).
+- The `engine-mechanics` course: lessons L01-L08, a figure set for each, and the glossary, all approved through the validation loop; static lesson and practice pages (`tools/build_site.py`).
+- Claude Code, or any file-capable LLM, reads METHOD.md and the skills; a chat app without file access follows `TUTOR.md`. The tutor scores against the item's criteria and records only answers the learner actually gave (METHOD.md §5); deterministic Python validates and schedules.
 
 ### Later, only if friction justifies it
 - Anki export for isolated facts, or better scheduling such as FSRS.
 - Reviewer-checked auto-generated item variants.
-- A UI for simulations, or multi-user support.
+- Multi-user support.
 
-None of this is built now: no web app, database, flashcard clone, or agent framework.
+None of this is built: there is no server-side web app, database, flashcard clone or agent framework.
 
 ## Guardrails
 - The domain-specific service manual outranks general text for torque specs, clearances and assembly instructions. Never invent them.

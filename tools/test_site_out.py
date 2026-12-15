@@ -28,9 +28,9 @@ class OutFolderTests(unittest.TestCase):
     def test_one_course_goes_straight_into_out(self):
         out = Path(self.tmp.name) / "www"
         self.build("--out", str(out))
-        self.assertEqual(sorted(p.name for p in out.iterdir()), ["L1.html", "index.html"])
+        self.assertEqual(sorted(p.name for p in out.iterdir()), ["L1.html", "about.html", "index.html"])
         self.build("--domain", "mini", "--out", str(out))
-        self.assertEqual(sorted(p.name for p in out.iterdir()), ["L1.html", "index.html"])
+        self.assertEqual(sorted(p.name for p in out.iterdir()), ["L1.html", "about.html", "index.html"])
 
     def test_several_courses_without_domain_get_one_folder_each(self):
         shutil.copytree(self.root / "courses" / "mini", self.root / "courses" / "other")

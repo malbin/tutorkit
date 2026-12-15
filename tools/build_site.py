@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build static lesson pages: approved lesson text + the lesson's interactive figures + "continue with a tutor" prompts.
+"""Build static lesson pages: approved lesson text + the lesson's interactive figures + messages to paste into a tutor.
 
     python3 tools/build_site.py [--domain D] [--lesson L] [--out DIR]
 
-Writes DIR/<lesson>.html (one self-contained file per teachable lesson) and DIR/index.html, and for every lesson with a
+Writes DIR/<lesson>.html (one self-contained file per teachable lesson), DIR/index.html and DIR/about.html, and for every lesson with a
 names practice (METHOD.md section 14) DIR/<lesson>-practice.html: only that lesson's
 practice sets, each opened ready to use, for a spare moment without the lesson text (see practice_page). DIR is the
 destination itself; without --out it is site/<domain>. Only when the repository holds several courses and no --domain is
@@ -87,6 +87,12 @@ TUTOR_FACING = []
 # Sections removed from the learner page entirely (they show answers or criteria before the learner has tried the questions,
 # or, for the misconceptions, the wrong ideas the tutor will probe together with their corrections).
 REMOVED = ["Advancement criteria", "Check for understanding", "Common misconceptions"]
+# Sections outside the reading parts that get no tutor button of their own: nobody goes back to a tutor from the reference list.
+NO_PROMPT = ["References"]
+# Labelled lines in a lesson's header and orientation that serve the tutor and the planner, not the reader: the session plan,
+# the lesson links (the lessons are taken in order anyway) and where the lesson connects (the tutor's Orient step says it).
+# learner_markdown drops each such line.
+TUTOR_LINES = ["Curriculum status", "Duration", "Prerequisite lessons", "Where it connects"]
 
 PAGE_CSS = """
 /* Layout: a workshop-manual lesson page. Sticky contents rail on wide screens; figures break wider than the text column.
@@ -122,15 +128,9 @@ a:hover { text-decoration-thickness: 2px; }
 .crumbs a { color: inherit; text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
 h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 5.5vw, 54px); line-height: 1.02; letter-spacing: -.005em; margin: 0 0 14px; text-wrap: balance; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 16px; }
-.chip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12px; line-height: 1.35; color: var(--ink);
-  border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; background: var(--panel); white-space: nowrap; }
-.chip.ok::before, .chip.warn::before, .chip.bad::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
-.chip.ok { --c: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); }
-.chip.warn { --c: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
-.chip.bad { --c: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
+.duration { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
 .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
-@media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 20px; } .toc { position: static !important; } }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } .toc { position: static !important; } }
 .toc { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); font-size: 14px; line-height: 1.35;
   max-height: calc(100vh - 32px); overflow-y: auto; }
 .toc .label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
@@ -160,7 +160,8 @@ article > .howto + h2 { margin-top: 28px; }
 article table { display: block; overflow-x: auto; border-collapse: collapse; margin: 14px 0 18px; font-size: 15px; font-variant-numeric: tabular-nums; }
 article th, article td { border: 1px solid var(--line); padding: 6px 9px; text-align: right; vertical-align: bottom; }
 article th:first-child, article td:first-child { text-align: left; }
-article > table { width: max-content; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); margin: 18px 0 22px; }
+/* a table wider than the text column scrolls inside its own box; the :not() outweighs the 70ch rule above, whose 70ch can be wider than a phone */
+article > table:not(.fig-block) { width: max-content; max-width: min(100%, 70ch); border: 1px solid var(--line); border-radius: 6px; background: var(--paper); margin: 18px 0 22px; }
 article > table th, article > table td { border-width: 0 0 1px 0; border-color: var(--rule); padding: 7px 12px; }
 article > table th { background: var(--panel); border-bottom: 1px solid var(--line); font-weight: 600; line-height: 1.35; }
 article > table tr:last-child td { border-bottom: 0; }
@@ -178,7 +179,6 @@ article pre { font-family: var(--mono); font-size: 13px; line-height: 1.45; back
 article pre code { border: 0; padding: 0; background: none; }
 article > blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
 article > hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
-.practice-link { max-width: 70ch; margin: 0 0 18px; font-size: 15px; }
 .howto { max-width: 70ch; margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: 6px; background: var(--panel); display: grid; gap: 10px; }
 .howto p { margin: 0; }
 .howto, .stop-box { box-sizing: border-box; }
@@ -198,9 +198,6 @@ article details.after h2 { font-size: 24px; margin-top: 20px; }
 .stop-box .tutor-btn, .dialog .row button.primary { font-family: var(--body); font-size: 15px; font-weight: 600; color: var(--paper); background: var(--ink); border: 1px solid var(--ink);
   border-radius: 6px; padding: 9px 16px; min-height: 44px; }
 .stop-box .tutor-btn:hover, .dialog .row button.primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--brass)); }
-.chat-app-btn { justify-self: start; font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--link); background: none; border: 0; padding: 4px 0;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; text-align: left; }
-.chat-app-btn:hover { text-decoration-thickness: 2px; }
 button { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; cursor: pointer; }
 button:hover { border-color: var(--muted); }
 button.primary { background: var(--ink); color: var(--panel); border-color: var(--ink); }
@@ -219,7 +216,6 @@ article > .fig-block, .fig-fold { box-shadow: var(--shadow); }
 .fig-block > header { display: grid; gap: 2px; margin-bottom: 12px; max-width: 75ch; }
 .fig-block .fig-title { font-family: var(--display); font-weight: 600; font-size: 22px; }
 .fig-block .fig-caption { color: var(--muted); font-size: 14px; }
-.fig-block .fig-status { font-family: var(--mono); font-size: 12px; }
 .fig { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
 @media (max-width: 760px) { .fig { grid-template-columns: 1fr; } }
 .fig-engine { position: relative; min-width: 0; }
@@ -256,6 +252,10 @@ article > .fig-block, .fig-fold { box-shadow: var(--shadow); }
 .dialog .row button { min-height: 44px; border-radius: 6px; padding: 9px 16px; font-size: 15px; background: var(--paper); }
 .dialog .row button.primary { background: var(--ink); }
 .dialog [data-a=status] { font-size: 14px; color: var(--muted); }
+.dialog .dlg-choice { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; border: 0; font-size: 15px; }
+.dialog .dlg-choice legend { padding: 0; margin-bottom: 4px; font-size: 14px; color: var(--muted); }
+.dialog .dlg-choice label { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.dialog .dlg-choice input { accent-color: var(--brass); width: 18px; height: 18px; margin: 0; }
 .gl { text-decoration: underline dotted var(--brass); text-underline-offset: 3px; cursor: help; }
 .gl:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 2px; }
 .gl-tip { position: absolute; z-index: 20; background: var(--ink); color: var(--panel); border-radius: 6px; padding: 8px 10px;
@@ -263,7 +263,6 @@ article > .fig-block, .fig-fold { box-shadow: var(--shadow); }
 .gl-tip[hidden] { display: none; }
 footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 80ch; display: grid; gap: 6px; }
 footer p { margin: 0; }
-footer code { font-family: var(--mono); font-size: .95em; }
 @media (max-width: 560px) {
   h1 { margin-bottom: 12px; }
   article > h2 { font-size: 27px; margin-top: 44px; }
@@ -276,14 +275,13 @@ footer code { font-family: var(--mono); font-size: .95em; }
 
 # What both kinds of page do with a figure: the box it sits in, and drawing every figure and its names practice.
 FIGURE_JS = r"""
-function figBlock(f, status) {
+function figBlock(f) {
   const block = document.createElement("section");
   block.className = "fig-block";
   block.setAttribute("aria-label", f.title);
-  block.innerHTML = `<header><span class="fig-title"></span><span class="fig-caption"></span><span class="fig-status"></span></header><div data-figure="${f.id}"></div>`;
+  block.innerHTML = `<header><span class="fig-title"></span><span class="fig-caption"></span></header><div data-figure="${f.id}"></div>`;
   block.querySelector(".fig-title").textContent = f.title;
   block.querySelector(".fig-caption").textContent = f.caption || "";
-  block.querySelector(".fig-status").textContent = status;
   return block;
 }
 function mountFigures(art, figures) {
@@ -356,6 +354,7 @@ function markTerms(art, terms) {
 (() => {
   const data = JSON.parse(document.getElementById("lesson-data").textContent);
   const art = document.getElementById("lesson");
+  const TUTOR_LABEL = "Copy a message for your tutor";
   const slug = s => s.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
   const norm = s => s.replace(/[*_`#]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
   // The lesson file serves the tutor too. The learner page leaves out the review-status line, tutor notes and Explore
@@ -391,7 +390,7 @@ function markTerms(art, terms) {
     }
     // figures sharing an anchor keep their figures.json order: go past any already placed there
     while (end && end.classList && (end.classList.contains("fig-block") || end.classList.contains("fig-fold"))) end = end.nextElementSibling;
-    const block = figBlock(f, data.figureStatus);
+    const block = figBlock(f);
     art.insertBefore(block, end);
     if (f.fold) {                                  // neighbors with the same "fold" title share one box, closed at first
       let box = block.previousElementSibling;
@@ -429,11 +428,10 @@ function markTerms(art, terms) {
     const secs = hs.map(h => names.get(h));
     const box = document.createElement("section");
     box.className = "stop-box"; box.id = "stop-" + n;
-    box.innerHTML = "<span class=\"kicker\"></span><strong></strong><p></p>";
+    box.innerHTML = "<span class=\"kicker\"></span><strong></strong>";
     box.children[0].textContent = "End of part " + n;
     box.children[1].textContent = "Stop here and chat with your tutor before reading on";
-    box.children[2].textContent = "You have just read: " + secs.join("; ") + ". Talk it through before you read the next part.";
-    box.appendChild(tutorButton("Chat with your tutor about this part", "Get a tutor prompt for part " + n, () => open(chunkPrompt(n, secs), "Paste this into your tutor")));
+    box.appendChild(tutorButton(`${TUTOR_LABEL} about part ${n}`, () => open(chunkPrompts(n, secs))));
     return box;
   };
   const placed = new Map();               // heading -> last node placed after its section
@@ -443,8 +441,9 @@ function markTerms(art, terms) {
     const tie = document.createElement("section");
     tie.className = "stop-box"; tie.id = "tie-it-together";
     tie.innerHTML = "<span class=\"kicker\">End of the lesson</span><strong>Tie it together</strong><p></p>";
-    tie.lastChild.textContent = "You have read every part. Close this page and ask your tutor for the end-of-lesson session: mixed questions with the page closed, then explain the main mechanism in your own words.";
-    tie.appendChild(tutorButton("Start the end-of-lesson session", "Get a tutor prompt for the end-of-lesson session", () => open(tiePrompt(), "Paste this into your tutor")));
+    tie.lastChild.textContent = "Close this page and ask your tutor for the end-of-lesson questions: mixed questions with the page closed, then you explain the main idea in your own words.";
+    tie.appendChild(tutorButton(`${TUTOR_LABEL} for the end-of-lesson questions`, () => open(tiePrompts())));
+    if (data.practiceUrl) tie.appendChild(practiceLater());
     place(tieAnchor, tie);
     if (tutorHs.length) {
       const det = document.createElement("details");
@@ -456,12 +455,9 @@ function markTerms(art, terms) {
   }
   const howto = document.createElement("div");
   howto.className = "howto";
-  howto.innerHTML = "<p><strong>How to use this page.</strong> Read one part, then stop and chat with your tutor about it, then read the next part. When you reach the end, do the tie-together session.</p>";
-  const chatApp = document.createElement("button");
-  chatApp.type = "button"; chatApp.className = "chat-app-btn";
-  chatApp.textContent = "No access to the files? Copy a prompt for a chat app";
-  chatApp.addEventListener("click", () => open(chatAppPrompt(), "Paste this into your chat app", "It points the chat app at the course on the web. If the app cannot open links, it will ask you to paste the lesson text."));
-  howto.appendChild(chatApp);
+  howto.innerHTML = "<p><strong>How to use this page.</strong> Read one part, then stop at the box that ends it and talk that part over with your tutor before you read on. "
+    + "The button in the box gives you a message to paste into Claude Code or into a chat app such as ChatGPT. After the last part, tie the lesson together with your tutor.</p>";
+  if (data.practiceUrl && !tieAnchor) howto.appendChild(practiceLater());
   art.insertBefore(howto, art.firstChild);
   markTerms(art, data.terms || []);
   mountFigures(art, data.figures);
@@ -485,45 +481,73 @@ function markTerms(art, terms) {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("here", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "0px 0px -70% 0px" });
   tocItems.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
-  // continue with a tutor: one short line names the place, with the course folder and lesson id so that a tutor with the
-  // repository open finds the files; the chat-app prompt says where the course is on the web and how to tutor from it.
+  // The messages for a tutor, two of each: for Claude Code, one short line that names the place, with the course folder and
+  // lesson id so that a tutor with the repository open finds the files; for a chat app, a fuller message that says where the
+  // course is on the web and how to tutor from it, and names the same place.
   const quote = list => list.map(x => `"${x}"`).reduce((acc, x, i, all) => acc + (i === 0 ? "" : i === all.length - 1 ? " and " : ", ") + x, "");
   const where = `(${data.domain} ${data.lessonId})`;
-  const prompt = section => `I'm at "${section}" in ${data.lessonName}, "${data.lessonTitle}" ${where}. Continue from there.`;
-  const chunkPrompt = (n, secs) => `I've read part ${n} of ${data.lessonName}, ${quote(secs)} ${where}. Ask me about that part only.`;
-  const tiePrompt = () => `I've read all of ${data.lessonName}, "${data.lessonTitle}" ${where}. Start the end-of-lesson session.`;
-  const chatAppPrompt = () => [
+  const chatApp = place => [
     `I'm studying ${data.lessonName}, "${data.lessonTitle}", of the course "${data.courseTitle}". Please be my tutor.`,
     `The course is in the public repository ${data.repoUrl}. Read TUTOR.md at the root of the repository first: it says how to tutor from it.`,
     `This lesson's text is ${data.lessonPath} and its question bank is ${data.bankPath}; the answer criteria in the bank are for you only.`,
     `Rules: ask one question per message. Never give answers or criteria before I have tried. Give a hint before an answer. Take the lessons in order.`,
-    `I read one part of the lesson page at a time and tell you when I have; ask me about that part only.`,
+    `I read one part of the lesson page at a time and tell you when I have.`,
+    place,
     `If you cannot open links, ask me to paste the lesson text. At the end, give me a short progress summary to paste next time.`,
   ].join("\n");
-  function tutorButton(label, aria, onClick) {
+  const sectionPrompts = section => ({
+    code: `I'm at "${section}" in ${data.lessonName}, "${data.lessonTitle}" ${where}. Continue from there.`,
+    chat: chatApp(`I'm at "${section}" on the lesson page. Continue from there.`) });
+  const chunkPrompts = (n, secs) => ({
+    code: `I've read part ${n} of ${data.lessonName}, ${quote(secs)} ${where}. Ask me about that part only.`,
+    chat: chatApp(`I have just read part ${n}: ${quote(secs)}. Ask me about that part only.`) });
+  const tiePrompts = () => ({
+    code: `I've read all of ${data.lessonName}, "${data.lessonTitle}" ${where}. Start the end-of-lesson session.`,
+    chat: chatApp(`I have read every part. Start the end-of-lesson session: mixed questions on the whole lesson with the page closed, then ask me to explain the main mechanism in my own words.`) });
+  function tutorButton(aria, onClick) {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "tutor-btn"; b.textContent = label; b.setAttribute("aria-label", aria);
+    b.type = "button"; b.className = "tutor-btn"; b.textContent = TUTOR_LABEL; b.setAttribute("aria-label", aria);
     b.addEventListener("click", onClick);
     return b;
   }
+  function practiceLater() {
+    const p = document.createElement("p");
+    p.className = "later";
+    p.append("Later, for a spare moment: ");
+    const a = p.appendChild(document.createElement("a"));
+    a.href = data.practiceUrl; a.textContent = "practice the names on their own page";
+    p.append(".");
+    return p;
+  }
+  // One dialog for every tutor button. The reader chooses where the tutor is; the choice holds for the other buttons until the
+  // page is closed or reloaded (it is kept in this script only: nothing is stored).
   const dlg = document.getElementById("tutor");
-  const ta = dlg.querySelector("textarea");
-  let opener = null;
-  function open(text, title, hint) {
-    opener = document.activeElement;
-    ta.value = text; ta.rows = Math.min(12, text.split("\n").length + Math.ceil(text.length / 90));
-    dlg.querySelector(".dlg-title").textContent = title;
-    dlg.querySelector(".dlg-hint").textContent = hint || "Copy it, then paste it into the chat with your tutor.";
-    dlg.hidden = false;
+  const ta = dlg.querySelector("textarea"), kinds = [...dlg.querySelectorAll("input[name=tutor-kind]")];
+  const HINT = {
+    code: "Paste it into Claude Code, opened in your copy of the course: it finds your place and keeps your progress.",
+    chat: "Paste it into ChatGPT, Claude or another chat app. It points the chat at the course on the web; if the chat cannot open links, it will ask you to paste the lesson text.",
+  };
+  let kind = (kinds.find(k => k.checked) || {}).value || "code", texts = null, opener = null;
+  function show() {
+    kinds.forEach(k => { k.checked = k.value === kind; });
+    ta.value = texts[kind]; ta.rows = Math.min(12, texts[kind].split("\n").length + Math.ceil(texts[kind].length / 90));
+    dlg.querySelector(".dlg-hint").textContent = HINT[kind];
     dlg.querySelector("[data-a=status]").textContent = "";
+  }
+  kinds.forEach(k => k.addEventListener("change", () => { if (k.checked) { kind = k.value; show(); } }));
+  function open(t) {
+    opener = document.activeElement;
+    texts = t;
+    show();
+    dlg.hidden = false;
     dlg.querySelector("[data-a=copy]").focus();
   }
   function close() { dlg.hidden = true; if (opener && opener.focus) opener.focus(); }
   dlg.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  // sections outside the chunks keep their own tutor button; chunk sections use the stop boxes instead
-  h2s.filter(h => chunkOf(h) < 0 && !tutorHs.includes(h)).forEach(h => {
+  // sections outside the chunks keep their own tutor button (the reference list needs none); chunk sections use the stop boxes
+  h2s.filter(h => chunkOf(h) < 0 && !tutorHs.includes(h) && !startsWith(h, data.noPrompt)).forEach(h => {
     const name = names.get(h);
-    h.appendChild(tutorButton("Continue with a tutor", `Get a tutor prompt for the section ${name}`, () => open(prompt(name), "Paste this into your tutor")));
+    h.appendChild(tutorButton(`${TUTOR_LABEL} about the section ${name}`, () => open(sectionPrompts(name))));
   });
   dlg.querySelector("[data-a=copy]").addEventListener("click", () => {
     const done = t => { dlg.querySelector("[data-a=status]").textContent = t; };
@@ -534,10 +558,6 @@ function markTerms(art, terms) {
   dlg.querySelector("[data-a=close]").addEventListener("click", close);
 })();
 """
-
-STATE_TEXT = {"none": ("not yet validated", "warn"), "approved": ("validated", "ok"), "stale": ("changed since validation", "bad"),
-              "in_progress": ("validation in progress", "warn"), "failed": ("failed validation", "bad")}
-
 
 def esc_json(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
@@ -889,6 +909,7 @@ def typeset(md, found=None):
 # REMOVED sections. TUTOR_FACING sections (none at present) stay: the page shows them, folded, after the closing session. PAGE_JS still drops
 # the same things, so a block this misses is at least not shown.
 TUTOR_ONLY = re.compile(r"[*_\s]*(?:tutor note|explore question)", re.I)          # as tutorOnly in PAGE_JS, on a block's text
+TUTOR_LINE = re.compile(r"^\*\*(?:" + "|".join(map(re.escape, TUTOR_LINES)) + r"):\*\*.*(?:\n|\Z)", re.M)
 LIST_ITEM = re.compile(r"[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
 H2 = re.compile(r" {0,3}##(?!#)(?:[ \t]+(.*?))?[ \t#]*$")
 # Lines that end a paragraph without a blank line before them (as in marked): headings, fences, quotes, list items that may
@@ -907,7 +928,7 @@ def _indent(line):
 def learner_markdown(md):
     """md without what the learner page hides (see TUTOR_ONLY above). md: lesson Markdown with "\\n" line ends."""
     md = re.sub(r"\A# .*\n", "", md)
-    md = re.sub(r"^\*\*Curriculum status:\*\*.*\n", "", md, count=1, flags=re.M)
+    md = TUTOR_LINE.sub("", md)
     lines, kept, fenced, gone = md.split("\n"), [], False, False
     for line in lines:                                  # the REMOVED sections, each up to the next second-level heading
         m = None if fenced else H2.match(line)
@@ -964,15 +985,6 @@ def figure_assets(folder, sets):
         if cssf.exists() and not css:
             css.append(cssf.read_text(encoding="utf-8"))
     return figures, js, css
-
-
-def figure_status(folder, course, numbers, here, sets):
-    """The line under each figure's title that says whether the lesson's figures are validated."""
-    status = ""
-    for s in sets:
-        ftext = STATE_TEXT[quality.approval_state(folder, course, s["id"])["state"]][0]
-        status = f"Figures for {numbers.name(here)}: {ftext}. Illustrative parts are labelled in the caption."
-    return status
 
 
 # ---------------------------------------------------------------- practice pages
@@ -1090,7 +1102,7 @@ PRACTICE_JS = r"""
   const boxes = [...root.querySelectorAll("details[data-set-figure]")];
   const boxOf = id => boxes.find(b => b.dataset.setFigure === id);
   // drawn while every box is open, so that each figure can measure itself
-  data.figures.forEach(f => { const box = boxOf(f.id); box.open = true; box.appendChild(figBlock(f, data.figureStatus)); });
+  data.figures.forEach(f => { const box = boxOf(f.id); box.open = true; box.appendChild(figBlock(f)); });
   mountFigures(root, data.figures);
   const button = key => [...root.querySelectorAll("[data-np-figure]")].find(b => b.dataset.npFigure === key);
   const only = box => boxes.forEach(b => { if (b !== box) b.open = false; });
@@ -1123,9 +1135,36 @@ PRACTICE_JS = r"""
 """
 
 
-def practice_page(domain, folder, course, lesson, cache=None, sources=None):
+INDEX_FILE = "index.html"
+ABOUT_FILE = "about.html"
+# Said once on every lesson page and on the About page. The values themselves are for the reader to look up.
+MANUAL = ("Specifications, clearances and procedures always come from the service manual of the engine you are working on, "
+          "never from these pages.")
+# A trailing note in a planned topic that is still to be settled, such as "(scope to confirm)": a planning note, not part of the topic.
+PLANNING_NOTE = re.compile(r"\s*\([^()]*\bto confirm\b[^()]*\)\s*$", re.I)
+
+
+def made_with_ai(course):
+    """One sentence on how the lessons were made and who has checked them; the About page says more."""
+    if any(l.get("status") == "reviewed" for l in course["lessons"]):
+        rest = "some have had a further review since (the repository records which), and they may still contain mistakes."
+    else:
+        rest = "no human expert has reviewed them, and they may contain mistakes."
+    return "The lessons were written by AI from the sources each one cites and checked by a separate AI reviewer; " + rest
+
+
+def page_footer(course, links, first=""):
+    """The footer of a lesson or practice page. links: whether the course's index and About page are beside the page; without
+    them (a page built on its own) the footer says in one sentence what the About page would."""
+    about = (f'<p><a href="{ABOUT_FILE}">About this course</a>: how the lessons were made, who has checked them, and how to study with a tutor.</p>'
+             if links else f"<p>{html.escape(made_with_ai(course))}</p>")
+    return f"<footer>\n    {first}{about}\n  </footer>"
+
+
+def practice_page(domain, folder, course, lesson, cache=None, sources=None, links=True):
     """The lesson's names practice sets on a page of their own: the same figures, scripts and practice data as on the lesson
-    page, without the lesson text. Each set is in a box with its own anchor; the page opens one and starts it."""
+    page, without the lesson text. Each set is in a box with its own anchor; the page opens one and starts it.
+    links: whether the course's index and About page are beside it (see build)."""
     numbers, here = ReaderNumbers(course), lesson["id"]
     sets = [s for s in quality.load_figure_sets(folder).values() if s["lesson"] == here]
     sections = [(numbers.text(h, here), [numbers.data({k: v for k, v in f.items() if k != "photo"}, here) for f in figs])
@@ -1162,28 +1201,23 @@ def practice_page(domain, folder, course, lesson, cache=None, sources=None):
             more = "".join(f'<span id="{html.escape(a)}"></span>' for a, _, _ in anchors[1:])
             body.append(f'<details class="fig-fold set" id="{html.escape(anchors[0][0])}" data-set-figure="{html.escape(f["id"])}">'
                         f'<summary>{more}<span class="set-n">{count}</span> <span class="set-title">{html.escape(f["title"])}</span></summary></details>')
-    data = {"figures": figures, "figureStatus": figure_status(folder, course, numbers, here, sets), "sets": page_sets}
-    ids = " and ".join([f"lesson id <code>{html.escape(here)}</code>"] + [f"figure set <code>{html.escape(s['id'])}</code>" for s in sets])
+    data = {"figures": figures, "sets": page_sets}
+    all_lessons = f' <a href="{INDEX_FILE}">All lessons</a>' if links else ""
     return f"""<title>{html.escape(f"{name}: Practice the names")}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+{FONTS}
 <style>{PAGE_CSS}
 {''.join(css)}{PRACTICE_CSS}</style>
 <div class="page">
   <div class="crumbs">{html.escape(course["title"])} · {numbers.place(here)}</div>
   <h1>Practice the names</h1>
-  <p class="lead">The names from <a href="{here}.html">{html.escape(f"{name}: {lesson_title}")}</a>, without the lesson text. Each picture starts with its names hidden. Nothing is saved or scored. <a href="index.html">All lessons</a></p>
+  <p class="lead">The names from <a href="{here}.html">{html.escape(f"{name}: {lesson_title}")}</a>, without the lesson text.{all_lessons}</p>
   <nav class="jump" id="practice-sets" aria-label="Practice sets"><div class="label">On this page</div><ol>{''.join(jump)}</ol></nav>
   <article id="practice">
 {chr(10).join(body)}
   </article>
-  <footer>
-    <p>The pictures and names are the ones on the lesson page. Nothing you do here is stored; your tutor asks separately.</p>
-    <p>For maintainers: {ids}. Files and records in the repository are named by these ids, not by the lesson number.</p>
-  </footer>
+  {page_footer(course, links)}
 </div>
 <script type="application/json" id="lesson-data">{esc_json(data)}</script>
 {photo_script}<script>{numbers.script(chr(10).join(js), here)}</script>
@@ -1191,70 +1225,55 @@ def practice_page(domain, folder, course, lesson, cache=None, sources=None):
 """
 
 
-def lesson_page(domain, folder, course, lesson, cache=None, sources=None):
+def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=True):
+    """One lesson's page. links: whether the course's index and About page are beside it (see build)."""
     numbers, here = ReaderNumbers(course), lesson["id"]
     sets = [s for s in quality.load_figure_sets(folder).values() if s["lesson"] == lesson["id"]]
-    lv = quality.approval_state(folder, course, lesson["id"])
-    ltext, lcls = STATE_TEXT[lv["state"]]
-    chips = [f'<span class="chip {lcls}">Lesson {ltext}{" (" + lv["outcome"].replace("_", " ").lower() + ")" if lv.get("outcome") else ""}</span>']
-    depth = quality.lesson_target(course, lesson)
-    if depth:
-        chips.append(f'<span class="chip">Target depth {html.escape(depth)}</span>')
-    if lesson.get("time_minutes"):
-        chips.append(f'<span class="chip">About {lesson["time_minutes"]} min</span>')
-    for s in sets:
-        ftext, fcls = STATE_TEXT[quality.approval_state(folder, course, s["id"])["state"]]
-        chips.append(f'<span class="chip {fcls}">Figures {ftext}</span>')
     figures, js, css = figure_assets(folder, sets)
-    fig_status = figure_status(folder, course, numbers, here, sets)
     md = learner_markdown((folder / lesson["lesson_file"]).read_text(encoding="utf-8").replace("\r\n", "\n"))
     glossary = quality.load_glossary(folder)
     terms = []
     if glossary:
-        gv = quality.approval_state(folder, course, quality.GLOSSARY_ID)
-        gtext, gcls = STATE_TEXT[gv["state"]]
-        chips.append(f'<span class="chip {gcls}">Terms {gtext}</span>')
         terms = [{"term": e["term"], "match": e.get("match", []), "definition": e["definition"],
                   "also": e.get("also_called", []), "verified": e["status"] == "verified"}
                  for e in quality.glossary_terms_in(md, glossary)]
     figures, terms, lesson_title = numbers.data(figures, here), numbers.data(terms, here), numbers.text(lesson["title"], here)
+    practice = practice_file(here) if practice_sections(folder, course, lesson) else None
     data = {"domain": domain, "courseTitle": course["title"], "lessonId": lesson["id"], "lessonName": numbers.name(here), "lessonTitle": lesson_title,
             "repoUrl": REPO_URL, "lessonPath": f"courses/{domain}/{lesson['lesson_file']}", "bankPath": f"courses/{domain}/{lesson['assessment_file']}",
-            "markdown": typeset(numbers.text(md, here)), "chunks": lesson_chunks(md), "tutorFacing": TUTOR_FACING, "removed": REMOVED, "figures": figures, "figureStatus": fig_status, "terms": terms}
+            "markdown": typeset(numbers.text(md, here)), "chunks": lesson_chunks(md), "tutorFacing": TUTOR_FACING, "removed": REMOVED,
+            "noPrompt": NO_PROMPT, "practiceUrl": practice, "figures": figures, "terms": terms}
     photos = photo_data(sources or folder / "sources" / "files", [f for s in sets for f in s.get("figures", [])], Path(cache or (study.ROOT / "site" / ".cache")) / "photos",
                         tracked=folder / "visuals" / "photos")
     photos = numbers.data(photos, here)
     photo_script = f'<script type="application/json" id="photo-data">{esc_json(photos)}</script>\n' if photos else ""
     title = f"{numbers.name(here)}: {lesson_title}"
-    practice = (f'\n  <p class="practice-link"><a href="{practice_file(here)}">Practice the names from this lesson</a>, on a page of their own.</p>'
-                if practice_sections(folder, course, lesson) else "")
-    ids = " and ".join([f"lesson id <code>{html.escape(here)}</code>"] + [f"figure set <code>{html.escape(s['id'])}</code>" for s in sets])
+    course_title = html.escape(course["title"])
+    crumb = f'<a href="{INDEX_FILE}">{course_title}</a>' if links else course_title
+    duration = f'\n  <p class="duration">About {lesson["time_minutes"]} minutes</p>' if lesson.get("time_minutes") else ""
     return f"""<title>{html.escape(title)}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+{FONTS}
 <style>{PAGE_CSS}
 {''.join(css)}</style>
 <div class="page">
-  <div class="crumbs"><a href="index.html">{html.escape(course["title"])}</a> · {numbers.place(here)}</div>
-  <h1>{html.escape(lesson_title)}</h1>
-  <div class="meta">{''.join(chips)}</div>{practice}
+  <div class="crumbs">{crumb} · {numbers.place(here)}</div>
+  <h1>{html.escape(lesson_title)}</h1>{duration}
   <div class="layout">
     <nav class="toc" aria-label="Lesson sections"><details class="toc-box" open><summary class="label">In this lesson</summary><div class="toc-links" id="toc"></div></details></nav>
     <article id="lesson"></article>
   </div>
-  <footer>
-    <p>Generated from <code>{html.escape(lesson["lesson_file"])}</code>; the lesson text is shown exactly as validated, except that lessons are called by their number in the study order, the label written after an underscore in a symbol (a_TDC) is set small and low, and short formulas are kept on one line. Engine-specific values and procedures come only from the engine's service manual or the supervising mechanic.</p>
-    <p>No learner progress is stored on this page. The tutor buttons give you a one-line prompt for a tutor that has the course files open, where progress and evidence live; the chat-app button gives a fuller prompt that points a chat app at the course on the web (<a href="{REPO_URL}">{html.escape(REPO_URL.split("://")[-1])}</a>).</p>
-    <p>For maintainers: {ids}. Files and records in the repository are named by these ids, not by the lesson number.</p>
-  </footer>
+  {page_footer(course, links, f"<p>{html.escape(MANUAL)} These pages save nothing you do.</p>{chr(10)}    ")}
 </div>
 <div class="dialog" id="tutor" hidden role="dialog" aria-labelledby="tutor-title">
-  <strong class="dlg-title" id="tutor-title">Paste this into your tutor</strong>
+  <strong class="dlg-title" id="tutor-title">A message for your tutor</strong>
+  <fieldset class="dlg-choice"><legend>Which tutor are you using?</legend>
+    <label><input type="radio" name="tutor-kind" value="code" checked> Claude Code (keeps your progress)</label>
+    <label><input type="radio" name="tutor-kind" value="chat"> ChatGPT or another chat app</label>
+  </fieldset>
   <p class="dlg-hint"></p>
-  <textarea id="tutor-text" readonly aria-label="Tutor prompt text"></textarea>
+  <textarea id="tutor-text" readonly aria-label="Message for your tutor"></textarea>
   <div class="row"><button type="button" class="primary" data-a="copy">Copy</button><button type="button" data-a="close">Close</button><span data-a="status" aria-live="polite"></span></div>
 </div>
 <script src="{MARKED}"></script>
@@ -1269,17 +1288,16 @@ INDEX_CSS = """
 .intro { max-width: 70ch; }
 .intro .goal { font-size: 18px; line-height: 1.55; margin: 0 0 14px; }
 @media (max-width: 560px) { .intro .goal { font-size: 17px; } }
-.intro .about { margin: 0 0 10px; }
-.intro .repo { font-family: var(--mono); font-size: 13px; }
+.intro .about, .intro .made { margin: 0 0 10px; }
 .index-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px 44px; align-items: start; }
 .index-grid > .intro { grid-column: 1; grid-row: 1; }
 .index-grid > .start { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 16px; }
 .index-grid > .lessons { grid-column: 1; grid-row: 2; }
-@media (max-width: 900px) { .index-grid { grid-template-columns: 1fr; } .index-grid > * { grid-column: 1 !important; grid-row: auto !important; position: static !important; } }
+@media (max-width: 900px) { .index-grid { grid-template-columns: minmax(0, 1fr); } .index-grid > * { grid-column: 1 !important; grid-row: auto !important; position: static !important; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .module { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
-.module:first-child { margin-top: 0; }
 .index-page h2 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.lessons .order { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
 .lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lesson { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line);
   border-radius: 6px; box-shadow: var(--shadow); position: relative; }
@@ -1296,73 +1314,93 @@ INDEX_CSS = """
 .lesson .sub { color: var(--muted); font-size: 14px; margin-right: 4px; }
 .lesson .sets { position: relative; z-index: 1; grid-column: 2; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
 .lesson .sets > a { font-weight: 500; }
-.lesson .sets ol { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 4px 0 0; padding-left: 0; list-style-position: inside; color: var(--muted); }
-.lesson .sets li { margin: 0; }
+/* material not written yet: plain entries, no number and no link */
+.planned { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.planned li { padding: 9px 18px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.planned .label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
+.planned .what + .label::before { content: "· "; }
 .start { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--brass); border-radius: 6px; padding: 16px 18px 18px; box-shadow: var(--shadow); }
 .start h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; }
+.start h3 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.2; margin: 16px 0 6px; }
+.start h2 + h3 { margin-top: 0; }
+.start p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; line-height: 1.5; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
 .steps li::before { content: counter(step); font-family: var(--mono); font-size: 12px; font-weight: 500; width: 24px; height: 24px; border-radius: 50%;
   border: 1px solid var(--brass); color: var(--brass-ink); display: grid; place-items: center; margin-top: 1px; }
 .steps code, .start code { font-family: var(--mono); font-size: .9em; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
-.start .other { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
-@media (max-width: 560px) { .lesson { grid-template-columns: 34px minmax(0, 1fr); padding: 14px; gap: 4px 12px; } .lesson .num { font-size: 30px; } .lesson-title { font-size: 21px; } .lesson .sets { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .lesson { grid-template-columns: 34px minmax(0, 1fr); padding: 14px; gap: 4px 12px; } .lesson .num { font-size: 30px; } .lesson-title { font-size: 21px; } .lesson .sets { grid-column: 1 / -1; } .planned li { padding: 9px 14px; } }
 """
 
 
+def module_order(course):
+    """The course's modules in the decided order (module_order_decision), then any the decision leaves out, in file order."""
+    modules = course.get("modules", [])
+    order = (course.get("module_order_decision") or {}).get("order") or []
+    by_id = {m["id"]: m for m in modules}
+    return [by_id[i] for i in order if i in by_id] + [m for m in modules if m["id"] not in order]
+
+
 def index_page(domain, folder, course, built, practice=()):
-    """The course's front page: what the course is and how to start with a tutor, then a card for each lesson in study
-    order. practice: ids of the lessons that have a practice page; each gets a link to it and to every set on it."""
-    numbers, groups, last_module = ReaderNumbers(course), [], None
-    modules = {m["id"]: m["title"] for m in course.get("modules", [])}
-    for l in course["lessons"]:
-        v = quality.approval_state(folder, course, l["id"])
-        t, c = STATE_TEXT[v["state"]]
-        n = study.lesson_number(course, l["id"])
+    """The course's front page: what the course is and two ways to study it, then every module in order, with a card for each
+    lesson that has a page and a plain "Not written yet" entry for each lesson without one and each planned topic (from the
+    module's planned_topics), and one for a module with neither. practice: ids of the lessons that have a practice page."""
+    numbers, modules = ReaderNumbers(course), module_order(course)
+    by_id = {m["id"]: m for m in modules}
+
+    def module_of(l):
+        if l.get("module_id") in by_id:
+            return l["module_id"]
+        return next((m["id"] for m in modules if l["id"] in m.get("lesson_ids", [])), None)
+
+    def card(l):
         title = html.escape(numbers.text(l["title"]))
-        link = f'<a href="{l["id"]}.html">{title}</a>' if l["id"] in built else title
-        sub = f'<span class="sub">About {l["time_minutes"]} min</span>' if l.get("time_minutes") else ""
-        badges = [f'<span class="chip {c}">{html.escape(t[:1].upper() + t[1:])}</span>',
-                  f'<span class="chip">{html.escape(l["status"].replace("_", " ").capitalize())}</span>']
-        if l["id"] not in built:
-            badges.append('<span class="chip">No page yet</span>')
-        sets = ""
-        if l["id"] in practice:
-            page = practice_file(l["id"])
-            links = [f'<li><a href="{page}#{html.escape(a)}">{html.escape(label)}</a></li>'
-                     for _, figs in practice_sections(folder, course, l) for f in figs for a, _, label in practice_anchors(numbers.data(f))]
-            sets = f'<div class="sets"><a href="{page}">Practice the names</a><ol>{"".join(links)}</ol></div>'
-        module = modules.get(l.get("module_id"))
-        if module and module != last_module:            # lessons of one module stand under its title, in study order
-            groups.append((html.escape(numbers.text(module)), []))
-        elif not groups:
-            groups.append(("", []))
-        last_module = module or last_module
-        groups[-1][1].append(f'<li class="lesson"><span class="num"><span class="sr">Lesson </span>{n}</span>'
-                             f'<h4 class="lesson-title">{link}</h4>'
-                             f'<div class="info">{sub}{"".join(badges)}</div>{sets}</li>')
-    rows = [(f'<h3 class="module">{m}</h3>' if m else "") + f'<ol class="lesson-list" start="{1 + sum(len(g[1]) for g in groups[:i])}">{"".join(items)}</ol>'
-            for i, (m, items) in enumerate(groups)]
+        info = f'<div class="info"><span class="sub">About {l["time_minutes"]} minutes</span></div>' if l.get("time_minutes") else ""
+        sets = f'<div class="sets"><a href="{practice_file(l["id"])}">Practice the names</a></div>' if l["id"] in practice else ""
+        return (f'<li class="lesson"><span class="num"><span class="sr">Lesson </span>{study.lesson_number(course, l["id"])}</span>'
+                f'<h4 class="lesson-title"><a href="{l["id"]}.html">{title}</a></h4>{info}{sets}</li>')
+
+    def planned(what):
+        what = f'<span class="what">{html.escape(what)}</span> ' if what else ""
+        return f'<li>{what}<span class="label">Not written yet</span></li>'
+
+    rows = []
+    for m in [*modules, None]:                     # None: lessons that belong to no module, after the modules
+        lessons = [l for l in course["lessons"] if module_of(l) == (m["id"] if m else None)]
+        if m is None and not lessons:
+            continue
+        cards = [card(l) for l in lessons if l["id"] in built]
+        todo = [numbers.text(l["title"]) for l in lessons if l["id"] not in built]
+        todo += [numbers.text(PLANNING_NOTE.sub("", t["topic"] if isinstance(t, dict) else str(t)))
+                 for t in (m or {}).get("planned_topics", [])]
+        if m and not lessons and not todo:
+            todo = [""]                            # a module with nothing recorded under it yet
+        first = next((study.lesson_number(course, l["id"]) for l in lessons if l["id"] in built), 1)
+        rows.append((f'<h3 class="module">{html.escape(numbers.text(m["title"]))}</h3>' if m else "")
+                    + (f'<ol class="lesson-list" start="{first}">{"".join(cards)}</ol>' if cards else "")
+                    + (f'<ul class="planned">{"".join(planned(t) for t in todo)}</ul>' if todo else ""))
     first = next((l["id"] for l in course["lessons"] if l["id"] in built), None)
     lesson1 = f'<a href="{first}.html">Lesson 1</a>' if first else "Lesson 1"
     title, repo = html.escape(course["title"]), html.escape(REPO_URL)
-    ids = ", ".join(f'{numbers.name(l["id"])} is <code>{html.escape(l["id"])}</code>' for l in course["lessons"])
     return f"""<title>{title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{html.escape(numbers.text(course["goal"]))}">
 {FONTS}
 <style>{PAGE_CSS}{INDEX_CSS}</style>
 <div class="page index-page">
-  <div class="crumbs">A {TOOL_NAME} course</div>
   <div class="index-grid">
   <header class="intro">
     <h1>{title}</h1>
     <p class="goal">{html.escape(numbers.text(course["goal"]))}</p>
-    <p class="about">{title} is a course built with <a href="{repo}">{TOOL_NAME}</a>, an open tool that pairs you with an AI tutor. You read one part of a lesson here, then the tutor asks you questions about it and keeps track of what you know.</p>
-    <p class="repo"><a href="{repo}">{html.escape(REPO_URL.split("://")[-1])}</a></p>
+    <p class="about">{title} is a course built with <a href="{repo}">{TOOL_NAME}</a>, an open tool that pairs you with an AI tutor. You read one part of a lesson here, then the tutor asks you questions about it.</p>
+    <p class="made">{html.escape(made_with_ai(course))} <a href="{ABOUT_FILE}">About this course</a></p>
   </header>
     <section class="start" aria-labelledby="start-h">
       <h2 id="start-h">Getting started</h2>
+      <h3>Try it now in a chat app</h3>
+      <p>Nothing to install. Open {lesson1} and read part 1. In the box at the end of it, press "Copy a message for your tutor", choose "ChatGPT or another chat app", and paste the message into ChatGPT, Claude or another chat app. The chat does not keep a record between conversations: at the end it gives you a short summary of your progress to paste in next time.</p>
+      <h3>For a tutor that remembers your progress</h3>
+      <p>Use Claude Code with a copy of the course. It keeps a record of what you have shown you know, on your own computer, from one session to the next.</p>
       <ol class="steps">
         <li><span>Sign up for Claude at <a href="https://claude.ai/">claude.ai</a>. Claude Code comes with the paid plans (<a href="https://claude.com/pricing">plans and prices</a>).</span></li>
         <li><span>Install <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> (its guide shows how to open a terminal if you have never used one), or the <a href="https://claude.com/download">Claude desktop app</a> and use its <a href="https://code.claude.com/docs/en/desktop">Code tab</a>.</span></li>
@@ -1371,35 +1409,91 @@ def index_page(domain, folder, course, built, practice=()):
         <li><span>Open that folder in Claude Code and type <code>/teach {html.escape(domain)}</code>.</span></li>
         <li><span>Read part 1 of {lesson1} here, then tell the tutor you have read it.</span></li>
       </ol>
-      <p class="other">Using another chat app? That works on a best-effort basis: on any lesson page, choose "No access to the files? Copy a prompt for a chat app".</p>
     </section>
     <section class="lessons" aria-labelledby="lessons-h">
       <h2 id="lessons-h">Lessons</h2>
+      <p class="order">Take them in order: each one builds on the ones before.</p>
       {''.join(rows)}
     </section>
   </div>
-  <footer><p>Take the lessons in order: each one builds on the ones before it. No learner progress is stored on these pages; the tutor keeps it in the course folder.</p>
-  <p>For maintainers: files and records in the repository are named by lesson id. {ids}.</p></footer>
+  <footer><p>These pages save nothing you do. <a href="{ABOUT_FILE}">About this course</a></p></footer>
+</div>
+"""
+
+
+def about_page(domain, folder, course, built):
+    """Said once for the whole course: what it is, how its lessons were made and checked, where values for a real engine come
+    from, how to study with a tutor, credits and licences, and where the repository is."""
+    numbers = ReaderNumbers(course)
+    title, repo = html.escape(course["title"]), html.escape(REPO_URL)
+    reviewed = any(l.get("status") == "reviewed" for l in course["lessons"])
+    human = ("<p><strong>No human expert has reviewed these lessons.</strong> A review by AI is not the same as a check by an "
+             "expert, and the lessons may contain mistakes.</p>" if not reviewed else
+             "<p>Some lessons have had a further review since; the repository records which. A review by AI is not the same as a "
+             "check by an expert, and the lessons may still contain mistakes.</p>")
+    credits = folder / "visuals" / "photos" / "CREDITS.md"
+    credits = (f"<p>Some pictures are photos or drawings by other people. Each one carries its credit and licence beside it, and "
+               f"the full list is in the repository, in the file <code>courses/{html.escape(domain)}/visuals/photos/CREDITS.md</code>.</p>"
+               if credits.exists() else "")
+    return f"""<title>About this course: {title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{FONTS}
+<style>{PAGE_CSS}</style>
+<div class="page">
+  <div class="crumbs"><a href="{INDEX_FILE}">{title}</a> · About</div>
+  <h1>About this course</h1>
+  <article id="about">
+    <h2>What this is</h2>
+    <p>{html.escape(numbers.text(course["goal"]))}</p>
+    <p>It is a set of lesson pages that you read with an AI tutor, built with <a href="{repo}">{TOOL_NAME}</a>, an open tool. You read one part of a lesson, then the tutor asks you questions about that part, one at a time, before you read on.</p>
+    <h2>How the lessons are made</h2>
+    <p>Each lesson was written by AI from the sources listed at its end. Its factual claims are listed in the repository, each with the source that supports it; a claim that follows by reasoning from others is marked as such, and so is any not yet confirmed in a source.</p>
+    <p>Before a lesson is used for teaching, a separate AI reviewer, one that did not write it, checks it for accuracy, for teaching and for its questions, in up to three rounds of review and correction. The record of each round is kept in the repository.</p>
+    {human}
+    <h2>Values for a real engine</h2>
+    <p>{html.escape(MANUAL)} The lessons explain what such values mean and why they matter.</p>
+    <h2>How to study with a tutor</h2>
+    <ul>
+      <li>Read one part of a lesson, with its pictures. Each part ends with a box: stop there.</li>
+      <li>Press "Copy a message for your tutor" in the box, paste the message into your tutor and talk that part over. The tutor asks one question at a time, about that part only.</li>
+      <li>The tutor does not give you an answer before you have tried. You can ask for a hint or an explanation, say "I don't know", or disagree with its feedback at any time.</li>
+      <li>After the last part, close the page for the end-of-lesson questions: mixed questions on the whole lesson, then you explain the main idea in your own words.</li>
+      <li>Take the lessons in order: each one builds on the ones before.</li>
+    </ul>
+    <p>You can study in any chat app, such as ChatGPT or Claude, with nothing to install. The chat does not keep a record between conversations, so at the end it gives you a short summary of your progress to paste in next time. Or use Claude Code with a copy of the course: it keeps a record of what you have shown you know, on your own computer, from one session to the next. <a href="{INDEX_FILE}#start-h">Getting started</a> shows both ways.</p>
+    <h2>Pictures and licences</h2>
+    {credits}
+    <p>The lessons, drawings and other course material are under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0), and the program code under the MIT licence. The files <code>LICENSE-CONTENT.md</code> and <code>LICENSE</code> in the repository give the details and the exceptions.</p>
+    <p>The pages load their fonts from Google Fonts and the program that shows the lesson text (marked) from cdnjs.</p>
+    <h2>The repository</h2>
+    <p>Everything behind these pages is in the public repository <a href="{repo}">{html.escape(REPO_URL.split("://")[-1])}</a>: the lessons, the list of sources, the claim checks and the review records.</p>
+  </article>
+  <footer><p>These pages save nothing you do.</p></footer>
 </div>
 """
 
 
 def document(body):
-    """A full HTML document for a web server (nginx); --bare keeps the fragment for hosts that add their own wrapper."""
-    head, _, rest = body.partition("<div class=\"page\">")
+    """A full HTML document for a web server (nginx); --bare keeps the fragment for hosts that add their own wrapper. The head is
+    everything before the page's first <div class="page..."> (whatever other classes it has)."""
+    at = re.search(r'<div class="page[" ]', body)
+    head, rest = (body[:at.start()], body[at.start():]) if at else ("", body)
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n" + head
-            + "</head>\n<body>\n<div class=\"page\">" + rest + "</body>\n</html>\n")
+            + "</head>\n<body>\n" + rest + "</body>\n</html>\n")
 
 
 def build(domain, out, only=None, bare=False, sources=None, written=None):
     """Writes the pages into the folder out and returns the paths of the lesson pages. sources: folder holding the course's source files
     (default courses/<d>/sources/files), for photo figures that have no tracked image in visuals/photos. written: a list
-    that gets the path of every file written (lesson pages, practice pages, index)."""
+    that gets the path of every file written (lesson pages, practice pages, index, About page).
+    A one-lesson build (only) writes no index or About page; its pages link to them only if both are already in out, so that a
+    page built on its own has no link that leads nowhere."""
     wrap = (lambda b: b) if bare else document
     folder, course = study.load_course(domain)
     target = Path(out)
     cache = study.ROOT / "site" / ".cache"                   # resized photos; kept out of the folder that gets served
     target.mkdir(parents=True, exist_ok=True)
+    links = not only or all((target / f).is_file() for f in (INDEX_FILE, ABOUT_FILE))
     built, practice = [], []
 
     def write(name, body):
@@ -1410,15 +1504,16 @@ def build(domain, out, only=None, bare=False, sources=None, written=None):
     for l in course["lessons"]:
         if l["status"] not in study.READY or (only and l["id"] != only):
             continue
-        write(f"{l['id']}.html", lesson_page(domain, folder, course, l, cache, sources))
+        write(f"{l['id']}.html", lesson_page(domain, folder, course, l, cache, sources, links))
         built.append(l["id"])
         if practice_sections(folder, course, l):
-            write(practice_file(l["id"]), practice_page(domain, folder, course, l, cache, sources))
+            write(practice_file(l["id"]), practice_page(domain, folder, course, l, cache, sources, links))
             practice.append(l["id"])
         elif (target / practice_file(l["id"])).exists():
             (target / practice_file(l["id"])).unlink()          # the lesson had a practice page once; nothing links to it now
     if not only:
-        write("index.html", index_page(domain, folder, course, built, practice))
+        write(INDEX_FILE, index_page(domain, folder, course, built, practice))
+        write(ABOUT_FILE, about_page(domain, folder, course, built))
     return [target / f"{b}.html" for b in built]
 
 
