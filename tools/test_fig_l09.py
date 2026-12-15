@@ -705,6 +705,11 @@ class DrawnFigures(unittest.TestCase):
             self.assertTrue(f1[st]["cap"].startswith(start), st)
             self.assertEqual(f1[st]["state"], st)
         self.assertIn("near the end of the compression stroke", f1["diesel"]["cap"])
+        # the throttle sentence belongs to the two gasoline states only: the diesel has no throttle
+        for st in ("carb", "port"):
+            self.assertIn("The throttle is drawn partly open.", f1[st]["cap"], st)
+        self.assertNotIn("throttle is drawn", f1["diesel"]["cap"])
+        self.assertNotIn("throttle is drawn", JS.read_text(encoding="utf-8").split("function fuelMeetsAir", 1)[1].split('<p class="l9-note">', 1)[1].split("</p>", 1)[0])
 
     # ---- F2 The spark lights a flame that travels
     def local(self, pnl, pt):

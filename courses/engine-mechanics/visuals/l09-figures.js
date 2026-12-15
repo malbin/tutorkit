@@ -457,8 +457,8 @@
 
   /* --------------------------------------------------------------------------------- F1 Where the fuel meets the air */
   const F1S = {
-    carb: { label: "Carburetor", words: "Carburetor: fuel joins the air at the carburetor, above the throttle. Fuel and air mixed pass the throttle, the intake manifold and the intake valve, and fill the cylinder on the intake stroke." },
-    port: { label: "Port fuel injection", words: "Port fuel injection: air alone passes the throttle and the intake manifold. The injector sprays fuel into the intake port, just before the intake valve, so the cylinder fills with fuel and air mixed." },
+    carb: { label: "Carburetor", words: "Carburetor: fuel joins the air at the carburetor, above the throttle. Fuel and air mixed pass the throttle, the intake manifold and the intake valve, and fill the cylinder on the intake stroke. The throttle is drawn partly open." },
+    port: { label: "Port fuel injection", words: "Port fuel injection: air alone passes the throttle and the intake manifold. The injector sprays fuel into the intake port, just before the intake valve, so the cylinder fills with fuel and air mixed. The throttle is drawn partly open." },
     diesel: { label: "Diesel", words: "Diesel: air alone, with no throttle, all the way into the cylinder. The injector in the cylinder head is closed now; it sprays the fuel in near the end of the compression stroke." },
   };
   const F1CRANK = 90, F1LIFT = 20;      // the intake stroke, crank 90 degrees after TDC: piston going down, intake valve open
@@ -467,7 +467,7 @@
     host.innerHTML = `${seg("Show", "f1", Object.entries(F1S).map(([k, v]) => [k, v.label]))}
       <p class="l9-cap" aria-live="polite" data-r="cap"></p>
       <div class="l9-panels"><div class="l9-panel"><h4>One cylinder on its intake stroke</h4><div class="fig-engine" data-r="svg"></div></div></div>
-      <p class="l9-note">The piston is going down and the intake valve is open, so the cylinder is filling. The throttle is drawn partly open. Only the intake path is drawn; the exhaust port is cut short at the top of the head. A general drawing, not any one engine.</p>`;
+      <p class="l9-note">The piston is going down and the intake valve is open, so the cylinder is filling. Only the intake path is drawn; the exhaust port is cut short at the top of the head. A general drawing, not any one engine.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     legend(host, [["mix", "fuel and air mixed"], ["air", "air only"], ["metal", "cut metal"]]);
     const cap = R("cap");

@@ -1,129 +1,26 @@
 {
   "artifact": "FIG-L09",
-  "since": "0ac043d",
-  "note": "Fixes after review round 1 (recorded at 0ac043d). Lists this round's changes only; 'since' is the commit holding round 1's reviewed version.",
+  "since": "bc9b4a3",
+  "note": "Narrow fix before review round 3 (round 2 recorded at bc9b4a3). Lists this round's changes only.",
   "changes": [
     {
-      "text": "axisBreak: [\"Axis cut\"",
-      "claims": [
-        "FIG-L09-C09",
-        "FIG-L09-C15"
-      ],
-      "why": "Item 14: the torque axis break mark and its parts-list words."
-    },
-    {
-      "text": "const VP3 = Object.assign({}, VP, { piston:",
-      "claims": [
-        "FIG-L09-C05",
-        "FIG-L09-C15"
-      ],
-      "why": "Item 10: 'Less power' piston words: drawn at BDC, no arrow."
-    },
-    {
-      "text": "The throttle is drawn partly open.",
+      "text": "fill the cylinder on the intake stroke. The throttle is drawn partly open.",
       "claims": [
         "FIG-L09-C01"
       ],
-      "why": "Item 12."
+      "why": "Item 7: the throttle sentence moved from the fixed note into the carburetor state's words."
     },
     {
-      "text": "density: \"part\" };",
+      "text": "so the cylinder fills with fuel and air mixed. The throttle is drawn partly open.",
       "claims": [
         "FIG-L09-C01"
       ],
-      "why": "Item 12: mixture after the part-open throttle drawn at the part-load spacing."
+      "why": "Item 7: and into the port-injection state's words; the Diesel state no longer shows it."
     },
     {
-      "text": "{ key: \"knock\", title: \"Knock\", at: 22, r: 0.75",
-      "claims": [
-        "FIG-L09-C07"
-      ],
-      "why": "Item 11: flame front most of the way across in the knock panel."
-    },
-    {
-      "text": "const unb = s.rHot ? L(30, -20) : s.r >= 0.7",
-      "claims": [
-        "FIG-L09-C07"
-      ],
-      "why": "Item 11: the 'unburned mixture' label follows the knock panel's later front."
-    },
-    {
-      "text": "attachLabels(gsvg, R(\"gas\"), VP3);",
+      "text": "so the cylinder is filling. Only the intake path is drawn",
       "framing": true,
-      "why": "Item 10: the figure uses its own parts table."
-    },
-    {
-      "text": "attachLabels(dsvg, R(\"die\"), VP3);",
-      "framing": true,
-      "why": "Item 10."
-    },
-    {
-      "text": "keyBox(host, VP3, [\"airIn\"",
-      "framing": true,
-      "why": "Item 10."
-    },
-    {
-      "text": "All the numbers are illustrative, from the lesson's worked example",
-      "claims": [
-        "FIG-L09-C06"
-      ],
-      "why": "Item 13."
-    },
-    {
-      "text": "const TQ = { X0: 46, X1: 300, Y0: 196, Y1: 62, N0: 0, N1: 50, LO: 0.7, BRK: 10 };",
-      "claims": [
-        "FIG-L09-C09"
-      ],
-      "why": "Item 14: where the axis is cut."
-    },
-    {
-      "text": "The torque axis is cut (the break mark near its foot)",
-      "claims": [
-        "FIG-L09-C09"
-      ],
-      "why": "Item 14: the chart's note says the axis does not start at zero."
-    },
-    {
-      "text": "y2: TQ.Y0 - TQ.BRK, stroke",
-      "claims": [
-        "FIG-L09-C09"
-      ],
-      "why": "Item 14: lower piece of the axis."
-    },
-    {
-      "text": "y1: TQ.Y0 - TQ.BRK - 6, y2: TQ.Y1 - 14",
-      "claims": [
-        "FIG-L09-C09"
-      ],
-      "why": "Item 14: upper piece of the axis."
-    },
-    {
-      "text": "brk.dataset.gap =",
-      "claims": [
-        "FIG-L09-C09"
-      ],
-      "why": "Item 14: the gap recorded for the tests."
-    },
-    {
-      "text": "[0, 6].forEach(d => el(\"line\", { x1: TQ.X0 - 6",
-      "claims": [
-        "FIG-L09-C09"
-      ],
-      "why": "Item 14: the two break strokes."
-    },
-    {
-      "text": "in a real diesel the injection comes near the end of the compression stroke",
-      "claims": [
-        "FIG-L09-C11"
-      ],
-      "why": "Item 9."
-    },
-    {
-      "text": "All its numbers are illustrative; real pressures vary through each stroke",
-      "claims": [
-        "FIG-L09-C06"
-      ],
-      "why": "Item 13."
+      "why": "Item 7: the sentence removed from the fixed note."
     }
   ]
 }
