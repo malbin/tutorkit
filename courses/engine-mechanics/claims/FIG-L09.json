@@ -1,0 +1,349 @@
+{
+  "artifact_id": "FIG-L09",
+  "reviewed": false,
+  "reviewer": null,
+  "revisions": [
+    {
+      "date": "2026-12-15",
+      "by": "generator (claude-opus-5-5), figure build for L09; not yet reviewed",
+      "change": "Claims FIG-L09-C01 to FIG-L09-C16 added for the eight drawn figures and the six manual drawings."
+    }
+  ],
+  "claims": [
+    {
+      "id": "FIG-L09-C01",
+      "text": "Drawn figure 'Where the fuel meets the air' shows one cylinder on its intake stroke (crank 90 degrees after TDC: piston going down, intake valve open, exhaust valve closed) in three states. Carburetor: fuel joins the air at the carburetor, above (before) the throttle, so mixture passes the throttle, the manifold and the port. Port fuel injection: air alone passes the throttle and manifold; the injector's tip is in the intake port near the intake valve, and the mixture starts there. Diesel: no throttle plate, air only all the way into the cylinder. The parts list says how a carburetor measures its fuel is not drawn.",
+      "where": "l09-figures.js fuelMeetsAir, cylinder, MIXED; figures.json FIG-L09 fuel-meets-air",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13 a(3) and a(4), Fig. 2-17, PDF page 43"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 16, Fig. 1-6 (throttle below the carburetor's venturi); p. 17 (port injection near the intake valve); p. 25 (diesel air flow essentially unchanged with load)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-25 (port injectors near the intake valve)"
+        }
+      ],
+      "note": "Page references from the figure plan (plans/L09-figures.md, F1), which the text author checked; not re-read in this build. Tested from the drawing's coordinates in tools/test_fig_l09.py (regions filled, fuel inlet above the throttle shaft, injector tip after the throttle and near the valve)."
+    },
+    {
+      "id": "FIG-L09-C02",
+      "text": "In 'Where the fuel meets the air' the spark plug's gap, and in the diesel state the injector's tip, are below the cylinder head's lower face and within the bore: inside the combustion chamber. The diesel injector is drawn in the hole where the gasoline engine has its plug, pointing into the chamber, and closed (no spray) on the intake stroke.",
+      "where": "l09-figures.js cylinder (PLUG, strip, dieselInjector)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of terms 'Spark Plug' (a spark gap in the cylinder); para 2-13 a(4)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-17, PDF page 43 (diesel injector in the head: 'fuel is injected here')"
+        }
+      ],
+      "note": "Putting the diesel injector in the plug's hole is a drawing choice to keep one cylinder head for all three states; a real diesel's injector position depends on the engine. Tested from coordinates."
+    },
+    {
+      "id": "FIG-L09-C03",
+      "text": "Every valve drawn in the set ('Where the fuel meets the air', 'The spark lights a flame that travels', 'Less power: close the throttle, or cut the fuel', 'Normal burning, knock and preignition') uses FIG-L07's valve-and-seat geometry, copied unchanged into l09-figures.js: the valve head at the bottom against its seat, opening downward into the chamber.",
+      "where": "l09-figures.js G, VG, SEAT_DECK, THROAT, valveGeom, headGeom, valveAt",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 3-46 and Fig. 3-49, PDF pages 102 and 104 (as cited in claim FIG-L07-C24)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 6.3, p. 220, Fig. 6-12"
+        }
+      ],
+      "note": "The test compares the copied code with l07-figures.js and every drawn valve's outline with L07's valveGeom for the same lift."
+    },
+    {
+      "id": "FIG-L09-C04",
+      "text": "Drawn figure 'The spark lights a flame that travels' shows one combustion chamber (side spark plug, exhaust valve in the roof) in four panels: the spark at the plug with the piston still rising; a small flame at the plug, still rising; the flame front about halfway across with burned gas behind it on the plug's side and unburned mixture ahead, the piston past TDC and going down; the front reaching the far wall, the last mixture farthest from the plug. The front is a circle centred on the plug's gap, cut off by the chamber's walls. No part of the mixture lights by itself in this figure.",
+      "where": "l09-figures.js flameTravels, chamberPanel, F2P; figures.json FIG-L09 flame-travels",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 374 (burning starts before TDC and ends after); sec. 9.3, p. 394 (flame front roughly spherical from the plug); p. 375 (last mixture to burn)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 c; Fig. 4-76, PDF page 163"
+        }
+      ],
+      "note": "The flame sizes and crank angles (20 degrees before TDC, 6 before, 11 after, 36 after) are illustrative and not shown as numbers. The piston's height follows the slider-crank for each angle, so the spark panel (20 before) is lower than panel 2 (6 before); the plan's 'a little lower in each later panel' would contradict this, and the drawing follows the geometry. Caption numbers (30 to 90 degrees) from Heywood p. 374 per the plan."
+    },
+    {
+      "id": "FIG-L09-C05",
+      "text": "Drawn figure 'Less power: close the throttle, or cut the fuel': the gasoline engine (left, carburetor) at idle, part load and full load has its throttle plate almost closed (8 degrees from closed), partly open (40) and wide open (90, edge-on); the mixture after the throttle is drawn with dots further apart as the throttle closes, while the air-fuel ratio label stays 'about 15:1'; the pressure after the throttle is given in words: well below atmospheric, below atmospheric, near atmospheric. The diesel (right) has no throttle, the same air in every state, and a spray at the injector drawn small, medium and large, dashed because it comes near the end of the compression stroke. Both at the end of the intake stroke (piston at BDC).",
+      "where": "l09-figures.js throttleOrFuel, F3S; figures.json FIG-L09 throttle-or-fuel",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 16 (throttling, fixed mixture ratio); p. 25 (diesel: air nearly unchanged, fuel varied)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-12 (about 15:1); para 4-13 (throttle valve: a round plate on a shaft); para 4-16 b(1) (high vacuum at idle); para 2-13 a(4)"
+        }
+      ],
+      "note": "Dot densities, plate angles and spray sizes are illustrative. Page references from the figure plan."
+    },
+    {
+      "id": "FIG-L09-C06",
+      "text": "Drawn chart 'The work of pulling against the throttle' draws the ideal cycle's exhaust stroke at 1.05 bar absolute and intake stroke at 0.40 bar (part throttle) or 0.95 bar (unthrottled diesel), across a swept volume of 0.5 L; the area between them is the pumping work, (1.05 - p) x 100 000 Pa x 0.0005 m3: 32.5 J and 5 J. Arrows: exhaust from the largest volume to the smallest, intake back.",
+      "where": "l09-figures.js pumpingWork, F4, pumpJ; figures.json FIG-L09 pumping-work",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.4, pp. 168-169 (ideal cycle with throttled intake); sec. 2.4, p. 47, Fig. 2-4 c (pumping loop)"
+        }
+      ],
+      "note": "The pressures and volume are the lesson's illustrative worked example, not measurements; the test recomputes both readouts."
+    },
+    {
+      "id": "FIG-L09-C07",
+      "text": "Drawn figure 'Normal burning, knock and preignition' shows the chamber of 'The spark lights a flame that travels' in three panels. Normal burning is that figure's last panel. Knock: after a normal spark, with the flame front partway across, a pocket of the unburned mixture ahead of the front, at the far side away from the plug, lights by itself. Preignition: the flame starts at a hot spot on the exhaust valve head's lower face during compression, before the spark; the plug has not fired; the crank strip marks burning starting before the spark mark.",
+      "where": "l09-figures.js knockPreignition, F5P, chamberPanel; figures.json FIG-L09 knock-preignition",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 c (detonation) and e(2) (preignition: overheated exhaust valve, spark plug, glowing carbon); Figs. 4-77 and 4-78, PDF pages 164 and 165"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 375 (knock: autoignition of end gas; surface ignition)"
+        }
+      ],
+      "note": "No cause of knock and no spark-timing control are drawn (bank items C, D, F). The crank angles and sizes are illustrative."
+    },
+    {
+      "id": "FIG-L09-C08",
+      "text": "Drawn chart 'How much has burned, crank degree by crank degree' plots x = 1 - exp(-5 ((theta - theta_s) / 60)^3) after the spark (zero before), theta_s = -N, for a spark N degrees before TDC set by a slider from 0 to 40 in steps of 5. Readouts: the share burned at TDC and the angle of half burned, which comes 31.05 degrees after the spark (0: 0.0 %, 31.1 after TDC; 10: 2.3 %, 21.1 after; 20: 16.9 %, 11.1 after; 30: 46.5 %, 1.1 after; 40: 77.3 %, 8.9 before).",
+      "where": "l09-figures.js burnFraction, BURN, burned, HALF; figures.json FIG-L09 burn-fraction",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.2, p. 390, eq. 9.23 (a = 5, m = 2, fitted to measured engines); p. 374 (burn 30 to 90 crank degrees); p. 17 (spark 10 to 40 degrees before TDC)"
+        }
+      ],
+      "note": "The arithmetic is checked: the test recomputes every curve point and every readout at every slider position, and the readouts equal the figure plan's solved table. The 60-degree burn length is chosen for the drawing (inside Heywood's 30 to 90). The 5-degree step keeps the slider off the bank's 18 degrees (Q51). The formula's source pages are from the figure plan, not re-read in this build."
+    },
+    {
+      "id": "FIG-L09-C09",
+      "text": "Drawn chart 'Spark too early, best, too late' shows illustrative cylinder pressure against crank angle (no scale) for three sparks and the pressure with no burning, from one simple model: the burn of 'How much has burned' (60 degrees), gamma = 1.3, a slider-crank with a rod of 3.5 crank radii at compression ratio 10, and heat lost to the walls in proportion to how far the pressure is above the no-burning pressure (factor 0.02 per crank degree). The sparks are 45, 22 and 0 degrees before TDC (not shown); 22 gives the model's most work. The best curve peaks about 16 degrees after TDC; the early curve rises steeply before TDC and peaks highest and soonest; the late curve peaks lower and later; all three follow the no-burning curve until their spark and lie above it after. The torque panel (work per cycle, no scale) against spark advance from 0 to 50 has a flat top at the best timing and falls on both sides.",
+      "where": "l09-figures.js sparkBest, M7, cycle, model7, F7N; figures.json FIG-L09 spark-best",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, pp. 373-375, Fig. 9-3 (reference shape only; best timing: peak about 16 degrees after TDC; torque maximum quite flat)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lecture 1, p. 3 (peak pressure 14 to 17 degrees after TDC at best timing)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.3, p. 197 (gamma about 1.3)"
+        }
+      ],
+      "note": "The curve shapes are the model's, not measured data; the heat-loss factor 0.02 was set so that the best timing's pressure peaks about 16 degrees after TDC (without it the model's best spark was 31 degrees before TDC, peak 11 after). The model's compression ratio, rod ratio, heat amount and the three spark angles are not shown. The test recomputes the model in Python and checks every drawn point, the peaks and the torque curve. Heywood's Fig. 9-3 labels (50, 30, 10 degrees) are not used."
+    },
+    {
+      "id": "FIG-L09-C10",
+      "text": "Drawn chart 'Squeeze more, get more work: compression ratio and ideal efficiency' plots 1 - 1 / r^0.3 (gamma = 1.3) for r from 4 to 24, with points only at 8, 10 and 16 (0.464, 0.499, 0.565, worked example 7), bands for gasoline engines at about 8 to 12 and diesels at about 12 to 24, and a note at 14: real engines gain little more above about 14.",
+      "where": "l09-figures.js compressionEfficiency, eff, F8; figures.json FIG-L09 compression-efficiency",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.3, p. 197 (ideal-cycle efficiency, gamma); p. 10 (compression ratios 8 to 12 and 12 to 24); pp. 196-197 (little gain above about 14)"
+        }
+      ],
+      "note": "The arithmetic is checked: the test recomputes every curve point and the three values. The page numbers are from the figure plan, which records the p. 196 page image as checked; not re-read in this build."
+    },
+    {
+      "id": "FIG-L09-C11",
+      "text": "Folded manual drawing 'Gasoline and diesel intake strokes, as the manual draws them' shows TM 9-8000 Fig. 2-17 'Comparison of Gasoline and Diesel Engine Intake Strokes' (p. 2-12, PDF page 43, image 1, 2112 x 1476 px), uncropped. Labels added: Spark plug and Injector.",
+      "where": "figures.json FIG-L09 intake-strokes-tm; visuals/photos/fig-l09-intake-strokes-tm.png",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-17, p. 2-12, PDF page 43, image 1 (page image of the PDF's embedded drawing viewed; the page's text layer read for the title, printed page number and any credit line)"
+        }
+      ],
+      "note": "US government work (public domain); no third-party credit line on the drawing or the page (only TM's own TA233436 drawing number). PDF SHA-256 5ac3c4b0...4797794044 equals the catalogue. Exported with tools/export_photos.py."
+    },
+    {
+      "id": "FIG-L09-C12",
+      "text": "Folded manual drawing 'Power control, as the manual draws it' shows TM 9-8000 Fig. 2-18 'Comparison of Gasoline and Diesel Engine Regulation of Power' (p. 2-12, PDF page 43, image 2, 1920 x 1106 px). Labels added: Throttle (the manual's 'throttle valve') and Injector (the manual's 'fuel injector').",
+      "where": "figures.json FIG-L09 power-control-tm; visuals/photos/fig-l09-power-control-tm.png",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-18, p. 2-12, PDF page 43, image 2 (page image of the PDF's embedded drawing viewed; the page's text layer read for the title, printed page number and any credit line)"
+        }
+      ],
+      "note": "US government work; no third-party credit line (TA233437 is TM's own number). Exported with tools/export_photos.py."
+    },
+    {
+      "id": "FIG-L09-C13",
+      "text": "Folded manual drawings 'Normal combustion, detonation and preignition, as the manual draws them' show TM 9-8000 Figs. 4-76 'Normal Combustion', 4-77 'Detonation' and 4-78 'Preignition' (pp. 4-53 to 4-55, PDF pages 163 to 165, image 1 each). Labels added: Spark plug on each; on 4-77 'Lights by itself' at the second flame center the manual draws, on the far side from the plug; on 4-78 'Flame from a hot spot' at the point under the valve head that the flame spreads from.",
+      "where": "figures.json FIG-L09 normal-combustion-tm, detonation-tm, preignition-tm; visuals/photos/fig-l09-*-tm.png",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Figs. 4-76, 4-77, 4-78, pp. 4-53 to 4-55, PDF pages 163, 164, 165, image 1 each (page image of the PDF's embedded drawing viewed; the page's text layer read for the title, printed page number and any credit line); para 4-40"
+        }
+      ],
+      "note": "US government works; no third-party credit line on the drawings or pages. 'Lights by itself' is the lesson's plain wording for TM's detonation; the label sits where TM draws the second set of flame lines."
+    },
+    {
+      "id": "FIG-L09-C14",
+      "text": "Folded manual drawing 'Spark timing, as the manual draws it' shows TM 9-8000 Fig. 2-51 'Ignition Timing' (p. 2-33, PDF page 64, image 1, 1856 x 975 px): piston and crank at 10 degrees before TDC, at TDC and at 10 degrees after TDC. Labels added: Piston and Connecting rod in view A. TM's Fig. 2-52 on the same page is not used.",
+      "where": "figures.json FIG-L09 spark-timing-tm; visuals/photos/fig-l09-spark-timing-tm.png",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Fig. 2-51, p. 2-33, PDF page 64, image 1 (page image of the PDF's embedded drawing viewed; the page's text layer read for the title, printed page number and any credit line)"
+        }
+      ],
+      "note": "US government work; no third-party credit line. Placed in the spark timing section after the numbered points 1 and 2, before the paragraph that introduces 'How much has burned'."
+    },
+    {
+      "id": "FIG-L09-C15",
+      "text": "Every label in the drawn figures is a glossary term or plain words the figure plan allows. Glossary terms: spark plug, injector, intake manifold, carburetor, port fuel injection, throttle, intake valve, exhaust valve, cylinder head, combustion chamber, piston, flame front, TDC, air-fuel ratio, swept volume, compression ratio, intake stroke, exhaust stroke, spark advance, knock, preignition. Plain words: air in, fuel, fuel and air mixed, air only, no throttle, burned gas, unburned mixture, hot spot, now, spark, piston still rising, piston going down, best timing, too early, too late, no burning, pumping work, ideal efficiency.",
+      "where": "l09-figures.js VP table and labels; figures.json FIG-L09",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms and paras 2-13, 4-12, 4-13, 4-40 (as cited in glossary.json)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "secs. 1.7, 9.1 (as cited in glossary.json)"
+        }
+      ],
+      "note": "Checked against glossary.json's L09 entries; 'flame front', 'pumping work' and 'manifold vacuum' are glossary terms verified for L09. The figures avoid 'end gas', 'MBT', 'explosion' and the other words the plan bans (tested)."
+    },
+    {
+      "id": "FIG-L09-C16",
+      "text": "The figures give no spark timing, compression ratio, air-fuel ratio range, pressure or burn time of any real engine, and no procedure: the timing for a given engine and how to set or check it come from that engine's own manual. The only numbers are Heywood's general ranges and rule, TM 9-8000's 'about 15:1', and the lesson's illustrative worked examples.",
+      "where": "figures.json FIG-L09 all figures; l09-figures.js",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 and para 4-12"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 374"
+        }
+      ],
+      "note": "The burn chart's caption says the spark timing for any engine comes from its manual."
+    }
+  ]
+}

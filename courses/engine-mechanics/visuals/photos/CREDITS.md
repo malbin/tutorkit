@@ -206,6 +206,14 @@ the lesson pages are drawn over the images when a page is shown; they are not pa
 - Source: Wikimedia Commons, <https://commons.wikimedia.org/wiki/File:Cylinder_head_of_1KD-FTV.JPG>
 - Changes: Cropped to the 1920 x 670 pixel region at (0, 230), resized to 1400 x 489 pixels, saved again as JPEG.
 
+## fig-l08-hydraulic-lifter-tm.png
+
+- Title: Figure 3-56, Hydraulic Tappets (TM 9-8000, p. 3-33)
+- Author: Headquarters, Department of the Army
+- License: Public domain (US government work)
+- Source: TM 9-8000 with Change 1, PDF page 108, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
+- Changes: Cropped from PDF page 108 and saved as PNG (2112 x 1385 pixels).
+
 ## fig-l08-timing-circle-tm.png
 
 - Title: Figure 2-55, Valve Timing Diagram Showing Valve Overlap (TM 9-8000, p. 2-36)
@@ -214,10 +222,50 @@ the lesson pages are drawn over the images when a page is shown; they are not pa
 - Source: TM 9-8000 with Change 1, PDF page 67, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
 - Changes: Cropped from PDF page 67 and saved as PNG (1472 x 910 pixels).
 
-## fig-l08-hydraulic-lifter-tm.png
+## fig-l09-intake-strokes-tm.png
 
-- Title: Figure 3-56, Hydraulic Tappets (TM 9-8000, p. 3-33)
+- Title: Figure 2-17, Comparison of Gasoline and Diesel Engine Intake Strokes (TM 9-8000, p. 2-12)
 - Author: Headquarters, Department of the Army
 - License: Public domain (US government work)
-- Source: TM 9-8000 with Change 1, PDF page 108, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
-- Changes: Cropped from PDF page 108 and saved as PNG (2112 x 1385 pixels).
+- Source: TM 9-8000 with Change 1, PDF page 43, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
+- Changes: Cropped from PDF page 43 and saved as PNG (2112 x 1476 pixels).
+
+## fig-l09-power-control-tm.png
+
+- Title: Figure 2-18, Comparison of Gasoline and Diesel Engine Regulation of Power (TM 9-8000, p. 2-12)
+- Author: Headquarters, Department of the Army
+- License: Public domain (US government work)
+- Source: TM 9-8000 with Change 1, PDF page 43, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
+- Changes: Cropped from PDF page 43 and saved as PNG (1920 x 1106 pixels).
+
+## fig-l09-normal-combustion-tm.png
+
+- Title: Figure 4-76, Normal Combustion (TM 9-8000, p. 4-53)
+- Author: Headquarters, Department of the Army
+- License: Public domain (US government work)
+- Source: TM 9-8000 with Change 1, PDF page 163, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
+- Changes: Cropped from PDF page 163 and saved as PNG (800 x 781 pixels).
+
+## fig-l09-detonation-tm.png
+
+- Title: Figure 4-77, Detonation (TM 9-8000, p. 4-54)
+- Author: Headquarters, Department of the Army
+- License: Public domain (US government work)
+- Source: TM 9-8000 with Change 1, PDF page 164, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
+- Changes: Cropped from PDF page 164 and saved as PNG (800 x 830 pixels).
+
+## fig-l09-preignition-tm.png
+
+- Title: Figure 4-78, Preignition (TM 9-8000, p. 4-55)
+- Author: Headquarters, Department of the Army
+- License: Public domain (US government work)
+- Source: TM 9-8000 with Change 1, PDF page 165, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
+- Changes: Cropped from PDF page 165 and saved as PNG (800 x 860 pixels).
+
+## fig-l09-spark-timing-tm.png
+
+- Title: Figure 2-51, Ignition Timing (TM 9-8000, p. 2-33)
+- Author: Headquarters, Department of the Army
+- License: Public domain (US government work)
+- Source: TM 9-8000 with Change 1, PDF page 64, <https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/>
+- Changes: Cropped from PDF page 64 and saved as PNG (1856 x 975 pixels).
