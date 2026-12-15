@@ -9,7 +9,7 @@ Success means the learner reasons better about real systems. A bigger curriculum
 CLAUDE.md          rules for the agent (Claude Code loads this automatically)
 METHOD.md          the tutoring protocol: modes, questioning, evidence, levels, review, learner commands
 DESIGN.md          architecture and the reasons behind it
-.claude/skills/    /teach /assess /plan /debrief /audit (thin checklists that point to METHOD.md)
+.claude/skills/    /teach /assess /plan /debrief /audit /validate (thin checklists that point to METHOD.md and the tools)
 vendor/janestreet-socratic-tutor/   upstream skill, unmodified, MIT, with commit provenance
 courses/<domain>/  curriculum.json (modules, concepts + prerequisites, lessons + objectives),
                    lessons/*.md, assessments/*.json   ← all subject-specific content lives here
@@ -17,6 +17,7 @@ courses/<domain>/  curriculum.json (modules, concepts + prerequisites, lessons +
                    sources/files/   ← the PDFs themselves: local only, git-ignored
                    visuals/photos/  ← ready-made images for photo figures, only freely licensed ones, with credits
                    claims/<lesson>.json   claim-by-claim source checks
+                   plans/   lesson blueprints and figure specs for the lesson builder, and the record of a lesson-building run
                    spine/   external curriculum inventory + mapping rationale (spine/U03-*.md)
                    validation/<lesson>.json   validator rounds, findings, approval (content-hashed)
                    calibration/   flawed fixtures + controls for testing the validator
@@ -77,7 +78,7 @@ python3 -m unittest discover -s tools -v
 
 **Your learning record stays on your machine.** `state/` and `notes/` are not tracked in git, so a clone or a fork never carries anyone's answers, profile or journal. On a fresh clone, the first `study.py status`, `next`, `position` or `record` creates them, with an empty attempts log, no saved position, and a blank profile copied from `templates/learner.md` for you and the tutor to fill in. Because git no longer keeps them, back them up: run `python3 tools/study.py backup --dest <folder>` once (for example a synced folder such as Dropbox); the folder is saved in `state/backup.json`, and the tutor runs `study.py backup` after each session. It copies `state/` and `notes/` to `<folder>/state` and `<folder>/notes` and prints what it copied. It never deletes anything in the backup folder, and it refuses, unless you add `--force`, when your local attempts log is empty or shorter than the backup's, so a wiped folder cannot overwrite a good backup. To restore, copy the two folders back.
 
-`--domain` can be omitted when only one course exists. `record` refuses to run without `--confirmed`, which certifies that the learner agreed with the score. For an ad-hoc (diagnostic or Socratic) item, pass `--type`, `--concepts` and `--asked` (plus `--criteria`) instead of `--question`.
+`--domain` can be omitted when only one course exists. `record` refuses to run without `--confirmed`, which means the learner actually gave that answer in the session; the tutor records it without asking the learner to agree to a score (METHOD.md §5). For an ad-hoc (diagnostic or Socratic) item, pass `--type`, `--concepts` and `--asked` (plus `--criteria`) instead of `--question`.
 
 ## Responsibilities
 - **Learner:** keeps their own notes; draws and explains; attempts problems independently; reports uncertainty; records real-world observations.

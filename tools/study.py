@@ -1951,7 +1951,7 @@ def main():
     parser.add_argument("--objectives", help="ad-hoc: objective ids the item evidences, comma-separated")
     parser.add_argument("--note", default="")
     parser.add_argument("--text", default="", help="feedback: the learner's own description of the confusion")
-    parser.add_argument("--confirmed", action="store_true", help="required: learner agreed with this score")
+    parser.add_argument("--confirmed", action="store_true", help="required: the learner actually gave this answer in the session (record without asking them to agree to a score)")
     parser.add_argument("--check", action="store_true", help="spine: re-fetch unit pages and compare fingerprints")
     parser.add_argument("--update", action="store_true", help="spine --check: store new fingerprints")
     parser.add_argument("--json", action="store_true", help="crosswalk: JSON output")
@@ -2029,7 +2029,7 @@ def main():
             if args.score is None:
                 parser.error("record requires --score")
             if not args.confirmed:
-                parser.error("record requires --confirmed: show the learner the proposed score and evidence first")
+                parser.error("record requires --confirmed: log only an answer the learner actually gave in the session")
             entry = record(domain, args.question, args.score, args.hints, args.confidence, args.note,
                            mode=args.mode, response=args.response, misconceptions=args.misconception,
                            asked=args.asked, qtype=args.qtype, concepts=split(args.concepts), lesson=args.lesson,

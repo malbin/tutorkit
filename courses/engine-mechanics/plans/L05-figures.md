@@ -1,6 +1,6 @@
 # L05 figure spec (for the figure builder)
 
-Figure set: **FIG-L05** (lesson L05, `lessons/L05.md`). Not yet in `visuals/figures.json`; the lesson validates without it. Build the set, its claims (`claims/FIG-L05.json`) and its validation as its own artifact, the way FIG-L01, FIG-L02 and FIG-L04 were built.
+Figure set: **FIG-L05** (lesson L05, `lessons/L05.md`). It has since been built from this spec, in `visuals/figures.json` and `visuals/l05-figures.js`, and approved by validation; where this spec and the built figures differ, the figures and their claims are the record. Build the set, its claims (`claims/FIG-L05.json`) and its validation as its own artifact, the way FIG-L01, FIG-L02 and FIG-L04 were built.
 
 The lesson page refers to each figure by the exact title below, in quotes. Keep the titles word for word, or change the lesson text in the same commit.
 
