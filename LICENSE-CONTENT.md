@@ -7,7 +7,7 @@ Everything else written for this repository, the course content and the document
 
 - `courses/` (curricula, lessons, assessments, glossaries, claims ledgers, validation records, figures and the rest),
   except the images listed below;
-- `METHOD.md`, `README.md`, `DESIGN.md`, `BOOTSTRAP-PROMPT.md`, this file and the other documents.
+- `METHOD.md`, `README.md`, `DESIGN.md`, this file and the other documents.
 
 The licence is applied by reference; its terms are not repeated here:
 
