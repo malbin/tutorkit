@@ -1275,8 +1275,1388 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-15T20:25:09+00:00",
+          "content_hash": "acc4d3d3e2c9e55f0e6f7a6a2e58a34ce8fa883edd3d53a5359e1671b3fce8e1",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "53f17c0",
+                "notes": "Delta round 2 on commit 125b973. In scope: the six entries changed since 0ac043d (spark-plug, rich-mixture, lean-mixture, spark-advance, pumping-work, ignition-distributor) and each manifest mapping. Sources checked: TM 9-8000 Definition of Terms ('Ignition Distributor', 'Rich Mixture', 'Lean Mixture') and para 4-12's 9:1 to 17:1 range, both on the text layer; Heywood p. 17 (text layer: 'a rotating switch driven off the camshaft'); Heywood p. 47 (text layer passage on highly loaded turbocharged engines). The p. 47 statement is qualitative, with no number, so it needed no image check; the p. 17 wording was cross-checked against the claim recorded as checked on scan 0023 R. Surroundings checked: the built L09 page's pop-up data (terms array) shows the new definitions and 'Also called: timing advance, advance'; L01.md:62 uses 'spark plug'; 'pumping work' appears only in L09 and its figures. So the new turbocharged sentence never shows next to L07's turbocharged-diesel item. That item's key fact (intake above atmospheric) is taught in L01 anyway. Carried notes from earlier rounds were not re-checked: the entries they concern are untouched. Read-only. Focus technical: Gate A in depth; B-D light."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "53f17c0",
+                "notes": "Delta round 2 on commit 125b973. In scope: the six entries changed since 0ac043d (spark-plug, rich-mixture, lean-mixture, spark-advance, pumping-work, ignition-distributor) and each manifest mapping. Sources checked: TM 9-8000 Definition of Terms ('Ignition Distributor', 'Rich Mixture', 'Lean Mixture') and para 4-12's 9:1 to 17:1 range, both on the text layer; Heywood p. 17 (text layer: 'a rotating switch driven off the camshaft'); Heywood p. 47 (text layer passage on highly loaded turbocharged engines). The p. 47 statement is qualitative, with no number, so it needed no image check; the p. 17 wording was cross-checked against the claim recorded as checked on scan 0023 R. Surroundings checked: the built L09 page's pop-up data (terms array) shows the new definitions and 'Also called: timing advance, advance'; L01.md:62 uses 'spark plug'; 'pumping work' appears only in L09 and its figures. So the new turbocharged sentence never shows next to L07's turbocharged-diesel item. That item's key fact (intake above atmospheric) is taught in L01 anyway. Carried notes from earlier rounds were not re-checked: the entries they concern are untouched. Read-only. Focus teaching: gates B (plain definitions, no undefined terms), C (fit with L01 and L09 use) and D (no bank answer in a pop-up) examined in depth on the changed entries; Gate A only as noticed."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "tm-9-8000: Definition of Terms 'Ignition Distributor', 'Rich Mixture', 'Lean Mixture'; para 4-12 range as cited (text layer)",
+            "heywood-1e: p. 17 distributor sentence; p. 47 pumping-work sign (text layer, qualitative)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The five round-1 findings these changes targeted (F354, F355, F356, F374, F375) are fixed, and each new wording is supported by the TM and Heywood text it cites. The changes break nothing nearby: no new undefined term, and no bank answer shows in a pop-up. F357, F376 and F377 stand as notes. F376 (the purpose says nothing about first_lesson) is still unaddressed. The older carried notes are untouched by this delta and are carried forward. | The five round-1 findings these changes targeted (F354, F355, F356, F374, F375) are fixed, and each new wording is supported by the TM and Heywood text it cites. The changes break nothing nearby: no new undefined term, and no bank answer shows in a pop-up. F357, F376 and F377 stand as notes. F376 (the purpose says nothing about first_lesson) is still unaddressed. The older carried notes are untouched by this delta and are carried forward.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "spark-advance (also_called)",
+              "description": "also_called lists 'retard' (and 'advance') as other names for spark advance. Retard is the opposite movement, not a synonym. The lesson pop-up prints also_called as 'Also called: ...', so on the L09 page a novice reads 'retard' as another name for spark advance. The definition itself handles retarding correctly. The quality check that treats every also_called text of a verified entry as a verified name (leftover F331's description) would also accept 'retard' as a name for spark advance.",
+              "evidence": "TM para 2-25 c-d and Heywood p. 451 (Fig. 9-58) use advance and retard as opposite directions; build_site.py lesson_page passes also_called to the pop-up as 'also'.",
+              "correction": "Remove 'retard' from also_called; keep it in match so that the pop-up still explains it, or give retard its own short entry. 'timing advance' (TM para 2-25 c, 'timing advance mechanisms') and 'advance' are acceptable.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F354",
+              "round_found": 1,
+              "resolution": "spark-advance also_called is now ['timing advance', 'advance']; 'retard' removed. match still has 'retarding the spark' and 'retard the spark', so the pop-up still explains retarding, and the definition calls it 'the opposite'. The built L09 page shows 'Also called: timing advance, advance'. | spark-advance also_called is now ['timing advance', 'advance']; 'retard' removed. match still has 'retarding the spark' and 'retard the spark', so the pop-up still explains retarding, and the definition calls it 'the opposite'. The built L09 page shows 'Also called: timing advance, advance'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "spark-advance also_called is now ['timing advance', 'advance']; 'retard' removed. match still has 'retarding the spark' and 'retard the spark', so the pop-up still explains retarding, and the definition calls it 'the opposite'. The built L09 page shows 'Also called: timing advance, advance'. | spark-advance also_called is now ['timing advance', 'advance']; 'retard' removed. match still has 'retarding the spark' and 'retard the spark', so the pop-up still explains retarding, and the definition calls it 'the opposite'. The built L09 page shows 'Also called: timing advance, advance'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "pumping-work (definition)",
+              "description": "The definition says the pumping work is work 'the crankshaft spends on the gas'. That holds for naturally aspirated and throttled engines. Heywood p. 47 says the transfer is the other way, from gas to piston, when the exhaust pressure is below the intake pressure, which is normal in highly loaded turbocharged engines. The course's engine is a diesel whose model and induction are unknown.",
+              "evidence": "Heywood p. 47 (scan 0038 R): transfer is from the gases to the piston when the exhaust stroke pressure is below the intake pressure, normally the case with highly loaded turbocharged engines; p. 169: pmep defined for pi < pe and pi > pe.",
+              "correction": "Optional: add 'in an engine without a turbocharger' or a clause that with a turbocharger at high load the gas can do this work on the piston instead.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F355",
+              "round_found": 1,
+              "resolution": "pumping-work now adds that on a heavily loaded turbocharged engine the gas does work on the piston. Heywood p. 47 (text layer, around 'normally the case with highly loaded turbocharged engines') supports it: the transfer is from gas to piston when the exhaust-stroke pressure is below the intake pressure. The p. 47 citation was already in the entry. | pumping-work now adds that on a heavily loaded turbocharged engine the gas does work on the piston. Heywood p. 47 (text layer, around 'normally the case with highly loaded turbocharged engines') supports it: the transfer is from gas to piston when the exhaust-stroke pressure is below the intake pressure. The p. 47 citation was already in the entry.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "pumping-work now adds that on a heavily loaded turbocharged engine the gas does work on the piston. Heywood p. 47 (text layer, around 'normally the case with highly loaded turbocharged engines') supports it: the transfer is from gas to piston when the exhaust-stroke pressure is below the intake pressure. The p. 47 citation was already in the entry. | pumping-work now adds that on a heavily loaded turbocharged engine the gas does work on the piston. Heywood p. 47 (text layer, around 'normally the case with highly loaded turbocharged engines') supports it: the transfer is from gas to piston when the exhaust-stroke pressure is below the intake pressure. The p. 47 citation was already in the entry."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "rich-mixture; lean-mixture (definition)",
+              "description": "'More fuel for its air than usual' does not say what usual is. TM's definitions say a high proportion of fuel (or air). Engineering texts measure rich and lean from the chemically correct mixture (Heywood), which the L09 bank criteria use in Q53(b). The 15:1 'usual' of the air-fuel-ratio entry is itself slightly lean of chemically correct for most gasolines (Heywood p. 280 footnote: 14.4 to 14.7), so a mixture between 14.7 and 15 would be 'lean' by that measure and 'rich' by 'usual'.",
+              "evidence": "TM Definition of Terms 'Rich Mixture' (PDF p. 755), 'Lean Mixture' (PDF p. 750); Heywood p. 280 footnote, p. 857.",
+              "correction": "Optional: 'than the chemically correct mixture, which just burns all the fuel with all the air' or 'toward the rich end of the range (about 9:1)'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F356",
+              "round_found": 1,
+              "resolution": "rich/lean now read 'a high proportion of fuel (air): a low (high) air-fuel ratio, toward the low (high) end of the working range (about 9:1 / 17:1 in TM's average gasoline engine)'. TM Definition of Terms 'Rich Mixture' says 'a high proportion of fuel', and para 4-12's 9:1 to 17:1 range is the one L09 and the air-fuel-ratio entry use. 'Than usual' is gone. | rich/lean now read 'a high proportion of fuel (air): a low (high) air-fuel ratio, toward the low (high) end of the working range (about 9:1 / 17:1 in TM's average gasoline engine)'. TM Definition of Terms 'Rich Mixture' says 'a high proportion of fuel', and para 4-12's 9:1 to 17:1 range is the one L09 and the air-fuel-ratio entry use. 'Than usual' is gone.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "rich/lean now read 'a high proportion of fuel (air): a low (high) air-fuel ratio, toward the low (high) end of the working range (about 9:1 / 17:1 in TM's average gasoline engine)'. TM Definition of Terms 'Rich Mixture' says 'a high proportion of fuel', and para 4-12's 9:1 to 17:1 range is the one L09 and the air-fuel-ratio entry use. 'Than usual' is gone. | rich/lean now read 'a high proportion of fuel (air): a low (high) air-fuel ratio, toward the low (high) end of the working range (about 9:1 / 17:1 in TM's average gasoline engine)'. TM Definition of Terms 'Rich Mixture' says 'a high proportion of fuel', and para 4-12's 9:1 to 17:1 range is the one L09 and the air-fuel-ratio entry use. 'Than usual' is gone."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "knock (match)",
+              "description": "Bare 'knock' also marks the diesel-knock text in L09 ('Diesel knock is a different event', Counterexamples). There the pop-up shows a definition that begins 'In a gasoline engine' and describes the end-gas event. The definition limits itself, so this probably helps the contrast rather than misleading, and the note's remark on diesel knock is not shown in the pop-up. Recorded only so that a later lesson on diesel combustion checks it.",
+              "evidence": "L09.md:179; build_site.py shows term, definition, also_called and verified only.",
+              "correction": "None now; revisit when the diesel-combustion lesson is written.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F357",
+              "round_found": 1,
+              "resolution": "No change asked for now. The knock match is unchanged; revisit when the diesel-combustion lesson is written. | No change asked for now. The knock match is unchanged; revisit when the diesel-combustion lesson is written.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "No change asked for now. The knock match is unchanged; revisit when the diesel-combustion lesson is written. | No change asked for now. The knock match is unchanged; revisit when the diesel-combustion lesson is written."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (also_called)",
+              "description": "Carried, not re-checked (former GLOSSARY-F337): The alias says 'none of the course's sources uses' the name, but three catalogued sources (engine-manual, navedtra-14264c, openstax-university-physics) are not acquired and were never searched. Only the acquired texts were grepped.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F358",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (status, also_called, match)",
+              "description": "Carried, not re-checked (former GLOSSARY-F338): The entry stays 'verified' while one of its also_called names has no citation; the inline marking discloses this. It is a real synonym in shop use as far as the validator knows, but that is not evidence. The only course record of the usage is spine/M04 line 22, which lists it as a common shop term absent from the catalogued sources; the note does not cite it.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F359",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-keepers",
+              "description": "Carried, not re-checked (former GLOSSARY-F339): shop synonyms 'valve locks', 'collets' and 'cotters' are not listed; no catalogued source uses them. With 'harmonic balancer' now listed as an unsourced shop name, the glossary treats like cases differently.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F360",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "horizontally-opposed-engine",
+              "description": "Carried, not re-checked (former GLOSSARY-F340): 'boxer engine' and 'flat engine' are listed under avoid only because the sources do not use them, the same reason 'harmonic balancer' had before this change; the two are now handled inconsistently.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F361",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "angular-speed",
+              "description": "Carried, not re-checked (former GLOSSARY-F341): Heywood p. 46 does not write omega or 'radians per second'; 'verified' slightly overstates the cited page.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F362",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-stem; valve-guide",
+              "description": "Carried, not re-checked (former GLOSSARY-F342): 'in the cylinder head' and 'the bore in the cylinder head'; on an L-head engine the guide is in the block.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F363",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length",
+              "description": "Carried, not re-checked (former GLOSSARY-F343): the entry is 'verified' while claim L03-C24 is 'reasoning'.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F364",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length",
+              "description": "Carried, not re-checked (former GLOSSARY-F344): Heywood's 'connecting rod length' is not in also_called.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F365",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F345): 'Larger, slower engines almost always pivot their rocker arms on a shared shaft' widens TM's statement about cast-iron rockers (para 3-14 c).",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F366",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lever-arm",
+              "description": "Carried, not re-checked (former GLOSSARY-F346): the general perpendicular-distance wording is standard physics that no catalogued engine source states; 'verified' overstates the citations.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F367",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F347): neither cited source uses the name 'rod bolt'.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F368",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "wear-in",
+              "description": "Carried, not re-checked (former GLOSSARY-F348): 'for which the manual gives the procedure' is a claim about the engine manual, which has not been acquired.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F369",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "gas-force; inertia-force; reciprocating-mass",
+              "description": "Carried, not re-checked (former GLOSSARY-F349): 'above crankcase pressure' comes from Heywood p. 746, which is not cited; eq. 13.15 is on p. 732; reciprocating-mass loosely paraphrases TM para 3-7b.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F370",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "timing-mark; valve-train; rocker-arm; displacement",
+              "description": "Carried, not re-checked (former GLOSSARY-F350): injection-timing use uncited; valve-train implies every cam-in-block engine has pushrods; rocker-arm cites a figure without rockers; displacement's para 2-21 citation lacks p. 2-27.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F371",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "main-bearing-cap",
+              "description": "Carried, not re-checked (former GLOSSARY-F351): the cited text does not say 'removable'.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F372",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "opening-point",
+              "description": "Carried, not re-checked (former GLOSSARY-F352): the note says the abbreviations IVO/EVO 'are the names Heywood and manuals use'. Heywood uses them, but no catalogued manual does, and the engine manual has not been acquired.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F373",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "ignition-distributor",
+              "description": "The definition relies on 'the ignition coil's current' and 'high-voltage pulses'; 'ignition coil' is not a glossary entry and is not plain English for a novice. The pop-up appears on L09's page (its only use, 'carburetors, distributors' in About the sources), so the cost is small.",
+              "evidence": "No glossary entry with key or term 'ignition coil'; L09.md:17 is the only lesson use of 'distributor'.",
+              "correction": "Say it without the coil, e.g. 'the ignition part, driven off the camshaft, that times the spark and sends the high voltage to each spark plug in turn', or add an entry for the ignition coil when a lesson teaches it.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F374",
+              "round_found": 1,
+              "resolution": "ignition-distributor reworded without 'ignition coil': a rotating switch that switches the ignition current on and off to make each spark and sends each spark's high voltage to the right plug. TM Definition of Terms 'Ignition Distributor' (closes and opens the circuit to the coil; distributes the high-voltage surges to the proper plugs) and Heywood p. 17 ('a rotating switch driven off the camshaft') support it. Every word is plain or has an entry (spark plug, camshaft). | ignition-distributor reworded without 'ignition coil': a rotating switch that switches the ignition current on and off to make each spark and sends each spark's high voltage to the right plug. TM Definition of Terms 'Ignition Distributor' (closes and opens the circuit to the coil; distributes the high-voltage surges to the proper plugs) and Heywood p. 17 ('a rotating switch driven off the camshaft') support it. Every word is plain or has an entry (spark plug, camshaft).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "ignition-distributor reworded without 'ignition coil': a rotating switch that switches the ignition current on and off to make each spark and sends each spark's high voltage to the right plug. TM Definition of Terms 'Ignition Distributor' (closes and opens the circuit to the coil; distributes the high-voltage surges to the proper plugs) and Heywood p. 17 ('a rotating switch driven off the camshaft') support it. Every word is plain or has an entry (spark plug, camshaft). | ignition-distributor reworded without 'ignition coil': a rotating switch that switches the ignition current on and off to make each spark and sends each spark's high voltage to the right plug. TM Definition of Terms 'Ignition Distributor' (closes and opens the circuit to the coil; distributes the high-voltage surges to the proper plugs) and Heywood p. 17 ('a rotating switch driven off the camshaft') support it. Every word is plain or has an entry (spark plug, camshaft)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "spark-plug (note)",
+              "description": "The note says 'L01 names it only in a tutor-facing misconception', but the change manifest moved first_lesson to L01 because L01's learner-facing 'On a gasoline engine.' note uses 'spark plug' (L01.md:62), and the built L01 page now shows the Spark plug pop-up. The note contradicts the field it explains.",
+              "evidence": "L01.md:62 '...the crank position at which the spark plug fires...'; built L01.html contains the 'Spark plug' term.",
+              "correction": "Update the note: first used in L01's 'On a gasoline engine.' note; defined in L09.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F375",
+              "round_found": 1,
+              "resolution": "spark-plug note now says the term is first used in L01's learner text, the 'On a gasoline engine.' note. Checked at L01.md:62 ('the spark plug fires'), which agrees with first_lesson L01. | spark-plug note now says the term is first used in L01's learner text, the 'On a gasoline engine.' note. Checked at L01.md:62 ('the spark plug fires'), which agrees with first_lesson L01.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "spark-plug note now says the term is first used in L01's learner text, the 'On a gasoline engine.' note. Checked at L01.md:62 ('the spark plug fires'), which agrees with first_lesson L01. | spark-plug note now says the term is first used in L01's learner text, the 'On a gasoline engine.' note. Checked at L01.md:62 ('the spark plug fires'), which agrees with first_lesson L01."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "purpose (glossary header); first_lesson field",
+              "description": "Re-checked because this diff adds 17 first_lesson values and moves two (still present, former GLOSSARY-F353): the rule the values follow (first lesson in study order whose learner text uses the term; tutor notes and bank references not counted) is written only in change manifests; the glossary's purpose says nothing about the field. The new values do follow that rule (spark-plug, ignition-timing, carburetor and knock at L01, where L01's learner text uses them; the rest at L09).",
+              "evidence": "glossary.json purpose has no mention of first_lesson; L01.md:32, 60, 62 use carburetor, knock, ignition timing and spark plug in learner text.",
+              "correction": "Add one sentence on first_lesson to the purpose.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F376",
+              "round_found": 1,
+              "resolution": "Still present: the glossary purpose (read in glossary.json) still says nothing about the first_lesson field. Carried. | Still present: the glossary purpose (read in glossary.json) still says nothing about the first_lesson field. Carried.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Still present: the glossary purpose (read in glossary.json) still says nothing about the first_lesson field. Carried. | Still present: the glossary purpose (read in glossary.json) still says nothing about the first_lesson field. Carried."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "knock (first_lesson L01)",
+              "description": "Effect beyond the diff: the Knock pop-up now appears on L01's page (L01.md:60 '(knock)'), next to material for L01's transfer item Q18 (a diesel run on premixed fuel hammers). The definition's 'lighting by itself, all at once' adds little to L01's own sentence that the mixture must not 'ignite on its own (knock)', and it describes the gasoline case only, so it does not hand over Q18's reasoning about uncontrolled timing. No change needed; recorded so the L01 reviewer knows the pop-up is there. A full review is not needed.",
+              "evidence": "Built L01.html includes the 'Knock (detonation)' term; Q18 essential: self-ignition at a time the engine does not control.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F377",
+              "round_found": 1,
+              "resolution": "No change required. The knock entry and L01.md:60 are unchanged, and the observation still holds. | No change required. The knock entry and L01.md:60 are unchanged, and the observation still holds.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "No change required. The knock entry and L01.md:60 are unchanged, and the observation still holds. | No change required. The knock entry and L01.md:60 are unchanged, and the observation still holds."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "vibration-damper (also_called)",
+              "description": "Carried, not re-checked (former GLOSSARY-F330): The alias 'harmonic balancer, a shop name that none of the course's sources uses' contains a comma, and the page joins also_called names with commas, so the pop-up reads 'Also called: damper, harmonic balancer, a shop name that none of the course's sources uses.' A novice can take that as three names. Other entries put such remarks in parentheses ('IVO (intake valve opening)').",
+              "evidence": "Carried from the previous cycle without re-reading evidence.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F378",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "vibration-damper (avoid removed, match extended)",
+              "description": "Carried, not re-checked (former GLOSSARY-F331): Effect beyond the shown diff: the avoid item was the only automatic guard (study.py validate_language warns on avoid hits in lessons, banks and figure files) against 'harmonic balancer' appearing elsewhere; plans/L06-figures.md line 9 and plans/L07-figures.md line 10 still say never to write it on a figure. Also, quality.validate_practice counts every match and also_called text of a 'verified' entry as a verified name, so a names practice would now accept 'harmonic balancer'. A grep of lessons, banks and visuals finds the name only at L06.md:180, so nothing is affected today and a full review is not needed.",
+              "evidence": "Carried from the previous cycle without re-reading evidence.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F379",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "bank",
+              "description": "Carried, not re-checked (former GLOSSARY-F332): Still present (former GLOSSARY-F288): bare 'bank'/'banks' would also mark 'assessment bank'; L08's 'Bank assessments/L08.json' line is in Check for understanding, which the builder removes, so nothing is mis-marked today.",
+              "evidence": "Carried from the previous cycle without re-reading evidence.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F380",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F333): Still present (former GLOSSARY-F295): 'stud and ball' is neither an entry nor plain English for a novice.",
+              "evidence": "Carried from the previous cycle without re-reading evidence.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F381",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F334): Still present (former GLOSSARY-F298): bare 'cap bolt(s)' would also mark main-bearing-cap bolts; no current text triggers it.",
+              "evidence": "Carried from the previous cycle without re-reading evidence.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F382",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "cam",
+              "description": "Carried, not re-checked (former GLOSSARY-F335): Still present (former GLOSSARY-F302): L01's shop use of 'cam' for the camshaft is not recorded.",
+              "evidence": "Carried from the previous cycle without re-reading evidence.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F383",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "valve-stem-seal",
+              "description": "Carried, not re-checked (former GLOSSARY-F336): Still present (former GLOSSARY-F304): the note's example of the verb risk misstates the case it guards against (harmless).",
+              "evidence": "Carried from the previous cycle without re-reading evidence.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F384",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged. | Carried, not re-checked: the entry is outside this round's diff. Carried forward unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "knock (match)",
+              "description": "Carried, not re-checked (former GLOSSARY-F357): Bare 'knock' also marks the diesel-knock text in L09 ('Diesel knock is a different event', Counterexamples). There the pop-up shows a definition that begins 'In a gasoline engine' and describes the end-gas event. The definition limits itself, so this probably helps the contrast rather than misleading, and the note's remark on diesel knock is not shown in the pop-up. Recorded only so that a later lesson on diesel combustion checks it.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "None now; revisit when the diesel-combustion lesson is written.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F385",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (also_called)",
+              "description": "Carried, not re-checked (former GLOSSARY-F358): The alias says 'none of the course's sources uses' the name, but three catalogued sources (engine-manual, navedtra-14264c, openstax-university-physics) are not acquired and were never searched. Only the acquired texts were grepped.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F386",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (status, also_called, match)",
+              "description": "Carried, not re-checked (former GLOSSARY-F359): The entry stays 'verified' while one of its also_called names has no citation; the inline marking discloses this. It is a real synonym in shop use as far as the validator knows, but that is not evidence. The only course record of the usage is spine/M04 line 22, which lists it as a common shop term absent from the catalogued sources; the note does not cite it.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F387",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-keepers",
+              "description": "Carried, not re-checked (former GLOSSARY-F360): shop synonyms 'valve locks', 'collets' and 'cotters' are not listed; no catalogued source uses them. With 'harmonic balancer' now listed as an unsourced shop name, the glossary treats like cases differently.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F388",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "horizontally-opposed-engine",
+              "description": "Carried, not re-checked (former GLOSSARY-F361): 'boxer engine' and 'flat engine' are listed under avoid only because the sources do not use them, the same reason 'harmonic balancer' had before this change; the two are now handled inconsistently.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F389",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "angular-speed",
+              "description": "Carried, not re-checked (former GLOSSARY-F362): Heywood p. 46 does not write omega or 'radians per second'; 'verified' slightly overstates the cited page.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F390",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-stem; valve-guide",
+              "description": "Carried, not re-checked (former GLOSSARY-F363): 'in the cylinder head' and 'the bore in the cylinder head'; on an L-head engine the guide is in the block.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F391",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length",
+              "description": "Carried, not re-checked (former GLOSSARY-F364): the entry is 'verified' while claim L03-C24 is 'reasoning'.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F392",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length",
+              "description": "Carried, not re-checked (former GLOSSARY-F365): Heywood's 'connecting rod length' is not in also_called.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F393",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F366): 'Larger, slower engines almost always pivot their rocker arms on a shared shaft' widens TM's statement about cast-iron rockers (para 3-14 c).",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F394",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lever-arm",
+              "description": "Carried, not re-checked (former GLOSSARY-F367): the general perpendicular-distance wording is standard physics that no catalogued engine source states; 'verified' overstates the citations.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F395",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F368): neither cited source uses the name 'rod bolt'.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F396",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "wear-in",
+              "description": "Carried, not re-checked (former GLOSSARY-F369): 'for which the manual gives the procedure' is a claim about the engine manual, which has not been acquired.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F397",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "gas-force; inertia-force; reciprocating-mass",
+              "description": "Carried, not re-checked (former GLOSSARY-F370): 'above crankcase pressure' comes from Heywood p. 746, which is not cited; eq. 13.15 is on p. 732; reciprocating-mass loosely paraphrases TM para 3-7b.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F398",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "timing-mark; valve-train; rocker-arm; displacement",
+              "description": "Carried, not re-checked (former GLOSSARY-F371): injection-timing use uncited; valve-train implies every cam-in-block engine has pushrods; rocker-arm cites a figure without rockers; displacement's para 2-21 citation lacks p. 2-27.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F399",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "main-bearing-cap",
+              "description": "Carried, not re-checked (former GLOSSARY-F372): the cited text does not say 'removable'.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F400",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "opening-point",
+              "description": "Carried, not re-checked (former GLOSSARY-F373): the note says the abbreviations IVO/EVO 'are the names Heywood and manuals use'. Heywood uses them, but no catalogued manual does, and the engine manual has not been acquired.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F401",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "purpose (glossary header); first_lesson field",
+              "description": "Still present, checked this round (former GLOSSARY-F376): Re-checked because this diff adds 17 first_lesson values and moves two (still present, former GLOSSARY-F353): the rule the values follow (first lesson in study order whose learner text uses the term; tutor notes and bank references not counted) is written only in change manifests; the glossary's purpose says nothing about the field. The new values do follow that rule (spark-plug, ignition-timing, carburetor and knock at L01, where L01's learner text uses them; the rest at L09).",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "Add one sentence on first_lesson to the purpose.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F402",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "knock (first_lesson L01)",
+              "description": "Carried, not re-checked (former GLOSSARY-F377): Effect beyond the diff: the Knock pop-up now appears on L01's page (L01.md:60 '(knock)'), next to material for L01's transfer item Q18 (a diesel run on premixed fuel hammers). The definition's 'lighting by itself, all at once' adds little to L01's own sentence that the mixture must not 'ignite on its own (knock)', and it describes the gasoline case only, so it does not hand over Q18's reasoning about uncontrolled timing. No change needed; recorded so the L01 reviewer knows the pop-up is there. A full review is not needed.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F403",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "vibration-damper (also_called)",
+              "description": "Carried, not re-checked (former GLOSSARY-F378): The alias 'harmonic balancer, a shop name that none of the course's sources uses' contains a comma, and the page joins also_called names with commas, so the pop-up reads 'Also called: damper, harmonic balancer, a shop name that none of the course's sources uses.' A novice can take that as three names. Other entries put such remarks in parentheses ('IVO (intake valve opening)').",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F404",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "vibration-damper (avoid removed, match extended)",
+              "description": "Carried, not re-checked (former GLOSSARY-F379): Effect beyond the shown diff: the avoid item was the only automatic guard (study.py validate_language warns on avoid hits in lessons, banks and figure files) against 'harmonic balancer' appearing elsewhere; plans/L06-figures.md line 9 and plans/L07-figures.md line 10 still say never to write it on a figure. Also, quality.validate_practice counts every match and also_called text of a 'verified' entry as a verified name, so a names practice would now accept 'harmonic balancer'. A grep of lessons, banks and visuals finds the name only at L06.md:180, so nothing is affected today and a full review is not needed.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F405",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "bank",
+              "description": "Carried, not re-checked (former GLOSSARY-F380): Still present (former GLOSSARY-F288): bare 'bank'/'banks' would also mark 'assessment bank'; L08's 'Bank assessments/L08.json' line is in Check for understanding, which the builder removes, so nothing is mis-marked today.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F406",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F381): Still present (former GLOSSARY-F295): 'stud and ball' is neither an entry nor plain English for a novice.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F407",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F382): Still present (former GLOSSARY-F298): bare 'cap bolt(s)' would also mark main-bearing-cap bolts; no current text triggers it.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F408",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "cam",
+              "description": "Carried, not re-checked (former GLOSSARY-F383): Still present (former GLOSSARY-F302): L01's shop use of 'cam' for the camshaft is not recorded.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F409",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "valve-stem-seal",
+              "description": "Carried, not re-checked (former GLOSSARY-F384): Still present (former GLOSSARY-F304): the note's example of the verb risk misstates the case it guards against (harmless).",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F410",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "knock (match)",
+              "description": "Carried, not re-checked (former GLOSSARY-F357): Bare 'knock' also marks the diesel-knock text in L09 ('Diesel knock is a different event', Counterexamples). There the pop-up shows a definition that begins 'In a gasoline engine' and describes the end-gas event. The definition limits itself, so this probably helps the contrast rather than misleading, and the note's remark on diesel knock is not shown in the pop-up. Recorded only so that a later lesson on diesel combustion checks it.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "None now; revisit when the diesel-combustion lesson is written.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F411",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (also_called)",
+              "description": "Carried, not re-checked (former GLOSSARY-F358): The alias says 'none of the course's sources uses' the name, but three catalogued sources (engine-manual, navedtra-14264c, openstax-university-physics) are not acquired and were never searched. Only the acquired texts were grepped.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F412",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (status, also_called, match)",
+              "description": "Carried, not re-checked (former GLOSSARY-F359): The entry stays 'verified' while one of its also_called names has no citation; the inline marking discloses this. It is a real synonym in shop use as far as the validator knows, but that is not evidence. The only course record of the usage is spine/M04 line 22, which lists it as a common shop term absent from the catalogued sources; the note does not cite it.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F413",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-keepers",
+              "description": "Carried, not re-checked (former GLOSSARY-F360): shop synonyms 'valve locks', 'collets' and 'cotters' are not listed; no catalogued source uses them. With 'harmonic balancer' now listed as an unsourced shop name, the glossary treats like cases differently.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F414",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "horizontally-opposed-engine",
+              "description": "Carried, not re-checked (former GLOSSARY-F361): 'boxer engine' and 'flat engine' are listed under avoid only because the sources do not use them, the same reason 'harmonic balancer' had before this change; the two are now handled inconsistently.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F415",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "angular-speed",
+              "description": "Carried, not re-checked (former GLOSSARY-F362): Heywood p. 46 does not write omega or 'radians per second'; 'verified' slightly overstates the cited page.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F416",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-stem; valve-guide",
+              "description": "Carried, not re-checked (former GLOSSARY-F363): 'in the cylinder head' and 'the bore in the cylinder head'; on an L-head engine the guide is in the block.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F417",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length",
+              "description": "Carried, not re-checked (former GLOSSARY-F364): the entry is 'verified' while claim L03-C24 is 'reasoning'.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F418",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length",
+              "description": "Carried, not re-checked (former GLOSSARY-F365): Heywood's 'connecting rod length' is not in also_called.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F419",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F366): 'Larger, slower engines almost always pivot their rocker arms on a shared shaft' widens TM's statement about cast-iron rockers (para 3-14 c).",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F420",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lever-arm",
+              "description": "Carried, not re-checked (former GLOSSARY-F367): the general perpendicular-distance wording is standard physics that no catalogued engine source states; 'verified' overstates the citations.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F421",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F368): neither cited source uses the name 'rod bolt'.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F422",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "wear-in",
+              "description": "Carried, not re-checked (former GLOSSARY-F369): 'for which the manual gives the procedure' is a claim about the engine manual, which has not been acquired.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F423",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "gas-force; inertia-force; reciprocating-mass",
+              "description": "Carried, not re-checked (former GLOSSARY-F370): 'above crankcase pressure' comes from Heywood p. 746, which is not cited; eq. 13.15 is on p. 732; reciprocating-mass loosely paraphrases TM para 3-7b.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F424",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "timing-mark; valve-train; rocker-arm; displacement",
+              "description": "Carried, not re-checked (former GLOSSARY-F371): injection-timing use uncited; valve-train implies every cam-in-block engine has pushrods; rocker-arm cites a figure without rockers; displacement's para 2-21 citation lacks p. 2-27.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F425",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "main-bearing-cap",
+              "description": "Carried, not re-checked (former GLOSSARY-F372): the cited text does not say 'removable'.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F426",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "opening-point",
+              "description": "Carried, not re-checked (former GLOSSARY-F373): the note says the abbreviations IVO/EVO 'are the names Heywood and manuals use'. Heywood uses them, but no catalogued manual does, and the engine manual has not been acquired.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recorded.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F427",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "purpose (glossary header); first_lesson field",
+              "description": "Still present, checked this round (former GLOSSARY-F376): Re-checked because this diff adds 17 first_lesson values and moves two (still present, former GLOSSARY-F353): the rule the values follow (first lesson in study order whose learner text uses the term; tutor notes and bank references not counted) is written only in change manifests; the glossary's purpose says nothing about the field. The new values do follow that rule (spark-plug, ignition-timing, carburetor and knock at L01, where L01's learner text uses them; the rest at L09).",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "Add one sentence on first_lesson to the purpose.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F428",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "knock (first_lesson L01)",
+              "description": "Carried, not re-checked (former GLOSSARY-F377): Effect beyond the diff: the Knock pop-up now appears on L01's page (L01.md:60 '(knock)'), next to material for L01's transfer item Q18 (a diesel run on premixed fuel hammers). The definition's 'lighting by itself, all at once' adds little to L01's own sentence that the mixture must not 'ignite on its own (knock)', and it describes the gasoline case only, so it does not hand over Q18's reasoning about uncontrolled timing. No change needed; recorded so the L01 reviewer knows the pop-up is there. A full review is not needed.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F429",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "vibration-damper (also_called)",
+              "description": "Carried, not re-checked (former GLOSSARY-F378): The alias 'harmonic balancer, a shop name that none of the course's sources uses' contains a comma, and the page joins also_called names with commas, so the pop-up reads 'Also called: damper, harmonic balancer, a shop name that none of the course's sources uses.' A novice can take that as three names. Other entries put such remarks in parentheses ('IVO (intake valve opening)').",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F430",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "vibration-damper (avoid removed, match extended)",
+              "description": "Carried, not re-checked (former GLOSSARY-F379): Effect beyond the shown diff: the avoid item was the only automatic guard (study.py validate_language warns on avoid hits in lessons, banks and figure files) against 'harmonic balancer' appearing elsewhere; plans/L06-figures.md line 9 and plans/L07-figures.md line 10 still say never to write it on a figure. Also, quality.validate_practice counts every match and also_called text of a 'verified' entry as a verified name, so a names practice would now accept 'harmonic balancer'. A grep of lessons, banks and visuals finds the name only at L06.md:180, so nothing is affected today and a full review is not needed.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F431",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "bank",
+              "description": "Carried, not re-checked (former GLOSSARY-F380): Still present (former GLOSSARY-F288): bare 'bank'/'banks' would also mark 'assessment bank'; L08's 'Bank assessments/L08.json' line is in Check for understanding, which the builder removes, so nothing is mis-marked today.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F432",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F381): Still present (former GLOSSARY-F295): 'stud and ball' is neither an entry nor plain English for a novice.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F433",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F382): Still present (former GLOSSARY-F298): bare 'cap bolt(s)' would also mark main-bearing-cap bolts; no current text triggers it.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F434",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "cam",
+              "description": "Carried, not re-checked (former GLOSSARY-F383): Still present (former GLOSSARY-F302): L01's shop use of 'cam' for the camshaft is not recorded.",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F435",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "valve-stem-seal",
+              "description": "Carried, not re-checked (former GLOSSARY-F384): Still present (former GLOSSARY-F304): the note's example of the verb risk misstates the case it guards against (harmless).",
+              "evidence": "As recorded in the previous round; the material is outside this round's diff.",
+              "correction": "As previously recommended.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F436",
+              "round_found": 2
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-15T20:25:11+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "acc4d3d3e2c9e55f0e6f7a6a2e58a34ce8fa883edd3d53a5359e1671b3fce8e1",
+        "notes": "",
+        "open_findings": [
+          "GLOSSARY-F357",
+          "GLOSSARY-F358",
+          "GLOSSARY-F359",
+          "GLOSSARY-F360",
+          "GLOSSARY-F361",
+          "GLOSSARY-F362",
+          "GLOSSARY-F363",
+          "GLOSSARY-F364",
+          "GLOSSARY-F365",
+          "GLOSSARY-F366",
+          "GLOSSARY-F367",
+          "GLOSSARY-F368",
+          "GLOSSARY-F369",
+          "GLOSSARY-F370",
+          "GLOSSARY-F371",
+          "GLOSSARY-F372",
+          "GLOSSARY-F373",
+          "GLOSSARY-F376",
+          "GLOSSARY-F377",
+          "GLOSSARY-F378",
+          "GLOSSARY-F379",
+          "GLOSSARY-F380",
+          "GLOSSARY-F381",
+          "GLOSSARY-F382",
+          "GLOSSARY-F383",
+          "GLOSSARY-F384",
+          "GLOSSARY-F385",
+          "GLOSSARY-F386",
+          "GLOSSARY-F387",
+          "GLOSSARY-F388",
+          "GLOSSARY-F389",
+          "GLOSSARY-F390",
+          "GLOSSARY-F391",
+          "GLOSSARY-F392",
+          "GLOSSARY-F393",
+          "GLOSSARY-F394",
+          "GLOSSARY-F395",
+          "GLOSSARY-F396",
+          "GLOSSARY-F397",
+          "GLOSSARY-F398",
+          "GLOSSARY-F399",
+          "GLOSSARY-F400",
+          "GLOSSARY-F401",
+          "GLOSSARY-F402",
+          "GLOSSARY-F403",
+          "GLOSSARY-F404",
+          "GLOSSARY-F405",
+          "GLOSSARY-F406",
+          "GLOSSARY-F407",
+          "GLOSSARY-F408",
+          "GLOSSARY-F409",
+          "GLOSSARY-F410",
+          "GLOSSARY-F411",
+          "GLOSSARY-F412",
+          "GLOSSARY-F413",
+          "GLOSSARY-F414",
+          "GLOSSARY-F415",
+          "GLOSSARY-F416",
+          "GLOSSARY-F417",
+          "GLOSSARY-F418",
+          "GLOSSARY-F419",
+          "GLOSSARY-F420",
+          "GLOSSARY-F421",
+          "GLOSSARY-F422",
+          "GLOSSARY-F423",
+          "GLOSSARY-F424",
+          "GLOSSARY-F425",
+          "GLOSSARY-F426",
+          "GLOSSARY-F427",
+          "GLOSSARY-F428",
+          "GLOSSARY-F429",
+          "GLOSSARY-F430",
+          "GLOSSARY-F431",
+          "GLOSSARY-F432",
+          "GLOSSARY-F433",
+          "GLOSSARY-F434",
+          "GLOSSARY-F435",
+          "GLOSSARY-F436"
+        ]
+      }
     }
   ]
 }

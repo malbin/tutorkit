@@ -185,6 +185,286 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-15T20:25:09+00:00",
+          "content_hash": "7b659c0e30215f53a8a32ce2a42a16a2cea254a538d8dc0d21ed7e2354977779",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "notes": "Round 2 confirmation of FIG-L09 at commit 125b973. Gate A examined in depth for every change since 0ac043d; gates B to D given a light pass (the teaching report covers them). Each changed figure was judged from the rendered drawing in every state at desktop width and in a 390 px iframe, in headless Edge with its own profile: F1 density after the throttle, F3 piston words, F4 note, F5 knock panel (at 3x), F7 torque axis break (at 3x), the TM intake-stroke caption. Recomputed: F5 knock moment burned share (0.82 at 42 degrees after the spark), F2 halfway panel (0.50), F4 readouts (32.5 J, 5 J), F7 break position against the curve's lowest point. Code read for the F7 heat-loss term against C09's new wording. Sources read: TM 9-8000 para 4-40 b-c (text layer) and the Fig. 2-17 drawing as exported; Heywood OCR around the Wiebe function (eq. order). Bank re-read afresh (Q51 to Q56, changed versions) and each item solved from its prompt before reading criteria. Limits: Heywood page images (TIF) not opened, so the 9.28 equation number is checked only from the OCR equation order; no real phone or screen reader; dark theme is the page default in this build and was the theme seen; unit tests not re-run (reported passing). Read-only: the claims ledger was not edited."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "notes": "Round 2 confirmation of FIG-L09 at commit 125b973, done after the technical pass in the same run. Gates B, C and D examined in depth for the changes since 0ac043d; Gate A only noticed (its one new note, the 'throttle is drawn partly open' sentence also showing in the Diesel state, is in the technical report and not repeated here; for a novice it is a small contradiction next to the 'no throttle' label). Phone: every changed figure viewed in a 390 px iframe; the knock pocket and the torque break mark stay visible though small; the drawn figures stack into one column. Parts lists opened and their text read from the DOM. Assessment safety: the bank changed (Q51 v2, Q52 v2, Q53 v3, Q54 v2 with a new part on speed, Q56 v3); each item solved from its prompt before reading criteria, then compared with every caption, label, note, readout and parts text of the set. No figure shows the speed effect, octane, inlet-air temperature, diesel knock or the throttle-open lean case, so no item is given away or rehearsed. Limits: keyboard and reduced motion judged from the code and unchanged controls, no screen reader; headless Edge with its own profile, no real phone."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "visuals/l09-figures.js (changed regions and the F7 model), figures.json FIG-L09, claims/FIG-L09.json, lessons/L09.md (lines 40, 110-118), assessments/L09.json (all items, and git diff 0ac043d)",
+            "Rendered page: tools/build_site.py --lesson L09 at commit 125b973 into a scratch folder; each changed figure isolated and captured in headless Edge (own profile, not a shared tab) at 800 px and at 3x scale for the knock panel and the torque panel, and in a 390 px iframe (phone). States: F1 carb/port/diesel; F3 idle/part/full with the parts list open and the parts text read from the DOM; F4 part/diesel; F5 all three panels; F7 both panels; the folded TM intake-stroke drawing with its labels.",
+            "tm-9-8000: PDF text layer para 4-40 b-c (p. 4-53 to 4-54); Fig. 2-17 (PDF page 43) as exported in visuals/photos, printed label 'fuel is injected here'",
+            "heywood-1e: OCR text sec. 9.2 around the Wiebe function (a = 5, m = 2; equation follows 9.27)",
+            "Independent arithmetic: Wiebe 1 - exp(-5 (d/60)^3) at d = 31 and 42; pumping work (1.05 - p) x 1e5 x 5e-4; torque break gap vs ty(W) at 50 degrees",
+            "visuals/l09-figures.js (changed regions), figures.json FIG-L09, lessons/L09.md (placement sentences and the knock section), assessments/L09.json (all items and git diff 0ac043d), assessments criteria read after solving each prompt"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All five redrawn figures and the TM caption now agree with their captions, claims and sources when seen rendered at both widths: the knock pocket is the last of the mixture at about 80 percent burned, the mixture thins after the part-open throttle, 'Less power' has its own piston words, the pumping-work note marks every number illustrative, and the torque axis carries a break mark below the curve. The fixes did not disturb neighbouring labels, readouts or panels. One new note: the fixed sentence 'The throttle is drawn partly open' also shows in the Diesel state, which has no throttle. The known small-on-phone manual drawings and the optional diesel-spray note remain open. | The fixes help a novice: the knock panel now plainly shows the last pocket of mixture lighting itself, the mixture density in 'Where the fuel meets the air' follows the rule the parts list teaches, the piston words in 'Less power' match the drawing, and the cut torque axis is marked and explained. The TM intake-stroke caption now heads off reading the manual's picture as injection on the intake stroke. Nothing in the set gives away or rehearses an item of the changed bank. Still open: the known small manual drawings at phone width, and the optional note on the diesel spray drawn at BDC.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "figures.json FIG-L09 intake-strokes-tm (caption, alt, Injector label)",
+              "description": "TM's Fig. 2-17 draws the diesel's fuel spray and fuel-air mixing in the chamber on what it titles the intake stroke; the caption describes the diesel as '(air only)' and nothing says that the injection shown actually comes near the end of the compression stroke, as the drawn figure just above it and the lesson say.",
+              "evidence": "Exported PNG at full size: the diesel panel's printed labels read 'fuel is injected here' and 'fuel and air mix in combustion chamber', with the piston near the top. TM para 2-13 a(3) uses the figure to show where fuel meets air, not when; 'Where the fuel meets the air' (diesel state) says the injector is closed on the intake stroke.",
+              "correction": "Add one sentence to the caption (or the Injector label text): the manual draws the diesel's spray in the same picture to show where its fuel meets the air; the spray itself comes near the end of the compression stroke.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F001",
+              "round_found": 1,
+              "resolution": "Caption read on the rendered page (desktop and 390 px): it now says the manual's label at the diesel's injector says fuel is injected, and that in a real diesel the injection comes near the end of the compression stroke, as the drawn figure above and the lesson say. Checked against the exported drawing: the printed label at the diesel injector is 'fuel is injected here', so the caption's description is accurate; the 'drawn figure above' is 'Where the fuel meets the air', which sits directly above the fold (figures.json order and rendered page). Lesson line 40 and Heywood sec. 1.7 / TM para 2-13 timing agree. The alt text still describes the injection without timing, but the caption is text and reaches screen-reader users too. | Caption read on the rendered page (desktop and 390 px): it now says the manual's label at the diesel's injector says fuel is injected, and that in a real diesel the injection comes near the end of the compression stroke, as the drawn figure above and the lesson say. Checked against the exported drawing: the printed label at the diesel injector is 'fuel is injected here', so the caption's description is accurate; the 'drawn figure above' is 'Where the fuel meets the air', which sits directly above the fold (figures.json order and rendered page). Lesson line 40 and Heywood sec. 1.7 / TM para 2-13 timing agree. The alt text still describes the injection without timing, but the caption is text and reaches screen-reader users too.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Caption read on the rendered page (desktop and 390 px): it now says the manual's label at the diesel's injector says fuel is injected, and that in a real diesel the injection comes near the end of the compression stroke, as the drawn figure above and the lesson say. Checked against the exported drawing: the printed label at the diesel injector is 'fuel is injected here', so the caption's description is accurate; the 'drawn figure above' is 'Where the fuel meets the air', which sits directly above the fold (figures.json order and rendered page). Lesson line 40 and Heywood sec. 1.7 / TM para 2-13 timing agree. The alt text still describes the injection without timing, but the caption is text and reaches screen-reader users too. | Caption read on the rendered page (desktop and 390 px): it now says the manual's label at the diesel's injector says fuel is injected, and that in a real diesel the injection comes near the end of the compression stroke, as the drawn figure above and the lesson say. Checked against the exported drawing: the printed label at the diesel injector is 'fuel is injected here', so the caption's description is accurate; the 'drawn figure above' is 'Where the fuel meets the air', which sits directly above the fold (figures.json order and rendered page). Lesson line 40 and Heywood sec. 1.7 / TM para 2-13 timing agree. The alt text still describes the injection without timing, but the caption is text and reaches screen-reader users too."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l09-figures.js F5P knock panel (at 11, r 0.5) and the knock-preignition caption",
+              "description": "The knock panel shows the self-lit pocket when the front is only about halfway across (about half the mixture burned by the figure's own burn curve), while the caption and TM speak of the last of the unburned mixture, in the final stage.",
+              "evidence": "Wiebe as used in F6: 31 degrees after the spark gives 50 % burned; TM para 4-40 c: detonation in the third stage, the unburned gases ahead of the flame; Heywood p. 375: end gas.",
+              "correction": "Optional: draw the knock moment later (front about three quarters across), so the pocket is visibly the last of the mixture.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F002",
+              "round_found": 1,
+              "resolution": "Knock panel viewed at 3x: the flame front now stands about three quarters of the way to the far wall, with a narrow dotted pocket left against the far wall under the valve, and the self-lighting star inside that pocket; the strip's 'now' triangle sits at about 22 degrees after TDC, the spark at 20 before. Recomputed: 42 degrees after the spark of a 60-degree Wiebe burn (a = 5, m = 2) gives 1 - exp(-5 x 0.7^3) = 0.82 burned, so 'about 80 percent' in C07 holds, and the moment is later than F2's halfway panel (31 degrees after the spark, 0.50). The panel now matches the caption ('the last of the unburned mixture') and TM para 4-40 c (text layer read: the unburned part ahead of the front self-ignites, 'in the final stage of combustion'). Neighbours: 'unburned mixture' leader ends inside the pocket, 'Flame front' and 'burned gas' leaders land on the front and in the burned gas; no overlap at desktop or at 390 px; normal and preignition panels unchanged. | Knock panel viewed at 3x: the flame front now stands about three quarters of the way to the far wall, with a narrow dotted pocket left against the far wall under the valve, and the self-lighting star inside that pocket; the strip's 'now' triangle sits at about 22 degrees after TDC, the spark at 20 before. Recomputed: 42 degrees after the spark of a 60-degree Wiebe burn (a = 5, m = 2) gives 1 - exp(-5 x 0.7^3) = 0.82 burned, so 'about 80 percent' in C07 holds, and the moment is later than F2's halfway panel (31 degrees after the spark, 0.50). The panel now matches the caption ('the last of the unburned mixture') and TM para 4-40 c (text layer read: the unburned part ahead of the front self-ignites, 'in the final stage of combustion'). Neighbours: 'unburned mixture' leader ends inside the pocket, 'Flame front' and 'burned gas' leaders land on the front and in the burned gas; no overlap at desktop or at 390 px; normal and preignition panels unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Knock panel viewed at 3x: the flame front now stands about three quarters of the way to the far wall, with a narrow dotted pocket left against the far wall under the valve, and the self-lighting star inside that pocket; the strip's 'now' triangle sits at about 22 degrees after TDC, the spark at 20 before. Recomputed: 42 degrees after the spark of a 60-degree Wiebe burn (a = 5, m = 2) gives 1 - exp(-5 x 0.7^3) = 0.82 burned, so 'about 80 percent' in C07 holds, and the moment is later than F2's halfway panel (31 degrees after the spark, 0.50). The panel now matches the caption ('the last of the unburned mixture') and TM para 4-40 c (text layer read: the unburned part ahead of the front self-ignites, 'in the final stage of combustion'). Neighbours: 'unburned mixture' leader ends inside the pocket, 'Flame front' and 'burned gas' leaders land on the front and in the burned gas; no overlap at desktop or at 390 px; normal and preignition panels unchanged. | Knock panel viewed at 3x: the flame front now stands about three quarters of the way to the far wall, with a narrow dotted pocket left against the far wall under the valve, and the self-lighting star inside that pocket; the strip's 'now' triangle sits at about 22 degrees after TDC, the spark at 20 before. Recomputed: 42 degrees after the spark of a 60-degree Wiebe burn (a = 5, m = 2) gives 1 - exp(-5 x 0.7^3) = 0.82 burned, so 'about 80 percent' in C07 holds, and the moment is later than F2's halfway panel (31 degrees after the spark, 0.50). The panel now matches the caption ('the last of the unburned mixture') and TM para 4-40 c (text layer read: the unburned part ahead of the front self-ignites, 'in the final stage of combustion'). Neighbours: 'unburned mixture' leader ends inside the pocket, 'Flame front' and 'burned gas' leaders land on the front and in the burned gas; no overlap at desktop or at 390 px; normal and preignition panels unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l09-figures.js fuelMeetsAir (density 'full' after a 50-degree throttle)",
+              "description": "In 'Where the fuel meets the air' the throttle is drawn part-open but the mixture after it is drawn as dense as above it, while the shared parts text says closer dots mean more mixture in the same space and 'Less power' draws it sparser after a part-open throttle.",
+              "evidence": "Rendered carb and port states; VP.mixture text; F3 part load uses spacing 7 after a 40-degree throttle.",
+              "correction": "Optional: draw the F1 throttle wide open, or use the part-load density after it.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F003",
+              "round_found": 1,
+              "resolution": "Rendered all three states: carburetor state now draws the mixture dense between the carburetor and the throttle and visibly sparser after the part-open throttle (manifold, port, cylinder); port injection draws air above and sparse mixture from the injector on; diesel unchanged (air only). This now agrees with the parts text ('the closer the dots, the more mixture in the same space') and with 'Less power', whose part-load spacing it uses (F3 at full load still draws equal spacing before and after the wide-open throttle). Carb alt text updated to say so. See the new note on the static sentence under the figure. | Rendered all three states: carburetor state now draws the mixture dense between the carburetor and the throttle and visibly sparser after the part-open throttle (manifold, port, cylinder); port injection draws air above and sparse mixture from the injector on; diesel unchanged (air only). This now agrees with the parts text ('the closer the dots, the more mixture in the same space') and with 'Less power', whose part-load spacing it uses (F3 at full load still draws equal spacing before and after the wide-open throttle). Carb alt text updated to say so. See the new note on the static sentence under the figure.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Rendered all three states: carburetor state now draws the mixture dense between the carburetor and the throttle and visibly sparser after the part-open throttle (manifold, port, cylinder); port injection draws air above and sparse mixture from the injector on; diesel unchanged (air only). This now agrees with the parts text ('the closer the dots, the more mixture in the same space') and with 'Less power', whose part-load spacing it uses (F3 at full load still draws equal spacing before and after the wide-open throttle). Carb alt text updated to say so. See the new note on the static sentence under the figure. | Rendered all three states: carburetor state now draws the mixture dense between the carburetor and the throttle and visibly sparser after the part-open throttle (manifold, port, cylinder); port injection draws air above and sparse mixture from the injector on; diesel unchanged (air only). This now agrees with the parts text ('the closer the dots, the more mixture in the same space') and with 'Less power', whose part-load spacing it uses (F3 at full load still draws equal spacing before and after the wide-open throttle). Carb alt text updated to say so. See the new note on the static sentence under the figure."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l09-figures.js pumpingWork, note under the chart",
+              "description": "The note 'The lesson's worked example: swept volume 0.5 L, exhaust at 1.05 bar absolute; the intake pressures are illustrative' can be read as saying 0.5 L and 1.05 bar are not illustrative; the lesson marks all of them illustrative. The caption's 'Pressures illustrative' covers it only in part.",
+              "evidence": "L09.md worked example 2: '0.5 L (illustrative)', '1.05 bar absolute (both illustrative)'.",
+              "correction": "Optional: 'The lesson's worked example, all values illustrative: ...'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F004",
+              "round_found": 1,
+              "resolution": "Note under the chart now reads that all the numbers are illustrative, from the lesson's worked example; caption says 'All its numbers are illustrative'. Readout unchanged and recomputed: (1.05 - 0.40) x 10^5 Pa x 0.0005 m3 = 32.5 J; (1.05 - 0.95) gives 5 J. No layout change at either width. | Note under the chart now reads that all the numbers are illustrative, from the lesson's worked example; caption says 'All its numbers are illustrative'. Readout unchanged and recomputed: (1.05 - 0.40) x 10^5 Pa x 0.0005 m3 = 32.5 J; (1.05 - 0.95) gives 5 J. No layout change at either width.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Note under the chart now reads that all the numbers are illustrative, from the lesson's worked example; caption says 'All its numbers are illustrative'. Readout unchanged and recomputed: (1.05 - 0.40) x 10^5 Pa x 0.0005 m3 = 32.5 J; (1.05 - 0.95) gives 5 J. No layout change at either width. | Note under the chart now reads that all the numbers are illustrative, from the lesson's worked example; caption says 'All its numbers are illustrative'. Readout unchanged and recomputed: (1.05 - 0.40) x 10^5 Pa x 0.0005 m3 = 32.5 J; (1.05 - 0.95) gives 5 J. No layout change at either width."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L09.json C01 to C10, C15 (status 'reasoning', notes 'not re-read in this build'); C09 text",
+              "description": "Ledger housekeeping: the cited pages were read in this review and support C04, C06, C08, C09 and C10 (Heywood pp. 10, 17, 374-375, 390, 196-197; TM pp. 2-10 to 2-12, 4-53 to 4-55), so those notes and statuses can be updated. C09 says the model's heat loss is in proportion to how far the pressure is above the no-burning pressure; the code uses that difference times the volume.",
+              "evidence": "l09-figures.js cycle(): loss = h × (p × v0 − p_motored × v0) × step.",
+              "correction": "Update the ledger notes and statuses with this review's page checks, and say 'pressure times volume' in C09. Not edited here: the run was read-only.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F005",
+              "round_found": 1,
+              "resolution": "Ledger: C04, C06, C08, C09, C10 notes now record the page checks; C09 now says the loss is the pressure difference times the volume, which matches the code (loss = h x (p - p_motored) x V x step). C08's equation number changed from 9.23 to 9.28: in the OCR text the Wiebe function follows eq. 9.27 and eq. 9.23 is an earlier, different equation, so 9.28 is consistent (page image not opened by me). Statuses are left 'reasoning', which is defensible for drawn figures whose specifics are illustrative; the round-1 request made that optional. | Ledger: C04, C06, C08, C09, C10 notes now record the page checks; C09 now says the loss is the pressure difference times the volume, which matches the code (loss = h x (p - p_motored) x V x step). C08's equation number changed from 9.23 to 9.28: in the OCR text the Wiebe function follows eq. 9.27 and eq. 9.23 is an earlier, different equation, so 9.28 is consistent (page image not opened by me). Statuses are left 'reasoning', which is defensible for drawn figures whose specifics are illustrative; the round-1 request made that optional.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Ledger: C04, C06, C08, C09, C10 notes now record the page checks; C09 now says the loss is the pressure difference times the volume, which matches the code (loss = h x (p - p_motored) x V x step). C08's equation number changed from 9.23 to 9.28: in the OCR text the Wiebe function follows eq. 9.27 and eq. 9.23 is an earlier, different equation, so 9.28 is consistent (page image not opened by me). Statuses are left 'reasoning', which is defensible for drawn figures whose specifics are illustrative; the round-1 request made that optional. | Ledger: C04, C06, C08, C09, C10 notes now record the page checks; C09 now says the loss is the pressure difference times the volume, which matches the code (loss = h x (p - p_motored) x V x step). C08's equation number changed from 9.23 to 9.28: in the OCR text the Wiebe function follows eq. 9.27 and eq. 9.23 is an earlier, different equation, so 9.28 is consistent (page image not opened by me). Statuses are left 'reasoning', which is defensible for drawn figures whose specifics are illustrative; the round-1 request made that optional."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l09-figures.js VP.piston, used in throttle-or-fuel (F3)",
+              "description": "In 'Less power: close the throttle, or cut the fuel' the piston's description says 'The arrow shows which way it is moving', but no arrow is drawn: both pistons sit at BDC.",
+              "evidence": "Rendered F3 in all three states: no piston arrow; the parts list includes Piston, and its text (shown on focus or tap) is the shared VP.piston text.",
+              "correction": "Give F3 its own piston text ('At BDC, at the end of the intake stroke'), or drop the arrow sentence where no arrow is drawn.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F006",
+              "round_found": 1,
+              "resolution": "Parts text read from the rendered DOM: 'Less power' now uses its own piston entry ('Drawn at BDC, the bottom of its stroke: the intake stroke has just ended, and the piston will come back up on the compression stroke'), which matches both pistons drawn at BDC with no arrow in all three states; 'Where the fuel meets the air', which draws a down arrow, keeps 'The arrow shows which way it is moving'. Each text appears once, in the right figure. | Parts text read from the rendered DOM: 'Less power' now uses its own piston entry ('Drawn at BDC, the bottom of its stroke: the intake stroke has just ended, and the piston will come back up on the compression stroke'), which matches both pistons drawn at BDC with no arrow in all three states; 'Where the fuel meets the air', which draws a down arrow, keeps 'The arrow shows which way it is moving'. Each text appears once, in the right figure.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Parts text read from the rendered DOM: 'Less power' now uses its own piston entry ('Drawn at BDC, the bottom of its stroke: the intake stroke has just ended, and the piston will come back up on the compression stroke'), which matches both pistons drawn at BDC with no arrow in all three states; 'Where the fuel meets the air', which draws a down arrow, keeps 'The arrow shows which way it is moving'. Each text appears once, in the right figure. | Parts text read from the rendered DOM: 'Less power' now uses its own piston entry ('Drawn at BDC, the bottom of its stroke: the intake stroke has just ended, and the piston will come back up on the compression stroke'), which matches both pistons drawn at BDC with no arrow in all three states; 'Where the fuel meets the air', which draws a down arrow, keeps 'The arrow shows which way it is moving'. Each text appears once, in the right figure."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); intake-strokes-tm, power-control-tm, normal-combustion-tm, detonation-tm, preignition-tm, spark-timing-tm",
+              "description": "Known site-wide issue, reported once as the notes allow: at 390 px the manual drawings and our labels on them are small (the TM intake-stroke drawing is about 240 px wide, its printed words unreadable without zoom). The captions tell the learner to turn the phone or open the picture larger.",
+              "evidence": "Phone capture of intake-strokes-tm in a 390 px frame.",
+              "correction": "As recorded for the shared code; no change needed in FIG-L09 itself.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F007",
+              "round_found": 1,
+              "resolution": "Shared photo-figure code unchanged: at 390 px the TM intake-stroke drawing is about 210 px wide and its printed words and our two labels are small; the caption still tells the learner to turn the phone or open the picture larger. Known site-wide issue; no action in FIG-L09. | Shared photo-figure code unchanged: at 390 px the TM intake-stroke drawing is about 210 px wide and its printed words and our two labels are small; the caption still tells the learner to turn the phone or open the picture larger. Known site-wide issue; no action in FIG-L09.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Shared photo-figure code unchanged: at 390 px the TM intake-stroke drawing is about 210 px wide and its printed words and our two labels are small; the caption still tells the learner to turn the phone or open the picture larger. Known site-wide issue; no action in FIG-L09. | Shared photo-figure code unchanged: at 390 px the TM intake-stroke drawing is about 210 px wide and its printed words and our two labels are small; the caption still tells the learner to turn the phone or open the picture larger. Known site-wide issue; no action in FIG-L09."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js throttleOrFuel, diesel panel spray",
+              "description": "The diesel's spray is drawn into a cylinder shown at BDC at the end of the intake stroke; the dash and the note explain that it comes near the end of compression, but the picture still puts two moments together, just after 'Where the fuel meets the air' stressed that the injector is closed on the intake stroke.",
+              "evidence": "Rendered F3, all states; note under the figure.",
+              "correction": "Optional: show the amount of fuel as a small drawn gauge or a spray beside the injector outside the cylinder, labelled 'fuel per cycle, injected later'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F008",
+              "round_found": 1,
+              "resolution": "Unchanged and optional: 'Less power' still draws the diesel's dashed spray into the cylinder shown at BDC; the dash, the caption and the note explain that it comes near the end of compression. Still a note; not blocking. | Unchanged and optional: 'Less power' still draws the diesel's dashed spray into the cylinder shown at BDC; the dash, the caption and the note explain that it comes near the end of compression. Still a note; not blocking.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged and optional: 'Less power' still draws the diesel's dashed spray into the cylinder shown at BDC; the dash, the caption and the note explain that it comes near the end of compression. Still a note; not blocking. | Unchanged and optional: 'Less power' still draws the diesel's dashed spray into the cylinder shown at BDC; the dash, the caption and the note explain that it comes near the end of compression. Still a note; not blocking."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js sparkBest torque panel (TQ.LO = 0.7)",
+              "description": "The torque axis starts at 70 % of the best torque with no break mark, so the fall on the early side (to 82 %) looks like more than half the height; the text says the torque changes little near the best timing, which the top of the curve does show.",
+              "evidence": "Recomputed model: work at 0, 22 and 45 degrees advance = 0.88, 1.00 and 0.82 of the best. Heywood's own Fig. 9-3b axis is also cut off.",
+              "correction": "Optional: a break mark on the torque axis, or a note 'the axis does not start at zero'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F009",
+              "round_found": 1,
+              "resolution": "Torque panel viewed at 3x and at 390 px: the axis now has a gap with two slanted break strokes about 10 to 16 units above its foot, below the lowest point of the curve (about 74 percent of best at 50 degrees advance), and the note says the axis is cut and does not start at zero, so the falls look larger than they are; 'Axis cut' is in the parts list. Labels 'too late', 'too early', 'later' do not collide with the break mark. Heywood's own Fig. 9-3 b also uses a cut torque axis (per the ledger; consistent with round 1's reading). | Torque panel viewed at 3x and at 390 px: the axis now has a gap with two slanted break strokes about 10 to 16 units above its foot, below the lowest point of the curve (about 74 percent of best at 50 degrees advance), and the note says the axis is cut and does not start at zero, so the falls look larger than they are; 'Axis cut' is in the parts list. Labels 'too late', 'too early', 'later' do not collide with the break mark. Heywood's own Fig. 9-3 b also uses a cut torque axis (per the ledger; consistent with round 1's reading).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Torque panel viewed at 3x and at 390 px: the axis now has a gap with two slanted break strokes about 10 to 16 units above its foot, below the lowest point of the curve (about 74 percent of best at 50 degrees advance), and the note says the axis is cut and does not start at zero, so the falls look larger than they are; 'Axis cut' is in the parts list. Labels 'too late', 'too early', 'later' do not collide with the break mark. Heywood's own Fig. 9-3 b also uses a cut torque axis (per the ledger; consistent with round 1's reading). | Torque panel viewed at 3x and at 390 px: the axis now has a gap with two slanted break strokes about 10 to 16 units above its foot, below the lowest point of the curve (about 74 percent of best at 50 degrees advance), and the note says the axis is cut and does not start at zero, so the falls look larger than they are; 'Axis cut' is in the parts list. Labels 'too late', 'too early', 'later' do not collide with the break mark. Heywood's own Fig. 9-3 b also uses a cut torque axis (per the ledger; consistent with round 1's reading)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "figures.json FIG-L09 intake-strokes-tm",
+              "description": "Alignment side of the technical report's Gate A minor: with no comment, the manual's diesel 'intake stroke' picture, with fuel being injected, sits right after the drawn figure that shows the injector closed on the intake stroke, which is the timing point L01's Q18 depends on.",
+              "evidence": "See the technical report (Gate A, minor); L09.md tutor note on Q18.",
+              "correction": "The caption sentence proposed in the technical report closes both.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F010",
+              "round_found": 1,
+              "resolution": "Closed by the F001 caption sentence: the manual's diesel 'intake stroke' picture is now explicitly tied to injection near the end of compression, so it no longer sits uncommented against 'Where the fuel meets the air' (injector closed on the intake stroke), the point L01's Q18 depends on. | Closed by the F001 caption sentence: the manual's diesel 'intake stroke' picture is now explicitly tied to injection near the end of compression, so it no longer sits uncommented against 'Where the fuel meets the air' (injector closed on the intake stroke), the point L01's Q18 depends on.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Closed by the F001 caption sentence: the manual's diesel 'intake stroke' picture is now explicitly tied to injection near the end of compression, so it no longer sits uncommented against 'Where the fuel meets the air' (injector closed on the intake stroke), the point L01's Q18 depends on. | Closed by the F001 caption sentence: the manual's diesel 'intake stroke' picture is now explicitly tied to injection near the end of compression, so it no longer sits uncommented against 'Where the fuel meets the air' (injector closed on the intake stroke), the point L01's Q18 depends on."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "knock-preignition (F5) and spark-best (F7) against Q56; pumping-work (F4) against Q52(c); compression-efficiency (F8) against Q55(b)",
+              "description": "Checked, no action: F5 draws what lights the mixture and when for knock and preignition, which is the content of Q56(a), but the lesson text teaches the same in words, and Q56 stays transfer through the hill scenario and parts (b) to (d); F7's torque panel shows no gain past the best timing, also stated in the lesson. F4 shows 0.40 bar forward from the worked example, while Q52(c) runs the inverse with other numbers (answer 0.38 and 0.83 bar). F8 can be read at ratios 9 and 11 only to about 0.01, while Q55(b) asks for the formula's values.",
+              "evidence": "Q51 to Q56 prompts and criteria against every caption, label, readout and parts text.",
+              "correction": "None needed.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F011",
+              "round_found": 1,
+              "resolution": "Re-checked against the changed bank (Q51 v2 without the old (d); Q52 v2; Q53 v3 without the lean-mixture part; Q54 v2 with a new (d) on speed; Q56 v3). Solved each from its prompt first. No figure shows speed, rpm, burn time against speed, octane, inlet-air temperature or diesel knock, so Q51, Q53 and the new Q54(d) are not rehearsed (F6's burn is fixed at 60 crank degrees and F7 states one speed and load). The knock panel's later moment adds nothing that Q56(a) needs beyond the lesson's own words; F4 still runs forward from 0.40 bar while Q52(c) asks the inverse with other numbers (0.38 and 0.83 bar); F8 has points only at 8, 10 and 16, not Q55's 9 and 11. | Re-checked against the changed bank (Q51 v2 without the old (d); Q52 v2; Q53 v3 without the lean-mixture part; Q54 v2 with a new (d) on speed; Q56 v3). Solved each from its prompt first. No figure shows speed, rpm, burn time against speed, octane, inlet-air temperature or diesel knock, so Q51, Q53 and the new Q54(d) are not rehearsed (F6's burn is fixed at 60 crank degrees and F7 states one speed and load). The knock panel's later moment adds nothing that Q56(a) needs beyond the lesson's own words; F4 still runs forward from 0.40 bar while Q52(c) asks the inverse with other numbers (0.38 and 0.83 bar); F8 has points only at 8, 10 and 16, not Q55's 9 and 11.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Re-checked against the changed bank (Q51 v2 without the old (d); Q52 v2; Q53 v3 without the lean-mixture part; Q54 v2 with a new (d) on speed; Q56 v3). Solved each from its prompt first. No figure shows speed, rpm, burn time against speed, octane, inlet-air temperature or diesel knock, so Q51, Q53 and the new Q54(d) are not rehearsed (F6's burn is fixed at 60 crank degrees and F7 states one speed and load). The knock panel's later moment adds nothing that Q56(a) needs beyond the lesson's own words; F4 still runs forward from 0.40 bar while Q52(c) asks the inverse with other numbers (0.38 and 0.83 bar); F8 has points only at 8, 10 and 16, not Q55's 9 and 11. | Re-checked against the changed bank (Q51 v2 without the old (d); Q52 v2; Q53 v3 without the lean-mixture part; Q54 v2 with a new (d) on speed; Q56 v3). Solved each from its prompt first. No figure shows speed, rpm, burn time against speed, octane, inlet-air temperature or diesel knock, so Q51, Q53 and the new Q54(d) are not rehearsed (F6's burn is fixed at 60 crank degrees and F7 states one speed and load). The knock panel's later moment adds nothing that Q56(a) needs beyond the lesson's own words; F4 still runs forward from 0.40 bar while Q52(c) asks the inverse with other numbers (0.38 and 0.83 bar); F8 has points only at 8, 10 and 16, not Q55's 9 and 11."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l09-figures.js fuelMeetsAir, the l9-note under the figure (sentence 'The throttle is drawn partly open.')",
+              "description": "The round-2 sentence is in the figure's fixed note, so it shows in the Diesel state too, where the drawing has no throttle plate and is labelled 'no throttle'.",
+              "evidence": "Rendered Diesel state at 800 px: 'no throttle' label in the tube, and below it the note 'The throttle is drawn partly open.'",
+              "correction": "Say it only for the gasoline states (for example 'In the gasoline engines the throttle is drawn partly open'), or put it in the carb and port captions.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F012",
+              "round_found": 2
+            }
+          ]
         }
       ]
     }
