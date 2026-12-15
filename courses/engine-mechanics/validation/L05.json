@@ -309,6 +309,114 @@
           "L05-F040"
         ]
       }
+    },
+    {
+      "started": "2026-12-15T18:45:14+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T18:45:14+00:00",
+          "content_hash": "26a5260dfe4e8a61da19a0daf6b2dd1e4918b7137f99e3a6d8e777b60fa9cc34",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "53f17c0",
+            "notes": "Delta review since 53f17c0 (1 changed line in lessons/L05.md: the orientation label). Leftover notes concern untouched material and are carried, not re-checked. Read-only."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "git: diff 53f17c0..df56885 of the lesson, bank and claims files; curriculum.json module/lesson map (M03 = L05, L06; M04 = L07, L08; M07 and M09 have no lessons)",
+            "No source pages consulted: no claim was added or changed and every change is framing; no technical statement changed"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The only change drops 'for the rebuild' from the orientation label; the sentence that follows ('a job may start with ...', values from the engine's manual) still reads correctly on its own. No technical statement, item or claim changed. Only carried notes remain.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:60",
+              "description": "Carried, not re-checked (former L05-F036): Still present (former L05-F033): The sentence first tells the learner to 'see whether the cylinders stand in one row, and count them', then says the cylinders 'are out of sight' on an assembled engine. Read in order, it contradicts itself and may leave a novice unsure whether checking is possible.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L05-F041",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L05.json Q26 (line 23)",
+              "description": "Carried, not re-checked (former L05-F037): Q26 is a four-part unit item spanning two objectives (names, a computation, and an explanation of why several cylinders). It is valid, but in chat it is four questions; METHOD asks for one question per message.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L05-F042",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L05.md:233 (Check for understanding) and :202 (On your own tutor note)",
+              "description": "Carried, not re-checked (former L05-F038): The note says the page works out which pistons are at BDC 'only for the in-line four'. On the same V-8, the On your own q3 expected answer places cylinder 7 at 180 degrees after its TDC (which is BDC, end of the power stroke), the same step as Q29(b)'s cylinder 3 half. A tutor walking through q3 rehearses half of Q29(b) on this engine, though without the word BDC and from cylinder 1 rather than 5.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L05-F043",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:142 (V-type figure pointer); visuals/l05-figures.js layouts()",
+              "description": "Carried, not re-checked (former L05-F039): The pointer asks the learner to look at the V-type drawing in 'Three ways to line up the cylinders' to see that the shared crankpin 'can point straight along only one bank at a time'. The drawing is static, with the crankpin drawn between the banks (22 degrees from straight up, banks at plus and minus 45 degrees), so it points along neither bank. What the drawing does show is that the two pistons on the one crankpin sit at different heights. A novice may look for a crankpin pointing along a bank and not find one.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L05-F044",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "assessments/L05.json:126 (Q29 (b) third criterion); claims/L05.json:925 (C46 note)",
+              "description": "Carried, not re-checked (former L05-F040): The parenthesis says cylinder 3's exhaust valve 'may already be starting to open' at BDC. By the lesson's own model the push ends when the exhaust valve opens, at 145 degrees after TDC in TM's example (50-60 degrees before BDC in Heywood's engines), so at BDC it is already open, not possibly starting. The hedge understates; a learner who says 'its exhaust valve is already open' is right and must not be marked down.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L05-F045",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-15T18:45:14+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "26a5260dfe4e8a61da19a0daf6b2dd1e4918b7137f99e3a6d8e777b60fa9cc34",
+        "notes": "",
+        "open_findings": [
+          "L05-F041",
+          "L05-F042",
+          "L05-F043",
+          "L05-F044",
+          "L05-F045"
+        ]
+      }
     }
   ]
 }

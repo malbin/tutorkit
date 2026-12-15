@@ -169,6 +169,163 @@
           "L07-F073"
         ]
       }
+    },
+    {
+      "started": "2026-12-15T18:45:16+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T18:45:16+00:00",
+          "content_hash": "6c939724e940f06ef6dcb6f4847ee488587cfba90437a92daa7e0580e8bead06",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "53f17c0",
+            "notes": "Delta review since 53f17c0 (1 changed line in lessons/L07.md: the orientation label). Re-checked the one leftover of severity minor (L07-F067) against the current shared figure code; leftover notes on untouched material carried. Read-only."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "git: diff 53f17c0..df56885 of the lesson, bank and claims files; curriculum.json module/lesson map (M03 = L05, L06; M04 = L07, L08; M07 and M09 have no lessons)",
+            "No source pages consulted: no claim was added or changed and every change is framing; no technical statement changed",
+            "visuals/photo-figures.js (unchanged since 53f17c0): label FONT = 13 in a 680-unit-wide viewBox"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The only change drops 'for the rebuild' from the orientation label; 'a cylinder head rebuild' remains as a general shop activity and reads correctly. No technical statement, item or claim changed. The site-wide minor issue with photo-figure labels at phone width (L07-F067) is still present; it is outside this diff and does not block.",
+          "findings": [
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L07.json:35 (Q38 (a)) (leftover F049)",
+              "description": "Carried, not re-checked (former L07-F065): Still present (former L07-F057): Q38 (a)'s 'Which engine would you expect to lose more' still presupposes a difference and supplies the method (leftover F049, first half). Its second half is resolved: L07.md:32 now ends with the diesel-not-throttled reminder.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F074",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L07.md:244 (Check note) with assessments/L07.json:85 (Q40 (a))",
+              "description": "Carried, not re-checked (former L07-F066): Still present (former L07-F058): The new instruction splits Q40 (a) 'each engine in turn', but each engine's message still asks three things (what leaves with the head, what stays, what has to be undone and put right). It reads as one sorting task, so this is acceptable; it is the one listed part where a message still carries more than one question as worded.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F075",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L07.md figures 'Lifters, as the manual draws them', 'Camshaft drives, as the manual draws them', photo figures (leftover F026)",
+              "description": "Re-checked against the current files (former L07-F067), still present: Known site-wide issue, reported once: labels on photo figures and manual drawings ('Lifters, as the manual draws them', 'Camshaft drives, as the manual draws them', the photo figures) are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px, too small to read without zooming. The shared code (visuals/photo-figures.js) is unchanged since 53f17c0 and this delta does not touch it.",
+              "evidence": "visuals/photo-figures.js:12 'const W = 680, FONT = 13'; 13 x 340/680 = 6.5 px",
+              "correction": "Fix in the shared figure code (larger label font or a narrow-screen layout), in the figure artifact's own review.",
+              "status": "open",
+              "id": "L07-F076",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q43 (b) (leftover F047)",
+              "description": "Carried, not re-checked (former L07-F068): Hard facing is still evidenced only by Q43 (b), a D1 unit item joining two page sentences; O2's D2 demand rests on Q38, Q39 and Q41. Not a defect.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F077",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q42 (a), Q40 (c), Q39 (b) (leftover F048)",
+              "description": "Carried, not re-checked (former L07-F069): Still present (former L07-F061): Some sub-parts stay close to page text; another part of each item carries the reasoning. Unchanged by the touch-up.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F078",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L07.md:126-151 (stop 6) (leftover F050)",
+              "description": "Carried, not re-checked (former L07-F070): Stop 6 is still the longest chunk (about 830 words plus several figures) and opens session 2. The 'fresh charge' wording the same note named is gone.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F079",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' button 'Worked example: worn exhaust guide' (leftover F051)",
+              "description": "Carried, not re-checked (former L07-F071): The worked-example button is still reachable in stop 3, two stops before the worked example; nothing assessed leaks.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F080",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "curriculum.json L07-O1, L07-O3 with assessments/L07.json (leftover F055)",
+              "description": "Carried, not re-checked (former L07-F072): Still uncovered by any essential criterion: O1's 'locate' and the names valve head, stem and spring; O3's overhead camshaft through rocker arms.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F081",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L07.json:331 (L07-C16 text)",
+              "description": "Carried, not re-checked (former L07-F073): The new clause opens 'A diesel is not throttled in this way' without the 'traditionally' hedge that L01-C21 and the page (L07.md:32) carry; the second half of the same sentence does hedge, and 'in this way' (power control) keeps it true for diesels with an intake throttle for other purposes.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L07-F082",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-15T18:45:16+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "6c939724e940f06ef6dcb6f4847ee488587cfba90437a92daa7e0580e8bead06",
+        "notes": "",
+        "open_findings": [
+          "L07-F074",
+          "L07-F075",
+          "L07-F076",
+          "L07-F077",
+          "L07-F078",
+          "L07-F079",
+          "L07-F080",
+          "L07-F081",
+          "L07-F082"
+        ]
+      }
     }
   ]
 }

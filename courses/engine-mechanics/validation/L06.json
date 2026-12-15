@@ -143,6 +143,150 @@
           "L06-F053"
         ]
       }
+    },
+    {
+      "started": "2026-12-15T18:45:15+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T18:45:15+00:00",
+          "content_hash": "3efc0d3811ab3fa763360121eb0e4c591c90c0ceff7f8ac5b3b144a5ce15a162",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "53f17c0",
+            "notes": "Delta review since 53f17c0 (2 changed lines in lessons/L06.md, both framing). Read each old and new line in context. Leftover notes concern untouched material and are carried, not re-checked. Read-only."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "git: diff 53f17c0..df56885 of the lesson, bank and claims files; curriculum.json module/lesson map (M03 = L05, L06; M04 = L07, L08; M07 and M09 have no lessons)",
+            "No source pages consulted: no claim was added or changed and every change is framing; no technical statement changed"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Both changes are framing: the orientation label and 'whether this engine has a vibration damper' made general. The changed Shop connection sentence still ends 'where it is on this engine', which now refers back correctly but is the one 'this engine' left in the reworded sentence (new note). No technical statement or claim changed.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:195 (Shop connection, first bullet)",
+              "description": "The reworded sentence now opens 'whether the engine you are working on has a vibration damper' but still ends 'the manual shows where it is on this engine'. It reads correctly ('this engine' refers back to the engine being worked on), so nothing is wrong, but it is the one job-specific phrasing left in a line this delta generalised, and the manifest records only the first half.",
+              "evidence": "L06.md:195 '...the manual shows where it is on this engine.'",
+              "correction": "Optional: 'the manual shows where it is on that engine' or '...where it is on yours'.",
+              "status": "open",
+              "id": "L06-F054",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json (Q32 v4, criterion (d), last sentence)",
+              "description": "Carried, not re-checked (former L06-F047): Still present (former L06-F038; the bank is unchanged since cca6930): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes, but does not say whether that question is METHOD section 3's uncounted clarifying question or a counted hint, so tutors could record the same answer differently.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L06-F055",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md (Core mechanism chunk)",
+              "description": "Carried, not re-checked (former L06-F048): Still present (former L06-F046): Still present (former L06-F039/F030; this chunk is unchanged): the Core mechanism chunk is about 810 learner words plus the optional symbols block and two figures, the longest and densest chunk, though still within the plan's 'not much over 800 words'. The changed twisting chunk is about 650 words, so the change does not add to this.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L06-F056",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 status and kind)",
+              "description": "Carried, not re-checked (former L06-F049): C46 is 'reasoning' / 'simplified-model', but its first sentence (mechanics often call the part a harmonic balancer) does not follow from any cited principle: it is the tutor's general knowledge, as the note itself says. sources/README.md defines 'reasoning' as following from cited principles with the chain written out. Only the last sentence ('can mislead ... not to balance') is reasoning, from C30. The honesty is all in the note and on the page, and L08-C05 set the same pattern, so this is a labelling point only.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L06-F057",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 text); lessons/L06.md:180",
+              "description": "Carried, not re-checked (former L06-F050): C46 says 'none of the catalogued sources uses it', but the catalog includes three sources that are not acquired (engine-manual, navedtra-14264c, openstax-university-physics) and so were never searched; the grep in the note covers the acquired texts only. The page's 'none of our sources uses it' has the same reach. The lesson's own advice to check the engine manual's name makes the gap harmless for the learner.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L06-F058",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:180 (last sentence of 'A name you will hear')",
+              "description": "Carried, not re-checked (former L06-F051): 'The damper's job is to absorb twisting, not to balance the crankshaft' is stated without qualification, while C30 and C46's note record that some engines are said to carry a balance weight on the damper; on such an engine the part does both. The very next paragraph ('normally', balance weight from the manual) supplies the hedge, so a reader of the whole chunk is not misled.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L06-F059",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C45 note)",
+              "description": "Carried, not re-checked (former L06-F052): Still present (former L06-F036; C45 is unchanged since cca6930): the note defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. Correct for a free body, but neither cited section (OpenStax 9.1, 9.2) defines center of mass.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L06-F060",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C41 where)",
+              "description": "Carried, not re-checked (former L06-F053): Still present (former L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4. The numbers C41 checks are unchanged and correct.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L06-F061",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-15T18:45:15+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "3efc0d3811ab3fa763360121eb0e4c591c90c0ceff7f8ac5b3b144a5ce15a162",
+        "notes": "",
+        "open_findings": [
+          "L06-F054",
+          "L06-F055",
+          "L06-F056",
+          "L06-F057",
+          "L06-F058",
+          "L06-F059",
+          "L06-F060",
+          "L06-F061"
+        ]
+      }
     }
   ]
 }

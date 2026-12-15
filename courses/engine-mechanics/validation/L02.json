@@ -864,6 +864,342 @@
           "L02-F159"
         ]
       }
+    },
+    {
+      "started": "2026-12-15T18:45:11+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T18:45:11+00:00",
+          "content_hash": "87326bddf45c21f75f2d42c8514dd1b48d00382ffcc8b8bd9428f40efc2e3831",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "53f17c0",
+            "notes": "Delta review since 53f17c0 (8 changed lines in lessons/L02.md, all framing). Read each old and new line in context. Checked that removing 'to be re-checked by the validator' does not overstate verification: the claims ledger's reviewer field records validator checks of the Heywood page images (scans 0036-0044 etc.). Leftover notes carried, not re-checked. Read-only."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "git: diff 53f17c0..df56885 of the lesson, bank and claims files; curriculum.json module/lesson map (M03 = L05, L06; M04 = L07, L08; M07 and M09 have no lessons)",
+            "No source pages consulted: no claim was added or changed and every change is framing; no technical statement changed"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All eight changes are framing: the orientation label, 'this engine'/'backhoe engine' made general, 'See M09' replaced by later performance lessons, and two stale reviewer remarks removed from References. The Heywood page-image checks the References line still asserts are recorded in the claims ledger by earlier validators, so the removal does not overclaim. No technical statement or claim changed. Only carried notes remain.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md Core definitions and Core mechanism; visuals FIG-L02",
+              "description": "Carried, not re-checked (former L02-F136): Carried (F081, F090, F096, F101), still present: the picture-first explanations depend on FIG-L02 being approved in its own review, and that set has changed since its last approval.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F160",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (b), (c); lessons/L02.md Worked example 3",
+              "description": "Carried, not re-checked (former L02-F137): Carried (F082, F091, F097, F102), still present: parts (b) and (c) use the same operations as worked example 3 (ratio from a swept-volume factor at fixed clearance volume; piston speed with stroke). Parts (a) and (d) carry the transfer.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F161",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (d) rubric",
+              "description": "Carried, not re-checked (former L02-F138): Carried (F083, F092, F098, F103), still present: the force-and-arm route takes the arm as proportional to crank radius to first order. At fixed rod length the arm falls slightly more than 12% in the first half of the stroke, so a learner who says this is right.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F162",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (d) rubric",
+              "description": "Carried, not re-checked (former L02-F139): Carried (F084, F093, F099, F104), still present: the rubric does not say whether naming the larger piston area, without comparing it with the shorter arm or giving a net direction, is full or partial credit.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F163",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (v6) part (b) vs lessons/L02.md:108-112 (worked example 2)",
+              "description": "Carried, not re-checked (former L02-F140): Q11's first design has compression ratio 17, the same number as worked example 2, and Q11(b)'s first step (swept volume = 16 × clearance volume) is that example's step 3 with the same numbers. This was already true of the approved version (942/16); the step-by-step 'parts' wording now makes it more visible. The rest of (b), scaling by part (a)'s factor, is still the learner's own work, so it is a note.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F164",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:115 (formula line on a phone)",
+              "description": "Carried, not re-checked (former L02-F141): At 375 px the line 'V_c = V_s ÷ (CR − 1)' breaks between 'CR −' and '1)', so the bracket is split across two lines.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F165",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:145-148 ('On your own') vs assessments/L02.json Q10 (a)-(b)",
+              "description": "Carried, not re-checked (former L02-F142): Unchanged ask, now numbered: 'On your own' practises Q10(a)-(b)'s operation (new ratio after a change in clearance volume, and why a small change matters) on other numbers. It is not a leak: Q10 adds the cut depth, the consequences and the gasket choice. Noted only so that Q10(a)-(b) is not read as fully independent evidence.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F166",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:31, 45, 35; visuals FIG-L02",
+              "description": "Carried, not re-checked (former L02-F143): Carried from L02-F081, L02-F090, L02-F096, L02-F101, still present: dependency, not a defect: the picture-first explanations rely on the FIG-L02 figures (crank end-on, swept floor, lever arm) being approved in their own review.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F167",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (v6) parts (b), (c); lessons/L02.md:117-131 (worked example 3)",
+              "description": "Carried, not re-checked (former L02-F144): Carried from L02-F082, L02-F091, L02-F097, L02-F102, still present: parts (b) and (c) use the same operations as worked example 3 (compression ratio from a swept-volume factor with the clearance volume fixed; mean piston speed scaling with stroke). Parts (a) and (d) carry the transfer. Noted so the item is not read as transfer in all five parts.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F168",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (d) rubric, force-and-arm route",
+              "description": "Carried, not re-checked (former L02-F145): Carried from L02-F083, L02-F092, L02-F098, L02-F103, still present: the route assumes the arm scales with the crank radius 'to first order'. With the rod length fixed, the arm at a given angle falls slightly more than 12%, so a learner who raises this is right and should not be marked down.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F169",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 criterion (d)",
+              "description": "Carried, not re-checked (former L02-F146): Carried from L02-F084, L02-F093, L02-F099, L02-F104, still present: the rubric does not say whether naming the larger piston area without comparing it with the shorter arm (no net direction) is full or partial credit.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F170",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:127-128",
+              "description": "Carried, not re-checked (former L02-F147): Step 1 gives the new stroke as 13.2 cm and converts only the difference to mm; step 2 then uses 132 mm, a conversion the page has not shown. Easy to follow, but the section is written for a reader uneasy with numbers.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F171",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:122 (worked example 3, step 'The shortcut')",
+              "description": "Carried, not re-checked (former L02-F148): 'The steps below use this' points at the wrong steps. The steps directly below ('Why that takes other new parts too', 1-4) do not use x 1.1; the first use is step 1 of 'What you get', two blocks further on. A reader who is uneasy with numbers looks for x 1.1 in the next steps and does not find it.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F172",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:126-128 (worked example 3, 'Why that takes other new parts too', steps 1 and 3)",
+              "description": "Carried, not re-checked (former L02-F149): Two small points in the new block. (1) Step 1 works out 13.2 - 12 = 1.2 cm, but the 1.2 cm was already found as 'one tenth of 12 cm' four lines up, so the reader does the same sum twice without being told it is the same number. (2) Step 3 says the piston goes one crank radius above and below 'the middle of its travel' and so 6 mm higher at the top, but does not say that this holds because the rod is still the same length, so the middle stays where it was. Step 4 then changes the rod, so the condition matters. The numbers are right and each step can be followed.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F173",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:121, 127, 128 on a phone (built page, 375 px)",
+              "description": "Carried, not re-checked (former L02-F150): The new calculation lines break inside a sum at 375 px: '12 / 10' then '= 1.2 cm' on the next line, '120 /' then '2 = 60 mm', and '6' then 'mm'. Same kind of break as L02-F120. Readable, but a reader uneasy with numbers meets an operator or a unit cut off from its number.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F174",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:121-122 (shortcut) vs assessments/L02.json Q11 v6 (a), (c), (d)",
+              "description": "Carried, not re-checked (former L02-F151): The new shortcut teaches '10% more = x 1.1', the only percentage-to-factor step in the lesson text. Q11 needs two further moves that the page does not show: a percentage decrease as a factor (12% shorter = x 0.88) and two changes combined by multiplying (1.166 x 0.88), against the listed misconception of adding the percentages. The swept-floor figure covers the squared growth of the bore only. This was already so in the approved version and Q11 is the transfer item, so it is a note, but for this learner one line would close it.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F175",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L02.md:135",
+              "description": "Carried, not re-checked (former L02-F152): The first two checks use the original engine (17 and 100/120), though the block follows example 3 and its third check is about the longer stroke. Both statements are true as written. A learner who applies the advice to example 3 gets 18.6, inside the range, but bore/stroke 100/132 = 0.76, just below 0.8, and nothing on the page says what to make of that.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F176",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C29 (text) and On your own, question 2",
+              "description": "Carried, not re-checked (former L02-F153): The claim text gives about 17.05 for 3 cm^3 more swept volume, from unrounded inputs. With the numbers printed in the exercise the result is 17.03, and the unchanged engine itself works out at 16.97. The conclusion does not depend on this, and the note already gives 17.03; only the text a tutor reads first differs from what the learner will get.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F177",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L02.md:69 (last row of the number table)",
+              "description": "Carried, not re-checked (former L02-F154): Carried (F094), still present and outside the diff: push x crank radius leaves out the factor for the rod's lean (a few percent), and the comparison holds for rods that are the same multiple of their crank radius. The claim note of C43 says so; the page does not. A fair simplification.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F178",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C39",
+              "description": "Carried, not re-checked (former L02-F155): Carried (F080, F089, F095, F100), still present: status 'reasoning' is paired with kind 'sourced-fact'. Content correct; ledger consistency only.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F179",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C39 status/kind; L02-C12 'where'",
+              "description": "Carried, not re-checked (former L02-F156): Carried from L02-F080, L02-F089, L02-F095, L02-F100, still present: C39 pairs status 'reasoning' with kind 'sourced-fact'. Content is correct; ledger consistency only. C12's 'where' entry 'Q11(d) (comparison case)' is accurate but vague.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F180",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L02.md:69 (sentence under the number table)",
+              "description": "Carried, not re-checked (former L02-F157): Carried from L02-F094, still present: 'The last row stands for the turning effect at one moment' is a fair simplification; the true value is the force along the rod (push ÷ cosine of the rod's lean) times the crank radius, a few percent more. Claim C43's note says so; the page does not.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F181",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:129 (worked example 3, 'Where the extra travel goes')",
+              "description": "Carried, not re-checked (former L02-F158): The even 6 mm / 6 mm split depends on the middle of the travel staying where it was. That holds because, at this step, the rod length is unchanged (and the cylinder's center line passes through the crankshaft's), so the pin's middle position stays at one rod length above the crankshaft's center line. The page states the split but not why the middle does not move. The result is correct.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F182",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L02.json L02-C34 (text and note)",
+              "description": "Carried, not re-checked (former L02-F159): The text lists 'a deeper recess in the piston or the head' as another way to keep V_c. As volume accounting it is right, but on its own it leaves the crown 6 mm nearer the head face, which uses up piston-to-head room the lesson itself says matters (Counterexamples, L01 interference risk). A thicker gasket or spacer does not have this problem. Tutor-facing only; the page does not mention it.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L02-F183",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-15T18:45:12+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "87326bddf45c21f75f2d42c8514dd1b48d00382ffcc8b8bd9428f40efc2e3831",
+        "notes": "",
+        "open_findings": [
+          "L02-F160",
+          "L02-F161",
+          "L02-F162",
+          "L02-F163",
+          "L02-F164",
+          "L02-F165",
+          "L02-F166",
+          "L02-F167",
+          "L02-F168",
+          "L02-F169",
+          "L02-F170",
+          "L02-F171",
+          "L02-F172",
+          "L02-F173",
+          "L02-F174",
+          "L02-F175",
+          "L02-F176",
+          "L02-F177",
+          "L02-F178",
+          "L02-F179",
+          "L02-F180",
+          "L02-F181",
+          "L02-F182",
+          "L02-F183"
+        ]
+      }
     }
   ]
 }

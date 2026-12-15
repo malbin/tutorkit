@@ -501,6 +501,199 @@
           "L03-F117"
         ]
       }
+    },
+    {
+      "started": "2026-12-15T18:45:12+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T18:45:12+00:00",
+          "content_hash": "508d44b571d59544ab5aaedf6e4ee1c96628e9fd88f94bb20172d35f3c12e75a",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "53f17c0",
+            "notes": "Delta review since 53f17c0 (3 framing lines in lessons/L03.md; Q15 prompt and version bump in assessments/L03.json). Solved Q15 from the new prompt first; my answer matches every criterion and the task is unchanged. Re-checked the two leftover notes whose material (Q15) the diff touched; other leftover notes carried. Read-only."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "git: diff 53f17c0..df56885 of the lesson, bank and claims files; curriculum.json module/lesson map (M03 = L05, L06; M04 = L07, L08; M07 and M09 have no lessons)",
+            "No source pages consulted: no claim was added or changed and every change is framing; no technical statement changed",
+            "L03 bank Q15 solved from its new prompt before reading the criteria: 2200 rpm = 36.7 rev/s; mean piston speed (i) 2 x 0.127 x 36.7 = 9.3 m/s, (ii) 2 x 0.106 x 36.7 = 7.8 m/s; displacements (pi/4)(1.05^2)(1.27) = 1.10 L and (pi/4)(1.15^2)(1.06) = 1.10 L; equal bmep and displacement give equal torque; crank-radius ratio 106/127 = 0.83 (about 17% lower peak acceleration); area ratio (115/105)^2 = 1.20"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The lesson changes are framing (orientation label; 'M03' replaced by L06 and by L05, L06, which matches curriculum.json). Q15's prompt now says 'A machine's engine' instead of 'A backhoe engine'; the numbers, task and criteria are unchanged, the version was bumped, and part (c)'s 'fixed by the machine' still reads correctly. One new note: claim L03-C20 still names 'the backhoe engine'. Q15's two leftover notes were re-checked and are still present.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:350 (L03-C20 text)",
+              "description": "The claims ledger still says the manual-only values are 'for the backhoe engine'. The lesson and Q15 no longer name a backhoe, so this tutor-facing claim text is now out of step with the generalised page. The claim's substance (these values come only from the engine's service manual) is right.",
+              "evidence": "C20 text: 'weight-matching tolerances for the backhoe engine come only from its service manual'",
+              "correction": "Reword to 'for the engine being worked on' (no change to the claim's substance).",
+              "status": "open",
+              "id": "L03-F118",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json L03-C28 (text)",
+              "description": "Carried, not re-checked (former L03-F107): Carried from L03-F068, still present. C28 says a heavier longer rod would 'offset part of the roughly 3% drop' in tension. The size of that effect is not established, and a few percent more counted mass could offset all of it. The lesson's own wording ('raise the inertia force a little', line 253) is fine.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F119",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json L03-C01 (where)",
+              "description": "Carried, not re-checked (former L03-F108): Carried from L03-F073, still present. Practice 6's bore step uses A = pi B^2/4 (C01), but C01's where field lists practice 5 only. C29 does cover the practice 6 chain.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F120",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L03.json L03-C28 (text)",
+              "description": "Carried, not re-checked (former L03-F109): Carried from L03-F068, still present. C28 says a heavier longer rod would 'offset part of the roughly 3% drop in tension'. The size of that effect is not established and could cancel the whole 3.3% drop. The lesson's own wording ('raise the inertia force a little', line 253) is fine; only the ledger overstates what is known.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F121",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:614 (L03-C34 citations and note)",
+              "description": "Carried, not re-checked (former L03-F110): C34's note says lower bmep at maximum rated power is 'also given for the other engine classes', but the citation is p. 50 only. The turbocharged SI value is on p. 50; the naturally aspirated and turbocharged diesel values at rated power are on p. 51 (scan 0040 R). The lesson itself cites only 'Heywood p. 50' for 'somewhat lower', which p. 50 supports.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F122",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:25 (L03-C02 note)",
+              "description": "Carried, not re-checked (former L03-F111): Housekeeping. C02's note still quotes the superseded lesson wording 'about 10 newtons (9.81, to be exact)' as if current; only the later 'Review fixes' sentence says it changed. A reader of the ledger could take the old phrase as the lesson's text.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F123",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:292 (Check for understanding)",
+              "description": "Re-checked against the current files (former L03-F112), still present: Q15's prompt changed in this delta only by 'A backhoe engine' becoming 'A machine's engine'; its numbers did not change. The Check note (L03.md:292) still says every bank item uses different numbers and a different case from the worked examples, while Q15 reuses worked example 4's 127 mm stroke and 115 mm bore (L03.md:215-216) and Q17 its 100 mm bore, and Q15 is the same kind of case (two equal-displacement bore/stroke designs). The items still differ in operation (Q15 fixes rpm; worked example 4 fixes mean piston speed), so there is no leakage.",
+              "evidence": "L03.md:215-216 table (Bore 100/115 mm, Stroke 127 mm); Q15 prompt '105 mm bore and 127 mm stroke ... 115 mm bore'",
+              "correction": "Either soften the Check note ('different cases') or change Q15's numbers (with a version bump).",
+              "status": "open",
+              "id": "L03-F124",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:260-263 (On your own 6); L03-O4",
+              "description": "Carried, not re-checked (former L03-F113): Carried from L03-F069/F071, still present. Practice 6 exercises only the speed-limit relation and the displacement geometry, a compute step. O4's torque-follows-displacement and power-per-piston-area relations, and judging the long-stroke claim, are still seen only in worked example 4 before Q15 and Q16. This is acceptable, because advancement lets O4 stay 'developing'.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F125",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q15 criterion 1, Q16 criteria (a) and (e)",
+              "description": "Re-checked against the current files (former L03-F114), still present: Q15 changed in this delta (prompt only); its criterion 1 still writes '2 x L x N', and Q16's criteria still use '/(2L)' and 'proportional to 1/L', while the lesson writes the stroke as S. Learners never see the criteria and ledger C33 records the difference, but a tutor reading a criterion aloud would use a letter the page no longer uses for the stroke.",
+              "evidence": "assessments/L03.json:120 'Mean piston speed = 2 x L x N'; :157 'proportional to 1/L'",
+              "correction": "Optional: write S for the stroke in the criteria at the next item revision.",
+              "status": "open",
+              "id": "L03-F126",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L03.md:260-262 (On your own 6); L03-O4",
+              "description": "Carried, not re-checked (former L03-F115): Carried from L03-F069 and L03-F071, still present. The only independent O4 practice exercises the speed limit and the displacement geometry, a compute step at about D1. It does not practise torque proportional to displacement, power per piston area, or judging the 'long stroke = more torque' claim, so for those D2 parts the learner goes from the fully worked example 4 straight to Q15(b)-(d) and Q16(c)-(d). The rewrite made worked example 4 clearer and added numeric torque and power steps, but did not add a guided or independent step for them. Acceptable while advancement lets O4 stay 'developing'.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F127",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l02-figures.js:257-259 (built L02.html, swept-volume figure panel)",
+              "description": "Carried, not re-checked (former L03-F116): The builder change sets V_s and V_c as subscripts in L02's lesson text, but the figure panel next to that text still shows the raw 'V_s + V_c', 'V_c alone' and 'V_s = (π/4) × B² × S'. So the same page now writes the same symbol two ways, and only one of them has the underscore. Unlike L03, L02 also never tells the reader what the lowered label means.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F128",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q12(b) criterion 3; L03.md:31 (Prerequisite 2, area to bore)",
+              "description": "Carried, not re-checked (former L03-F117): Now that the page teaches the step from area back to bore, a learner can answer Q12(b) by doubling the area and converting it back (2 × 0.0095 m², then ÷ 0.7854 and √, giving about 156 mm), without naming the √2 factor. Criterion 3 is written for the √2 route ('doubling force needs bore x sqrt(2)'), so a tutor could mark a correct, independent answer as partial. This is not a leak: the learner still has to see that twice the force needs twice the area, not twice the bore.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L03-F129",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-15T18:45:12+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "508d44b571d59544ab5aaedf6e4ee1c96628e9fd88f94bb20172d35f3c12e75a",
+        "notes": "",
+        "open_findings": [
+          "L03-F118",
+          "L03-F119",
+          "L03-F120",
+          "L03-F121",
+          "L03-F122",
+          "L03-F123",
+          "L03-F124",
+          "L03-F125",
+          "L03-F126",
+          "L03-F127",
+          "L03-F128",
+          "L03-F129"
+        ]
+      }
     }
   ]
 }

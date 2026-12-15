@@ -723,6 +723,139 @@
           "L08-F076"
         ]
       }
+    },
+    {
+      "started": "2026-12-15T18:45:16+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-15T18:45:16+00:00",
+          "content_hash": "3cdb66dc28d8ace96e18ff6dac312fc1be0fa04a88ee5019ce0e4b066ac9a474",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "53f17c0",
+            "notes": "Delta review since 53f17c0 (1 changed line in lessons/L08.md: orientation label and 'on the rebuild' -> 'during a rebuild'). Re-checked the one leftover of severity minor (L08-F071); leftover notes on untouched material carried. Read-only."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "git: diff 53f17c0..df56885 of the lesson, bank and claims files; curriculum.json module/lesson map (M03 = L05, L06; M04 = L07, L08; M07 and M09 have no lessons)",
+            "No source pages consulted: no claim was added or changed and every change is framing; no technical statement changed",
+            "visuals/photo-figures.js (unchanged since 53f17c0): label FONT = 13 in a 680-unit-wide viewBox"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The only change makes the orientation general: the label drops 'for the rebuild' and lash is 'set during a rebuild'. That is true and does not say only then, so it does not conflict with lash being checked at other times. No technical statement, item or claim changed. The site-wide minor photo-label issue (L08-F071) is still present, outside this diff.",
+          "findings": [
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:150 (Q48 (b))",
+              "description": "Carried, not re-checked (former L08-F070): 'Where would you put the crank next, and which valves are well clear there?' joins two questions in one part; unlike L07, L08's Check note has no instruction to ask the second as the next message. They are tightly linked (the valves follow from the position), so this is a note.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L08-F078",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L08.md figures 'Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it' (leftovers F006, F027, F044)",
+              "description": "Re-checked against the current files (former L08-F071), still present: Known site-wide issue, reported once: labels on the photo figures and manual drawings ('Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it') are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px. The shared code (visuals/photo-figures.js) is unchanged since 53f17c0 and this delta does not touch it.",
+              "evidence": "visuals/photo-figures.js:12 'const W = 680, FONT = 13'; 13 x 340/680 = 6.5 px",
+              "correction": "Fix in the shared figure code, in the figure artifact's own review.",
+              "status": "open",
+              "id": "L08-F079",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q45 (leftovers F032, F045)",
+              "description": "Carried, not re-checked (former L08-F072): Q45 (a) is still the rocker worked example with new numbers, and Q45 (b) still repeats the page's six-step trace, which the teach-back also checks.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L08-F080",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q49 (a), Q50 (a) (leftover F046)",
+              "description": "Carried, not re-checked (former L08-F073): Same operation in opposite directions; the Check note's 'Ask Q49 and Q50 in different sessions' manages it.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L08-F081",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q47 (leftover F047)",
+              "description": "Carried, not re-checked (former L08-F074): Still arithmetic-heavy; (b) and (c) test the same insight. The new clarifying question does not add load.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L08-F082",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L08.md:127-152 (stop 6) (leftover F048)",
+              "description": "Carried, not re-checked (former L08-F075): No on-your-own lobe-angle problem before Q47 (c); stop 6 is the heaviest chunk.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L08-F083",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:154 (Q48 criterion (b))",
+              "description": "Carried, not re-checked (former L08-F076): Now that (b) asks for the smallest number of positions, a likely wrong answer is a correct but larger set, e.g. two positions (180 and 540: cylinder 3 then cylinder 2 at compression TDC) or each cylinder in turn, with sound working. The criterion only names single partial positions ('A position that clears only some ...'); a larger covering set cannot get full credit (full needs the 360 position) but is not named, so a tutor must infer partial.",
+              "evidence": "Not re-checked: carried under the delta rule (material not touched by this diff).",
+              "correction": "As in the original finding; optional.",
+              "status": "open",
+              "id": "L08-F084",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-15T18:45:17+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "3cdb66dc28d8ace96e18ff6dac312fc1be0fa04a88ee5019ce0e4b066ac9a474",
+        "notes": "",
+        "open_findings": [
+          "L08-F078",
+          "L08-F079",
+          "L08-F080",
+          "L08-F081",
+          "L08-F082",
+          "L08-F083",
+          "L08-F084"
+        ]
+      }
     }
   ]
 }
