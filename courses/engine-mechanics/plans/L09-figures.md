@@ -69,7 +69,7 @@ F1b and F3b come from one manual page; the builder may merge them into one folde
 ## F2 "The spark lights a flame that travels" (drawn, four panels)
 
 - **Placement:** Core mechanism, after the paragraph that begins with the flame started at one point, before the numbered points.
-- **Drawing:** the same combustion chamber in four panels at increasing crank angle after the spark: (1) the spark at the plug; (2) a small flame kernel at the plug; (3) the flame front about halfway across the chamber, burned gas behind it, unburned mixture ahead; (4) the flame front reaching the far wall. The piston is drawn near TDC in all four, a little lower in each later panel, with a crank angle mark per panel ("spark", then later angles labelled only as "later", "later still": no numbers).
+- **Drawing:** the same combustion chamber in four panels at increasing crank angle after the spark: (1) the spark at the plug; (2) a small flame kernel at the plug; (3) the flame front about halfway across the chamber, burned gas behind it, unburned mixture ahead; (4) the flame front reaching the far wall. The piston is drawn near TDC in all four, at the height its crank angle gives (the spark panel, further before TDC, is a little lower than panel 2; panels 3 and 4, after TDC, are lower again), with a crank angle mark per panel ("spark", then later angles labelled only as "later", "later still": no numbers).
 - **Labels:** Spark plug, Flame front, "burned gas", "unburned mixture", Combustion chamber, Piston.
 - **Physical facts to check:**
   1. The flame grows outward from the plug as a roughly spherical front cut off by the walls, piston and head (Heywood p. 394).

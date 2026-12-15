@@ -1054,7 +1054,7 @@
     const rn = part(VP, "realNote", svg);
     el("line", { x1: r2(f8x(14)), x2: r2(f8x(14)), y1: r2(f8y(eff(14)) - 12), y2: r2(f8y(eff(14)) + 12), stroke: "var(--ink)", "stroke-width": 1.6 }, rn);
     rn.dataset.at = "14";
-    lab(svg, "realNote", [f8x(14), f8y(eff(14)) + 12], 182, 128, ["real engines: little", "further gain above", "about 14 (Heywood", "pp. 196-197)"], "start");
+    lab(svg, "realNote", [f8x(14), f8y(eff(14)) + 12], 172, 128, ["real engines: little", "further gain above", "about 14 (Heywood", "pp. 196-197)"], "start");
     attachLabels(svg, R("svg"), VP);
     keyBox(host, VP, ["effCurve", "pt8", "pt10", "pt16", "realNote", "gasBand", "dieselBand"]);
   }
