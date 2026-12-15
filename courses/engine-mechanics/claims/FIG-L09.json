@@ -7,12 +7,17 @@
       "date": "2026-12-15",
       "by": "generator (claude-opus-5-5), figure build for L09; not yet reviewed",
       "change": "Claims FIG-L09-C01 to FIG-L09-C16 added for the eight drawn figures and the six manual drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "by": "fix agent (claude-opus-5-5), round 2 fixes after review round 1; not yet reviewed",
+      "change": "C01, C05, C07, C09 texts changed with the drawings (mixture density after the throttle, F3 piston words, knock panel later in the burn, heat-loss wording and the torque axis break); C04, C06, C08, C09, C10 notes record the page images opened in this fix; C08's equation number corrected to 9.28; C07's citations record what was read. C11 records the caption sentence on when a real diesel injects; C15 lists the new plain words and glossary terms."
     }
   ],
   "claims": [
     {
       "id": "FIG-L09-C01",
-      "text": "Drawn figure 'Where the fuel meets the air' shows one cylinder on its intake stroke (crank 90 degrees after TDC: piston going down, intake valve open, exhaust valve closed) in three states. Carburetor: fuel joins the air at the carburetor, above (before) the throttle, so mixture passes the throttle, the manifold and the port. Port fuel injection: air alone passes the throttle and manifold; the injector's tip is in the intake port near the intake valve, and the mixture starts there. Diesel: no throttle plate, air only all the way into the cylinder. The parts list says how a carburetor measures its fuel is not drawn.",
+      "text": "Drawn figure 'Where the fuel meets the air' shows one cylinder on its intake stroke (crank 90 degrees after TDC: piston going down, intake valve open, exhaust valve closed) in three states. Carburetor: fuel joins the air at the carburetor, above (before) the throttle, so mixture passes the throttle, the manifold and the port. The throttle is drawn partly open (50 degrees from closed), so in both gasoline states the mixture after it is drawn with its dots further apart than the carburetor's mixture before it, by the set's rule that closer dots mean more mixture in the same space (the spacing of 'Less power' at part load). Port fuel injection: air alone passes the throttle and manifold; the injector's tip is in the intake port near the intake valve, and the mixture starts there. Diesel: no throttle plate, air only all the way into the cylinder. The parts list says how a carburetor measures its fuel is not drawn.",
       "where": "l09-figures.js fuelMeetsAir, cylinder, MIXED; figures.json FIG-L09 fuel-meets-air",
       "status": "reasoning",
       "kind": "sourced-fact",
@@ -34,7 +39,7 @@
           "loc": "para 4-25 (port injectors near the intake valve)"
         }
       ],
-      "note": "Page references from the figure plan (plans/L09-figures.md, F1), which the text author checked; not re-read in this build. Tested from the drawing's coordinates in tools/test_fig_l09.py (regions filled, fuel inlet above the throttle shaft, injector tip after the throttle and near the valve)."
+      "note": "Page references from the figure plan (plans/L09-figures.md, F1), which the text author checked; not re-read in this build. Tested from the drawing's coordinates in tools/test_fig_l09.py (regions filled, fuel inlet above the throttle shaft, injector tip after the throttle and near the valve). Round 2 fix (2026-12-15): the mixture after the part-open throttle was drawn as dense as before it, against the set's own rule; it is now drawn at the part-load spacing, and a test checks the rule in every state of both figures (closer dots before a throttle that is not wide open, the same spacing when it is wide open)."
     },
     {
       "id": "FIG-L09-C02",
@@ -101,11 +106,11 @@
           "loc": "para 4-40 c; Fig. 4-76, PDF page 163"
         }
       ],
-      "note": "The flame sizes and crank angles (20 degrees before TDC, 6 before, 11 after, 36 after) are illustrative and not shown as numbers. The piston's height follows the slider-crank for each angle, so the spark panel (20 before) is lower than panel 2 (6 before); the figure plan was corrected to say so (it had said 'a little lower in each later panel'), and the drawing follows the geometry. Caption numbers (30 to 90 degrees) from Heywood p. 374 per the plan."
+      "note": "The flame sizes and crank angles (20 degrees before TDC, 6 before, 11 after, 36 after) are illustrative and not shown as numbers. The piston's height follows the slider-crank for each angle, so the spark panel (20 before) is lower than panel 2 (6 before); the figure plan was corrected to say so (it had said 'a little lower in each later panel'), and the drawing follows the geometry. Caption numbers (30 to 90 degrees) from Heywood p. 374. Round 2 fix (2026-12-15): page images of Heywood p. 374 (scan 0202 L: 30 to 90 crank degrees; burning starts before and ends after TDC), p. 375 (scan 0202 R: the end gas ahead of the flame) and p. 394 (scan 0212 L: the flame front roughly spherical from the plug), and TM para 4-40 b-c (text layer), opened and read: they support the claim."
     },
     {
       "id": "FIG-L09-C05",
-      "text": "Drawn figure 'Less power: close the throttle, or cut the fuel': the gasoline engine (left, carburetor) at idle, part load and full load has its throttle plate almost closed (8 degrees from closed), partly open (40) and wide open (90, edge-on); the mixture after the throttle is drawn with dots further apart as the throttle closes, while the air-fuel ratio label stays 'about 15:1'; the pressure after the throttle is given in words: well below atmospheric, below atmospheric, near atmospheric. The diesel (right) has no throttle, the same air in every state, and a spray at the injector drawn small, medium and large, dashed because it comes near the end of the compression stroke. Both at the end of the intake stroke (piston at BDC).",
+      "text": "Drawn figure 'Less power: close the throttle, or cut the fuel': the gasoline engine (left, carburetor) at idle, part load and full load has its throttle plate almost closed (8 degrees from closed), partly open (40) and wide open (90, edge-on); the mixture after the throttle is drawn with dots further apart as the throttle closes, while the air-fuel ratio label stays 'about 15:1'; the pressure after the throttle is given in words: well below atmospheric, below atmospheric, near atmospheric. The diesel (right) has no throttle, the same air in every state, and a spray at the injector drawn small, medium and large, dashed because it comes near the end of the compression stroke. Both at the end of the intake stroke (piston at BDC), with no arrow on either piston; the piston's description in this figure says it is drawn at BDC and will come back up on the compression stroke.",
       "where": "l09-figures.js throttleOrFuel, F3S; figures.json FIG-L09 throttle-or-fuel",
       "status": "reasoning",
       "kind": "sourced-fact",
@@ -123,7 +128,7 @@
           "loc": "para 4-12 (about 15:1); para 4-13 (throttle valve: a round plate on a shaft); para 4-16 b(1) (high vacuum at idle); para 2-13 a(4)"
         }
       ],
-      "note": "Dot densities, plate angles and spray sizes are illustrative. Page references from the figure plan."
+      "note": "Dot densities, plate angles and spray sizes are illustrative. Page references from the figure plan. Round 2 fix (2026-12-15): the piston's description had said that an arrow shows which way it moves, but no arrow is drawn at BDC; the figure now has its own words for the piston, and tests check both."
     },
     {
       "id": "FIG-L09-C06",
@@ -141,11 +146,11 @@
           "loc": "sec. 5.4, pp. 168-169 (ideal cycle with throttled intake); sec. 2.4, p. 47, Fig. 2-4 c (pumping loop)"
         }
       ],
-      "note": "The pressures and volume are the lesson's illustrative worked example, not measurements; the test recomputes both readouts."
+      "note": "The pressures and volume are the lesson's illustrative worked example, not measurements; the test recomputes both readouts. Round 2 fix (2026-12-15): page images of Heywood p. 168 (scan 0099 L: work on the piston during exhaust and intake; the pumping work (pi - pe)(V1 - V2)) and p. 47 (scan 0038 R: Fig. 2-4 c, the pumping loop at part load) opened and read: they support the claim. The chart's note and caption now say that all its numbers are illustrative."
     },
     {
       "id": "FIG-L09-C07",
-      "text": "Drawn figure 'Normal burning, knock and preignition' shows the chamber of 'The spark lights a flame that travels' in three panels. Normal burning is that figure's last panel. Knock: after a normal spark, with the flame front partway across, a pocket of the unburned mixture ahead of the front, at the far side away from the plug, lights by itself. Preignition: the flame starts at a hot spot on the exhaust valve head's lower face during compression, before the spark; the plug has not fired; the crank strip marks burning starting before the spark mark.",
+      "text": "Drawn figure 'Normal burning, knock and preignition' shows the chamber of 'The spark lights a flame that travels' in three panels. Normal burning is that figure's last panel. Knock: after a normal spark, with the flame front most of the way across (three quarters of the way to the farthest point of the chamber, at a crank angle where the figure's own burn curve has about 80 percent burned), a pocket of the last of the unburned mixture, at the far side away from the plug, lights by itself. Preignition: the flame starts at a hot spot on the exhaust valve head's lower face during compression, before the spark; the plug has not fired; the crank strip marks burning starting before the spark mark.",
       "where": "l09-figures.js knockPreignition, F5P, chamberPanel; figures.json FIG-L09 knock-preignition",
       "status": "reasoning",
       "kind": "sourced-fact",
@@ -156,14 +161,14 @@
       "citations": [
         {
           "source": "tm-9-8000",
-          "loc": "para 4-40 c (detonation) and e(2) (preignition: overheated exhaust valve, spark plug, glowing carbon); Figs. 4-77 and 4-78, PDF pages 164 and 165"
+          "loc": "para 4-40 c (detonation happens in the third stage, the propagation stage; the unburned part ahead of the flame, compressed and heated, ignites; uncontrolled burning in the final stage of combustion; text layer read) and e(2) (preignition: overheated exhaust valve, spark plug, glowing carbon); Figs. 4-77 and 4-78, PDF pages 164 and 165"
         },
         {
           "source": "heywood-1e",
-          "loc": "sec. 9.1, p. 375 (knock: autoignition of end gas; surface ignition)"
+          "loc": "sec. 9.1, p. 375 (knock: autoignition of the end gas ahead of the advancing flame; surface ignition; page image scan 0202 R checked)"
         }
       ],
-      "note": "No cause of knock and no spark-timing control are drawn (bank items C, D, F). The crank angles and sizes are illustrative."
+      "note": "No cause of knock and no spark-timing control are drawn (bank items C, D, F). The crank angles and sizes are illustrative. Round 2 fix (2026-12-15): the knock panel had shown the pocket lighting when the front was only about halfway across (about half burned by the figure's own curve), while the caption and TM speak of the last of the mixture in the final stage; the panel is now drawn later (22 degrees after TDC, not shown) with the front three quarters across. Tests check the front's reach, that the moment is later than the halfway panel of 'The spark lights a flame that travels', that more than three quarters has burned by the burn curve, and that the 'unburned mixture' label is on unburned mixture."
     },
     {
       "id": "FIG-L09-C08",
@@ -178,14 +183,14 @@
       "citations": [
         {
           "source": "heywood-1e",
-          "loc": "sec. 9.2, p. 390, eq. 9.23 (a = 5, m = 2, fitted to measured engines); p. 374 (burn 30 to 90 crank degrees); p. 17 (spark 10 to 40 degrees before TDC)"
+          "loc": "sec. 9.2, p. 390, eq. 9.28 (a = 5, m = 2, fitted to measured engines); p. 374 (burn 30 to 90 crank degrees); p. 17 (spark 10 to 40 degrees before TDC)"
         }
       ],
-      "note": "The arithmetic is checked: the test recomputes every curve point and every readout at every slider position, and the readouts equal the figure plan's solved table. The 60-degree burn length is chosen for the drawing (inside Heywood's 30 to 90). The 5-degree step keeps the slider off the bank's 18 degrees (Q51). The formula's source pages are from the figure plan, not re-read in this build."
+      "note": "The arithmetic is checked: the test recomputes every curve point and every readout at every slider position, and the readouts equal the figure plan's solved table. The 60-degree burn length is chosen for the drawing (inside Heywood's 30 to 90). The 5-degree step keeps the slider off the bank's 18 degrees (Q51). The formula's source pages were taken from the figure plan in the build. Round 2 fix (2026-12-15): page images of Heywood p. 390 (scan 0210 L: the Wiebe function, eq. 9.28, not 9.23 as first cited; actual curves fitted with a = 5 and m = 2), p. 374 (scan 0202 L) and p. 17 (scan 0023 R: 10 to 40 crank degrees before TC) opened and read: they support the claim."
     },
     {
       "id": "FIG-L09-C09",
-      "text": "Drawn chart 'Spark too early, best, too late' shows illustrative cylinder pressure against crank angle (no scale) for three sparks and the pressure with no burning, from one simple model: the burn of 'How much has burned' (60 degrees), gamma = 1.3, a slider-crank with a rod of 3.5 crank radii at compression ratio 10, and heat lost to the walls in proportion to how far the pressure is above the no-burning pressure (factor 0.02 per crank degree). The sparks are 45, 22 and 0 degrees before TDC (not shown); 22 gives the model's most work. The best curve peaks about 16 degrees after TDC; the early curve rises steeply before TDC and peaks highest and soonest; the late curve peaks lower and later; all three follow the no-burning curve until their spark and lie above it after. The torque panel (work per cycle, no scale) against spark advance from 0 to 50 has a flat top at the best timing and falls on both sides.",
+      "text": "Drawn chart 'Spark too early, best, too late' shows illustrative cylinder pressure against crank angle (no scale) for three sparks and the pressure with no burning, from one simple model: the burn of 'How much has burned' (60 degrees), gamma = 1.3, a slider-crank with a rod of 3.5 crank radii at compression ratio 10, and heat lost to the walls in proportion to how far the pressure is above the no-burning pressure, times the cylinder volume (factor 0.02 per crank degree). The sparks are 45, 22 and 0 degrees before TDC (not shown); 22 gives the model's most work. The best curve peaks about 16 degrees after TDC; the early curve rises steeply before TDC and peaks highest and soonest; the late curve peaks lower and later; all three follow the no-burning curve until their spark and lie above it after. The torque panel (work per cycle, no scale) against spark advance from 0 to 50 has a flat top at the best timing and falls on both sides. Its axis starts at 70 percent of the best torque, not at zero, so it is drawn cut, with a break mark below the curve's lowest point, and the note says the falls look larger than they are.",
       "where": "l09-figures.js sparkBest, M7, cycle, model7, F7N; figures.json FIG-L09 spark-best",
       "status": "reasoning",
       "kind": "sourced-fact",
@@ -207,7 +212,7 @@
           "loc": "sec. 5.3, p. 197 (gamma about 1.3)"
         }
       ],
-      "note": "The curve shapes are the model's, not measured data; the heat-loss factor 0.02 was set so that the best timing's pressure peaks about 16 degrees after TDC (without it the model's best spark was 31 degrees before TDC, peak 11 after). The model's compression ratio, rod ratio, heat amount and the three spark angles are not shown. The test recomputes the model in Python and checks every drawn point, the peaks and the torque curve. Heywood's Fig. 9-3 labels (50, 30, 10 degrees) are not used."
+      "note": "The curve shapes are the model's, not measured data; the heat-loss factor 0.02 was set so that the best timing's pressure peaks about 16 degrees after TDC (without it the model's best spark was 31 degrees before TDC, peak 11 after). The model's compression ratio, rod ratio, heat amount and the three spark angles are not shown. The test recomputes the model in Python and checks every drawn point, the peaks and the torque curve. Heywood's Fig. 9-3 labels (50, 30, 10 degrees) are not used. Round 2 fix (2026-12-15): the wording of the heat loss corrected to match the code (the pressure difference times the volume). Page images of Heywood pp. 373-375 (scans 0201 R, 0202 L and R: Fig. 9-3, the two opposing trends, MBT, the maximum quite flat, peak about 16 degrees after TC) and p. 197 (scan 0113 R: gamma 1.25 to 1.3), and the text layer of MIT lecture 1 (peak 14 to 17 degrees after TC), opened and read: they support the claim. The torque axis break: Heywood's own Fig. 9-3 b also cuts its torque axis below 0.9."
     },
     {
       "id": "FIG-L09-C10",
@@ -225,11 +230,11 @@
           "loc": "sec. 5.3, p. 197 (ideal-cycle efficiency, gamma); p. 10 (compression ratios 8 to 12 and 12 to 24); pp. 196-197 (little gain above about 14)"
         }
       ],
-      "note": "The arithmetic is checked: the test recomputes every curve point and the three values. The page numbers are from the figure plan, which records the p. 196 page image as checked; not re-read in this build."
+      "note": "The arithmetic is checked: the test recomputes every curve point and the three values. The page numbers were taken from the figure plan in the build. Round 2 fix (2026-12-15): page images of Heywood p. 10 (scan 0020 L: 8 to 12 and 12 to 24), p. 196 (scan 0113 L: above about 14 the measured indicated efficiency is essentially constant) and p. 197 (scan 0113 R: Fig. 5-19, gamma 1.25 to 1.3) opened and read: they support the claim. The formula's own page (p. 170, eq. 5.31) was not opened in this fix."
     },
     {
       "id": "FIG-L09-C11",
-      "text": "Folded manual drawing 'Gasoline and diesel intake strokes, as the manual draws them' shows TM 9-8000 Fig. 2-17 'Comparison of Gasoline and Diesel Engine Intake Strokes' (p. 2-12, PDF page 43, image 1, 2112 x 1476 px), uncropped. Labels added: Spark plug and Injector.",
+      "text": "Folded manual drawing 'Gasoline and diesel intake strokes, as the manual draws them' shows TM 9-8000 Fig. 2-17 'Comparison of Gasoline and Diesel Engine Intake Strokes' (p. 2-12, PDF page 43, image 1, 2112 x 1476 px), uncropped. Labels added: Spark plug and Injector. The caption adds that in a real diesel the injection comes near the end of the compression stroke, as the drawn figure 'Where the fuel meets the air' and the lesson say (the drawing shows an intake stroke, with the manual's label at the injector saying fuel is injected).",
       "where": "figures.json FIG-L09 intake-strokes-tm; visuals/photos/fig-l09-intake-strokes-tm.png",
       "status": "verified",
       "kind": "sourced-fact",
@@ -241,9 +246,13 @@
         {
           "source": "tm-9-8000",
           "loc": "Fig. 2-17, p. 2-12, PDF page 43, image 1 (page image of the PDF's embedded drawing viewed; the page's text layer read for the title, printed page number and any credit line)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (the diesel's fuel injected just before combustion is to begin, near the end of compression; page image scan 0028 R, checked for lesson claim L09-C02)"
         }
       ],
-      "note": "US government work (public domain); no third-party credit line on the drawing or the page (only TM's own TA233436 drawing number). PDF SHA-256 5ac3c4b0...4797794044 equals the catalogue. Exported with tools/export_photos.py."
+      "note": "US government work (public domain); no third-party credit line on the drawing or the page (only TM's own TA233436 drawing number). PDF SHA-256 5ac3c4b0...4797794044 equals the catalogue. Exported with tools/export_photos.py. Round 2 fix (2026-12-15): caption sentence added on when a real diesel injects, so that the manual's intake-stroke drawing is not read as injection during intake; same fact as lesson claim L09-C02 and the drawn figure's caption."
     },
     {
       "id": "FIG-L09-C12",
@@ -301,7 +310,7 @@
     },
     {
       "id": "FIG-L09-C15",
-      "text": "Every label in the drawn figures is a glossary term or plain words the figure plan allows. Glossary terms: spark plug, injector, intake manifold, carburetor, port fuel injection, throttle, intake valve, exhaust valve, cylinder head, combustion chamber, piston, flame front, TDC, air-fuel ratio, swept volume, compression ratio, intake stroke, exhaust stroke, spark advance, knock, preignition. Plain words: air in, fuel, fuel and air mixed, air only, no throttle, burned gas, unburned mixture, hot spot, now, spark, piston still rising, piston going down, best timing, too early, too late, no burning, pumping work, ideal efficiency.",
+      "text": "Every label in the drawn figures is a glossary term or plain words the figure plan allows. Glossary terms: spark plug, injector, intake manifold, carburetor, port fuel injection, throttle, intake valve, exhaust valve, cylinder head, combustion chamber, piston, flame front, TDC, air-fuel ratio, swept volume, compression ratio, intake stroke, exhaust stroke, spark advance, knock, preignition. Glossary terms in the parts descriptions also include BDC and compression stroke. Plain words: axis cut, air in, fuel, fuel and air mixed, air only, no throttle, burned gas, unburned mixture, hot spot, now, spark, piston still rising, piston going down, best timing, too early, too late, no burning, pumping work, ideal efficiency.",
       "where": "l09-figures.js VP table and labels; figures.json FIG-L09",
       "status": "reasoning",
       "kind": "sourced-fact",
@@ -321,7 +330,7 @@
           "loc": "secs. 1.7, 9.1 (as cited in glossary.json)"
         }
       ],
-      "note": "Checked against glossary.json's L09 entries; 'flame front', 'pumping work' and 'manifold vacuum' are glossary terms verified for L09. The figures avoid 'end gas', 'MBT', 'explosion' and the other words the plan bans (tested)."
+      "note": "Checked against glossary.json's L09 entries; 'flame front', 'pumping work' and 'manifold vacuum' are glossary terms verified for L09. The figures avoid 'end gas', 'MBT', 'explosion' and the other words the plan bans (tested). Round 2 fix (2026-12-15): the new parts 'Axis cut' (the torque axis break) and the 'Less power' piston description (BDC, compression stroke) added."
     },
     {
       "id": "FIG-L09-C16",

@@ -55,7 +55,7 @@ FORBIDDEN = [r"end gas", r"\bMBT\b", r"stoichiometric", r"equivalence ratio", r"
              r"\bping", r"noise", r"too lean", r"\bfloat\b", r"\bjets?\b", r"venturi", r"overlap", r"two plugs", r"central plug",
              r"radiator", r"coolant", r"cooling", r"clearance volume", r"machined", r"more power", r"to cure", r"\bfuel.saving",
              r"\bper ?cent saving", r"millisecond", r"\brpm\b", r"r/min"]
-FORBIDDEN_NUMBERS = ["18", "750", "3000", "45", "39", "1.03", "0.38", "0.83", "17.5", "0.70", "4000", "44", "480", "48"]
+FORBIDDEN_NUMBERS = ["18", "750", "3000", "45", "39", "1.03", "0.38", "0.83", "17.5", "0.70", "4000", "44", "480", "48", "38", "5000"]
 FORBIDDEN_PHRASES = [r"\b0\.6 ?L\b", r"\b12 ?J\b", r"\b1\.0 ?ms\b", r"\b4\.0 ?ms\b", r"\b45:1", r"\b0\.7 ?bar"]
 # Words a figure must not carry, figure by figure (the plan's "Never show" for each)
 NOT_IN = {
@@ -240,6 +240,28 @@ class FigureSet(unittest.TestCase):
         for start, end in (("const G = {", r"^  \};"), ("const VG = {", r"\};"), ("const SEAT_DECK", r";"), ("const THROAT =", r";"),
                            ("function valveGeom(o)", r"^  \}"), ("function headGeom(insert)", r"^  \}"), ("const mirror =", r";")):
             self.assertEqual(code_of(a, start, end), code_of(b, start, end), start)
+
+    def test_less_power_says_its_pistons_are_at_bdc_not_that_an_arrow_shows_their_movement(self):
+        # "Less power" draws both pistons at BDC with no arrow (F3CRANK 180), so its parts list and tooltips use their own words
+        js = JS.read_text(encoding="utf-8")
+        f3 = section(js, "F3 Less power", "F4 The work")
+        self.assertIn("const F3CRANK = 180", f3)
+        vp3 = re.search(r'const VP3 = Object\.assign\(\{\}, VP, \{ piston: \["Piston", "([^"]+)"\] \}\);', js)
+        self.assertIsNotNone(vp3)
+        self.assertNotIn("arrow", vp3.group(1).lower())
+        self.assertIn("BDC", vp3.group(1))
+        self.assertNotRegex(f3, r'attachLabels\(\w+, R\("\w+"\), VP\)|keyBox\(host, VP,')
+        self.assertEqual(len(re.findall(r'attachLabels\(\w+, R\("\w+"\), VP3\)', f3)), 2)
+
+    def test_the_pumping_work_note_says_all_its_numbers_are_illustrative(self):
+        f4 = section(JS.read_text(encoding="utf-8"), "F4 The work", "F5 Normal burning")
+        self.assertIn("All the numbers are illustrative", f4)
+        cap = next(f for f in fig_set()["figures"] if f["id"] == "pumping-work")["caption"]
+        self.assertIn("All its numbers are illustrative", cap)
+
+    def test_the_manuals_diesel_intake_drawing_says_when_a_real_diesel_injects(self):
+        cap = next(f for f in fig_set()["figures"] if f["id"] == "intake-strokes-tm")["caption"]
+        self.assertIn("injection comes near the end of the compression stroke", cap)
 
     def test_the_spark_slider_steps_past_the_banks_timing(self):
         # Q51 uses 18 degrees before TDC: the slider moves in 5 degree steps from 0 to 40 and never shows it
@@ -480,6 +502,8 @@ addEventListener("load", () => setTimeout(() => {
       torque: P(t.querySelector('[data-curve="torque"]').getAttribute("points")),
       tmarks: [...t.querySelectorAll('[data-r="tmarks"] circle')].map(c => ({ for: c.dataset.for, n: +c.dataset.n, cx: +c.getAttribute("cx"), cy: +c.getAttribute("cy") })),
       bestLine: +t.querySelector('[data-part="bestMark"] line').getAttribute("x1"),
+      axisBreak: (g => g ? num(g.dataset.gap) : null)(t.querySelector('[data-part="axisBreak"][data-gap]')),
+      yAxis: [...t.querySelectorAll("line")].filter(l => !l.closest("[data-part]") && l.getAttribute("x1") === l.getAttribute("x2")).map(l => attrs(l, ["x1", "y1", "y2"])),
       columns: [...f.querySelectorAll(".l9-panel")].map(q => q.dataset.panel) };
     keys(f, "spark-best"); snap(f);
   }
@@ -746,6 +770,16 @@ class DrawnFigures(unittest.TestCase):
         self.assertTrue(inside(sl["centre"], gas))
         far = max(gas, key=lambda q: math.dist(q, knock["gap"]))
         self.assertLess(math.dist(sl["centre"], far), math.dist(sl["centre"], knock["gap"]))   # nearer the far wall than the plug
+        # it is the last of the mixture that lights itself (TM: the final stage; Heywood: the end of the unburned mixture): the
+        # front is most of the way across, later than "The spark lights a flame"'s halfway panel, with most of the mixture burned
+        D = math.dist(far, knock["gap"])
+        self.assertTrue(0.65 <= fr["r"] / D <= 0.85, fr["r"] / D)
+        self.assertGreater(knock["at"], next(p for p in self.out["f2"] if p["key"] == "half")["at"])
+        self.assertGreater(burned(knock["at"], -knock["marks"]["spark"]), 0.75)
+        u = self.local(knock, knock["unburnedDot"])                               # the "unburned mixture" label is on unburned mixture
+        self.assertGreater(math.dist(u, fr["centre"]), fr["r"])
+        self.assertTrue(inside(u, gas))
+        self.assertGreater(math.dist(u, sl["centre"]), sl["r"])
         # preignition: burning starts at a hot spot, the exhaust valve's head, before the spark; the plug has not fired
         self.assertIsNone(pre["spark"])
         self.assertLess(pre["marks"]["start"], pre["at"])
@@ -797,8 +831,32 @@ class DrawnFigures(unittest.TestCase):
             self.assertEqual([p for p, _ in f3[st]["columns"]], ["gasoline", "diesel"])
             for c in (g, d):
                 self.assertEqual(c["crank"], 180)
+                self.assertIsNone(c["arrow"], st)                                  # at BDC: no arrow is drawn
                 self.assertGreater(next(v for v in c["valves"] if v["part"] == "intakeValve")["lift"], 0)
         self.assertEqual(f3["idle"]["die"]["regions"], f3["full"]["die"]["regions"])
+
+    # ---- the set's rule for the dots: the closer the dots, the more mixture in the same space
+    def test_mixture_after_a_throttle_that_is_not_wide_open_is_drawn_thinner_than_before_it(self):
+        full = None
+        cases = [(f"f1 {st}", self.out["f1"][st]) for st in ("carb", "port")]
+        cases += [(f"f3 {st}", self.out["f3"][st]["gas"]) for st in ("idle", "part", "full")]
+        for name, c in cases:
+            reg = {r["name"]: r for r in c["regions"]}
+            if "B" in reg and reg["B"]["fill"] == "mixture":
+                full = reg["B"]["density"] if full is None else full
+                self.assertEqual(reg["B"]["density"], full, name)                    # before the throttle: the carburetor's mixture
+            after = [r for n, r in reg.items() if n in "CDEF" and r["fill"] == "mixture"]
+            self.assertTrue(after, name)
+            spacing = {r["density"] for r in after}
+            self.assertEqual(len(spacing), 1, name)                                # one density all the way into the cylinder
+            sp = int(spacing.pop())
+            if c["throttle"]["angle"] >= 90:
+                self.assertEqual(sp, int(full), name)                              # wide open: as dense as before it
+            else:
+                self.assertGreater(sp, int(full), name)                            # part open: dots further apart
+        f3 = self.out["f3"]
+        dens = [int(next(r for r in f3[st]["gas"]["regions"] if r["name"] == "F")["density"]) for st in ("full", "part", "idle")]
+        self.assertEqual(dens, sorted(dens))                                       # the more the throttle closes, the thinner
 
     # ---- F4 The work of pulling against the throttle
     def test_pumping_work_is_the_pressure_difference_times_the_swept_volume(self):
@@ -946,6 +1004,15 @@ class DrawnFigures(unittest.TestCase):
             self.assertEqual(marks[k]["n"], n)
             self.assertAlmostEqual(marks[k]["cx"], pts[n][0], delta=0.01)
             self.assertAlmostEqual(marks[k]["cy"], pts[n][1], delta=0.01)
+        # the torque axis does not start at zero, so it is drawn cut, with a break mark below the lowest point of the curve
+        gap = f7["axisBreak"]
+        self.assertIsNotNone(gap)
+        self.assertGreater(gap[0], max(ys))
+        ya_ = sorted(f7["yAxis"], key=lambda l: -max(l["y1"], l["y2"]))
+        self.assertEqual(len(ya_), 2)
+        self.assertEqual({l["x1"] for l in ya_}, {ya_[0]["x1"]})
+        self.assertAlmostEqual(min(ya_[0]["y1"], ya_[0]["y2"]), gap[1], delta=0.01)    # the lower piece stops at the break
+        self.assertAlmostEqual(max(ya_[1]["y1"], ya_[1]["y2"]), gap[0], delta=0.01)    # the upper piece starts above it
         self.assertLess(marks["late"]["cx"], marks["best"]["cx"])               # later spark to the left
         self.assertLess(marks["best"]["cx"], marks["early"]["cx"])
 

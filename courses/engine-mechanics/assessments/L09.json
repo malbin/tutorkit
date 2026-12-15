@@ -5,12 +5,11 @@
       "id": "Q51",
       "type": "unit",
       "difficulty": 1,
-      "version": 1,
+      "version": 2,
       "depth": "D1",
       "demands": [
         "compute",
-        "explain",
-        "predict"
+        "explain"
       ],
       "concept_ids": [
         "spark-timing"
@@ -18,26 +17,24 @@
       "objective_ids": [
         "L09-O3"
       ],
-      "prompt": "A gasoline engine's manual gives its spark timing as 18° BTDC at idle (an illustrative value). (a) To check it, a helper turns the crank until cylinder 1 is at TDC with both of its valves slightly open. Is that the TDC the 18° is counted from? Explain. (b) At 750 rpm, how many milliseconds before TDC does the spark fire? (c) At 3000 rpm, with the spark still at 18° BTDC, how many milliseconds before TDC does it fire? (d) Suppose, for this part only, that the burning took the same time at both speeds. With the spark at 18° BTDC, would the pressure peak come earlier or later after TDC at 3000 rpm than at 750 rpm, and what would that cost?",
+      "prompt": "A gasoline engine's manual gives its spark timing as 18° BTDC at idle (an illustrative value). (a) To check it, a helper turns the crank until cylinder 1 is at TDC with both of its valves slightly open. Is that the TDC the 18° is counted from? Explain. (b) At 750 rpm, how many milliseconds before TDC does the spark fire? (c) At 3000 rpm, with the spark still at 18° BTDC, how many milliseconds before TDC does it fire?",
       "answer_criteria": [
         "(a) No. Both valves slightly open at TDC is the overlap (L08): that is the TDC between the exhaust and intake strokes, with no squeezed mixture to light. Spark timing is counted from TDC at the end of the compression stroke, where both valves are closed and the mixture is squeezed, ready to be lit for the power stroke (TM 9-8000 para 2-25). Full credit needs 'no' with the reason from the valves or from what is in the cylinder. Credit, not required: the right TDC is one more crank turn, 360 crank degrees, round (L01, L08)",
         "(b) Degrees per second = 750 × 360 ÷ 60 = 4500, so 4.5 degrees per millisecond. 18 ÷ 4.5 = 4.0 ms before TDC",
-        "(c) 3000 × 360 ÷ 60 = 18 000 degrees per second, 18 per millisecond. 18 ÷ 18 = 1.0 ms before TDC: the same angle is a quarter of the time at four times the speed",
-        "(d) Later. The same burning time covers four times as many crank degrees at 3000 rpm as at 750 rpm, so with the spark at the same angle the burning goes on further into the power stroke and the peak comes later after TDC. The cost: the piston is already well on its way down when the pressure is highest, so the gas does less work on it and push is lost from the same fuel. Full credit needs 'later' with the reason from crank degrees per unit of time, and the lost push. Credit, not required: so the spark is fired earlier at higher speed; in real engines the burning itself speeds up with engine speed, so the spark need not move in proportion (Heywood p. 394)"
+        "(c) 3000 × 360 ÷ 60 = 18 000 degrees per second, 18 per millisecond. 18 ÷ 18 = 1.0 ms before TDC: the same angle is a quarter of the time at four times the speed"
       ],
       "common_misconceptions": [
         "Counts the timing from the TDC at the end of the exhaust stroke, where the valves overlap, or says it does not matter which TDC",
         "Uses rpm as turns per second, or forgets the 60, and gets an answer 60 times too large or too small",
         "Divides the speed in degrees per millisecond by the angle instead of the angle by the speed",
-        "Thinks a timing stated in degrees is a fixed time, so that the spark fires the same number of milliseconds early at every speed",
-        "Says the peak comes earlier at the higher speed because the engine 'is going faster'"
+        "Thinks a timing stated in degrees is a fixed time, so that the spark fires the same number of milliseconds early at every speed"
       ]
     },
     {
       "id": "Q52",
       "type": "mechanism",
       "difficulty": 2,
-      "version": 1,
+      "version": 2,
       "depth": "D2",
       "demands": [
         "explain",
@@ -53,7 +50,7 @@
       "answer_criteria": [
         "(a) Three times the air with the same fuel: 3 × 15 = 45, so about 45 parts of air to one of fuel by weight, 45:1",
         "(b) The mixture is far leaner than the range a gasoline engine runs on (TM 9-8000: about 9:1 to 17:1, the lean end about 17:1), so the flame started at the spark plug will not spread reliably through it: the cylinder misfires or burns only partly, and the engine runs roughly or loses power. Accept 'it will not light or will not burn properly'",
-        "(b) ESSENTIAL for full credit, the reason the diesel differs: in this engine the fuel is mixed evenly through all the air before the spark, and one flame from one point has to travel through that mixture, so every part of the charge is too lean for the flame. A diesel sprays its fuel into the air, and the fuel burns where it has found enough air, so the cylinder as a whole can hold much more air than its fuel needs. An answer that says only 'too lean' without why the diesel gets away with it is partial. Credit, not required: a smaller amount of leaning at part load is used and does cut pumping work, but too much excess air slows the burn and makes it unsteady, which sets the limit (Heywood pp. 280-281)",
+        "(b) ESSENTIAL for full credit, the reason the diesel differs: in this engine the fuel is spread evenly through all the air before the spark, and one flame from one point has to travel through that mixture, so every part of the charge is too lean for the flame to carry. A diesel needs no flame to cross the whole charge: its fuel is sprayed into the hot air and lights by itself there (L01; the page's Core mechanism), so it does not need the mixture across the whole cylinder to be in range. An answer that says only 'too lean' without why the diesel gets away with it is partial. Also accept, as additional reasoning: the diesel's fuel burns where it has mixed with enough air, so the cylinder as a whole can hold much more air than its fuel needs (Heywood p. 27). Credit, not required: a smaller amount of leaning at part load is used and does cut pumping work, but too much excess air slows the burn and makes it unsteady, which sets the limit (Heywood pp. 280-281)",
         "(c) Pumping work = (exhaust pressure − intake pressure) × displacement, so the intake pressure = exhaust pressure − pumping work ÷ displacement. 0.6 L = 0.0006 m³; 1 bar = 100 000 Pa",
         "(c) Light load: 39 ÷ 0.0006 = 65 000 Pa = 0.65 bar; 1.03 − 0.65 = 0.38 bar absolute. Heavier load: 12 ÷ 0.0006 = 20 000 Pa = 0.20 bar; 1.03 − 0.20 = 0.83 bar absolute. Full credit needs both pressures. Expected, not required: at the heavier load the throttle is further open, so the intake pressure is nearer the exhaust pressure and less work is spent pulling against it"
       ],
@@ -70,7 +67,7 @@
       "id": "Q53",
       "type": "mechanism",
       "difficulty": 2,
-      "version": 2,
+      "version": 3,
       "depth": "D2",
       "demands": [
         "predict-change",
@@ -82,16 +79,14 @@
       "objective_ids": [
         "L09-O2"
       ],
-      "prompt": "A gasoline engine runs at full throttle, just short of the point where it begins to knock. Change one thing at a time, with everything else as it was. For (a) to (c), say whether knock becomes more likely or less likely, and explain why. (a) The radiator is partly blocked, so the engine runs hotter than normal. (b) The mixture is set leaner than the engine was designed for. (c) The engine's air is drawn from outside the hot engine compartment instead of from inside it, so it comes in cooler. (d) A diesel can knock too. If a diesel's compression ratio were raised, would its knock become more likely or less likely? Explain.",
+      "prompt": "A gasoline engine runs at full throttle, just short of the point where it begins to knock. Change one thing at a time, with everything else as it was. For (a) and (b), say whether knock becomes more likely or less likely, and explain why. (a) The radiator is partly blocked, so the engine runs hotter than normal. (b) The engine's air is drawn from outside the hot engine compartment instead of from inside it, so it comes in cooler. (c) A diesel can knock too. If a diesel's compression ratio were raised, would its knock become more likely or less likely? Explain.",
       "answer_criteria": [
         "(a) More likely. The hotter walls and coolant heat the mixture more as it comes in and is squeezed, so the unburned part ahead of the flame starts hotter and gets nearer to lighting by itself before the flame arrives. TM 9-8000 lists defective cooling systems among the causes of detonation. Full credit needs the direction and the reason through how hot the not-yet-burned part of the charge gets",
-        "(b) Expected: more likely. With more air for its fuel the mixture burns more slowly (Heywood p. 281), so the flame takes longer to cross the chamber and the unburned mixture ahead of it spends longer squeezed and hot: more time to light itself (Heywood p. 453: what lengthens the burning time raises an engine's tendency to knock). TM 9-8000 lists lean mixtures among the causes of detonation, with the qualifier 'under certain conditions'. The sources do not give one direction for every case: Heywood finds the knock tendency highest for a mixture slightly richer than chemically correct and lower as it is made leaner from there (p. 857), and at full throttle the mixture is usually set richer than that (p. 281). So also accept 'less likely' when it is reasoned through the race, for example less fuel for the air leaving the burning gas, and so the unburned mixture it squeezes, less hot. Full credit needs a direction with its reason through the time the unburned mixture spends hot and squeezed, or through how hot it gets. A direction with no reason from the race ('less fuel, so less knock') is partial. Credit, not required: the answer depends on how lean, and on where the mixture started",
-        "(c) Less likely. Cooler air at the start of compression ends up cooler at the end of it, so the unburned mixture ahead of the flame is further from lighting itself (Heywood p. 470: knock falls as the inlet air temperature is lowered). Full credit needs the direction and the reason through the temperature of the charge",
-        "(d) Less likely. A diesel compresses air only, so there is no mixture ahead of a flame to light itself. Its knock comes from fuel that is injected and gathers during the short delay before it lights, then burns all at once (L01: it lights after a short delay). A higher compression ratio makes the air hotter at injection, so the fuel lights sooner, less of it gathers, and the knock is less (TM 9-8000 para 5-5: raising the compression ratio decreases diesel knock, the opposite of a gasoline engine). Full credit needs 'less likely' with the reason through the delay; 'more likely, as in a gasoline engine' is incorrect"
+        "(b) Less likely. Cooler air at the start of compression ends up cooler at the end of it, so the unburned mixture ahead of the flame is further from lighting itself (Heywood p. 470: knock falls as the inlet air temperature is lowered). Full credit needs the direction and the reason through the temperature of the charge",
+        "(c) Less likely. A diesel compresses air only, so there is no mixture ahead of a flame to light itself. Its knock comes from fuel that is injected and gathers during the short delay before it lights, then burns all at once (L01: it lights after a short delay). A higher compression ratio makes the air hotter at injection, so the fuel lights sooner, less of it gathers, and the knock is less (TM 9-8000 para 5-5: raising the compression ratio decreases diesel knock, the opposite of a gasoline engine). Full credit needs 'less likely' with the reason through the delay; 'more likely, as in a gasoline engine' is incorrect"
       ],
       "common_misconceptions": [
         "Thinks knock depends only on the fuel or only on the spark timing, so cooling and intake air make no difference",
-        "Gives a direction for the leaner mixture with no reason from the race, for example 'less fuel in it, so it must knock less'",
         "Thinks the temperature of the incoming air does not matter because compression heats it anyway",
         "Thinks diesel knock and gasoline knock are the same event and move the same way with compression ratio"
       ]
@@ -100,7 +95,7 @@
       "id": "Q54",
       "type": "integration",
       "difficulty": 3,
-      "version": 1,
+      "version": 2,
       "depth": "D2",
       "demands": [
         "predict-change",
@@ -116,17 +111,20 @@
         "L09-O2",
         "L09-O3"
       ],
-      "prompt": "A gasoline engine whose spark timing is set by a computer runs at a steady 2500 rpm. Compare two cases at that speed: full throttle, and part throttle with the pressure after the throttle well below atmospheric. (a) In which case is the unburned mixture ahead of the flame more likely to light itself? Explain from what is in the cylinder in each case. (b) Suppose the computer kept the spark timing that is best for part throttle, and the driver then opened the throttle fully. What would you expect, and why? (c) Suppose instead it kept the timing that is best for full throttle while the engine ran at part throttle. What would that cost, and why?",
+      "prompt": "A gasoline engine whose spark timing is set by a computer runs at a steady 2500 rpm. Compare two cases at that speed: full throttle, and part throttle with the pressure after the throttle well below atmospheric. (a) In which case is the unburned mixture ahead of the flame more likely to light itself? Explain from what is in the cylinder in each case. (b) Suppose the computer kept the spark timing that is best for part throttle, and the driver then opened the throttle fully. What would you expect, and why? (c) Suppose instead it kept the timing that is best for full throttle while the engine ran at part throttle. What would that cost, and why? (d) Now the engine runs at full throttle and 2500 rpm, its spark at the best timing for that speed. It then speeds up to 5000 rpm, while the computer keeps the spark at the same number of degrees before TDC. Would the pressure peak now come earlier or later after TDC than it did at 2500 rpm? What would that cost, and which way should the computer move the spark?",
       "answer_criteria": [
         "(a) At full throttle. With the throttle wide open the pressure after it is near atmospheric, so each cylinder takes in more mixture; the throttle cuts air and fuel together, so at part throttle there is less mixture of the same strength, at lower pressure. Squeezed by the same compression ratio, the full charge ends compression at a higher pressure and temperature, and once burning starts, the part the flame has not yet reached is squeezed and heated further: it is nearer to lighting itself. Full credit needs the larger charge at full throttle leading to a higher pressure and temperature in the part not yet burned. Credit, not required: Heywood p. 453, knock occurs mainly at wide-open throttle",
         "(b) The best timing at part throttle is earlier (more advance) than at full throttle, because the smaller, less squeezed charge burns more slowly and needs the spark sooner (TM 9-8000 para 15-8). At full throttle the charge is denser and burns faster, so that much advance is too much: the pressure rises earlier, before TDC, and the mixture the flame has not yet reached is held hotter and more squeezed for longer, so knock is likely (advance raises knock: Heywood p. 451). Full credit needs both links: part-throttle timing is the more advanced one, and that much advance at full throttle brings knock. Credit, not required: the piston also has to push up against gas that is already burning, so work is lost",
-        "(c) The full-throttle timing is later than the part-throttle charge needs. The slower-burning part-throttle mixture is then still burning well after TDC: the peak pressure comes late and lower, and less of the push acts while the piston has most of its stroke ahead of it. Less work from each cycle's fuel, so more throttle and more fuel are needed for the same power: poorer economy. Full credit needs the late spark for a slow burn leading to a late, lower peak and fuel wasted. The tradeoff, expected: this setting is safe from knock at part throttle, but costs economy; that is why the timing is changed with load, not set once"
+        "(c) The full-throttle timing is later than the part-throttle charge needs. The slower-burning part-throttle mixture is then still burning well after TDC: the peak pressure comes late and lower, and less of the push acts while the piston has most of its stroke ahead of it. Less work from each cycle's fuel, so more throttle and more fuel are needed for the same power: poorer economy. Full credit needs the late spark for a slow burn leading to a late, lower peak and fuel wasted. The tradeoff, expected: this setting is safe from knock at part throttle, but costs economy; that is why the timing is changed with load, not set once",
+        "(d) Later. The burning gets faster as the engine speeds up, but not as fast as the crank turns: in Heywood's engine, four times the speed gave about 1.6 times the crank degrees (p. 394; partly guided 6). So at twice the speed the burn covers more crank degrees, and started at the same angle it runs further past TDC: the peak comes later and lower, with the piston already well on its way down, so the gas does less work on it and push is lost from the same fuel. The computer should advance the spark, firing it earlier at the higher speed (TM 9-8000 paras 2-25 and 15-8). Full credit needs 'later' with the reason that the burn covers more crank degrees at the higher speed, the lost push, and 'advance'. An answer that takes the burn time as unchanged reaches the same reason and counts; one that says the faster burning keeps the peak where it was is incorrect. Credit, not required: by less than in proportion to the speed (partly guided 6)"
       ],
       "common_misconceptions": [
         "Thinks part throttle is harder on the engine and more likely to knock because the throttle is 'restricting' it",
         "Thinks the throttle changes the air-fuel ratio, so part throttle means a weaker mixture rather than less of it",
         "Thinks one best spark timing suits every load at a given speed",
-        "Thinks a later spark is always the safe choice and costs nothing"
+        "Thinks a later spark is always the safe choice and costs nothing",
+        "Says the peak comes earlier at the higher speed because the engine 'is going faster'",
+        "Thinks the faster burning at a higher speed keeps the peak at the same crank angle, so the spark need not move"
       ]
     },
     {
@@ -164,7 +162,7 @@
       "id": "Q56",
       "type": "transfer",
       "difficulty": 3,
-      "version": 2,
+      "version": 3,
       "depth": "D2",
       "demands": [
         "diagnose",
@@ -178,12 +176,12 @@
         "L09-O2",
         "L09-O3"
       ],
-      "prompt": "An older gasoline engine with adjustable spark timing makes a sharp metallic pinging when it pulls hard up a long hill, and is quiet on the flat. A helper says: 'That's preignition. Advance the timing for more power, and run a higher-octane fuel.' (a) What could be making the ping? For each possibility, say what lights the mixture and when. (b) Without taking the engine apart, how could you find out which it is? Explain why your check works. (c) What would advancing the timing do? (d) Would a fuel of higher octane help? Explain.",
+      "prompt": "An older gasoline engine with adjustable spark timing makes a sharp metallic pinging when it pulls hard up a long hill, and is quiet on the flat. A helper says: 'That's preignition. Advance the timing for more power, and run a higher-octane fuel: it will stop the ping and give more power too.' (a) What could be making the ping? For each possibility, say what lights the mixture and when. (b) Without taking the engine apart, how could you find out which it is? Explain why your check works. (c) What would advancing the timing do? (d) Evaluate what the helper says the higher-octane fuel will do. Explain.",
       "answer_criteria": [
         "(a) Knock: the spark fires normally and its flame starts across the chamber, but the unburned mixture ahead of the flame, squeezed and heated by the burning gas behind it, lights by itself before the flame reaches it, late in the burn. Preignition: a hot spot in the cylinder (an exhaust valve head or spark plug that has overheated, or carbon left glowing) lights the mixture during compression, before the spark (TM 9-8000 para 4-40 e). Full credit needs both, each with its source of ignition and its timing relative to the spark. TM says the two give similar symptoms, so either could make the noise. Credit, not required: a long climb under heavy load means full throttle and a hot engine, the conditions in which knock is most likely (Heywood p. 453)",
         "(b) See whether the noise follows the spark timing: retarding the spark a little, within what the manual allows, quiets knock, because knock comes after the spark and a later spark leaves the unburned mixture less time hot and squeezed (Heywood pp. 450-451: spark knock is controlled by the spark timing). Preignition starts before the spark, from the hot spot, so moving the spark does not normally stop it (Heywood p. 452). Full credit needs an observation that depends on the spark timing, with the reason that knock follows the spark and preignition does not. Accept another check only if the learner explains why it separates the two",
         "(c) If it is knock, advancing makes it worse: the earlier spark holds the unburned mixture hotter and more squeezed for longer (TM 9-8000 para 2-25 c; Heywood p. 451), and knock can damage pistons, rings and heads (TM para 4-40 c). And it need not give more power: near the best timing the torque changes little, and beyond it the piston has to push up against gas that is already burning, so torque falls. Full credit needs both: worse knock, and no reliable gain in power. If it is preignition, advancing does not remove the hot spot (credit, not required)",
-        "(d) Octane is the fuel's resistance to knock, not extra energy. If the engine has been run on fuel below the octane it was designed for, the right fuel can stop the knock; above what the engine is designed for, a higher octane brings no gain in power (TM 9-8000 para 4-40 d). Full credit needs both. The octane the engine needs, and its timing, come from the manual (credit, not required). Credit, not required: a fuel's knock resistance does nothing to cool a hot spot, so it is not a cure for preignition"
+        "(d) Octane is the fuel's resistance to knock, not extra energy. On the ping: if it is knock and the engine has been run on fuel below the octane it was designed for, the right fuel can stop it. On power: above what the engine is designed for, a higher octane brings no gain in power (TM 9-8000 para 4-40 d). Full credit needs both: what the fuel can do for the ping, and no gain in power beyond the designed octane. The octane the engine needs, and its timing, come from the manual (credit, not required). Credit, not required: a fuel's knock resistance does nothing to cool a hot spot, so it is not a cure for preignition"
       ],
       "common_misconceptions": [
         "Thinks knock is the spark firing too early, so knock and preignition are the same thing",

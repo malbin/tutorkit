@@ -270,7 +270,10 @@
     gasBand: ["Gasoline engines", "Compression ratios of about 8 to 12 (Heywood, 1988)."],
     dieselBand: ["Diesels", "Compression ratios of about 12 to 24 (Heywood, 1988)."],
     realNote: ["Real engines", "In the engine data Heywood shows, the efficiency gains little more above a ratio of about 14."],
+    axisBreak: ["Axis cut", "The torque axis is cut here: it does not start at zero, so the falls on each side of the best timing look larger than they are."],
   };
+  // "Less power" draws both pistons at BDC, with no arrow: its own words for the piston.
+  const VP3 = Object.assign({}, VP, { piston: ["Piston", "Slides in the cylinder. Drawn at BDC, the bottom of its stroke: the intake stroke has just ended, and the piston will come back up on the compression stroke."] });
 
   /* ------------------------------------------------------------------------- one cylinder with its intake (F1 and F3) */
   // Local units: the cylinder's axis x = 0, the head's lower face (the fire deck) y = 0, y down; the bore 200 across. P maps to the
@@ -464,7 +467,7 @@
     host.innerHTML = `${seg("Show", "f1", Object.entries(F1S).map(([k, v]) => [k, v.label]))}
       <p class="l9-cap" aria-live="polite" data-r="cap"></p>
       <div class="l9-panels"><div class="l9-panel"><h4>One cylinder on its intake stroke</h4><div class="fig-engine" data-r="svg"></div></div></div>
-      <p class="l9-note">The piston is going down and the intake valve is open, so the cylinder is filling. Only the intake path is drawn; the exhaust port is cut short at the top of the head. A general drawing, not any one engine.</p>`;
+      <p class="l9-note">The piston is going down and the intake valve is open, so the cylinder is filling. The throttle is drawn partly open. Only the intake path is drawn; the exhaust port is cut short at the top of the head. A general drawing, not any one engine.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     legend(host, [["mix", "fuel and air mixed"], ["air", "air only"], ["metal", "cut metal"]]);
     const cap = R("cap");
@@ -472,13 +475,13 @@
       setPressed(host, "f1", state);
       R("svg").textContent = "";
       const alt = {
-        carb: "A cylinder cut through on its intake stroke. Air comes in at the top of a tube, picks up fuel at the carburetor, passes the throttle plate, runs along the intake manifold and the intake port, and goes past the open intake valve into the cylinder. Everything from the carburetor on is drawn dotted: fuel and air mixed. The exhaust valve is closed; a spark plug sits in the head.",
+        carb: "A cylinder cut through on its intake stroke. Air comes in at the top of a tube, picks up fuel at the carburetor, passes the throttle plate, runs along the intake manifold and the intake port, and goes past the open intake valve into the cylinder. Everything from the carburetor on is drawn dotted: fuel and air mixed, with the dots further apart after the partly open throttle. The exhaust valve is closed; a spark plug sits in the head.",
         port: "The same cylinder with port fuel injection. Air alone, drawn plain, comes down the tube, passes the throttle plate and runs along the intake manifold. An injector in the intake port sprays fuel toward the open intake valve; from there on, and in the cylinder, the drawing is dotted: fuel and air mixed. A spark plug sits in the head.",
         diesel: "The same cylinder as a diesel. Air alone, drawn plain, comes down the tube with no throttle, along the manifold and the port, past the open intake valve and into the cylinder, which holds air only. In the head, where the gasoline engine has its spark plug, is the diesel's injector, closed.",
       }[state];
       const svg = el("svg", { viewBox: "0 0 330 460", role: "group", "aria-label": alt }, R("svg"));
       const pat = patterns(svg);
-      const o = { fuel: state, crank: F1CRANK, lift: F1LIFT, throttle: THROTTLE.f1, density: "full" };
+      const o = { fuel: state, crank: F1CRANK, lift: F1LIFT, throttle: THROTTLE.f1, density: "part" };      // the throttle part-open: thinner after it
       const m = cylinder(svg, pat, o);
       const cr = m.crown, pc = P1(70, cr - 46);
       const mv = el("g", { "data-part": "piston" }, svg);
@@ -526,8 +529,8 @@
   ];
   const F5P = [
     { key: "normal", title: "Normal burning", at: 36, r: 0.92, start: SPARK, words: "Normal burning: one flame front from the spark plug crosses the chamber and burns all of the mixture." },
-    { key: "knock", title: "Knock", at: 11, r: 0.5, start: SPARK, self: { c: [-82, -12], r: 11 },
-      words: "Knock: after a normal spark, while the flame front is still on its way, the unburned mixture ahead of it at the far side lights by itself before the flame arrives." },
+    { key: "knock", title: "Knock", at: 22, r: 0.75, start: SPARK, self: { c: [-84, -6], r: 10 },
+      words: "Knock: after a normal spark, with the flame front most of the way across, the last of the unburned mixture, at the far side, lights by itself before the flame arrives." },
     { key: "pre", title: "Preignition", at: -28, rHot: 42, start: -40, noSpark: true,
       words: "Preignition: a hot spot, here the overheated head of the exhaust valve, lights the mixture during compression, before the spark. The plug has not fired yet." },
   ];
@@ -658,7 +661,7 @@
     lab(svg, "plug", L(...along(PLUG2, 66, 0)), 252, 22, ["Spark", "plug"], "start");
     if (which.chamber) lab(svg, "chamber", L(-20, -30), 4, 22, ["Combustion", "chamber"], "start");
     // a point of unburned mixture: on the far side, beyond any flame drawn
-    const unb = s.rHot ? L(30, -20) : s.r >= 0.9 ? L(-97, m.cr - 4) : L(-60, -16);
+    const unb = s.rHot ? L(30, -20) : s.r >= 0.7 ? L(-97, m.cr - 4) : L(-60, -16);
     lab(svg, "unburned", unb, 72, 76, ["unburned", "mixture"], "end");
     if (m.front && !s.rHot) {
       const r = +m.front.dataset.r, a = rad(170);
@@ -726,7 +729,7 @@
       lab(gsvg, "mixture", P1(-40, gm.crown - 60), 118, P1(0, gm.crown - 60)[1] + 4, ["fuel and", "air mixed"], "end");
       const afr = T(gsvg, 196, 112, "air-fuel ratio", 12); afr.setAttribute("data-r", "afr");
       el("tspan", { x: 196, dy: 14 }, afr).textContent = "about 15:1";
-      attachLabels(gsvg, R("gas"), VP);
+      attachLabels(gsvg, R("gas"), VP3);
       const dsvg = el("svg", { viewBox: "0 0 330 460", role: "group", "aria-label": `Diesel at ${s.label.toLowerCase()}: no throttle; the cylinder holds air only, the same at every load. The injector's spray, dashed because it comes near the end of the compression stroke, is ${s.fuel}.` }, R("die"));
       const dp = patterns(dsvg);
       cylinder(dsvg, dp, { fuel: "diesel", crank: F3CRANK, lift: F3LIFT, spray: s.spray });
@@ -735,7 +738,7 @@
       lab(dsvg, "dieselInjector", P1(...along(PLUG, 70, 0)), 236, 120, "Injector", "start");
       lab(dsvg, "dieselSpray", P1(...along(PLUG, -4 - s.spray * 0.7, 0)), 314, 300, ["fuel", "per", "cycle"], "end");
       lab(dsvg, "air", P1(-40, gm.crown - 60), 118, P1(0, gm.crown - 60)[1] + 4, ["air", "only"], "end");
-      attachLabels(dsvg, R("die"), VP);
+      attachLabels(dsvg, R("die"), VP3);
       R("gasRead").innerHTML = "<span></span><span></span>";
       R("gasRead").children[0].textContent = `Throttle: ${s.thrWords}`;
       R("gasRead").children[1].textContent = `After the throttle: ${s.press}`;
@@ -748,7 +751,7 @@
         part: "Part load. Gasoline: the throttle is partly open, the pressure after it below atmospheric, a medium amount of mixture at about 15:1. Diesel: the same air, a medium amount of fuel.",
         full: "Full load. Gasoline: the throttle is wide open, the pressure after it near atmospheric, the most mixture, still at about 15:1. Diesel: the same air, the most fuel.",
       }[state]);
-      keyBox(host, VP, ["airIn", "carburetor", "fuelIn", "throttle", "noThrottle", "manifold", "port", "intakeValve", "cylinder", "piston", "exhaustValve", "exPort", "plug", "dieselInjector", "dieselSpray", "head", "wall", "mixture", "air"]);
+      keyBox(host, VP3, ["airIn", "carburetor", "fuelIn", "throttle", "noThrottle", "manifold", "port", "intakeValve", "cylinder", "piston", "exhaustValve", "exPort", "plug", "dieselInjector", "dieselSpray", "head", "wall", "mixture", "air"]);
     }
     host.addEventListener("click", e => { const b = e.target.closest && e.target.closest("button[data-f3]"); if (b && host.contains(b)) render(b.dataset.f3); });
     render("idle");
@@ -766,7 +769,7 @@
       <p class="l9-cap" aria-live="polite" data-r="cap"></p>
       <div class="l9-panels"><div class="l9-panel"><h4>Pressure against cylinder volume, exhaust and intake strokes</h4><div class="fig-engine" data-r="svg"></div></div></div>
       <p class="l9-read" data-r="read"></p>
-      <p class="l9-note">The ideal-cycle picture: each pressure steady through its stroke. The lesson's worked example: swept volume 0.5 L, exhaust at 1.05 bar absolute; the intake pressures are illustrative.</p>`;
+      <p class="l9-note">The ideal-cycle picture: each pressure steady through its stroke. All the numbers are illustrative, from the lesson's worked example: swept volume 0.5 L, exhaust at 1.05 bar absolute, and the two intake pressures.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     const cap = R("cap");
     function render(state) {
@@ -940,7 +943,7 @@
   const F7N = { early: 45, best: 22, late: 0 };        // spark advances (not shown as numbers); best = the model's most torque
   const F7 = { X0: 46, X1: 316, Y0: 206, Y1: 40, TH0: -60, TH1: 100 };
   const f7x = th => F7.X0 + (th - F7.TH0) * (F7.X1 - F7.X0) / (F7.TH1 - F7.TH0);
-  const TQ = { X0: 46, X1: 300, Y0: 196, Y1: 62, N0: 0, N1: 50, LO: 0.7 };
+  const TQ = { X0: 46, X1: 300, Y0: 196, Y1: 62, N0: 0, N1: 50, LO: 0.7, BRK: 10 };      // BRK: where the axis is cut, above the corner
   const tqx = N => TQ.X0 + (N - TQ.N0) * (TQ.X1 - TQ.X0) / (TQ.N1 - TQ.N0);
   let M7CACHE = null;
   function model7() {
@@ -958,7 +961,7 @@
     host.innerHTML = `<div class="l9-panels">
         <div class="l9-panel" data-panel="pressure"><h4>Cylinder pressure against crank angle</h4><div class="fig-engine" data-r="p"></div></div>
         <div class="l9-panel" data-panel="torque"><h4>Torque against spark advance</h4><div class="fig-engine" data-r="t"></div></div></div>
-      <p class="l9-note">Curve shapes illustrative, from a simple model that uses the burn of "How much has burned, crank degree by crank degree" and loses some heat to the walls; no scale, no engine's numbers. The engine's speed and load are the same for all three. The dashed line marked 16 on the crank-angle axis is where the best timing's pressure peaks, about 16° after TDC.</p>`;
+      <p class="l9-note">Curve shapes illustrative, from a simple model that uses the burn of "How much has burned, crank degree by crank degree" and loses some heat to the walls; no scale, no engine's numbers. The engine's speed and load are the same for all three. The dashed line marked 16 on the crank-angle axis is where the best timing's pressure peaks, about 16° after TDC. The torque axis is cut (the break mark near its foot): it does not start at zero, so the falls on each side look larger than they are.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     legend(host, [["", "too early (dashed)", { line: true, dash: "7 4", width: 1.8 }], ["", "best (thick)", { line: true, width: 3 }], ["", "too late (dotted)", { line: true, dash: "1 4", width: 2.4 }], ["", "no burning (thin)", { line: true, width: 1 }]]);
     const M = model7(), py = p => F7.Y0 - p * (F7.Y0 - F7.Y1) / (M.pmax * 1.04);
@@ -994,7 +997,12 @@
     const ty = W => TQ.Y0 - (W / M.wBest - TQ.LO) * (TQ.Y0 - TQ.Y1) / (1 - TQ.LO);
     const tsvg = el("svg", { viewBox: "0 0 330 250", role: "group", "aria-label": "Torque against spark advance, without a scale: later spark on the left, earlier on the right. The curve rises to a broad, flat top at the best timing and falls on both sides. The three timings of the pressure chart are marked on it: too late at the left, best at the top, too early at the right." }, R("t"));
     el("line", { x1: TQ.X0, x2: TQ.X1 + 10, y1: TQ.Y0, y2: TQ.Y0, stroke: "var(--ink)", "stroke-width": 1.2 }, tsvg);
-    el("line", { x1: TQ.X0, x2: TQ.X0, y1: TQ.Y0, y2: TQ.Y1 - 14, stroke: "var(--ink)", "stroke-width": 1.2 }, tsvg);
+    // the torque axis starts at TQ.LO of the best torque, not at zero: drawn cut, with a break mark
+    el("line", { x1: TQ.X0, x2: TQ.X0, y1: TQ.Y0, y2: TQ.Y0 - TQ.BRK, stroke: "var(--ink)", "stroke-width": 1.2 }, tsvg);
+    el("line", { x1: TQ.X0, x2: TQ.X0, y1: TQ.Y0 - TQ.BRK - 6, y2: TQ.Y1 - 14, stroke: "var(--ink)", "stroke-width": 1.2 }, tsvg);
+    const brk = part(VP, "axisBreak", tsvg);
+    brk.dataset.gap = `${TQ.Y0 - TQ.BRK - 6},${TQ.Y0 - TQ.BRK}`;
+    [0, 6].forEach(d => el("line", { x1: TQ.X0 - 6, x2: TQ.X0 + 6, y1: TQ.Y0 - TQ.BRK - d + 3, y2: TQ.Y0 - TQ.BRK - d - 3, stroke: "var(--ink)", "stroke-width": 1.4 }, brk));
     T(tsvg, TQ.X0 - 4, 18, "torque (no scale)", 12);
     T(tsvg, TQ.X0, TQ.Y0 + 20, "later", 12); T(tsvg, TQ.X1 + 10, TQ.Y0 + 20, "earlier", 12, { "text-anchor": "end" });
     T(tsvg, (TQ.X0 + TQ.X1) / 2, TQ.Y0 + 40, "spark advance", 12, { "text-anchor": "middle" });
@@ -1008,7 +1016,7 @@
     lab(tsvg, "late", [tqx(F7N.late), ty(M.tq[0][1])], tqx(F7N.late) + 14, ty(M.tq[0][1]) + 34, "too late", "start");
     lab(tsvg, "early", [tqx(F7N.early), ty(M.tq.find(q => q[0] === F7N.early)[1])], tqx(F7N.early) + 10, ty(M.tq.find(q => q[0] === F7N.early)[1]) + 30, "too early", "end");
     attachLabels(tsvg, R("t"), VP);
-    keyBox(host, VP, ["motored", "early", "best", "late", "sparks", "peakMark", "torque", "bestMark"]);
+    keyBox(host, VP, ["motored", "early", "best", "late", "sparks", "peakMark", "torque", "bestMark", "axisBreak"]);
   }
 
   /* --------------------------------------------------------------------------------- F8 Squeeze more, get more work */
