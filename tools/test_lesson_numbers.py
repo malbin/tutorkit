@@ -98,12 +98,47 @@ class BuiltPageTests(Box):
         page, index = ((out / f).read_text(encoding="utf-8") for f in ("L0.html", "index.html"))
         self.assertIn("<title>Lesson 2: after Lesson 1</title>", page)
         self.assertIn("· Lesson 2 of 2</div>", page)
-        self.assertIn("lesson id <code>L0</code>", page)
+        self.assertNotIn("lesson id <code>", page)          # no maintainers' line with the ids
+        self.assertNotIn("For maintainers", index)
         data = json.loads(page.split('id="lesson-data">')[1].split("</script>")[0])
         self.assertEqual((data["lessonId"], data["lessonName"]), ("L0", "Lesson 2"))
         self.assertIn("Builds on Lesson 1.", data["markdown"])
         self.assertIn('<span class="sr">Lesson </span>2</span><h4 class="lesson-title"><a href="L0.html">after Lesson 1</a></h4>', index)
         self.assertLess(index.index('<span class="sr">Lesson </span>1<'), index.index('<span class="sr">Lesson </span>2<'))
+
+    def test_index_shows_material_not_written_yet(self):
+        """Every module stands on the index in the decided order. A lesson without a page, each planned topic and a module with
+        nothing under it get a plain "Not written yet" entry: no link, no number, no id, no status."""
+        course = json.loads((self.folder / "curriculum.json").read_text(encoding="utf-8"))
+        course["lessons"].append(dict(copy.deepcopy(course["lessons"][0]), id="L7", title="planned after L0", status="draft", objectives=[],
+                                      prerequisite_lesson_ids=["L0"], lesson_file="lessons/L7.md", assessment_file="assessments/L7.json"))
+        course["modules"][0]["lesson_ids"].append("L7")
+        course["modules"][0]["planned_topics"] = [{"topic": "Bearings and the flywheel", "sources": ["x"]}]
+        course["modules"][1]["planned_topics"] = [{"topic": "Governors (scope to confirm)", "sources": ["x"]}, "Fuel supply"]
+        course["modules"].append({"id": "M3", "title": "Lubrication", "status": "draft", "lesson_ids": []})
+        course["module_order_decision"] = {"order": ["M1", "M3", "M2"]}
+        (self.folder / "curriculum.json").write_text(json.dumps(course), encoding="utf-8")
+        out = Path(self.tmp.name) / "site"
+        build_site.build("d2", out)
+        index = (out / "index.html").read_text(encoding="utf-8")
+        lessons = index.split('<section class="lessons"')[1].split("</section>")[0]
+        groups = {m: body for m, body in re.findall(r'<h3 class="module">([^<]*)</h3>(.*?)(?=<h3 class="module">|$)', lessons, re.S)}
+        self.assertEqual(list(groups), ["m", "Lubrication", "m2"])
+        planned = lambda body: re.findall(r"<li>(.*?)</li>", body.split('<ul class="planned">')[1].split("</ul>")[0])
+        label = '<span class="label">Not written yet</span>'
+        # a module with written lessons, a lesson record with no page, and a planned topic
+        self.assertIn('<a href="L1.html">', groups["m"])
+        self.assertIn('<a href="L0.html">', groups["m"])
+        self.assertEqual(planned(groups["m"]), [f'<span class="what">planned after Lesson 2</span> {label}',
+                                                f'<span class="what">Bearings and the flywheel</span> {label}'])
+        self.assertEqual(planned(groups["Lubrication"]), [label])
+        self.assertEqual(planned(groups["m2"]), [f'<span class="what">Governors</span> {label}', f'<span class="what">Fuel supply</span> {label}'])
+        for body in groups.values():
+            listed = body.split('<ul class="planned">')[1]
+            self.assertNotIn("<a ", listed)
+            self.assertNotRegex(listed, r"L\d|M\d|draft|class=\"num\"|\d{4}-\d\d")
+        self.assertFalse((out / "L7.html").exists())
+        self.assertNotIn("L7.html", index)
 
     def test_study_prints_the_number_beside_the_id(self):
         study.set_position("d2", "L0", "Orientation")
