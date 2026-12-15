@@ -449,6 +449,32 @@ class ValidationReportTests(Box):
         with self.assertRaisesRegex(ValueError, "missing evidence"):
             self.add(dict(PASS_ROUND, outcome="FAIL", findings=[dict(MAJOR, evidence="")]))
 
+    def test_trimmed_history_keeps_finding_ids_above_the_old_maximum(self):
+        self.add(dict(self.fail_round(), findings=[dict(MAJOR), dict(MAJOR), dict(MAJOR)]))
+        self.add(dict(PASS_ROUND, verified_previous=[{"id": f"L1-F00{i}", "status": "resolved", "note": "fixed"}
+                                                     for i in (1, 2, 3)]))
+        self.decide()
+        note = dict(MAJOR, severity="note")
+        self.add(dict(PASS_ROUND, gates=dict(PASS_ROUND["gates"], B="PASS_WITH_NOTES"), outcome="PASS_WITH_NOTES",
+                      findings=[note]))
+        self.decide()
+        rep = quality.load_report(self.folder, "L1")
+        rep["cycles"] = rep["cycles"][-1:]           # what trimming the public copy does
+        rep["trimmed"] = {"cycles": 1, "last_finding_number": 4}
+        with self.assertRaisesRegex(ValueError, "history_note"):
+            quality.check_report(rep)
+        rep["history_note"] = "1 earlier review cycle was removed."
+        quality.check_report(rep)
+        quality._save_report(self.folder, "L1", rep)
+        self.assertEqual(self.state()["state"], "approved")
+        r = self.add(dict(PASS_ROUND, gates=dict(PASS_ROUND["gates"], B="PASS_WITH_NOTES"), outcome="PASS_WITH_NOTES",
+                          findings=[note]))
+        self.assertEqual([f["id"] for f in r["findings"]], ["L1-F005"])   # not L1-F002, used by a removed cycle
+        out = io.StringIO()
+        with redirect_stdout(out):
+            study.show_validation("d2", "L1")
+        self.assertIn("cycle 3 round 1", out.getvalue())                  # cycles keep their original numbers
+
     def test_packet_has_depth_and_excludes_generator_notes(self):
         c = self.course()
         c["lessons"][0]["reviews"] = [{"notes": "GENERATOR-RATIONALE"}]

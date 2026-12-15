@@ -1866,7 +1866,9 @@ def show_validation(domain, lesson_id, add=None, decide=False, stop=False, notes
     print(f"{lesson_id}: validation state {state['state']}" + (f" ({state.get('outcome')})" if state.get("outcome") else ""))
     if not report:
         return state
-    for ci, c in enumerate(report["cycles"], 1):
+    if report.get("trimmed"):
+        print(f"  {report['history_note']}")
+    for ci, c in enumerate(report["cycles"], 1 + (report.get("trimmed") or {}).get("cycles", 0)):
         for r in c["rounds"]:
             opened = [f for f in r["findings"] if f["status"] == "open"]
             print(f"  cycle {ci} round {r['round']} {r['date'][:10]} {r['outcome']:16} gates "
