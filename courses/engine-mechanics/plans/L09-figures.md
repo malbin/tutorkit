@@ -2,6 +2,8 @@
 
 Figure set: **FIG-L09** (lesson L09, `lessons/L09.md`), to be built in `visuals/figures.json` and a new `visuals/l09-figures.js`, with its claims (`claims/FIG-L09.json`) and its validation as its own artifact, the way FIG-L05 to FIG-L08 were built. Written 2026-12-15 with the blueprint `plans/L09.md`, before the lesson text or the bank exists. Nothing here is built yet. Titles, placements and "never show" lists must be checked against the lesson page and bank once they are written; the bank items are referred to by their blueprint letters A to F (planned ids Q51 to Q56).
 
+**Updated 2026-12-15 after the lesson page and bank were written** (text author). The bank is Q51 (A) to Q56 (F). The page names every figure by the exact title below, at the place given under Placement; the twelve titles and placements are unchanged. What changed: the "never show" lists for A, B, C, E and F now name the bank's own numbers and parts (bank item C moved to other causes, see below); F6's readouts are solved; F8's note cites pp. 196-197. The page also leaves some facts to the bank that the blueprint had put on the page (no octane-gain statement, no "retard does not cure preignition", no "knock mainly at wide-open throttle", no diesel-knock direction with compression ratio, no backflow at overlap); no figure may state them either.
+
 The lesson page will refer to each figure by the exact title below, in quotes. There are twelve: eight drawn figures and charts the lesson teaches from, and four folded "as the manual draws it" figures. All drawn figures are static or have a toggle; one chart (F6) has a slider, because a source gives its model (Heywood p. 390). No animation is proposed.
 
 | # | Title (exact) | Section heading | Kind |
@@ -32,12 +34,12 @@ F1b and F3b come from one manual page; the builder may merge them into one folde
 - **Captions** say when a drawing is a general example. The engines in the sources are of the 1980s; captions that describe a "typical" engine say so.
 - **Parts lists.** Every drawn figure has a folded, keyboard-reachable list "List of the parts drawn, with what each does", worded as the lesson teaches it, giving no bank or practice answer.
 - **Never show (bank answers, items A-F), on the figure, in hovers, in parts lists or in captions:**
-  - A: a spark timing written as an angle with a speed beside it, or any milliseconds readout; any timing value chosen for item A.
-  - B: a gasoline engine with the throttle wide open and less fuel; a mixture labelled "too lean to burn"; the pumping-work numbers chosen for item B.
-  - C: any cause of knock other than the compression ratio labelled as a cause (no spark-advance, cooling, mixture or octane arrows on F5 or F8); "more octane, more power" or its denial.
-  - D: one engine shown at full and part throttle together with its spark timing or knock risk; a timing control on F3 or a throttle control on F6 or F7.
-  - E: a machined cylinder head; a clearance-volume control; points on F8 at compression ratios other than 8, 10 and 16.
-  - F: a noise symbol; any "advance to cure ping" or "retard to cure ping" text; a hot spot drawn together with a spark-timing control.
+  - A (Q51): a spark timing written as an angle with a speed beside it, or any milliseconds readout; the bank's 18° BTDC, 750 and 3000 rpm, 4.0 and 1.0 ms; a crank drawn at TDC with both valves open and labelled as the timing point.
+  - B (Q52): a gasoline engine with the throttle wide open and less fuel; a mixture labelled "too lean to burn" or any ratio leaner than TM's 17:1 (the bank's 45:1); why a diesel can burn lean overall (a spray burning where it finds air, drawn as an explanation); the bank's pumping-work numbers (39 J and 12 J, 0.6 L, 1.03 bar, 0.38 and 0.83 bar).
+  - C (Q53): any cause of knock other than the compression ratio labelled as a cause: no spark-advance, cooling or radiator, coolant or wall temperature, mixture strength, or intake-air temperature arrows on F5 or F8; nothing on diesel knock and the compression ratio (the page says only that diesel knock is a different event).
+  - D (Q54): one engine shown at full and part throttle together with its spark timing or knock risk; a timing control on F3 or a throttle control on F6 or F7; "knock mainly at full throttle" in any caption.
+  - E (Q55): a machined cylinder head; a clearance-volume control; points on F8 at compression ratios other than 8, 10 and 16 (the bank uses 9 and 11, from 480 cm³ with 60 and 48 cm³); any fuel-saving percentage.
+  - F (Q56): a noise symbol; any "advance to cure ping" or "retard to cure ping" text, or that retarding does not stop preignition; a hot spot drawn together with a spark-timing control; "more octane, more power" or its denial, or that octane is not energy.
 - **Never show (practice answers):** session 1 partly guided 3 (17.5 J; F4's toggle has only the 0.40 and 0.95 bar states); session 1 on your own 4 (gas flowing back through the intake valve during overlap: no figure draws the overlap); session 2 partly guided 6 (any burn at 4000 rpm, 60 degrees or 44 degrees before TDC); session 2 on your own 8 (a central plug or two plugs).
 - Manual drawings are hard to read at phone width: they are folded extras, and no drawn figure depends on reading their small print.
 
@@ -122,7 +124,7 @@ F1b and F3b come from one manual page; the builder may merge them into one folde
   3. Panel 1 is identical to F2's last panel except for crank angle labels.
   Compare against: TM 9-8000 Figs. 4-76, 4-77 and 4-78 (PDF pages 163, 164, 165, image 1 each).
 - **Caption:** "Three ways the mixture can burn. Normally the flame from the spark plug burns it all. In knock, the last of the unburned mixture, squeezed and heated by the burning gas behind the flame, lights by itself before the flame reaches it. In preignition a hot spot lights the mixture before the spark. Drawings illustrative."
-- **Never show:** any cause of knock (item C); any spark-timing control or "advance" or "retard" text (items D and F); a noise symbol (item F).
+- **Never show:** any cause of knock (item C); any spark-timing control or "advance" or "retard" text (items D and F); a noise symbol (item F); the word "explosion" in panel 2's label or the caption (the lesson avoids it, glossary entry knock).
 
 ## F5b "Normal combustion, detonation and preignition, as the manual draws them" (folded manual drawing)
 
@@ -135,7 +137,7 @@ F1b and F3b come from one manual page; the builder may merge them into one folde
 - **Chart:** fraction of the mixture burned (0 to 1, up) against crank angle (-60 to +80 degrees, along), with TDC on the compression stroke marked as 0. A shaded band left of TDC marks "piston still rising"; right of it "piston going down".
 - **Control:** slider "Spark at N degrees before TDC", N from 0 to 40 (Heywood p. 17's range is 10-40; 0 is included to show TM's "spark at TDC" case). Readout: "burned before TDC: x percent" and "half burned at y degrees after TDC".
 - **Rule (exact for the model, from Heywood p. 390):** burned fraction x(theta) = 1 - exp(-a ((theta - theta_s) / dtheta)^(m + 1)) for theta > theta_s, else 0, with a = 5 and m = 2 (Heywood: fitted to measured engines), theta_s the spark angle (= -N), and dtheta = 60 crank degrees (inside Heywood's 30-90, p. 374; say "chosen for the drawing"). The model's start of burning is put at the spark; the caption says that real burning has a short delay after the spark (Heywood p. 390, flame development).
-- **Readouts to check (solved by script before building):** the burned fraction at TDC and the angle of half burned, for N = 0, 10, 20, 30, 40.
+- **Readouts to check (solved by script before building):** the burned fraction at TDC and the angle of half burned, for N = 0, 10, 20, 30, 40. Solved by the text author's script (2026-12-15): N = 0: 0 % burned at TDC, half burned at 31.1° ATDC; N = 10: 2.3 %, 21.1° ATDC; N = 20: 16.9 %, 11.1° ATDC; N = 30: 46.5 %, 1.1° ATDC; N = 40: 77.3 %, half burned 8.9° before TDC. Half burned always comes 31.05° after the spark (60 × (ln 2 / 5)^(1/3)). The page's tutor note uses the slider at 20° and 30° BTDC (more burns before TDC); that is consistent with these readouts.
 - **Physical facts to check:** the curve is S-shaped, starts at the spark and ends at 1 about dtheta later; moving the spark earlier moves the whole curve left without changing its shape; the curve never decreases.
 - **Caption:** "How much of the mixture has burned at each crank angle, for a spark at the angle you choose. The S-shaped curve is a formula fitted to measured engines (Heywood, 1988), with the burn drawn as 60 crankshaft degrees. Illustrative; the spark timing for any engine comes from its manual."
 - **Never show:** any speed, milliseconds or time readout (items A and partly guided 6); any throttle control or knock warning (item D); a pressure curve (F7 does that, static).
@@ -163,7 +165,7 @@ F1b and F3b come from one manual page; the builder may merge them into one folde
 ## F8 "Squeeze more, get more work: compression ratio and ideal efficiency" (drawn chart, static)
 
 - **Placement:** Worked examples, continued: knock and spark timing, after worked example 7's first paragraph.
-- **Chart:** ideal efficiency (0 to 0.7, up) against compression ratio (4 to 24, along), the curve 1 - r^(-0.3). Two horizontal bands under the axis: "gasoline engines, about 8 to 12" and "diesels, about 12 to 24" (Heywood p. 10). Points marked at r = 8, 10 and 16 with their values 0.464, 0.499 and 0.565 (worked example 7, solved by script). A note at r = 14: "real engines: little further gain above about 14 (Heywood p. 197)".
+- **Chart:** ideal efficiency (0 to 0.7, up) against compression ratio (4 to 24, along), the curve 1 - r^(-0.3). Two horizontal bands under the axis: "gasoline engines, about 8 to 12" and "diesels, about 12 to 24" (Heywood p. 10). Points marked at r = 8, 10 and 16 with their values 0.464, 0.499 and 0.565 (worked example 7, solved by script). A note at r = 14: "real engines: little further gain above about 14 (Heywood pp. 196-197)". (The sentence is on p. 196, page image checked, and runs on to p. 197.)
 - **Physical facts to check:** the curve rises steeply at low ratios and flattens; it passes through the three points; the bands match Heywood's ranges.
 - **Caption:** "The ideal-cycle efficiency rises with compression ratio, fast at first and then more slowly (gamma = 1.3, Heywood, 1988). Real engines reach less. Knock holds a gasoline engine's compression ratio down; a diesel has no such limit."
 - **Never show:** any other marked point (item E); a knock line, octane labels or a clearance-volume control (items C and E).

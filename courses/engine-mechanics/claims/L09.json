@@ -1,0 +1,1443 @@
+{
+  "lesson_id": "L09",
+  "reviewed": "2026-12-15",
+  "reviewer": "authoring context (generator), claude-opus-5-5, 2026-12-15: TM 9-8000 text layer (paras 2-13, 2-24, 2-25, 2-26 d, 4-11 to 4-13, 4-16, 4-25, 4-26, 4-37, 4-40, 5-5, 15-8; Definition of Terms, PDF pp. 738-760); Heywood page images (scans 0019 L: p. 8; 0020 L: p. 10; 0023 L/R: pp. 16-17; 0024 R: p. 19; 0027 R: p. 25; 0028 R: p. 27; 0033 R: p. 37; 0038 R: p. 47; 0099 L/R: pp. 168-169; 0100 L: p. 170; 0113 L/R: pp. 196-197; 0127 L: p. 224; 0155 L/R: pp. 280-281; 0202 L/R: pp. 374-375; 0212 L: p. 394; 0241 R: p. 453; 0250 L: p. 470; 0261 L: p. 492) and text layer (pp. 7, 38, 371-372, 390, 450-452); MIT 2.61 lecture 1 p. 3 (text); DOE ME-01 pp. 2-3 (text layer). Not a validator review.",
+  "claims": [
+    {
+      "id": "L09-C01",
+      "text": "Heywood treats the method of ignition (spark or compression) as the primary feature for classifying engines; the fuel, the way the mixture is prepared, the load control and the combustion follow from it.",
+      "where": "Orientation (big picture)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.2, pp. 7-8 (method of ignition the primary classifying feature; fuel, mixture preparation, load control and combustion follow; page image scan 0019 L checked for p. 8)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C02",
+      "text": "A diesel compresses air only and its fuel, injected near the end of compression, lights by itself in the hot air; a gasoline engine compresses a mixture of fuel and air and lights it with a timed spark.",
+      "where": "Orientation; Core definitions (big picture); Worked example 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13 a(1)-(3), p. 2-10 (ignition by spark against heat of compression; where fuel and air mix)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17 and sec. 1.7, p. 27 (page images scans 0023 R and 0028 R checked)"
+        }
+      ],
+      "note": "Carried from L01 (L01-O3); restated here as the base of every contrast."
+    },
+    {
+      "id": "L09-C03",
+      "text": "TM 9-8000 is dated 1985 with Change 1 of 1988 and Heywood's textbook 1988; the gasoline engines they describe are of the 1980s (carburetors, distributors, early port injection, centrifugal and vacuum advance, computer control beginning). The lesson teaches the principles and makes no claim about engines on sale now.",
+      "where": "Orientation (About the sources); Counterexamples (numbers from the 1980s); Spark timing 6",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Change 1 (1988); paras 4-11 to 4-28 (carburetors and fuel injection); para 15-8 d (computer control)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 17 (distributor, carburetor, port injection), pp. 37-38 (stratified charge, 1988)"
+        }
+      ],
+      "note": "Owner decision 5 for L09 (blueprint open question 5): teach the principles from the 1980s sources and say plainly that the engines are of that period. Technology-status claims would need MIT 2.61's spark-ignition lectures, which are not held."
+    },
+    {
+      "id": "L09-C04",
+      "text": "A spark plug is an assembly with a pair of electrodes that gives a spark gap inside the cylinder; the spark across the gap lights the mixture.",
+      "where": "Core definitions (spark plug); Core mechanism",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, 'Spark Plug' (PDF p. 756); para 4-40 b(1), p. 4-53 (as the spark jumps the gap a small ball of flame forms in it)"
+        }
+      ],
+      "note": "'Screwed into the cylinder head' and 'a high voltage makes the spark jump' are plain-language additions: TM's Definition 'Ignition Distributor' (PDF p. 749: high-voltage surges sent to the plugs) and Heywood p. 17 (high voltage across the plug electrodes; scan 0023 R checked) support the voltage; the plug's place in the head is drawn in TM Fig. 4-76 (viewed in the planning pass)."
+    },
+    {
+      "id": "L09-C05",
+      "text": "The intake manifold is the set of passages from the carburetor to the cylinders through which the mixture flows; with port injection it carries air.",
+      "where": "Core definitions (intake manifold; big picture)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, 'Intake Manifold' (PDF p. 750)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17 (port injection into each intake port; page image scan 0023 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C06",
+      "text": "A carburetor mixes fuel into the air flowing through it and delivers the mixture to the intake manifold.",
+      "where": "Core definitions (carburetor; big picture)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, 'Carburetor' (PDF p. 741); para 4-11, p. 4-14"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 16 (carburetor; page image scan 0023 L checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C07",
+      "text": "With port fuel injection an injector for each cylinder sprays fuel into the intake port, near the intake valve; TM also defines fuel injection directly into the cylinders, a different arrangement.",
+      "where": "Core definitions (port fuel injection); Counterexamples (direct injection)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-25, p. 4-40 (fuel injected at the intake port of each cylinder, near the intake valve); Definition of Terms, 'Fuel Injection' (PDF p. 747: directly into cylinders or into the manifold just ahead of them)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17 (injection into each intake port; page image scan 0023 R checked)"
+        }
+      ],
+      "note": "TM para 4-28 uses 'direct port injection' for port injection; the page never uses that phrase (glossary avoid note)."
+    },
+    {
+      "id": "L09-C08",
+      "text": "The air-fuel ratio is the ratio of air to fuel by weight (mass): 15:1 means 15 kg of air for each kilogram of fuel.",
+      "where": "Core definitions (air-fuel ratio)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-12, p. 4-14 (the ratio is the relationship by weight; in a 12:1 mixture the air is 12 times as heavy as the fuel)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 16 (air and fuel mass flow rates; page image scan 0023 L checked)"
+        }
+      ],
+      "note": "Resolved conflict: TM 9-8000's Definition of Terms entry 'Air-Fuel Ratio' (PDF p. 738) says the ratio of volumes. Para 4-12 itself says by weight and shows how different a ratio by volume would be; Heywood uses mass flows. Para 4-12 and Heywood govern (owner decision 7); recorded in the glossary note."
+    },
+    {
+      "id": "L09-C09",
+      "text": "In TM 9-8000's average gasoline engine the operating range of air-fuel ratio was about 9:1 to about 17:1 (the low end rich, the high end lean), and about 15:1 at a steady speed; Heywood gives the air-to-fuel mass ratio as held at about 15 for reliable combustion, with a schematic part-load range of roughly 12 to 18.",
+      "where": "Core definitions (air-fuel ratio; rich and lean); Core mechanism, continued: the throttle 1; Q52(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-12, pp. 4-14 to 4-15"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 16 (held at about 15; page image scan 0023 L checked); sec. 7.1, pp. 280-281, Fig. 7-1 (schematic range; page images scans 0155 L and R checked)"
+        }
+      ],
+      "note": "Dated (1985/1988). The 9:1 and 17:1 ends are TM's alone; TM cannot verify a typical-range claim on its own, so the status rests on Heywood's 'about 15' and Fig. 7-1, which agree with the middle of TM's range."
+    },
+    {
+      "id": "L09-C10",
+      "text": "A rich mixture has a high proportion of fuel (lower air-fuel ratio); a lean mixture has a high proportion of air (higher ratio).",
+      "where": "Core definitions (rich mixture, lean mixture)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-12, p. 4-14; Definition of Terms, 'Rich Mixture' (PDF p. 755) and 'Lean Mixture' (PDF p. 750)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C11",
+      "text": "The throttle valve, usually a flat round plate that tilts with its shaft, regulates the engine's speed and power output by restricting the intake.",
+      "where": "Core definitions (throttle); Core mechanism, continued: the throttle 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-13, p. 4-15"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17 (intake throttled below atmospheric when less than maximum power is wanted; page image scan 0023 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C12",
+      "text": "A partly closed throttle holds the pressure after it below atmospheric (manifold vacuum); at idle the throttle is almost closed and the vacuum under it is high, meaning the pressure is far below atmospheric. The less power wanted, the more the throttle is closed and the lower that pressure.",
+      "where": "Core definitions (manifold vacuum); Core mechanism, continued: the throttle 2; Worked example 1; Q54(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-16 b(1), p. 4-17 (throttle almost closed at idle, high vacuum under it); para 4-26 b, p. 4-40 (the throttle regulates manifold vacuum); para 15-8 b, p. 15-15 (vacuum in the intake manifold at part throttle)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17 (page image scan 0023 R checked)"
+        }
+      ],
+      "note": "'Mechanics speak of vacuum though it is only a lower pressure' is a plain-language gloss, consistent with L07's wording. The existing glossary entry 'throttle' cites para 4-16 b(1) at p. 4-16; the text layer puts it on printed p. 4-17 (reported, not changed here)."
+    },
+    {
+      "id": "L09-C13",
+      "text": "The flame front is the edge of the flame where burning takes place; behind it is burned gas, ahead of it unburned mixture.",
+      "where": "Core definitions (flame front); Core mechanism",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 b(3) and c, p. 4-54"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, pp. 371-372 (text layer: a turbulent flame propagating through the premixed charge)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C14",
+      "text": "In a gasoline engine the spark starts a small flame at the plug gap; it grows and then sweeps across the chamber as a front, burning the mixture in its path, until it reaches the walls.",
+      "where": "Core mechanism (one flame, started at one point)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 b(1)-(3), pp. 4-53 to 4-54; Fig. 4-76"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, pp. 371-372 (text layer)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C15",
+      "text": "In a diesel the fuel is injected as a spray into the hot compressed air and ignites where it has mixed with the air.",
+      "where": "Core mechanism (contrast); Q52(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (page image scan 0028 R checked)"
+        }
+      ],
+      "note": "Carried from L01."
+    },
+    {
+      "id": "L09-C16",
+      "text": "TM describes three stages of normal burning: a small ball of flame forms at the plug gap and grows slowly without measurable pressure; it breaks into fingers of flame with a slight rise in pressure; then the front sweeps across the chamber, where most of the burning and the rise in pressure occur. The flame sweeps from the plug toward the walls, so the part farthest from the plug burns last.",
+      "where": "Core mechanism 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 b(1)-(3), pp. 4-53 to 4-54; para 4-40 c, p. 4-54 (the flame sweeps from the plug toward the walls)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C17",
+      "text": "From the spark to the end of burning the crank turns some 30 to 90 degrees (flame development plus propagation), in Heywood's figures.",
+      "where": "Core mechanism 2; Spark timing 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 374 (page image scan 0202 L checked)"
+        }
+      ],
+      "note": "Dated 1988; the page says 'for the engines of his time'."
+    },
+    {
+      "id": "L09-C18",
+      "text": "Because the burn takes tens of crank degrees, it starts before TDC and ends well after it; 'explosion' is the wrong picture of normal burning, which is a travelling flame.",
+      "where": "Core mechanism 2",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 b(3), p. 4-54 (normal burning is progressive); Fig. 2-52, p. 2-33"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 374"
+        }
+      ],
+      "note": "Follows from L09-C16 and L09-C17. TM's Fig. 2-52 calls normal burning an explosion; the lesson does not use the word for normal burning (blueprint)."
+    },
+    {
+      "id": "L09-C19",
+      "text": "In a diesel the injection timing decides when burning starts; in a gasoline engine the mixture is already present, so the spark decides it: the ignition timing.",
+      "where": "Core mechanism 3",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-25 a-c, pp. 2-32 to 2-33; Definition of Terms, 'Ignition Timing' (PDF p. 749)"
+        }
+      ],
+      "note": "Injection timing is L01's (concept injection-timing); ignition timing from TM para 2-25. The diesel side leaves out the short ignition delay, which L01 teaches."
+    },
+    {
+      "id": "L09-C20",
+      "text": "For even distribution to every cylinder the fuel must be vaporized and mixed with the air in the manifold before it enters the combustion chamber; a flame started at one point can only travel through fuel already spread through the air, so the mixture is made before the cylinder, by a carburetor or port injectors.",
+      "where": "Core mechanism 4; Q52(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-37 d, p. 4-53 (fuel distribution); para 2-13 a(3), p. 2-10"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, pp. 16-17 (carburetor and port injection; the intake manifold heated for faster evaporation and more uniform distribution between cylinders; page images scans 0023 L and R checked)"
+        }
+      ],
+      "note": "The flame-needs-a-ready-mixture link is the blueprint's reasoning from L09-C14; the sources give the practice (vaporize and mix before the chamber)."
+    },
+    {
+      "id": "L09-C21",
+      "text": "The mixture must stay within a narrow range: too little fuel and the flame does not carry reliably; too much and not all the fuel burns.",
+      "where": "Core mechanism, continued: the throttle 1; Q52(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 16 (ratio held at about 15 for reliable combustion; scan 0023 L checked); sec. 7.1, p. 281 (excess air slows the burn and makes it less steady, which limits dilution; scan 0155 R checked)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3 (more fuel does not add speed beyond the point where it burns all the air available)"
+        }
+      ],
+      "note": "The rich side rests on DOE ME-01 p. 3's oxygen limit; the page does not quantify either limit beyond TM's 9:1 to 17:1."
+    },
+    {
+      "id": "L09-C22",
+      "text": "At full load a diesel burns fuel of only about 5 percent of the air's mass (about 20 parts of air to one of fuel), and at part load it runs far leaner overall.",
+      "where": "Core mechanism, continued: the throttle 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 27 (page image scan 0028 R checked); sec. 10.1, p. 492, item 5 (very lean at part load; page image scan 0261 L checked)"
+        }
+      ],
+      "note": "'About 20 parts of air to one of fuel' is 1 / 0.05, arithmetic. The page does not say why the diesel can burn so lean overall: Q52(b) asks it."
+    },
+    {
+      "id": "L09-C23",
+      "text": "To make less power a gasoline engine admits less air and meters the fuel to match, so the ratio stays in range; the throttle does this by narrowing the intake, and the pressure after it falls below atmospheric.",
+      "where": "Core mechanism, continued: the throttle 2; Worked example 1; Q54(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13 a(4), p. 2-10; para 4-13, p. 4-15"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, pp. 16-17 (the throttle controls the combined air and fuel flow; page images scans 0023 L and R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C24",
+      "text": "A diesel at a given speed takes in essentially the same air at any load and varies only the fuel injected.",
+      "where": "Core mechanism, continued: the throttle 2; Worked example 1",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.7, p. 25 (page image scan 0027 R checked)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13 a(4), p. 2-10"
+        }
+      ]
+    },
+    {
+      "id": "L09-C25",
+      "text": "Pumping work is the work transfer between the piston and the gas during the intake and exhaust strokes; in a naturally aspirated engine, with the intake pressure below the exhaust pressure, the work goes from the piston to the gas.",
+      "where": "Core mechanism, continued: the throttle 3; Worked example 2",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.4, p. 47 (page image scan 0038 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C26",
+      "text": "In the ideal cycle (each pressure steady through its stroke), pumping work per cycle = (exhaust pressure - intake pressure) x displacement.",
+      "where": "Core mechanism, continued: the throttle 3; Worked example 2; Partly guided 3; Q52(c)",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.3, pp. 168-169 (pumping work; pmep = pe - pi for pi < pe; page images scans 0099 L and R checked)"
+        }
+      ],
+      "note": "The page derives it from L03's work = pressure x swept volume applied to each stroke (L09-C27)."
+    },
+    {
+      "id": "L09-C27",
+      "text": "A steady pressure through one stroke does work equal to pressure x swept volume, so the exhaust stroke costs pe x displacement and the intake stroke gives back pi x displacement.",
+      "where": "Prerequisites taught here 3; Core mechanism, continued: the throttle 3",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "physics",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "openstax-college-physics-2e",
+          "loc": "sec. 7.1, pp. 272-274 (work = force x distance; the joule); sec. 11.3, pp. 448-449 (pressure = force / area)"
+        }
+      ],
+      "note": "Carried from L03 (pressure x area = force) and L03's work per cycle = bmep x displacement: force pA through stroke s is work pAs = p x swept volume."
+    },
+    {
+      "id": "L09-C28",
+      "text": "The unthrottled diesel has little pumping work, one reason for its better fuel use at part load than a throttled gasoline engine.",
+      "where": "Core mechanism, continued: the throttle 3; Partly guided 3",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.1, p. 492, item 3 (page image scan 0261 L checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C29",
+      "text": "Worked example 1's table: gasoline at part throttle takes in a mixture near 15:1 at a pressure below atmospheric, compresses it and lights it with a spark at a set crank angle, and turns power down with less mixture; a naturally aspirated diesel at light load takes in air only at about atmospheric, lights the fuel by the heat of the squeezed air once it is injected near the end of compression, and turns power down with less fuel and about the same air.",
+      "where": "Worked example 1",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13 a(1)-(4), p. 2-10"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 16-17, 25, 27"
+        }
+      ],
+      "note": "Assembled from L09-C02, L09-C09, L09-C12, L09-C23, L09-C24 and L01 (naturally aspirated intake near atmospheric)."
+    },
+    {
+      "id": "L09-C30",
+      "text": "Worked example 2: a 0.5 L cylinder with 0.40 bar after the throttle and 1.05 bar exhaust (illustrative) gives (1.05 - 0.40) x 100 000 x 0.0005 = 32.5 J per cycle; unthrottled at 0.95 bar, 5 J. The model leaves out the pressure changing through each stroke and the valve timing.",
+      "where": "Worked example 2",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 168-169 (the ideal-cycle model)"
+        }
+      ],
+      "note": "Arithmetic solved by script (scratch numbers.py). Pressures and volume illustrative, not an engine's values."
+    },
+    {
+      "id": "L09-C31",
+      "text": "Partly guided 3: at 0.70 bar the pumping work is 17.5 J; it falls as the throttle opens; its share of the output is largest at light load.",
+      "where": "Worked examples and practice (Partly guided 3, tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 492, item 3"
+        }
+      ],
+      "note": "Arithmetic solved by script. The share argument: pumping work largest and output smallest at light load."
+    },
+    {
+      "id": "L09-C32",
+      "text": "When a throttled engine's intake pressure is below the exhaust pressure, burned gas flows back into the intake while the valves overlap; at idle and light load the exhaust valve's closing time controls how much flows back under the intake vacuum.",
+      "where": "Worked examples and practice (On your own 4, tutor note)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 19 (backflow when the intake is throttled below exhaust pressure; page image scan 0024 R checked); sec. 6.3, p. 224 (page image scan 0127 L checked)"
+        }
+      ],
+      "note": "Resolved conflict: TM 9-8000 para 2-26 d(1), p. 2-35, says overlap gives little trouble from exhaust being pushed into the intake because the piston moves little near TDC. That concerns the piston's push, not the pressure difference a throttle sets up; Heywood governs for throttled engines. The page states only the low pressure after the throttle and leaves the backflow for the learner (blueprint section 6 point 4 had stated it; moved so that practice step 4 is not answered on the page)."
+    },
+    {
+      "id": "L09-C33",
+      "text": "Knock (detonation): as the flame crosses the chamber, the burning gas compresses and heats the unburned mixture ahead of it; under some conditions that mixture ignites by itself before the flame arrives, and the rapid burning sets up a pressure wave heard as a metallic knock or ping.",
+      "where": "Core mechanism, continued: knock (a race inside the cylinder); Q56(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 c, p. 4-54; Definition of Terms, 'Detonation' (PDF p. 744), 'Ping' (PDF p. 753)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 375 (page image scan 0202 R checked)"
+        }
+      ],
+      "note": "TM's Definition 'Knock' (PDF p. 750) describes the noise with words that also appear in L01 bank item Q18's prompt; the page does not use them (owner decision 4)."
+    },
+    {
+      "id": "L09-C34",
+      "text": "Heywood describes knock as a race between the advancing flame and the reactions in the unburned mixture ahead of it; if the flame consumes the mixture first, there is no knock.",
+      "where": "Core mechanism, continued: knock (a race inside the cylinder)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 375 (page image scan 0202 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C35",
+      "text": "Detonation can cause overheating, bearing wear, loss of power and high fuel consumption, and in extreme cases has shattered pistons, broken rings and cracked heads.",
+      "where": "Core mechanism, continued: knock 1; Shop connection; Q56(c)",
+      "status": "verified",
+      "kind": "safety",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 c, p. 4-54"
+        }
+      ]
+    },
+    {
+      "id": "L09-C36",
+      "text": "The tendency to knock depends on the temperature and pressure of the unburned mixture ahead of the flame and on the time it spends at high values before the flame arrives; lowering the inlet air temperature and retarding the spark lower it; anything that adds heat or pressure to the last part of the mixture to burn makes knock worse.",
+      "where": "Core mechanism, continued: knock 2; Q53(a)-(c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.6.3, p. 470 (page image scan 0250 L checked)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 e(1), p. 4-55"
+        }
+      ]
+    },
+    {
+      "id": "L09-C37",
+      "text": "TM 9-8000 lists, among the causes of detonation under certain conditions, too much spark advance, lean mixtures and defective cooling systems, besides a compression ratio raised too high.",
+      "where": "Core mechanism, continued: knock 2 (the page says only that TM lists several causes); Q53(a), (b); Q54(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 e(1), p. 4-55"
+        }
+      ],
+      "note": "The page works only the compression ratio; the other causes are bank item Q53's. Lean: Heywood p. 281 (excess air slows the burn) gives the mechanism used in Q53(b); TM's 'under certain conditions' is kept as a qualifier in the criteria."
+    },
+    {
+      "id": "L09-C38",
+      "text": "The octane rating measures a fuel's resistance to knock: the fuel is matched in a test engine against blends of normal heptane (rated 0) and iso-octane (rated 100), and the rating is the percentage of iso-octane in the blend that knocks to the same degree.",
+      "where": "Core mechanism, continued: knock 3",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 d(1), p. 4-54; Definition of Terms, 'Octane Rating' (PDF p. 752)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.6.1, p. 453 (a fuel's resistance to knock is measured by its octane number, higher meaning more resistant; page image scan 0241 R checked); sec. 9.6.3, pp. 470-471 (text layer: the two reference fuels)"
+        }
+      ],
+      "note": "The page calls them 'two pure test fuels' and does not name them."
+    },
+    {
+      "id": "L09-C39",
+      "text": "The octane number has nothing to do with the fuel's energy; engines are designed for an octane range; a higher octane within that range improves performance, and a fuel above the range gives no improvement.",
+      "where": "Common misconceptions; Q56(d) criteria (not on the learner page)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 d(2), p. 4-54"
+        }
+      ],
+      "note": "Kept off the learner page so that Q56(d) is not answered there."
+    },
+    {
+      "id": "L09-C40",
+      "text": "A higher compression ratio leaves the mixture hotter and at a higher pressure at the end of compression, so the unburned mixture ahead of the flame is nearer to lighting itself; raised too high, the ratio causes detonation, so a gasoline engine's compression ratio has an upper limit set by knock with its fuel.",
+      "where": "Core mechanism, continued: knock 4; Q55(d)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-24 c, p. 2-31; para 4-40 e(1), p. 4-55"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.6.1, p. 453 (knock limits the compression ratio; page image scan 0241 R checked)"
+        }
+      ],
+      "note": "TM para 2-24 c frames the limit as a fuel that will not ignite itself from the heat of compression; para 4-40 c and e(1) and Heywood p. 375 make it the unburned mixture ahead of the flame, squeezed by the burning gas. The two agree; the lesson teaches the fuller version (blueprint, claims to record)."
+    },
+    {
+      "id": "L09-C41",
+      "text": "Compression ratios: about 8 to 12 for spark-ignition engines, about 12 to 24 for diesels (1988).",
+      "where": "Core mechanism, continued: knock 4; Q55 criteria (credit)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.3, p. 10 (page image scan 0020 L checked)"
+        }
+      ],
+      "note": "Already in L01; dated."
+    },
+    {
+      "id": "L09-C42",
+      "text": "The diesel has no knock limit of this kind: its cylinder holds only air while it is compressed, so it can use a higher compression ratio and gain efficiency.",
+      "where": "Core mechanism, continued: knock 4",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 10.1, p. 492, item 1 (page image scan 0261 L checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C43",
+      "text": "A higher compression ratio gets more work from the same fuel in the ideal cycle, so the knock limit on the compression ratio costs a gasoline engine efficiency.",
+      "where": "Core mechanism, continued: knock 5; Worked example 7",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.3, pp. 169-170 (eq. 5.31, Fig. 5-5; page image scan 0100 L checked); sec. 9.6.1, p. 453 (knock limits compression ratio and so efficiency; scan 0241 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C44",
+      "text": "Preignition is ignition of the mixture during compression, before the spark, by a hot spot (an exhaust valve head or spark plug that has overheated, or carbon left glowing); it can lead to detonation, but the two are separate events with similar symptoms.",
+      "where": "Core mechanism, continued: knock 6; Counterexamples; Q56(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 4-40 e(2), p. 4-55, Fig. 4-78; Definition of Terms, 'Preignition' (PDF p. 754)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 375 (surface ignition by overheated valves or plugs, glowing deposits or any hot spot; before the spark it is preignition; page image scan 0202 R checked); sec. 9.6.1, p. 453 (parts that cause preignition: spark plugs, exhaust valves, sharp edges, with deposits; usually a deposit-covered exhaust valve; scan 0241 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C45",
+      "text": "The exhaust valve head is the hottest part of the chamber walls.",
+      "where": "Core mechanism, continued: knock 6",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 15; sec. 6.3, p. 220"
+        }
+      ],
+      "note": "Carried from L07 (exhaust valve temperature, L07 claims). Not re-checked here."
+    },
+    {
+      "id": "L09-C46",
+      "text": "Spark (ignition) timing is the crank position at which the spark fires, in degrees before or after TDC on the compression stroke (BTDC, ATDC); the TDC at the end of the exhaust stroke has nothing to do with ignition timing.",
+      "where": "Core mechanism, continued: spark timing 1; Q51(a)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-25 a-b, pp. 2-32 to 2-33, Fig. 2-51 (10 degrees BTDC, TDC, 10 degrees ATDC); Definition of Terms, 'Ignition Timing' (PDF p. 749), 'BTDC' (PDF p. 741), 'ATDC' (PDF p. 739)"
+        }
+      ],
+      "note": "The page states the compression-stroke TDC but not the 'nothing to do with' sentence, so that Q51(a) needs the learner's reason."
+    },
+    {
+      "id": "L09-C47",
+      "text": "In the engines Heywood describes, the spark fired between about 10 and 40 crank degrees before TDC; a distributor, a rotating switch driven off the camshaft, interrupted the current through the ignition coil so that the coil made a high voltage across the plug electrodes; cam-operated breaker points had traditionally done the switching, by then mostly done electronically.",
+      "where": "Core mechanism, continued: spark timing 1; Orientation (distributors)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17 (page image scan 0023 R checked)"
+        }
+      ],
+      "note": "Flagged check from the brief: the distributor sentence is on p. 17 (page image read). Dated 1988."
+    },
+    {
+      "id": "L09-C48",
+      "text": "A spark that comes too late wastes part of the push on the piston; so the spark is fired before TDC, while the piston is still rising, and the pressure builds as the piston comes over the top.",
+      "where": "Core mechanism, continued: spark timing 2; Q54(c); Q51(d)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-25 c, pp. 2-33 to 2-34"
+        }
+      ],
+      "note": "TM's 'peaks at TDC' is not repeated on the page (see L09-C51)."
+    },
+    {
+      "id": "L09-C49",
+      "text": "Too early a spark makes the piston push against rising pressure on the compression stroke; too late a spark gives a later, lower peak; the best timing (most torque) balances the two, and the torque maximum is flat.",
+      "where": "Core mechanism, continued: spark timing 3; Q56(c); Q54(b), (c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 374, Fig. 9-3 (page image scan 0202 L checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C50",
+      "text": "At the best spark timing the peak pressure comes about 16 degrees after TDC, with about half the charge burned at about 10 degrees after TDC; MIT's lecture notes give 14 to 17 degrees after TDC for spark-ignition engines.",
+      "where": "Core mechanism, continued: spark timing 3; Worked example 5; Counterexamples",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 375 (page image scan 0202 R checked: the text reads about 16 degrees; the text layer's '160' is an OCR misreading)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lecture 1, p. 3"
+        }
+      ],
+      "note": "Flagged check from the brief: page image read; 16 degrees confirmed."
+    },
+    {
+      "id": "L09-C51",
+      "text": "TM 9-8000 says the spark should be timed so that the pressure peaks as the piston reaches TDC; the lesson treats that as a simplification and follows Heywood and MIT.",
+      "where": "Core mechanism, continued: spark timing 3; Counterexamples",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-25 c, p. 2-33"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 375 (scan 0202 R checked)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lecture 1, p. 3"
+        }
+      ],
+      "note": "Resolved conflict: TM's 'at TDC' against Heywood's about 16 and MIT's 14 to 17 degrees after TDC. Heywood (principle authority) governs; TM's version is named on the page as a simplification."
+    },
+    {
+      "id": "L09-C52",
+      "text": "Moving the spark earlier is advancing it (spark advance), later is retarding it; advancing the spark increases knock and retarding it reduces knock; the limit on advance is detonation.",
+      "where": "Core mechanism, continued: spark timing 4; Q54(b); Q56(b), (c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-25 c-d, pp. 2-33 to 2-34; para 15-8 a, p. 15-15; Definition of Terms, 'Vacuum Advance' (PDF p. 760)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.6.1, pp. 450-451, Fig. 9-58 (text layer: advancing the spark increases knock, retarding decreases it)"
+        }
+      ],
+      "note": "The mechanism on the page (an earlier spark leaves the unburned mixture hotter and more squeezed for longer) is the race of L09-C34 and L09-C36 applied to the timing."
+    },
+    {
+      "id": "L09-C53",
+      "text": "The spark must come earlier as engine speed rises; in TM's 1980s examples, as much as 30 degrees BTDC at high speed.",
+      "where": "Core mechanism, continued: spark timing 5",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-25 d, p. 2-34 (Change 1); para 15-8 a, p. 15-15"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, p. 17 (10 to 40 degrees before TDC; scan 0023 R checked)"
+        }
+      ],
+      "note": "TM's 30 degrees is TM's alone and dated; it lies inside Heywood's 10-40 range, which carries the typical-range authority."
+    },
+    {
+      "id": "L09-C54",
+      "text": "At part throttle less mixture enters, it is less highly compressed and burns more slowly, so it needs an earlier spark; in the engines described, a centrifugal mechanism advanced the spark with speed and a vacuum mechanism at part throttle, and later engines did both by computer.",
+      "where": "Core mechanism, continued: spark timing 6; Q54(b), (c)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 15-8 a-d, pp. 15-15 to 15-16; Definition of Terms, 'Centrifugal Advance' (PDF p. 742) and 'Vacuum Advance' (PDF p. 760)"
+        }
+      ],
+      "note": "TM para 15-8 also says that at wide-open throttle no advance beyond the centrifugal is needed; the page does not state it, because Q54 asks the comparison."
+    },
+    {
+      "id": "L09-C55",
+      "text": "Worked example 5: at 2000 rpm the crank turns 12 degrees per millisecond; a 2.5 ms burn (illustrative) is 30 crank degrees; with the peak wanted about 16 degrees ATDC the spark fires 14 degrees BTDC.",
+      "where": "Worked examples, continued (Worked example 5)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 375"
+        }
+      ],
+      "note": "Arithmetic solved by script. Simplification stated on the page: one burning time for this engine, speed and load."
+    },
+    {
+      "id": "L09-C56",
+      "text": "In one engine the burn took about 1.6 times as many crank degrees at 4 times the speed, because the burning speeds up with engine speed (more turbulence).",
+      "where": "Worked examples, continued (Partly guided 6)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.3, p. 394 (page image scan 0212 L checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C57",
+      "text": "Partly guided 6: at 4000 rpm, 24 degrees per millisecond; a 2.5 ms burn would be 60 degrees and need 44 degrees BTDC; because the burn speeds up, the advance needed is less, and the advance grows with speed but much less than in proportion.",
+      "where": "Worked examples, continued (Partly guided 6, tutor note)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 394"
+        }
+      ],
+      "note": "Arithmetic solved by script. No corrected advance is given; the source gives none for this engine."
+    },
+    {
+      "id": "L09-C58",
+      "text": "The ideal (constant-volume) cycle treats the burning as instantaneous at TDC with no heat loss and fixed gas properties; its efficiency is 1 - 1/r^(gamma - 1).",
+      "where": "Worked examples, continued (Worked example 7); Q55(b)",
+      "status": "verified",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.3, pp. 169-170 (eq. 5.31; page image scan 0100 L checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C59",
+      "text": "Gamma of 1.25 to 1.3 gives ideal-cycle results close to the fuel-air cycle and so to real engines; the lesson uses 1.3.",
+      "where": "Worked examples, continued (Worked example 7); Q55(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.7, p. 197 (page image scan 0113 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C60",
+      "text": "Worked example 7: with gamma = 1.3 the ideal efficiency is 0.464 at r = 8, 0.499 at r = 10 and 0.565 at r = 16: about 3.5 points from 8 to 10 and 6.6 more to 16.",
+      "where": "Worked examples, continued (Worked example 7)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "p. 170 (eq. 5.31)"
+        }
+      ],
+      "note": "Solved by script: 1 - r^-0.3 = 0.4641, 0.4988, 0.5647."
+    },
+    {
+      "id": "L09-C61",
+      "text": "Real engines reach less than the ideal cycle (roughly 0.8 of the fuel-air cycle), and above a compression ratio of about 14 the measured indicated efficiency of the spark-ignition engines in Heywood's data is essentially constant.",
+      "where": "Worked examples, continued (Worked example 7); Q55(d) (credit)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "typical-range",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 5.7, pp. 196-197, Fig. 5-19 (page image scan 0113 L checked)"
+        }
+      ],
+      "note": "The blueprint and figure spec cited p. 197; the sentence is on p. 196 and runs on to p. 197."
+    },
+    {
+      "id": "L09-C62",
+      "text": "A spark plug in the middle of the chamber burns the mixture about twice as fast as one at the side, and two plugs at opposite sides about as fast as one central plug; rotary engines used two plugs per chamber for faster burning.",
+      "where": "Worked examples, continued (On your own 8)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.3, p. 394 (page image scan 0212 L checked); sec. 1.7, p. 25 (scan 0027 R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C63",
+      "text": "The best spark timing depends on how fast the flame develops and travels and on the length of its path across the chamber; a faster burn with a shorter path needs less advance and gives the unburned mixture less time to knock.",
+      "where": "Worked examples, continued (On your own 8, tutor note); Core mechanism, continued: knock (tutor note)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, pp. 374-375 (page images scans 0202 L and R checked)"
+        }
+      ],
+      "note": "Kept to the tutor notes so that practice step 8 is not answered on the page."
+    },
+    {
+      "id": "L09-C64",
+      "text": "A diesel's knock comes from fuel that gathers during the ignition delay and then burns all at once; raising the compression ratio shortens the delay and decreases diesel knock, the opposite of the gasoline engine.",
+      "where": "Counterexamples (diesel knock; the page gives the cause only); Q53(d)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 5-5, p. 5-1 (Change 1)"
+        }
+      ],
+      "note": "Deviation from the blueprint: the page states only that diesel knock is a different event, from fuel gathered during the delay; the direction with compression ratio is left for Q53(d)."
+    },
+    {
+      "id": "L09-C65",
+      "text": "Some engines inject fuel directly into the cylinders; Heywood (1988) describes stratified-charge engines that inject into the cylinder, avoid knock that way, and aim at compression ratios of about 12 to 15, with only a few in use at the time.",
+      "where": "Counterexamples (not every gasoline engine mixes before the cylinder)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "Definition of Terms, 'Fuel Injection' (PDF p. 747)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.8, pp. 37-38 (page image scan 0033 R checked for p. 37; p. 38 text layer)"
+        }
+      ],
+      "note": "Dated 1988. No claim is made about engines on sale now."
+    },
+    {
+      "id": "L09-C66",
+      "text": "A gasoline engine's throttle limits how much air, and so fuel, it can take in, which limits its speed; a diesel always takes in its full air and needs a governor to limit its fuel and speed.",
+      "where": "Counterexamples (what stops the engine running away)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L09-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3 (gasoline engines self-speed-limiting through the throttle; diesels need a governor)"
+        }
+      ],
+      "note": "The blueprint cited DOE p. 2; the text layer puts the passage on p. 3."
+    },
+    {
+      "id": "L09-C67",
+      "text": "Not taught: DOE ME-01 p. 3 says a gasoline engine's compression ratio is limited by gasoline's lower ignition temperature, with ignition below 10:1, and that the average car has 7:1.",
+      "where": "Not on the page (Common misconceptions names the framing as one the sources do not teach)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, p. 3"
+        }
+      ],
+      "note": "Owner decision 6: never use DOE's 7:1 or its ignition-temperature explanation. The figure is dated, and Heywood p. 375 and p. 492 put the limit on the unburned mixture ahead of the flame, not on the fuel's ignition temperature alone."
+    },
+    {
+      "id": "L09-C68",
+      "text": "An engine's spark timing and advance, the octane rating it needs, its compression ratio and any limit on machining its head come from its manual.",
+      "where": "Shop connection; References (engine manual only); Q55(d), Q56(d) (credit)",
+      "status": "defers-to-manual",
+      "kind": "safety",
+      "category": "engine-specific",
+      "objective_ids": [
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [],
+      "note": "No engine values are given in the lesson."
+    },
+    {
+      "id": "L09-C69",
+      "text": "Overlap with earlier bank items: L01's Q18 (fuel mixed into a diesel's intake, a loud noise under load) becomes nearer to review once L09's knock section is read; L07's Q38 (a worn intake valve guide, gasoline against diesel at idle) uses the throttle that L09 deepens. Both are kept unchanged.",
+      "where": "Core mechanism, continued: knock (tutor note); Core mechanism, continued: the throttle (tutor note)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "curriculum-framing",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2"
+      ],
+      "citations": [],
+      "note": "Owner decision 4. The page never works a diesel running on fuel mixed into its intake, never describes knock with the noise words of TM's Definition 'Knock' (which Q18's prompt uses), and never discusses oil drawn past an intake guide. Record later Q18 and Q38 attempts with this in mind (as L07 did for Q05)."
+    },
+    {
+      "id": "L09-C70",
+      "text": "Knock occurs primarily at wide-open throttle.",
+      "where": "Q54(a), Q56(a) criteria (credit); not stated on the page",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.6.1, p. 453 (page image scan 0241 R checked)"
+        }
+      ],
+      "note": "Kept off the page so that Q54(a) is not answered there."
+    },
+    {
+      "id": "L09-C71",
+      "text": "Some leaning of the mixture at part load is used and lowers pumping work, but too much excess air slows the burn and makes it unsteady, which sets the limit.",
+      "where": "Q52(b) criteria (credit); Q53(b)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 7.1, pp. 280-281 (page images scans 0155 L and R checked)"
+        }
+      ]
+    },
+    {
+      "id": "L09-C72",
+      "text": "Knock that follows the spark is controlled by the spark timing (advance increases it, retard decreases it); knocking that starts from surface ignition before the spark is not controlled by retarding the spark.",
+      "where": "Q56(b) criteria; not stated on the page",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.6.1, pp. 450-452, Fig. 9-58 (text layer)"
+        }
+      ],
+      "note": "Kept off the page so that Q56(b) is not answered there."
+    },
+    {
+      "id": "L09-C73",
+      "text": "Bank arithmetic: Q51, 18 degrees BTDC is 4.0 ms at 750 rpm and 1.0 ms at 3000 rpm; Q52, 45:1, and 0.38 and 0.83 bar after the throttle from 39 J and 12 J in 0.6 L against 1.03 bar; Q55, compression ratios 9.0 and 11.0, ideal efficiencies 0.483 and 0.513 (gamma 1.3), fuel for the same work falling to 0.941 of before, about 5.9 percent less.",
+      "where": "Bank Q51, Q52, Q55 criteria",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 168-170 (pumping work, eq. 5.31)"
+        }
+      ],
+      "note": "Solved by script (scratch numbers.py). All values illustrative."
+    },
+    {
+      "id": "L09-C74",
+      "text": "Q54: at full throttle the cylinder takes in more mixture at near-atmospheric intake pressure, ends compression hotter and at higher pressure and burns faster, so knock is likelier; the part-throttle best timing is more advanced, so at full throttle it brings knock; the full-throttle timing at part throttle is too late for the slower burn and wastes fuel.",
+      "where": "Q54 criteria",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O1",
+        "L09-O2",
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 15-8 a-b, p. 15-15"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 374, 451, 453"
+        }
+      ],
+      "note": "Combines L09-C23, L09-C36, L09-C49, L09-C52, L09-C54 and L09-C70."
+    }
+  ]
+}

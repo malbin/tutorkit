@@ -72,9 +72,11 @@
     },
     {
       "id": "M05",
-      "title": "Air, fuel and diesel combustion",
+      "title": "Air, fuel and combustion",
       "status": "draft",
-      "lesson_ids": [],
+      "lesson_ids": [
+        "L09"
+      ],
       "spine_refs": [
         "hew-car-engines/hew-06",
         "hew-car-engines/hew-07",
@@ -114,7 +116,8 @@
             "heywood-1e ch. 11"
           ]
         }
-      ]
+      ],
+      "plan_note": "Retitled from 'Air, fuel and diesel combustion' on 2026-12-15 (owner decision) when L09, the gasoline engine against the diesel (spark, throttle, knock and spark timing), became the module's first lesson. The planned diesel topics below follow it as later lessons; L09 stays first in study order so that adding them does not renumber it. Blueprint plans/L09.md; gasoline notes for earlier lessons planned separately in plans/gasoline-notes.md."
     },
     {
       "id": "M06",
@@ -340,6 +343,31 @@
         "cam-lobe-motion",
         "valve-states",
         "firing-order"
+      ]
+    },
+    {
+      "id": "mixture-and-throttle",
+      "title": "Fuel and air mixed before the cylinder, the air-fuel ratio, and power control by throttle (with its pumping work)",
+      "prerequisites": [
+        "compression-ignition",
+        "pressure-force"
+      ]
+    },
+    {
+      "id": "knock-limit",
+      "title": "Knock: self-ignition of the unburned mixture ahead of the flame, and why it limits a gasoline engine's compression ratio",
+      "prerequisites": [
+        "mixture-and-throttle",
+        "compression-ratio"
+      ]
+    },
+    {
+      "id": "spark-timing",
+      "title": "Spark timing: when the spark fires in crank degrees, why it is advanced with speed and at part throttle, and its knock limit",
+      "prerequisites": [
+        "knock-limit",
+        "tdc-bdc",
+        "cam-crank-timing"
       ]
     }
   ],
@@ -1552,6 +1580,194 @@
       "assessment_file": "assessments/L08.json",
       "time_minutes": 90,
       "plan_note": "Lesson page lessons/L08.md (ten chat stops since review round 1) written from the blueprint plans/L08.md; bank Q44-Q50; figure spec in plans/L08-figures.md, figures to be built as FIG-L08. Deviations from the blueprint: duration 90 minutes for a confident learner and two sessions of about 80 minutes for a novice, divided by subject (session 1 the push from cam to valve and the timing numbers, stops one to five; session 2 where the lobes point, lash and which valves can be checked, stops six to ten), not 45 minutes; each group of names sits in the section that pictures and uses it, so Core mechanism is continued four times (the spring and engine speed; where each lobe points; what lash changes; the hydraulic lifter) and the worked examples are split: session 1 durations and overlap (DOE worked, with a changed opening point; TM partly guided; a DOE two-stroke exhaust valve on your own), session 2 'Worked examples, continued: which valves can be checked' (DOE timing on TM's six worked, with the crank 20 degrees too far as the change; TM timing partly guided; the second crank position on your own); the lobe-angle worked example (blueprint worked 2) moved into 'where each lobe points', and finding the lobe angle from TM's timing (blueprint partly guided 3) moved to bank item Q47 so the page does not answer it; the rocker practice is a worked example in Core mechanism with no gap, and the gap at either end of the lever is bank item Q45; bank item C no longer asks why the problem is worst near the top of the lobe (no source) and the weak-spring consequence is on the page, so Q46 asks the highest speed a spring margin of 1.8 allows (the square rule run backwards) and the cost of stiffer springs; bank item F asks for a claim evaluation instead of a test to tell causes apart (no sourced diagnostic rule); item E is an in-line four firing 1-3-4-2 with the DOE timing; a seventh item (Q49: too much lash, and a hydraulic lifter that does not fill) covers those parts of L08-O3; the IVO/IVC/EVO/EVC abbreviations are listed in the glossary but not taught; no 'zero lash' glossary entry (hydraulic-lifter already defines zero clearance); 'base circle' stays needs-source and the page says 'the round part of the cam'; TM's halfway piston-speed statement is not mentioned; Heywood's two sets of typical timing ranges (pp. 206 and 224) are both acknowledged; the three hydraulic lifter part names are taught with their figure but not assessed on their own (no names item); objectives' learner-page wording says 'the round part of the cam' (curriculum text unchanged, version 1). Round 1 revision (2026-12-14): the lash section is split, 'Core mechanism, continued: what lash changes' and '...: the hydraulic lifter', so session 2 has five stops; a partly guided lobe-angle practice from Heywood's problem 6.4 timing is on the page; Q47 now asks what a camshaft set 4 camshaft degrees late does (points, durations and overlap, lobe angle, one crank position), and the four-cylinder lobe spacing moved to Q44(d); Q45 gains a trace of one opening (O1); Q46 asks the highest speed a 1.8 margin allows; Q48 states its timing and needs the four-cylinder working for the second position; the textbook-cycle label is gone. Round 2 revision: Q48 needs each checkable valve's distance from its nearest opening or closing and asks the second position neutrally; Q49(b) also asks about the seal and temperature, and Q50(a) needs the larger lift; the manual is credit, not required, in Q46, Q48 and Q50, and taking values and procedure from the manual is checked in the chat at the end of the teach-back."
+    },
+    {
+      "id": "L09",
+      "module_id": "M05",
+      "title": "How a gasoline engine differs: spark, throttle, knock and spark timing",
+      "status": "review_candidate",
+      "concept_ids": [
+        "mixture-and-throttle",
+        "knock-limit",
+        "spark-timing"
+      ],
+      "prerequisite_lesson_ids": [
+        "L08",
+        "L07",
+        "L03",
+        "L02",
+        "L01"
+      ],
+      "objectives": [
+        {
+          "id": "L09-O1",
+          "text": "Explain why a gasoline engine mixes its fuel and air before the cylinder and must keep the mixture within a narrow range of air-fuel ratio, and so controls its power with a throttle that limits air and fuel together, while a diesel controls power with the fuel alone; predict how the pressure after the throttle and the pumping work change with load, and estimate the pumping work per cycle from two pressures and the displacement",
+          "concept_ids": [
+            "mixture-and-throttle"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L01-O3",
+            "L03-O1"
+          ],
+          "taught_in": [
+            "Prerequisites taught here",
+            "Core definitions",
+            "Core mechanism",
+            "Core mechanism, continued: the throttle and part load",
+            "Worked examples and practice"
+          ],
+          "references": [
+            "L09-C01",
+            "L09-C02",
+            "L09-C03",
+            "L09-C04",
+            "L09-C05",
+            "L09-C06",
+            "L09-C07",
+            "L09-C08",
+            "L09-C09",
+            "L09-C10",
+            "L09-C11",
+            "L09-C12",
+            "L09-C13",
+            "L09-C14",
+            "L09-C15",
+            "L09-C16",
+            "L09-C17",
+            "L09-C18",
+            "L09-C19",
+            "L09-C20",
+            "L09-C21",
+            "L09-C22",
+            "L09-C23",
+            "L09-C24",
+            "L09-C25",
+            "L09-C26",
+            "L09-C27",
+            "L09-C28",
+            "L09-C29",
+            "L09-C30",
+            "L09-C31",
+            "L09-C32",
+            "L09-C54",
+            "L09-C65",
+            "L09-C66",
+            "L09-C69",
+            "L09-C70",
+            "L09-C71",
+            "L09-C73",
+            "L09-C74"
+          ]
+        },
+        {
+          "id": "L09-O2",
+          "text": "Explain knock as self-ignition of the unburned mixture ahead of the flame; predict how compression ratio, spark advance, mixture strength, cooling and octane rating change the risk; tell knock apart from preignition and from diesel knock; explain why the knock limit caps a gasoline engine's compression ratio and so its efficiency, and compare ideal efficiencies at two compression ratios",
+          "concept_ids": [
+            "knock-limit"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L09-O1",
+            "L02-O3"
+          ],
+          "taught_in": [
+            "Core mechanism, continued: knock and the compression-ratio limit",
+            "Core mechanism, continued: spark timing",
+            "Worked examples, continued: knock and spark timing",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L09-C03",
+            "L09-C10",
+            "L09-C13",
+            "L09-C16",
+            "L09-C33",
+            "L09-C34",
+            "L09-C35",
+            "L09-C36",
+            "L09-C37",
+            "L09-C38",
+            "L09-C39",
+            "L09-C40",
+            "L09-C41",
+            "L09-C42",
+            "L09-C43",
+            "L09-C44",
+            "L09-C45",
+            "L09-C52",
+            "L09-C58",
+            "L09-C59",
+            "L09-C60",
+            "L09-C61",
+            "L09-C62",
+            "L09-C63",
+            "L09-C64",
+            "L09-C65",
+            "L09-C67",
+            "L09-C68",
+            "L09-C69",
+            "L09-C70",
+            "L09-C71",
+            "L09-C72",
+            "L09-C73",
+            "L09-C74"
+          ]
+        },
+        {
+          "id": "L09-O3",
+          "text": "State spark timing in crank degrees before TDC on the compression stroke; explain why the spark comes before TDC, why there is a best timing (work spent compressing burning gas against push lost late in the stroke), why the spark is advanced at higher speed and at part throttle, and what too much or too little advance does; convert between time and crank degrees at a given speed",
+          "concept_ids": [
+            "spark-timing"
+          ],
+          "version": 1,
+          "depth": "D2",
+          "requires": [
+            "L09-O2",
+            "L01-O5",
+            "L08-O2"
+          ],
+          "taught_in": [
+            "Core mechanism",
+            "Core mechanism, continued: spark timing",
+            "Worked examples, continued: knock and spark timing",
+            "Counterexamples and boundary conditions"
+          ],
+          "references": [
+            "L09-C03",
+            "L09-C17",
+            "L09-C18",
+            "L09-C19",
+            "L09-C46",
+            "L09-C47",
+            "L09-C48",
+            "L09-C49",
+            "L09-C50",
+            "L09-C51",
+            "L09-C52",
+            "L09-C53",
+            "L09-C54",
+            "L09-C55",
+            "L09-C56",
+            "L09-C57",
+            "L09-C62",
+            "L09-C63",
+            "L09-C68",
+            "L09-C72",
+            "L09-C73",
+            "L09-C74"
+          ]
+        }
+      ],
+      "lesson_file": "lessons/L09.md",
+      "assessment_file": "assessments/L09.json",
+      "time_minutes": 80,
+      "spine_refs": [
+        "hew-car-engines/hew-08"
+      ],
+      "plan_note": "Lesson page lessons/L09.md (nine chat stops, two sessions divided by subject: spark, mixture and throttle, stops one to five; knock, compression ratio and spark timing, stops six to nine) written from the blueprint plans/L09.md; bank Q51-Q56 written first; figure spec in plans/L09-figures.md, figures to be built as FIG-L09. First lesson of M05 (retitled 'Air, fuel and combustion'), appended after L08 in study order. Deviations from the blueprint, each so that the page does not answer a bank item or a practice step: the page does not say that higher octane than designed gives no gain (Q56(d)), that retarding the spark does not cure preignition (Q56(b)), that knock occurs mainly at wide-open throttle (Q54(a)), which way a diesel's knock moves with compression ratio (Q53(d)), or that the throttled engine draws burned gas back during the overlap (practice step 4); bank item C (Q53) asks cooling, a leaner mixture, cooler intake air and the diesel's compression ratio instead of spark advance, compression ratio and octane, which the page states; Q51 uses 18 degrees BTDC, inside Heywood's 10 to 40; Q52(c) runs the pumping work backwards at two loads; the speed-advance reason is worked in worked example 5 and partly guided 6 instead of in the mechanism text. Spine: restores the hew-08 topics (mixture, spark, knock, octane), see DEV-05."
     }
   ],
   "sources": "sources/catalog.json",
