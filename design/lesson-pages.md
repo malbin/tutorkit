@@ -1,0 +1,99 @@
+# Design language for lesson pages
+
+Every lesson page is laid out by hand: someone reads the lesson, decides what belongs beside what, and writes the page. This file holds what stays the same from page to page. `.claude/skills/lesson-page/SKILL.md` says how to do the work, and `tools/lesson_page.py` checks it. The reference page is `courses/engine-mechanics/pages/L01.html`.
+
+Three kinds of rule:
+- **Fixed:** the checker fails the page. Do not work around it.
+- **Usual:** follow it unless the lesson gives a reason not to, and say so in the report.
+- **Yours:** decided by reading the lesson.
+
+## What the page is for
+Someone reads one part, stops, and talks it over with a tutor. The page should read like a good textbook: calm, one thing at a time, easy to find your place in, easy to skim back through.
+
+## Words (fixed)
+- The lesson file is the source. Every sentence the learner should see is on the page, word for word, once. Order within a part may change.
+- The page adds only labels: headings, part names, button text, box names. Up to 12 words each. A longer sentence belongs in the lesson file first, where it is reviewed.
+- Nothing meant for the tutor, the reviewers or the authors appears.
+- Figure text comes from `figures.json`: `look` (one or two sentences above the drawing: what to do or watch for) and `about` (below it: how it was drawn, its limits, what it is a picture of).
+
+## Layout
+| Rule | Kind |
+|---|---|
+| One reading column, 700px. Headings, text, lists and boxes share its left edge. Figures may run to 900px. Nothing hangs in a margin. | fixed |
+| Contents list on the left, a closed box above the title on narrow screens. | fixed |
+| The lesson is 3 to 6 parts (more for a long one). Each part ends with one stop box. The last has a single "End of the lesson" box that covers the last part and the end-of-lesson questions. | fixed |
+| 300 to 800 words of reading between stops, following the stops the tutor uses. | usual |
+| Part titles say what the part is about in plain words: "The words you need", not "Core definitions". | usual |
+| A heading for each idea, so a part can be skimmed from its headings. | usual |
+| A paragraph is at most about 90 words. Break where the thought turns. | usual |
+| A list that belongs to a sentence sits directly under it, indented. | fixed |
+| A figure sits with the idea it explains, next to the text that refers to it, not collected at the end. Reread any "below" or "further down" in the text after placing it. | yours |
+
+## What each look means
+A look has one meaning on every page. Do not borrow one for decoration.
+
+| Look | Means |
+|---|---|
+| Amber rule, "Part 2", large title | a new part |
+| Amber heading | a new idea within a part |
+| Blue word (`<dfn>`) | a word being defined here, once per page |
+| Dotted underline | a glossary word (added by the script) |
+| Amber box, split drop | a gasoline and diesel difference |
+| Green box, wrench | shop advice, placed where the reader would need it |
+| Red outlined box, triangle | caution: risk of injury or damage. Never for emphasis. Rare |
+| Small raised number | a source. Page numbers and titles of sources are never in the running text |
+| Grey smaller text | a note that can be skipped |
+
+## Parts to build with
+Write plain HTML with these. No inline styles, no `<style>` or `<script>`, no new classes. If the lesson needs something that is not here, stop and ask for it to be added for every page.
+
+```html
+<section id="words" data-part="2" data-covers="Core definitions">
+<h2>The words you need</h2>                              <!-- the script adds "Part 2" and the amber rule -->
+
+<dl class="defs"><div><dt>Stroke</dt><dd>…</dd></div></dl>   <!-- vocabulary -->
+<dl class="kinds"><div><dt>Common rail</dt><dd>…</dd></div></dl>  <!-- the kinds of one thing, under the sentence that introduces them -->
+<ol class="grid">…<li><h4>Intake</h4><p>…</p></li></ol>      <!-- 2 to 4 short parallel items, numbered, in two columns -->
+<ol class="seq"><li>…</li></ol>                              <!-- steps or a chain of reasoning, in order -->
+<ul><li>…</li></ul>
+<div class="table"><table>…</table></div>
+<p class="formula">V<sub>s</sub> = (π/4) · B² · S</p>         <!-- after the idea has been said in words -->
+<p class="aside">…</p>                                       <!-- a note that can be skipped -->
+<details class="optional"><summary>The same in symbols</summary>…</details>  <!-- only what the lesson calls optional -->
+
+<aside class="box compare"><p>…</p></aside>                  <!-- the script adds symbol and name -->
+<aside class="box shop"><p>…</p></aside>
+<aside class="box caution"><p>…</p></aside>
+
+<figure-slot id="strokes"></figure-slot>
+<a class="fn" href="#note-1"></a>                            <!-- note 1 of the lesson file -->
+
+<article class="ex worked">                                  <!-- or: ex practice, ex solo -->
+  <h3>Which stroke is this?</h3>
+  <p class="ask">the situation and the question</p>
+  <details class="step"><summary>Which upstroke has both valves closed?</summary><p>…</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>…</p></details>
+</article>
+</section>
+```
+The script numbers the examples, adds "Show all steps", the stop boxes, the contents list and the notes list.
+
+## Choosing
+- **Vocabulary list:** only words the main text needs. A word used in one place is defined in that place.
+- **A light mention early, depth later:** keep it where its context is, and point to the later lesson.
+- **Two or more `kinds`, `grid` or boxes in a row** usually means the text needs rethinking, not more components. Two boxes in a row is the limit (fixed).
+- **Numbers in a chain of working** go in `seq`, one step each, not in a paragraph.
+- **A gasoline and diesel difference** gets a box when the reader could otherwise carry away the wrong fact. A passage that is about the comparison stays as text.
+- **Figures** are never restyled, recoloured or redrawn to suit the page.
+
+## What went wrong before
+Check your page against these; each was a real complaint from a reader.
+- Headings in a left column, far from their text.
+- A list that did not look as if it belonged to its paragraph.
+- Dense paragraphs with natural breaks nobody used.
+- The same kind of thing looking different because one title was longer.
+- Two markers on one line; the same instruction repeated in every example.
+- A safety warning at the end of a paragraph. Shop tips collected in a section of their own.
+- Two "end" boxes, one after the other.
+- A figure titled for one detail when it shows the whole mechanism.
+- A vague closing sentence. If a sentence does not say something definite, report it; do not reword it on the page.
