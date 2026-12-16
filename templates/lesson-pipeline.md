@@ -18,6 +18,7 @@ Every other stage is a separate agent with a fresh context.
 |---|---|---|---|---|
 | 1 | Plan a module (2 lessons) | Opus, high | main checkout, read-only on lessons | blueprints `plans/<lesson>.md`, concepts, order from the source texts |
 | 2 | Write text, question bank first | Opus, high | own worktree, merged from the previous lesson's branch | lesson, bank, claims, glossary entries, curriculum block, figure specification |
+| 2a | English review (`/english-review`) | editor Opus, medium; blind judge Opus, medium; question writer and fact check Sonnet, medium; cold readers Sonnet, low | read-only agents; the coordinator applies accepted rewrites in the lesson's worktree | rewrites that passed every check, applied; change manifest; gaps and dropped rewrites, reported |
 | 3 | Build figures | Opus, high for drawings of mechanisms; Sonnet, high for charts and photo figures | the lesson's worktree | figure code, figure claims, figure tests |
 | 4 | Pre-review pass | Opus, medium | the lesson's worktree | fixes; a list of doubts for reviewers |
 | 5 | Review round 1 | Opus, high; three reviewers | read-only | one report per packet |
@@ -27,6 +28,8 @@ Every other stage is a separate agent with a fresh context.
 | 9 | Review round 3 (last) | Opus, medium; two reviewers, each doing both focuses for one target | read-only | reports |
 | 10 | Approve, merge, test, push, publish | coordinator | main checkout | |
 | 11 | Touch-up after approval, if round 3 left small findings | Opus, medium, then one reviewer | own worktree | a new delta cycle |
+
+Stage 2a runs after stage 2 and may run alongside stage 3, since it touches only the lesson text and never figure captions; its rewrites must be applied before stage 4 starts. Run it again whenever a lesson's prose is substantially rewritten, including on an approved lesson (the approval then goes stale and the applied rewrites go to review as wording changes). The 2a sizes were used in a pilot on one lesson (`courses/<domain>/plans/english-review-pilot.md` of the first course); which Sonnet roles get low effort is a choice, not a measurement.
 
 Overlap the lessons: start stage 2 of the next lesson while the previous one is in stage 7. Lessons share the glossary and curriculum files, so the next author's worktree first merges the previous lesson's branch.
 
@@ -56,6 +59,14 @@ For the text author (stage 2):
 9. The figure specification gives, for every drawing of a mechanism, a list of physical facts the drawing must satisfy (which way up, what touches what, which way each part moves, what is wider than what) and the source drawing to compare with. For anything that moves or is plotted, it gives the exact rule and says where a shape is only illustrative.
 10. Curriculum fields for the lesson are the author's job. The glossary change manifest is the coordinator's.
 
+For the English review (stage 2a), the coordinator follows `.claude/skills/english-review/SKILL.md`; each agent's brief is its prompt file in `templates/english-review/` plus:
+- The lesson path, read-only, and an output path in a scratch folder outside the repository. The blind key goes in a folder the blind judge is not given.
+- For the editor: the glossary, the course's examples file if one exists, and the leads (passages where the question writer found no point; questions the cold reader could only partly answer). Never the questions' expected answers.
+- For the fact checker: only the fields `tools/english_review.py facts` writes. Never the editor's stated problem or reasoning.
+- For the blind judge and cold readers: only the files the tool builds. A cold reader sees one version of a passage, never both.
+- For a repair: the original passage, the rejected rewrite and its failures, and nothing else. One attempt.
+- No agent fills a gap. Gaps go to the stage 4 brief as items to fix from the sources.
+
 For the figure builder (stage 3):
 - Order of work for each mechanism: write the physical facts down, write a test for each from the drawing's own coordinates, then draw.
 - Test readouts across the whole range of every control, including wrap-around.
@@ -69,6 +80,7 @@ For the pre-review pass (stage 4):
 - Solve every bank item before reading its criteria.
 - Repeat step 4 of the author's list (same-operation check) as an outsider.
 - Open the page images behind claims marked verified.
+- Fill the gaps the English review reported, from the sources, claims first; or list a gap as a doubt for reviewers if no source covers it.
 - Regenerate the glossary change manifest.
 
 For reviewers:
