@@ -183,10 +183,10 @@ class MadeUpCourse(Box):
 
     def test_one_lesson_and_bare(self):
         self.assertEqual(self.build(only="L1", bare=True), ["L1.html", "L1-practice.html"])
-        self.assertTrue(self.read("L1-practice.html").startswith("<title>"))
+        self.assertTrue(self.read("L1-practice.html").startswith("<meta charset=\"utf-8\">\n<title>"))
         self.assertNotIn("<html", self.read("L1-practice.html"))
         self.assertEqual(self.build(only="L0"), ["L0.html"])
-        self.assertTrue(self.read("L1-practice.html").startswith("<title>"))                 # another lesson's page is left alone
+        self.assertTrue(self.read("L1-practice.html").startswith("<meta charset=\"utf-8\">\n<title>"))                 # another lesson's page is left alone
         self.build(only="L1")
         self.assertTrue(self.read("L1-practice.html").startswith("<!doctype html>"))
 

@@ -66,6 +66,9 @@ TOOL_NAME = "tutorkit"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">')
 
+# Every page says its character set first, so that "0°" and the like show as written also when a page is opened from disk.
+CHARSET = '<meta charset="utf-8">'
+
 MARKED = "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"
 
 # How the learner reads a lesson: one chunk at a time, chatting with the tutor after each, then a closing session.
@@ -95,25 +98,31 @@ NO_PROMPT = ["References"]
 TUTOR_LINES = ["Curriculum status", "Duration", "Prerequisite lessons", "Where it connects"]
 
 PAGE_CSS = """
-/* Layout: a workshop-manual lesson page. Sticky contents rail on wide screens; figures break wider than the text column.
-   The figure scripts use --bg, --panel, --ink, --muted, --line and --brass: their values stay as they are. Rules for the
-   page frame use child selectors (article > ...) where a figure inside the article could otherwise be touched. */
+/* The page frame shared by every page (lesson, practice, index, About). SHEET_CSS (all pages) and LESSON_CSS (lesson pages)
+   follow it and set the type, grid and spacing; FIGURE_TOKENS gives the figures back their own colours.
+   The figure scripts use --bg, --panel, --ink, --muted, --line, --brass and --display: inside a figure those keep the values in
+   FIGURE_TOKENS. Rules for the page frame use child selectors (article > ...) where a figure inside the article could otherwise be touched.
+   Page palette: the figures' own family (the same cool grey ground, hairline, ink and brass), so that a figure plate and the page
+   read as one sheet; the two accents are brass (where you are and what you do) and blue (what you can look up). */
 :root {
   --bg: #eef0ee; --panel: #f8f9f7; --ink: #1c2326; --muted: #5b676b; --line: #c9cfcc; --brass: #a8752a;
   --ok: #2e7d4f; --warn: #a8752a; --bad: #b5532e;
-  --paper: #fbfbf9; --rule: #dde1de; --link: #1d5872; --brass-ink: #7f5416; --shadow: 0 1px 2px rgba(28,35,38,.06), 0 2px 8px rgba(28,35,38,.05);
-  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --paper: #fbfbf9; --rule: #dde1de; --link: #1d5872; --brass-ink: #7f5416; --shadow: none;
+  --display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --vf-body: #353c3e; --vf-hair: #dde1de; --vf-edge: #9aa3a1; --vf-fill: #7f5416; --vf-on-fill: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg: #161b1d; --panel: #1e2427; --ink: #e4e8e6; --muted: #9aa6aa; --line: #343d41;
     --brass: #d39a45; --ok: #5fbf86; --warn: #d39a45; --bad: #e2805a; color-scheme: dark;
-    --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+    --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62; --shadow: none;
+    --vf-body: #cbcfce; --vf-hair: #2a3235; --vf-edge: #4f5a5e; --vf-fill: #d39a45; --vf-on-fill: #1a1304; }
 }
 :root[data-theme="dark"] { --bg: #161b1d; --panel: #1e2427; --ink: #e4e8e6; --muted: #9aa6aa; --line: #343d41;
   --brass: #d39a45; --ok: #5fbf86; --warn: #d39a45; --bad: #e2805a; color-scheme: dark;
-  --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+  --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62; --shadow: none;
+  --vf-body: #cbcfce; --vf-hair: #2a3235; --vf-edge: #4f5a5e; --vf-fill: #d39a45; --vf-on-fill: #1a1304; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -273,6 +282,338 @@ footer p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 """
 
+# The figures' own colours and lettering face, set back inside every figure block and fold, in both themes. Every drawing,
+# scan and photo reads these variables, so inside a plate it renders exactly as before the page took its own type and grid.
+# Keep these values as they are: the drawings were made and checked against them.
+FIGURE_TOKENS = """
+.fig-block, .fig-fold { --bg: #eef0ee; --panel: #f8f9f7; --ink: #1c2326; --muted: #5b676b; --line: #c9cfcc; --brass: #a8752a; --ok: #2e7d4f; --warn: #a8752a; --bad: #b5532e;
+  --paper: #fbfbf9; --rule: #dde1de; --link: #1d5872; --brass-ink: #7f5416; --shadow: 0 1px 2px rgba(28,35,38,.06), 0 2px 8px rgba(28,35,38,.05);
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif; --vf-hair: #c9cfcc; }
+/* and the text size and line height the figures were laid out at */
+.fig-block, .fig-fold { font-size: 16px; line-height: 1.6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fig-block, :root:not([data-theme="light"]) .fig-fold { --bg: #161b1d; --panel: #1e2427; --ink: #e4e8e6; --muted: #9aa6aa; --line: #343d41;
+    --brass: #d39a45; --ok: #5fbf86; --warn: #d39a45; --bad: #e2805a; --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62;
+    --shadow: 0 1px 2px rgba(0,0,0,.3); --vf-hair: #343d41; }
+}
+:root[data-theme="dark"] .fig-block, :root[data-theme="dark"] .fig-fold { --bg: #161b1d; --panel: #1e2427; --ink: #e4e8e6; --muted: #9aa6aa; --line: #343d41;
+  --brass: #d39a45; --ok: #5fbf86; --warn: #d39a45; --bad: #e2805a; --paper: #1a2022; --rule: #2a3235; --link: #8cc6de; --brass-ink: #e0ad62;
+  --shadow: 0 1px 2px rgba(0,0,0,.3); --vf-hair: #343d41; }
+"""
+
+# Type, spacing and the parts every page shares: one sheet with two edges. Prose runs down the reading edge,
+# names hang on the label edge to its left, figures span both, and the figure plate is the page's only surface.
+# Type scale 1.25 (label 12, small 14.5, body 18, lead 22.5, h2 35, h1 55); space scale s1..s7 (4 8 16 24 40 64 104).
+SHEET_CSS = """
+:root { --vf-label: 224px; --vf-gap: 32px; --vf-text: 688px; --vf-wide: 944px; --vf-over: 24px; --vf-pad: 16px;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 104px;
+  --t-label: 12px; --t-small: 14.5px; --t-body: 18px; --t-lead: 22.5px; --t-h2: 35px; --t-h1: 55px; }
+html { scroll-padding-top: 24px; }
+body { background: var(--bg); color: var(--vf-body); font-family: var(--body); font-size: var(--t-body); line-height: 1.667;
+  font-feature-settings: "kern", "liga", "calt"; text-rendering: optimizeLegibility; }
+::selection { background: color-mix(in srgb, var(--brass) 38%, transparent); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .14s ease-out; }
+button, .toc a, .gl, summary { transition: color .14s ease-out, background-color .14s ease-out, border-color .14s ease-out, box-shadow .14s ease-out; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
+.crumbs { font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; color: var(--brass-ink); border: 0; padding: 0; margin: 0 0 var(--s3); }
+h1 { font: 600 var(--t-h1)/1.05 var(--body); letter-spacing: -.022em; color: var(--ink); margin: 0 0 var(--s5); max-width: var(--vf-wide); text-wrap: balance; }
+/* the one ornament: the lesson's length drawn as a dimension line */
+.duration { font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--s6);
+  max-width: var(--vf-wide); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--s3); }
+.duration::before, .duration::after { content: ""; height: 9px; background: linear-gradient(var(--vf-edge), var(--vf-edge)) center / 100% 1px no-repeat; }
+.duration::before { border-left: 1px solid var(--vf-edge); }
+.duration::after { border-right: 1px solid var(--vf-edge); }
+article strong { font-weight: 600; color: var(--ink); }
+.gl { text-decoration: underline dotted var(--link); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.gl:hover, .gl:focus-visible { color: var(--link); }
+.gl:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 3px; }
+.gl-tip { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 10px 12px; font-size: var(--t-small); line-height: 1.5; box-shadow: 0 6px 24px rgba(0,0,0,.22); }
+.tutor-btn { font: 500 12px/1.4 var(--mono); color: var(--muted); background: none; border: 1px solid var(--vf-edge); border-radius: 6px; padding: 4px 10px; }
+footer { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--vf-edge); max-width: var(--vf-text); font-size: var(--t-small); line-height: 1.55; color: var(--muted); gap: var(--s2); }
+.dialog { background: var(--panel); border-top: 1px solid var(--vf-edge); box-shadow: 0 -12px 40px rgba(0,0,0,.24); font-size: 16px; line-height: 1.5; color: var(--ink); }
+.dialog .dlg-title { font: 600 var(--t-lead)/1.25 var(--body); letter-spacing: -.01em; }
+.dialog textarea { background: var(--bg); border-color: var(--vf-edge); border-radius: 8px; }
+.dialog .row button { border-radius: 8px; background: transparent; border-color: var(--vf-edge); color: var(--ink); font-weight: 500; }
+.dialog .row button.primary { background: var(--vf-fill); border-color: var(--vf-fill); color: var(--vf-on-fill); font-weight: 600; }
+.dialog .row button.primary:hover { background: color-mix(in srgb, var(--vf-fill) 86%, #fff); }
+/* a figure: the plate (the original panel and frame line), its title and caption in the page's type; the drawing is not touched */
+.fig-block .fig-title { font: 600 var(--t-lead)/1.25 var(--body); letter-spacing: -.01em; color: var(--ink); }
+.fig-block .fig-caption { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+.fig-block > header { gap: 6px; max-width: var(--vf-text); }
+.fig-fold > summary { font-family: var(--body); }
+@media (max-width: 740px) {
+  :root { --t-label: 11.5px; --t-small: 14px; --t-body: 17px; --t-lead: 20px; --t-h2: 27px; --t-h1: 34px; --vf-over: 16px; }
+  body { line-height: 1.65; }
+  .crumbs { font-size: 11px; letter-spacing: .05em; }
+  h1 { margin-bottom: var(--s4); }
+  .duration { margin-bottom: var(--s5); }
+  footer { margin-top: var(--s6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .vf-progress { display: none !important; animation: none !important; }
+}
+"""
+
+# The lesson page: one grid. Desktop (1300 px and up), 1216 px wide: | label 224 | gap 32 | text 688 | gap 64 | contents 208 |.
+# text = the reading column; wide = label + gap + text (headings, chunks with a hanging name, the stop line); the plate = wide
+# plus 24 px each side. Rows (.vf-row), chunks (.vf-chunk) and symbols (.vh-*) are added by tagBlocks in PAGE_JS.
+LESSON_CSS = """
+.page { max-width: calc(var(--vf-wide) + 64px + 208px); padding-top: var(--s6); padding-bottom: var(--s7); box-sizing: content-box;
+  padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+.layout { display: grid; grid-template-columns: var(--vf-wide) 208px; column-gap: 64px; }
+.toc { grid-column: 2; grid-row: 1; top: 40px; max-height: calc(100vh - 80px); font-size: var(--t-small); line-height: 1.4; }
+#lesson { grid-column: 1; grid-row: 1; }
+#lesson > * { box-sizing: border-box; max-width: none; width: var(--vf-text); margin-left: calc(var(--vf-label) + var(--vf-gap)); margin-right: 0; }
+#lesson > h2, #lesson > .vf-chunk, #lesson > .vf-rows, #lesson > .stop-box, #lesson > .howto, #lesson > details.after { width: var(--vf-wide); max-width: none; margin-left: 0; }
+#lesson > .fig-block, #lesson > .fig-fold { width: calc(var(--vf-wide) + 2 * var(--vf-over)); margin-left: calc(-1 * var(--vf-over)); }
+footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
+
+/* contents rail */
+.toc .label { font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; color: var(--muted); margin-bottom: var(--s3); }
+.toc-links { gap: 0; counter-reset: vf-toc; }
+.toc a { counter-increment: vf-toc; display: grid; grid-template-columns: 26px minmax(0, 1fr); }
+.toc a::before { content: counter(vf-toc, decimal-leading-zero); font: 500 11px/1.85 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.toc a[href="#tie-it-together"] { counter-increment: none; }
+.toc a[href="#tie-it-together"]::before { content: ""; }
+.toc a.here::before { color: var(--brass-ink); }
+.toc a { color: var(--muted); padding: 6px 0 6px 14px; border-left: 0; box-shadow: inset 1px 0 0 var(--vf-hair); }
+.toc a:hover { color: var(--ink); border-left: 0; box-shadow: inset 1px 0 0 var(--vf-edge); }
+.toc a.here { color: var(--ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--brass); }
+
+/* prose; its rules stop at the plate: inside a figure the figure's own styles apply */
+#lesson > p, #lesson > ul, #lesson > ol { margin-top: 0; margin-bottom: var(--s3); }
+#lesson p:not(.fig-block *) { margin-top: 0; margin-bottom: var(--s3); }
+#lesson li:not(.fig-block *) { margin-top: 0; margin-bottom: var(--s2); }
+#lesson code { font-family: var(--mono); font-size: .86em; background: none; border: 0; padding: 0; color: var(--ink); }
+#lesson > h2 { display: block; font: 600 var(--t-h2)/1.15 var(--body); letter-spacing: -.015em; color: var(--ink); margin: var(--s7) 0 var(--s4); padding: 0; border: 0; text-wrap: balance; scroll-margin-top: 32px; }
+#lesson > .howto + h2 { margin-top: var(--s6); }
+#lesson > h2 .vf-num { display: block; font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; color: var(--brass-ink); margin-bottom: var(--s2); }
+#lesson > h2 .tutor-btn { margin-left: var(--s3); vertical-align: middle; }
+#lesson h3 { font: 600 var(--t-lead)/1.3 var(--body); letter-spacing: -.01em; color: var(--ink); margin: var(--s5) 0 var(--s2); }
+
+/* lists: markers hang in the gap, so list text starts on the reading edge */
+#lesson ul:not(.fig-block *), #lesson ol:not(.fig-block *) { list-style: none; padding-left: 0; }
+#lesson li:not(.fig-block *) { position: relative; }
+#lesson ul:not(.fig-block *) > li::before { content: ""; position: absolute; left: -19px; top: .74em; width: 5px; height: 5px; border-radius: 50%; background: var(--vf-edge); }
+#lesson ol:not(.fig-block *) { counter-reset: vf; }
+#lesson ol:not(.fig-block *) > li { counter-increment: vf; }
+#lesson ol[start]:not(.fig-block *) { counter-reset: vf calc(attr(start type(<integer>), 1) - 1); }
+#lesson ol:not(.fig-block *) > li::before { content: counter(vf); position: absolute; left: -40px; width: 26px; text-align: right; font: 500 13px/2.31 var(--mono); color: var(--brass-ink); }
+#lesson li:not(.fig-block *) > ul, #lesson li:not(.fig-block *) > ol, #lesson .vf-text > ul, #lesson .vf-text > ol { margin: var(--s2) 0 0; padding-left: 28px; }
+#lesson li:not(.fig-block *) > ol > li::before, #lesson .vf-text > ol:not(.fig-block *) > li::before { left: -36px; }
+
+/* glossary terms: a name on the label edge has its meaning printed beside it, so its underline shows only on hover or focus */
+#lesson .vf-name .gl { text-decoration-color: transparent; }
+#lesson .vf-name .gl:hover, #lesson .vf-name .gl:focus-visible { text-decoration-color: var(--link); }
+
+/* rows: a name on the label edge, its text on the reading edge */
+#lesson .vf-row { display: grid; grid-template-columns: var(--vf-label) var(--vf-text); column-gap: var(--vf-gap); align-items: baseline; }
+#lesson .vf-name { grid-column: 1; color: var(--ink); min-width: 0; position: relative; }
+#lesson .vf-name > strong { font-weight: 600; }
+#lesson .vf-text { grid-column: 2; display: block; min-width: 0; }
+#lesson .vf-text > :last-child { margin-bottom: 0; }
+/* a chunk: a named paragraph and the plain blocks that follow it; the name hangs beside all of them */
+#lesson > .vf-chunk { width: var(--vf-wide); margin-left: 0; margin-top: var(--s5); margin-bottom: var(--s3); display: grid; grid-template-columns: var(--vf-label) var(--vf-text); column-gap: var(--vf-gap); align-items: start; }
+#lesson > h2 + .vf-chunk, #lesson > .howto + .vf-chunk { margin-top: 0; }
+#lesson > .vf-chunk > * { grid-column: 2; margin: var(--s3) 0 0; }
+#lesson > .vf-chunk > p.vf-row { display: contents; }
+#lesson > .vf-chunk > p.vf-row > .vf-name { grid-column: 1; grid-row: 1 / span 12; align-self: start; }
+#lesson > .vf-chunk > p.vf-row > .vf-text { grid-column: 2; grid-row: 1; }
+#lesson > .vf-chunk > p.vf-row > .vf-text:empty { display: none; }
+#lesson > .vf-chunk > p.vf-row:has(> .vf-text:empty) + * { grid-row: 1; margin-top: 0; }
+#lesson > .vf-rows { margin-top: var(--s4); margin-bottom: var(--s4); }
+#lesson > .vf-chunk + .vf-rows { margin-top: var(--s3); }
+#lesson > .vf-rows + .vf-chunk { margin-top: var(--s5); }
+#lesson .vf-rows > li { margin-bottom: var(--s3); }
+#lesson ul.vf-rows:not(.fig-block *) > li::before, #lesson ul:not(.fig-block *) > li.vf-row::before, #lesson ol.vf-rows:not(.fig-block *) > li::before { content: none; }
+#lesson ul:not(.vf-rows) > li.vf-row, #lesson ol:not(.vf-rows) > li.vf-row { width: var(--vf-wide); margin-left: calc(-1 * (var(--vf-label) + var(--vf-gap))); }
+#lesson ol.vf-rows > li .vf-name { padding-left: 24px; text-indent: -24px; }
+#lesson ol.vf-rows > li .vf-name > * { text-indent: 0; }
+#lesson ol.vf-rows > li .vf-name::before { content: counter(vf); display: inline-block; width: 24px; text-indent: 0; font: 500 13px/1 var(--mono); color: var(--brass-ink); }
+
+/* key idea: lead size; its own words ("The big picture") are the label */
+#lesson .vf-key, #lesson .vf-key > .vf-text { font-size: var(--t-lead); line-height: 1.42; color: var(--ink); letter-spacing: -.005em; }
+#lesson .vf-key > .vf-name { font-size: var(--t-body); line-height: 1.667; letter-spacing: 0; align-self: start; padding-top: 3px; }
+#lesson .vf-keymark { font-style: normal; font-weight: 600; color: var(--brass-ink); }
+#lesson .vf-caution > .vf-text { color: var(--ink); font-weight: 500; }
+/* references: small */
+#lesson .vf-refs, #lesson .vf-refs .vf-text, #lesson .vf-refs .vf-name { font-size: var(--t-small); line-height: 1.55; }
+#lesson .vf-refs { color: var(--muted); }
+#lesson .vf-refs li { margin-bottom: var(--s1); }
+#lesson .vf-refs.vf-rows > li { margin-bottom: var(--s3); }
+#lesson .vf-refs li::before { top: .62em; }
+
+/* the how-to line at the top */
+#lesson > .howto { display: block; margin-top: 0; margin-bottom: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+#lesson > .howto p { margin: 0; }
+
+/* tables: hairlines only */
+#lesson > table { display: block; width: var(--vf-text); max-width: none; overflow-x: auto; margin-top: var(--s4); margin-bottom: var(--s5); border: 0; border-radius: 0; background: none;
+  border-top: 1px solid var(--vf-edge); border-bottom: 1px solid var(--vf-edge); font-size: var(--t-small); line-height: 1.45; }
+#lesson > table th, #lesson > table td { border-color: var(--vf-hair); padding: 10px 16px 10px 0; text-align: left; vertical-align: top; }
+#lesson > table th { background: none; border-bottom: 1px solid var(--vf-edge); color: var(--ink); font-weight: 600; vertical-align: bottom; }
+#lesson > table td:first-child { color: var(--ink); font-weight: 500; }
+
+/* stop and talk: a hairline across wide, the kicker on the label edge, one lead-size sentence, the page's one filled button */
+#lesson > .stop-box { display: grid; grid-template-columns: var(--vf-label) var(--vf-text); column-gap: var(--vf-gap); row-gap: var(--s3); align-items: baseline;
+  margin-top: var(--s6); margin-bottom: 0; padding: var(--s4) 0 0; border: 0; border-top: 1px solid var(--vf-edge); border-radius: 0; background: none; box-shadow: none; }
+#lesson > .stop-box > * { grid-column: 2; }
+#lesson > .stop-box .kicker { grid-column: 1; grid-row: 1; font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; color: var(--brass-ink); }
+#lesson > .stop-box strong { font: 600 var(--t-lead)/1.3 var(--body); letter-spacing: -.01em; color: var(--ink); }
+#lesson > .stop-box p { color: var(--vf-body); }
+#lesson > .stop-box p.later { font-size: var(--t-small); color: var(--muted); }
+#lesson > .stop-box + .stop-box { margin-top: var(--s5); }
+#lesson .stop-box .tutor-btn { justify-self: start; margin-top: 0; font: 600 15px/1.2 var(--body); color: var(--vf-on-fill); background: var(--vf-fill); border: 1px solid var(--vf-fill);
+  border-radius: 8px; padding: 12px 18px; min-height: 44px; }
+#lesson .stop-box .tutor-btn:hover { background: color-mix(in srgb, var(--vf-fill) 86%, #fff); border-color: color-mix(in srgb, var(--vf-fill) 86%, #fff); }
+
+/* the plate: the page's only surface */
+#lesson > .fig-block, #lesson > .fig-fold { margin-top: var(--s5); margin-bottom: var(--s5); padding: var(--s4) var(--vf-over); background: var(--panel); border: 1px solid var(--vf-hair);
+  border-radius: 12px; box-shadow: none; color: var(--ink); }
+#lesson > .fig-block + .fig-fold, #lesson > .fig-fold + .fig-fold, #lesson > .fig-fold + .fig-block, #lesson > .fig-block + .fig-block { margin-top: calc(var(--s3) - var(--s5)); }
+#lesson .fig-fold { padding-top: 0; padding-bottom: 0; }
+#lesson .fig-fold > .fig-block { margin: 0; padding: 0 0 var(--s4); background: none; border: 0; border-radius: 0; box-shadow: none; }
+#lesson .fig-fold > .fig-block + .fig-block { padding-top: var(--s4); border-top: 1px solid var(--vf-hair); }
+#lesson .fig-fold > summary { font: 600 var(--t-body)/1.35 var(--body); letter-spacing: -.005em; color: var(--ink); padding: 18px 0; gap: 14px; }
+#lesson .fig-fold[open] > summary { font-size: var(--t-lead); line-height: 1.25; letter-spacing: -.01em; padding: var(--s4) 0 var(--s2); }
+#lesson .fig-fold:not(.set) > summary::before { margin: 0 2px 0 3px; width: 7px; height: 7px; border-color: var(--brass); transition: transform .2s ease-out; }
+#lesson .fig-fold > summary:hover { color: var(--ink); }
+/* a fold that holds one figure with the fold's own title does not show the title twice when it opens */
+#lesson .fig-fold .vf-dup .fig-title { display: none; }
+#lesson .fig-block > header { margin-bottom: var(--s4); }
+/* inside a plate a drawing keeps the width it was laid out for: no extra column appears in a grid of drawings */
+@media (min-width: 1040px) { #lesson .fig-block > [data-figure] { max-width: 900px; } }
+/* inside a figure: one control shape and the HTML sub-heads in the page's face. The drawings themselves are not touched. */
+#lesson .fig-block h4 { font: 600 15px/1.35 var(--body); color: var(--ink); }
+#lesson .fig-block button { font-family: var(--body); }
+#lesson :is(.fig-controls, [class*="-btns"], .np-launch, .np-btns) button:not(.np-exit) {
+  font: 500 var(--t-small)/1.3 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--vf-edge); border-radius: 8px; padding: 8px 14px; }
+#lesson :is(.fig-controls, [class*="-btns"], .np-launch, .np-btns) button:not(.np-exit):hover { border-color: var(--ink); }
+#lesson [class*="-btns"] button[aria-pressed="true"], #lesson .fig-block button.primary, #lesson .fig-block button.primary:hover { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+#lesson .np-launch { margin-bottom: var(--s3); }
+/* the names under a photo repeat the labels beside it: one quiet wrapped line of them, each still a button */
+#lesson .fig-photo .fig-key { columns: auto; display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: var(--s3); align-items: baseline; }
+#lesson .fig-photo .fig-key::before { content: "What each part does"; font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: var(--s2); }
+#lesson .fig-photo .fig-key button { width: auto; padding: 3px 8px; border-radius: 6px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+
+/* symbols for the kinds of content: one family, drawn in the warm accent, always beside words (aria-hidden) */
+#lesson .vh-mark { color: var(--brass-ink); font-style: normal; text-indent: 0; }
+#lesson .vh-sym { display: block; flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+#lesson .vh-sym .s { fill: currentColor; stroke-width: 1; }
+#lesson .vh-sym .t { stroke-width: 3.6; }
+#lesson .vh-sym .t2 { stroke-width: 2.2; }
+#lesson .vh-lab { font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass-ink); white-space: nowrap; }
+#lesson .vh-line, #lesson .vh-solo, #lesson .vh-side { display: flex; align-items: center; gap: var(--s2); }
+#lesson .vf-name > .vh-line { position: absolute; left: 0; bottom: 100%; margin-bottom: var(--s1); }
+#lesson .vf-name > .vh-solo { margin-top: 3px; }
+#lesson .vf-row:has(> .vf-name > .vh-solo) { align-items: start; }
+#lesson .vh-inline { display: inline-block; vertical-align: -6px; margin-right: var(--s2); }
+#lesson .vh-has-side { position: relative; }
+#lesson .vh-side { position: absolute; left: calc(-1 * (var(--vf-label) + var(--vf-gap))); top: 3px; width: var(--vf-label); }
+#lesson > .vf-chunk.vh-marked, #lesson > h2 + .vf-chunk.vh-marked, #lesson > .vf-rows.vh-marked, #lesson > .vf-chunk + .vf-rows.vh-marked { margin-top: var(--s6); }
+#lesson > .stop-box .kicker.vh-stop { display: flex; align-items: center; gap: var(--s2); align-self: start; margin-top: 2px; }
+#lesson > .stop-box .kicker.vh-stop .vh-inline { margin: 0; }
+
+/* reading progress: a thin warm line at the top of the window, tied to scroll where the browser supports it */
+.vf-progress { position: fixed; z-index: 30; left: 0; top: 0; width: 100%; height: 2px; background: var(--brass); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; display: none; }
+@supports (animation-timeline: scroll()) {
+  .vf-progress { display: block; animation: vf-read linear both; animation-timeline: scroll(root block); }
+  @keyframes vf-read { to { transform: scaleX(1); } }
+}
+
+/* 1040 to 1299: no room for the rail; the contents sit above the text */
+@media (max-width: 1299px) {
+  .page { max-width: var(--vf-wide); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .toc { grid-column: 1; grid-row: 1; position: static; max-height: none; margin-bottom: var(--s6); }
+  #lesson { grid-row: 2; }
+  .toc-links { display: block; columns: 3; column-gap: var(--vf-gap); }
+  .toc a { break-inside: avoid; }
+}
+/* below 1040: one column; names and symbols sit above their text */
+@media (max-width: 1039px) {
+  .page { max-width: var(--vf-text); padding-top: var(--s5); padding-bottom: var(--s6);
+    padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  #lesson > *, #lesson > h2, #lesson > .vf-chunk, #lesson > .vf-rows, #lesson > .stop-box, #lesson > .howto, #lesson > details.after, #lesson > table { width: auto; margin-left: 0; }
+  #lesson > .fig-block, #lesson > .fig-fold { width: auto; margin-left: calc(-1 * var(--vf-over)); margin-right: calc(-1 * var(--vf-over)); }
+  #lesson .vf-row, #lesson > .stop-box, #lesson > .vf-chunk, #lesson > .vf-chunk > p.vf-row { display: block; }
+  #lesson > .vf-chunk { width: auto; margin-top: var(--s4); }
+  #lesson > .vf-chunk > *, #lesson > .vf-chunk > p.vf-row:has(> .vf-text:empty) + * { margin: 0 0 var(--s3); }
+  #lesson > .vf-chunk > :last-child { margin-bottom: 0; }
+  #lesson > .vf-chunk > p.vf-row:has(> .vf-text:empty) { margin-bottom: var(--s2); }
+  #lesson ul:not(.vf-rows) > li.vf-row, #lesson ol:not(.vf-rows) > li.vf-row { width: auto; margin-left: 0; }
+  #lesson .vf-name { display: block; margin-bottom: 2px; }
+  #lesson .vf-key > .vf-name { padding-top: 0; }
+  #lesson .vf-rows > li { margin-bottom: var(--s3); }
+  #lesson ul:not(.vf-rows):not(.fig-block *), #lesson ol:not(.vf-rows):not(.fig-block *) { padding-left: 22px; }
+  #lesson ul:not(.fig-block *) > li::before { left: -17px; }
+  #lesson ol:not(.fig-block *) > li::before { left: -40px; }
+  #lesson > .stop-box > * { display: block; }
+  #lesson > .stop-box .kicker { margin-bottom: var(--s2); }
+  #lesson > .stop-box strong { margin-bottom: var(--s3); }
+  #lesson > .stop-box p { margin-bottom: var(--s3); }
+  #lesson > .stop-box p.later { margin-top: var(--s3); margin-bottom: 0; }
+  footer { margin-left: 0; }
+  .toc-links { columns: 2; }
+  #lesson .vf-name > .vh-line, #lesson .vh-side { position: static; width: auto; margin: 0 0 var(--s1); }
+  #lesson .vf-name > .vh-solo { margin: 0 0 var(--s1); }
+  #lesson > .vf-chunk.vh-marked, #lesson > .vf-rows.vh-marked, #lesson > .vf-chunk + .vf-rows.vh-marked { margin-top: var(--s5); }
+  #lesson > h2 + .vf-chunk.vh-marked, #lesson > h2 + .vf-rows.vh-marked { margin-top: 0; }
+  #lesson > .stop-box .kicker.vh-stop { display: flex; margin-top: 0; }
+}
+/* 741 to 1039: the plate runs wider than the text column, centred on it, so drawings are never smaller than before */
+@media (min-width: 741px) and (max-width: 1039px) {
+  #lesson > .fig-block, #lesson > .fig-fold { margin-left: calc((100% - min(100vw - 47px, 992px)) / 2); margin-right: calc((100% - min(100vw - 47px, 992px)) / 2); padding-left: var(--s3); padding-right: var(--s3); }
+}
+@media (max-width: 900px) {
+  .toc { margin-bottom: var(--s5); }
+  .toc-box { border: 0; border-radius: 0; background: none; border-top: 1px solid var(--vf-edge); border-bottom: 1px solid var(--vf-edge); }
+  .toc summary.label { padding: 14px 0; margin: 0; }
+  .toc-links { columns: 1; padding: 0 0 var(--s3); }
+  .toc a { padding: 8px 0 8px 16px; }
+}
+/* phone: 16 px margins; plates run edge to edge with the same 16 px inside */
+@media (max-width: 740px) {
+  .page { padding-top: var(--s5); padding-bottom: var(--s6);
+    padding-left: max(var(--vf-pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--vf-pad), env(safe-area-inset-right, 0px)); }
+  #lesson > h2 { margin-top: var(--s6); margin-bottom: var(--s3); }
+  #lesson > .fig-block, #lesson > .fig-fold { border-radius: 0; border-left: 0; border-right: 0; }
+  #lesson > .stop-box { margin-top: var(--s5); }
+  #lesson .stop-box .tutor-btn { width: 100%; }
+  #lesson [class*="-btns"] button, #lesson .np-launch button, #lesson .np-btns button:not(.np-exit) { padding: 10px 14px; }
+}
+"""
+
+# The teaching phrases the lessons share, which tagBlocks (PAGE_JS) uses to tell the kinds of block apart. Each entry is a list
+# of phrases a block's bold or italic lead starts with (case ignored), except "caution", a regular expression (Python and
+# JavaScript alike) for the first sentence of a list item that says where values and procedures must come from: the only
+# lines marked "Caution". Matching is on structure and these phrases only; nothing here names a subject.
+BLOCK_PHRASES = {
+    "key": ["The big picture"],
+    "worked": ["Worked example"],
+    "definitions": ["Core definitions"],
+    "practice": ["Partly guided", "Guided practice", "On your own", "Layout practice", "Practice", "Try it"],
+    "shop": ["In the shop"],
+    "shop_section": ["Shop connection"],
+    "references": ["References"],
+    "caution": r"^(?:every\b[^.]*\bcomes? from (?:the|its) (?:service )?manual|.*\b(?:comes?|only)\b.{0,60}?\b(?:from|by) (?:the|its) (?:\w+'s |service )?manual)",
+}
+# The symbols for the kinds of block: one family on a 24 px grid, 1.8 line, round ends and corners, one solid part each
+# (class "s"), drawn in the warm accent. Each sits beside words, the page's own where it has them, otherwise the label given
+# here, and is aria-hidden: the words carry the meaning.
+SYMBOLS = {
+    "key": ("Key idea", '<path d="M9 16.4v-1.7a6 6 0 1 1 6 0v1.7z"/><path class="s" d="M9.4 18.6h5.2v1.1a1.8 1.8 0 0 1-1.8 1.8h-1.6a1.8 1.8 0 0 1-1.8-1.8z"/>'),
+    "defs": ("Definitions", '<path d="M12 7c-2-1.4-4.7-1.9-8.5-1.8v13c3.8-.1 6.5.4 8.5 1.8 2-1.4 4.7-1.9 8.5-1.8v-13C16.7 5.1 14 5.6 12 7z"/><path d="M12 7v13"/><path class="s" d="M15 5.7l3.4-.4v6.2l-1.7-1.5-1.7 1.9z"/>'),
+    "worked": ("Worked example", '<path d="M2.5 20.5h6.2v-5.5h6.2V9.5h6.6"/><circle class="s" cx="18.2" cy="4.8" r="2.3"/>'),
+    "try": ("Try it yourself", '<path d="M8.3 19.2 4 20l.8-4.3L15.9 4.6a2.47 2.47 0 0 1 3.5 3.5z"/><path d="M13.8 6.7l3.5 3.5"/><path class="s" d="M4 20l.8-4.3 3.5 3.5z"/>'),
+    "caution": ("Caution", '<path d="M12 4.2 21 19.5H3z"/><path d="M12 10v4.3"/><circle class="s" cx="12" cy="16.9" r="1.15"/>'),
+    "shop": ("In the shop", '<g transform="rotate(45 12 12)"><path d="M10 .9v4.4h4V.9a4.56 4.56 0 1 1-4 0z"/><path class="t" d="M12 11.5v10"/></g>'),
+    "figure": ("Look at the figure", '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M3 17.5 8.5 13l3.5 3 4-4.5 5 5.5"/><circle class="s" cx="8" cy="8.8" r="1.9"/>'),
+    "stop": ("Stop and talk", '<path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8.5l-4.5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path class="t2" d="M10.2 8.3v4.4M13.8 8.3v4.4"/>'),
+}
+
 # What both kinds of page do with a figure: the box it sits in, and drawing every figure and its names practice.
 FIGURE_JS = r"""
 function figBlock(f) {
@@ -349,6 +690,211 @@ function markTerms(art, terms) {
     el.addEventListener("click", e => { e.stopPropagation(); pinned = pinned === el ? null : el; if (pinned) show(el); else hide(); });
   });
   document.addEventListener("click", () => { pinned = null; hide(); });
+}
+
+// The kinds of block, told apart by structure and by the teaching phrases in BLOCK_PHRASES (P), after the text is rendered,
+// the figures placed and the glossary terms marked. It only adds classes, wraps existing nodes in spans and adds symbols
+// with short labels (SYMBOLS, S); it never changes or removes wording, and a moved node keeps its listeners.
+// A name hangs on the label edge only if it is a name: a bold or italic lead of NAME_MAX characters or fewer.
+function tagBlocks(art, P, S, glossary) {
+  if (!art || art.dataset.tagged) return;
+  art.dataset.tagged = "1";
+  const NAME_MAX = 40;
+  const txt = n => n.textContent.replace(/\s+/g, " ").trim();
+  const starts = (t, list) => list.some(p => t.toLowerCase().startsWith(p.toLowerCase()));
+  const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; if (text) s.textContent = text; return s; };
+  const CAUTION = new RegExp(P.caution, "i");
+  const terms = new Set((glossary || []).flatMap(t => [t.term, ...(t.match || [])]).map(x => x.toLowerCase()));
+  // the strong or em a block starts with (nothing but white space before it)
+  const lead = el => {
+    let n = el.firstChild;
+    while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling;
+    return n && n.nodeType === 1 && /^(STRONG|EM)$/.test(n.tagName) ? n : null;
+  };
+  // how: "inline" (before words already there), "line" (symbol and label above a name), "solo" (symbol and label alone on
+  // the label edge), "side" (symbol and label in the empty label column beside a block). The svg is decoration: aria-hidden.
+  function mark(kind, labelled, how) {
+    const m = span("vh-mark vh-" + how + " vh-k-" + kind);
+    m.innerHTML = '<svg class="vh-sym" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24">' + S[kind][1] + "</svg>";
+    if (labelled) m.appendChild(span("vh-lab", S[kind][0]));
+    return m;
+  }
+  const figTitles = [...art.querySelectorAll(".fig-title, .fig-fold > summary")].map(txt);
+  const pointsAtFigure = t => {
+    const m = t.match(/^(?:In |The figure )?["\u201c]([^"\u201d]+)["\u201d]/);
+    return !!(m && figTitles.some(f => f.startsWith(m[1]) || m[1].startsWith(f)));
+  };
+  const keyMark = p => [...p.children].slice(0, 2).find(c => /^(STRONG|EM)$/.test(c.tagName) && starts(txt(c), P.key));
+  // Where the name at the start of a block ends: the lead itself ends in . : or ?, or a colon follows within a few words
+  // ("A name (from Lesson 1):"). Null when the lead is only the start of a sentence, or longer than a name.
+  function nameEnd(el) {
+    const L = lead(el);
+    if (!L) return null;
+    let s = null;
+    if (/[.:?]\s*$/.test(L.textContent)) s = { L, tail: null, cut: 0 };
+    else {
+      const after = L.nextSibling;
+      if (after && after.nodeType === 3) {
+        const i = after.textContent.indexOf(":");
+        if (i >= 0 && i < NAME_MAX && !/[.;]/.test(after.textContent.slice(0, i))) s = { L, tail: after, cut: i + 1 };
+      }
+    }
+    if (s && (txt(L) + (s.tail ? s.tail.textContent.slice(0, s.cut) : "")).length > NAME_MAX) return null;
+    return s;
+  }
+  // Turn a block into a row: its name in one span, everything after it in another. Order and wording stay as they are.
+  function makeRow(el, sym) {
+    const s = nameEnd(el);
+    const name = span("vf-name"), body = span("vf-text");
+    if (sym) name.appendChild(sym);
+    if (s) {
+      let rest = s.L.nextSibling;
+      if (s.tail) rest = s.tail.splitText(s.cut);
+      name.appendChild(s.L);
+      if (s.tail) name.appendChild(s.tail);
+      while (rest) { const nx = rest.nextSibling; body.appendChild(rest); rest = nx; }
+    } else {
+      while (el.firstChild) body.appendChild(el.firstChild);
+    }
+    const f = body.firstChild;
+    if (f && f.nodeType === 3) f.textContent = f.textContent.replace(/^\s+/, "");
+    el.appendChild(name); el.appendChild(body);
+    el.classList.add("vf-row");
+    return el;
+  }
+
+  let section = "", secNo = 0;
+  for (const el of [...art.children]) {
+    const tag = el.tagName;
+    if (tag === "H2") {
+      section = txt(el);
+      const num = span("vf-num", String(++secNo).padStart(2, "0"));
+      num.setAttribute("aria-hidden", "true");
+      el.prepend(num);
+      continue;
+    }
+    if (el.classList.contains("howto")) { const p = el.querySelector("p"); if (p && nameEnd(p)) makeRow(p); continue; }
+    if (el.classList.contains("stop-box") || el.classList.contains("fig-block")) continue;
+    if (el.classList.contains("fig-fold")) {
+      // a fold that holds a figure with the fold's own title: mark the repeat so it is not shown twice
+      const sum = el.querySelector(":scope > summary");
+      el.querySelectorAll(":scope > .fig-block").forEach(b => {
+        const t = b.querySelector(".fig-title");
+        if (sum && t && txt(t) === txt(sum)) b.classList.add("vf-dup");
+      });
+      continue;
+    }
+    const refs = starts(section, P.references);
+    if (refs) el.classList.add("vf-refs");
+    if (tag === "P") {
+      const km = keyMark(el);
+      if (km) { el.classList.add("vf-key"); km.classList.add("vf-keymark"); }
+      const L = lead(el), s = nameEnd(el);
+      if (!L) continue;
+      const practice = starts(txt(L), P.practice), worked = !practice && starts(txt(L), P.worked);
+      if (s) {
+        makeRow(el, practice ? mark("try", true, "line") : null);
+        if (practice) el.classList.add("vf-practice", "vh-marked");
+        if (worked) el.classList.add("vf-worked");
+      } else if (practice || worked) {
+        // a lead longer than a name stays run in; the symbol and its label stand alone on the label edge
+        makeRow(el, mark(practice ? "try" : "worked", true, "solo"));
+        el.classList.add(practice ? "vf-practice" : "vf-worked", "vh-marked", "vh-solo-row");
+      }
+      continue;
+    }
+    if (tag === "UL" || tag === "OL") {
+      const items = [...el.children].filter(li => li.tagName === "LI");
+      const named = items.filter(li => nameEnd(li));
+      if (items.length >= 2 && named.length / items.length >= 0.6) {
+        el.classList.add("vf-rows");
+        items.forEach(li => {
+          // an item that is a worked example or a task gets its symbol before its name; its own words name it
+          const L = lead(li), kind = L && (starts(txt(L), P.practice) ? "try" : starts(txt(L), P.worked) ? "worked" : "");
+          makeRow(li);
+          if (kind) li.querySelector(":scope > .vf-name").prepend(mark(kind, false, "inline"));
+        });
+      } else {
+        // a list of worked examples and tasks whose leads are too long to hang: the symbol and its label beside each one
+        items.forEach(li => {
+          const L = lead(li), kind = L && (starts(txt(L), P.practice) ? "try" : starts(txt(L), P.worked) ? "worked" : "");
+          if (kind) { li.prepend(mark(kind, true, "side")); li.classList.add("vh-has-side"); }
+        });
+      }
+      if (starts(section, P.shop_section)) {
+        items.forEach(li => {
+          if (li.classList.contains("vf-row")) return;
+          const first = txt(li).split(/(?<=[.:?!])\s/)[0];
+          if (CAUTION.test(first)) { makeRow(li, mark("caution", true, "solo")); li.classList.add("vf-caution"); }
+        });
+      }
+    }
+  }
+  // symbols on the blocks found above
+  for (const p of art.querySelectorAll(":scope > p.vf-key")) {
+    const name = p.querySelector(":scope > .vf-name");
+    if (name && name.querySelector(".vf-keymark")) name.prepend(mark("key", false, "inline"));    // "The big picture" is the label
+    else if (name) { name.prepend(mark("key", true, "line")); p.classList.add("vh-marked"); }
+  }
+  for (const p of art.querySelectorAll(":scope > p.vf-worked:not(.vh-solo-row)")) p.querySelector(":scope > .vf-name").prepend(mark("worked", false, "inline"));
+  for (const p of art.querySelectorAll(":scope > p.vf-row")) {
+    const name = p.querySelector(":scope > .vf-name"), L = name && name.querySelector("strong, em");
+    if (L && starts(txt(L), P.shop) && !name.querySelector(".vh-mark")) name.prepend(mark("shop", false, "inline"));
+  }
+  // A list of bold names, each ending in a colon, is a list of definitions when it stands in a definitions section or most of
+  // its names are glossary terms (a list of given values, or of cases in italics, is not). Only the first such list in a section is marked.
+  const isTerm = n => !!n.querySelector(".gl") || terms.has(txt(n).replace(/\s*(\([^)]*\))?\s*:\s*$/, "").toLowerCase());
+  let defsIn = null;
+  for (const ul of art.querySelectorAll(":scope > .vf-rows:not(.vf-refs)")) {
+    const names = [...ul.querySelectorAll(":scope > li > .vf-name")].filter(n => txt(n));
+    const share = test => names.filter(test).length / names.length;
+    if (names.length < 2 || share(n => /:\s*$/.test(n.textContent) && n.querySelector(":scope > strong")) < 0.6) continue;   // bold names: italic ones are cases
+    let h = ul.previousElementSibling;
+    while (h && h.tagName !== "H2") h = h.previousElementSibling;
+    if (h === defsIn) continue;
+    const heading = h ? txt(h).replace(/^\d+\s*/, "") : "";
+    if (!starts(heading, P.definitions) && share(isTerm) < 0.5) continue;
+    names[0].prepend(mark("defs", true, "line")); ul.classList.add("vh-marked");
+    defsIn = h;
+  }
+  for (const h of art.querySelectorAll(":scope > h2")) {
+    if (!starts(txt(h).replace(/^\d+\s*/, ""), P.shop_section)) continue;
+    for (let n = h.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) {
+      if (!/^(UL|OL)$/.test(n.tagName)) continue;
+      const li = [...n.children].find(c => c.tagName === "LI");
+      if (li && !li.classList.contains("vf-row")) { li.prepend(mark("shop", true, "side")); li.classList.add("vh-has-side"); }
+      break;
+    }
+  }
+  for (const p of art.querySelectorAll(":scope > p")) {
+    if (p.querySelector(".vh-mark")) continue;
+    if (p.classList.contains("vf-row")) {
+      const name = p.querySelector(":scope > .vf-name"), body = p.querySelector(":scope > .vf-text");
+      if (name && body && name.textContent.trim() && pointsAtFigure(txt(body))) { name.prepend(mark("figure", true, "line")); p.classList.add("vh-marked"); }
+    } else if (!lead(p) && pointsAtFigure(txt(p))) {
+      p.prepend(mark("figure", true, "side")); p.classList.add("vh-has-side");
+    }
+  }
+  for (const k of art.querySelectorAll(":scope > .stop-box .kicker")) { k.prepend(mark("stop", false, "inline")); k.classList.add("vh-stop"); }
+
+  // A named paragraph and the plain paragraphs and lists that follow it are one chunk, wrapped so that the name can hang
+  // beside all of them (the wrapper is layout only; order and wording are unchanged).
+  for (const p of [...art.querySelectorAll(":scope > p.vf-row")]) {
+    const members = [p];
+    for (let n = p.nextElementSibling; n; n = n.nextElementSibling) {
+      const plainP = n.tagName === "P" && !n.classList.contains("vf-row");
+      const plainList = /^(UL|OL)$/.test(n.tagName) && !n.classList.contains("vf-rows") && !n.querySelector(":scope > li.vf-row");
+      if (!plainP && !plainList) break;
+      members.push(n);
+    }
+    const chunk = document.createElement("div");
+    chunk.className = "vf-chunk" + (p.classList.contains("vh-marked") ? " vh-marked" : "");
+    p.before(chunk);
+    members.forEach(m => chunk.appendChild(m));
+  }
+  const bar = document.createElement("div");
+  bar.className = "vf-progress"; bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
 }
 
 (() => {
@@ -471,6 +1017,15 @@ function markTerms(art, terms) {
     tocBox.querySelector("summary").addEventListener("click", e => { if (!narrow.matches) e.preventDefault(); });
     toc.addEventListener("click", e => { if (narrow.matches && e.target.closest("a")) tocBox.open = false; });
   }
+  // a jump from the contents list scrolls smoothly, unless the reader has asked for less motion (only here: the figures and
+  // the names practice scroll the page themselves and must land at once)
+  toc.addEventListener("click", e => {
+    const a = e.target.closest("a"), to = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!to || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    to.scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", a.hash);
+  });
   h2s.filter(h => !tutorHs.includes(h)).forEach(h => {
     tocItems.push([h.id, names.get(h)]);
     if (h === tieAnchor) tocItems.push(["tie-it-together", "Tie it together"]);
@@ -556,6 +1111,7 @@ function markTerms(art, terms) {
     } catch (e) { ta.select(); done("Select-all is on; copy with Ctrl+C or the share menu."); }
   });
   dlg.querySelector("[data-a=close]").addEventListener("click", close);
+  tagBlocks(art, data.blockPhrases, data.symbols, data.terms);
 })();
 """
 
@@ -1078,12 +1634,15 @@ def practice_anchors(figure):
 
 
 PRACTICE_CSS = """
-.lead { max-width: 70ch; margin: 0 0 14px; }
-.jump { max-width: 70ch; margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid var(--brass); background: var(--panel); font-size: 15px; }
+.page { max-width: calc(var(--vf-wide) + 2 * var(--vf-over)); padding-top: var(--s6); padding-bottom: var(--s7); }
+.lead { max-width: var(--vf-text); margin: 0 0 var(--s4); }
+.jump { max-width: var(--vf-text); margin: 0 0 var(--s3); padding: var(--s3) 0; border: 0; border-top: 1px solid var(--vf-edge); border-bottom: 1px solid var(--vf-edge); background: none; font-size: var(--t-small); }
 .jump .label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .jump ol { margin: 4px 0 0; padding-left: 26px; display: grid; gap: 2px; }
 .jump li { margin: 0; } .jump a { display: inline-block; padding: 4px 0; }
-article h2 .in-lesson { font-family: var(--body); font-size: 14px; font-weight: 400; }
+#practice > h2 { font: 600 var(--t-lead)/1.3 var(--body); letter-spacing: -.01em; color: var(--ink); margin: var(--s5) 0 var(--s3); padding: 0; border: 0; max-width: none; }
+article h2 .in-lesson { font-family: var(--body); font-size: var(--t-small); font-weight: 400; }
+#practice > .fig-fold { border-color: var(--line); border-radius: 12px; box-shadow: none; }
 .fig-fold.set { scroll-margin-top: 8px; margin: 12px 0; }
 .fig-fold.set > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 28px; }
 .fig-fold.set > summary::before { content: "+"; font-family: var(--mono); color: var(--brass); width: 12px; }
@@ -1203,11 +1762,12 @@ def practice_page(domain, folder, course, lesson, cache=None, sources=None, link
                         f'<summary>{more}<span class="set-n">{count}</span> <span class="set-title">{html.escape(f["title"])}</span></summary></details>')
     data = {"figures": figures, "sets": page_sets}
     all_lessons = f' <a href="{INDEX_FILE}">All lessons</a>' if links else ""
-    return f"""<title>{html.escape(f"{name}: Practice the names")}</title>
+    return f"""{CHARSET}
+<title>{html.escape(f"{name}: Practice the names")}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {FONTS}
-<style>{PAGE_CSS}
+<style>{PAGE_CSS}{FIGURE_TOKENS}{SHEET_CSS}
 {''.join(css)}{PRACTICE_CSS}</style>
 <div class="page">
   <div class="crumbs">{html.escape(course["title"])} · {numbers.place(here)}</div>
@@ -1242,7 +1802,8 @@ def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=
     data = {"domain": domain, "courseTitle": course["title"], "lessonId": lesson["id"], "lessonName": numbers.name(here), "lessonTitle": lesson_title,
             "repoUrl": REPO_URL, "lessonPath": f"courses/{domain}/{lesson['lesson_file']}", "bankPath": f"courses/{domain}/{lesson['assessment_file']}",
             "markdown": typeset(numbers.text(md, here)), "chunks": lesson_chunks(md), "tutorFacing": TUTOR_FACING, "removed": REMOVED,
-            "noPrompt": NO_PROMPT, "practiceUrl": practice, "figures": figures, "terms": terms}
+            "noPrompt": NO_PROMPT, "practiceUrl": practice, "figures": figures, "terms": terms,
+            "blockPhrases": BLOCK_PHRASES, "symbols": SYMBOLS}
     photos = photo_data(sources or folder / "sources" / "files", [f for s in sets for f in s.get("figures", [])], Path(cache or (study.ROOT / "site" / ".cache")) / "photos",
                         tracked=folder / "visuals" / "photos")
     photos = numbers.data(photos, here)
@@ -1251,11 +1812,12 @@ def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=
     course_title = html.escape(course["title"])
     crumb = f'<a href="{INDEX_FILE}">{course_title}</a>' if links else course_title
     duration = f'\n  <p class="duration">About {lesson["time_minutes"]} minutes</p>' if lesson.get("time_minutes") else ""
-    return f"""<title>{html.escape(title)}</title>
+    return f"""{CHARSET}
+<title>{html.escape(title)}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {FONTS}
-<style>{PAGE_CSS}
+<style>{PAGE_CSS}{FIGURE_TOKENS}{SHEET_CSS}{LESSON_CSS}
 {''.join(css)}</style>
 <div class="page">
   <div class="crumbs">{crumb} · {numbers.place(here)}</div>
@@ -1284,53 +1846,98 @@ def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=
 
 
 INDEX_CSS = """
-.index-page { max-width: 1080px; }
-.intro { max-width: 70ch; }
-.intro .goal { font-size: 18px; line-height: 1.55; margin: 0 0 14px; }
-@media (max-width: 560px) { .intro .goal { font-size: 17px; } }
-.intro .about, .intro .made { margin: 0 0 10px; }
-.index-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px 44px; align-items: start; }
+/* The course's front page on the same sheet: the intro on the reading edge, each module's name on the label edge with its
+   lessons beside it, and getting started in the column to the right. No cards or boxes: hairlines and the two edges. */
+.index-page { max-width: calc(var(--vf-wide) + 64px + 320px); padding-top: var(--s6); padding-bottom: var(--s7);
+  padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+.index-grid { display: grid; grid-template-columns: var(--vf-wide) 320px; column-gap: 64px; align-items: start; }
 .index-grid > .intro { grid-column: 1; grid-row: 1; }
-.index-grid > .start { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 16px; }
+.index-grid > .start { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 40px; }
 .index-grid > .lessons { grid-column: 1; grid-row: 2; }
-@media (max-width: 900px) { .index-grid { grid-template-columns: minmax(0, 1fr); } .index-grid > * { grid-column: 1 !important; grid-row: auto !important; position: static !important; } }
+.intro > p { margin: 0 0 var(--s3) calc(var(--vf-label) + var(--vf-gap)); max-width: var(--vf-text); }
+.intro .goal { font-size: var(--t-lead); line-height: 1.42; color: var(--ink); letter-spacing: -.005em; margin-bottom: var(--s4); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.module { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
-.index-page h2 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.lessons .order { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
-.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.lesson { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 6px; box-shadow: var(--shadow); position: relative; }
-.lesson:has(.lesson-title a:hover) { border-color: var(--brass); }
-.lesson .num { grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; color: var(--brass-ink);
-  font-variant-numeric: tabular-nums; text-align: right; padding-top: 2px; }
-.lesson-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.15; text-wrap: balance; }
+.index-page h2 { font: 600 var(--t-h2)/1.15 var(--body); letter-spacing: -.015em; color: var(--ink); margin: var(--s6) 0 var(--s3); padding: 0; border: 0; }
+.lessons .order { margin: 0 0 var(--s4) calc(var(--vf-label) + var(--vf-gap)); color: var(--muted); font-size: var(--t-small); }
+.mod { display: grid; grid-template-columns: var(--vf-label) minmax(0, var(--vf-text)); column-gap: var(--vf-gap); align-items: start;
+  border-top: 1px solid var(--vf-edge); padding-top: var(--s3); margin-bottom: var(--s5); }
+.mod > * { grid-column: 2; }
+.module { grid-column: 1; grid-row: 1 / span 2; font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; padding-right: 32px; }
+.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.lesson { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 0; padding: 0 0 var(--s3); margin: 0 0 var(--s3) -40px; position: relative;
+  border-bottom: 1px solid var(--vf-hair); }
+.lesson:last-child { border-bottom: 0; margin-bottom: 0; }
+.lesson .num { grid-row: 1 / span 3; font: 500 13px/2.6 var(--mono); color: var(--brass-ink); font-variant-numeric: tabular-nums; }
+.lesson-title { margin: 0; font: 600 var(--t-lead)/1.3 var(--body); letter-spacing: -.01em; text-wrap: balance; }
 .lesson-title a { color: var(--ink); text-decoration: none; }
-.lesson-title a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.lesson-title a::after { content: ""; position: absolute; inset: 0; }
 .lesson-title a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
 .lesson-title a:focus-visible { outline: none; }
-.lesson:has(.lesson-title a:focus-visible) { outline: 2px solid var(--brass); outline-offset: 2px; }
-.lesson .info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; }
-.lesson .sub { color: var(--muted); font-size: 14px; margin-right: 4px; }
-.lesson .sets { position: relative; z-index: 1; grid-column: 2; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
+.lesson:has(.lesson-title a:focus-visible) { outline: 2px solid var(--brass); outline-offset: 4px; border-radius: 3px; }
+.lesson .info { grid-column: 2; margin-top: 2px; }
+.lesson .sub { font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lesson .sets { position: relative; z-index: 1; grid-column: 2; margin-top: var(--s1); font-size: var(--t-small); }
 .lesson .sets > a { font-weight: 500; }
 /* material not written yet: plain entries, no number and no link */
-.planned { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
-.planned li { padding: 9px 18px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); font-size: 15px; line-height: 1.45; }
-.planned .label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
+.planned { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.planned li { color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+.planned .label { font: 400 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .planned .what + .label::before { content: "· "; }
-.start { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--brass); border-radius: 6px; padding: 16px 18px 18px; box-shadow: var(--shadow); }
-.start h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; }
-.start h3 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.2; margin: 16px 0 6px; }
+.start { border-top: 2px solid var(--brass); padding-top: var(--s3); font-size: var(--t-small); line-height: 1.55; }
+.start h2 { font: 600 var(--t-lead)/1.25 var(--body); margin: 0 0 var(--s3); }
+.start h3 { font: 600 var(--t-body)/1.35 var(--body); color: var(--ink); margin: var(--s4) 0 var(--s2); }
 .start h2 + h3 { margin-top: 0; }
-.start p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
-.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; line-height: 1.5; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
-.steps li::before { content: counter(step); font-family: var(--mono); font-size: 12px; font-weight: 500; width: 24px; height: 24px; border-radius: 50%;
-  border: 1px solid var(--brass); color: var(--brass-ink); display: grid; place-items: center; margin-top: 1px; }
-.steps code, .start code { font-family: var(--mono); font-size: .9em; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
-@media (max-width: 560px) { .lesson { grid-template-columns: 34px minmax(0, 1fr); padding: 14px; gap: 4px 12px; } .lesson .num { font-size: 30px; } .lesson-title { font-size: 21px; } .lesson .sets { grid-column: 1 / -1; } .planned li { padding: 9px 14px; } }
+.start p { margin: 0 0 var(--s3); }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; }
+.steps li::before { content: counter(step); font: 500 13px/1 var(--mono); color: var(--brass-ink); }
+.steps code, .start code { font-family: var(--mono); font-size: .9em; color: var(--ink); }
+footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
+@media (max-width: 1339px) {
+  .index-page { max-width: var(--vf-wide); }
+  .index-grid { grid-template-columns: minmax(0, 1fr); }
+  .index-grid > * { grid-column: 1 !important; grid-row: auto !important; position: static !important; }
+  .start { margin-top: var(--s5); max-width: var(--vf-text); margin-left: calc(var(--vf-label) + var(--vf-gap)); }
+}
+@media (max-width: 1039px) {
+  .index-page { max-width: var(--vf-text); padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .intro > p, .lessons .order, .start, footer { margin-left: 0; }
+  .mod { display: block; }
+  .module { margin: 0 0 var(--s3); }
+  .lesson { margin-left: 0; grid-template-columns: 32px minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  .index-page { padding: var(--s5) max(var(--vf-pad), env(safe-area-inset-right, 0px)) var(--s6) max(var(--vf-pad), env(safe-area-inset-left, 0px)); }
+  .index-page h2 { margin-top: var(--s5); }
+}
 """
+
+# The About page: headings on the label edge, the text on the reading edge.
+ABOUT_CSS = """
+.about-page { max-width: var(--vf-wide); padding-top: var(--s6); padding-bottom: var(--s7);
+  padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+#about > * { max-width: var(--vf-text); margin-left: calc(var(--vf-label) + var(--vf-gap)); }
+#about > h2 { max-width: var(--vf-wide); margin: var(--s6) 0 var(--s3); padding: 0; border: 0; display: block; font: 600 var(--t-h2)/1.15 var(--body); letter-spacing: -.015em; color: var(--ink); }
+#about > h2:first-child { margin-top: 0; }
+#about p, #about li { margin-top: 0; margin-bottom: var(--s3); }
+#about ul { list-style: none; padding-left: 0; }
+#about li { position: relative; }
+#about li::before { content: ""; position: absolute; left: -19px; top: .74em; width: 5px; height: 5px; border-radius: 50%; background: var(--vf-edge); }
+#about code { font-family: var(--mono); font-size: .86em; background: none; border: 0; padding: 0; color: var(--ink); }
+.about-page footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
+@media (max-width: 1039px) {
+  .about-page { max-width: var(--vf-text); padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  #about > *, .about-page footer { margin-left: 0; }
+  #about ul { padding-left: 22px; }
+  #about li::before { left: -17px; }
+}
+@media (max-width: 740px) {
+  .about-page { padding: var(--s5) max(var(--vf-pad), env(safe-area-inset-right, 0px)) var(--s6) max(var(--vf-pad), env(safe-area-inset-left, 0px)); }
+  #about > h2 { margin-top: var(--s5); }
+}
+"""
+
+
 
 
 def module_order(course):
@@ -1376,17 +1983,18 @@ def index_page(domain, folder, course, built, practice=()):
         if m and not lessons and not todo:
             todo = [""]                            # a module with nothing recorded under it yet
         first = next((study.lesson_number(course, l["id"]) for l in lessons if l["id"] in built), 1)
-        rows.append((f'<h3 class="module">{html.escape(numbers.text(m["title"]))}</h3>' if m else "")
+        rows.append('<div class="mod">' + (f'<h3 class="module">{html.escape(numbers.text(m["title"]))}</h3>' if m else "")
                     + (f'<ol class="lesson-list" start="{first}">{"".join(cards)}</ol>' if cards else "")
-                    + (f'<ul class="planned">{"".join(planned(t) for t in todo)}</ul>' if todo else ""))
+                    + (f'<ul class="planned">{"".join(planned(t) for t in todo)}</ul>' if todo else "") + "</div>")
     first = next((l["id"] for l in course["lessons"] if l["id"] in built), None)
     lesson1 = f'<a href="{first}.html">Lesson 1</a>' if first else "Lesson 1"
     title, repo = html.escape(course["title"]), html.escape(REPO_URL)
-    return f"""<title>{title}</title>
+    return f"""{CHARSET}
+<title>{title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{html.escape(numbers.text(course["goal"]))}">
 {FONTS}
-<style>{PAGE_CSS}{INDEX_CSS}</style>
+<style>{PAGE_CSS}{SHEET_CSS}{INDEX_CSS}</style>
 <div class="page index-page">
   <div class="index-grid">
   <header class="intro">
@@ -1435,11 +2043,12 @@ def about_page(domain, folder, course, built):
     credits = (f"<p>Some pictures are photos or drawings by other people. Each one carries its credit and licence beside it, and "
                f"the full list is in the repository, in the file <code>courses/{html.escape(domain)}/visuals/photos/CREDITS.md</code>.</p>"
                if credits.exists() else "")
-    return f"""<title>About this course: {title}</title>
+    return f"""{CHARSET}
+<title>About this course: {title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {FONTS}
-<style>{PAGE_CSS}</style>
-<div class="page">
+<style>{PAGE_CSS}{SHEET_CSS}{ABOUT_CSS}</style>
+<div class="page about-page">
   <div class="crumbs"><a href="{INDEX_FILE}">{title}</a> · About</div>
   <h1>About this course</h1>
   <article id="about">
@@ -1478,7 +2087,9 @@ def document(body):
     everything before the page's first <div class="page..."> (whatever other classes it has)."""
     at = re.search(r'<div class="page[" ]', body)
     head, rest = (body[:at.start()], body[at.start():]) if at else ("", body)
-    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n" + head
+    if CHARSET not in head:
+        head = CHARSET + "\n" + head
+    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n" + head
             + "</head>\n<body>\n" + rest + "</body>\n</html>\n")
 
 

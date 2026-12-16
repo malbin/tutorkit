@@ -734,7 +734,7 @@ class SiteBuildTests(Box):
         self.assertIn("Core mechanism", page)
         self.assertNotIn("SECRET-LEARNER-ANSWER", page)
         bare = build_site.build("d2", out, bare=True)[0].read_text(encoding="utf-8")
-        self.assertTrue(bare.startswith("<title>"))
+        self.assertTrue(bare.startswith("<meta charset=\"utf-8\">\n<title>"))     # the character set first, also in a fragment
 
     def test_photo_figures_inline_local_images_or_show_a_placeholder(self):
         import build_site, pdf_figure
