@@ -39,8 +39,10 @@ def pick(names, words):
 
 def run(name):
     t = time.monotonic()
+    # With Windows' __COMPAT_LAYER set (Git Bash can inherit it), Edge starts and exits without printing the page.
+    env = {**{k: v for k, v in os.environ.items() if k.upper() != "__COMPAT_LAYER"}, "PYTHONIOENCODING": "utf-8"}
     p = subprocess.run([sys.executable, "-m", "unittest", name], cwd=TOOLS, capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+                       errors="replace", env=env)
     m = re.search(r"^Ran (\d+) tests? in", p.stderr, re.M)
     skipped = re.search(r"skipped=(\d+)", p.stderr)
     # a file in which nothing ran has not passed
