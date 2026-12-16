@@ -1,47 +1,200 @@
 {
   "artifact": "L02",
-  "since": "53f17c0",
-  "note": "Framing-only revision (course generalised from one planned engine job to a general course). 'since' stays 53f17c0, the commit holding the approved version. Every entry rewords framing: references to that one job or engine, stale validator notes, or module codes replaced by lesson numbers or topics. No technical statement, number, objective, criterion or figure changed; no claim was added or changed.",
+  "since": "c406933",
+  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson's text numbered them, and references to those numbers now name the title; where the examples are items of one numbered list (L01, L04), the page still shows the list numbers, and references to an item's place in that list ('example 4') were kept. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named). Each step's lead is written to make sense on its own, before the step is opened, and the closing line, 'The idea to keep', is plain text, not a step. Premises and given values a reader needs before thinking are in the text that stays open; text that stays open does not give away what a closed step works out.",
   "changes": [
     {
-      "text": "**Why it matters:** you will handle these parts",
+      "text": "**Worked example: how big is the engine?** Start with one cylinder of the engine",
       "framing": true,
-      "why": "Orientation label made general."
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "What it is made up of on the engine you are working on comes from its manual",
+      "text": "*How big is the bore's circle?* The radius is half the bore: 10 ÷ 2 = 5 cm. The",
       "framing": true,
-      "why": "Was 'on this engine comes from the manual'."
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "Ask the mechanic whether the manual for the engine you are working on specifies",
-      "framing": true,
-      "why": "Was 'whether this engine's manual specifies'."
+      "text": "*How much does one piston sweep?* The piston sweeps that circle through the whol",
+      "claims": [
+        "L02-C03",
+        "L02-C38"
+      ],
+      "why": "The step now says why area times stroke gives the swept volume."
     },
     {
-      "text": "Later lessons on engine performance cover it.",
-      "framing": true,
-      "why": "Was 'See M09.'; module code replaced by topic (M09 Performance and drivetrain, no lessons yet)."
+      "text": "*How big is the whole engine?* The displacement counts every cylinder. So multip",
+      "claims": [
+        "L02-C03"
+      ],
+      "why": "The step now says why the swept volume is multiplied by the number of cylinders."
     },
     {
-      "text": "Ask how bearing clearances are measured on the engine you are working on,",
-      "framing": true,
-      "why": "Was 'on this engine'."
+      "text": "The idea to keep: one cylinder's swept volume is a floor (the bore's circle) tim",
+      "claims": [
+        "L02-C03",
+        "L02-C38"
+      ],
+      "why": "Closing sentence restating the floor-times-height picture already on the page."
     },
     {
-      "text": "Claim-by-claim checks: `claims/L02.json`. Source catalog",
+      "text": "**Worked example: how much space is left at the top?** Say this engine's compres",
       "framing": true,
-      "why": "Removed stale '(written by the independent validator)'."
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "Equations and numbers confirmed on page images by the author.",
+      "text": "*What does a ratio of 17 mean?* The total space with the piston at the bottom is",
       "framing": true,
-      "why": "Removed stale '; to be re-checked by the validator'; the citations themselves are unchanged."
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "gasket-selection procedure for the engine you are working on.",
+      "text": "*How can you count the two spaces?* Count in equal parts. Call the space left at",
       "framing": true,
-      "why": "Was 'for the backhoe engine (model not yet confirmed)'."
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*How many parts does the piston sweep?* The total space is the clearance volume",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*How big is 1 part?* The worked example above found the swept volume: 942.5 cm³.",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*Does the clearance volume check out?* The total space is 942.5 + 59 = 1001.5 cm",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*What are steps 2 to 4 in symbols?* V_c = V_s ÷ (CR − 1). Here V_c is the cleara",
+      "framing": true,
+      "why": "The 'In symbols' line, unchanged, is now a closed step under a question lead, so that open text does not give away the working."
+    },
+    {
+      "text": "The idea to keep: a compression ratio counts equal parts. Find how many parts th",
+      "framing": true,
+      "why": "Closing sentence on what to take from the example: it restates the method the steps used; no new assertion."
+    },
+    {
+      "text": "**Worked example: what if the stroke were 10% longer?** Suppose this engine's st",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*Part 1: what is the new stroke?*",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*Which part has to be made new?* The crankshaft. The new one has a crank radius",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*What is 10% more than 12 cm?* 10% of a number is one tenth of it. One tenth of",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*Is there a shortcut for 10% more?* The whole number plus one tenth of it is 1.1",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "What stays the same: the bore, and the clearance volume found in the worked exam",
+      "framing": true,
+      "why": "The assumption is now open text, not a closed step; it names the clearance volume by where it was found, so that this example's open text does not give away the one above. Same assumption."
+    },
+    {
+      "text": "*Part 2: what else has to change?*",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*How much longer is the stroke?* 13.2 − 12 = 1.2 cm, which is 12 mm.",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*How much larger is the crank radius?* The crank radius is half the stroke. It w",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*Where does the extra travel go?* The piston goes one crank radius above the mid",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*What happens to the space at the top?* The larger crank radius also lifts the p",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*How can the space at the top be kept?* If the block, head and gasket stay the s",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "a connecting rod that is 6 mm shorter, or",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "a piston with its pin hole drilled 6 mm nearer the top of the piston (the crown)",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*Part 3: what does the new engine give?*",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*How big is the swept volume now?* The floor is the same and the height is 10% m",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*How big is the displacement now?* There are four cylinders: 1037 × 4 ≈ 4150 cm³",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*What is the compression ratio now?* The total space is now 1037 + 59 = 1096 cm³",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*What happens to mean piston speed?* The piston travels 10% further in each turn",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "The idea to keep: start from what the change does to the crank radius, then foll",
+      "framing": true,
+      "why": "Closing sentence on what to take from the example: it restates the method the steps used; no new assertion."
+    },
+    {
+      "text": "*Is the compression ratio normal?* Yes. Diesels usually have a compression ratio",
+      "framing": true,
+      "why": "Reference fix: 'example 3' now names the example."
+    },
+    {
+      "text": "*Did the ratio move the right way?* Yes. With the longer stroke, the air starts",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "**Guided practice, with your tutor.** Go back to the engine of the first two wor",
+      "framing": true,
+      "why": "Reference fix: 'examples 1 and 2' now names the examples, whose numbers were removed."
+    },
+    {
+      "text": "**On your own.** Start again from the engine of the first two worked examples: s",
+      "framing": true,
+      "why": "Reference fix: 'examples 1 and 2' now names the examples, whose numbers were removed."
     }
   ]
 }

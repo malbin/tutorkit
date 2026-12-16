@@ -8,7 +8,7 @@
 - Never say that a gasoline engine with worn rings still starts because it has a spark: that is the answer to L01 Q03 (b).
 - Never describe fuel mixed into a diesel's intake, or call knock "hammering" or "rapping": L01 Q18.
 - Never discuss oil drawn past an intake valve guide, or the pressure in the intake at idle beside a guide: L07 Q38.
-- Never say that a gasoline engine's rod sees a bigger share of its load from inertia because its gas pressure is lower: L03 guided practice 3 (4).
+- Never say that a gasoline engine's rod sees a bigger share of its load from inertia because its gas pressure is lower: L03 guided practice "a tractor-type diesel", step 4.
 - Plain words; every new term in the glossary with a source before the note uses it.
 
 ## Summary

@@ -6,7 +6,7 @@
     {
       "id": "L03-C01",
       "text": "Gas force on the piston = cylinder gauge pressure x piston area (pi B^2/4); the crankcase side is near atmospheric.",
-      "where": "Prerequisites 1-3; Core definitions (gas force); Core mechanism 1; Worked 1; Q12; practice 5; Prerequisite 2 (going back from an area to a bore)",
+      "where": "Prerequisites 1-3; Core definitions (gas force); Core mechanism 1; Worked example: how hard does the gas push on a piston?; Q12; On your own: a longer rod; Prerequisite 2 (going back from an area to a bore)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -24,7 +24,7 @@
     {
       "id": "L03-C02",
       "text": "1 bar = 100 000 Pa; 1 Pa = 1 N/m^2; 1 kN = 1000 N; 1 m = 1000 mm, so 1 m^2 = 1 000 000 mm^2; F = m a with kg and m/s^2 giving N; acceleration is the change of speed per second (m/s^2); 1 g = 9.81 m/s^2, the acceleration of a dropped object, so a 1 kg mass weighs 9.81 N; a radian is a unit of angle with 2 pi (about 6.2832) radians in a full turn; angular speed omega (the rate of rotation) = 2 pi N in radians per second with N in turns per second (rpm / 60); 1 J = 1 N m is the unit of work; 1 W = 1 J/s is the unit of power and 1 kW = 1000 W; 1 L = 0.001 m^3; powers of ten as a short way to write numbers (10^5 = 100 000; 10^-3 = 0.001).",
-      "where": "Prerequisites 1, 2, 4, 5 and the optional note on powers of ten; Core definitions (bmep: joule); Core mechanism 5 (watt); Worked 1-4 unit steps; Prerequisite 2 (signs: the raised dot means times; the sign for about equal to)",
+      "where": "Prerequisites 1, 2, 4, 5 and the optional note on powers of ten; Core definitions (bmep: joule); Core mechanism 5 (watt); the worked examples' unit steps; Prerequisite 2 (signs: the raised dot means times; the sign for about equal to)",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "physics",
@@ -38,7 +38,7 @@
     {
       "id": "L03-C03",
       "text": "Piston acceleration at the dead centers: a_TDC = r omega^2 (1 + r/l) toward the crank and a_BDC = r omega^2 (1 - r/l) away from it.",
-      "where": "Core definitions (piston acceleration, in two steps: crank radius x angular speed squared r omega^2, then multiplied by 1 + 1/R at TDC or 1 - 1/R at BDC, working out 1/R first); Core mechanism 2-3; Worked 2, guided practice 3, Worked 4 part 4; Q13; Q17; practice 5 (designs X and Y)",
+      "where": "Core definitions (piston acceleration, in two steps: crank radius x angular speed squared r omega^2, then multiplied by 1 + 1/R at TDC or 1 - 1/R at BDC, working out 1/R first); Core mechanism 2-3; Worked example: how hard does a piston reverse, and is a website's claim right?; Guided practice: a tractor-type diesel; Worked example: wide and short, or narrow and tall?, part 4; Q13; Q17; On your own: a longer rod (designs X and Y)",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "principle",
@@ -60,7 +60,7 @@
     {
       "id": "L03-C04",
       "text": "Inertia force scales with rpm squared and, at fixed rpm and rod ratio, in proportion to stroke; at a fixed mean piston speed, peak acceleration scales as 1/stroke.",
-      "where": "Core mechanism 2; Worked 4; Q13(c); Q14; Q15(c); Q16(e); Q17(d)",
+      "where": "Core mechanism 2; Worked example: wide and short, or narrow and tall?; Q13(c); Q14; Q15(c); Q16(e); Q17(d)",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "principle",
@@ -74,12 +74,12 @@
           "loc": "eq. 13.17, p. 732"
         }
       ],
-      "note": "From C03: a is proportional to r omega^2 with omega proportional to N. Substituting N = Sp_mean/(2L) gives a = pi^2 Sp_mean^2 (1 + 1/R)/(2L). Plain-language rewrite (generator, 2026-12-13): Core mechanism 2 now gives the reason in words. rpm squared: at twice the rpm every piston speed is doubled (speeds scale with omega at fixed geometry) and every time interval is halved (times scale with 1/omega), so the change of speed per unit time, the acceleration, is 4 times as large: the omega^2 in C03. Stroke: at fixed rpm and rod ratio the whole motion is scaled in length by the stroke ratio, so speeds scale with stroke while times are unchanged, and acceleration scales with stroke: the r in C03. Worked 4 part 4 gives the fixed-mean-piston-speed case in words (same average speed lost over a shorter stroke) and in the optional note r omega^2 = pi^2 Ubar^2 / (2 S), which is the substitution already recorded above written with S for the stroke; check: pi^2 x 144 / (2 x 0.127) = 5595 and / (2 x 0.096) = 7402 m/s^2, matching the direct calculations in C18."
+      "note": "From C03: a is proportional to r omega^2 with omega proportional to N. Substituting N = Sp_mean/(2L) gives a = pi^2 Sp_mean^2 (1 + 1/R)/(2L). Plain-language rewrite (generator, 2026-12-13): Core mechanism 2 now gives the reason in words. rpm squared: at twice the rpm every piston speed is doubled (speeds scale with omega at fixed geometry) and every time interval is halved (times scale with 1/omega), so the change of speed per unit time, the acceleration, is 4 times as large: the omega^2 in C03. Stroke: at fixed rpm and rod ratio the whole motion is scaled in length by the stroke ratio, so speeds scale with stroke while times are unchanged, and acceleration scales with stroke: the r in C03. Part 4 of \"Worked example: wide and short, or narrow and tall?\" gives the fixed-mean-piston-speed case in words (same average speed lost over a shorter stroke) and in the optional note r omega^2 = pi^2 Ubar^2 / (2 S), which is the substitution already recorded above written with S for the stroke; check: pi^2 x 144 / (2 x 0.127) = 5595 and / (2 x 0.096) = 7402 m/s^2, matching the direct calculations in C18."
     },
     {
       "id": "L03-C05",
       "text": "Typical rod ratio R = l/a is 3-4 for small and medium engines and 5-9 for large slow-speed CI engines; B/L is 0.8-1.2 for small and medium engines, decreasing to about 0.5 for large slow-speed CI engines.",
-      "where": "Core definitions (rod ratio); Core mechanism 3 (rod ratio 3.5, typically 3-4); Worked 4 table (bore / stroke)",
+      "where": "Core definitions (rod ratio); Core mechanism 3 (rod ratio 3.5, typically 3-4); Worked example: wide and short, or narrow and tall?, table (bore / stroke)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "typical-range",
@@ -98,7 +98,7 @@
     {
       "id": "L03-C06",
       "text": "Mean piston speed is 2LN. Its maximum lies within about 8-15 m/s, the limit being set by how freely gas can flow into the engine or by inertia stresses in the moving parts; car engines run near the top of that range, large marine diesels near the bottom.",
-      "where": "Core definitions (mean piston speed); Core mechanism 5; Counterexamples (8-15 range); Worked 2 part 2 and Worked 4 part 1; Q15(a); practice 5-6",
+      "where": "Core definitions (mean piston speed); Core mechanism 5; Counterexamples (8-15 range); Worked example: how hard does a piston reverse, and is a website's claim right?, part 2; Worked example: wide and short, or narrow and tall?, part 1; Q15(a); On your own: a longer rod; On your own: working backwards from a requirement",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "typical-range",
@@ -134,7 +134,7 @@
     {
       "id": "L03-C08",
       "text": "Average torque is proportional to displaced volume at a given mean effective pressure: T = mep x V_d / (4 pi) for a four-stroke engine.",
-      "where": "Core definitions (bmep, 'From bmep to torque' steps); Core mechanism 5; Worked 4 part 2; Q15(b); Q16(c)",
+      "where": "Core definitions (bmep, 'From bmep to torque' steps); Core mechanism 5; Worked example: wide and short, or narrow and tall?, part 2; Q15(b); Q16(c)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -152,7 +152,7 @@
     {
       "id": "L03-C09",
       "text": "Power per unit piston area is proportional to mean effective pressure x mean piston speed (P/A_p = mep x Sp_mean / 4 for a four-stroke); so at the piston-speed limit and a given bmep, maximum power is proportional to total piston area.",
-      "where": "Core mechanism 5 (four numbered steps, then the formula); Worked 4 part 3; Q16(d)",
+      "where": "Core mechanism 5 (four numbered steps, then the formula); Worked example: wide and short, or narrow and tall?, part 3; Q16(d)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -188,7 +188,7 @@
     {
       "id": "L03-C11",
       "text": "At a dead center, with friction neglected, rod compression = gas force - reciprocating mass x acceleration toward the crank. So inertia reduces rod compression at firing TDC, puts the rod in tension at TDC on the exhaust stroke (gas force near zero), and adds compression at BDC.",
-      "where": "Core mechanism 4 (cases in words, then 'In symbols'); Counterexamples (model valid only at the dead centers); Worked 2 part 3; guided practice 3; Q14; Q17; practice 5",
+      "where": "Core mechanism 4 (cases in words, then 'In symbols'); Counterexamples (model valid only at the dead centers); Worked example: how hard does a piston reverse, and is a website's claim right?, part 3; Guided practice: a tractor-type diesel; Q14; Q17; On your own: a longer rod",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -295,7 +295,7 @@
           "loc": "sec. 2.2, p. 43 (scan 0036 R): rc 12-24 for CI, 8-12 for SI"
         }
       ],
-      "note": "Reasoning chain: area scaling from C01; rpm scaling from C04; compression pressure from rc (p. 43): polytropic compression of 1 bar at rc = 16, n = 1.3 gives about 37 bar, about 32 kN on a 105 mm bore versus about 10 kN inertia in guided example 3. Throttling is introduced in L01 (diesels control power mainly by fuel quantity). Round-2 validator (claude-opus-5-5, 2026-11-12): the lesson now labels the statement 'simplified' and carries the diesel caveat; the round-1 objection is resolved. The SI part-load case is reasoning, not sourced. Plain-language rewrite (generator, 2026-12-13): wording only: 'grows with load' is now 'combustion adds more as the load rises'. Same statement."
+      "note": "Reasoning chain: area scaling from C01; rpm scaling from C04; compression pressure from rc (p. 43): polytropic compression of 1 bar at rc = 16, n = 1.3 gives about 37 bar, about 32 kN on a 105 mm bore versus about 10 kN inertia in the guided practice (a tractor-type diesel). Throttling is introduced in L01 (diesels control power mainly by fuel quantity). Round-2 validator (claude-opus-5-5, 2026-11-12): the lesson now labels the statement 'simplified' and carries the diesel caveat; the round-1 objection is resolved. The SI part-load case is reasoning, not sourced. Plain-language rewrite (generator, 2026-12-13): wording only: 'grows with load' is now 'combustion adds more as the load rises'. Same statement."
     },
     {
       "id": "L03-C17",
@@ -313,8 +313,8 @@
     },
     {
       "id": "L03-C18",
-      "text": "Worked-example arithmetic. Worked 1: 100 bar = 10 000 000 Pa; 80 mm = 0.080 m; radius 0.040 m; area 3.1416 x 0.040 x 0.040 = 0.00503 m^2; force 50 300 N = 50.3 kN, about 50 kN; 50 300 / 9.81 = about 5 100 kg (about 5 tonnes). Shortcut: 105 / 80 = 1.31; 1.31 x 1.31 = 1.72; x 1.5 = 2.58; 2.58 x 50.3 = about 130 kN. Worked 2: 6000 rpm = 100 turns/s; omega = 628.3 rad/s; r = 0.039 m; r omega^2 = about 15 400 m/s^2; 1/3.5 = 0.286; a_TDC = 15 400 x 1.286 = about 19 800 m/s^2 (about 2 020 g); a_BDC = 15 400 x 0.714 = about 11 000 m/s^2 (about 1 120 g); mean piston speed 15.6 m/s; 0.5 kg gives 9 900 N = 9.9 kN (the weight of about one tonne); rod about 40 kN compression at firing TDC and about 10 kN tension at TDC on the exhaust stroke. Guided practice 3: about 4 000 m/s^2 (roughly 400 g), about 10 kN, gas force about 130 kN. Worked 4 (designs A 100 x 127 mm and B 115 x 96 mm, 12 m/s limit, illustrative bmep 10 bar = 1 000 000 Pa, displacement rounded to 1.0 L = 0.001 m^3): 47.24 and 62.5 turns/s, about 2 830 and 3 750 rpm; work per cycle 1000 J; torque 1000 / 12.57 = about 80 N m for both; 23.62 and 31.25 cycles/s give 23 620 W (about 23.6 kW) and 31 250 W (about 31 kW), ratio 1.32; piston-area ratio 1.15 x 1.15 = 1.32; r omega^2 = 0.0635 x 296.8^2 = about 5 590 and 0.048 x 392.7^2 = about 7 400 m/s^2, ratio 1.32 = 127 / 96.",
-      "where": "Worked 1, 2, 4; guided practice 3",
+      "text": "Worked-example arithmetic. Worked example: how hard does the gas push on a piston?: 100 bar = 10 000 000 Pa; 80 mm = 0.080 m; radius 0.040 m; area 3.1416 x 0.040 x 0.040 = 0.00503 m^2; force 50 300 N = 50.3 kN, about 50 kN; 50 300 / 9.81 = about 5 100 kg (about 5 tonnes). Shortcut: 105 / 80 = 1.31; 1.31 x 1.31 = 1.72; x 1.5 = 2.58; 2.58 x 50.3 = about 130 kN. Worked example: how hard does a piston reverse, and is a website's claim right?: 6000 rpm = 100 turns/s; omega = 628.3 rad/s; r = 0.039 m; r omega^2 = about 15 400 m/s^2; 1/3.5 = 0.286; a_TDC = 15 400 x 1.286 = about 19 800 m/s^2 (about 2 020 g); a_BDC = 15 400 x 0.714 = about 11 000 m/s^2 (about 1 120 g); mean piston speed 15.6 m/s; 0.5 kg gives 9 900 N = 9.9 kN (the weight of about one tonne); rod about 40 kN compression at firing TDC and about 10 kN tension at TDC on the exhaust stroke. Guided practice: a tractor-type diesel: about 4 000 m/s^2 (roughly 400 g), about 10 kN, gas force about 130 kN. Worked example: wide and short, or narrow and tall? (designs A 100 x 127 mm and B 115 x 96 mm, 12 m/s limit, illustrative bmep 10 bar = 1 000 000 Pa, displacement rounded to 1.0 L = 0.001 m^3): 47.24 and 62.5 turns/s, about 2 830 and 3 750 rpm; work per cycle 1000 J; torque 1000 / 12.57 = about 80 N m for both; 23.62 and 31.25 cycles/s give 23 620 W (about 23.6 kW) and 31 250 W (about 31 kW), ratio 1.32; piston-area ratio 1.15 x 1.15 = 1.32; r omega^2 = 0.0635 x 296.8^2 = about 5 590 and 0.048 x 392.7^2 = about 7 400 m/s^2, ratio 1.32 = 127 / 96.",
+      "where": "the three worked examples; Guided practice: a tractor-type diesel",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "physics",
@@ -330,7 +330,7 @@
     {
       "id": "L03-C19",
       "text": "Spine claims checked: 'over 2000 g at 6000 rpm' holds for an assumed car-sized stroke (about 78 mm, R = 3.5); '200 reversals per second at 6000 rpm' is correct arithmetic.",
-      "where": "Worked 2 parts 1-2",
+      "where": "Worked example: how hard does a piston reverse, and is a website's claim right?, parts 1-2",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "principle",
@@ -404,8 +404,8 @@
     },
     {
       "id": "L03-C23",
-      "text": "Item rubric arithmetic: Q12 about 114 kN and 156 mm; Q13 r omega^2 about 2850, a_TDC about 3600 m/s^2 (370 g), 11.5 kN, a_BDC about 2100, x1.69 gives 19.5 kN; Q15 Ubar 9.3 and 7.8 m/s, displacements 1.100 and 1.101 L, area ratio 1.20, acceleration ratio 0.835; Q16 max rpm x0.87; Q17 r omega^2 about 3470, a_TDC 4440, a_BDC 2510, inertia 8.9 and 5.0 kN, gas 70.7 kN at 90 bar and 2.4 kN at 3 bar, rod forces +61.8, -8.9, +7.4 kN, and at 1.25x speed +56.8 (-8%), -13.9 (+56%), +10.2 kN (+38%); practice 5 (rod 20% longer on the example 3 diesel, R 4 to 4.8) r omega^2 about 3185 m/s^2, a_TDC 3981 to 3848 m/s^2 (x0.967), a_BDC 2388 to 2521 m/s^2 (x1.056), tension at TDC on the exhaust stroke 9.95 to 9.62 kN (2.5 kg), mean piston speed 8.8 m/s and gas force 129.9 kN unchanged; practice 6 (illustrative: 0.75 L, 3000 rpm = 50 rev/s, 12 m/s limit) longest stroke 12/(2 x 50) = 0.120 m, piston area 7.5e-4/0.120 = 6.25e-3 m^2, bore sqrt(4 x 6.25e-3/pi) = 0.0892 m (89 mm).",
-      "where": "assessments/L03.json Q12-Q17 criteria; Worked 5 (practice); Worked 6 (practice)",
+      "text": "Item rubric arithmetic: Q12 about 114 kN and 156 mm; Q13 r omega^2 about 2850, a_TDC about 3600 m/s^2 (370 g), 11.5 kN, a_BDC about 2100, x1.69 gives 19.5 kN; Q15 Ubar 9.3 and 7.8 m/s, displacements 1.100 and 1.101 L, area ratio 1.20, acceleration ratio 0.835; Q16 max rpm x0.87; Q17 r omega^2 about 3470, a_TDC 4440, a_BDC 2510, inertia 8.9 and 5.0 kN, gas 70.7 kN at 90 bar and 2.4 kN at 3 bar, rod forces +61.8, -8.9, +7.4 kN, and at 1.25x speed +56.8 (-8%), -13.9 (+56%), +10.2 kN (+38%); the practice \"On your own: a longer rod\" (rod 20% longer on the guided-practice diesel, R 4 to 4.8) r omega^2 about 3185 m/s^2, a_TDC 3981 to 3848 m/s^2 (x0.967), a_BDC 2388 to 2521 m/s^2 (x1.056), tension at TDC on the exhaust stroke 9.95 to 9.62 kN (2.5 kg), mean piston speed 8.8 m/s and gas force 129.9 kN unchanged; the practice \"On your own: working backwards from a requirement\" (illustrative: 0.75 L, 3000 rpm = 50 rev/s, 12 m/s limit) longest stroke 12/(2 x 50) = 0.120 m, piston area 7.5e-4/0.120 = 6.25e-3 m^2, bore sqrt(4 x 6.25e-3/pi) = 0.0892 m (89 mm).",
+      "where": "assessments/L03.json Q12-Q17 criteria; On your own: a longer rod; On your own: working backwards from a requirement",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "physics",
@@ -505,8 +505,8 @@
     },
     {
       "id": "L03-C28",
-      "text": "Practice 5 compares two designs of the same stroke and bore, one with a rod 20% longer and the block made taller to suit. It takes the reciprocating mass as the same (a simplification: a real longer rod is heavier, which would raise the inertia force somewhat and offset part of the roughly 3% drop in tension).",
-      "where": "Worked 5 (practice)",
+      "text": "The practice \"On your own: a longer rod\" compares two designs of the same stroke and bore, one with a rod 20% longer and the block made taller to suit. It takes the reciprocating mass as the same (a simplification: a real longer rod is heavier, which would raise the inertia force somewhat and offset part of the roughly 3% drop in tension).",
+      "where": "On your own: a longer rod",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -520,7 +520,7 @@
     {
       "id": "L03-C29",
       "text": "Working backwards from a requirement: the mean piston speed limit gives the longest stroke, L_max = U_max / (2N); the displacement per cylinder is piston area times stroke, V_D = (pi/4) B^2 L, so the piston area is V_D / L and the bore is B = sqrt(4 V_D / (pi L)).",
-      "where": "Worked 6 (practice, O4)",
+      "where": "On your own: working backwards from a requirement (O4)",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -546,7 +546,7 @@
     {
       "id": "L03-C31",
       "text": "Mean effective pressure is the work per cycle divided by the displaced volume, and has the units of pressure (with work in joules and volume in cubic meters, pascals). Work per cycle = power x n_R / N, where n_R, the number of crank revolutions for each power stroke per cylinder, is 2 for a four-stroke; so power = work per cycle x N / 2 (cycles per second = turns per second / 2). 'Brake' quantities are those measured at the engine's output: brake power is the usable power delivered by the engine to the load. Power is the rate at which work is done, and equals torque x 2 pi N.",
-      "where": "Core definitions (bmep: 'brake', 'why it is called a pressure', 'From bmep to torque'); Core mechanism 5 (torque and power steps); Worked 4 parts 2-3",
+      "where": "Core definitions (bmep: 'brake', 'why it is called a pressure', 'From bmep to torque'); Core mechanism 5 (torque and power steps); Worked example: wide and short, or narrow and tall?, parts 2-3",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -612,8 +612,8 @@
     },
     {
       "id": "L03-C34",
-      "text": "Heywood gives typical bmep values at the speed of maximum torque and notes that at the maximum rated power bmep is lower (for naturally aspirated spark-ignition engines, 10 to 15 percent lower). Worked example 4 assumes, for illustration, that each design keeps the same 10 bar up to its speed limit; because both designs share the assumption, the ratios between them (power 1.32, acceleration 1.32) are unaffected.",
-      "where": "Worked 4 (assumption stated under the table); References (p. 50 entry)",
+      "text": "Heywood gives typical bmep values at the speed of maximum torque and notes that at the maximum rated power bmep is lower (for naturally aspirated spark-ignition engines, 10 to 15 percent lower). The worked example \"wide and short, or narrow and tall?\" assumes, for illustration, that each design keeps the same 10 bar up to its speed limit; because both designs share the assumption, the ratios between them (power 1.32, acceleration 1.32) are unaffected.",
+      "where": "Worked example: wide and short, or narrow and tall? (assumption stated under the table); References (p. 50 entry)",
       "status": "verified",
       "kind": "simplified-model",
       "category": "principle",

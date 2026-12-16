@@ -62,7 +62,7 @@
     {
       "id": "L02-C03",
       "text": "Swept volume per cylinder V_s = (pi/4) B^2 S; engine displacement V_D = V_s x number of cylinders.",
-      "where": "Core definitions (Swept volume, Engine displacement); Worked example 1; Q09; Q10; Q11(a)",
+      "where": "Core definitions (Swept volume, Engine displacement); Worked example: how big is the engine?; Q09; Q10; Q11(a)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -88,7 +88,7 @@
     {
       "id": "L02-C04",
       "text": "Clearance volume V_c is the cylinder volume above the piston at TDC; compression ratio CR = (V_s + V_c)/V_c = maximum over minimum cylinder volume.",
-      "where": "Core definitions (Compression ratio, two lines); Worked examples 1-3 and both practice items; Q10; Q11(b)",
+      "where": "Core definitions (Compression ratio, two lines); Worked example: how much space is left at the top?; Worked example: what if the stroke were 10% longer?; both practice items; Q10; Q11(b)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -356,8 +356,8 @@
     },
     {
       "id": "L02-C16",
-      "text": "Worked examples 1 and 2 (illustrative, not a spec): bore 10 cm, stroke 12 cm, 4 cylinders: radius 5 cm, area pi x 5 x 5 = 78.54 cm^2, swept volume 942.5 cm^3, displacement 3770 cm^3 = 3.77 L. At compression ratio 17 the clearance volume is 1 part and the total space 17 parts, so the swept volume is 16 parts and V_c = V_s/(CR - 1) = 942.5/16 = about 59 cm^3; check: (942.5 + 59)/59 = about 17. Guided practice (no key in the lesson): at 16 the clearance volume is 942.5/15 = about 62.8 cm^3.",
-      "where": "Worked examples 1 and 2; Guided practice",
+      "text": "The first two worked examples (illustrative, not a spec): bore 10 cm, stroke 12 cm, 4 cylinders: radius 5 cm, area pi x 5 x 5 = 78.54 cm^2, swept volume 942.5 cm^3, displacement 3770 cm^3 = 3.77 L. At compression ratio 17 the clearance volume is 1 part and the total space 17 parts, so the swept volume is 16 parts and V_c = V_s/(CR - 1) = 942.5/16 = about 59 cm^3; check: (942.5 + 59)/59 = about 17. Guided practice (no key in the lesson): at 16 the clearance volume is 942.5/15 = about 62.8 cm^3.",
+      "where": "Worked example: how big is the engine?; Worked example: how much space is left at the top?; Guided practice",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "principle",
@@ -575,7 +575,7 @@
     {
       "id": "L02-C28",
       "text": "Worked propagation and plausibility (illustrative): 10% longer stroke (10% is one tenth: 12 + 1.2 = 13.2 cm, the same as 12 x 1.1), same bore and V_c: V_s about 1037 cm^3, displacement about 4.15 L, CR (1037 + 59)/59 about 18.6, mean piston speed +10% at the same rpm. Plausibility: CR 17 lies in the 12-24 diesel range, and so does the result 18.6; bore/stroke 100/120 = 0.83 lies in 0.8-1.2 for small and medium engines; the CR moved in the expected direction.",
-      "where": "Worked example 3 (What you get); Do these answers make sense?",
+      "where": "Worked example: what if the stroke were 10% longer? (What do you get?); Do these answers make sense?",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "principle",
@@ -707,7 +707,7 @@
     {
       "id": "L02-C34",
       "text": "Keeping V_c unchanged with a larger crank radius: the larger crank radius lifts the piston at TDC by the crank-radius increase (6 mm for a 10% longer 120 mm stroke), so, if the block, head and gasket stay the same, there are two simple ways to take that height back out: a shorter rod, or a smaller compression height of the piston (pin centre closer to the crown). The list is not complete: a thicker head gasket or a deeper recess in the piston or the head would also keep V_c, and the page does not discuss them.",
-      "where": "Worked example 3 (Why that takes other new parts too); compare Q11 prompt",
+      "where": "Worked example: what if the stroke were 10% longer? (Why does that need other new parts?); compare Q11 prompt",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -800,7 +800,7 @@
     {
       "id": "L02-C38",
       "text": "Swept volume as a floor times a height, and why bore counts twice: V_s = floor area x height, with the floor the bore's circle (area (pi/4) B^2) and the height the stroke; widening the bore by a fraction g makes the floor's width and its depth each 1+g times as large, so its area grows by (1+g)^2 = 1 + 2g + g^2, while a longer stroke multiplies the height once. For a 100 x 100 square floor grown by 5%: two edge strips of 5 x 100 = 500 (5% each) and a corner square of 5 x 5 = 25 (0.25%), total 10.25% more; by 10%: strips 10 x 100 = 1000 (10% each) and a corner 10 x 10 = 100 (1%), total 21% more; by 1%: 1 + 1 + 0.01 = 2.01% more. A circle drawn in a square is the fixed share pi/4 (about 79%) of its square at any size, so a circle grows by the same factor as its square (21% for a 10% wider bore); pi/4 is that fixed share, not the corner piece.",
-      "where": "Core definitions (Swept volume sub-bullet); FIG-L02 swept-floor",
+      "where": "Core definitions (Swept volume sub-bullet); Worked example: how big is the engine? (step 2 and The idea to keep); FIG-L02 swept-floor",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -866,7 +866,7 @@
     {
       "id": "L02-C41",
       "text": "A piston whose pin sits closer to the crown has its pin hole drilled nearer the top of the piston, so the piston's top stands less high above the pin; that is how a larger crank radius can leave the piston's top at TDC at the same height (and V_c unchanged).",
-      "where": "Worked example 3 (second way to take out the 6 mm)",
+      "where": "Worked example: what if the stroke were 10% longer? (second way to take out the 6 mm)",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -925,7 +925,7 @@
     {
       "id": "L02-C44",
       "text": "The area of a circle is pi x radius x radius; the bore is the circle's diameter, so the radius is half the bore, half x half is a quarter, and the area is also (pi/4) x bore x bore. For a 10 cm bore both forms give 78.54 cm^2. Reading the symbols in V_s = (pi/4) B^2 S: pi is a fixed number, about 3.1416; B^2 means B x B; the raised dot means times; the wavy equals sign means 'about' (a rounded answer).",
-      "where": "Core definitions (Swept volume, 'Where pi/4 comes from'); Worked example 1, step 1",
+      "where": "Core definitions (Swept volume, 'Where pi/4 comes from'); Worked example: how big is the engine?, step 1",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",

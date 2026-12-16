@@ -1,12 +1,83 @@
 {
   "artifact": "L05",
-  "since": "53f17c0",
-  "note": "Framing-only revision (course generalised from one planned engine job to a general course). 'since' stays 53f17c0, the commit holding the approved version. Every entry rewords framing: references to that one job or engine, stale validator notes, or module codes replaced by lesson numbers or topics. No technical statement, number, objective, criterion or figure changed; no claim was added or changed.",
+  "since": "c406933",
+  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson's text numbered them, and references to those numbers now name the title; where the examples are items of one numbered list (L01, L04), the page still shows the list numbers, and references to an item's place in that list ('example 4') were kept. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named). Each step's lead is written to make sense on its own, before the step is opened, and the closing line, 'The idea to keep', is plain text, not a step. Premises and given values a reader needs before thinking are in the text that stays open; text that stays open does not give away what a closed step works out.",
   "changes": [
     {
-      "text": "**Why it matters:** a job may start with",
+      "text": "**Worked example: an in-line four.** Take TM 9-8000's example of an in-line four",
+      "claims": [
+        "L05-C27"
+      ],
+      "why": "Opening now gives the firing order the steps use, so it is in view before the steps are opened."
+    },
+    {
+      "text": "*How far apart are the power strokes?* The four-stroke cycle is 720°, shared amo",
+      "claims": [
+        "L05-C01",
+        "L05-C06"
+      ],
+      "why": "The step now says where 720 ÷ 4 comes from."
+    },
+    {
+      "text": "*Is there a gap between the pushes?* TM 9-8000's push lasts about 145°. So after",
       "framing": true,
-      "why": "Orientation label made general."
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*How much of the cycle has no push?* There are four gaps per cycle: 4 × 35 = 140",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*Which pistons move together?* Throws 1 and 4 point one way, and throws 2 and 3",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*Does the firing order fit the pairs?* TM 9-8000 gives 1-3-4-2. Cylinder 4 is tw",
+      "claims": [
+        "L05-C29"
+      ],
+      "why": "The step now names the rule it checks (Core mechanism, continued, point 4)."
+    },
+    {
+      "text": "*Where is each piston when 1 is at TDC?* Put cylinder 1 at TDC on its compressio",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "Cylinder 3 fires 180° later. So it is 180° before its TDC on the compression str",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "Cylinder 4 fires 360° later, so it is at TDC on the exhaust stroke.",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "Cylinder 2 fires 540° later. Being 540° before its own TDC on the compression st",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*Do the pistons' places fit the throws?* Because of the throws, pistons 1 and 4",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*Is 1-3-4-2 the only possible order?* The only rule is that partners sit two pla",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "The idea to keep: in an evenly firing four-stroke, the firing order tells you ho",
+      "claims": [
+        "L05-C31",
+        "L05-C06",
+        "L05-C29"
+      ],
+      "why": "Closing sentence: the method of step 6 (firing order to stroke), and, for in-line engines only, the throws as the check of step 7."
     }
   ]
 }

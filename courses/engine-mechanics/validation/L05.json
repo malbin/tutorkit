@@ -417,6 +417,382 @@
           "L05-F045"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T08:02:14+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T08:02:14+00:00",
+          "content_hash": "ee826572c16a7d89b3401003b4eace897e31c3ba2d3d32386f8f4d035c6c23ed",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the reworded in-line four worked example (lessons/L05.md lines 172-187 in worktree worked-text). Gate A examined in depth: every changed line compared against its c406933 version for changed facts, numbers, units, conditions or qualifiers; arithmetic re-done (720/4 = 180; 180-145 = 35; 4x35 = 140 of 720; 2x180 = 360; 720-540 = 180; piston places checked against throw pairs 1-4 and 2-3; firing orders allowed by the partner rule re-enumerated: only 1-3-4-2 and 1-2-4-3 with cylinder 1 first); the manifest's claim mappings (C01, C06 for step 1; C29 for step 5; C31, C06 for the closing line) read in claims/L05.json and found to support the new wording; every line marked framing confirmed to restate the old content only. Cross-references checked: L05 line 32's 'L01's worked example 3' still points at L01 item 3 'which TDC is this?' after L01's rewording; L05 line 210 'worked example above' and L05 line 235 / Q29 rubric 'in-line four worked example' still resolve. claims/L05.json and assessments/L05.json are unchanged since c406933. Gates B-D given a light pass only: step leads stand alone as questions and do not give their own answers; no worked step newly performs an assessment item's operation (step 6's BDC reasoning is unchanged and already disclosed at line 235). Carried notes of Gates B, C and D are left to the teaching reviewer of this round, per the packet's rule. No source pages re-read: no new or changed claims, and the mapped claims' citations were not re-audited (covered by the approval)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the reworded worked example 'an in-line four' (lessons/L05.md:172-186), read in worktree worked-text at 5384d87. Gates B, C and D examined in depth; Gate A only as noticed (arithmetic re-done line by line: 720/4 = 180, 180 - 145 = 35, 4 x 35 = 140, 2 x 180 = 360, 720 - 540 = 180; all correct, no number, unit, condition or step order changed). Checked: each step lead is a stand-alone question and none gives away its own step's answer; the frame question and step 6's body supply 'on its compression stroke', which step 6's short lead omits; the plausibility check (step 7) and the explicit source of the 720 (step 1) keep the D2 worked-example demands; the example still performs no bank item's operation and hands over no practice answer (Q28 and Q29 use other engines, reference cylinders and firing orders; the in-line four BDC coincidence is already handled at line 235 and in Q29's misconceptions). References checked: 'point 4 of Core mechanism, continued' (line 190), '(worked example above)' (line 210), the in-line four mention at line 235, and L01's 'worked example 3' (line 32, unchanged; L01 item 3 is still that example). No other lesson refers to L05's worked examples by number. Previous-cycle notes of Gates B, C and D on untouched material are carried; L05-F045 (Gate A) is left to the technical reviewer of this round. verified_previous is empty because the packet opens a new cycle."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "claims/L05.json: C01, C06, C29, C31, C46 (ledger entries and chains only; no source pages re-read, as no claim is new or changed)",
+            "git: c406933 versions of lessons/L05.md and lessons/L01.md for comparison",
+            "none re-read: no claims changed, the arithmetic was re-done from the page, and the one new finding rests on the lesson's own text (lines 142, 186) and claims L05-C06, C29, C31 as recorded in claims/L05.json"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The reworded in-line four worked example keeps every number, unit, condition and result of the approved version; the arithmetic follows line by line, and the two lines that add a reason (step 5's half-a-cycle rule, the closing line's qualifier 'in an evenly firing engine') are supported by C29, C31 and C06 as mapped. Lines marked framing are framing, and all references to other examples and lessons still resolve. No new finding; one Gate A note is carried. | The rewording keeps every number, condition and step of the in-line four example; the arithmetic still follows, each step lead stands alone without giving away its answer, and the example still overlaps no bank item. One minor teaching defect: the new closing line 'The idea to keep' says without qualification that the throws tell you which pistons move together, which is true for the in-line engines on this page but not for the V-type engine (line 142 says to find the partner there from the firing order), and so primes a misconception Q29 tests. Four previous-cycle notes of Gates B and D are carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "assessments/L05.json:126 (Q29 (b) third criterion); claims/L05.json:925 (C46 note)",
+              "description": "Carried, not re-checked (former L05-F045): Carried, not re-checked (former L05-F040): The parenthesis says cylinder 3's exhaust valve 'may already be starting to open' at BDC. By the lesson's own model the push ends when the exhaust valve opens, at 145 degrees after TDC in TM's example (50-60 degrees before BDC in Heywood's engines), so at BDC it is already open, not possibly starting. The hedge understates; a learner who says 'its exhaust valve is already open' is right and must not be marked down.",
+              "evidence": "Carried from the previous cycle; the diff does not touch Q29 or C46 (assessments/L05.json and claims/L05.json unchanged since c406933).",
+              "correction": "As before: say the exhaust valve is already open at BDC in this model, and accept either wording.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F046",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:186 ('The idea to keep')",
+              "description": "The closing line generalizes beyond what the page teaches. 'The throws tell you which pistons move together' holds for the in-line engines (throws pointing the same way), but in a V-type engine the pistons sharing a throw are not at the top together, and line 142 tells the learner to find cylinder 1's partner there from the firing order, not from the crankpin. As the one line a novice is told to keep, it contradicts that section and primes Q29's listed misconceptions ('two pistons on one crankpin reach the top together'; 'picks the BDC cylinders from the crankpin sharing'). Its second sentence, 'Every cylinder's stroke follows from those two', also overstates the throws' role: in the method taught (point 4 rules), each stroke follows from the firing order and the even spacing alone, and the throws serve as the check in step 7. The mapped claims L05-C31 and L05-C06 support the firing-order clause only; L05-C29 covers throws that point the same way, which the line does not say. The technical reviewer may also see this under Gate A.",
+              "evidence": "Line 142: find the partner 'from the firing order, not from the crankpin'. Line 186: 'the throws tell you which pistons move together'.",
+              "correction": "Scope and order the takeaway to the method, for example: 'In an evenly firing four-stroke, the firing order tells you how many degrees after cylinder 1 each cylinder fires, and from that its stroke. In an in-line engine, throws that point the same way tell you which pistons move together, which is a check on the answer.' Map the throw clause to L05-C29.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F047",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:60",
+              "description": "Carried, not re-checked (former L05-F041): Carried, not re-checked (former L05-F036): Still present (former L05-F033): The sentence first tells the learner to 'see whether the cylinders stand in one row, and count them', then says the cylinders 'are out of sight' on an assembled engine. Read in order, it contradicts itself and may leave a novice unsure whether checking is possible.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff.",
+              "correction": "As previously recommended: reorder so the out-of-sight caveat comes first, then say where the arrangement can be seen or read.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F048",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L05.json Q26 (line 23)",
+              "description": "Carried, not re-checked (former L05-F042): Carried, not re-checked (former L05-F037): Q26 is a four-part unit item spanning two objectives (names, a computation, and an explanation of why several cylinders). It is valid, but in chat it is four questions; METHOD asks for one question per message.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff.",
+              "correction": "As previously recommended: tell the tutor to ask Q26's parts one per message, or split the item.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F049",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:235 (Check for understanding) and :204 (On your own tutor note)",
+              "description": "Carried, not re-checked (former L05-F043): Carried, not re-checked (former L05-F038): The note says the page works out which pistons are at BDC 'only for the in-line four'. On the same V-8, the On your own q3 expected answer places cylinder 7 at 180 degrees after its TDC (which is BDC, end of the power stroke), the same step as Q29(b)'s cylinder 3 half. A tutor walking through q3 rehearses half of Q29(b) on this engine, though without the word BDC and from cylinder 1 rather than 5.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff (line numbers shifted by the diff: formerly :233 and :202).",
+              "correction": "As previously recommended: adjust the Check for understanding note or the q3 expected answer so the overlap with Q29(b) is acknowledged or removed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F050",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:142 (V-type figure pointer); visuals/l05-figures.js layouts()",
+              "description": "Carried, not re-checked (former L05-F044): Carried, not re-checked (former L05-F039): The pointer asks the learner to look at the V-type drawing in 'Three ways to line up the cylinders' to see that the shared crankpin 'can point straight along only one bank at a time'. The drawing is static, with the crankpin drawn between the banks (22 degrees from straight up, banks at plus and minus 45 degrees), so it points along neither bank. What the drawing does show is that the two pistons on the one crankpin sit at different heights. A novice may look for a crankpin pointing along a bank and not find one.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff.",
+              "correction": "As previously recommended: point the learner at what the drawing shows (the two pistons at different heights), or change the drawing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F051",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T08:26:02+00:00",
+          "content_hash": "a171c7228a21e135ba08b4e638312d34bf57d2f3f4501ae4916cc3481f6ea523",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the reworded in-line four worked example (lessons/L05.md lines 172-186 in worktree worked-text, HEAD 030097a). Gate A examined in depth: every changed line re-read against the manifest; mapped claims L05-C01, C06, C27, C29, C31 read in claims/L05.json; arithmetic re-done line by line (720/4 = 180; 180 - 145 = 35; 4 x 35 = 140 of 720; 2 x 180 = 360 for pairs 1-4 and 3-2; cylinder 3 at 180 before its compression TDC = BDC start of compression; cylinder 4 at 360 = TDC on the exhaust stroke; cylinder 2 at 540 before = 720 - 540 = 180 after = BDC end of power, start of exhaust); step 7 consistency with throws; the 1-2-4-3 alternative re-checked (partners two places apart in a four-place cyclic order). Surroundings read: Core mechanism, continued, points 3-4 (lines 127-162) and the tutor note at line 188. Gates B-D given a light pass only, on the changed lines. No source pages re-read: the claims mapped are unchanged and already verified/approved, and no new claims were introduced. Following the packet's rule, only Gate A notes are carried here; the teaching reviewer carries the B and D notes this round."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review, round 2, teaching focus. Read in worktree worked-text (HEAD 030097a): lessons/L05.md lines 125-250 (the worked example, its surroundings, Core mechanism continued, On your own, Check for understanding), the five claims the manifest maps (C01, C06, C27, C29, C31) in claims/L05.json, and tools/build_site.py revealWorked to confirm what the learner page shows closed. Gates B, C and D examined in depth on the changed lines; Gate A only for what I noticed (arithmetic re-done line by line: 720/4=180, 180-145=35, 4x35=140, 2x180=360, 720-540=180, all correct; manifest mappings checked against claim text). Carried notes of Gates B, C and D repeated without re-checking; the Gate A note L05-F046 is left to the technical reviewer of this round. No sources opened: no new or changed claims."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "claims/L05.json: L05-C01, L05-C06, L05-C27, L05-C29, L05-C31, L05-C46 (ledger entries and their citations; pages not re-read, claims unchanged)",
+            "lessons/L05.md: lines 120-190 (current worktree)",
+            "none opened: delta has no new or changed claims; mappings checked against claims/L05.json (L05-C01, C06, C27, C29, C31)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The reworded in-line four example keeps every number, condition and result of the approved version, and the arithmetic still follows line by line. The firing order now in the opening (1-3-4-2) is TM 9-8000's four-cylinder example, supported by L05-C27, and is a premise, not a step result. The narrowed takeaway is limited to in-line engines and evenly firing four-strokes, puts the firing order first and the throws as a check, and is supported by L05-C31, C06 and C29; former L05-F047 is resolved. The only Gate A item is the carried note on Q29/C46. | The round-1 minor finding on 'The idea to keep' (L05-F047) is fixed: the line now scopes the throw check to in-line engines and orders the method as firing order first, throws as the check, and it is mapped to L05-C29 as well as C31 and C06, which support it. The reworded in-line-four example keeps every number, condition and step order; the arithmetic still follows; the opening gives the firing order as a premise, the throw layout and 145-degree push are visible earlier on the page (lines 70, 98), and no visible text or step lead gives away a closed step's result (the 'Is 1-3-4-2 the only possible order?' paragraph is itself a closed step under revealWorked's question-lead rule). No new defects; four carried notes of Gates B and D remain.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "assessments/L05.json:126 (Q29 (b) third criterion); claims/L05.json:925 (C46 note)",
+              "description": "Carried, not re-checked (former L05-F045): Carried, not re-checked (former L05-F040): The parenthesis says cylinder 3's exhaust valve 'may already be starting to open' at BDC. By the lesson's own model the push ends when the exhaust valve opens, at 145 degrees after TDC in TM's example (50-60 degrees before BDC in Heywood's engines), so at BDC it is already open, not possibly starting. The hedge understates; a learner who says 'its exhaust valve is already open' is right and must not be marked down.",
+              "evidence": "Carried from the previous cycle; the diff does not touch Q29 or C46 (assessments/L05.json and claims/L05.json unchanged since c406933).",
+              "correction": "As before: say the exhaust valve is already open at BDC in this model, and accept either wording.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F046",
+              "round_found": 1,
+              "resolution": "Gate A note on material the diff does not touch (assessments/L05.json Q29, claims C46 note); carried, not re-checked, per the packet's rule. | Gate A note on assessments/L05.json Q29(b) and claims C46; outside the diff and outside my focus. Carried by the technical reviewer of this round, not re-checked or recorded here to avoid a duplicate.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate A note on material the diff does not touch (assessments/L05.json Q29, claims C46 note); carried, not re-checked, per the packet's rule. | Gate A note on assessments/L05.json Q29(b) and claims C46; outside the diff and outside my focus. Carried by the technical reviewer of this round, not re-checked or recorded here to avoid a duplicate."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:186 ('The idea to keep')",
+              "description": "The closing line generalizes beyond what the page teaches. 'The throws tell you which pistons move together' holds for the in-line engines (throws pointing the same way), but in a V-type engine the pistons sharing a throw are not at the top together, and line 142 tells the learner to find cylinder 1's partner there from the firing order, not from the crankpin. As the one line a novice is told to keep, it contradicts that section and primes Q29's listed misconceptions ('two pistons on one crankpin reach the top together'; 'picks the BDC cylinders from the crankpin sharing'). Its second sentence, 'Every cylinder's stroke follows from those two', also overstates the throws' role: in the method taught (point 4 rules), each stroke follows from the firing order and the even spacing alone, and the throws serve as the check in step 7. The mapped claims L05-C31 and L05-C06 support the firing-order clause only; L05-C29 covers throws that point the same way, which the line does not say. The technical reviewer may also see this under Gate A.",
+              "evidence": "Line 142: find the partner 'from the firing order, not from the crankpin'. Line 186: 'the throws tell you which pistons move together'.",
+              "correction": "Scope and order the takeaway to the method, for example: 'In an evenly firing four-stroke, the firing order tells you how many degrees after cylinder 1 each cylinder fires, and from that its stroke. In an in-line engine, throws that point the same way tell you which pistons move together, which is a check on the answer.' Map the throw clause to L05-C29.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L05-F047",
+              "round_found": 1,
+              "resolution": "Re-checked against current lessons/L05.md:186. The takeaway now reads as the requested wording: scoped to 'an evenly firing four-stroke' for the firing-order method and to 'an in-line engine' for the throws, with the throws as 'a check on the answer'. Manifest maps it to L05-C31, C06 and C29; C29 (throws pointing the same way -> same height -> 360 degrees apart) supports the throw clause, and C31/C06 support the firing-order-to-stroke clause. No longer contradicts line 142 (V-type pair found from the firing order). | lessons/L05.md:186 now reads, in substance, that the firing order gives each cylinder's degrees after cylinder 1 and from that its stroke, and that in an in-line engine throws pointing the same way show which pistons move together, as a check. This is the recommended wording; it no longer generalises to V-type engines and no longer says strokes follow from the throws. Manifest maps it to L05-C31, L05-C06 and L05-C29; C29 covers throws pointing the same way and C31 the firing-order-to-stroke rule, so the mapping supports it.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Re-checked against current lessons/L05.md:186. The takeaway now reads as the requested wording: scoped to 'an evenly firing four-stroke' for the firing-order method and to 'an in-line engine' for the throws, with the throws as 'a check on the answer'. Manifest maps it to L05-C31, C06 and C29; C29 (throws pointing the same way -> same height -> 360 degrees apart) supports the throw clause, and C31/C06 support the firing-order-to-stroke clause. No longer contradicts line 142 (V-type pair found from the firing order). | lessons/L05.md:186 now reads, in substance, that the firing order gives each cylinder's degrees after cylinder 1 and from that its stroke, and that in an in-line engine throws pointing the same way show which pistons move together, as a check. This is the recommended wording; it no longer generalises to V-type engines and no longer says strokes follow from the throws. Manifest maps it to L05-C31, L05-C06 and L05-C29; C29 covers throws pointing the same way and C31 the firing-order-to-stroke rule, so the mapping supports it."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:60",
+              "description": "Carried, not re-checked (former L05-F041): Carried, not re-checked (former L05-F036): Still present (former L05-F033): The sentence first tells the learner to 'see whether the cylinders stand in one row, and count them', then says the cylinders 'are out of sight' on an assembled engine. Read in order, it contradicts itself and may leave a novice unsure whether checking is possible.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff.",
+              "correction": "As previously recommended: reorder so the out-of-sight caveat comes first, then say where the arrangement can be seen or read.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F048",
+              "round_found": 1,
+              "resolution": "Gate B note on line 60, untouched by the diff; carried this round by the teaching reviewer (not repeated here to avoid double recording). | Line 60 untouched by the diff: carried, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate B note on line 60, untouched by the diff; carried this round by the teaching reviewer (not repeated here to avoid double recording). | Line 60 untouched by the diff: carried, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L05.json Q26 (line 23)",
+              "description": "Carried, not re-checked (former L05-F042): Carried, not re-checked (former L05-F037): Q26 is a four-part unit item spanning two objectives (names, a computation, and an explanation of why several cylinders). It is valid, but in chat it is four questions; METHOD asks for one question per message.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff.",
+              "correction": "As previously recommended: tell the tutor to ask Q26's parts one per message, or split the item.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F049",
+              "round_found": 1,
+              "resolution": "Gate D note on Q26, untouched by the diff; carried this round by the teaching reviewer. | Q26 untouched by the diff: carried, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note on Q26, untouched by the diff; carried this round by the teaching reviewer. | Q26 untouched by the diff: carried, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:235 (Check for understanding) and :204 (On your own tutor note)",
+              "description": "Carried, not re-checked (former L05-F043): Carried, not re-checked (former L05-F038): The note says the page works out which pistons are at BDC 'only for the in-line four'. On the same V-8, the On your own q3 expected answer places cylinder 7 at 180 degrees after its TDC (which is BDC, end of the power stroke), the same step as Q29(b)'s cylinder 3 half. A tutor walking through q3 rehearses half of Q29(b) on this engine, though without the word BDC and from cylinder 1 rather than 5.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff (line numbers shifted by the diff: formerly :233 and :202).",
+              "correction": "As previously recommended: adjust the Check for understanding note or the q3 expected answer so the overlap with Q29(b) is acknowledged or removed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F050",
+              "round_found": 1,
+              "resolution": "Gate D note on the Check for understanding / On your own notes, untouched by the diff; carried this round by the teaching reviewer. | Check for understanding (line 235) and On your own tutor note (line 204) untouched by the diff: carried, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note on the Check for understanding / On your own notes, untouched by the diff; carried this round by the teaching reviewer. | Check for understanding (line 235) and On your own tutor note (line 204) untouched by the diff: carried, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:142 (V-type figure pointer); visuals/l05-figures.js layouts()",
+              "description": "Carried, not re-checked (former L05-F044): Carried, not re-checked (former L05-F039): The pointer asks the learner to look at the V-type drawing in 'Three ways to line up the cylinders' to see that the shared crankpin 'can point straight along only one bank at a time'. The drawing is static, with the crankpin drawn between the banks (22 degrees from straight up, banks at plus and minus 45 degrees), so it points along neither bank. What the drawing does show is that the two pistons on the one crankpin sit at different heights. A novice may look for a crankpin pointing along a bank and not find one.",
+              "evidence": "Carried from the previous cycle; material not touched by the diff.",
+              "correction": "As previously recommended: point the learner at what the drawing shows (the two pistons at different heights), or change the drawing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F051",
+              "round_found": 1,
+              "resolution": "Gate B note on line 142 and the layouts figure, untouched by the diff; carried this round by the teaching reviewer. | Line 142 and the V-type drawing untouched by the diff: carried, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate B note on line 142 and the layouts figure, untouched by the diff; carried this round by the teaching reviewer. | Line 142 and the V-type drawing untouched by the diff: carried, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "assessments/L05.json:126 (Q29 (b) third criterion); claims/L05.json:925 (C46 note)",
+              "description": "Carried, not re-checked (former L05-F046): Carried, not re-checked (former L05-F045): Carried, not re-checked (former L05-F040): The parenthesis says cylinder 3's exhaust valve 'may already be starting to open' at BDC. By the lesson's own model the push ends when the exhaust valve opens, at 145 degrees after TDC in TM's example (50-60 degrees before BDC in Heywood's engines), so at BDC it is already open, not possibly starting. The hedge understates; a learner who says 'its exhaust valve is already open' is right and must not be marked down.",
+              "evidence": "Carried from the previous round; not re-read.",
+              "correction": "As before: say the exhaust valve is already open at BDC in this model, and accept either wording.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F052",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:60",
+              "description": "Carried, not re-checked (former L05-F048): The sentence first tells the learner to 'see whether the cylinders stand in one row, and count them', then says the cylinders 'are out of sight' on an assembled engine. Read in order, it contradicts itself and may leave a novice unsure whether checking is possible.",
+              "evidence": "Carried from round 1; not re-read.",
+              "correction": "As previously recommended: reorder so the out-of-sight caveat comes first, then say where the arrangement can be seen or read.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F053",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L05.json Q26 (line 23)",
+              "description": "Carried, not re-checked (former L05-F049): Q26 is a four-part unit item spanning two objectives (names, a computation, and an explanation of why several cylinders). It is valid, but in chat it is four questions; METHOD asks for one question per message.",
+              "evidence": "Carried from round 1; not re-read.",
+              "correction": "As previously recommended: tell the tutor to ask Q26's parts one per message, or split the item.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F054",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:235 (Check for understanding) and :204 (On your own tutor note)",
+              "description": "Carried, not re-checked (former L05-F050): The note says the page works out which pistons are at BDC 'only for the in-line four'. On the same V-8, the On your own q3 expected answer places cylinder 7 at 180 degrees after its TDC (which is BDC, end of the power stroke), the same step as Q29(b)'s cylinder 3 half. A tutor walking through q3 rehearses half of Q29(b) on this engine, though without the word BDC and from cylinder 1 rather than 5.",
+              "evidence": "Carried from round 1; not re-read.",
+              "correction": "As previously recommended: adjust the Check for understanding note or the q3 expected answer so the overlap with Q29(b) is acknowledged or removed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F055",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L05.md:142 (V-type figure pointer); visuals/l05-figures.js layouts()",
+              "description": "Carried, not re-checked (former L05-F051): The pointer asks the learner to look at the V-type drawing in 'Three ways to line up the cylinders' to see that the shared crankpin 'can point straight along only one bank at a time'. The drawing is static, with the crankpin drawn between the banks (22 degrees from straight up, banks at plus and minus 45 degrees), so it points along neither bank. What the drawing does show is that the two pistons on the one crankpin sit at different heights. A novice may look for a crankpin pointing along a bank and not find one.",
+              "evidence": "Carried from round 1; not re-read.",
+              "correction": "As previously recommended: point the learner at what the drawing shows (the two pistons at different heights), or change the drawing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F056",
+              "round_found": 2
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T08:26:05+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "a171c7228a21e135ba08b4e638312d34bf57d2f3f4501ae4916cc3481f6ea523",
+        "notes": "",
+        "open_findings": [
+          "L05-F046",
+          "L05-F048",
+          "L05-F049",
+          "L05-F050",
+          "L05-F051",
+          "L05-F052",
+          "L05-F053",
+          "L05-F054",
+          "L05-F055",
+          "L05-F056"
+        ]
+      }
     }
   ]
 }

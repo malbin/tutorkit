@@ -120,7 +120,21 @@ class WorkedStepsOnThePage(unittest.TestCase):
     def test_the_framing_line_once_per_worked_example(self):
         self.assertEqual([f["example"] for f in self.r["found"]],
                          ["Worked example: a case.", "Worked example: told as prose.", "Worked example (in a list): a listed case."])
-        self.assertEqual(self.r["frames"], [build_site.WORKED_FRAME] * 3)
+        first = build_site.WORKED_FRAME.split(". ")[0] + "."
+        self.assertEqual(self.r["frames"], [build_site.WORKED_FRAME, first, build_site.WORKED_FRAME])
+
+    def test_an_example_with_no_steps_gets_only_the_first_sentence(self):
+        # the prose example has nothing closed, so the sentence about closed steps would not fit it
+        no_steps = [i for i, f in enumerate(self.r["found"]) if f["steps"] == 0]
+        self.assertEqual(no_steps, [1])
+        frame = self.r["frames"][1]
+        self.assertTrue(build_site.WORKED_FRAME.startswith(frame))
+        self.assertTrue(frame.endswith("."))
+        self.assertNotIn("closed", frame)
+        self.assertNotIn("open it", frame)
+        for i, f in enumerate(self.r["found"]):
+            if f["steps"]:
+                self.assertEqual(self.r["frames"][i], build_site.WORKED_FRAME)
 
     def test_steps_closed_by_default_with_their_leads_visible_and_reasoning_in_the_page(self):
         self.assertEqual([s["lead"] for s in self.r["closed"]], ["Which two sides?", "Which side is higher?", "Does it make sense?", "Claim 1:", "Claim 2:"])

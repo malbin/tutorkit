@@ -856,6 +856,553 @@
           "L08-F084"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T08:02:15+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T08:02:15+00:00",
+          "content_hash": "de79129e8da1030ece59b21d58da626714248a703a1888b0e4af2bcb56c644d7",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the 20 changed lines in courses/engine-mechanics/lessons/L08.md (worktree C:/src/tutorkit/.claude/worktrees/worked-text, HEAD 5384d87). Confirmed the diff since c406933 touches only L08.md; assessments/L08.json, claims/L08.json, visuals/l08-figures.js and visuals/photo-figures.js are unchanged. Gate A examined in depth: every number in the three reworded worked examples re-derived line by line (durations 251/251, overlap 51, cam 125.5/25.5, changed opening 261/61; middles 457.5 and 257.5, 200 crank = 100 cam, changed 452.5, 195 = 97.5; six-cylinder positions 0/600/480/360/240/120 for 1-5-3-6-2-4, open periods 332-583 and 132-383, distances 17 and 12, every well-clear valve's distance to its nearest opening or closing, and the 20-degree-too-far case with cylinder 4 at 140 past 132). All correct and unchanged from the approved version. Each manifest 'framing' line checked against its old wording: no fact, number, unit, direction, condition or qualifier changed; the added connectives ('The reason is that', 'So a valve ...', 'Both are open between those two points') state inferences the old text already made by juxtaposition. The one claim-mapped line (overlap step) is supported by L08-C13 and by the DOE handbook passage (ME-01 pp. 22-23), which itself calls the 28 BTDC to 23 ATDC span the time both valves are open (51 degrees). The closing line's change from 'near an event' to 'near an opening or closing' is equivalent: on this page the only events are the valve opening and closing points, and the step it summarises still defers to the manual. Cross-references checked: 'the method above', 'where each lobe points', 'what lash changes', L05 and L01 all exist; claim 'where' fields that cite step numbers (C13 step 3; C35 worked example step 3) still point at the right steps; no reference to removed running numbers remains in L08 files. No step lead gives away its own step's answer, and no worked example now performs a bank item's operation (operations unchanged). No new or changed claims, so the ledger was not written (the brief forbids edits). Gates B, C and D had a light pass only, limited to the changed lines; no issues found there. Carried notes: per the split rule I carry only Gate A notes; none of the seven leftovers is Gate A, so none is carried here. The one leftover minor (L08-F079, Gate B, photo-figure label size) is teaching-focus and left to the teaching reviewer to record; I confirmed only that visuals/photo-figures.js is unchanged since 53f17c0, so it is still present. verified_previous is empty because the packet says this is a new cycle."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the worked-example rewording in lessons/L08.md (lines 104-111, 139-145, 197-212 of the worktree worked-text at 5384d87), read against c406933. Gates B, C and D examined in depth; Gate A only for what I noticed (I re-did all the arithmetic in the three changed worked examples and it holds: 251, 251, 51, 125.5/25.5, 261/61; 332-583 middle 457.5, 132-383 middle 257.5, 200 crank = 100 cam, 452.5 / 195 / 97.5; positions 0/600/480/360/240/120 and every open/closed call, plus the +20 case). Checked the closed-step behaviour in tools/build_site.py revealWorked: each changed example's numbered steps carry an italic question lead and so close; 'The idea to keep' paragraphs have no lead and stay visible; the loose list item with the nested cylinder list and the figure paragraph (step 3 of the six example) is wrapped whole under its lead; each example's step collection stops at the following 'Partly guided' paragraph, so no practice step is closed. Every lead stands alone as a question and none states its own step's answer. Cross-references still resolve: 'the method above' (The method, line 132), 'where each lobe points' (section title), 'what lash changes' (section title), 'the worked example' in the TM partly guided task and the second-position task (one worked example in each section). The two DOE examples no longer share a title. The assessment bank and claims ledger are unchanged since c406933, and no reworded line makes a worked example perform a bank item's operation or hands over a practice answer; the closing lines restate methods already in the steps. Manifest: every 'framing' line rewords without changing a number, unit, direction or qualifier ('an event' -> 'an opening or closing' is a clarification); the one claim-mapped line (overlap step, L08-C13) is supported by C13's text. Carried notes of Gates B, C and D are reported again as required (Gate A notes left to the technical reviewer); the one leftover minor (former L08-F079) was re-checked: visuals/photo-figures.js is unchanged since 53f17c0 and still sets FONT = 13 at W = 680. verified_previous is empty because the packet says this is a new cycle."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "doe-hdbk-1018-v1: ME-01 pp. 22-23 (four-stroke timing: 28 BTDC lobe starts to lift, exhaust fully closed 23 ATDC, 'valve overlap (51 degrees ...)', intake fully closed 43 ABDC)",
+            "claims ledger L08: C11, C12, C13, C14, C41, C58, C64 (texts and where fields)",
+            "repository: courses/engine-mechanics/lessons/L08.md (current and c406933), courses/engine-mechanics/assessments/L08.json (diff and Check note), courses/engine-mechanics/claims/L08.json (L08-C02, C12, C13), tools/build_site.py (revealWorked, WORKED_FRAME), courses/engine-mechanics/visuals/photo-figures.js (FONT, W; git log)",
+            "No external source pages read: the packet lists no new or changed claims and the changes are rewording only"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The rewording of L08's three worked examples changes no fact, number, condition or result; all arithmetic re-done and correct, the one claim-mapped line is supported by L08-C13 and the DOE handbook, and the 'near an opening or closing' closing line is equivalent to the approved 'near an event' and still unsafe-by-default. Two technical notes on new text: the six-cylinder example's new lead question drops the 'closed' condition that 'well clear' implies, and the lobe-angle takeaway omits the symmetric-lobe assumption. No leftover Gate A notes to carry. | The rewording of L08's three changed worked examples keeps every number, condition and step order, the arithmetic still follows line by line, each step lead is a free-standing question that does not give its own answer, and the closed-step rendering leaves the takeaway lines and all practice tasks visible. One new note: the lobe-angle example now asks the reader to think before opening each step, but its opening does not restate the DOE timing it works from, which sits in the previous session's section. The leftover minor on small photo-figure labels is still present (shared code unchanged), and the Gate B/D notes are carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L08.md:197 (lead of 'Worked example: the DOE timing on the six')",
+              "description": "The new lead question, the only text visible before the steps are opened, asks which valves are 'well clear of opening or closing, so that their lash can be checked'. Read literally, a valve in the middle of its open period is also far from its opening and its closing (cylinder 3's intake at 480 is 148 past opening and 103 before closing), yet it cannot be checked. The page's usage elsewhere (step 3 sorts closed from open first; Q48(a) says 'well clear, not only closed') makes 'well clear' mean closed and far from both points, so the steps resolve it; but in a lash-checking context the stand-alone question is looser than the condition it rests on.",
+              "evidence": "L08.md:197 lead vs L08.md:195 'only while its lifter is on the round part of the cam'; cylinder 3 intake open 332-583, position 480.",
+              "correction": "Recommended: 'Which valves are closed and well clear of opening or closing, so that their lash can be checked?'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F085",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L08.md:145 ('The idea to keep' after 'Worked example: where the DOE diesel's lobes point')",
+              "description": "The new takeaway states the recipe (find each middle, halve the distance) as giving the lobe angle in cam degrees, without the assumption it depends on: that each lobe is symmetric, so its top meets the lifter at the middle of the open period. The assumption is stated in 'The method' step 2 and the approximation in step 3, so nothing on the page is wrong, but the line the learner is told to keep drops the qualifier.",
+              "evidence": "L08.md:134 'Assume the lobe is symmetric'; L08.md:142 'these middles are approximate'; L08.md:145 has neither.",
+              "correction": "Recommended: add 'assuming each lobe is symmetric' to the takeaway, e.g. '... and, assuming each lobe is symmetric, halve the distance between the middles to get the angle between the lobe tops in cam degrees.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F086",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L08.md:139",
+              "description": "'Worked example: where the DOE diesel's lobes point' now opens with a question and its steps are closed, with the frame telling the reader to think what they would do before opening each one. But the opening only says 'Use the method above on the DOE handbook's timing'; the four DOE points are stated in the session-1 section (line 104), about 35 lines and one session earlier. A novice in session 2 who tries step 1 before opening it may not have the numbers to hand. The step bodies do give them, so nothing is wrong once opened; this is friction created by the closed-step format.",
+              "evidence": "line 139 opening; DOE points stated only at line 104; WORKED_FRAME 'think what you would do first, then open it'",
+              "correction": "Recommended: restate the timing in the opening sentence, e.g. 'intake 28° before TDC to 43° after BDC, exhaust 48° before BDC to 23° after TDC'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F087",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L08.md figures 'Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it' (leftovers F006, F027, F044, F071, F079)",
+              "description": "Re-checked against the current files (former L08-F079), still present: Known site-wide issue, reported once: labels on the photo figures and manual drawings are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px. The shared code is unchanged and this delta does not touch it.",
+              "evidence": "courses/engine-mechanics/visuals/photo-figures.js:12 'const W = 680, FONT = 13'; git log shows only 53f17c0 for that file",
+              "correction": "Scale label font size up for narrow widths in the shared photo-figure code (site-wide fix), or offer a zoom/legend fallback on narrow screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F088",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:150 (Q48 (b))",
+              "description": "Carried, not re-checked (former L08-F078): Carried, not re-checked (former L08-F070): 'Where would you put the crank next, and which valves are well clear there?' joins two questions in one part; unlike L07, L08's Check note has no instruction to ask the second as the next message. They are tightly linked (the valves follow from the position), so this is a note.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: add to the Check note that the second question of Q48 (b) is asked as the next message.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F089",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q45 (leftovers F032, F045)",
+              "description": "Carried, not re-checked (former L08-F080): Carried, not re-checked (former L08-F072): Q45 (a) is still the rocker worked example with new numbers, and Q45 (b) still repeats the page's six-step trace, which the teach-back also checks.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: give Q45 (a) a different operation (e.g. the arm ratio from lifts) or rely on (c)/(d) for independent evidence.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F090",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q49 (a), Q50 (a) (leftover F046)",
+              "description": "Carried, not re-checked (former L08-F081): Carried, not re-checked (former L08-F073): Same operation in opposite directions; the Check note's 'Ask Q49 and Q50 in different sessions' manages it.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F091",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q47 (leftover F047)",
+              "description": "Carried, not re-checked (former L08-F082): Carried, not re-checked (former L08-F074): Still arithmetic-heavy; (b) and (c) test the same insight. The new clarifying question does not add load.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: trim one of (b)/(c).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F092",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L08.md:127-152 (stop 6) (leftover F048)",
+              "description": "Carried, not re-checked (former L08-F083): Carried, not re-checked (former L08-F075): No on-your-own lobe-angle problem before Q47 (c); stop 6 is the heaviest chunk.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: add a short on-your-own lobe-angle task, or accept as is.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F093",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:154 (Q48 criterion (b))",
+              "description": "Carried, not re-checked (former L08-F084): Carried, not re-checked (former L08-F076): Now that (b) asks for the smallest number of positions, a likely wrong answer is a correct but larger set, e.g. two positions (180 and 540: cylinder 3 then cylinder 2 at compression TDC) or each cylinder in turn, with sound working. The criterion only names single partial positions ('A position that clears only some ...'); a larger covering set cannot get full credit (full needs the 360 position) but is not named, so a tutor must infer partial.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: name a correct but larger covering set as partial in criterion (b).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F094",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T08:26:03+00:00",
+          "content_hash": "fd070730147a0da70c456b58d69a066c81d5839531c993ce6bbdac673ddd129e",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review, technical focus. Gate A examined in depth: every changed line in L08.md (lines 104-118, 139-145, 197-212 of the worktree file) and the two changed ledger entries (C34, C50), plus the claims the manifest maps (C13, C28, C34, C44, C50). This round's own change (git diff 824c76f..HEAD) was checked line by line: the lobe-angle opening's four restated timing points, the symmetric-lobe qualifier in its takeaway, and 'closed and well clear of opening or closing' in the six-cylinder lead and takeaway. All arithmetic re-done from scratch (durations 251/251/51, 261/61; middles 457.5, 257.5, 200 -> 100, 452.5, 195 -> 97.5; six-cylinder positions for firing order 1-5-3-6-2-4 with 120 spacing, each valve's distance from its nearest opening or closing, and the +20 case). The four DOE timing points were checked against the DOE handbook text layer (ME-01, Four-stroke cycle section); C28 records that its page images were checked earlier, and its numbers were not changed. Heywood was not reopened: C34's citation is unchanged and the delta adds only a 'where' location. Gates B-D given a light pass only; no new B-D defects seen in the changed lines. Previous findings and carried notes split by focus as the packet directs: this report verifies the Gate A findings L08-F085 and L08-F086; L08-F087 to L08-F094 (Gates B and D) are the teaching reviewer's and are neither re-checked nor carried here, so none is recorded twice. On F087's material I checked the technical side only: the four timing points now restated in the lobe-angle opening are correct (see summary)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the reworded worked examples in L08 (lesson lines 104-114, 139-147, 197-212) and the two claim 'where' updates, read in the worktree C:/src/tutorkit/.claude/worktrees/worked-text (HEAD 030097a); git diff c406933 confirms only lessons/L08.md and claims/L08.json changed for this artifact (bank unchanged). Gates B, C and D examined in depth; Gate A only as noticed (arithmetic re-done line by line: 28+180+43=251, 48+180+23=251, 28+23=51, halves 125.5/25.5, 261 and 61; 360-28=332, 540+43=583, middle 457.5; 180-48=132, 360+23=383, middle 257.5; 200 crank = 100 cam; (322+583)/2=452.5, 195 crank = 97.5 cam; cylinder positions 0/600/480/360/240/120 and the 17 and 12 degree margins; +20 puts cylinder 4 at 140 > 132). The restated DOE timing in the lobe example matches line 104 exactly. Checked: each step lead stands alone as a question and does not give its own answer; visible openings carry the premises and give away no closed-step result; takeaways add no unsupported generalisation and now keep their conditions (symmetric lobes; closed valves only); no worked example now performs an assessment item's operation; cross-references ('where each lobe points', 'what lash changes', L05, L01) point at existing sections; no stale references to the old shared title or 'expert's choices' remain. Sources not opened: the changed lines add no new factual content beyond claims already on the page. Figures were outside this change and were not re-judged except for the minor leftover F088. Gate A notes from round 1 (F085, F086) were verified as resolved because they are previous findings on changed lines; Gate A notes are otherwise the technical reviewer's to carry."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "doe-hdbk-1018-v1: DOE-HDBK-1018-93 Vol. 1, ME-01 four-stroke diesel timing (text layer: intake starts to open approaching 28 deg BTDC; exhaust fully closed 23 deg ATDC; intake fully closed 43 deg ABDC; exhaust lobe forces the follower up at 48 deg BBDC; 'timing marks ... generic')",
+            "repository: courses/engine-mechanics/lessons/L08.md (worktree worked-text, HEAD 030097a), courses/engine-mechanics/claims/L08.json (C13, C28, C29, C34, C44, C50), git diff c406933 and 824c76f..HEAD for L08.md and claims/L08.json",
+            "none opened: delta is rewording; checked against the current lesson, bank, claims ledger and the diff since c406933",
+            "courses/engine-mechanics/visuals/photo-figures.js line 12 (for leftover F088)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The lobe-angle example's opening restates the DOE timing exactly as the session-1 example states it (intake opens 28 deg before TDC and closes 43 deg after BDC; exhaust opens 48 deg before BDC and closes 23 deg after TDC), matching claim C28 and the DOE handbook; its takeaway now carries the symmetric-lobe assumption, supported by C34 and C50; and the six-cylinder lead and takeaway now require a valve to be closed and well clear of opening or closing, consistent with C44 and with step 4's lists, which re-derive correctly. All arithmetic in the changed examples re-derives, and nothing visible before a step is opened gives away its result. Both round-1 technical findings are resolved; one new note: C44's 'where' was not updated to name the two lines the manifest now maps to it. | The three round-1 notes on the changed lines are fixed: the six-cylinder lead now asks for valves that are closed and well clear, the lobe takeaway keeps the symmetric-lobe assumption, and the lobe example's visible opening restates the DOE timing exactly. Arithmetic re-done and correct, leads stand alone without giving away their answers, and nothing visible before a step is opened reveals what a closed step works out. No new findings; the site-wide photo-label size issue (minor, unchanged shared code) and the teaching notes on the unchanged bank items remain.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L08.md:197 (lead of 'Worked example: the DOE timing on the six')",
+              "description": "The new lead question, the only text visible before the steps are opened, asks which valves are 'well clear of opening or closing, so that their lash can be checked'. Read literally, a valve in the middle of its open period is also far from its opening and its closing (cylinder 3's intake at 480 is 148 past opening and 103 before closing), yet it cannot be checked. The page's usage elsewhere (step 3 sorts closed from open first; Q48(a) says 'well clear, not only closed') makes 'well clear' mean closed and far from both points, so the steps resolve it; but in a lash-checking context the stand-alone question is looser than the condition it rests on.",
+              "evidence": "L08.md:197 lead vs L08.md:195 'only while its lifter is on the round part of the cam'; cylinder 3 intake open 332-583, position 480.",
+              "correction": "Recommended: 'Which valves are closed and well clear of opening or closing, so that their lash can be checked?'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L08-F085",
+              "round_found": 1,
+              "resolution": "L08.md:197 lead now reads 'Which valves are closed and well clear of opening or closing, so that their lash can be checked?', the wording requested. A mid-open valve (e.g. cylinder 3's intake at 480) no longer satisfies the lead. Consistent with C44 and with step 4's lists (intakes of 1, 2, 4; exhausts of 1, 3, 5), re-derived: intake 1 closed 137 ago / opens in 332; intake 2 opens in 92; intake 4 opens in 212; exhaust 1 opens in 132; exhaust 3 closed 97 ago; exhaust 5 closed 217 ago; intake 5 closed 17 ago and exhaust 4 opens in 12 are the two near ones. | Lesson line 197 lead now reads 'Which valves are closed and well clear of opening or closing, so that their lash can be checked?', the wording recommended.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L08.md:197 lead now reads 'Which valves are closed and well clear of opening or closing, so that their lash can be checked?', the wording requested. A mid-open valve (e.g. cylinder 3's intake at 480) no longer satisfies the lead. Consistent with C44 and with step 4's lists (intakes of 1, 2, 4; exhausts of 1, 3, 5), re-derived: intake 1 closed 137 ago / opens in 332; intake 2 opens in 92; intake 4 opens in 212; exhaust 1 opens in 132; exhaust 3 closed 97 ago; exhaust 5 closed 217 ago; intake 5 closed 17 ago and exhaust 4 opens in 12 are the two near ones. | Lesson line 197 lead now reads 'Which valves are closed and well clear of opening or closing, so that their lash can be checked?', the wording recommended."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L08.md:145 ('The idea to keep' after 'Worked example: where the DOE diesel's lobes point')",
+              "description": "The new takeaway states the recipe (find each middle, halve the distance) as giving the lobe angle in cam degrees, without the assumption it depends on: that each lobe is symmetric, so its top meets the lifter at the middle of the open period. The assumption is stated in 'The method' step 2 and the approximation in step 3, so nothing on the page is wrong, but the line the learner is told to keep drops the qualifier.",
+              "evidence": "L08.md:134 'Assume the lobe is symmetric'; L08.md:142 'these middles are approximate'; L08.md:145 has neither.",
+              "correction": "Recommended: add 'assuming each lobe is symmetric' to the takeaway, e.g. '... and, assuming each lobe is symmetric, halve the distance between the middles to get the angle between the lobe tops in cam degrees.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L08-F086",
+              "round_found": 1,
+              "resolution": "L08.md:145 takeaway now reads '... and, assuming each lobe is symmetric, halve the distance between the middles to get the angle between the lobe tops in cam degrees.' The qualifier matches 'The method' step 2 and C34; C50 (symmetry is an assumption) is now also mapped to this line and its 'where' updated. It no longer says only 'cam degrees' but names what is measured (the angle between the lobe tops). | Line 147 takeaway now includes 'assuming each lobe is symmetric'; claims C34 and C50 'where' fields updated to map it, and both support the line.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L08.md:145 takeaway now reads '... and, assuming each lobe is symmetric, halve the distance between the middles to get the angle between the lobe tops in cam degrees.' The qualifier matches 'The method' step 2 and C34; C50 (symmetry is an assumption) is now also mapped to this line and its 'where' updated. It no longer says only 'cam degrees' but names what is measured (the angle between the lobe tops). | Line 147 takeaway now includes 'assuming each lobe is symmetric'; claims C34 and C50 'where' fields updated to map it, and both support the line."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L08.md:139",
+              "description": "'Worked example: where the DOE diesel's lobes point' now opens with a question and its steps are closed, with the frame telling the reader to think what they would do before opening each one. But the opening only says 'Use the method above on the DOE handbook's timing'; the four DOE points are stated in the session-1 section (line 104), about 35 lines and one session earlier. A novice in session 2 who tries step 1 before opening it may not have the numbers to hand. The step bodies do give them, so nothing is wrong once opened; this is friction created by the closed-step format.",
+              "evidence": "line 139 opening; DOE points stated only at line 104; WORKED_FRAME 'think what you would do first, then open it'",
+              "correction": "Recommended: restate the timing in the opening sentence, e.g. 'intake 28° before TDC to 43° after BDC, exhaust 48° before BDC to 23° after TDC'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L08-F087",
+              "round_found": 1,
+              "resolution": "Line 139 opening now restates the DOE timing (28 BTDC to 43 ABDC; 48 BBDC to 23 ATDC), identical to line 104, before the closed steps.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Line 139 opening now restates the DOE timing (28 BTDC to 43 ABDC; 48 BBDC to 23 ATDC), identical to line 104, before the closed steps."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L08.md figures 'Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it' (leftovers F006, F027, F044, F071, F079)",
+              "description": "Re-checked against the current files (former L08-F079), still present: Known site-wide issue, reported once: labels on the photo figures and manual drawings are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px. The shared code is unchanged and this delta does not touch it.",
+              "evidence": "courses/engine-mechanics/visuals/photo-figures.js:12 'const W = 680, FONT = 13'; git log shows only 53f17c0 for that file",
+              "correction": "Scale label font size up for narrow widths in the shared photo-figure code (site-wide fix), or offer a zoom/legend fallback on narrow screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F088",
+              "round_found": 1,
+              "resolution": "Re-checked: photo-figures.js line 12 still sets W = 680, FONT = 13; file unchanged since c406933 and this delta does not touch it. Still present, not made worse.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Re-checked: photo-figures.js line 12 still sets W = 680, FONT = 13; file unchanged since c406933 and this delta does not touch it. Still present, not made worse."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:150 (Q48 (b))",
+              "description": "Carried, not re-checked (former L08-F078): Carried, not re-checked (former L08-F070): 'Where would you put the crank next, and which valves are well clear there?' joins two questions in one part; unlike L07, L08's Check note has no instruction to ask the second as the next message. They are tightly linked (the valves follow from the position), so this is a note.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: add to the Check note that the second question of Q48 (b) is asked as the next message.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F089",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: Q48 is unchanged by this delta.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: Q48 is unchanged by this delta."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q45 (leftovers F032, F045)",
+              "description": "Carried, not re-checked (former L08-F080): Carried, not re-checked (former L08-F072): Q45 (a) is still the rocker worked example with new numbers, and Q45 (b) still repeats the page's six-step trace, which the teach-back also checks.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: give Q45 (a) a different operation (e.g. the arm ratio from lifts) or rely on (c)/(d) for independent evidence.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F090",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: Q45 is unchanged by this delta.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: Q45 is unchanged by this delta."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q49 (a), Q50 (a) (leftover F046)",
+              "description": "Carried, not re-checked (former L08-F081): Carried, not re-checked (former L08-F073): Same operation in opposite directions; the Check note's 'Ask Q49 and Q50 in different sessions' manages it.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F091",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: Q49/Q50 unchanged by this delta.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: Q49/Q50 unchanged by this delta."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q47 (leftover F047)",
+              "description": "Carried, not re-checked (former L08-F082): Carried, not re-checked (former L08-F074): Still arithmetic-heavy; (b) and (c) test the same insight. The new clarifying question does not add load.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: trim one of (b)/(c).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F092",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: Q47 unchanged by this delta.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: Q47 unchanged by this delta."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L08.md:127-152 (stop 6) (leftover F048)",
+              "description": "Carried, not re-checked (former L08-F083): Carried, not re-checked (former L08-F075): No on-your-own lobe-angle problem before Q47 (c); stop 6 is the heaviest chunk.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: add a short on-your-own lobe-angle task, or accept as is.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F093",
+              "round_found": 1,
+              "resolution": "Re-checked because the delta changed stop 6 (the lobe worked example and its takeaway): stop 6 still has the method, the dead-centre case, the worked DOE example, the partly guided Heywood practice and 'Across the cylinders', but no on-your-own lobe-angle task before Q47(c). The rewording adds a restated timing line and a takeaway, slightly more text but no new operation; still a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Re-checked because the delta changed stop 6 (the lobe worked example and its takeaway): stop 6 still has the method, the dead-centre case, the worked DOE example, the partly guided Heywood practice and 'Across the cylinders', but no on-your-own lobe-angle task before Q47(c). The rewording adds a restated timing line and a takeaway, slightly more text but no new operation; still a note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:154 (Q48 criterion (b))",
+              "description": "Carried, not re-checked (former L08-F084): Carried, not re-checked (former L08-F076): Now that (b) asks for the smallest number of positions, a likely wrong answer is a correct but larger set, e.g. two positions (180 and 540: cylinder 3 then cylinder 2 at compression TDC) or each cylinder in turn, with sound working. The criterion only names single partial positions ('A position that clears only some ...'); a larger covering set cannot get full credit (full needs the 360 position) but is not named, so a tutor must infer partial.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Optional: name a correct but larger covering set as partial in criterion (b).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F094",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: Q48 criterion (b) unchanged by this delta.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: Q48 criterion (b) unchanged by this delta."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L08.json L08-C44 'where'",
+              "description": "The change manifest maps two changed lines to L08-C44: the lead of 'Worked example: the DOE timing on the six' (L08.md:197, 'closed and well clear of opening or closing') and its 'The idea to keep' line (L08.md:212, 'check only the valves that are closed'). C44 supports both. But C44's 'where' still reads 'Worked examples, continued (introduction; step 4); On your own; Q48(a) and (b)', which does not name either line, whereas C34 and C50 had their 'where' updated for the same kind of change in this delta. Bookkeeping only; the wording is correct and supported.",
+              "evidence": "claims/L08.json L08-C44 where; manifest entries for 'Worked example: the DOE timing on the six' and 'The idea to keep: place every cylinder'",
+              "correction": "Recommended: extend C44's 'where' to '... (introduction; worked example lead; step 4; The idea to keep) ...'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F095",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L08.md figures 'Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it' (leftovers F006, F027, F044, F071, F079, F088)",
+              "description": "Re-checked against the current files (former L08-F088), still present: known site-wide issue, reported once: labels on the photo figures and manual drawings are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px. The shared code is unchanged and this delta does not touch it.",
+              "evidence": "courses/engine-mechanics/visuals/photo-figures.js:12 'const W = 680, FONT = 13'; no diff to this file since c406933.",
+              "correction": "Scale label font size up for narrow widths in the shared photo-figure code (site-wide fix), or offer a zoom/legend fallback on narrow screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F096",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L08.md:127-152 (stop 6)",
+              "description": "Re-checked (former L08-F093; the delta changed this stop): no on-your-own lobe-angle problem before Q47 (c); stop 6 is the heaviest chunk. The rewording adds a restated timing line and a takeaway but no new operation.",
+              "evidence": "Stop 6 sequence: method, dead-centre case, worked DOE example, partly guided Heywood, 'Across the cylinders'; no independent lobe-angle task.",
+              "correction": "Optional: add a short on-your-own lobe-angle task, or accept as is.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F097",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:150 (Q48 (b))",
+              "description": "Carried, not re-checked (former L08-F089): Carried, not re-checked (former L08-F078): Carried, not re-checked (former L08-F070): 'Where would you put the crank next, and which valves are well clear there?' joins two questions in one part; unlike L07, L08's Check note has no instruction to ask the second as the next message. They are tightly linked (the valves follow from the position), so this is a note.",
+              "evidence": "Carried from round 1.",
+              "correction": "Optional: add to the Check note that the second question of Q48 (b) is asked as the next message.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F098",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q45 (leftovers F032, F045)",
+              "description": "Carried, not re-checked (former L08-F090): Carried, not re-checked (former L08-F080): Carried, not re-checked (former L08-F072): Q45 (a) is still the rocker worked example with new numbers, and Q45 (b) still repeats the page's six-step trace, which the teach-back also checks.",
+              "evidence": "Carried from round 1.",
+              "correction": "Optional: give Q45 (a) a different operation (e.g. the arm ratio from lifts) or rely on (c)/(d) for independent evidence.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F099",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q49 (a), Q50 (a) (leftover F046)",
+              "description": "Carried, not re-checked (former L08-F091): Carried, not re-checked (former L08-F081): Carried, not re-checked (former L08-F073): Same operation in opposite directions; the Check note's 'Ask Q49 and Q50 in different sessions' manages it.",
+              "evidence": "Carried from round 1.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F100",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L08.json Q47 (leftover F047)",
+              "description": "Carried, not re-checked (former L08-F092): Carried, not re-checked (former L08-F082): Carried, not re-checked (former L08-F074): Still arithmetic-heavy; (b) and (c) test the same insight. The new clarifying question does not add load.",
+              "evidence": "Carried from round 1.",
+              "correction": "Optional: trim one of (b)/(c).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F101",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L08.json:154 (Q48 criterion (b))",
+              "description": "Carried, not re-checked (former L08-F094): Carried, not re-checked (former L08-F084): Carried, not re-checked (former L08-F076): Now that (b) asks for the smallest number of positions, a likely wrong answer is a correct but larger set, e.g. two positions (180 and 540: cylinder 3 then cylinder 2 at compression TDC) or each cylinder in turn, with sound working. The criterion only names single partial positions ('A position that clears only some ...'); a larger covering set cannot get full credit (full needs the 360 position) but is not named, so a tutor must infer partial.",
+              "evidence": "Carried from round 1.",
+              "correction": "Optional: name a correct but larger covering set as partial in criterion (b).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F102",
+              "round_found": 2
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T08:26:05+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "fd070730147a0da70c456b58d69a066c81d5839531c993ce6bbdac673ddd129e",
+        "notes": "",
+        "open_findings": [
+          "L08-F088",
+          "L08-F089",
+          "L08-F090",
+          "L08-F091",
+          "L08-F092",
+          "L08-F093",
+          "L08-F094",
+          "L08-F095",
+          "L08-F096",
+          "L08-F097",
+          "L08-F098",
+          "L08-F099",
+          "L08-F100",
+          "L08-F101",
+          "L08-F102"
+        ]
+      }
     }
   ]
 }

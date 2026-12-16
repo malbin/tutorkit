@@ -200,6 +200,199 @@
           "FIG-L03-F050"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T08:02:11+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T08:02:11+00:00",
+          "content_hash": "1191ea1e963026c77b210865b7cf577f387ec0b0ad8b99f0f428b7c8ad800196",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "teaching",
+            "scope": "delta",
+            "since": "7cc70c1",
+            "notes": "Sole reviewer of this artifact this round, so all four gates are covered and every leftover note is carried, whatever its gate. The diff is one line: the FIG-L03-C03 claim note now names L03's guided practice by its title ('a tractor-type diesel') instead of 'guided example 3'. Checked: the title exists at lessons/L03.md:205 ('Guided practice, with your tutor: a tractor-type diesel.') and is the same exercise as 'Guided practice 3' at 7cc70c1 (L03.md:199 there); it still gives a 105 mm bore and the ~10 kN inertia force that the note cites, and the ~37 bar / ~32 kN chain matches L03-C16's note in claims/L03.json. The rest of the note is byte-identical; no other line of the set changed (git diff --stat 7cc70c1 over figure-kit.js, l03-figures.js, figures.json, FIG-L03.json). Surroundings: placement headings 'Core definitions' and 'Core mechanism' and core mechanism step 4 (cited by the rod-load caption) still exist in L03.md; Q17(c) still is BDC at the end of the power stroke with about 3 bar; FIG-L03.json parses. No source text read: the change touches no figure, label, caption or factual claim. Pages not built. study.py validate: PASS (warnings only about other lessons pending revalidation)."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "7cc70c1"
+          },
+          "sources_used": [
+            "none of the catalogued sources (the only change is a cross-reference label in a claim note)",
+            "repository (worktree worked-text): claims/FIG-L03.json (diff vs 7cc70c1), lessons/L03.md (current and at 7cc70c1), claims/L03.json L03-C16, assessments/L03.json Q17, git diff --stat 7cc70c1 over the set's files"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The only change is one label in the FIG-L03-C03 claim note: 'L03 guided example 3' became \"L03 guided practice 'a tractor-type diesel'\". That title exists in lessons/L03.md (line 205), it is the same exercise that was numbered 3 at the approved revision, and it still contains the figures the note relies on. Nothing else in the set changed. No new findings. The three leftover minors (F039, F040, F041; label leaders through other dots, faint push/pull glow) were re-checked: their code is unchanged, so they are still present and reported again at minor. The nine leftover notes are carried, not re-checked.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js pistonAcceleration labelColumn",
+              "description": "Re-checked against the current files (former FIG-L03-F039), still present: the code it concerns is unchanged since the approved version (7cc70c1). rod, wall, crankpin, crank, journal anchors): No leaders cross, but at some crank angles a leader runs through another label's dot, so the label reads as belonging to the wrong part. The rod's leader passes through the 'Cylinder wall' dot near 90 deg for R = 3.5 (1.9 units from its centre; dot radius 2.4), which is the angle the panel singles out for the largest drop; also near 72, 108, 111, 273, 291 and 306-309 deg depending on rod length. The crank-throw and crankpin leaders pass 0.4-1.6 units from the crankpin, crank-throw or crankshaft-axis dots near 108-111 and 276-294 deg for every rod length.",
+              "evidence": "git diff --stat 7cc70c1 in the worktree: visuals/figure-kit.js, visuals/l03-figures.js and visuals/figures.json unchanged; the only change in the set is one line of claims/FIG-L03.json (the C03 note)",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F051",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js rodLoad big end",
+              "description": "Re-checked against the current files (former FIG-L03-F040), still present: the code it concerns is unchanged since the approved version (7cc70c1). l03-push / .l03-pull), with the same 2-3 px drop-shadow. .l03-push / .l03-pull (drop-shadow 2-3 px) on shellU, or shellL + cap + bolts: The caption and state text say the big end shows 'which parts carry it'. The only visual cue is a 2-3 px drop-shadow glow on the marked parts. On the page the glow is hard to see. When pulled, a faint red edge shows on part of the cap outline, and the lower shell and the far bolt look unchanged. When pushed, the upper shell looks the same as the lower one, because the two halves are drawn as one continuous brass ring, split only where the joint line crosses it. A learner cannot tell from the picture alone which half takes the push and which parts take the pull; the text below does all the work.",
+              "evidence": "git diff --stat 7cc70c1 in the worktree: visuals/figure-kit.js, visuals/l03-figures.js and visuals/figures.json unchanged; the only change in the set is one line of claims/FIG-L03.json (the C03 note)",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F052",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js piston-acceleration drawing labels",
+              "description": "Re-checked against the current files (former FIG-L03-F041), still present: the code it concerns is unchanged since the approved version (7cc70c1). Cylinder wall, Connecting rod): At about 90 deg (rod ratio 3.5), the 'Connecting rod' leader runs from the rod straight through the 'Cylinder wall' anchor dot on the right-hand wall. The rod's label then appears to lead from the wall. The crossing test in the label helper does not catch a leader passing through another anchor.",
+              "evidence": "git diff --stat 7cc70c1 in the worktree: visuals/figure-kit.js, visuals/l03-figures.js and visuals/figures.json unchanged; the only change in the set is one line of claims/FIG-L03.json (the C03 note)",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F053",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js bigEnd()",
+              "description": "Carried, not re-checked (former FIG-L03-F042): near bolt drawn after the cap, far bolt before it (uprightCyl hull): The two bolt heads, which sit the same way under the cap's shoulders, look different: the near head is painted on top of the cap, so its whole cylinder shows, including the part that would be hidden under the cap and behind its side face; the far head is painted before the cap and shows only as a small grey sliver, which is where the 'Rod bolt' label points. The drawing still reads as 'bolts come up through the cap into the rod', so this is a drawing-quality point only.",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F054",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js piston-acceleration height-split chart, hint and TDC/BDC state text; assessments/L03.json Q13 (b)",
+              "description": "Carried, not re-checked (former FIG-L03-F043): Carried over from F013/F018 and extended: besides 'At BDC it reverses more gently', the new panel now states Q13(b)'s causal chain almost word for word ('near TDC both lower the piston as the crank turns on, so they add; near BDC the crankpin rises while the rod's tilt still lowers the piston, so they oppose'). The lesson's core mechanism 3 says the same, and Q13's numbers (R = 3.8) still have to come from the learner, so this is not leakage beyond the lesson; Q13 is good evidence only if asked with the page closed.",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F055",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js rod-load (bars, sliders, big end); assessments/L03.json Q14 (a)-(b), Q17 (d)",
+              "description": "Carried, not re-checked (former FIG-L03-F044): Carried over from F007/F017/F022/F025 and extended: the sliders still show that the pull at TDC on the exhaust stroke grows with speed and does not change with load, and which way each row moves as speed rises (the qualitative core of Q14 and Q17(d)); the new big end adds Q14's part path (the pull goes through the lower shell, the cap and its rod bolts; a push does not load the bolts, Q14(b)). The lesson's core mechanism 4 states these points and the figures give no numbers, so the items stay derivable and partly independent; they are good evidence only if asked with the page closed.",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F056",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js colours (inertia bar var(--intake); acceleration arrow, tension bar and pull arrow var(--exhaust); crankpin-height bar and trace var(--intake))",
+              "description": "Carried, not re-checked (former FIG-L03-F045): Carried over from F014/F019/F023/F026, still present and slightly extended: the course's intake and exhaust gas colours are used for forces and now also for the crankpin-height trace and the 'rod pulled' arrow, so a learner may look for a link to intake or exhaust gas that is not there (the pull at TDC on the exhaust stroke is not caused by exhaust gas).",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F057",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js height chart",
+              "description": "Carried, not re-checked (former FIG-L03-F046): drop from rod tilt plotted downward (ticks 0 and -0.1): The trace is named 'drop from rod tilt' but plotted below zero with a '-0.1' tick, so at 90 deg it reads as a drop of -0.15. The drawing's drop bar is a positive length. Plotting the effect on piston height as negative makes sense, but the name and the sign disagree, and a novice may stop to puzzle over a negative drop.",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F058",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js viewBoxes 496 (drawing), 400 (charts), 420 (bars, big end) with 12-13-unit labels",
+              "description": "Carried, not re-checked (former FIG-L03-F047): On a 375 px phone (single column below 760 px), the drawing is about 309 px wide, so 13-unit labels render at about 8 px, and the chart labels at about 9-10 px. Smaller than comfortable, but less severe than the 680-wide L04 drawings. Desktop sizes are about 12 px and fine.",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F059",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "rod-load (bars, sliders, new big-end text) and piston-acceleration (state text, new height-split chart) vs assessments/L03.json Q13(b), Q14, Q17(d)",
+              "description": "Carried, not re-checked (former FIG-L03-F048): Carried from FIG-L03-F007/F013/F022/F025 and extended by this change. With the page open, the sliders show that the exhaust-stroke TDC pull grows with speed and ignores load. The new big-end state text says that when pulled, 'the rod bolts that hold the cap on carry the pull'. The new height chart's add/oppose bands give the 'why' of Q13(b). Every one of these is already stated in L03.md (core mechanism 3; step 4's exhaust-TDC bullet, which names the big-end cap and its bolts; shop connection line 108), and the figures give no numbers, so the items stay derivable and partly independent. Q14 needs the runaway scenario and the load-versus-speed contrast; Q17 needs numbers. They are good evidence only if asked with the page closed, and no tutor note says so.",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F060",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js colours (inertia bar var(--intake); acceleration arrow, tension bar and the new 'Rod pulled' arrow var(--exhaust))",
+              "description": "Carried, not re-checked (former FIG-L03-F049): Carried from FIG-L03-F014/F019/F023/F026, still present, and the new big-end 'Rod pulled' arrow and text use the exhaust colour too. In L01's figures these colours mean intake and exhaust gas, so a learner may look for a link that is not there (the tension at exhaust-stroke TDC is not caused by exhaust gas).",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F061",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js BPARTS.shellU",
+              "description": "Carried, not re-checked (former FIG-L03-F050): The upper shell is described as sitting 'in the big end', while the lower shell 'sits in the rod cap', and the cap is itself 'the lower, removable part of the big end'. Read together, the two descriptions do not say where the upper shell is; the glossary's 'Big end' entry puts one half in the rod and the other in the cap.",
+              "evidence": "Material outside the diff; carried under the packet's rule without re-reading its evidence.",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "id": "FIG-L03-F062",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T08:26:06+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "1191ea1e963026c77b210865b7cf577f387ec0b0ad8b99f0f428b7c8ad800196",
+        "notes": "",
+        "open_findings": [
+          "FIG-L03-F051",
+          "FIG-L03-F052",
+          "FIG-L03-F053",
+          "FIG-L03-F054",
+          "FIG-L03-F055",
+          "FIG-L03-F056",
+          "FIG-L03-F057",
+          "FIG-L03-F058",
+          "FIG-L03-F059",
+          "FIG-L03-F060",
+          "FIG-L03-F061",
+          "FIG-L03-F062"
+        ]
+      }
     }
   ]
 }

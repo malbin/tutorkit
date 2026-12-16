@@ -634,7 +634,8 @@ BLOCK_PHRASES = {
     "caution": r"^(?:every\b[^.]*\bcomes? from (?:the|its) (?:service )?manual|.*\b(?:comes?|only)\b.{0,60}?\b(?:from|by) (?:the|its) (?:\w+'s |service )?manual)",
 }
 # The line above every worked example on a lesson page (revealWorked, PAGE_JS): what a worked example is for and how to use its
-# closed steps. One wording for every lesson; it also reads right above an example with no steps to open.
+# closed steps. One wording for every lesson. Above an example with no steps to open (a table, or a case told as prose) only
+# its first sentence is shown, since the second is about closed steps.
 WORKED_FRAME = "A solved case to follow before you try one yourself. Where a step is closed, think what you would do first, then open it."
 # The symbols for the kinds of block: one family on a 24 px grid, 1.8 line, round ends and corners, one solid part each
 # (class "s"), drawn in the warm accent. Each sits beside words, the page's own where it has them, otherwise the label given
@@ -1004,7 +1005,8 @@ function tagBlocks(art, P, S, glossary) {
 // lead is a question (ends in "?") and goes on after it. A lead stays visible as a button (aria-expanded) that opens and closes
 // the rest, which stays in the page (hidden, not removed). Items without a lead, given values with nothing after the lead,
 // the example's own opening and the text after the steps stay as they are. Every worked example gets the line FRAME above it
-// (inside a list item: at the start of its text), with one "Show all steps" button where it has steps. Without scripts nothing
+// (inside a list item: at the start of its text), with one "Show all steps" button where it has steps; where it has none, only
+// FRAME's first sentence, since the rest is about closed steps. Without scripts nothing
 // here runs, so every step is open; the print rule opens them all on paper. Returns, per worked example, its opening words and
 // its count of steps, for checking.
 function revealWorked(art, P, FRAME) {
@@ -1077,7 +1079,8 @@ function revealWorked(art, P, FRAME) {
   const frame = (tag, steps) => {
     const f = document.createElement(tag);
     f.className = "wr-frame";
-    f.appendChild(document.createElement("span")).textContent = FRAME;
+    const first = FRAME.match(/^.*?[.?!](?=\s|$)/);
+    f.appendChild(document.createElement("span")).textContent = steps.length || !first ? FRAME : first[0];
     let all = null;
     if (steps.length) {
       all = f.appendChild(document.createElement("button"));
