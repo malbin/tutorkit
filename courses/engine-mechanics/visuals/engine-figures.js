@@ -632,7 +632,7 @@
     camGear: ["Camshaft gear", "Twice as many teeth as the crankshaft gear (48 here), so the camshaft turns once for every two crankshaft turns."],
     pumpGear: ["Injection pump gear", "Drives the injection pump at camshaft speed (48 teeth here). On an engine like this, its timing is set separately from the camshaft's."],
     gearMark: ["Timing marks", "Marks on meshing timing gears. At assembly each pair is lined up so the camshaft and the pump are timed to the crankshaft."],
-    camMarkDue: ["Where the camshaft gear's mark should be", "Shown only while the camshaft gear is one tooth off: where its mark would be if the gear had gone in on its mark. It stays one tooth away from the real mark however far the crankshaft turns."],
+    camMarkDue: ["Where the camshaft gear's mark should be", "Shown only while the camshaft gear is one tooth ahead: where its mark would be if the gear had gone in on its mark. It stays one tooth away from the real mark however far the crankshaft turns."],
   });
   function gearPath(n, m) {
     const rp = n * m / 2, ro = rp + m, rr = rp - 1.25 * m, p = 2 * Math.PI / n, pts = [];
@@ -717,7 +717,7 @@
         <button type="button" data-a="reset">Back to the start</button>
       </div>
       <label class="fig-speed">Turn the crankshaft <input type="range" min="0" max="3600" step="15" value="0" data-a="th"></label>
-      <div class="fig-controls"><button type="button" data-a="tooth">Put the camshaft gear on one tooth off</button></div>
+      <div class="fig-controls"><button type="button" data-a="tooth">Put the camshaft gear in one tooth ahead</button></div>
       <p class="fig-state" aria-live="polite" data-r="tooth"></p>`;
     const R_ = k => side.querySelector(`[data-r="${k}"]`), slider = side.querySelector('[data-a="th"]');
     const toothBtn = side.querySelector('[data-a="tooth"]');
@@ -725,7 +725,6 @@
     const CAM_TOOTH = 360 / G.cam.n, CRANK_PER_TOOTH = CAM_TOOTH / G.cam.ratio;
     let th = 0, teeth = 0, off = 0, slide = 0, busy = false;      // teeth: 0 on its mark, 1 one tooth ahead; off and slide animate the change
     const fmt = x => (Math.round(x * 100) / 100).toString();
-    const deg = x => `${fmt(x)}°`;
 
     // Strip, under the gears (on a phone, between the gears and the controls), so gears and bars are seen together:
     // one cycle (720 crank degrees) counted from where the marks start lined up, which this drawing takes as TDC at the
@@ -785,25 +784,21 @@
         place(rowsDue[k], v.open, v.close, y);
       });
     }
-    // Words for a valve event at crank angle a (0-720, TDC at 0, 360 and 720): degrees before or after the nearest dead centre.
-    function at(a) {
-      a = wrap(a);
-      const c = Math.round(a / 180) * 180, d = a - c, name = c % 360 ? "BDC" : "TDC";
-      return Math.abs(d) < 1e-9 ? `at ${name}` : `${deg(Math.abs(d))} ${d < 0 ? "before" : "after"} ${name}`;
-    }
+    // The words give the direction the gear was turned and what that does, never the degrees: working out how many
+    // crankshaft degrees one tooth is belongs to the learner (lesson tutor note, bank items Q04 and Q19).
     function toothText() {
       if (!teeth) return "The camshaft gear is on its mark: each bar fills its dashed outline.";
-      return `One tooth of ${G.cam.n} is ${deg(CAM_TOOTH)} of camshaft, which is ${deg(CRANK_PER_TOOTH)} of crankshaft. `
-        + `Every valve now opens and closes ${deg(CRANK_PER_TOOTH)} early, and it stays ${deg(CRANK_PER_TOOTH)} early however far you turn. `
-        + "The pistons still follow the crankshaft as before.";
+      return "The camshaft gear went in one tooth ahead, the way it turns. Every valve event now comes early, all by the same amount, "
+        + "however far you turn the crankshaft. The pistons still follow the crankshaft as before.";
     }
-    // The strip's text for a screen reader: the eight angles the bars show.
+    // The strip's text for a screen reader: what the bars show, in words and without numbers.
     function stripLabel() {
-      const shift = -teeth * CRANK_PER_TOOTH, ev = (k, e) => at(VALVES[k][e] + shift), was = (k, e) => at(VALVES[k][e]);
-      const one = (k, e) => teeth ? `${ev(k, e)} (should be ${was(k, e)})` : was(k, e);
-      return `One cycle, 720 crankshaft degrees from TDC, with the camshaft gear ${teeth ? "one tooth off" : "on its mark"}: `
-        + `the intake valve opens ${one("intake", "open")} and closes ${one("intake", "close")}; `
-        + `the exhaust valve opens ${one("exhaust", "open")} and closes ${one("exhaust", "close")}.`;
+      const start = "One cycle, two crankshaft turns from TDC at the start of the intake stroke, with the camshaft gear ";
+      if (teeth) return start + "one tooth ahead of its mark: every bar now starts and ends before its dashed outline. "
+        + "The intake valve opens and closes early, and so does the exhaust valve, all by the same amount.";
+      return start + "on its mark: the intake valve is open from just before the TDC at the start of the intake stroke until after "
+        + "the BDC that ends it; the exhaust valve is open from before the BDC that ends the power stroke until just after the TDC "
+        + "at the end of the exhaust stroke. Each bar fills its dashed outline.";
     }
     const home = x => { const d = ((x % 360) + 360) % 360; return Math.min(d, 360 - d) < 1e-6; };
     function update() {
@@ -827,7 +822,7 @@
       const apart = ([a, b]) => teeth && b === "cam" && home(ang(a)) && home(G.cam.ratio * th);
       const pairText = p => aligned(p) ? "lined up" : apart(p) ? "one tooth apart" : "not lined up";
       let note = "";
-      if (!teeth && both && !PAIRS.every(aligned)) note = "Still correctly timed: the gears never slipped. The idler's marks simply have not come round to their start yet; they only matter at assembly.";
+      if (!teeth && both && !PAIRS.every(aligned)) note = "Still correctly timed: the gears never slipped. The idler's marks simply have not come round to their start yet.";
       if (teeth && both && !PAIRS.some(apart)) note = "Crankshaft and camshaft are back where they started, and the camshaft gear is still one tooth ahead of its mark.";
       R_("marks").innerHTML = `<li class="${both ? "on" : ""}">crankshaft and camshaft both back ${teeth ? "where they started" : "at the start"}: ${both ? "yes" : "no"}</li>`
         + PAIRS.map(p => `<li class="${aligned(p) ? "on" : ""}">${p[2]} marks: ${pairText(p)}</li>`).join("")
@@ -840,7 +835,7 @@
       bars();
       strip.setAttribute("aria-label", stripLabel());
       R_("tooth").textContent = toothText();
-      toothBtn.textContent = teeth ? "Put the camshaft gear back on its mark" : "Put the camshaft gear on one tooth off";
+      toothBtn.textContent = teeth ? "Put the camshaft gear back on its mark" : "Put the camshaft gear in one tooth ahead";
     }
     // The move at fraction t (0 to 1) of its time, towards `to` teeth: out of mesh (first 15%), turned one tooth with the
     // valve bars moving with it (to 85%), back into mesh. pose() is also how the tests look at frames in between.
@@ -872,7 +867,7 @@
         pose(t, to);
         requestAnimationFrame(step);
       };
-      R_("tooth").textContent = to ? "The crankshaft is turned back to where the marks line up; the camshaft gear is moved out of mesh, turned one tooth and put back."
+      R_("tooth").textContent = to ? "The crankshaft is turned back to where the marks line up; the camshaft gear is moved out of mesh, turned one tooth ahead, the way it turns, and put back."
         : "The crankshaft is turned back to where the marks line up; the camshaft gear is moved out of mesh, turned back one tooth onto its mark and put back.";
       update();
       if (T) { requestAnimationFrame(step); setTimeout(finish, T + 100); } else finish();

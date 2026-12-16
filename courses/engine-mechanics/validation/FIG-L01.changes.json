@@ -1,6 +1,76 @@
 {
   "artifact": "FIG-L01",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+  "since": "82f96f7",
+  "note": "Round-1 fixes since 82f96f7 (the commit recording review round 1); the approved base 106bf9c stays with the tool. FIG-L01-F318/F305/F320/F304: the timing-gears words name the direction (one tooth ahead, the way it turns) and give no degrees, arithmetic or cycle positions; the strip's accessible label is in words; the button, the move text and the look line name the direction. FIG-L01-F303: the about lines carry the simplifications a reader needs (not to scale; block see-through; lift shape and spray and flame times illustrative; timing marks too small to see in the photo). FIG-L01-F307: C40 chain says 3-14d. The timing-gears figure's after_text points at the new one-tooth paragraph. figures.json is shared; FIG-L02 has no figures.json change in this revision.",
+  "changes": [
+    {
+      "text": "camMarkDue: [\"Where the camshaft gear's mark should be\", \"Shown only while the camshaft gear is one tooth ahead",
+      "claims": [
+        "FIG-L01-C48"
+      ],
+      "why": "Tooltip names the direction."
+    },
+    {
+      "text": "// The words give the direction the gear was turned and what that does, never the degrees",
+      "framing": true,
+      "why": "Comment: why the words give no degrees."
+    },
+    {
+      "text": "// crankshaft degrees one tooth is belongs to the learner (lesson tutor note, bank items Q04 and Q19).",
+      "framing": true,
+      "why": "Comment, continued."
+    },
+    {
+      "text": "if (teeth) return start + \"one tooth ahead of its mark: every bar now starts and ends before its dashed outline. \"",
+      "claims": [
+        "FIG-L01-C48"
+      ],
+      "why": "Accessible label in words: every event early against its outline."
+    },
+    {
+      "text": "\"about\": \"One common layout, with the camshaft in the block. Not to scale:",
+      "claims": [
+        "FIG-L01-C34",
+        "FIG-L01-C32"
+      ],
+      "why": "F303: 'not to scale' put back."
+    },
+    {
+      "text": "\"about\": \"One layout of many, not to scale: here the gears are on the front of the block,[^6] which is drawn see-through",
+      "claims": [
+        "FIG-L01-C37",
+        "FIG-L01-C38"
+      ],
+      "why": "F303: not to scale; block drawn see-through."
+    },
+    {
+      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lines up again. Then put the camshaft gear in one tooth ahead",
+      "claims": [
+        "FIG-L01-C33",
+        "FIG-L01-C48"
+      ],
+      "why": "Look line names the direction and not the result."
+    },
+    {
+      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361",
+      "claims": [
+        "FIG-L01-C43"
+      ],
+      "why": "F303: timing marks too small to see."
+    },
+    {
+      "text": "\"about\": \"The valve timing is typical,[^4]",
+      "claims": [
+        "FIG-L01-C03",
+        "FIG-L01-C05",
+        "FIG-L01-C23"
+      ],
+      "why": "F303: lift shape and spray and flame times illustrative."
+    },
+    {
+      "text": "\"after_text\": \"How many degrees depends on how many teeth the camshaft gear has\"",
+      "framing": true,
+      "why": "Placement of the timing gears figure: after the one-tooth paragraph."
+    }
+  ]
 }

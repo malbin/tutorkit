@@ -154,6 +154,38 @@
         "Says CR is unchanged or falls because the stroke is shorter, forgetting V_c is fixed and V_s changes",
         "Concludes stroke is irrelevant to everything"
       ]
+    },
+    {
+      "id": "Q57",
+      "type": "integration",
+      "difficulty": 3,
+      "version": 1,
+      "depth": "D2",
+      "demands": [
+        "predict-change",
+        "quantify",
+        "evaluate-claim"
+      ],
+      "concept_ids": [
+        "crankshaft-conversion",
+        "displacement"
+      ],
+      "objective_ids": [
+        "L02-O4"
+      ],
+      "prompt": "An engine is retuned (illustrative numbers). Before, it made 60 kW at its top speed of 3000 rpm. After the retune, its mean effective pressure is 25% higher, and its top speed is lowered to 2400 rpm. The bore, the stroke and the number of cylinders do not change. As a simplification, take the mean effective pressure as the same at every speed, both before and after, and count the power and torque from the work the gas does, before friction. (a) How does the average torque at any one speed change? (b) First predict whether the power at the new top speed is more than, less than or the same as the old top power; then work it out. (c) What is the average torque at the new top speed, in newton-meters? (d) The owner says: 'More torque means more power, so the engine now makes more power than it did.' Evaluate the claim.",
+      "answer_criteria": [
+        "(a) 25% more at any one speed (x 1.25): average torque per cylinder is p_m x V_s / (4 pi), the swept volume is unchanged, and the speed does not enter the torque",
+        "(b) Power goes with p_m x N (P = 2 pi N T): 1.25 x (2400 / 3000 = 0.8) = 1.00, so the top power is the same, about 60 kW. The prediction itself is not marked right or wrong; the worked answer and its reason are",
+        "(c) N = 2400 / 60 = 40 turns per second; T = P / (2 pi N) = 60 000 / (2 pi x 40) = about 239 N m. Or: before, 60 000 / (2 pi x 50) = about 191 N m, and 191 x 1.25 = about 239 N m. Accept 238 to 240",
+        "(d) Not sound for the top power: power is torque times speed (P = 2 pi N T). The torque is 25% higher but the top speed is 20% lower, and the factors multiply: 1.25 x 0.8 = 1, so the top power does not change. The claim holds only when the two are compared at the same speed: at any one speed the retuned engine makes 25% more power than before. A bare 'no' that leaves out the speed is partial"
+      ],
+      "common_misconceptions": [
+        "Adds the percentages (+25% and -20% gives +5%) instead of multiplying the factors (1.25 x 0.8 = 1)",
+        "Thinks a lower top speed lowers the torque",
+        "Uses rpm in P = 2 pi N T without changing it to turns per second",
+        "Takes 'more torque' to mean 'more power', whatever the speed"
+      ]
     }
   ]
 }

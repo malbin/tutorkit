@@ -1,72 +1,172 @@
 {
   "artifact": "L01",
-  "since": "b4805ad",
-  "note": "Plain explanations at the first use of terms and facts the lesson used without explaining, each with a pointer to the later lesson that covers it where one does. 'since' is the commit holding the current approval. Each added phrase is mapped to the claim that supports it; nothing else in the lesson was reworded.",
+  "since": "82f96f7",
+  "note": "Round-1 fixes since 82f96f7 (the commit recording review round 1); the approved base a8b6aca stays with the tool. L01-F279/F278/F280 with FIG-L01-F318: Q04 v3 is one tooth retarded (40 teeth), Q19 v6 two teeth advanced (60 teeth), so neither repeats the other and the advanced item asks for the amount and the injection layout, which the timing-gears figure does not show. L01-F281 with FIG-L01-F319: the one-tooth paragraph moved to Core mechanism beside the timing gears figure and gives both directions; the risk paragraph stays in Counterexamples, worded to follow the interference section; the tutor note moved with the paragraph and matches what the page shows. F282 ('see the warm-up'), F283 (the schematic remark kept only in the strokes figure's about line; the lesson's italic note is removed, a deletion the check does not list), F284 ('pushed along its stem'). A tutor-only coverage list was added.",
   "changes": [
     {
-      "text": "a port (the passage that leads air in or burned gas out; more in L07)",
+      "text": "**Picturing the lash.** A cam lobe is the raised bump",
       "claims": [
-        "L01-C63"
+        "L01-C49"
       ],
-      "why": "Port was used without explanation in the valve-head definition; short gloss from TM para 2-3, pointer to L07, which treats the port as one of the spaces the valve separates."
+      "why": "F282: '(see the warm-up)' named a heading the page does not have; now '(described at the start of the lesson)'. Same facts."
     },
     {
-      "text": "It lets the fresh air coming in help sweep the burned gas out of the cylinder (how long it lasts is in L08).",
+      "text": "If the camshaft gear goes in one tooth away from where its mark meets its partner's mark, the pistons still follow the crankshaft",
       "claims": [
-        "L01-C64"
+        "L01-C29",
+        "L01-C53",
+        "L01-C30"
       ],
-      "why": "Overlap was defined but not explained; reason from DOE p. 23 and TM para 2-26 d(1). L08 gives only its length, so the pointer says that."
+      "why": "Moved from Counterexamples to beside the timing gears figure; now gives both directions: a tooth ahead, the way the gear turns, early (advanced); a tooth back, late (retarded). The pointer is now 'The figure below can put its camshaft gear in one tooth ahead'."
     },
     {
-      "text": "It leaves room for the parts to grow as they heat up, so that the valve still closes (more in L08).",
+      "text": "*Tutor note (Explore; don't show the answer first):* the timing gears figure shows a gear put in one tooth ahead",
       "claims": [
-        "L01-C62"
+        "L01-C30"
       ],
-      "why": "Lash was defined without its purpose; DOE p. 11 plus the step L08 teaches."
+      "why": "Tutor note moved with the paragraph; the figure no longer gives degrees, so the tutor asks for 15 deg for its 48 teeth, then the rule 720/N."
     },
     {
-      "text": "because that angle sets when injection starts.",
+      "text": "- **Off by one tooth.** A camshaft gear put in one tooth off, as in the timing gears figure",
       "claims": [
-        "L01-C24"
+        "L01-C29",
+        "L01-C28",
+        "L01-C52"
       ],
-      "why": "The bullet said the pump must be installed at the correct angle without saying why; the reason was already in claim L01-C24."
+      "why": "The risk paragraph, kept after interference engines and worded to connect to it."
     },
     {
-      "text": "On a common rail engine, the injectors receive fuel already at high pressure, from a supply called the rail, and the controller sets when each one opens.",
+      "text": "A valve opens by being pushed along its stem into the cylinder",
       "claims": [
-        "L01-C65",
-        "L01-C25"
+        "L01-C52",
+        "L01-C58"
       ],
-      "why": "Common rail was named without explanation and no later lesson covers it; short definition in place from MIT 2.61 lecture 16."
+      "why": "F284: matches the corrected valve-head definition."
     },
     {
-      "text": "are pressurized hydraulically, by oil, rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's",
-      "claims": [
-        "L01-C66",
-        "L01-C46"
-      ],
-      "why": "Intensifier was named without explanation and no later lesson covers it; what it does, from the MIT 2.61 lecture 16 HEUI slide."
+      "text": "- L01-O1: piston direction, valve states and gas for each stroke over 720°, Q01",
+      "framing": true,
+      "why": "Tutor-only coverage list: which bank criterion tests each objective part; states no engine fact."
     },
     {
-      "text": "(the tube fitted into the block that forms the cylinder wall; more in L04)",
-      "claims": [
-        "L01-C67"
-      ],
-      "why": "First use of 'liner' (two-stroke counterexample) had no explanation; TM para 3-1d, pointer to L04."
+      "text": "- L01-O2: half speed from the cycle, not the gear ratio, Q02(a)",
+      "framing": true,
+      "why": "Coverage list."
     },
     {
-      "text": "Their job is to help a diesel start in cold weather.",
-      "claims": [
-        "L01-C32"
-      ],
-      "why": "Cold-start aids were listed without their purpose; TM para 5-31. Says nothing about why cold hurts starting (guided practice 5)."
+      "text": "- L01-O3: what is compressed and when fuel arrives, Q03(a)",
+      "framing": true,
+      "why": "Coverage list."
     },
     {
-      "text": "A wet liner is one the coolant touches directly. Where a liner has a lip around its top (a flange), the bolted-down cylinder head clamps that flange and locks the liner in place (more in L04).",
+      "text": "- L01-O4: a cam-gear error, its size and direction, Q04(a) (retarded)",
+      "framing": true,
+      "why": "Coverage list."
+    },
+    {
+      "text": "- L01-O5: with the head on, Q06; with the head off, Q05.",
+      "framing": true,
+      "why": "Coverage list."
+    },
+    {
+      "text": "\"version\": 3,",
       "claims": [
-        "L01-C67"
+        "L01-C43"
       ],
-      "why": "The wet-liner shop bullet used 'wet liner' and the hold-down question without saying what normally holds a liner; TM para 3-1d, pointer to L04. Added after the bullet's sentences, which are unchanged; whether clamps are needed stays engine-specific (L01-C38)."
+      "why": "Q04 version bump: the error is now retarded."
+    },
+    {
+      "text": "the cam gear goes in one tooth *retarded* from its timing mark (the cam gear has 40 teeth)",
+      "claims": [
+        "L01-C43",
+        "L01-C35"
+      ],
+      "why": "Q04 v3 prompt; part (d) unchanged."
+    },
+    {
+      "text": "(a) One cam turn = 720 crank degrees, so one tooth of 40 = 720/40 = 18 crank degrees; every valve event happens about 18 degrees later",
+      "claims": [
+        "L01-C43",
+        "L01-C30"
+      ],
+      "why": "720/40 = 18, later."
+    },
+    {
+      "text": "(b) The exhaust valve: it closes later, so it is further open at that TDC",
+      "claims": [
+        "L01-C43",
+        "L01-C28",
+        "L01-C05"
+      ],
+      "why": "Retarded: exhaust closing 20 deg after TDC becomes 38 after; intake opening 15 before becomes 3 after."
+    },
+    {
+      "text": "(c) Injection relative to the piston is unchanged (pump is separately timed and correct); relative to the valve events it is now about 18 degrees early",
+      "claims": [
+        "L01-C43",
+        "L01-C27"
+      ],
+      "why": "Pump fixed to the crank; the valves are 18 deg later."
+    },
+    {
+      "text": "\"version\": 6,",
+      "claims": [
+        "L01-C56"
+      ],
+      "why": "Q19 version bump: now advanced."
+    },
+    {
+      "text": "have that gear installed two teeth advanced",
+      "claims": [
+        "L01-C56",
+        "L01-C44"
+      ],
+      "why": "Q19 v6 prompt: advanced, and (a) asks the amount and direction, (b) injection relative to the piston and to the valves."
+    },
+    {
+      "text": "(a) Both engines: one cam turn = 720 crank degrees, so one tooth of 60 = 720/60 = 12 crank degrees and two teeth = 24 crank degrees; every valve event is about 24 degrees earlier",
+      "claims": [
+        "L01-C56",
+        "L01-C30"
+      ],
+      "why": "720/60 x 2 = 24, earlier."
+    },
+    {
+      "text": "(b) Engine A: injection relative to the piston unchanged (separately timed pump), so relative to the valve events it is now about 24 degrees late",
+      "claims": [
+        "L01-C56",
+        "L01-C44"
+      ],
+      "why": "A: pump fixed to the crank; B: injectors on the same camshaft."
+    },
+    {
+      "text": "(c) True for A only, and only relative to the piston; on B one cam timing sets both",
+      "claims": [
+        "L01-C56",
+        "L01-C44"
+      ],
+      "why": "Re-solved for advanced."
+    },
+    {
+      "text": "\"Uses 360/N instead of 720/N, so gets half the shift\",",
+      "claims": [
+        "L01-C30"
+      ],
+      "why": "Misconception unchanged; the line moved."
+    },
+    {
+      "text": "\"Uses 360/N instead of 720/N\",",
+      "claims": [
+        "L01-C30"
+      ],
+      "why": "Q04 misconception unchanged; the line moved."
+    },
+    {
+      "text": "Takes a gear one tooth off to mean early, whichever way it was turned",
+      "claims": [
+        "L01-C29"
+      ],
+      "why": "New Q04 misconception (FIG-L01-F304)."
     }
   ]
 }

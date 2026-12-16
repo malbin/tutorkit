@@ -441,9 +441,9 @@
       [["piston"], "Piston", "Gas pressure pushes down on its top."],
       [["pin"], "Piston pin", "It passes through the piston and the upper end of the rod, so the push goes into the rod."],
       [["rod", "rodUpper", "bigEnd"], "Connecting rod", "It carries the push down along its length."],
-      [["bigEnd", "rodCap"], "Big end and rod cap", "They wrap around the crankpin and push on it."],
-      [["crankpin"], "Crankpin", "It sits off to one side of the line the crankshaft turns about, so the push can turn the crankshaft."],
-      [["throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals and carry the turn to them."],
+      [["bigEnd", "rodShellU", "rodCap"], "Big end, rod bearing and rod cap", "The top half of the big end pushes on the crankpin through the upper bearing shell; the cap holds the big end together round the pin."],
+      [["crankpin"], "Crankpin", "It takes the push, one crank radius away from the crankshaft's center line."],
+      [["throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals, and any turning effect passes through them to the journals."],
       [["mainJ", "mainShell"], "Main journals", "They sit on the line the crankshaft turns about, and turn in the main bearings."],
     ];
     const push = h("div", { class: "fig-push" });
@@ -509,7 +509,7 @@
      Oblique cut-away view: the front plane (across the crankshaft axis) is drawn true to shape, so the lever arm and the
      right angle look as they are; depth (along the crankshaft axis) runs up and away from the crank side at a reduced
      scale. The short-stroke cylinder is the mirror image, so each crank faces outward.
-     Proportions: crank radius 67.5 and 45 units (ratio 1.5), bores 98 and 120 units (area ratio 1.4996), so
+     Proportions: crank radius 67.5 and 45 units (ratio 1.5), bores 98 and 120 units (area ratio 1.4994), so
      bore^2 x stroke is equal within 0.05%. Rods are 3.5 x their crank radius in both. Gas force arrows are scaled to
      bore^2 (the piston area), so gas force x crank radius is the same for both: the two rectangles under the drawing
      are the same rectangle turned a quarter turn. Illustrative sizes, not any engine. */
@@ -525,7 +525,7 @@
     journal: ["Main journal", "The crankshaft turns about the center of its main journals."],
     path: ["Crankpin's circle", "The circle the crankpin travels round. Its diameter is the stroke: twice the crank radius."],
     arm: ["Lever arm = crank radius", "The rod is square to the crank here, so the lever arm (the perpendicular distance from the crankshaft's center to the rod's line) equals the crank radius. The long stroke has the longer one."],
-    area: ["Gas force × lever arm", "Height: gas force. Width: lever arm. The two rectangles have the same area: the turning effect is the same."],
+    area: ["Gas force × lever arm", "Height: gas force. Width: lever arm. The two rectangles have the same area: in the position drawn, at the same gas pressure and before friction, the gas turns both cranks equally hard."],
   };
   function equalDisplacement(host) {
     host.classList.add("fig", "fig-equal-disp");
@@ -667,7 +667,7 @@
     const side = h("div", { class: "fig-side", style: "margin-top:12px;max-width:75ch" });
     host.appendChild(side);
     side.innerHTML = `
-      <p class="fig-state" aria-live="polite" data-r="state">Same displacement, same gas pressure. The small piston gets a smaller push, on a longer lever arm; the large piston gets a bigger push, on a shorter one. Gas force × lever arm comes out the same, so the turning effect is the same.</p>
+      <p class="fig-state" aria-live="polite" data-r="state">Same displacement, same gas pressure. The small piston gets a smaller push, on a longer lever arm; the large piston gets a bigger push, on a shorter one. In the position drawn, gas force × lever arm comes out the same: at the same gas pressure and before friction, the gas turns both cranks equally hard here.</p>
       <div class="fig-controls"><button type="button" data-a="lay">Lay one rectangle on the other</button></div>
       <p class="fig-hint">Hover or tap a part, or use the list under the drawing.</p>`;
     // One press: the rectangle moves over, turning, and covers the other (oneMove holds it, fades it and brings the button back).

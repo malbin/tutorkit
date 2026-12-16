@@ -7,6 +7,8 @@ An index is not a lesson. It is looked at, not read through, so the lesson frame
 
 Its job: say what this is, start you off, show the whole course at a glance.
 - **The opening:** the title large, what the course is, one button to Lesson 1 and a link to how to study. Beside it one of the course's own drawings, `courses/<domain>/visuals/cover.svg`, saved from a lesson figure by `tools/export_cover.py` with its labels left out and nothing else changed. A course without one gets the text alone.
+- **The picture moving:** a course may also have `visuals/cover.js`, which draws the same parts again and moves them. For the engine course: the crank turns slowly, eases to a stop with the crankpin at the top, the parts come out along the dashed lines in the order a person would take them out, hold as the still picture, go back together and run again (about 21 s a loop). The view is a little closer while the parts are together. It starts from the still picture, so nothing jumps and the page does not move.
+- **Pause:** a small round button by the drawing's lower corner pauses and plays it. The loop also stops while the picture is out of view or the tab is hidden. With reduced motion asked for, the still picture stays and the button offers Play. Without scripts there is only the still picture. The drawing stays hidden from screen readers; the button is not.
 - **The lessons:** straight after the opening and across the full width. Modules on the left, their lessons on the right, times lined up at the edge. Material not written yet is grey, "Not written yet", with no number and no link.
 - **Two ways to study:** side by side after the lessons, both open.
 - Sizes and spaces are set in `index.css` for this page; they need not come from the lesson scale.

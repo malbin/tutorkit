@@ -1,31 +1,27 @@
 {
   "artifact": "GLOSSARY",
-  "since": "0ac043d",
-  "note": "Round 2 fix (2026-12-15), after review round 1 of the gasoline-l09 branch (recorded at 0ac043d). Lists this round's changed entries only.",
+  "since": "bc9b4a3",
+  "note": "Delta since bc9b4a3, the commit holding the current approval. Lesson 2 no longer uses the name 'slider-crank', so its unsourced entry is removed; L02 now teaches mean effective pressure, which gets an entry. Three cheap fixes from the open notes: vibration-damper (F378/F404/F430), displacement (F371/F399/F425, the TM page) and, outside any entry, one sentence on first_lesson in the glossary's purpose (F376/F402/F428). The spark-plug entry's note now names L01's second 'Gasoline vs diesel' box instead of the old 'On a gasoline engine.' note (note only).",
   "changes": [
     {
-      "entry": "spark-advance",
-      "why": "Item 16: 'retard' removed from also_called (it names the opposite); the definition keeps it as the opposite."
+      "entry": "mean-effective-pressure",
+      "why": "New, first used in L02's 'Pressure, size and speed: torque and power'. Heywood sec. 2.7, p. 50: work per cycle divided by the volume displaced per cycle (eq. 2.19a, page image scan 0040 R, re-read 2026-12-16). 'The steady pressure that would do the same work in one stroke' follows from the definition (claim L02-C25)."
     },
     {
-      "entry": "ignition-distributor",
-      "why": "Item 17: reworded without 'ignition coil' (no entry): a rotating switch that switches the ignition current to make each spark and sends each spark's high voltage to the right plug (TM Definition of Terms; Heywood p. 17)."
+      "entry": "slider-crank",
+      "why": "Removed: the lessons' learner text no longer uses the name (L02 now says 'the piston, rod and crank'); the entry was needs-source, as no catalogued source uses the name. L03's header line still uses it and belongs to the L03 work."
+    },
+    {
+      "entry": "vibration-damper",
+      "why": "F378: the remark on 'harmonic balancer' is now in brackets, so the pop-up's comma-separated 'Also called' list does not read it as a third name. No change to the facts."
+    },
+    {
+      "entry": "displacement",
+      "why": "F371: the TM para 2-21 citation gets its page, p. 2-27 (text layer read 2026-12-16)."
     },
     {
       "entry": "spark-plug",
-      "why": "Item 18: note corrected: L01's learner text (the 'On a gasoline engine.' note) uses the term."
-    },
-    {
-      "entry": "pumping-work",
-      "why": "Item 19: Heywood p. 47's qualifier added (on a heavily loaded turbocharged engine the gas does work on the piston)."
-    },
-    {
-      "entry": "rich-mixture",
-      "why": "Item 19: 'than usual' replaced by what it is measured against (TM's definition and the ends of its 9:1 to 17:1 range)."
-    },
-    {
-      "entry": "lean-mixture",
-      "why": "Item 19: as rich-mixture."
+      "why": "Note only: L01's 'On a gasoline engine.' note is now its second 'Gasoline vs diesel' box."
     }
   ]
 }

@@ -100,7 +100,7 @@
       "id": "Q04",
       "type": "integration",
       "difficulty": 3,
-      "version": 2,
+      "version": 3,
       "depth": "D2",
       "demands": [
         "predict-change",
@@ -114,16 +114,17 @@
       "objective_ids": [
         "L01-O4"
       ],
-      "prompt": "During reassembly of a gear-driven diesel with a separately driven mechanical injection pump, the cam gear goes in one tooth *advanced* from its timing mark (the cam gear has 40 teeth); the pump gear is correct. (a) By roughly how many crank degrees are the valve events now shifted, and in which direction relative to the piston? (b) At the TDC between the exhaust and intake strokes, which valve is now open further than designed, and why does that matter on a diesel? (c) Has injection timing relative to the piston changed? Has it changed relative to the valve events? (d) Now the reverse: the cam is right, but the pump is timed so that injection starts well before the piston reaches the top of compression. Predict what that cylinder experiences, and why.",
+      "prompt": "During reassembly of a gear-driven diesel with a separately driven mechanical injection pump, the cam gear goes in one tooth *retarded* from its timing mark (the cam gear has 40 teeth); the pump gear is correct. (a) By roughly how many crank degrees are the valve events now shifted, and in which direction relative to the piston? (b) At the TDC between the exhaust and intake strokes, which valve is now open further than designed, and why does that matter on a diesel? (c) Has injection timing relative to the piston changed? Has it changed relative to the valve events? (d) Now the reverse: the cam is right, but the pump is timed so that injection starts well before the piston reaches the top of compression. Predict what that cylinder experiences, and why.",
       "answer_criteria": [
-        "(a) One cam turn = 720 crank degrees, so one tooth of 40 = 720/40 = 18 crank degrees; every valve event happens about 18 degrees earlier",
-        "(b) The intake valve: it opens earlier, so it is further open at that TDC (the exhaust closes earlier, so it is less open); clearances on a diesel are small, so the intake valve is closer to the piston, a contact risk; assume interference and never force rotation",
-        "(c) Injection relative to the piston is unchanged (pump is separately timed and correct); relative to the valve events it is now about 18 degrees late",
+        "(a) One cam turn = 720 crank degrees, so one tooth of 40 = 720/40 = 18 crank degrees; every valve event happens about 18 degrees later",
+        "(b) The exhaust valve: it closes later, so it is further open at that TDC (the intake opens later, so it is less open or not yet open); clearances on a diesel are small, so the exhaust valve is closer to the piston, a contact risk; assume interference and never force rotation",
+        "(c) Injection relative to the piston is unchanged (pump is separately timed and correct); relative to the valve events it is now about 18 degrees early",
         "(d) ESSENTIAL: combustion pressure rises while the piston is still moving up, so the pressure pushes against the piston and work is lost; extra effects (harsh or noisy running, higher peak pressure) are a bonus and engine-dependent"
       ],
       "common_misconceptions": [
         "Claims the camshaft drives the pistons",
         "Uses 360/N instead of 720/N",
+        "Takes a gear one tooth off to mean early, whichever way it was turned",
         "Assumes correct valve timing guarantees correct injection timing when the pump is timed separately",
         "Thinks earlier injection is always more power"
       ]
@@ -232,7 +233,7 @@
       "id": "Q19",
       "type": "integration",
       "difficulty": 3,
-      "version": 5,
+      "version": 6,
       "depth": "D2",
       "demands": [
         "predict-change",
@@ -245,17 +246,18 @@
       "objective_ids": [
         "L01-O4"
       ],
-      "prompt": "Two diesels, each with a 60-tooth camshaft gear, have that gear installed two teeth retarded. Engine A has a separately driven injection pump that was timed correctly. Engine B has mechanical unit injectors pushed by lobes on the engine camshaft. For each engine, predict what happens to (a) valve timing relative to the piston and (b) injection timing relative to the piston. (c) A mechanic says 'the cam is only two teeth out, so the injection is fine on both.' Evaluate.",
+      "prompt": "Two diesels, each with a 60-tooth camshaft gear, have that gear installed two teeth advanced. Engine A has a separately driven injection pump that was timed correctly. Engine B has mechanical unit injectors pushed by lobes on the engine camshaft. (a) By how many crank degrees has the valve timing moved relative to the piston, and which way? (b) For each engine, what has happened to injection timing relative to the piston, and to injection relative to the valve events? (c) A mechanic says 'the cam is only two teeth out, so the injection is fine on both.' Evaluate.",
       "answer_criteria": [
-        "(a) Both engines: one cam turn = 720 crank degrees, so one tooth of 60 = 720/60 = 12 crank degrees and two teeth = 24 crank degrees; every valve event is about 24 degrees later relative to the piston",
-        "(b) Engine A: injection relative to the piston unchanged (separately timed pump); Engine B: injection is also retarded, because the same camshaft drives the injectors",
-        "(c) True for A only; on B one cam timing sets both, so injection is retarded too. (On A, injection is now about 24 degrees earlier relative to the valve events, though still correct relative to the piston.)"
+        "(a) Both engines: one cam turn = 720 crank degrees, so one tooth of 60 = 720/60 = 12 crank degrees and two teeth = 24 crank degrees; every valve event is about 24 degrees earlier relative to the piston. The direction alone is shown by the lesson's figure; the amount and its reasoning are what this part tests",
+        "(b) Engine A: injection relative to the piston unchanged (separately timed pump), so relative to the valve events it is now about 24 degrees late; Engine B: injection is advanced about 24 degrees relative to the piston along with the valves, because the same camshaft drives the injectors, so relative to the valve events it is unchanged",
+        "(c) True for A only, and only relative to the piston; on B one cam timing sets both, so injection is about 24 degrees early relative to the piston"
       ],
       "common_misconceptions": [
         "Assumes cam timing never affects injection",
         "Assumes cam timing always sets injection",
         "Ignores the injection drive layout",
-        "Uses 360/N instead of 720/N, so gets half the shift"
+        "Uses 360/N instead of 720/N, so gets half the shift",
+        "Mixes up 'relative to the piston' and 'relative to the valve events'"
       ]
     }
   ]
