@@ -12,7 +12,7 @@
   "use strict";
   const K = window.FigureKit;
   if (!K) return;
-  const { el, h, part, attachLabels, partsKey, sliderCrank } = K;
+  const { el, h, part, attachLabels, partsKey, sliderCrank, oneMove } = K;
   const deg = x => x * Math.PI / 180;
   const MONO = { "font-family": "var(--mono)", fill: "var(--ink)" };
   (function addStyle() {                                 // layout rules for this module only (figures.css is shared)
@@ -22,6 +22,7 @@
     s.textContent = `
 .fig.fig-accel { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
 .fig.fig-rodload { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig.fig-strokespeed { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .fig .fig-wide { grid-column: 1 / -1; }
 .fig-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .fig-chart-title { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
@@ -30,22 +31,60 @@
 .fig-rodload .fig-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fig-rodload .fig-side > p { grid-column: 1 / -1; }
 .fig-rodload .l03-row { cursor: pointer; }
-.fig-rodload .l03-push { filter: drop-shadow(0 0 2px var(--ink)); }
-.fig-rodload .l03-pull { filter: drop-shadow(0 0 3px var(--exhaust)); }
-@media (max-width: 760px) { .fig.fig-accel, .fig.fig-rodload, .fig-charts, .fig-rodload .fig-side { grid-template-columns: 1fr; } }`;
+.fig-rodload [data-r="said"]:empty { display: none; }
+.fig-rodload .l03-push * { stroke: var(--ink) !important; stroke-width: 3px !important; }
+.fig-rodload .l03-pull * { stroke: var(--exhaust) !important; stroke-width: 3px !important; }
+.fig-rodload .l03-push.l03-shell * { fill: var(--ink) !important; }
+.fig-rodload .l03-pull.l03-shell * { fill: var(--exhaust) !important; }
+@media (max-width: 760px) { .fig.fig-accel, .fig.fig-rodload, .fig.fig-strokespeed, .fig-charts, .fig-rodload .fig-side { grid-template-columns: 1fr; } }`;
     (document.head || document.documentElement).appendChild(s);
   })();
 
   // Labels in a column, each with a dot on its part and a dashed leader; sorted by anchor height so leaders keep their
-  // order. items: [name, [ax, ay], text or [line, line...]]. Drawn into `layer` (the top layer), hidden from screen
-  // readers: the part itself is announced.
+  // order. items: [name, [ax, ay], text or [line, line...]]; a part that is long (a rod, a crank) may give a list of
+  // anchors along it, [[ax, ay], ...], and the first one whose layout keeps every leader clear of every other label's
+  // dot is used. Drawn into `layer` (the top layer), hidden from screen readers: the part itself is announced.
+  const CLEAR = 6;                                         // least distance from a leader to another label's dot
+  const segDist = (p, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0;
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  };
   function labelColumn(layer, items, colX, side, gap, size, minY, maxY) {
+    const lx = side === "right" ? colX - 4 : colX + 4;
+    const alts = items.map(it => Array.isArray(it[1][0]) ? it[1] : [it[1]]);
+    // every choice of anchors, the preferred ones first; the first layout that keeps every leader clear is used, else
+    // the one whose closest leader-to-dot distance is largest
+    let picks = [items.map(() => 0)];
+    alts.forEach((a, i) => { if (a.length > 1) picks = picks.flatMap(pk => a.map((_, k) => pk.map((v, j) => j === i ? k : v))); });
+    picks.sort((x, y) => x.reduce((s, v) => s + v, 0) - y.reduce((s, v) => s + v, 0));
+    let its = null, best = -1;
+    for (const pick of picks) {
+      const try_ = placeColumn(items.map((it, i) => [it[0], alts[i][pick[i]], it[2], i]), colX, side, gap, size, minY, maxY);
+      let near = Infinity;
+      for (const p of try_) for (const q of try_) if (p !== q) near = Math.min(near, segDist(q.a, p.a, [lx, p.y]));
+      if (near > best) { best = near; its = try_; }
+      if (near >= CLEAR) break;
+    }
+    for (const it of its) {
+      const lg = el("g", { "data-part": it.name, class: "fig-part", "aria-hidden": "true" }, layer);
+      el("circle", { cx: it.a[0], cy: it.a[1], r: 2.4, fill: "var(--ink)", stroke: "var(--panel)", "stroke-width": 1 }, lg);
+      el("line", { x1: it.a[0], y1: it.a[1], x2: lx, y2: it.y, stroke: "var(--ink)", "stroke-width": 0.8, "stroke-dasharray": "2 2" }, lg);
+      const t = el("text", Object.assign({ x: colX, y: it.y + size * 0.35, "font-size": size, "text-anchor": side === "right" ? "start" : "end" }, MONO), lg);
+      it.lines.forEach((s, i) => {
+        const sp = el("tspan", { x: colX, dy: i ? size * 1.2 : 0 }, t);
+        if (s.startsWith("(")) sp.style.fill = "var(--muted)";
+        sp.textContent = s;
+      });
+    }
+  }
+  function placeColumn(items, colX, side, gap, size, minY, maxY) {
     // order by where each leader would meet the column at a gentle downward slope, so an anchor nearer the column
     // gets the label nearer its own height when two anchors are at about the same height
     const key = ([, [ax, ay]]) => ay + 0.5 * Math.abs(colX - ax);
-    const its = items.slice().sort((a, b) => key(a) - key(b)).map(([name, a, text]) => {
+    const its = items.slice().sort((a, b) => key(a) - key(b)).map(([name, a, text, i]) => {
       const lines = [].concat(text);
-      return { name, a, lines, extra: (lines.length - 1) * size * 1.2 };
+      return { name, a, lines, i, extra: (lines.length - 1) * size * 1.2 };
     });
     let last = minY - gap;
     its.forEach(it => { it.y = Math.max(it.a[1], last + gap); last = it.y + it.extra; });
@@ -63,17 +102,7 @@
       for (let i = 0; i < its.length; i++) for (let j = i + 1; j < its.length; j++)
         if (its[i].extra === its[j].extra && cross(its[i], its[j])) { [its[i].y, its[j].y] = [its[j].y, its[i].y]; swapped = true; }
     }
-    for (const it of its) {
-      const lg = el("g", { "data-part": it.name, class: "fig-part", "aria-hidden": "true" }, layer);
-      el("circle", { cx: it.a[0], cy: it.a[1], r: 2.4, fill: "var(--ink)", stroke: "var(--panel)", "stroke-width": 1 }, lg);
-      el("line", { x1: it.a[0], y1: it.a[1], x2: lx, y2: it.y, stroke: "var(--ink)", "stroke-width": 0.8, "stroke-dasharray": "2 2" }, lg);
-      const t = el("text", Object.assign({ x: colX, y: it.y + size * 0.35, "font-size": size, "text-anchor": side === "right" ? "start" : "end" }, MONO), lg);
-      it.lines.forEach((s, i) => {
-        const sp = el("tspan", { x: colX, dy: i ? size * 1.2 : 0 }, t);
-        if (s.startsWith("(")) sp.style.fill = "var(--muted)";
-        sp.textContent = s;
-      });
-    }
+    return its;
   }
   const arrowHead = (g, x, y, ux, uy, size, fill) => el("path", {
     d: `M${x} ${y} L${x - ux * size - uy * size * 0.55} ${y - uy * size + ux * size * 0.55} L${x - ux * size + uy * size * 0.55} ${y - uy * size - ux * size * 0.55} Z`, fill }, g);
@@ -87,7 +116,7 @@
   const dropOf = (theta, R) => R - Math.sqrt(R * R - Math.sin(deg(theta)) ** 2);
   const PARTS = {
     piston: ["Piston", "Its speed changes all the time: it stops and reverses at each dead center."],
-    rod: ["Connecting rod", "Supplies the force that slows, stops and reverses the piston."],
+    rod: ["Connecting rod", "Joins the piston to the crankpin. Together with the gas force, it supplies the force that slows, stops and reverses the piston."],
     crank: ["Crank throw", "The offset part of the crankshaft that carries the crankpin. Turns at a steady speed in this figure."],
     crankpin: ["Crankpin", "The offset journal the rod's lower end turns on. It travels round a circle whose radius is the crank radius."],
     journal: ["Crankshaft axis", "The crank turns about this axis."],
@@ -258,10 +287,11 @@
       labelColumn(labels, [
         ["accelArrow", [O.x, amid], ["Piston", "acceleration"]],
         ["piston", [286, P.y - 14], "Piston"],
-        ["rod", [P.x + 0.4 * (C.x - P.x), P.y + 0.4 * (C.y - P.y)], "Connecting rod"],
+        ["rod", [0.4, 0.25, 0.55, 0.15, 0.7, 0.85].map(f => [P.x + f * (C.x - P.x), P.y + f * (C.y - P.y)]), "Connecting rod"],
         ["wall", [306, 300], "Cylinder wall"],
-        ["crankpin", [C.x, C.y], "Crankpin"],
-        ["crank", [O.x + 0.55 * (C.x - O.x), O.y + 0.55 * (C.y - O.y)], "Crank throw"],
+        ["crankpin", [[C.x, C.y], [C.x, C.y - 5], [C.x, C.y + 5], [C.x - 5, C.y], [C.x + 5, C.y]], "Crankpin"],
+        ["crank", [0.55, 0.35, 0.75].flatMap(f => [0, 5, -5].map(o => { const L = Math.hypot(C.x - O.x, C.y - O.y) || 1;   // along the throw, or to either side of its middle line
+          return [O.x + f * (C.x - O.x) - o * (C.y - O.y) / L, O.y + f * (C.y - O.y) + o * (C.x - O.x) / L]; })), "Crank throw"],
         ["journal", [O.x, O.y], "Crankshaft axis"],
       ], 342, "right", 20, 13, 16, 442);
       labelColumn(labels, [
@@ -298,8 +328,8 @@
   // near zero at the other two positions. Inertia = 20 x speed^2 x (1 + 1/R) at TDC and (1 - 1/R) at BDC, R = 3.5,
   // so even at full speed and light load the firing-TDC push (60) exceeds the inertia pull (about 26), as the lesson says.
   const RPARTS = {
-    gas: ["Gas force", "The push of cylinder pressure on the piston, toward the crank. Large only near TDC on the compression stroke."],
-    inertia: ["Inertia force", "At TDC the piston's own momentum carries it upward, and the rod must pull it back: this offsets the gas push. At BDC the rod must push the piston back up: this adds compression."],
+    gas: ["Gas force", "The push of cylinder pressure on the piston, toward the crank. Large only around firing TDC: the end of the compression stroke and the start of the power stroke."],
+    inertia: ["Inertia force", "At TDC the piston has to be turned back toward the crank: this takes away from the gas push, and whatever the gas force cannot supply, the rod must pull. At BDC the rod must push the piston back up: this adds compression."],
     net: ["Load on the rod", "Gas force minus the inertia part at TDC, or plus it at BDC. Right of the line: the rod is pushed (compression). Left: it is pulled (tension), which the rod cap and its rod bolts carry."],
   };
   // The big end, assembled round the crankpin (isometric; world X = crankshaft axis, Z = up). Simplified shapes.
@@ -360,8 +390,8 @@
     el("polyline", { points: pts([P3(M, 0, 66, 0), P3(M, t, 66, 0)]), fill: "none", stroke: "var(--x-edge)", "stroke-width": 1.6 }, capEdge);
     out.cap = [capG, capEdge];
     // the shells sit inside the big end and cap: only their front edges show
-    out.shellU = G("shellU"); poly(out.shellU, ring(31, 26, 0, 180, 0).map(([y, z]) => P3(M, t, y, z)), "var(--x-brg)");
-    out.shellL = G("shellL"); poly(out.shellL, ring(31, 26, 180, 360, 0).map(([y, z]) => P3(M, t, y, z)), "var(--x-brg)");
+    out.shellU = G("shellU"); out.shellU.classList.add("l03-shell"); poly(out.shellU, ring(31, 26, 0, 180, 0).map(([y, z]) => P3(M, t, y, z)), "var(--x-brg)");
+    out.shellL = G("shellL"); out.shellL.classList.add("l03-shell"); poly(out.shellL, ring(31, 26, 180, 360, 0).map(([y, z]) => P3(M, t, y, z)), "var(--x-brg)");
     const near = G("bolt"); uprightCyl(near, M, t / 2, 53, 10, -22, -36, "steel");
     const hid = G("bolt");                                   // each bolt's hidden length, up through the cap into the rod
     for (const y of [-53, 53]) {
@@ -406,6 +436,9 @@
       }
     }
     attachLabels(svg, box, RPARTS);
+    const layBox = h("div", {}, `<div class="fig-controls"><button type="button" data-m="lay">Lay the inertia force on the gas force</button></div>
+      <p class="fig-state" aria-live="polite" data-r="said"></p>`);
+    box.appendChild(layBox);                                  // under the bars it moves, so both are in view on a phone
 
     // the big end, beside the bars: direction of the load at the chosen position
     const box2 = h("div", { class: "fig-engine" });
@@ -475,12 +508,12 @@
         say.textContent = "Pulled: the rod is pulled away from the crankpin. The crankpin holds back the rod cap through the lower bearing shell, so the rod bolts that hold the cap on carry the pull.";
       }
     }
-    let net = {};
+    let net = {}, gas = {}, inert = {};
     function update() {
       const sp = +spd.value / 100, load = +ld.value / 100;
       const iT = 20 * sp * sp * (1 + 1 / Rr), iB = 20 * sp * sp * (1 - 1 / Rr);         // inertia stays below the compression push
-      const gas = { fire: 60 + 60 * load, exh: 0, bdc: 0 };
-      const inert = { fire: -iT, exh: -iT, bdc: iB };                              // signed effect on rod compression
+      gas = { fire: 60 + 60 * load, exh: 0, bdc: 0 };
+      inert = { fire: -iT, exh: -iT, bdc: iB };                                    // signed effect on rod compression
       for (const k of ["fire", "exh", "bdc"]) {
         net[k] = gas[k] + inert[k];
         setBar(bars[k].gas, gas[k]);
@@ -494,13 +527,246 @@
       R_("state").textContent = `Load on the rod: TDC on the compression stroke ${word(gas.fire + inert.fire)}; TDC on the exhaust stroke ${word(gas.exh + inert.exh)}; BDC at the end of the intake stroke ${word(gas.bdc + inert.bdc)}.`;
       showLoad(net[pos]);
     }
-    const choose = k => { pos = k; showLoad(net[pos]); };
+    // Lay the inertia force on the gas force, at the chosen position and the current speed and load: a copy of the row's
+    // inertia bar rises onto the gas bar's line with its tail at the gas bar's tip, pointing the way it acts; then what is
+    // left, measured from zero, is outlined and drops onto the row's own load bar, which it covers exactly.
+    const RY = { fire: 40, exh: 140, bdc: 240 };
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const copy = el("rect", { height: 14, rx: 2, fill: "var(--intake)", "fill-opacity": 0.45, stroke: "var(--intake)", "stroke-width": 2, "stroke-dasharray": "5 3" }, layer);
+    const left = el("rect", { height: 14, rx: 2, fill: "none", "stroke-width": 2.5, "stroke-dasharray": "5 3" }, layer);
+    let mv = null;
+    const span = (r, a, b, y) => {                           // a rectangle from x = a to x = b (either order) at height y
+      r.setAttribute("x", Math.min(a, b).toFixed(2)); r.setAttribute("width", Math.max(0.5, Math.abs(b - a)).toFixed(2)); r.setAttribute("y", y.toFixed(2));
+    };
+    const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
+    // says what the inertia part does to the load on the rod (adds to the push, takes away from it, or pulls), never which
+    // way the inertia force itself points: the lesson defines that force as the one the reversal needs
+    function sentence(m) {
+      const pulled = m.n < 0, tdc = m.k !== "bdc";
+      if (Math.abs(m.i) < 0.5) return "The engine is barely turning, so the inertia part is almost zero: the load on the rod is the gas force alone" + (m.g < 0.5 ? ", about zero here." : ".");
+      if (!tdc) return "At BDC the inertia part adds to the push on the rod: the rod has to push the piston up for its reversal. At the end of the intake stroke there is almost no gas force, so all of the push comes from the reversal.";
+      if (m.g < 0.5) return "At TDC on the exhaust stroke there is almost no gas force to take the inertia part away from, so it pulls on the rod: the rod is pulled (tension) by the whole inertia force.";
+      return pulled
+        ? "At TDC the inertia part takes away from the push on the rod; here it is larger than the gas force, so the rod is pulled (tension)."
+        : "At TDC the inertia part takes away from the push on the rod: the gas force supplies the piston's reversal, and what is left still pushes the rod (compression), by less than the gas force.";
+    }
+    const move = oneMove(host, layBox.querySelector('[data-m="lay"]'), layBox.querySelector('[data-r="said"]'), layer, {
+      T: 2400,
+      start: () => {
+        mv = { k: pos, y: RY[pos], g: gas[pos], i: inert[pos], n: net[pos] };
+        left.style.stroke = mv.n < 0 ? "var(--exhaust)" : "var(--ink)";
+      },
+      frame: p => {
+        const a = ease(p / 0.5), c = ease((p - 0.6) / 0.4);  // rise onto the gas bar; then the rest drops onto the load bar
+        const tail = Z + a * mv.g * S;
+        span(copy, tail, tail + mv.i * S, mv.y + 36 - 20 * a);
+        span(left, Z, Z + mv.n * S, mv.y + 16 + 40 * c);
+        left.style.display = p >= 0.5 ? "" : "none";
+      },
+      done: () => sentence(mv),
+    });
+    const said = layBox.querySelector('[data-r="said"]'), quiet = () => { move.stop(); said.textContent = ""; };   // the sentence fits one case only
+    const choose = k => { quiet(); pos = k; showLoad(net[pos]); };
     svg.querySelectorAll("[data-row]").forEach(r => r.addEventListener("click", () => choose(r.dataset.row)));
     box2.querySelectorAll("[data-pos]").forEach(b => b.addEventListener("click", () => choose(b.dataset.pos)));
-    spd.addEventListener("input", update); ld.addEventListener("input", update);
+    spd.addEventListener("input", () => { quiet(); update(); }); ld.addEventListener("input", () => { quiet(); update(); });
     update();
+  }
+
+  // ---------------------------------------------------------------- same displacement, same mean piston speed
+  /* Two cylinders with the same displacement: strokes 3 and 2 units (an example), so the bores are in the ratio
+     1 : sqrt(1.5) (bore^2 x stroke equal); both rods are 3.5 crank radii long. Run at the same mean piston speed, the
+     tall one makes 2 turns while the short one makes 3, both from TDC to TDC; each piston's distance travelled is the
+     exact slider-crank distance at that moment (4r per turn), 12 units for both at the end. */
+  const SPARTS = {
+    wall: ["Cylinder wall", "The bore the piston slides in."],
+    piston: ["Piston", "Goes up and down once each turn: two strokes per turn."],
+    rod: ["Connecting rod", "Joins the piston to the crankpin. In both cylinders it is 3.5 times the crank radius."],
+    crank: ["Crank throw", "Turns at a steady speed. Its crank radius is half the stroke."],
+    bore: ["Bore", "The width of the cylinder. The short cylinder is wider, so that both have the same displacement."],
+    stroke: ["Stroke", "How far the piston goes from TDC to BDC: 3 units in the tall cylinder, 2 in the short one."],
+    travel: ["Distance travelled", "How far the piston has moved, up and down added together, since the start. Each mark is one stroke."],
+    turns: ["Turn counter", "How many whole turns the crank has made since the start."],
+  };
+  const travelled = (th, r, R) => {                       // distance the pin has moved since TDC, for a crank angle th (degrees)
+    const s = t => sliderCrank(t, r, R).s, f = Math.floor(th / 360), t = th - 360 * f;
+    return f * 4 * r + (t <= 180 ? s(0) - s(t) : 2 * r + s(t) - s(180));
+  };
+  function strokeSpeed(host) {
+    host.classList.add("fig", "fig-strokespeed");
+    const box = h("div", { class: "fig-engine" });
+    host.appendChild(box);
+    const svg = el("svg", { viewBox: "0 0 420 404", role: "group", "aria-label": "Two cylinders with the same displacement, one tall and narrow, one short and wide, with bore and stroke marked, a bar for the distance each piston has travelled and a turn counter for each" }, box);
+    const U = 30, DU = 20, RR = 3.5, YC = 318, YB = 318;     // px per unit (drawing), px per unit (bars), rod ratio, crank axis, bar base
+    const T = (x, y, s, a, extra, parent) => { const t = el("text", Object.assign({ x, y, "text-anchor": a || "start", "font-size": 13 }, MONO, extra || {}), parent || svg); t.textContent = s; return t; };
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const cyl = [
+      { k: "tall", S: 3, B: 2.2, x: 86, bar: 152, name: "narrow, long stroke", turns: 2 },
+      { k: "short", S: 2, B: 2.2 * Math.sqrt(1.5), x: 282, bar: 350, name: "wide, short stroke", turns: 3 },
+    ].map(c => {
+      const r = c.S / 2 * U, l = RR * r, bw = c.B * U, crown = YC - r - l - 14, head = crown - 5, bdcCrown = crown + 2 * r;
+      const g = { r, l, bw };
+      T(c.x, 18, c.name, "middle", { fill: "var(--muted)" });
+      const wall = part(SPARTS, "wall", svg);
+      for (const x of [c.x - bw / 2 - 8, c.x + bw / 2]) el("rect", { x, y: head, width: 8, height: bdcCrown + 40 + 6 - head, fill: "var(--metal)" }, wall);
+      el("rect", { x: c.x - bw / 2 - 8, y: head - 10, width: bw + 16, height: 10, fill: "var(--metal-dark)" }, wall);
+      el("line", { x1: c.x - bw / 2, x2: c.x + bw / 2, y1: bdcCrown, y2: bdcCrown, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, svg);
+      el("circle", { cx: c.x, cy: YC, r, fill: "none", stroke: "var(--line)", "stroke-dasharray": "3 4" }, svg);
+      const bo = part(SPARTS, "bore", svg), by = head - 22;
+      el("line", { x1: c.x - bw / 2 + 2, x2: c.x + bw / 2 - 2, y1: by, y2: by, stroke: "var(--ink)", "stroke-width": 1.5 }, bo);
+      el("path", { d: `M${c.x - bw / 2} ${by} l8 -4 v8 z M${c.x + bw / 2} ${by} l-8 -4 v8 z`, fill: "var(--ink)" }, bo);
+      for (const x of [c.x - bw / 2, c.x + bw / 2]) el("line", { x1: x, x2: x, y1: by - 6, y2: head - 12, stroke: "var(--muted)", "stroke-width": 0.8 }, bo);
+      T(c.x, by - 8, "bore", "middle", {}, bo);
+      const st = part(SPARTS, "stroke", svg), sx = c.x - bw / 2 - 20;
+      for (const y of [crown, bdcCrown]) el("line", { x1: sx - 5, x2: c.x - bw / 2 - 9, y1: y, y2: y, stroke: "var(--muted)", "stroke-width": 0.8, "stroke-dasharray": "2 3" }, st);
+      el("line", { x1: sx, x2: sx, y1: crown + 2, y2: bdcCrown - 2, stroke: "var(--ink)", "stroke-width": 1.5 }, st);
+      el("path", { d: `M${sx} ${crown} l-4 8 h8 z M${sx} ${bdcCrown} l-4 -8 h8 z`, fill: "var(--ink)" }, st);
+      const sl = T(sx - 7, (crown + bdcCrown) / 2, `stroke ${c.S}`, "middle", {}, st);
+      sl.setAttribute("transform", `rotate(-90 ${sx - 7} ${(crown + bdcCrown) / 2})`);
+      g.crankG = part(SPARTS, "crank", svg);
+      g.crank = el("line", { x1: c.x, y1: YC, stroke: "var(--metal)", "stroke-width": 12, "stroke-linecap": "round" }, g.crankG);
+      g.rodG = part(SPARTS, "rod", svg);
+      g.rod = el("line", { stroke: "var(--metal-dark)", "stroke-width": 7, "stroke-linecap": "round" }, g.rodG);
+      g.pistonG = part(SPARTS, "piston", svg);
+      g.piston = el("rect", { x: c.x - bw / 2, width: bw, height: 40, rx: 3, fill: "var(--metal)", stroke: "var(--metal-dark)" }, g.pistonG);
+      g.pin = el("circle", { r: 4, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.2 }, g.pistonG);
+      g.cp = el("circle", { r: 5, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.2 }, g.crankG);
+      el("circle", { cx: c.x, cy: YC, r: 6, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.2 }, g.crankG);
+      // the distance bar: an empty frame 12 units tall with a mark at every stroke; its fill is part of the move
+      const tr = part(SPARTS, "travel", svg), top = YB - 12 * DU;
+      el("rect", { x: c.bar, y: top, width: 16, height: 12 * DU, fill: "none", stroke: "var(--ink)", "stroke-width": 1 }, tr);
+      for (let d = c.S; d < 12; d += c.S) el("line", { x1: c.bar, x2: c.bar + 16, y1: YB - d * DU, y2: YB - d * DU, stroke: "var(--ink)", "stroke-width": 0.8 }, tr);
+      T(c.bar + 21, YB + 4, "0", "start", { fill: "var(--muted)" }, tr);
+      T(c.bar + 21, top + 4, "12", "start", { fill: "var(--muted)" }, tr);
+      g.fill = el("rect", { x: c.bar + 2, width: 12, fill: "var(--brass)" }, layer);
+      const tg = el("g", { "data-part": "turns", class: "fig-part" }, layer);
+      g.count = T(c.x, 396, "", "middle", {}, tg);
+      return Object.assign(c, { g, crown, bdcCrown, head, top });
+    });
+    el("line", { x1: cyl[0].bar - 4, x2: cyl[1].bar + 20, y1: cyl[0].top, y2: cyl[0].top, stroke: "var(--line)", "stroke-dasharray": "2 4" }, svg);
+    svg.appendChild(layer);                                  // the move's bars and counters over the drawing
+    attachLabels(svg, box, SPARTS);
+    partsKey(box, SPARTS, ["wall", "piston", "rod", "crank", "bore", "stroke", "travel", "turns"]);
+    function pose(c, th) {                                   // the drawing at crank angle th (degrees from TDC; may exceed 360)
+      const k = sliderCrank(th, c.g.r, RR), P = YC - k.s, C = { x: c.x + k.cx, y: YC - k.cy };
+      c.g.piston.setAttribute("y", (P - 14).toFixed(2));
+      c.g.pin.setAttribute("cx", c.x); c.g.pin.setAttribute("cy", P.toFixed(2));
+      c.g.rod.setAttribute("x1", c.x); c.g.rod.setAttribute("y1", P.toFixed(2)); c.g.rod.setAttribute("x2", C.x.toFixed(2)); c.g.rod.setAttribute("y2", C.y.toFixed(2));
+      c.g.crank.setAttribute("x2", C.x.toFixed(2)); c.g.crank.setAttribute("y2", C.y.toFixed(2));
+      c.g.cp.setAttribute("cx", C.x.toFixed(2)); c.g.cp.setAttribute("cy", C.y.toFixed(2));
+      const d = travelled(th, c.S / 2, RR) * DU;
+      c.g.fill.setAttribute("y", (YB - d).toFixed(2)); c.g.fill.setAttribute("height", d.toFixed(2));
+      c.g.count.textContent = `turns: ${Math.floor(th / 360 + 1e-9)}`;
+    }
+    const side = h("div", { class: "fig-side" });
+    host.appendChild(side);
+    const REST = "Same displacement: the tall cylinder's stroke is 3 units, the short one's 2, and the short one's bore is wider to make up for it.";
+    side.innerHTML = `
+      <p class="fig-state" aria-live="polite" data-r="state"></p>
+      <div class="fig-controls"><button type="button" data-m="run">Run both at the same mean piston speed</button></div>
+      <p class="fig-hint">Hover or tap a part, or use the list under the drawing.</p>`;
+    side.querySelector('[data-r="state"]').textContent = REST;
+    oneMove(host, side.querySelector('[data-m="run"]'), side.querySelector('[data-r="state"]'), layer, {
+      T: 4800,
+      frame: p => cyl.forEach(c => pose(c, 360 * c.turns * p)),
+      clear: () => cyl.forEach(c => pose(c, 0)),
+      done: "Both pistons travelled 12 units in the same time, so their mean piston speeds are equal, but the short-stroke crank made 3 turns to the long-stroke crank's 2.",
+    });
+    cyl.forEach(c => pose(c, 0));
+  }
+
+  // ---------------------------------------------------------------- twice the rpm, counted
+  /* One reversal, from a quarter turn before TDC, going up, to a quarter turn after, going down (crank 90 degrees either
+     side of TDC; with a finite rod the piston is a little below mid-stroke there, which does not matter here): the
+     piston's speed goes from r*omega upward to r*omega downward (exactly, whatever the rod length, since cos(theta) = 0
+     there), a change of 2 r omega, in half a turn. Drawn as a block one unit of time wide and one unit of speed change high,
+     with a straight ramp: the average over the reversal. At twice the rpm every speed is twice as large and every time
+     half as long, so the change is twice as large and takes half the time; carried on at that steepness for the original
+     time it reaches four units: four unit blocks, counted. */
+  const TPARTS = {
+    unit: ["One reversal", "From a quarter turn before TDC, going up, to a quarter turn after, going down. Its height is how much the piston's speed changes; its width is how long that takes."],
+    ramp: ["Speed change so far", "Drawn straight: the average over the reversal. How steep it is says how quickly the speed changes: the acceleration."],
+    axes: ["Time and speed change", "Time runs to the right; the change of the piston's speed since the reversal began goes up. No numbers: only sizes are compared."],
+  };
+  function twiceRpm(host) {
+    host.classList.add("fig", "fig-twice");
+    const box = h("div", { class: "fig-engine" });
+    host.appendChild(box);
+    const svg = el("svg", { viewBox: "0 0 440 352", role: "group", "aria-label": "One reversal of the piston drawn as a block: its height is the change of the piston's speed, its width the time it takes" }, box);
+    const X0 = 70, Y0 = 296, WU = 140, HU = 62, SX = X0 + WU + 24, FS = 15;
+    const T = (x, y, s, a, extra, parent) => { const t = el("text", Object.assign({ x, y, "text-anchor": a || "start", "font-size": FS }, MONO, extra || {}), parent || svg); t.textContent = s; return t; };
+    const f2 = v => v.toFixed(2);
+    const rect = (r, x, y, w, hh) => { r.setAttribute("x", f2(x)); r.setAttribute("y", f2(y)); r.setAttribute("width", f2(w)); r.setAttribute("height", f2(hh)); };
+    const ax = part(TPARTS, "axes", svg);
+    el("line", { x1: X0, x2: 426, y1: Y0, y2: Y0, stroke: "var(--ink)", "stroke-width": 1.2 }, ax);
+    el("path", { d: `M434 ${Y0} l-10 -5 v10 z`, fill: "var(--ink)" }, ax);
+    el("line", { x1: X0, x2: X0, y1: Y0, y2: 38, stroke: "var(--ink)", "stroke-width": 1.2 }, ax);
+    el("path", { d: `M${X0} 30 l-5 10 h10 z`, fill: "var(--ink)" }, ax);
+    T(X0 - 10, 20, "change of the piston's speed", "start", {}, ax);
+    T(432, Y0 - 10, "time", "end", {}, ax);
+    const ug = part(TPARTS, "unit", svg);
+    el("rect", { x: X0, y: Y0 - HU, width: WU, height: HU, fill: "var(--ink)", "fill-opacity": 0.07, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "5 3", "data-k": "unit" }, ug);
+    T(X0 + WU / 2, Y0 + 22, "time for one reversal", "middle", {}, ug);
+    const sc = T(X0 + WU + 8, Y0 - HU / 2 + 5, "speed change", "start", { "data-k": "sc" }, ug);
+    const rg = part(TPARTS, "ramp", svg);
+    el("line", { x1: X0, y1: Y0, x2: X0 + WU, y2: Y0 - HU, stroke: "var(--muted)", "stroke-width": 2.5, "data-k": "unitRamp" }, rg);
+    // the move
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const copies = [0, 1, 2, 3].map(k => {
+      const g = el("g", { "data-k": "copy" }, layer);
+      const r = el("rect", { fill: "var(--intake)", "fill-opacity": 0.22, stroke: "var(--intake)", "stroke-width": 1.5 }, g);
+      const n = T(0, 0, String(k + 1), "middle", { "font-size": 18, "font-weight": 600 }, g);
+      return { g, r, n };
+    });
+    const blk = el("rect", { fill: "var(--exhaust)", "fill-opacity": 0.18, stroke: "var(--exhaust)", "stroke-width": 2, "data-k": "block" }, layer);
+    const ramp = el("line", { x1: X0, y1: Y0, stroke: "var(--exhaust)", "stroke-width": 3.5, "stroke-linecap": "round", "data-k": "ramp" }, layer);
+    // past the doubled block the ramp is dashed: the same steepness carried on, no longer part of one reversal
+    const rampOn = el("line", { stroke: "var(--exhaust)", "stroke-width": 2.5, "stroke-dasharray": "7 5", "data-k": "rampOn" }, layer);
+    const reach = el("line", { stroke: "var(--exhaust)", "stroke-width": 1.2, "stroke-dasharray": "3 3", "data-k": "reach" }, layer);
+    const twice = T(X0 + WU + 8, Y0 - HU + 5, "twice the speed change", "start", { fill: "var(--exhaust)", "data-k": "twice" }, layer);
+    const half = T(X0 + WU / 4, Y0 + 44, "in half the time", "middle", { fill: "var(--exhaust)", "data-k": "half" }, layer);
+    attachLabels(svg, box, TPARTS);
+    partsKey(box, TPARTS, ["unit", "ramp", "axes"]);
+    // phases in ms: grow, pause, squeeze, pause, two unit blocks stacked, then the ramp carries on as two more are stacked
+    const GROW = 1000, P1 = 1700, SQ = 2700, P2 = 3400, C2 = 4200, END = 5800;
+    const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
+    const show = (n, v) => { n.style.display = v ? "" : "none"; };
+    const frame = p => {
+      const t = p * END;
+      const hgt = HU * (1 + ease(t / GROW)), wid = WU * (1 - 0.5 * ease((t - P1) / (SQ - P1)));
+      rect(blk, X0, Y0 - hgt, wid, hgt);
+      const rx = t < C2 ? wid : WU / 2 + (WU / 2) * Math.min(1, (t - C2) / (END - C2));   // the ramp keeps the block's steepness
+      const ry = hgt * rx / wid;
+      const sx = Math.min(rx, wid), sy = hgt * sx / wid;                                 // the solid part ends with the block
+      ramp.setAttribute("x2", f2(X0 + sx)); ramp.setAttribute("y2", f2(Y0 - sy));
+      show(rampOn, rx > wid + 0.5);
+      rampOn.setAttribute("x1", f2(X0 + sx)); rampOn.setAttribute("y1", f2(Y0 - sy)); rampOn.setAttribute("x2", f2(X0 + rx)); rampOn.setAttribute("y2", f2(Y0 - ry));
+      twice.setAttribute("x", f2(X0 + wid + 8)); twice.setAttribute("y", f2(Y0 - hgt + 5));   // beside the doubled block's top
+      copies.forEach((c, k) => {
+        const t0 = k < 2 ? P2 + 400 * k : C2 + 800 * (k - 2), d = k < 2 ? 400 : 800, s = Math.min(1, (t - t0) / d);
+        show(c.g, s > 0); show(c.n, s >= 1);
+        const x = X0 + ease(s) * (SX - X0), y = (Y0 - HU) + ease(s) * (-k * HU);
+        rect(c.r, x, y, WU, HU); c.n.setAttribute("x", f2(x + WU / 2)); c.n.setAttribute("y", f2(y + HU / 2 + 6));
+      });
+      show(reach, t >= C2); reach.setAttribute("x1", f2(X0 + rx)); reach.setAttribute("x2", SX); reach.setAttribute("y1", f2(Y0 - ry)); reach.setAttribute("y2", f2(Y0 - ry));
+      show(twice, t >= GROW && t < P2); show(half, t >= SQ && t < C2); show(sc, t < P2);
+    };
+    const side = h("div", { class: "fig-side" });
+    host.appendChild(side);
+    side.innerHTML = `
+      <p class="fig-state" aria-live="polite" data-r="state">In one reversal the piston goes from moving up to moving down. The block shows how much its speed changes, and how long that takes.</p>
+      <div class="fig-controls"><button type="button" data-m="double">Double the rpm</button></div>`;
+    oneMove(host, side.querySelector('[data-m="double"]'), side.querySelector('[data-r="state"]'), layer, {
+      T: END, hold: 2500, frame, clear: () => show(sc, true),
+      done: "At twice the rpm the speed changes twice as much in half the time; in the same time that is four times as much, so the acceleration, and the force, is four times as large.",
+    });
   }
 
   K.register("piston-acceleration", pistonAcceleration);
   K.register("rod-load", rodLoad);
+  K.register("stroke-speed", strokeSpeed);
+  K.register("twice-rpm", twiceRpm);
 })();
