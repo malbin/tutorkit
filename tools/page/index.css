@@ -15,8 +15,12 @@
 .mast .go { display: inline-block; padding: 13px 24px; border-radius: 8px; background: var(--fill); color: var(--on-fill); text-decoration: none; }
 .mast .go:hover { background: var(--ink); color: var(--ground); }
 .mast .made { font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 44em; }
-.cover { align-self: stretch; display: flex; align-items: center; justify-content: center; }
-.cover svg { display: block; height: 590px; width: auto; max-width: 100%; }
+.cover { --cover-h: 590px; position: relative; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.cover .cover-drawing { display: block; height: var(--cover-h); width: auto; max-width: 100%; }
+/* a pause and play button for a drawing that moves (the course's visuals/cover.js makes it): small, quiet, by the drawing's lower corner */
+.cover-play { position: absolute; right: 0; bottom: max(0px, calc(50% - var(--cover-h) / 2)); width: 34px; height: 34px; padding: 0; display: grid; place-items: center; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.cover-play:hover { color: var(--ink); border-color: var(--muted); }
+.cover-play svg { width: 16px; height: 16px; }
 .mast .theme { position: absolute; top: 24px; right: 0; margin: 0; }
 
 /* the course at a glance: modules on the left, their lessons on the right */
@@ -58,7 +62,7 @@
 @media (max-width: 1000px) {
   .mast { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 40px; min-height: 0; }
   .mast h1 { font-size: 52px; }
-  .cover svg { height: 480px; }
+  .cover { --cover-h: 480px; }
   .mod { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .mod > .module, .mod > :is(ol, ul) { grid-column: 1; grid-row: auto; }
   .two { grid-template-columns: minmax(0, 1fr); }
@@ -69,8 +73,7 @@
   .mast h1 { font-size: 42px; margin-bottom: 20px; }
   .mast .goal { font-size: 19px; }
   .mast .theme { top: 18px; right: auto; left: 0; }
-  .cover { margin-top: 28px; }
-  .cover svg { height: 320px; }
+  .cover { --cover-h: 320px; margin-top: 28px; }
   .lesson { grid-template-columns: 32px minmax(0, 1fr); }
   .lesson .info { grid-column: 2; text-align: left; margin-top: 2px; white-space: normal; }
   .lesson .info { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 14px; }
