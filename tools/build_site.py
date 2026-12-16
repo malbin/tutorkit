@@ -570,6 +570,29 @@ footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
   #lesson > h2 + .vf-chunk.vh-marked, #lesson > h2 + .vf-rows.vh-marked { margin-top: 0; }
   #lesson > .stop-box .kicker.vh-stop { display: flex; margin-top: 0; }
 }
+/* worked examples (revealWorked): the line that says what one is for, and steps that open by their lead */
+#lesson .wr-frame { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); row-gap: var(--s1); color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+#lesson > .wr-frame { margin-top: var(--s5); margin-bottom: 0; }
+#lesson > .wr-frame + .vf-chunk { margin-top: var(--s2); }
+#lesson li .wr-frame { margin: var(--s2) 0; }
+#lesson .wr-all { font: inherit; font-size: var(--t-small); font-weight: 500; line-height: 1.4; color: var(--link); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+#lesson .wr-all:hover { border-color: var(--link); }
+#lesson .wr-step { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0 0 0 18px; margin: 0; cursor: pointer; position: relative; vertical-align: top; }
+#lesson .wr-step::before { content: ""; position: absolute; left: 2px; top: .6em; border: 5px solid transparent; border-left: 7px solid var(--brass-ink); border-right: 0; }
+#lesson .wr-step[aria-expanded="true"]::before { transform: rotate(90deg); transform-origin: 3px 5px; }
+#lesson .wr-step:hover > * { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 3px; }
+#lesson .wr-closed .wr-body { display: none; }
+@media (max-width: 740px) {
+  /* a 44 px touch target that takes no more room in the line than the words do (the margins give back the padding) */
+  #lesson .wr-step { min-height: 44px; padding-top: 10px; padding-bottom: 10px; margin: -10px 0; box-sizing: border-box; }
+  #lesson .wr-step::before { top: calc(10px + .6em); }
+  #lesson .wr-all { min-height: 44px; padding: 10px 14px; }
+}
+@media print {
+  #lesson .wr-closed .wr-body { display: revert !important; }
+  #lesson .wr-all { display: none; }
+  #lesson .wr-step::before { display: none; }
+}
 /* 741 to 1039: the plate runs wider than the text column, centred on it, so drawings are never smaller than before */
 @media (min-width: 741px) and (max-width: 1039px) {
   #lesson > .fig-block, #lesson > .fig-fold { margin-left: calc((100% - min(100vw - 47px, 992px)) / 2); margin-right: calc((100% - min(100vw - 47px, 992px)) / 2); padding-left: var(--s3); padding-right: var(--s3); }
@@ -610,6 +633,9 @@ BLOCK_PHRASES = {
     "predict": r"\b(?:predict|guess|before (?:you )?(?:press|play|turn|move|run|start))",
     "caution": r"^(?:every\b[^.]*\bcomes? from (?:the|its) (?:service )?manual|.*\b(?:comes?|only)\b.{0,60}?\b(?:from|by) (?:the|its) (?:\w+'s |service )?manual)",
 }
+# The line above every worked example on a lesson page (revealWorked, PAGE_JS): what a worked example is for and how to use its
+# closed steps. One wording for every lesson; it also reads right above an example with no steps to open.
+WORKED_FRAME = "A solved case to follow before you try one yourself. Where a step is closed, think what you would do first, then open it."
 # The symbols for the kinds of block: one family on a 24 px grid, 1.8 line, round ends and corners, one solid part each
 # (class "s"), drawn in the warm accent. Each sits beside words, the page's own where it has them, otherwise the label given
 # here, and is aria-hidden: the words carry the meaning.
@@ -971,6 +997,138 @@ function tagBlocks(art, P, S, glossary) {
   document.body.appendChild(bar);
 }
 
+// A worked example's steps, each shown by its lead with its reasoning closed, so that the reader can think before reading on.
+// A worked example starts at a block whose lead is a P.worked phrase: a paragraph (its steps are in the blocks that follow, up to
+// the next heading, stop box, practice task or worked example) or a list item (its steps are in its own lists). A step is a list
+// item of a list in those blocks whose text opens with a bold or italic lead and goes on after it, or a paragraph there whose
+// lead is a question (ends in "?") and goes on after it. A lead stays visible as a button (aria-expanded) that opens and closes
+// the rest, which stays in the page (hidden, not removed). Items without a lead, given values with nothing after the lead,
+// the example's own opening and the text after the steps stay as they are. Every worked example gets the line FRAME above it
+// (inside a list item: at the start of its text), with one "Show all steps" button where it has steps. Without scripts nothing
+// here runs, so every step is open; the print rule opens them all on paper. Returns, per worked example, its opening words and
+// its count of steps, for checking.
+function revealWorked(art, P, FRAME) {
+  if (!art || art.dataset.revealed) return [];
+  art.dataset.revealed = "1";
+  const txt = n => n.textContent.replace(/\s+/g, " ").trim();
+  const starts = (t, list) => list.some(p => t.toLowerCase().startsWith(p.toLowerCase()));
+  // the strong or em a block opens with, looking inside the name span tagBlocks may have made (past its symbol)
+  const leadOf = el => {
+    let n = el.firstChild;
+    while (n && ((n.nodeType === 3 && !n.textContent.trim()) || (n.nodeType === 1 && n.classList.contains("vh-mark")))) n = n.nextSibling;
+    if (n && n.nodeType === 1 && n.tagName === "P" && el.tagName === "LI") return leadOf(n);   // a loose list's item
+    if (n && n.nodeType === 1 && n.classList.contains("vf-name")) {
+      const inName = leadOf(n);
+      if (inName || !n.nextElementSibling || !n.nextElementSibling.classList.contains("vf-text")) return inName;
+      return leadOf(n.nextElementSibling);           // a lead too long to hang: the name span holds only its symbol
+    }
+    return n && n.nodeType === 1 && /^(STRONG|EM)$/.test(n.tagName) ? n : null;
+  };
+  const opener = el => { const L = leadOf(el); return !!L && (starts(txt(L), P.worked) || starts(txt(L), P.practice)); };
+  const holdsOpener = el => opener(el) || [...el.querySelectorAll("p, li")].some(opener);
+  let n = 0;
+  function step(el) {
+    const L = leadOf(el);
+    if (!L) return null;
+    const name = el.querySelector(":scope > .vf-name"), row = name && name.contains(L) && el.querySelector(":scope > .vf-text");
+    const bodies = [];
+    if (row) bodies.push(row);
+    else {
+      // everything after the lead in its own line; in a list item set as paragraphs (a loose list), the blocks after that too
+      const wrap = (tag, nodes, at) => {
+        if (!nodes.length) return;
+        const w = document.createElement(tag);
+        w.className = "wr-wrap";
+        nodes.forEach(x => w.appendChild(x));
+        at.appendChild(w);
+        bodies.push(w);
+      };
+      const after = x => { const out = []; for (let y = x.nextSibling; y; y = y.nextSibling) out.push(y); return out; };
+      let line = L.parentElement;
+      const rest = after(L);
+      if (line !== el && line.classList.contains("vf-name")) rest.push(...after(line));   // a name span that is not a row's
+      wrap("span", rest, line);
+      if (line !== el && line.tagName === "P" && line.parentElement === el) wrap("div", after(line), el);
+    }
+    const unwrap = () => bodies.forEach(w => { if (w.classList.contains("wr-wrap")) { while (w.firstChild) w.before(w.firstChild); w.remove(); } });
+    if (!bodies.map(txt).join(" ").replace(/^[:.,\s]+/, "")) { unwrap(); return null; }
+    bodies.forEach(w => { w.id = "wr-" + (++n); w.classList.add("wr-body"); });
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "wr-step"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", bodies.map(w => w.id).join(" "));
+    L.before(b); b.appendChild(L);
+    el.classList.add("wr-item", "wr-closed");
+    b.addEventListener("click", () => set(el, el.classList.contains("wr-closed")));
+    return el;
+  }
+  function set(el, open) {
+    el.classList.toggle("wr-closed", !open);
+    el.querySelector(".wr-step").setAttribute("aria-expanded", String(open));
+    syncAll();
+  }
+  const groups = [];
+  function syncAll() {
+    groups.forEach(g => {
+      if (!g.all) return;
+      const allOpen = g.steps.every(s => !s.classList.contains("wr-closed"));
+      g.all.textContent = allOpen ? "Hide all steps" : "Show all steps";
+      g.all.setAttribute("aria-expanded", String(allOpen));
+    });
+  }
+  const frame = (tag, steps) => {
+    const f = document.createElement(tag);
+    f.className = "wr-frame";
+    f.appendChild(document.createElement("span")).textContent = FRAME;
+    let all = null;
+    if (steps.length) {
+      all = f.appendChild(document.createElement("button"));
+      all.type = "button"; all.className = "wr-all"; all.setAttribute("aria-expanded", "false"); all.textContent = "Show all steps";
+      all.setAttribute("aria-controls", steps.map(s => s.querySelector(".wr-step").getAttribute("aria-controls")).join(" "));
+      all.addEventListener("click", () => { const open = all.getAttribute("aria-expanded") !== "true"; steps.forEach(s => set(s, open)); });
+    }
+    return { f, all };
+  };
+  const stepsIn = lists => lists.flatMap(l => [...l.children].filter(li => li.tagName === "LI").map(step).filter(Boolean));
+  const out = [];
+  // worked examples given as paragraphs at the top level (inside the chunk tagBlocks wraps them in)
+  for (const p of [...art.querySelectorAll(":scope > p, :scope > .vf-chunk > p")]) {
+    const L = leadOf(p);
+    if (!L || !starts(txt(L), P.worked) || starts(txt(L), P.practice)) continue;
+    const top = p.parentElement === art ? p : p.parentElement;
+    const after = top === p ? [] : [...top.children].slice([...top.children].indexOf(p) + 1);
+    for (let x = top.nextElementSibling; x; x = x.nextElementSibling) after.push(...(x.classList.contains("vf-chunk") ? x.children : [x]));
+    const blocks = [];
+    for (const x of after) {
+      if (/^H[1-6]$/.test(x.tagName) || x.classList.contains("stop-box") || holdsOpener(x)) break;
+      if (!x.classList.contains("fig-block") && !x.classList.contains("fig-fold")) blocks.push(x);
+    }
+    const steps = [];
+    blocks.forEach(b => {
+      if (/^(UL|OL)$/.test(b.tagName)) steps.push(...stepsIn([b]));
+      else if (b.tagName === "P") { const bl = leadOf(b); if (bl && /\?\s*$/.test(txt(bl))) { const s = step(b); if (s) steps.push(s); } }
+    });
+    const { f, all } = frame("p", steps);
+    top.before(f);
+    groups.push({ steps, all });
+    out.push({ example: txt(L), steps: steps.length });
+  }
+  // worked examples given as list items: their steps are in their own lists
+  for (const li of [...art.querySelectorAll(":scope > ul > li, :scope > ol > li, :scope > .vf-chunk > ul > li, :scope > .vf-chunk > ol > li")]) {
+    const L = leadOf(li);
+    if (!L || !starts(txt(L), P.worked) || starts(txt(L), P.practice)) continue;
+    const steps = stepsIn([...li.querySelectorAll(":scope > ul, :scope > ol, :scope > .vf-text > ul, :scope > .vf-text > ol")]);
+    const { f, all } = frame("span", steps);
+    // at the start of the item's text, after its name; when the name is run into the text (too long to hang), just before the
+    // steps, so that the sentence it starts is not split
+    const at = li.querySelector(":scope > .vf-text") || li, name = li.querySelector(":scope > .vf-name");
+    const runIn = !(name && name.contains(L)), firstList = steps.length && steps[0].parentElement;
+    if (runIn && firstList) firstList.before(f);
+    else if (at === li) { const side = li.querySelector(":scope > .vh-side"); if (side) side.after(f); else li.prepend(f); } else at.prepend(f);
+    groups.push({ steps, all });
+    out.push({ example: txt(L), steps: steps.length });
+  }
+  return out;
+}
+
 // A figure with a play control starts by itself when about half of it is in view, and pauses when it leaves; only one plays at a
 // time. It is driven through its own controls (the same click a reader's press sends), so no figure code knows about it. A figure
 // with a speed control of its own (a slider labelled "Speed") plays at half its starting speed, put back when it stops.
@@ -1085,11 +1243,13 @@ function autoplayFigures(art, P) {
     h.remove();
   });
   const h2s = [...art.querySelectorAll("h2")];
-  h2s.forEach(h => { h.id = slug(h.textContent); });
-  const names = new Map(h2s.map(h => [h, h.textContent]));
+  // names: each section's heading as the lesson file has it (learner_headings may show it plainer); the anchors, the reading parts,
+  // the figures' places and the tutor messages go by it, the contents list by the heading shown
+  const names = new Map(h2s.map(h => [h, (data.headingSource || {})[norm(h.textContent)] || h.textContent]));
+  h2s.forEach(h => { h.id = slug(names.get(h)); });
   // figures go at the end of the section they belong to
   for (const f of data.figures) {
-    const h = h2s.find(x => norm(x.textContent).startsWith(norm(f.after_heading)));
+    const h = h2s.find(x => norm(names.get(x)).startsWith(norm(f.after_heading)));
     if (!h) continue;
     let end = h.nextElementSibling;
     while (end && end.tagName !== "H2") end = end.nextElementSibling;
@@ -1194,7 +1354,7 @@ function autoplayFigures(art, P) {
     history.replaceState(null, "", a.hash);
   });
   h2s.filter(h => !tutorHs.includes(h)).forEach(h => {
-    tocItems.push([h.id, names.get(h)]);
+    tocItems.push([h.id, h.textContent]);
     if (h === tieAnchor) tocItems.push(["tie-it-together", "Tie it together"]);
   });
   tocItems.forEach(([id, label]) => { const a = document.createElement("a"); a.href = "#" + id; a.textContent = label; toc.appendChild(a); });
@@ -1268,8 +1428,8 @@ function autoplayFigures(art, P) {
   dlg.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   // sections outside the chunks keep their own tutor button (the reference list needs none); chunk sections use the stop boxes
   h2s.filter(h => chunkOf(h) < 0 && !tutorHs.includes(h) && !startsWith(h, data.noPrompt)).forEach(h => {
-    const name = names.get(h);
-    h.appendChild(tutorButton(`${TUTOR_LABEL} about the section ${name}`, () => open(sectionPrompts(name))));
+    const name = names.get(h), shown = h.textContent;
+    h.appendChild(tutorButton(`${TUTOR_LABEL} about the section ${shown}`, () => open(sectionPrompts(name))));
   });
   dlg.querySelector("[data-a=copy]").addEventListener("click", () => {
     const done = t => { dlg.querySelector("[data-a=status]").textContent = t; };
@@ -1279,6 +1439,7 @@ function autoplayFigures(art, P) {
   });
   dlg.querySelector("[data-a=close]").addEventListener("click", close);
   tagBlocks(art, data.blockPhrases, data.symbols, data.terms);
+  window.vfWorked = revealWorked(art, data.blockPhrases, data.workedFrame);
   window.vfAutoplay = autoplayFigures(art, data.blockPhrases);
 })();
 """
@@ -1695,6 +1856,103 @@ def learner_markdown(md):
         out.append(line)
         fresh = not line.strip() or bool(re.match(r" {0,3}#{1,6}(?:[ \t]|$)", line))
         i += 1
+    return hide_author_notes(hide_objective_codes("\n".join(out)))
+
+
+# Objective codes ("O5", "L09-O2") are labels for the tutor and the records; on a learner page "(O5)" reads like a stray number.
+# hide_objective_codes drops a bracketed code or list of codes after a title or lead ("Worked example (O5):" becomes "Worked
+# example:") and puts a bare code in a sentence into words ("O1 and O2 shown" becomes "objective 1 and objective 2 shown"), so the
+# reference still points into the objectives list. Only a capital O and digits standing as a whole word match, with an optional
+# lesson id before it: "O-ring", "OHV" and "CO2" do not. Code spans, fences, links and HTML are left alone, and so is everything
+# outside the lesson text (figures, glossary, the tutor messages, which name places by section).
+OBJECTIVE_CODE = r"(?<![\w-])(?:L\d+-)?O(\d+)(?![\w-])"
+_CODE_LIST = re.compile(r"[ \t]*\((?:" + OBJECTIVE_CODE + r")(?:\s*(?:,|and|&)\s*(?:" + OBJECTIVE_CODE + r"))*\)")
+_CODE = re.compile(OBJECTIVE_CODE)
+_UNTOUCHED = re.compile(r"`[^`\n]*`|!?\[[^\]\n]*\]\([^)\n]*\)|<[^>\n]+>|https?://\S+")
+
+
+# Other notes for the lesson's authors and the tutor, which the lesson file keeps and the learner page leaves out:
+# - AUTHOR_ASIDE: a bracketed aside that points at the authors' records: the claims ledger, the question bank's items or
+#   criteria, tutor notes ("(chains in the ledger)", "(tutor note only)", "(bank item Q47)"). The space before it goes too.
+# - REPO_PATH: a sentence that names a file of the repository in a code span ("Source catalog: `sources/catalog.json`."), the
+#   files being for the authors; a list item left with only its bold label then goes as a whole.
+AUTHOR_ASIDE = re.compile(r"[ \t]*\((?:[^()\n]*\b(?:ledger|tutor notes?|bank (?:criteria|items?)|recorded with the claims)\b[^()\n]*)\)", re.I)
+REPO_PATH = re.compile(r"`(?:[\w.-]+/)*[\w.-]+\.(?:json|md|py|yaml|yml)`|`(?:claims|sources|spine|assessments|state|tools|templates|plans|calibration)/[^`]*`")
+_SENTENCE = re.compile(r"[^.;!?]*?(?:`[^`]*`[^.;!?`]*?)*[.;!?](?=\s|$)|[^.;!?]+$")
+
+
+def hide_author_notes(md):
+    """md without the notes for authors and tutor named by AUTHOR_ASIDE and REPO_PATH."""
+    out, fenced = [], False
+    for line in md.split("\n"):
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+        if fenced or line.lstrip().startswith(("```", "~~~")):
+            out.append(line)
+            continue
+        new = AUTHOR_ASIDE.sub("", line)
+        if REPO_PATH.search(new):
+            m = re.match(r"([ \t]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)?(?:\*\*[^*]+\*\*[ \t]*)?)(.*)", new)
+            head, body = m.group(1), m.group(2)
+            kept = [x for x in _SENTENCE.findall(body) if x.strip() and not REPO_PATH.search(x)]
+            body = " ".join(x.strip() for x in kept)
+            if not body and (LIST_ITEM.match(head) or not head.strip()):
+                continue                               # nothing left but a list marker and a label: the line goes
+            new = head + body
+        out.append(new)
+    return "\n".join(out)
+
+
+# Section headings as the learner page shows them. The lesson file's headings carry the authors' wording: a bracketed note at the
+# end ("Objectives (observable, without notes)") and names from lesson design. learner_headings drops the note (only from a
+# heading without a colon: the standard sections) and renames by LEARNER_HEADINGS (matched on the heading without its note,
+# case ignored). The page keeps each section's source heading for everything else: its anchor, the reading parts and stops,
+# where figures go, and the tutor messages, so that the tutor finds the place in the lesson file.
+LEARNER_HEADINGS = {"Counterexamples and boundary conditions": "Where this does not hold"}
+HEADING_NOTE = re.compile(r"[ \t]*\([^()]*\)[ \t]*$")
+
+
+def learner_headings(md):
+    """(md with its second-level headings as the learner sees them, {shown heading: source heading})."""
+    out, source, fenced = [], {}, False
+    renames = {_norm(k): v for k, v in LEARNER_HEADINGS.items()}
+    for line in md.split("\n"):
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+        m = None if fenced else re.match(r"^(##[ \t]+)(.*?)[ \t#]*$", line)
+        if m and not line.startswith("###"):
+            old = m.group(2)
+            new = old if ":" in old else HEADING_NOTE.sub("", old)
+            new = renames.get(_norm(new), new)
+            if new != old:
+                source[new] = re.sub(r"[*_`]", "", old).strip()
+                line = m.group(1) + new
+        out.append(line)
+    return "\n".join(out), source
+
+
+def hide_objective_codes(md):
+    """md with its objective codes dropped or put into words (see OBJECTIVE_CODE)."""
+    def words(seg, before):
+        def one(m):
+            done = before + seg[:m.start()]
+            first = re.search(r"(?:\A|[.!?]\s|^[ \t]*(?:[-*+]|\d+[.)])?[ \t]*)[*_ \t]*\Z", done, re.M)
+            return ("Objective " if first else "objective ") + str(int(m.group(1)))
+        return _CODE.sub(one, _CODE_LIST.sub("", seg))
+    out, fenced = [], False
+    for line in md.split("\n"):
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+            out.append(line)
+            continue
+        if fenced or not _CODE.search(line):
+            out.append(line)
+            continue
+        new, at = "", 0
+        for m in _UNTOUCHED.finditer(line):
+            new += words(line[at:m.start()], new) + m.group(0)
+            at = m.end()
+        out.append(new + words(line[at:], new))
     return "\n".join(out)
 
 
@@ -1918,7 +2176,8 @@ def practice_page(domain, folder, course, lesson, cache=None, sources=None, link
     jump, body, page_sets, n = [], [], [], 0
     for heading, figs in sections:
         link = f'{lesson["id"]}.html#{heading_slug(heading)}'
-        body.append(f'<h2 id="{unique("section-" + heading_slug(heading))}">{html.escape(heading)} '
+        shown = learner_headings("## " + heading)[0][3:]
+        body.append(f'<h2 id="{unique("section-" + heading_slug(heading))}">{html.escape(shown)} '
                     f'<a class="in-lesson" href="{html.escape(link)}">Read this section in the lesson</a></h2>')
         for f in figs:
             anchors = [(unique(a), key, label) for a, key, label in practice_anchors(f)]
@@ -1961,6 +2220,7 @@ def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=
     sets = [s for s in quality.load_figure_sets(folder).values() if s["lesson"] == lesson["id"]]
     figures, js, css = figure_assets(folder, sets)
     md = learner_markdown((folder / lesson["lesson_file"]).read_text(encoding="utf-8").replace("\r\n", "\n"))
+    shown_md, heading_source = learner_headings(md)
     glossary = quality.load_glossary(folder)
     terms = []
     if glossary:
@@ -1971,7 +2231,8 @@ def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=
     practice = practice_file(here) if practice_sections(folder, course, lesson) else None
     data = {"domain": domain, "courseTitle": course["title"], "lessonId": lesson["id"], "lessonName": numbers.name(here), "lessonTitle": lesson_title,
             "repoUrl": REPO_URL, "lessonPath": f"courses/{domain}/{lesson['lesson_file']}", "bankPath": f"courses/{domain}/{lesson['assessment_file']}",
-            "markdown": typeset(numbers.text(md, here)), "chunks": lesson_chunks(md), "tutorFacing": TUTOR_FACING, "removed": REMOVED,
+            "markdown": typeset(numbers.text(shown_md, here)), "chunks": lesson_chunks(md), "headingSource": {_norm(numbers.text(k, here)): numbers.text(v, here) for k, v in heading_source.items()},
+            "tutorFacing": TUTOR_FACING, "removed": REMOVED, "workedFrame": WORKED_FRAME,
             "noPrompt": NO_PROMPT, "practiceUrl": practice, "figures": figures, "terms": terms,
             "blockPhrases": BLOCK_PHRASES, "symbols": SYMBOLS}
     photos = photo_data(sources or folder / "sources" / "files", [f for s in sets for f in s.get("figures", [])], Path(cache or (study.ROOT / "site" / ".cache")) / "photos",
