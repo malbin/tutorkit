@@ -1,12 +1,600 @@
 {
   "artifact": "L03",
-  "since": "5774cf8",
-  "note": "Small wording and record fixes left as notes by the last review round. 'since' is the commit holding the current approvals. No fact, number, unit, condition, result or step order changed; no term was added. Lesson lines reword what was already said so that, with every step closed, the premises stay visible and no visible line gives away what a closed step works out. Claim-record entries only correct a 'where' locator (or, for L09, a bank-item letter in the plan note) to the current heading, title or item; the claims' text, status and citations are unchanged.",
+  "since": "de5ce97",
+  "note": "Delta since de5ce97, a commit that holds exactly the current approval (cycle 10, 2026-12-16; content hash checked with study.py). What changed in L03: the hand-laid page (pages/L03.html, identical in words): the bore/stroke trade-off became its own section, 'Core mechanism, continued', after the first two worked examples, and the third worked example follows it; the 'Shop connection' bullets moved unchanged into 'In the shop' boxes in context; the diesel sentence moved into a 'Gasoline vs diesel' box; the guided practice moved into a tutor-only section; sources moved into numbered notes; 'Part' became 'Stage'; several prerequisite and definition lines were shortened, with their content left to L02 or the figures. The rod passage in Core mechanism 4 now gives one line of reasoning: what the piston needs at each dead center, where the force comes from, then the three cases. Review preparation: stage 2 of 'wide and short, or narrow and tall?' no longer repeats L02's step from 1000 J a cycle to 80 N m and links to it instead; three condition sentences corrected: the inertia force 'the rod must supply it' (false at firing TDC), 'gives newtons only when' (other unit pairs also give newtons), and 'the same force travels through the pin, rod, crankpin and bearings' (the rod force differs from the gas force by the inertia force; new claim L03-C35). The page also gains the figures 'Twice the rpm, counted' and 'Same displacement, same piston speed' (FIG-L03). The bank did not change. Lines that only reword without a number or a factual word are listed where they carry a fact; headings and reading instructions are framing.",
   "changes": [
     {
-      "text": "The How Engines Work website, from the worked example on how hard a piston reverses, also calls a long-stroke engine \"torquey\".",
+      "text": "**Duration:** the page is about 5,000 words, with seven stops to chat with your tutor. Allow roughly 60–75 min",
       "framing": true,
-      "why": "New visible line before the closed step 'Is the long-stroke design \"torquey\"?': it says whose word 'torquey' is, as the closed step's own body already did ('What the site calls a \"torquey\" long-stroke engine'). States no new fact."
+      "why": "Reading time and session plan for the page (word count, stops, which sections go in which sitting); states no engine fact."
+    },
+    {
+      "text": "Six small ideas that the rest of the page uses. Each comes in plain words first.",
+      "framing": true,
+      "why": "Introduces the prerequisites; the sentence about symbols was dropped."
+    },
+    {
+      "text": "- *Convert first, then multiply.* Force = pressure × area gives newtons when the pressure is in pascals and th",
+      "claims": [
+        "L03-C02"
+      ],
+      "why": "'only when' became 'when': other consistent unit pairs also give newtons, so 'only' was not true. Same advice to convert first."
+    },
+    {
+      "text": "2. **The piston's area.** The top of the piston is a circle as wide as the bore, so its area is (π/4) × bore ×",
+      "claims": [
+        "L03-C01"
+      ],
+      "why": "Shortened: the area of the piston as (pi/4) x bore x bore, from L02."
+    },
+    {
+      "text": "- In symbols: A = (π/4)·B², with B the bore.",
+      "claims": [
+        "L03-C01"
+      ],
+      "why": "Symbol line shortened; same formula."
+    },
+    {
+      "text": "- *Going back from an area to a bore:* divide the area by π ÷ 4, which is about 0.7854, and take the square ro",
+      "claims": [
+        "L03-C29"
+      ],
+      "why": "Shortened: from area back to bore, divide by pi/4 and take the square root; the numeric example was dropped."
+    },
+    {
+      "text": "- *Radians per second.* A **radian** is a unit of angle, like the degree. One full turn is 2π radians, about 6",
+      "claims": [
+        "L03-C02"
+      ],
+      "why": "The aside naming the figures' 'rotation rate' was dropped; radian and angular speed unchanged."
+    },
+    {
+      "text": "6. **Letters for the lengths.** From L02: **B** is the bore, **S** the stroke and **r** the crank radius, whic",
+      "claims": [
+        "L03-C33"
+      ],
+      "why": "Heywood's letters moved from the running text to note 1."
+    },
+    {
+      "text": "- In symbols: F_gas = p × (π/4)·B², with p the cylinder gauge pressure and B the bore.",
+      "claims": [
+        "L03-C01"
+      ],
+      "why": "Symbol line shortened (the explanation of subscripts dropped); same formula."
+    },
+    {
+      "text": "> **In the shop.** Ask the mechanic whether the manual requires pistons or rods in a set to be matched by weig",
+      "claims": [
+        "L03-C20"
+      ],
+      "why": "Shop question on weight matching, moved unchanged from 'Shop connection' into a box beside the reciprocating mass; numbers only from the manual."
+    },
+    {
+      "text": "- **Rod length (l):** measured center to center. The connecting rod has a round hole at each end: the upper en",
+      "claims": [
+        "L03-C24"
+      ],
+      "why": "Rod length shortened: center to center, middle of one hole to the middle of the other, not the overall length."
+    },
+    {
+      "text": "- **Rod ratio (R):** the rod length divided by the crank radius. Typical values are 3–4 for small and medium e",
+      "claims": [
+        "L03-C05"
+      ],
+      "why": "Typical rod ratios; '(Heywood p. 43)' became note 2; the example sentence about a ratio of 4 dropped."
+    },
+    {
+      "text": "- The steps below use this ratio turned over: r / l, which is 1 ÷ R. For a rod ratio of 4 it is 0.25.",
+      "claims": [
+        "L03-C05"
+      ],
+      "why": "r/l = 1/R, 0.25 for a rod ratio of 4; shortened."
+    },
+    {
+      "text": "2. *Allow for the rod's tilt, using 1 ÷ R.* A real rod tilts, and that makes the reversal sharper at the top a",
+      "claims": [
+        "L03-C03",
+        "L03-C21"
+      ],
+      "why": "Cross-reference now names the section by its heading."
+    },
+    {
+      "text": "- In symbols: a_TDC = r·ω²·(1 + r/l) and a_BDC = r·ω²·(1 − r/l). Here a is the acceleration.",
+      "claims": [
+        "L03-C03"
+      ],
+      "why": "Symbol line shortened; same formulas."
+    },
+    {
+      "text": "- **Inertia force:** the force needed to stop the reciprocating mass and send it back the other way. The gas f",
+      "claims": [
+        "L03-C11"
+      ],
+      "why": "'The rod must supply it' became 'The gas force and the rod between them supply it': at firing TDC the gas force supplies the reversal and the rod is still pushed."
+    },
+    {
+      "text": "1. **Gas force is large, and it grows with bore squared.** At the same pressure, a 10% larger bore gives 21% m",
+      "claims": [
+        "L03-C01",
+        "L03-C27",
+        "L03-C35"
+      ],
+      "why": "The floor picture now lives only in L02 and its figure; the force path sentence now says the amount is changed by the piston's reversal (it said 'the same force', which no claim supported; new claim C35)."
+    },
+    {
+      "text": "> **In the shop.** Ask what the engine's governed (maximum) speed is, where the manual gives it, and what the",
+      "claims": [
+        "L03-C20"
+      ],
+      "why": "Shop question on governed speed, moved unchanged from 'Shop connection' into a box under Core mechanism 2."
+    },
+    {
+      "text": "3. **The top is harsher than the bottom.** Use the \"Turn the crank\" control of the figure \"Piston acceleration",
+      "framing": true,
+      "why": "Points to the figure's 'Turn the crank' control; the bullet list describing the rod as a link was dropped here, its content is in the figure and the next lines (L03-C25)."
+    },
+    {
+      "text": "With the crankpin directly above or below the axis, on the cylinder's center line, the rod stands upright and",
+      "claims": [
+        "L03-C25"
+      ],
+      "why": "The rod's vertical reach, upright at the dead centers and shorter when it leans; unchanged words, now a paragraph."
+    },
+    {
+      "text": "This simple picture puts the crankshaft's axis on the cylinder's center line and ignores any small sideways of",
+      "claims": [
+        "L03-C25"
+      ],
+      "why": "The model's assumption (crank axis on the cylinder's center line, no pin offset), moved after the TDC/BDC comparison."
+    },
+    {
+      "text": "- *At either TDC* the piston is stopping its upward travel and starting down, so it has to be accelerated towa",
+      "claims": [
+        "L03-C11"
+      ],
+      "why": "At either TDC: what the piston needs and where the force comes from, in one line of reasoning (the two sub-cases moved into the firing and exhaust TDC cases)."
+    },
+    {
+      "text": "- *At BDC* the piston is stopping its downward travel and starting up, so it has to be accelerated away from t",
+      "claims": [
+        "L03-C11"
+      ],
+      "why": "At BDC: the rod pushes the piston up and also holds up the gas force."
+    },
+    {
+      "text": "- **Firing TDC (TDC on the compression stroke):** the gas force is large. Where it is larger than the inertia",
+      "claims": [
+        "L03-C11",
+        "L03-C16"
+      ],
+      "why": "Firing TDC: where the gas force is larger than the inertia force, compression = gas force minus inertia force."
+    },
+    {
+      "text": "- **TDC on the exhaust stroke (valve overlap):** the cylinder is near atmospheric, so the gas force is about z",
+      "claims": [
+        "L03-C11",
+        "L03-C12"
+      ],
+      "why": "Exhaust TDC: no gas force, so the crankpin pulls the piston down through the rod; tension = the whole inertia force, carried by the cap and its bolts."
+    },
+    {
+      "text": "- *Picture the cap:* the big end is a ring round the crankpin, cut across into two halves. The upper half is p",
+      "claims": [
+        "L03-C26"
+      ],
+      "why": "Picture of the cap; the last sentence ('On a real rod...') dropped."
+    },
+    {
+      "text": "- **BDC:** the rod pushes the piston up for the reversal and also holds up the gas force, so inertia *adds* co",
+      "claims": [
+        "L03-C11",
+        "L03-C03",
+        "L03-C21"
+      ],
+      "why": "BDC: rod carries gas force plus inertia force; the BDC inertia force is the smaller (1 - r/l against 1 + r/l)."
+    },
+    {
+      "text": "> **In the shop.** Ask how the rod-cap bolts are tightened and whether they can be reused. Those bolts carry t",
+      "claims": [
+        "L03-C12",
+        "L03-C20"
+      ],
+      "why": "Shop question on the rod-cap bolts, moved unchanged from 'Shop connection' into a box after the three cases."
+    },
+    {
+      "text": "- a is counted *toward the crank*. At TDC it is a_TDC. At BDC the acceleration points away from the crank, so",
+      "claims": [
+        "L03-C11"
+      ],
+      "why": "Sign convention; the explanation of subtracting a minus number shortened."
+    },
+    {
+      "text": "- The ≈ is there because this is a simplified model, not an exact result.",
+      "claims": [
+        "L03-C11"
+      ],
+      "why": "The approximate sign because the model is simplified; shortened."
+    },
+    {
+      "text": "At low rpm and full load, gas force dominates everywhere near firing TDC.",
+      "claims": [
+        "L03-C16"
+      ],
+      "why": "Unchanged sentence, now its own paragraph."
+    },
+    {
+      "text": "> **Gasoline vs diesel.** In a diesel, compression pressure alone keeps the firing-TDC gas force large even at",
+      "claims": [
+        "L03-C16"
+      ],
+      "why": "The diesel sentence moved, unchanged, into a 'Gasoline vs diesel' box."
+    },
+    {
+      "text": "Try each one yourself first. The steps are under the question: open one when you are stuck, or to check your o",
+      "framing": true,
+      "why": "Reading instruction for the steps folded under each question; states no engine fact."
+    },
+    {
+      "text": "**A shortcut for another cylinder:** take a 105 mm bore at 150 bar. Instead of starting again, scale the answe",
+      "claims": [
+        "L03-C18"
+      ],
+      "why": "Shortcut inputs unchanged; the lead-in became a bold label."
+    },
+    {
+      "text": "**The idea to keep:** Put every quantity into pascals and meters before you multiply, and then ask whether the",
+      "framing": true,
+      "why": "'The idea to keep' capitalised and bolded; study advice, no engine fact."
+    },
+    {
+      "text": "**Worked example: how hard does a piston reverse?**",
+      "framing": true,
+      "why": "Worked-example title shortened; the claim check is in stage 2, unchanged (L03-C19)."
+    },
+    {
+      "text": "*Stage ",
+      "framing": true,
+      "why": "Step headings renamed from 'Part' to 'Stage'; the question in each is unchanged."
+    },
+    {
+      "text": "- *Is the piston speed normal?* The mean piston speed is 2 × stroke × turns per second: 2 × 0.078 × 100 = 15.6",
+      "claims": [
+        "L03-C06",
+        "L03-C18",
+        "L03-C19"
+      ],
+      "why": "15.6 m/s against the typical 8-15 m/s range; 'Heywood's 1988 range' became 'the typical 8-15 m/s range' with note 5."
+    },
+    {
+      "text": "3. *What does the rod carry at firing TDC?* At TDC the rod carries the gas force minus the inertia force (see",
+      "claims": [
+        "L03-C11",
+        "L03-C18"
+      ],
+      "why": "Cross-reference now names the section by its heading; 50 - 9.9 about 40 kN unchanged."
+    },
+    {
+      "text": "**The idea to keep:** Write down the dimensions you have to assume, work the reversal out from them, and only",
+      "framing": true,
+      "why": "'The idea to keep' capitalised and bolded; study advice, no engine fact."
+    },
+    {
+      "text": "## Core mechanism, continued: why designers trade bore against stroke",
+      "framing": true,
+      "why": "Section heading: the bore/stroke step became its own section after the first two worked examples."
+    },
+    {
+      "text": "A designer can get the same displacement from a wide, short cylinder or from a narrow, tall one. Three facts d",
+      "framing": true,
+      "why": "Lead-in to the three facts, moved with the section; unchanged words."
+    },
+    {
+      "text": "- **A speed limit: a longer stroke means a lower rpm ceiling.**",
+      "claims": [
+        "L03-C06"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "- Inertia, gas-flow resistance and friction all limit mean piston speed. The typical *maximum* is about 8–15 m",
+      "claims": [
+        "L03-C06",
+        "L03-C07"
+      ],
+      "why": "'Heywood (1988) gives' became 'The typical maximum is', with note 3 (pp. 45 and 59)."
+    },
+    {
+      "text": "- Mean piston speed is 2 × stroke × turns per second. So a longer stroke reaches a given limit at fewer turns",
+      "claims": [
+        "L03-C06"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "- In symbols: N_max = Ū_max / (2·S), where \"max\" marks the largest allowed value.",
+      "claims": [
+        "L03-C06"
+      ],
+      "why": "Symbol line; the explanation of the subscript shortened."
+    },
+    {
+      "text": "- Running below the range is not a fault. It means the engine is not using all the speed its stroke would allo",
+      "claims": [
+        "L03-C22"
+      ],
+      "why": "The source's name moved to note 4."
+    },
+    {
+      "text": "- **Torque follows displacement.** As in the definition of bmep, average torque = bmep × displacement ÷ 12.57",
+      "claims": [
+        "L03-C08"
+      ],
+      "why": "'From Core definitions' became 'As in the definition of bmep'; same formula."
+    },
+    {
+      "text": "- **Power follows piston area.** Power is the work done each second. Its unit is the **watt** (W): one joule o",
+      "claims": [
+        "L03-C09",
+        "L03-C02"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "1. Work per cycle = bmep × displacement. For one cylinder the displacement is piston area × stroke, so work pe",
+      "claims": [
+        "L03-C09",
+        "L03-C31"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "2. Cycles per second = turns per second ÷ 2, because one cycle takes two turns.",
+      "claims": [
+        "L03-C31"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "3. Power = work per cycle × cycles per second = bmep × piston area × stroke × turns per second ÷ 2.",
+      "claims": [
+        "L03-C09",
+        "L03-C31"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "4. Now bring in the mean piston speed. It is 2 × stroke × turns per second, so stroke × turns per second is ha",
+      "claims": [
+        "L03-C09",
+        "L03-C06"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "- In symbols: P = bmep × A × Ū / 4. P is the power and A the piston area.",
+      "claims": [
+        "L03-C09"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "- The stroke has dropped out. At the speed limit and a given bmep, **maximum power is proportional to total pi",
+      "claims": [
+        "L03-C09"
+      ],
+      "why": "Moved with the section; unchanged words."
+    },
+    {
+      "text": "- Piston area goes with the square of the bore. For a fixed displacement, a bigger bore with a shorter stroke",
+      "claims": [
+        "L03-C09",
+        "L03-C06",
+        "L03-C08",
+        "L03-C01"
+      ],
+      "why": "The pointer to the floor picture dropped; otherwise unchanged."
+    },
+    {
+      "text": "## Worked examples, continued: wide and short, or narrow and tall",
+      "framing": true,
+      "why": "Section heading for the third worked example, now after the bore/stroke section."
+    },
+    {
+      "text": "Both are four-strokes. Both reach the same bmep: 10 bar, which is 1 000 000 Pa. Both are limited to a mean pis",
+      "claims": [
+        "L03-C18",
+        "L03-C34"
+      ],
+      "why": "The bmep caveat lost its brackets; same words."
+    },
+    {
+      "text": "1. *How much work does one cycle give?* Work per cycle is bmep × displacement, and 1 liter is 0.001 m³: 1 000",
+      "claims": [
+        "L03-C18",
+        "L03-C31",
+        "L03-C02"
+      ],
+      "why": "Stage 2 shortened: the litre conversion joined the work step (1 L = 0.001 m^3, 1000 J)."
+    },
+    {
+      "text": "2. *What is the average torque?* [L02 turned the same 1000 joules a cycle into torque](L02.html#power): about",
+      "claims": [
+        "L03-C18",
+        "L03-C08"
+      ],
+      "why": "Stage 2 no longer repeats L02's step from 1000 J a cycle to torque; it links to L02's 'Pressure, size and speed: torque and power', which takes the same 1000 N m of work per cycle to 1000 / (4 pi), about 80 N m."
+    },
+    {
+      "text": "*What is stage 3 in symbols?* P = bmep × A × Ū / 4.",
+      "claims": [
+        "L03-C09"
+      ],
+      "why": "'part 3' became 'stage 3'."
+    },
+    {
+      "text": "*Where do the two ratios come from?* Both pistons have the same average speed. But B's piston has to stop and",
+      "claims": [
+        "L03-C04",
+        "L03-C18"
+      ],
+      "why": "'part 3' became 'stage 3'; otherwise unchanged."
+    },
+    {
+      "text": "*What is r·ω² in symbols?* Put N = Ū / (2·S) into r·ω², with r = S / 2 and ω = 2π × N. It becomes r·ω² = π² ×",
+      "claims": [
+        "L03-C04",
+        "L03-C06",
+        "L03-C32"
+      ],
+      "why": "No longer marked optional; the last sentence bolded."
+    },
+    {
+      "text": "**The idea to keep:** Hold fixed what the two designs share (displacement, bmep and the piston-speed limit), t",
+      "framing": true,
+      "why": "'The idea to keep' capitalised and bolded; study advice, no engine fact."
+    },
+    {
+      "text": "## Practice questions the tutor asks",
+      "framing": true,
+      "why": "New tutor-only section heading; the practice moved here from the learner page."
+    },
+    {
+      "text": "*Tutor note:* this section is not on the learner's page. Ask these, one at a time, when the learner has read t",
+      "framing": true,
+      "why": "Tutor instruction; states no engine fact."
+    },
+    {
+      "text": "**Guided practice, with your tutor: a tractor-type diesel.**",
+      "framing": true,
+      "why": "Heading of the guided practice, moved unchanged into the tutor-only section."
+    },
+    {
+      "text": "- *You know:* stroke 120 mm, rod ratio 4, engine speed 2200 rpm, reciprocating mass 2.5 kg, bore 105 mm, firin",
+      "claims": [
+        "L03-C18"
+      ],
+      "why": "Guided practice inputs, moved unchanged."
+    },
+    {
+      "text": "- *Find,* one step at a time:",
+      "framing": true,
+      "why": "Moved unchanged; instruction only."
+    },
+    {
+      "text": "1. The turns per second, and then the angular speed.",
+      "claims": [
+        "L03-C02"
+      ],
+      "why": "Moved unchanged."
+    },
+    {
+      "text": "2. The crank radius in meters, then r·ω², then the acceleration at TDC. (You should get about 4 000 m/s², roug",
+      "claims": [
+        "L03-C18",
+        "L03-C03"
+      ],
+      "why": "Moved unchanged."
+    },
+    {
+      "text": "3. The inertia force at TDC. (You should get about 10 kN.) Compare it with the gas force, which is about 130 k",
+      "claims": [
+        "L03-C18",
+        "L03-C11"
+      ],
+      "why": "Moved unchanged."
+    },
+    {
+      "text": "4. In words: compare with the car engine of the website's claim. Why does the car engine's rod see a bigger *s",
+      "claims": [
+        "L03-C04",
+        "L03-C18"
+      ],
+      "why": "Moved unchanged; a question, the comparison rests on rpm squared."
+    },
+    {
+      "text": "Ask the learner how they will set up each step before they calculate.",
+      "framing": true,
+      "why": "Tutor instruction reworded for the tutor-only section ('Ask the learner how they will set up each step')."
+    },
+    {
+      "text": "- **The model is valid only at the dead centers.** The rule for the rod (at TDC, rod force = gas force minus i",
+      "claims": [
+        "L03-C11",
+        "L03-C13"
+      ],
+      "why": "'The rule of Core mechanism 4' became 'The rule for the rod'."
+    },
+    {
+      "text": "- **Peak pressure and peak inertia do not line up exactly.** In a diesel, cylinder pressure peaks some 5–10° *",
+      "claims": [
+        "L03-C14"
+      ],
+      "why": "'(Heywood p. 195)' became note 6."
+    },
+    {
+      "text": "- **The 8–15 m/s range is a typical design envelope from a 1988 text, not a law.**[^7] Our library has no newe",
+      "claims": [
+        "L03-C06",
+        "L03-C19"
+      ],
+      "why": "Note 7 added; unchanged words."
+    },
+    {
+      "text": "- **\"Torque follows displacement\" assumes equal bmep.** Anything that changes bmep changes torque without any",
+      "claims": [
+        "L03-C10"
+      ],
+      "why": "L02 no longer uses 'second-order'; the sentence now gives what L02 says (L03-C10's note)."
+    },
+    {
+      "text": "[^1]: Heywood 1988, pp. 43–44, writes the stroke as L, the crank radius as a and the mean piston speed as S̄_p",
+      "claims": [
+        "L03-C33"
+      ],
+      "why": "Note 1: Heywood's letters."
+    },
+    {
+      "text": "[^2]: Heywood 1988, p. 43.",
+      "claims": [
+        "L03-C05"
+      ],
+      "why": "Note 2."
+    },
+    {
+      "text": "[^3]: Heywood 1988, pp. 45 and 59.",
+      "claims": [
+        "L03-C06",
+        "L03-C07"
+      ],
+      "why": "Note 3."
+    },
+    {
+      "text": "[^4]: MIT 2.61 (2017), lecture 15, slide p. 8.",
+      "claims": [
+        "L03-C22"
+      ],
+      "why": "Note 4."
+    },
+    {
+      "text": "[^5]: Heywood 1988, p. 45.",
+      "claims": [
+        "L03-C06"
+      ],
+      "why": "Note 5."
+    },
+    {
+      "text": "[^6]: Heywood 1988, p. 195.",
+      "claims": [
+        "L03-C14"
+      ],
+      "why": "Note 6."
+    },
+    {
+      "text": "[^7]: Heywood 1988, p. 45.",
+      "claims": [
+        "L03-C06"
+      ],
+      "why": "Note 7."
     }
   ]
 }

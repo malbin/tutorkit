@@ -1,6 +1,1122 @@
 {
   "artifact": "FIG-L03",
-  "since": "7cc70c1",
-  "note": "Label change in the claims ledger only: the note of FIG-L03-C03 pointed at 'L03 guided example 3'; it now names that guided practice by its title, 'a tractor-type diesel', because the running numbers were removed from L03's titles. No figure file changed. 'since' is a commit that holds exactly the approved version (checked by content hash); the earlier baseline commit 53f17c0 also does, but the shared figure file has changed for other figure sets since then.",
-  "changes": []
+  "since": "de5ce97",
+  "note": "Delta since de5ce97, a commit that holds exactly the current approval (2026-12-16; content hash checked with study.py). What changed in FIG-L03: 'Gas force, inertia and the load on the rod' gains a one-press move, 'Lay the inertia force on the gas force' (claim C09), with its button and sentence under the bars; two new figures: 'Twice the rpm, counted' (one reversal as a block, doubled, squeezed and counted; C12) and 'Same displacement, same piston speed' (two cylinders run at the same mean piston speed; C10, C11); every FIG-L03 figure gets the short 'look' and 'about' lines; the one-press helper moved from l02-figures.js to figure-kit.js (FIG-L02 uses it unchanged). Review preparation: two parts' descriptions in the rod-load figure corrected for conditions that did not hold over the whole cycle: the gas force is large 'only around firing TDC: the end of the compression stroke and the start of the power stroke' (it said 'near TDC on the compression stroke'; the pressure peaks after TC), and at TDC the gas force supplies what it can of the reversal and the rod pulls for the rest (it said the rod must pull, false at firing TDC); C03 extended to cover them. figure-kit.js is shared: its changed lines are the move code, listed here as framing. Lines that are drawing layout, styles or animation timing are framing; every line that draws or states a fact maps to a claim.",
+  "changes": [
+    {
+      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays l",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced motion the end state",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyboard focus while out",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "const HOLD = 2200, FADE = 700;",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"none\"; btn.setAttrib",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "if (!run) return;",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "if (o.clear) o.clear();",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "if (run) return;",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "if (o.start) o.start();",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "o.frame(still ? 1 : 0);",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "if (run !== me) return;",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.done() : o.done; }",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); retur",
+      "framing": true,
+      "why": "Shared one-press move code, moved from l02-figures.js to figure-kit.js; Lesson 2's figures use it unchanged; it now also takes an optional start, hold time and an ending sentence made at the end. States no engine fact."
+    },
+    {
+      "text": ".fig.fig-strokespeed { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }",
+      "framing": true,
+      "why": "Imports and layout styles (columns, phone layout, hiding an empty sentence line); no engine fact."
+    },
+    {
+      "text": "@media (max-width: 760px) { .fig.fig-accel, .fig.fig-rodload, .fig.fig-strokespeed, .fig-charts, .fig-rodload",
+      "framing": true,
+      "why": "Imports and layout styles (columns, phone layout, hiding an empty sentence line); no engine fact."
+    },
+    {
+      "text": "gas: [\"Gas force\", \"The push of cylinder pressure on the piston, toward the crank. Large only around firing TD",
+      "claims": [
+        "FIG-L03-C03"
+      ],
+      "why": "Gas force description: 'Large only near TDC on the compression stroke' became 'Large only around firing TDC: the end of the compression stroke and the start of the power stroke' (the pressure peaks after TC)."
+    },
+    {
+      "text": "inertia: [\"Inertia force\", \"At TDC the piston has to be turned back toward the crank: this takes away from the",
+      "claims": [
+        "FIG-L03-C03"
+      ],
+      "why": "Inertia force description: it said the rod must pull the piston back at TDC, false at firing TDC; now the gas force supplies what it can and the rod pulls for the rest."
+    },
+    {
+      "text": "gas = { fire: 60 + 60 * load, exh: 0, bdc: 0 };",
+      "claims": [
+        "FIG-L03-C03"
+      ],
+      "why": "The model's gas force, unchanged values (60 + 60 x load at firing TDC, 0 elsewhere), now kept where the move can read it."
+    },
+    {
+      "text": "inert = { fire: -iT, exh: -iT, bdc: iB }; // signed effect on rod compression",
+      "claims": [
+        "FIG-L03-C03",
+        "FIG-L03-C09"
+      ],
+      "why": "The model's signed inertia effect, unchanged values, kept for the move."
+    },
+    {
+      "text": "// Lay the inertia force on the gas force, at the chosen position and the current speed and load: a copy of th",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Comment describing the move."
+    },
+    {
+      "text": "// inertia bar rises onto the gas bar's line with its tail at the gas bar's tip, pointing the way it acts; the",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Comment describing the move."
+    },
+    {
+      "text": "// left, measured from zero, is outlined and drops onto the row's own load bar, which it covers exactly.",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Comment describing the move."
+    },
+    {
+      "text": "const RY = { fire: 40, exh: 140, bdc: 240 };",
+      "framing": true,
+      "why": "Drawing of the move: row positions, the copy and outline rectangles, easing; no engine fact."
+    },
+    {
+      "text": "const copy = el(\"rect\", { height: 14, rx: 2, fill: \"var(--intake)\", \"fill-opacity\": 0.45, stroke: \"var(--intak",
+      "framing": true,
+      "why": "Drawing of the move: row positions, the copy and outline rectangles, easing; no engine fact."
+    },
+    {
+      "text": "const left = el(\"rect\", { height: 14, rx: 2, fill: \"none\", \"stroke-width\": 2.5, \"stroke-dasharray\": \"5 3\" }, l",
+      "framing": true,
+      "why": "Drawing of the move: row positions, the copy and outline rectangles, easing; no engine fact."
+    },
+    {
+      "text": "r.setAttribute(\"x\", Math.min(a, b).toFixed(2)); r.setAttribute(\"width\", Math.max(0.5, Math.abs(b - a)).toFixed",
+      "framing": true,
+      "why": "Drawing of the move: row positions, the copy and outline rectangles, easing; no engine fact."
+    },
+    {
+      "text": "const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));",
+      "framing": true,
+      "why": "Drawing of the move: row positions, the copy and outline rectangles, easing; no engine fact."
+    },
+    {
+      "text": "function sentence(m) {",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "The move's ending sentence, by case."
+    },
+    {
+      "text": "const pulled = m.n < 0, tdc = m.k !== \"bdc\";",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Which case: pulled if the load is below zero; BDC or TDC."
+    },
+    {
+      "text": "if (Math.abs(m.i) < 0.5) return \"The engine is barely turning, so there is almost no inertia force to lay on:",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Case: engine barely turning, inertia about zero, load = gas force."
+    },
+    {
+      "text": "if (!tdc) return \"At BDC the inertia force points the same way as the gas force and adds on; at the end of the",
+      "claims": [
+        "FIG-L03-C09",
+        "FIG-L03-C03"
+      ],
+      "why": "Case: BDC, inertia adds on; no gas force at the end of the intake stroke in the model."
+    },
+    {
+      "text": "if (m.g < 0.5) return \"At TDC on the exhaust stroke there is almost no gas force, so the inertia force, laid o",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Case: TDC on the exhaust stroke, no gas force, tension = the whole inertia force."
+    },
+    {
+      "text": "return pulled",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Case: TDC with the inertia force larger or smaller than the gas force."
+    },
+    {
+      "text": "? \"At TDC the inertia force points back toward the pulled side and is longer than the gas bar, so its end fall",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Case: TDC, inertia larger than gas force: tension."
+    },
+    {
+      "text": ": \"At TDC the inertia force points back toward the pulled side and lies back over the gas bar; what is left, f",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Case: firing TDC, inertia smaller than gas force: still compression, by less than the gas force."
+    },
+    {
+      "text": "T: 2400,",
+      "framing": true,
+      "why": "Move control: start, frame, stop when a position, row or slider changes; no engine fact."
+    },
+    {
+      "text": "mv = { k: pos, y: RY[pos], g: gas[pos], i: inert[pos], n: net[pos] };",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "The move uses the chosen row's own gas, inertia and load values."
+    },
+    {
+      "text": "left.style.stroke = mv.n < 0 ? \"var(--exhaust)\" : \"var(--ink)\";",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "The outline is drawn in the 'pulled' colour when the load is tension."
+    },
+    {
+      "text": "const a = ease(p / 0.5), c = ease((p - 0.6) / 0.4); // rise onto the gas bar; then the rest drops onto the loa",
+      "framing": true,
+      "why": "Animation timing (rise, then drop)."
+    },
+    {
+      "text": "const tail = Z + a * mv.g * S;",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "The copy's tail sits at the tip of the gas bar."
+    },
+    {
+      "text": "span(copy, tail, tail + mv.i * S, mv.y + 36 - 20 * a);",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "The copy is the row's inertia bar, same signed length, laid from the gas bar's tip."
+    },
+    {
+      "text": "span(left, Z, Z + mv.n * S, mv.y + 16 + 40 * c);",
+      "claims": [
+        "FIG-L03-C09",
+        "FIG-L03-C03"
+      ],
+      "why": "The outline runs from zero to the load on the rod, the row's own third bar."
+    },
+    {
+      "text": "left.style.display = p >= 0.5 ? \"\" : \"none\";",
+      "framing": true,
+      "why": "Move control: start, frame, stop when a position, row or slider changes; no engine fact."
+    },
+    {
+      "text": "done: () => sentence(mv),",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Ending sentence from sentence()."
+    },
+    {
+      "text": "/* Two cylinders with the same displacement: strokes 3 and 2 units (an example), so the bores are in the ratio",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Comment describing the new figure."
+    },
+    {
+      "text": "1 : sqrt(1.5) (bore^2 x stroke equal); both rods are 3.5 crank radii long. Run at the same mean piston speed,",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "tall one makes 2 turns while the short one makes 3, both from TDC to TDC; each piston's distance travelled is",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "exact slider-crank distance at that moment (4r per turn), 12 units for both at the end. */",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "piston: [\"Piston\", \"Goes up and down once each turn: two strokes per turn.\"],",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Two strokes per turn."
+    },
+    {
+      "text": "rod: [\"Connecting rod\", \"Joins the piston to the crankpin. In both cylinders it is 3.5 times the crank radius.",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Both rods 3.5 times the crank radius."
+    },
+    {
+      "text": "crank: [\"Crank throw\", \"Turns at a steady speed. Its crank radius is half the stroke.\"],",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Steady turning; crank radius half the stroke."
+    },
+    {
+      "text": "bore: [\"Bore\", \"The width of the cylinder. The short cylinder is wider, so that both have the same displacemen",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "The short cylinder is wider, for the same displacement."
+    },
+    {
+      "text": "stroke: [\"Stroke\", \"How far the piston goes from TDC to BDC: 3 units in the tall cylinder, 2 in the short one.",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Strokes 3 and 2 units."
+    },
+    {
+      "text": "travel: [\"Distance travelled\", \"How far the piston has moved, up and down added together, since the start. Eac",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "The bar is the distance travelled; one mark per stroke."
+    },
+    {
+      "text": "turns: [\"Turn counter\", \"How many whole turns the crank has made since the start.\"],",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Turn counter."
+    },
+    {
+      "text": "const travelled = (th, r, R) => { // distance the pin has moved since TDC, for a crank angle th (degrees)",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Distance travelled from the exact slider-crank motion."
+    },
+    {
+      "text": "const s = t => sliderCrank(t, r, R).s, f = Math.floor(th / 360), t = th - 360 * f;",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Distance travelled: whole turns plus the partial turn."
+    },
+    {
+      "text": "return f * 4 * r + (t <= 180 ? s(0) - s(t) : 2 * r + s(t) - s(180));",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "4r per whole turn, then down from TDC or up from BDC."
+    },
+    {
+      "text": "const svg = el(\"svg\", { viewBox: \"0 0 420 404\", role: \"group\", \"aria-label\": \"Two cylinders with the same disp",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Accessible name of the drawing."
+    },
+    {
+      "text": "const U = 30, DU = 20, RR = 3.5, YC = 318, YB = 318; // px per unit (drawing), px per unit (bars), rod ratio,",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Drawing scale and the rod ratio 3.5; the other numbers are layout."
+    },
+    {
+      "text": "const T = (x, y, s, a, extra, parent) => { const t = el(\"text\", Object.assign({ x, y, \"text-anchor\": a || \"sta",
+      "framing": true,
+      "why": "Figure set-up and layout (classes, text helper, layer); no engine fact."
+    },
+    {
+      "text": "{ k: \"tall\", S: 3, B: 2.2, x: 86, bar: 152, name: \"narrow, long stroke\", turns: 2 },",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Tall cylinder: stroke 3, bore 2.2, 2 turns."
+    },
+    {
+      "text": "{ k: \"short\", S: 2, B: 2.2 * Math.sqrt(1.5), x: 282, bar: 350, name: \"wide, short stroke\", turns: 3 },",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Short cylinder: stroke 2, bore 2.2 x sqrt(1.5), 3 turns."
+    },
+    {
+      "text": "const r = c.S / 2 * U, l = RR * r, bw = c.B * U, crown = YC - r - l - 14, head = crown - 5, bdcCrown = crown +",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Crank radius half the stroke, rod 3.5 crank radii, BDC crown two crank radii below the TDC crown."
+    },
+    {
+      "text": "T(c.x, 18, c.name, \"middle\", { fill: \"var(--muted)\" });",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Labels 'narrow, long stroke' and 'wide, short stroke'."
+    },
+    {
+      "text": "for (const x of [c.x - bw / 2 - 8, c.x + bw / 2]) el(\"rect\", { x, y: head, width: 8, height: bdcCrown + 40 + 6",
+      "framing": true,
+      "why": "Drawing set-up and the cylinder walls and head; no engine fact."
+    },
+    {
+      "text": "el(\"rect\", { x: c.x - bw / 2 - 8, y: head - 10, width: bw + 16, height: 10, fill: \"var(--metal-dark)\" }, wall)",
+      "framing": true,
+      "why": "Drawing set-up and the cylinder walls and head; no engine fact."
+    },
+    {
+      "text": "el(\"line\", { x1: c.x - bw / 2, x2: c.x + bw / 2, y1: bdcCrown, y2: bdcCrown, stroke: \"var(--muted)\", \"stroke-d",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Line at the crown's BDC position."
+    },
+    {
+      "text": "el(\"circle\", { cx: c.x, cy: YC, r, fill: \"none\", stroke: \"var(--line)\", \"stroke-dasharray\": \"3 4\" }, svg);",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "The crankpin's circle, radius r."
+    },
+    {
+      "text": "const bo = part(SPARTS, \"bore\", svg), by = head - 22;",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Bore dimension."
+    },
+    {
+      "text": "el(\"line\", { x1: c.x - bw / 2 + 2, x2: c.x + bw / 2 - 2, y1: by, y2: by, stroke: \"var(--ink)\", \"stroke-width\":",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Bore dimension line, the width of the bore."
+    },
+    {
+      "text": "el(\"path\", { d: `M${c.x - bw / 2} ${by} l8 -4 v8 z M${c.x + bw / 2} ${by} l-8 -4 v8 z`, fill: \"var(--ink)\" },",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Bore dimension arrows."
+    },
+    {
+      "text": "for (const x of [c.x - bw / 2, c.x + bw / 2]) el(\"line\", { x1: x, x2: x, y1: by - 6, y2: head - 12, stroke: \"v",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Bore extension lines."
+    },
+    {
+      "text": "T(c.x, by - 8, \"bore\", \"middle\", {}, bo);",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Bore label."
+    },
+    {
+      "text": "const st = part(SPARTS, \"stroke\", svg), sx = c.x - bw / 2 - 20;",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Stroke dimension."
+    },
+    {
+      "text": "for (const y of [crown, bdcCrown]) el(\"line\", { x1: sx - 5, x2: c.x - bw / 2 - 9, y1: y, y2: y, stroke: \"var(-",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Stroke extension lines at the TDC and BDC crown."
+    },
+    {
+      "text": "el(\"line\", { x1: sx, x2: sx, y1: crown + 2, y2: bdcCrown - 2, stroke: \"var(--ink)\", \"stroke-width\": 1.5 }, st)",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Stroke dimension line, TDC crown to BDC crown."
+    },
+    {
+      "text": "el(\"path\", { d: `M${sx} ${crown} l-4 8 h8 z M${sx} ${bdcCrown} l-4 -8 h8 z`, fill: \"var(--ink)\" }, st);",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Stroke dimension arrows."
+    },
+    {
+      "text": "const sl = T(sx - 7, (crown + bdcCrown) / 2, `stroke ${c.S}`, \"middle\", {}, st);",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Label 'stroke 3' or 'stroke 2'."
+    },
+    {
+      "text": "sl.setAttribute(\"transform\", `rotate(-90 ${sx - 7} ${(crown + bdcCrown) / 2})`);",
+      "framing": true,
+      "why": "Turns the stroke label upright along the dimension."
+    },
+    {
+      "text": "g.crank = el(\"line\", { x1: c.x, y1: YC, stroke: \"var(--metal)\", \"stroke-width\": 12, \"stroke-linecap\": \"round\"",
+      "framing": true,
+      "why": "Drawing of crank, rod, piston and pins (their positions come from pose()); no engine fact."
+    },
+    {
+      "text": "g.rod = el(\"line\", { stroke: \"var(--metal-dark)\", \"stroke-width\": 7, \"stroke-linecap\": \"round\" }, g.rodG);",
+      "framing": true,
+      "why": "Drawing of crank, rod, piston and pins (their positions come from pose()); no engine fact."
+    },
+    {
+      "text": "g.piston = el(\"rect\", { x: c.x - bw / 2, width: bw, height: 40, rx: 3, fill: \"var(--metal)\", stroke: \"var(--me",
+      "framing": true,
+      "why": "Drawing of crank, rod, piston and pins (their positions come from pose()); no engine fact."
+    },
+    {
+      "text": "g.pin = el(\"circle\", { r: 4, fill: \"var(--panel)\", stroke: \"var(--ink)\", \"stroke-width\": 1.2 }, g.pistonG);",
+      "framing": true,
+      "why": "Drawing of crank, rod, piston and pins (their positions come from pose()); no engine fact."
+    },
+    {
+      "text": "g.cp = el(\"circle\", { r: 5, fill: \"var(--panel)\", stroke: \"var(--ink)\", \"stroke-width\": 1.2 }, g.crankG);",
+      "framing": true,
+      "why": "Drawing of crank, rod, piston and pins (their positions come from pose()); no engine fact."
+    },
+    {
+      "text": "el(\"circle\", { cx: c.x, cy: YC, r: 6, fill: \"var(--panel)\", stroke: \"var(--ink)\", \"stroke-width\": 1.2 }, g.cra",
+      "framing": true,
+      "why": "Drawing of crank, rod, piston and pins (their positions come from pose()); no engine fact."
+    },
+    {
+      "text": "// the distance bar: an empty frame 12 units tall with a mark at every stroke; its fill is part of the move",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Comment: a frame 12 units tall with a mark at every stroke."
+    },
+    {
+      "text": "const tr = part(SPARTS, \"travel\", svg), top = YB - 12 * DU;",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "The frame is 12 units tall."
+    },
+    {
+      "text": "el(\"rect\", { x: c.bar, y: top, width: 16, height: 12 * DU, fill: \"none\", stroke: \"var(--ink)\", \"stroke-width\":",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "The frame, 12 units."
+    },
+    {
+      "text": "for (let d = c.S; d < 12; d += c.S) el(\"line\", { x1: c.bar, x2: c.bar + 16, y1: YB - d * DU, y2: YB - d * DU,",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "A mark at every stroke: 3, 6, 9 for the tall cylinder; 2, 4, ... 10 for the short one."
+    },
+    {
+      "text": "T(c.bar + 21, YB + 4, \"0\", \"start\", { fill: \"var(--muted)\" }, tr);",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Bar label 0."
+    },
+    {
+      "text": "T(c.bar + 21, top + 4, \"12\", \"start\", { fill: \"var(--muted)\" }, tr);",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Bar label 12."
+    },
+    {
+      "text": "g.fill = el(\"rect\", { x: c.bar + 2, width: 12, fill: \"var(--brass)\" }, layer);",
+      "framing": true,
+      "why": "Bar fill, turn counter and labels set-up; no engine fact."
+    },
+    {
+      "text": "g.count = T(c.x, 396, \"\", \"middle\", {}, tg);",
+      "framing": true,
+      "why": "Bar fill, turn counter and labels set-up; no engine fact."
+    },
+    {
+      "text": "el(\"line\", { x1: cyl[0].bar - 4, x2: cyl[1].bar + 20, y1: cyl[0].top, y2: cyl[0].top, stroke: \"var(--line)\", \"",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Dashed line at 12 units across both bars."
+    },
+    {
+      "text": "function pose(c, th) { // the drawing at crank angle th (degrees from TDC; may exceed 360)",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "The drawing at a crank angle, from the exact motion."
+    },
+    {
+      "text": "const k = sliderCrank(th, c.g.r, RR), P = YC - k.s, C = { x: c.x + k.cx, y: YC - k.cy };",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Exact slider-crank position."
+    },
+    {
+      "text": "c.g.piston.setAttribute(\"y\", (P - 14).toFixed(2));",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Piston placed at the slider-crank pin height."
+    },
+    {
+      "text": "c.g.pin.setAttribute(\"cx\", c.x); c.g.pin.setAttribute(\"cy\", P.toFixed(2));",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Pin position."
+    },
+    {
+      "text": "c.g.rod.setAttribute(\"x1\", c.x); c.g.rod.setAttribute(\"y1\", P.toFixed(2)); c.g.rod.setAttribute(\"x2\", C.x.toFi",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Rod from pin to crankpin."
+    },
+    {
+      "text": "c.g.crank.setAttribute(\"x2\", C.x.toFixed(2)); c.g.crank.setAttribute(\"y2\", C.y.toFixed(2));",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Crank to crankpin."
+    },
+    {
+      "text": "c.g.cp.setAttribute(\"cx\", C.x.toFixed(2)); c.g.cp.setAttribute(\"cy\", C.y.toFixed(2));",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Crankpin."
+    },
+    {
+      "text": "const d = travelled(th, c.S / 2, RR) * DU;",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Bar length = distance travelled."
+    },
+    {
+      "text": "c.g.fill.setAttribute(\"y\", (YB - d).toFixed(2)); c.g.fill.setAttribute(\"height\", d.toFixed(2));",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Bar fill."
+    },
+    {
+      "text": "c.g.count.textContent = `turns: ${Math.floor(th / 360 + 1e-9)}`;",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Whole turns made."
+    },
+    {
+      "text": "const REST = \"Same displacement: the tall cylinder's stroke is 3 units, the short one's 2, and the short one's",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "Resting sentence: strokes 3 and 2, the short bore wider."
+    },
+    {
+      "text": "T: 4800,",
+      "framing": true,
+      "why": "Side panel, button and move timing; no engine fact."
+    },
+    {
+      "text": "frame: p => cyl.forEach(c => pose(c, 360 * c.turns * p)),",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Both cranks turn steadily, 2 and 3 turns in the same time."
+    },
+    {
+      "text": "clear: () => cyl.forEach(c => pose(c, 0)),",
+      "framing": true,
+      "why": "Move reset to TDC and set-up; no engine fact."
+    },
+    {
+      "text": "done: \"Both pistons travelled 12 units in the same time, so their mean piston speeds are equal, but the short-",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Ending sentence: 12 units each, equal mean piston speed, 3 turns to 2."
+    },
+    {
+      "text": "cyl.forEach(c => pose(c, 0));",
+      "framing": true,
+      "why": "Move reset to TDC and set-up; no engine fact."
+    },
+    {
+      "text": "/* One reversal, from mid-stroke going up to mid-stroke going down (crank 90 degrees before TDC to 90 degrees",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Comment describing the new figure."
+    },
+    {
+      "text": "piston's speed goes from r*omega upward to r*omega downward (exactly, whatever the rod length, since cos(theta",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "there), a change of 2 r omega, in half a turn. Drawn as a block one unit of time wide and one unit of speed ch",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "with a straight ramp: the average over the reversal. At twice the rpm every speed is twice as large and every",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "half as long, so the change is twice as large and takes half the time; carried on at that steepness for the or",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "time it reaches four units: four unit blocks, counted. */",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Comment, continued."
+    },
+    {
+      "text": "unit: [\"One reversal\", \"From mid-stroke going up to mid-stroke going down. Its height is how much the piston's",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Part: one reversal, mid-stroke up to mid-stroke down; height = speed change, width = time."
+    },
+    {
+      "text": "ramp: [\"Speed change so far\", \"Drawn straight: the average over the reversal. How steep it is says how quickly",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Part: the ramp, the average over the reversal; its steepness is the acceleration."
+    },
+    {
+      "text": "axes: [\"Time and speed change\", \"Time runs to the right; the change of the piston's speed since the reversal b",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Part: the axes; no numbers."
+    },
+    {
+      "text": "const svg = el(\"svg\", { viewBox: \"0 0 440 352\", role: \"group\", \"aria-label\": \"One reversal of the piston drawn",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Accessible name of the drawing."
+    },
+    {
+      "text": "const X0 = 70, Y0 = 296, WU = 140, HU = 62, SX = X0 + WU + 24, FS = 15;",
+      "framing": true,
+      "why": "Figure set-up, drawing helpers and axes; no engine fact."
+    },
+    {
+      "text": "const f2 = v => v.toFixed(2);",
+      "framing": true,
+      "why": "Figure set-up, drawing helpers and axes; no engine fact."
+    },
+    {
+      "text": "const rect = (r, x, y, w, hh) => { r.setAttribute(\"x\", f2(x)); r.setAttribute(\"y\", f2(y)); r.setAttribute(\"wid",
+      "framing": true,
+      "why": "Figure set-up, drawing helpers and axes; no engine fact."
+    },
+    {
+      "text": "el(\"line\", { x1: X0, x2: 426, y1: Y0, y2: Y0, stroke: \"var(--ink)\", \"stroke-width\": 1.2 }, ax);",
+      "framing": true,
+      "why": "Figure set-up, drawing helpers and axes; no engine fact."
+    },
+    {
+      "text": "el(\"path\", { d: `M434 ${Y0} l-10 -5 v10 z`, fill: \"var(--ink)\" }, ax);",
+      "framing": true,
+      "why": "Figure set-up, drawing helpers and axes; no engine fact."
+    },
+    {
+      "text": "el(\"line\", { x1: X0, x2: X0, y1: Y0, y2: 38, stroke: \"var(--ink)\", \"stroke-width\": 1.2 }, ax);",
+      "framing": true,
+      "why": "Figure set-up, drawing helpers and axes; no engine fact."
+    },
+    {
+      "text": "el(\"path\", { d: `M${X0} 30 l-5 10 h10 z`, fill: \"var(--ink)\" }, ax);",
+      "framing": true,
+      "why": "Figure set-up, drawing helpers and axes; no engine fact."
+    },
+    {
+      "text": "T(X0 - 10, 20, \"change of the piston's speed\", \"start\", {}, ax);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Axis label."
+    },
+    {
+      "text": "T(432, Y0 - 10, \"time\", \"end\", {}, ax);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Axis label."
+    },
+    {
+      "text": "el(\"rect\", { x: X0, y: Y0 - HU, width: WU, height: HU, fill: \"var(--ink)\", \"fill-opacity\": 0.07, stroke: \"var(",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "The unit block."
+    },
+    {
+      "text": "T(X0 + WU / 2, Y0 + 22, \"time for one reversal\", \"middle\", {}, ug);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Width label: time for one reversal."
+    },
+    {
+      "text": "const sc = T(X0 + WU + 8, Y0 - HU / 2 + 5, \"speed change\", \"start\", { \"data-k\": \"sc\" }, ug);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Height label: speed change."
+    },
+    {
+      "text": "el(\"line\", { x1: X0, y1: Y0, x2: X0 + WU, y2: Y0 - HU, stroke: \"var(--muted)\", \"stroke-width\": 2.5, \"data-k\":",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "The unit block's ramp, corner to corner."
+    },
+    {
+      "text": "const copies = [0, 1, 2, 3].map(k => {",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Four copies of the unit block, for counting."
+    },
+    {
+      "text": "const r = el(\"rect\", { fill: \"var(--intake)\", \"fill-opacity\": 0.22, stroke: \"var(--intake)\", \"stroke-width\": 1",
+      "framing": true,
+      "why": "Copy groups, block and ramp styles, part keys, phase timing and easing; no engine fact."
+    },
+    {
+      "text": "const n = T(0, 0, String(k + 1), \"middle\", { \"font-size\": 18, \"font-weight\": 600 }, g);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Copy numbers 1 to 4."
+    },
+    {
+      "text": "const blk = el(\"rect\", { fill: \"var(--exhaust)\", \"fill-opacity\": 0.18, stroke: \"var(--exhaust)\", \"stroke-width",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "The block that is doubled and squeezed."
+    },
+    {
+      "text": "const ramp = el(\"line\", { x1: X0, y1: Y0, stroke: \"var(--exhaust)\", \"stroke-width\": 3.5, \"stroke-linecap\": \"ro",
+      "framing": true,
+      "why": "Copy groups, block and ramp styles, part keys, phase timing and easing; no engine fact."
+    },
+    {
+      "text": "const reach = el(\"line\", { stroke: \"var(--exhaust)\", \"stroke-width\": 1.2, \"stroke-dasharray\": \"3 3\", \"data-k\":",
+      "framing": true,
+      "why": "Copy groups, block and ramp styles, part keys, phase timing and easing; no engine fact."
+    },
+    {
+      "text": "const twice = T(X0 + WU + 8, Y0 - HU + 5, \"twice the speed change\", \"start\", { fill: \"var(--exhaust)\", \"data-k",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Label: twice the speed change."
+    },
+    {
+      "text": "const half = T(X0 + WU / 4, Y0 + 44, \"in half the time\", \"middle\", { fill: \"var(--exhaust)\", \"data-k\": \"half\"",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Label: in half the time."
+    },
+    {
+      "text": "const GROW = 1000, P1 = 1700, SQ = 2700, P2 = 3400, C2 = 4200, END = 5800;",
+      "framing": true,
+      "why": "Copy groups, block and ramp styles, part keys, phase timing and easing; no engine fact."
+    },
+    {
+      "text": "const hgt = HU * (1 + ease(t / GROW)), wid = WU * (1 - 0.5 * ease((t - P1) / (SQ - P1)));",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "The block grows to twice the height, then squeezes to half the width."
+    },
+    {
+      "text": "rect(blk, X0, Y0 - hgt, wid, hgt);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "The block drawn from its corner."
+    },
+    {
+      "text": "const rx = t < C2 ? wid : WU / 2 + (WU / 2) * Math.min(1, (t - C2) / (END - C2)); // the ramp keeps the block'",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "The ramp carries on at the block's steepness to the original width."
+    },
+    {
+      "text": "const ry = hgt * rx / wid;",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Ramp height at the block's steepness."
+    },
+    {
+      "text": "ramp.setAttribute(\"x2\", f2(X0 + rx)); ramp.setAttribute(\"y2\", f2(Y0 - ry));",
+      "framing": true,
+      "why": "Ramp drawing; copy loop."
+    },
+    {
+      "text": "const t0 = k < 2 ? P2 + 400 * k : C2 + 800 * (k - 2), d = k < 2 ? 400 : 800, s = Math.min(1, (t - t0) / d);",
+      "framing": true,
+      "why": "Animation timing for the copies."
+    },
+    {
+      "text": "show(c.g, s > 0); show(c.n, s >= 1);",
+      "framing": true,
+      "why": "Shows each copy and its number when it lands."
+    },
+    {
+      "text": "const x = X0 + ease(s) * (SX - X0), y = (Y0 - HU) + ease(s) * (-k * HU);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Copy k lands k blocks up, beside the block: the stack is 4 unit blocks high."
+    },
+    {
+      "text": "rect(c.r, x, y, WU, HU); c.n.setAttribute(\"x\", f2(x + WU / 2)); c.n.setAttribute(\"y\", f2(y + HU / 2 + 6));",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Each copy is the unit block's size."
+    },
+    {
+      "text": "show(reach, t >= C2); reach.setAttribute(\"x1\", f2(X0 + rx)); reach.setAttribute(\"x2\", SX); reach.setAttribute(",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Dashed line from the ramp's end to the top of the stack."
+    },
+    {
+      "text": "show(twice, t >= GROW && t < P2); show(half, t >= SQ); show(sc, t < P2);",
+      "framing": true,
+      "why": "Which label shows in which phase."
+    },
+    {
+      "text": "<p class=\"fig-state\" aria-live=\"polite\" data-r=\"state\">In one reversal the piston goes from moving up to movin",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Resting sentence: one reversal, the block's height and width."
+    },
+    {
+      "text": "T: END, hold: 2500, frame, clear: () => show(sc, true),",
+      "framing": true,
+      "why": "Side panel, button and move timing; no engine fact."
+    },
+    {
+      "text": "done: \"At twice the rpm the speed changes twice as much in half the time; in the same time that is four times",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Ending sentence: twice the change in half the time, four times in the same time."
+    },
+    {
+      "text": "\"caption\": \"Computed from the exact motion of piston, rod and crank, in units of crank radius × rotation rate",
+      "framing": true,
+      "why": "Caption of 'Piston acceleration over one turn', unchanged words (a comma added before the new 'look' line)."
+    },
+    {
+      "text": "\"look\": \"Turn the crank, or press TDC and BDC, and compare the arrow at the two dead centers. Then choose the",
+      "claims": [
+        "FIG-L03-C01"
+      ],
+      "why": "New 'look' line: compare the two dead centers, then the very long rod makes them equal."
+    },
+    {
+      "text": "\"caption\": \"The force balance on the piston at three crank positions, as in step 4 above: load on the rod = ga",
+      "framing": true,
+      "why": "Caption of 'Gas force, inertia and the load on the rod', unchanged words (a comma added before the new 'look' line)."
+    },
+    {
+      "text": "\"look\": \"Choose a crank position, then move the engine speed and load and watch which way the rod is loaded. T",
+      "claims": [
+        "FIG-L03-C03",
+        "FIG-L03-C09"
+      ],
+      "why": "New 'look' line: choose a position, move speed and load, then lay the inertia force on the gas force."
+    },
+    {
+      "text": "\"about\": \"The big end is one example, with two bolts through the cap into the rod, and simplified shapes.\"",
+      "claims": [
+        "FIG-L03-C07"
+      ],
+      "why": "New 'about' line: one example of the big end, two bolts, simplified shapes."
+    },
+    {
+      "text": "\"title\": \"Twice the rpm, counted\",",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Title."
+    },
+    {
+      "text": "\"caption\": \"One reversal of the piston, from mid-stroke going up to mid-stroke going down, drawn as a block: i",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Caption."
+    },
+    {
+      "text": "\"about\": \"The ramp is drawn straight: it is the average over the reversal.\",",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "About line: the ramp is the average."
+    },
+    {
+      "text": "\"look\": \"The block is one reversal: how much the piston's speed changes, and how long that takes. Press \\\"Doub",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Look line."
+    },
+    {
+      "text": "\"after_text\": \"The most turns per second the limit allows is the limit ÷ (2 × stroke).\",",
+      "framing": true,
+      "why": "Placement anchor: quotes the lesson sentence after which the figure stands (a lesson fact, L03-C06)."
+    },
+    {
+      "text": "\"title\": \"Same displacement, same piston speed\",",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Title."
+    },
+    {
+      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores are in the ratio 1 t",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Caption."
+    },
+    {
+      "text": "\"look\": \"Press \\\"Run both at the same piston speed\\\" and watch the turn counters and the two bars.\",",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Look line."
+    },
+    {
+      "text": "\"about\": \"The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22 for the same displa",
+      "claims": [
+        "FIG-L03-C10"
+      ],
+      "why": "About line: an example, strokes 3 to 2, bores about 1 to 1.22."
+    }
+  ]
 }

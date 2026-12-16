@@ -300,8 +300,8 @@
   // near zero at the other two positions. Inertia = 20 x speed^2 x (1 + 1/R) at TDC and (1 - 1/R) at BDC, R = 3.5,
   // so even at full speed and light load the firing-TDC push (60) exceeds the inertia pull (about 26), as the lesson says.
   const RPARTS = {
-    gas: ["Gas force", "The push of cylinder pressure on the piston, toward the crank. Large only near TDC on the compression stroke."],
-    inertia: ["Inertia force", "At TDC the piston's own momentum carries it upward, and the rod must pull it back: this offsets the gas push. At BDC the rod must push the piston back up: this adds compression."],
+    gas: ["Gas force", "The push of cylinder pressure on the piston, toward the crank. Large only around firing TDC: the end of the compression stroke and the start of the power stroke."],
+    inertia: ["Inertia force", "At TDC the piston has to be turned back toward the crank: this takes away from the gas push, and whatever the gas force cannot supply, the rod must pull. At BDC the rod must push the piston back up: this adds compression."],
     net: ["Load on the rod", "Gas force minus the inertia part at TDC, or plus it at BDC. Right of the line: the rod is pushed (compression). Left: it is pulled (tension), which the rod cap and its rod bolts carry."],
   };
   // The big end, assembled round the crankpin (isometric; world X = crankshaft axis, Z = up). Simplified shapes.
