@@ -2,10 +2,23 @@
 
 Every lesson page is laid out by hand: someone reads the lesson, decides what belongs beside what, and writes the page. This file holds what stays the same from page to page. `.claude/skills/lesson-page/SKILL.md` says how to do the work, and `tools/lesson_page.py` checks it. The reference page is `courses/engine-mechanics/pages/L01.html`.
 
-Three kinds of rule:
-- **Fixed:** the checker fails the page. Do not work around it.
-- **Usual:** follow it unless the lesson gives a reason not to, and say so in the report.
-- **Yours:** decided by reading the lesson.
+Two kinds of rule:
+- **Fixed:** protects the reader: what is true, what is safe, what is hidden, what works. The check fails the page. There are no exceptions.
+- **Default:** a design decision that has worked. Follow it unless this lesson is better served another way. Then deviate, and write down why (see "Deviating"). The check lists deviations; it never fails one that has a reason.
+
+Everything not mentioned is decided by reading the lesson.
+
+**Fixed, all of it:** the words (below). Nothing meant for the tutor shows. Every figure and source number works. Text contrast. Usable at phone width, by keyboard, in both themes. Red and the triangle mean caution and nothing else, and a caution is never shown more quietly than its default. A look that has a meaning is never used for another one. Everything else in these files is a default.
+
+## Deviating
+Deviate when a default makes this passage harder to read, follow or find. "It looks better" is enough only if you can say what the reader gains.
+
+Put the reason where the deviation is, on the element: `data-why="the two tables are compared row by row, so they sit side by side"`. Styles a page needs for itself go in one `<style data-why="...">` block in that page, using the tokens where a token fits.
+
+- A deviation is judged by reading the page, with the default as the comparison: if the difference does not help, go back.
+- Report each one. The coordinator keeps the list in `design/deviations.md`: lesson, what, why, kept or not.
+- The second lesson that needs the same deviation is a sign that the system is missing something. Propose it as a component or a changed default, for every page.
+- Many deviations in one page mean the page or the system is wrong. Say which.
 
 ## What the page is for
 Someone reads one part, stops, and talks it over with a tutor. The page should read like a good textbook: calm, one thing at a time, easy to find your place in, easy to skim back through.
@@ -17,17 +30,19 @@ Someone reads one part, stops, and talks it over with a tutor. The page should r
 - Figure text comes from `figures.json`: `look` (one or two sentences above the drawing: what to do or watch for) and `about` (below it: how it was drawn, its limits, what it is a picture of).
 
 ## Layout
-| Rule | Kind |
+All defaults.
+
+| Default | Why |
 |---|---|
-| One reading column, 700px. Headings, text, lists and boxes share its left edge. Figures may run to 900px. Nothing hangs in a margin. | fixed |
-| Contents list on the left, a closed box above the title on narrow screens. | fixed |
-| The lesson is 3 to 6 parts (more for a long one). Each part ends with one stop box. The last has a single "End of the lesson" box that covers the last part and the end-of-lesson questions. | fixed |
-| 300 to 800 words of reading between stops, following the stops the tutor uses. | usual |
-| Part titles say what the part is about in plain words: "The words you need", not "Core definitions". | usual |
-| A heading for each idea, so a part can be skimmed from its headings. | usual |
-| A paragraph is at most about 90 words. Break where the thought turns. | usual |
-| A list that belongs to a sentence sits directly under it, indented. | fixed |
-| A figure sits with the idea it explains, next to the text that refers to it, not collected at the end. Reread any "below" or "further down" in the text after placing it. | yours |
+| One reading column, 700px. Headings, text, lists and boxes share its left edge. Figures may run to 900px. Nothing hangs in a margin. | The eye returns to one place. Text far from its heading was the first complaint. |
+| Contents list on the left, a closed box above the title on narrow screens. | Finding your place. |
+| The lesson is 3 to 6 parts (more for a long one). Each part ends with one stop box. The last has a single "End of the lesson" box that covers the last part and the end-of-lesson questions. | One clear thing to do at each stop. |
+| 300 to 800 words of reading between stops, following the stops the tutor uses. | About what a reader can talk over at once. |
+| Part titles say what the part is about in plain words: "The words you need", not "Core definitions". | The contents list should make sense before the lesson does. |
+| A heading for each idea, so a part can be skimmed from its headings. | Skimming and looking back. |
+| A paragraph is at most about 90 words. Break where the thought turns. | Dense paragraphs were reread or skipped. |
+| A list that belongs to a sentence sits directly under it, indented. | Otherwise it reads as a new topic. |
+| A figure sits with the idea it explains, next to the text that refers to it, not collected at the end. Reread any "below" or "further down" in the text after placing it. | Looking and reading at the same time. |
 
 ## What each look means
 A look has one meaning on every page. Do not borrow one for decoration.
@@ -45,7 +60,7 @@ A look has one meaning on every page. Do not borrow one for decoration.
 | Grey smaller text | a note that can be skipped |
 
 ## Parts to build with
-Write plain HTML with these. No inline styles, no `<style>` or `<script>`, no new classes. If the lesson needs something that is not here, stop and ask for it to be added for every page.
+Write plain HTML with these. They cover most passages. Try them first, then combine them, then deviate. No scripts in a page.
 
 ```html
 <section id="words" data-part="2" data-covers="Core definitions">
@@ -81,7 +96,7 @@ The script numbers the examples, adds "Show all steps", the stop boxes, the cont
 ## Choosing
 - **Vocabulary list:** only words the main text needs. A word used in one place is defined in that place.
 - **A light mention early, depth later:** keep it where its context is, and point to the later lesson.
-- **Two or more `kinds`, `grid` or boxes in a row** usually means the text needs rethinking, not more components. Two boxes in a row is the limit (fixed).
+- **Two or more `kinds`, `grid` or boxes in a row** usually means the text needs rethinking, not more components. More than two boxes in a row is rarely right.
 - **Numbers in a chain of working** go in `seq`, one step each, not in a paragraph.
 - **A gasoline and diesel difference** gets a box when the reader could otherwise carry away the wrong fact. A passage that is about the comparison stays as text.
 - **Figures** are never restyled, recoloured or redrawn to suit the page.

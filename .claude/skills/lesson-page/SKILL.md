@@ -13,15 +13,15 @@ You may edit only `courses/<d>/pages/<id>.html`. You do not change the lesson's 
 ## Work
 1. **Read the lesson as a learner.** Write down, in a line each: what each part is for, which idea each figure explains, what is hard, where a reader would stop.
 2. **Start the page:** `python3 tools/lesson_page.py new <id>`. It writes every learner sentence as plain HTML in lesson order, so nothing is retyped. Then compose: parts, headings, breaks, where figures go, which passages are lists, steps or boxes.
-3. **Check:** `python3 tools/lesson_page.py check <id>`. Fix every failure in the page. If only a change to the lesson or the shared styles would fix one, stop and report it.
+3. **Check:** `python3 tools/lesson_page.py check <id>`. Fix every failure in the page. If only a change to the lesson would fix one, stop and report it. Deviations are listed, not failed: read the list and ask of each whether the reader gains.
 4. **Build and read it:** `python3 tools/lesson_page.py build <id> --out <scratch folder>`. Open it in a browser and read from top to bottom, every word, at 1440px and 390px wide, in light and dark. Use each figure control, open every step, hover a part, a glossary word and a source number.
 5. **Write down what bothers you**, as a reader: where you lost your place, reread something, or could not tell what belonged to what. Fix it. Once more through steps 3 and 4, then stop: two rounds, not more.
 
 Passing the checks is not the goal. They catch lost words and broken structure; they cannot tell whether the page reads well.
 
 ## Report
-- The choices you made that the design language leaves to you, one line each.
-- Any **usual** rule you did not follow, and why.
+- The main choices you made, one line each.
+- Each deviation: what, why, and what the default looked like there. If you made none, say which passage came closest to needing one.
 - What bothered you and what you did about it. What still does.
 - Problems for others: sentences that are vague or wrong, a figure title or label that misleads, a component the language lacks.
 - The check's output, and screenshots at both widths.

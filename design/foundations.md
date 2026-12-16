@@ -8,7 +8,7 @@ The design system has three layers. Each one uses only what the layer above it d
 
 `tools/page/lesson.css` holds the values, once, as named tokens at the top of the file. Below that block no rule may contain a raw colour, font size, spacing value or radius (the check fails on one). The style guide page, built by `python3 tools/lesson_page.py guide --out <folder>`, shows every token, icon and component as the real stylesheet draws them, in both themes. If this file and the style guide disagree, fix one of them.
 
-To change the look of every lesson, change a token. To add a token, icon or component: show that nothing existing does the job, add it here and to the style guide, then use it. Never add one inside a single page.
+To change the look of every lesson, change a token. To add a token, icon or component: show that nothing existing does the job, then add it here and to the style guide. A single page may deviate from any default, with a reason ("Deviating" in `design/lesson-pages.md`); what two pages need belongs here.
 
 ## Colour
 Every colour has a job and is named for it.
