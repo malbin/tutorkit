@@ -110,7 +110,7 @@
     {
       "id": "L02-C05",
       "text": "Warm-up physics: torque = force x perpendicular distance from the axis; force = pressure x area; work in rotation = torque x angle in radians (2 pi per revolution).",
-      "where": "Prerequisites and warm-up (torque; pressure x area = force); Core mechanism, optional symbols note (work = torque x angle, radians; the lesson gives two turns as 4 pi)",
+      "where": "Prerequisites and warm-up (torque; pressure x area = force); Core mechanism, 'Pressure, size and speed: torque and power' (work = torque x angle, radians)",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "physics",
@@ -221,7 +221,7 @@
     {
       "id": "L02-C10",
       "text": "Gas work on the piston per cycle is the closed integral of p dV (the area of the p-V diagram).",
-      "where": "Core mechanism ('When does ... hold?')",
+      "where": "Core mechanism ('When does ... hold?'); Core mechanism, 'Pressure, size and speed: torque and power', first bullet",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -239,7 +239,7 @@
     {
       "id": "L02-C11",
       "text": "A four-stroke crank turns twice per cycle, 4 pi rad (about 12.57; one turn is 2 pi, about 6.28), so average torque = work per cycle / 4 pi: the same work per cycle gives the same average torque, more work gives more.",
-      "where": "Core mechanism ('When does ... hold?'), fifth bullet; optional symbols note, last bullet",
+      "where": "Core mechanism ('When does ... hold?'), last bullet before the number table; Core mechanism, 'Pressure, size and speed: torque and power', third bullet",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -521,8 +521,8 @@
     },
     {
       "id": "L02-C25",
-      "text": "Go deeper: mean effective pressure is work per cycle divided by swept volume, used to compare engines of different sizes.",
-      "where": "Counterexamples (Go deeper)",
+      "text": "Mean effective pressure is work per cycle divided by swept volume: the steady pressure that would do the same work in one stroke, so W = p_m V_s.",
+      "where": "Core mechanism, 'Pressure, size and speed: torque and power', second bullet",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -553,7 +553,7 @@
     {
       "id": "L02-C27",
       "text": "Gas work = push x distance = pressure x area x distance = pressure x volume swept, so it depends only on the pressures and the volume swept, not on the cylinder's shape; with a changing pressure the small steps p x dV are added up, and over a cycle that sum is the closed integral of p dV, in which the steps count as minus while the volume shrinks.",
-      "where": "Core mechanism ('When does ... hold?'), first four bullets; optional symbols note, first two bullets",
+      "where": "Core mechanism ('When does ... hold?'), first four bullets; Core mechanism, 'Pressure, size and speed: torque and power', first bullet",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "physics",
@@ -939,6 +939,28 @@
         }
       ],
       "note": "Generator (2026-12-13, Part 4 rewrite): pi (B/2)^2 = pi B^2/4. 3.1416 x 25 = 78.54 and 0.7854 x 100 = 78.54. Q09 asks for an area from a 4.0 in bore; the lesson states the relation, as it did before, and does not use that bore. | Generator (2026-12-13, fixes after review round 1): one line under the swept-volume formula says how to read pi, the raised 2, the dot and the 'about' sign. pi = 3.14159..., which rounds to 3.1416; the rest is notation."
+    },
+    {
+      "id": "L02-C45",
+      "text": "Power is the work done each second, P = 2 pi N T with N in turns per second. Average torque per cylinder of a four-stroke is p_m V_s / (4 pi), so torque goes with p_m B^2 S and power with p_m B^2 S N. One change at a time: p_m 10% higher gives 10% more torque and power; bore 10% wider (area 1.1^2 = 1.21) gives 21% more of each; stroke 10% longer gives 10% more of each; speed 10% higher gives the same torque and 10% more power. Gas work, before friction. Example: 1000 N m per cycle gives 1000 / (4 pi) = 79.6, about 80 N m; at 2000 rpm the power is 1000 x (2000 / 60) / 2 = 16 667 W, about 17 kW.",
+      "where": "Core mechanism, 'Pressure, size and speed: torque and power' (fourth bullet, formula line, table, the sentences after it, the numbers)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.3, eq. 2.13a, p. 46 (scan 0038 L)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, eqs. 2.19a and 2.20a, p. 50 (scan 0040 L)"
+        }
+      ],
+      "note": "Generator (2026-12-16): the pages cited were read for L02-C05, L02-C11 and L03-C31 and were not reopened for this claim. The proportions and the numbers are computed from the cited relations; the engine is made up."
     }
   ]
 }
