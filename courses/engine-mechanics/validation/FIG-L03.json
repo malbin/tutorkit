@@ -393,6 +393,345 @@
           "FIG-L03-F062"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T20:23:32+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T20:23:32+00:00",
+          "content_hash": "5ed56a94892ee708512432655e8a92f873e7d7ae73a7440cd237137c6af77e74",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "de5ce97",
+                "notes": "Delta review, technical focus; Gate A in depth, B-D light. The rendered page (http://localhost:8765/l03-page/L03.html) was driven in headless Edge (the shared browser pane was at its tab limit) with the page's clock and animation frames replaced by a controlled clock, so each one-press move could be stopped and read at any moment. Rod-load 'Lay the inertia force on the gas force': swept every position (firing TDC, exhaust TDC, BDC) x speed 0, 5, 13, 14, 19, 20, 50, 90, 100 % x load 0 and 100 %, reading the copy, the outline, the row's bars and the ending sentence at 0, 50, 60 and 100 % of the move and after the fade. In every state the copy's tail sits at the gas bar's tip, the copy has the inertia bar's signed length, its end and the outline match the row's own load bar exactly, the colour follows the sign, the layer clears and the button returns. Screenshots at mid-move and end for firing TDC and exhaust TDC. Twice-rpm: screenshots at 0, 1.7, 3.0, 4.2, 5.0 and 5.8 s; the block doubles in height, halves in width, the ramp carried on at the same steepness for the original time ends exactly at the top of four stacked unit blocks (2HU x WU/(WU/2) = 4HU). Stroke-speed: screenshots at 0, 1.2, 2.4 and 4.8 s; bars re-computed from eq. 2.5 (tall 3 units after half a turn vs short 2.854 after three quarters; both 6 at mid-run and 12 at the end; the turn counters end at 2 and 3); drawn bores 66 and 80.83 px with strokes 90 and 60 px give equal B^2 x L. Kinematics in C12 re-derived (speed at theta = +/-90 deg is exactly r omega for any rod ratio; average acceleration over the reversal x4 at double rpm, and the instantaneous value x4 at every crank angle). New citations checked on page images: Heywood pp. 43-45 (scans 0036 R, 0037), p. 195 (scan 0112 R), p. 732 (scan 0382 L; Fig. 13-19 also shows the gas pressure trace large only around firing TDC, consistent with the new RPARTS gas text). The shared oneMove helper was compared with the de5ce97 copy in l02-figures.js: same behaviour for a string 'done' and the default hold; the additions (start, hold, done as a function) are optional. Leftover minors F051-F053 (Gate B) were re-checked by diff: the code they concern (pistonAcceleration label column, bigEnd glow) is unchanged since de5ce97, so they are still present. Of the leftover notes only F062 is Gate A and is carried here; the B and D notes are carried by the teaching reviewer this round. Temporary page renders of the source TIFs were deleted; nothing in the repository was edited.",
+                "date": "2026-12-16"
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "de5ce97",
+                "notes": "Teaching focus: gates B, C and D examined in depth; Gate A light pass only (the technical reviewer carries the Gate A notes, so the former FIG-L03-F050/F062 is not carried here). Read the diff, the manifest, the current l03-figures.js (rodLoad, strokeSpeed, twiceRpm and the RPARTS/BPARTS texts) and oneMove in figure-kit.js. Ran every figure on the rendered page http://localhost:8765/l03-page/L03.html in my own headless Edge (port 9471, over the DevTools protocol; the Browser pane was at its tab cap and the Chrome extension was not connected), at 1280 px and at 375 px phone width, with screenshots through each move: 'Double the rpm' (frames at 1.3, 3.1, 4.3, 6.0 s and after the fade; the button came back), 'Lay the inertia force on the gas force' at firing TDC, exhaust TDC and BDC, at high speed and full load and again at full speed and light load, plus changing position and speed after a move, and 'Run both at the same piston speed' (frames during and at the end, and after the fade). Re-rendered the piston-acceleration drawing at 90 degrees, rod 3.5, for the leftover label findings. Could not check: real touch input on a phone, a screen reader, or the reduced-motion path in a live browser (read from code only: it jumps to the end state).",
+                "gates_examined_in_depth": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "de5ce97"
+          },
+          "sources_used": [
+            "heywood-1e: p. 43 (scan 0036 R: eq. 2.2 R_bs = B/L, eq. 2.3 R = l/a, L = 2a unnumbered, eq. 2.4), pp. 44-45 (scan 0037: eqs. 2.5, 2.9 on p. 44; eqs. 2.10, 2.11 and the 8-15 m/s range on p. 45), p. 195 (scan 0112 R), p. 732 (scan 0382 L: eq. 13.15 and Fig. 13-19), all on page images",
+            "courses/engine-mechanics/assessments/L03.json prompts Q12-Q17 (unchanged since de5ce97), for the leak check",
+            "none of the catalogued sources re-read: the teaching delta adds no new source fact",
+            "courses/engine-mechanics/lessons/L03.md and assessments/L03.json (for alignment and leak checks)",
+            "rendered page l03-page/L03.html: all four figures and all three one-press moves"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The three new moves are mechanically right over the whole range of every control: the laid-on inertia bar always ends exactly on the row's load bar with the right sign, the doubled-rpm block reaches exactly four unit blocks, and the two cylinders have equal displacement and travel exactly 12 units each in 2 and 3 turns. Two minor defects remain in the rod-load move's ending sentence: it describes the inertia force's direction in the bars' sense, which is the opposite of the lesson's direction for that force at both dead centers, and it stays on screen after the position, speed or load is changed, where it can describe a state that is no longer shown. Citation locators in two new claims are slightly off; the figures make no numerical claim that would leak a bank answer. | The two new figures work and prove their points. 'Same displacement, same piston speed' makes the speed limit concrete: 12 units each, 2 turns against 3. 'Twice the rpm, counted' shows twice the change in half the time as four stacked blocks, a counting picture that holds together. The new move in the rod-load figure has two minor teaching defects. Its end sentence stays on screen after the position, speed or load is changed, so it can describe a case that is no longer shown. And its sentences say which way the inertia force 'points' in the bars' rod-load sense, opposite to the lesson's definition at TDC and at BDC. The leftover label-leader and big-end-highlight minors are unchanged and still present. No figure gives a bank answer: the figures rehearse reasoning the lesson text already states, and give no numbers.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js rodLoad sentence() (BDC and TDC cases); claims/FIG-L03.json C09",
+              "description": "The ending sentences give the inertia force a direction in the bars' sense (its effect on the rod's load), not in the lesson's sense. BDC: 'the inertia force points the same way as the gas force'. TDC: 'the inertia force points back toward the pulled side'. The lesson defines the inertia force as the force needed for the reversal and says that at TDC it points toward the crank, the same way as the gas force ('That takes a force toward the crank, equal to the inertia force. The gas force pushes that way.'), and that at BDC it points away from the crank, against the gas force. So both sentences state the opposite direction to the lesson's for the same named force. The conclusions (subtracts at TDC, adds at BDC, which way the rod is loaded) are right.",
+              "evidence": "L03.md Core mechanism 4 'At either TDC' and 'At BDC'; Core definitions 'Both act toward the middle of the stroke'; eq. 13.15 p. 732: F_r = pA - m dSp/dt with dSp/dt toward the crank.",
+              "correction": "Word both cases as the effect on the load, e.g. BDC: 'At BDC the inertia part adds to the push on the rod, as the gas force does; at the end of the intake stroke there is almost no gas force, so the rod is pushed by the inertia part alone.' TDC: 'At TDC the inertia part takes away from the push: laid on from the tip of the gas bar, it goes back toward the pulled side ...'. Update C09's text to match.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F063",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js rodLoad: the [data-r=\"said\"] line (oneMove done text) vs choose() and the speed/load inputs",
+              "description": "The ending sentence stays under the bars after the move has faded, and it is not cleared when the learner picks another position or moves a slider (choose() and the input handlers call move.stop(), which does not touch the line). Observed: lay the inertia force at TDC on the exhaust stroke at high speed, then press 'TDC, compression stroke' and set the speed to zero; the line still reads that the rod is pulled (tension) by the whole inertia force, while the bars, the big end and the readout show a rod pushed by the gas force alone. The sentence is then false for the state on screen.",
+              "evidence": "Headless run with a controlled clock: said text identical after choose('fire') and after speed = 0; layer hidden, button back.",
+              "correction": "Clear the said line when the position, speed or load changes (in choose() and the two input handlers, or via an o.clear that empties it), so the sentence is shown only for the state it was made for.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F064",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L03.json C10 citation; C12 citation",
+              "description": "Two new locators are slightly off. C10 cites 'eqs. 2.2 (L = 2a)': on p. 43 eq. 2.2 is the bore/stroke ratio R_bs = B/L; L = 2a is printed without a number. C12 cites 'p. 44, eqs. 2.5 and 2.10': eq. 2.10 (S_p = ds/dt) is on p. 45 (right-hand page of scan 0037).",
+              "evidence": "Page images scan 0036 R (p. 43) and scan 0037 (pp. 44-45).",
+              "correction": "C10: 'p. 43, L = 2a (unnumbered, after eq. 2.3)'. C12: 'p. 44 eq. 2.5 and p. 45 eq. 2.10'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F065",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L03.json C12 text; l03-figures.js twiceRpm comment",
+              "description": "The claim equates 'mid-stroke' with crank 90 degrees either side of TDC. With a finite rod the piston is not at mid-stroke there: at 90 degrees it sits r(R - sqrt(R^2 - 1)) below it, about 0.15 r (some 7 % of the stroke) at R = 3.5. The page states no numbers and the factor of four holds for either choice of end points, so nothing a learner sees is wrong; only the claim's identification is loose.",
+              "evidence": "Eq. 2.5 (p. 44): s(90 deg) = sqrt(l^2 - r^2) < l = mid-stroke height.",
+              "correction": "Write 'from mid-turn to mid-turn (crank 90 degrees before TDC to 90 degrees after; the piston is then near, not exactly at, mid-stroke)', or keep the caption's 'mid-stroke' and drop the exact r omega values from the claim.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F066",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js strokeSpeed button 'Run both at the same piston speed'; figures.json stroke-speed title and look",
+              "description": "The figure keeps the two mean piston speeds equal, but the button and title say 'same piston speed'. The instantaneous speeds differ, and the bars show it: during the run the tall cylinder's bar is ahead or behind by up to about 0.65 units (for example 3.0 against 2.85 units a quarter of the way through). A reader who takes the label at its word may think the bars should rise together. The caption and the ending sentence say 'mean'.",
+              "evidence": "Distance from eq. 2.5 at p = 0.25: tall (180 deg, r = 1.5) 3.00, short (270 deg, r = 1) 2.854 units; largest gap 0.65 units at p = 0.2.",
+              "correction": "Use the standard term on the control and in the title: 'Run both at the same mean piston speed'; 'Same displacement, same mean piston speed'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F067",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js twiceRpm label 'twice the speed change'",
+              "description": "During the grow phase the label 'twice the speed change' sits at the height of the original block's top, beside its dashed outline, while the doubled block's top is one block higher. The label follows the figure's convention (middle of the block's right side), but next to the dashed line it can read as marking the original height as 'twice'.",
+              "evidence": "Screenshot at 1.7 s: label at y = Y0 - HU + 5, doubled block top at Y0 - 2 HU.",
+              "correction": "Optional: put a short dimension bracket along the doubled block's right side, or move the label up beside the doubled block's top.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F068",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js pistonAcceleration labelColumn (rod, wall, crankpin, crank, journal anchors)",
+              "description": "Re-checked against the current files (former FIG-L03-F051, which carried F039): the code it concerns is unchanged since de5ce97, so the defect is still present. No leaders cross, but at some crank angles a leader runs through another label's dot, so the label reads as belonging to the wrong part: the rod's leader passes through the 'Cylinder wall' dot near 90 deg for R = 3.5, and the crank-throw and crankpin leaders pass close to other dots near 108-111 and 276-294 deg.",
+              "evidence": "git diff de5ce97..HEAD shows no change to pistonAcceleration or the label helper.",
+              "correction": "Make the label helper also avoid leaders that pass within a dot's radius of another anchor, or nudge the anchors.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F069",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js rodLoad big end (.l03-push / .l03-pull drop-shadow)",
+              "description": "Re-checked against the current files (former FIG-L03-F052, which carried F040): unchanged since de5ce97, still present. The only cue for which parts carry the load is a 2-3 px drop-shadow glow, hard to see; the text below does all the work.",
+              "evidence": "Code unchanged; screenshot at TDC on the exhaust stroke shows only a faint glow on the cap edge.",
+              "correction": "Fill or outline the loaded parts clearly (and dim the others) in the push and pull states.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F070",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js piston-acceleration drawing labels (Cylinder wall, Connecting rod)",
+              "description": "Re-checked against the current files (former FIG-L03-F053, which carried F041): unchanged since de5ce97, still present. At about 90 deg (rod ratio 3.5) the 'Connecting rod' leader runs straight through the 'Cylinder wall' anchor dot, so the rod's label appears to lead from the wall.",
+              "evidence": "Code unchanged since de5ce97.",
+              "correction": "As for F051.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F071",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js BPARTS.shellU",
+              "description": "Carried, not re-checked (former FIG-L03-F062, which carried F050): The upper shell is described as sitting 'in the big end', while the lower shell 'sits in the rod cap', and the cap is itself 'the lower, removable part of the big end'. Read together, the two descriptions do not say where the upper shell is; the glossary's 'Big end' entry puts one half in the rod and the other in the cap.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "Say the upper shell sits in the rod's half of the big end.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L03-F072",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js rodLoad: oneMove 'said' line (layBox [data-r=\"said\"]) and choose() / slider handlers",
+              "description": "After 'Lay the inertia force on the gas force', the end sentence stays in the figure's line. Choosing another crank position or moving a slider stops a running move but does not clear the sentence. On the page: after the move at firing TDC, choosing 'TDC, exhaust stroke' still showed 'At TDC the inertia force ... still pushed (compression)' beside a pulled rod. After the exhaust move, choosing BDC still showed the exhaust sentence. After the BDC move, setting the speed to zero still described an inertia force the bars no longer show. A learner reads a wrong statement about the case on screen.",
+              "evidence": "Headless run: said() returned the previous position's sentence after each choose() and after sl('spd',0).",
+              "correction": "Clear the 'said' line (or restore an empty line) in choose() and in both slider handlers, as well as in stop().",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F073",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js rodLoad sentence(): 'the inertia force points back toward the pulled side' (TDC) and 'At BDC the inertia force points the same way as the gas force and adds on' (BDC)",
+              "description": "The lesson defines the inertia force as the force needed to reverse the piston, acting toward the crank at TDC (the same way as the gas force) and away from it at BDC (against the gas force). The move's new sentences say the opposite: at TDC it 'points back toward the pulled side', against the gas bar, and at BDC it 'points the same way as the gas force'. They describe the bar's sign, which is its effect on the rod's compression, as the force's direction. A learner who has just read 'At BDC ... it has to be accelerated away from the crank' meets a contradiction in the figure that sits under that text. At BDC the sentence also compares the inertia force with a gas force it then calls 'almost no gas force'. The caption avoids the problem by saying 'the inertia part'.",
+              "evidence": "L03.md Core definitions: 'Both act toward the middle of the stroke: at TDC toward the crank, at BDC away from it.' Move end sentences as rendered.",
+              "correction": "Speak of the effect on the rod, as the caption does: 'At TDC the reversal takes its share from the gas push, so the inertia part is laid back over the gas bar ...'; 'At BDC the rod has to push the piston up, so the inertia part adds to the push on the rod; with almost no gas force at the end of the intake stroke, the rod is pushed by the inertia part alone.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F074",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js pistonAcceleration labelColumn (rod, wall, crankpin, crank, journal anchors)",
+              "description": "Re-checked against the current files and the rendered page (former FIG-L03-F051, which carried F039): still present, and the code is unchanged in this diff. At 90 degrees with rod ratio 3.5 the 'Connecting rod' leader runs from the rod through the 'Cylinder wall' anchor dot, so the rod's label appears to lead from the wall. The angle is the one the height panel singles out. The other angles listed before (near 72, 108, 111, 273, 291, 306-309 degrees; the crank-throw and crankpin leaders near 108-111 and 276-294 degrees) were not re-measured.",
+              "evidence": "Rendered at 90°, R = 3.5: the 'Connecting rod' leader crosses the 'Cylinder wall' dot on the right wall.",
+              "correction": "Have the label helper avoid other anchors' dots (or route the rod's leader to the left side of the rod) at those angles.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F075",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js piston-acceleration drawing labels (Cylinder wall, Connecting rod)",
+              "description": "Re-checked (former FIG-L03-F053, which carried F041): still present; the same defect as the finding above, recorded separately before. At about 90 degrees (rod ratio 3.5) the 'Connecting rod' leader passes through the 'Cylinder wall' anchor dot, and the crossing test in the label helper does not catch a leader passing through another anchor.",
+              "evidence": "Same render as above.",
+              "correction": "Merge with the finding above when it is fixed: add an anchor-proximity test to the label helper.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F076",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l03-figures.js rodLoad big end: .l03-push / .l03-pull drop-shadow",
+              "description": "Re-checked against the current page (former FIG-L03-F052, which carried F040): still present; the big-end code is unchanged. The caption and text say the big end shows 'which parts carry it', but the only cue is a 2-3 px glow. When pulled, a faint red edge shows on the cap and the near bolt, while the lower shell and the far bolt look unchanged. When pushed, the upper shell looks like the lower one. The text under the drawing does all the work.",
+              "evidence": "Screenshots at exhaust TDC (pulled) and firing TDC (pushed), 1280 px.",
+              "correction": "Fill or outline the carrying parts in the push or pull colour (or dim the others) so the path can be seen without the text.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F077",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json twice-rpm placement (after_text 'Twice the change of speed in half the time is four times the acceleration.'); rendered Core mechanism 2",
+              "description": "The figure's anchor sentence ends the first bullet, but the figure is drawn after the whole list, so the bullet on a 10% longer stroke stands between the rpm argument and the figure that counts it out. A reader meets the stroke point, then a figure about rpm.",
+              "evidence": "Rendered order: rpm bullet, stroke bullet, then 'Twice the rpm, counted', then 'This is what r·ω² ... says'.",
+              "correction": "Put the stroke bullet after the figure (with the r·ω² sentence), or end the list after the rpm bullet.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F078",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js twiceRpm frame(): the ramp carried on from half width to full width, reaching 4 blocks",
+              "description": "In the last phase the doubled reversal's ramp is drawn on past its own end, to the original time, where it reaches four blocks, while the label 'in half the time' stays under it. The caption and the end sentence explain that this is the same steepness carried on, but nothing in the drawing marks the extension as not part of the reversal. A novice can read the four stacked blocks as 'the speed changes four times as much'. The sentence does say 'in the same time that is four times as much, so the acceleration ... is four times as large', so the point survives; it is the drawing alone that is ambiguous.",
+              "evidence": "Final frame: solid ramp from origin to the top of block 4, 'in half the time' still shown.",
+              "correction": "Draw the part beyond half the time dashed, with a short label such as 'same steepness, carried on', and hide 'in half the time' once the extension starts.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F079",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js rod-load (bars, sliders, big end, the new lay-on move) and piston-acceleration (state text, height chart), twice-rpm; assessments/L03.json Q13(b)-(c), Q14, Q17",
+              "description": "Re-checked because the diff changed the rod-load figure (former FIG-L03-F056 and FIG-L03-F060, the same point recorded twice, which carried F044, F048, F007, F013, F017, F022 and F025): still present and slightly extended. The sliders still show that the pull at TDC on the exhaust stroke grows with speed and does not change with load. The big end shows the pull path through the lower shell, cap and bolts. The new move now acts out the sign logic of Q17(a)-(c) at each dead center. 'Twice the rpm, counted' rehearses the 'why' of the squared factor that Q13(c) and Q14 ask for. Every one of these is stated in the lesson text, and the figures give no numbers, so the items stay derivable and partly independent. They are good evidence only if asked with the page closed, and no tutor note says so.",
+              "evidence": "Move end sentences per position; sliders; twice-rpm end sentence.",
+              "correction": "Add to the lesson's Check for understanding: ask Q13, Q14 and Q17 with the page closed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F080",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js colours: inertia bar and lay-on copy var(--intake); tension bar, pull arrow and lay-on outline var(--exhaust); twice-rpm block and ramp var(--exhaust), unit copies var(--intake)",
+              "description": "Re-checked because the diff added figures and the move (former FIG-L03-F057 and FIG-L03-F061, the same point recorded twice, which carried F045, F049, F014, F019, F023 and F026): still present and extended. The course's intake and exhaust gas colours are used for forces and, now, for the twice-rpm block (exhaust) and its counting copies (intake). In earlier lessons these colours mean intake and exhaust gas, so a learner may look for a link that is not there.",
+              "evidence": "twiceRpm: blk fill var(--exhaust), copies fill var(--intake); rodLoad move copy var(--intake).",
+              "correction": "Use neutral or force-specific colours for forces and for the counting blocks.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F081",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js viewBoxes on a 375 px phone: stroke-speed 420 wide with 13-unit labels; twice-rpm 440 with 15-unit labels; earlier figures as before",
+              "description": "Re-checked because the diff added figures (former FIG-L03-F059, which carried F047): still present and extended. At 375 px the stroke-speed drawing's labels ('narrow, long stroke', 'stroke 3', the 0 and 12 bar marks, the turn counters) render at about 8 px, small for the figure's key readings. The twice-rpm labels (15 units) are readable, about 10-11 px. Desktop sizes are fine.",
+              "evidence": "375 px screenshots of stroke-speed and twice-rpm.",
+              "correction": "Raise the stroke-speed text to 16-18 units, or stack its two cylinders on narrow screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F082",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js bigEnd(): near bolt drawn after the cap, far bolt before it (uprightCyl hull)",
+              "description": "Carried, not re-checked (former FIG-L03-F054, which carried F042): The two bolt heads, which sit the same way under the cap's shoulders, look different. The near head is painted on top of the cap, so its whole cylinder shows, including the part that would be hidden under the cap and behind its side face. The far head is painted before the cap and shows only as a small grey sliver, which is where the 'Rod bolt' label points. The drawing still reads as 'bolts come up through the cap into the rod', so this is a drawing-quality point only.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Clip the near bolt head behind the cap face, or point the label at the near bolt.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F083",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js piston-acceleration height-split chart, hint and TDC/BDC state text; assessments/L03.json Q13 (b)",
+              "description": "Carried, not re-checked (former FIG-L03-F055, which carried F043, F013 and F018): Besides 'At BDC it reverses more gently', the panel states Q13(b)'s causal chain almost word for word ('near TDC both lower the piston as the crank turns on, so they add; near BDC the crankpin rises while the rod's tilt still lowers the piston, so they oppose'). The lesson's core mechanism 3 says the same, and Q13's numbers (R = 3.8) still have to come from the learner, so this is not leakage beyond the lesson; Q13 is good evidence only if asked with the page closed.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Ask Q13 with the page closed (tutor note).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F084",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l03-figures.js height chart: drop from rod tilt plotted downward (ticks 0 and -0.1)",
+              "description": "Carried, not re-checked (former FIG-L03-F058, which carried F046): The trace is named 'drop from rod tilt' but plotted below zero with a '-0.1' tick, so at 90 degrees it reads as a drop of -0.15. The drawing's drop bar is a positive length. Plotting the effect on piston height as negative makes sense, but the name and the sign disagree, and a novice may stop to puzzle over a negative drop.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Name the trace 'change of height from rod tilt', or plot the drop as positive.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L03-F085",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
