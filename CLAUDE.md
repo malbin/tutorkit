@@ -24,6 +24,7 @@ Read README.md, `METHOD.md` (the tutoring protocol), `state/learner.md`, and the
 - Keep all subject-specific content under `courses/<domain>/`; avoid subject names in the reusable skills, METHOD.md and tooling.
 - Depth: the course `target_depth` (`depth-profiles.json`) governs objectives, sections, items and advancement. Never lower it because the learner is new: teach prerequisites as foundation objectives and scaffold. Depth, demonstrated proficiency and scaffolding are separate (METHOD §11).
 - Curriculum spines give topics and framing only; check every technical claim against the catalogued sources. Record deviations with a rationale. Never copy spine prose or quiz items.
+- When a lesson leaves out a reason or a term it needs, report the gap; never fill it from general knowledge. A writer fills it from the course's sources, and the change goes to review.
 - Routine teaching uses lessons whose validation state is `approved` (`study.py validation`). Run `/validate` for new or substantially changed material. Never record a validator outcome better than its findings, never exceed 3 rounds, and never approve failing material. Validator independence: give it the packet, not your rationale.
 - When an objective's text or depth changes after evidence exists, bump its version and keep the old one in `history`. Bump item versions when prompts or criteria change.
 - Do not claim validator effectiveness beyond what `calibration/` actually measured.
@@ -40,6 +41,7 @@ A completed lesson specifies objectives with IDs, prerequisites, core definition
 - `/debrief`: convert authentic practice into a factual journal entry and linked learning gaps; `quick` mode for on-the-spot questions.
 - `/audit`: the validator's checklist for one round (fresh context); no unapproved rewrites.
 - `/validate`: orchestrate Generate → Validate → Revise → Revalidate → Approve (max 3 rounds) and record the decision.
+- `/english-review`: clear, concise English for a lesson's text; a stage of the lesson pipeline that runs on new or substantially rewritten text without being asked, applies only rewrites that pass its independent checks, and reports only failures and gaps.
 - Building new lessons with agents: follow `templates/lesson-pipeline.md` (the stages, the model and effort for each, and what every brief must contain); the record of a past run is in `courses/<domain>/plans/`.
 
 ## Delegating work to agents
