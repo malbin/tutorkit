@@ -83,20 +83,25 @@ def index_css():
 
 
 def cover(folder):
-    """The index's picture: one of the course's own drawings (tools/export_cover.py), with the colours its figure uses."""
-    f, sheet = Path(folder) / "visuals" / "cover.svg", Path(folder) / "visuals" / "figures.css"
+    """The index's picture: one of the course's own drawings (tools/export_cover.py), with the colours its figure uses.
+    Returns its HTML, its CSS and a script. The script is the course's visuals/cover.js, when it has one: it moves the
+    drawing in a loop that starts from the still picture and has a pause and play button. The still picture is what shows
+    without scripts, with reduced motion and before the loop starts. Design: design/site-pages.md."""
+    f, sheet, move = (Path(folder) / "visuals" / n for n in ("cover.svg", "figures.css", "cover.js"))
     if not f.exists():
-        return "", ""
+        return "", "", ""
     svg, css = f.read_text(encoding="utf-8").strip(), sheet.read_text(encoding="utf-8") if sheet.exists() else ""
-    used = set(re.findall(r"var\((--x-[\w-]+)\)", svg))
+    js = move.read_text(encoding="utf-8").strip() if move.exists() else ""
+    used = set(re.findall(r"var\((--x-[\w-]+)\)", svg + js))
     def colours(text):
         return " ".join(f"{k}: {v};" for k, v in dict(re.findall(r"(--x-[\w-]+):\s*([^;]+);", text)).items() if k in used)
     dark = css.find("prefers-color-scheme: dark")
     light, night = colours(css[:dark]), colours(css[dark:css.find("}", dark)])
+    script = f"<script>{js}</script>" if js else ""
     return f'<div class="cover">{svg}</div>', f""".cover {{ {light} --brass: #b8863b; }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) .cover {{ {night} --brass: #d39a45; }} }}
 :root[data-theme="dark"] .cover {{ {night} --brass: #d39a45; }}
-"""
+""", script
 
 
 def site_css():
@@ -2439,7 +2444,7 @@ def index_page(domain, folder, course, built, practice=()):
                     + (f'<ul class="planned">{"".join(planned(t) for t in todo)}</ul>' if todo else "") + "</div>")
     first = next((l["id"] for l in course["lessons"] if l["id"] in built), None)
     lesson1 = f'<a href="{first}.html">Lesson 1</a>' if first else "Lesson 1"
-    picture, cover_css = cover(folder)
+    picture, cover_css, cover_js = cover(folder)
     go = f'<a class="go" href="{first}.html">Start with Lesson 1</a>' if first else ""
     title, repo = html.escape(course["title"]), html.escape(REPO_URL)
     return f"""{CHARSET}
@@ -2490,7 +2495,7 @@ def index_page(domain, folder, course, built, practice=()):
   </section>
   <footer><p>These pages save nothing you do. <a href="{ABOUT_FILE}">About this course</a></p></footer>
 </main>
-</div>
+</div>{cover_js}
 """
 
 
