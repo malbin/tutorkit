@@ -2598,6 +2598,24 @@ def document(body):
             + "</head>\n<body>\n" + rest + "</body>\n</html>\n")
 
 
+def write_atomic(path, text, newline=None):
+    """Writes text to path under a temporary name in the same folder, then puts it in place, so a reader never sees half a file.
+    The file gets the mode a new file would get (0o666 less the umask): mkstemp makes it 0600, which a web server running as
+    another user could not read. On failure the temporary file is removed and the old file stays."""
+    path = Path(path)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline=newline) as f:
+            f.write(text)
+        umask = os.umask(0)
+        os.umask(umask)
+        os.chmod(tmp, 0o666 & ~umask)
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+
 def build(domain, out, only=None, bare=False, sources=None, written=None, failed=None):
     """Writes the pages into the folder out and returns the paths of the lesson pages. sources: folder holding the course's source files
     (default courses/<d>/sources/files), for photo figures that have no tracked image in visuals/photos. written: a list
@@ -2616,14 +2634,7 @@ def build(domain, out, only=None, bare=False, sources=None, written=None, failed
     built, practice = [], []
 
     def write(name, body, whole=False):
-        fd, tmp = tempfile.mkstemp(prefix=f".{name}.", dir=target)
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
-                f.write(body if whole else wrap(body))
-            os.replace(tmp, target / name)
-        except BaseException:
-            os.unlink(tmp)
-            raise
+        write_atomic(target / name, body if whole else wrap(body))
         if written is not None:
             written.append(target / name)
 

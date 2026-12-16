@@ -19,10 +19,8 @@ import difflib
 import html
 import inspect
 import json
-import os
 import re
 import sys
-import tempfile
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -873,14 +871,7 @@ def build_page(domain, lesson_id, links=False, cache=None, sources=None, src=Non
 def write_atomic(path, text):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-        os.replace(tmp, path)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
+    B.write_atomic(path, text, newline="\n")
 
 
 # ---------------------------------------------------------------- new

@@ -262,6 +262,27 @@ class SiteBuild(unittest.TestCase):
             self.assertEqual(p.read_text(encoding="utf-8"), "old")
             self.assertEqual(os.listdir(out), ["x.html"])
 
+    def test_written_file_gets_normal_mode(self):
+        with tempfile.TemporaryDirectory() as out:
+            p = Path(out) / "x.html"
+            with mock.patch.object(build_site.os, "chmod", wraps=os.chmod) as chmod:
+                build_site.write_atomic(p, "page")
+            umask = os.umask(0)
+            os.umask(umask)
+            self.assertEqual(chmod.call_args[0][1], 0o666 & ~umask)
+            self.assertEqual(p.read_text(encoding="utf-8"), "page")
+            if os.name == "posix":
+                self.assertEqual(p.stat().st_mode & 0o777, 0o666 & ~umask)
+
+    def test_build_site_write_keeps_old_file_on_error(self):
+        with tempfile.TemporaryDirectory() as out:
+            p = Path(out) / "x.html"
+            p.write_text("old", encoding="utf-8")
+            with mock.patch.object(build_site.os, "replace", side_effect=OSError("disk full")), self.assertRaises(OSError):
+                build_site.write_atomic(p, "new")
+            self.assertEqual(p.read_text(encoding="utf-8"), "old")
+            self.assertEqual(os.listdir(out), ["x.html"])
+
 
 if __name__ == "__main__":
     unittest.main()
