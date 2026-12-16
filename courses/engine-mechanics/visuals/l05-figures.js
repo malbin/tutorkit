@@ -18,7 +18,7 @@
    fold-turns: the six firings of TM 9-8000's six (1-5-3-6-2-4) as numbered marks on a straight 720 degree strip, at 0, 120,
      ..., 600 degrees counted from cylinder 1's TDC on the compression stroke. One press ("Fold the second turn onto the
      first") moves the second turn (360 to 720) down and then 360 degrees to the left, so it lies under the first turn: the
-     marks land in three columns, 1 over 6, 5 over 2, 3 over 4, colored as the pairs of the six-cylinder crankshaft. */
+     marks land in three columns, 1 over 6, 5 over 2, 3 over 4, outlined as the pairs of the six-cylinder crankshaft. */
 (function () {
   "use strict";
   const K = window.FigureKit;
@@ -33,7 +33,11 @@
     power: ["Power", "color-mix(in srgb, var(--gas-hot) 70%, var(--fuel))"], exhaust: ["Exhaust", "var(--gas-burnt)"],
   };
   const PUSH = 145;                                   // TM 9-8000's example length of the useful push, in degrees
-  const PAIR = ["var(--intake)", "var(--exhaust)", "var(--ok)"];
+  // the three pairs are told apart by the style of their outline (solid, dashed, dotted), never by color: on this page the
+  // colors mean strokes, and one of each pair is on a different stroke from the other
+  const PAIR_DASH = ["none", "7 4", "0.1 5.5"];
+  const pairMark = (c, i, w) => { c.style.stroke = "var(--ink)"; c.style.strokeWidth = String(i == null ? 1.5 : w); c.style.strokeDasharray = i == null ? "" : PAIR_DASH[i]; c.style.strokeLinecap = i == null ? "" : "round"; };
+  const pairKey = (i, label) => `<span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${PAIR_DASH[i]}"/></svg>${label}</span>`;
   (function addStyle() {
     if (document.getElementById("l05-figures-css")) return;
     const s = document.createElement("style");
@@ -54,7 +58,7 @@
 .l5-check input { width: 18px; height: 18px; accent-color: var(--brass); }
 .l5-swatches { display: none; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
 .l5-swatches.on { display: flex; }
-.l5-swatches span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; background: var(--c); vertical-align: -1px; }
+.l5-swatches span { display: inline-flex; align-items: center; gap: 6px; }
 .fig.fig-ring { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .fig-ring .fig-engine svg { max-height: none; }
 @media (max-width: 760px) { .fig.fig-ring { grid-template-columns: 1fr; } }
@@ -88,7 +92,7 @@
 .l5-covered span { position: relative; z-index: 4; background: var(--panel); padding: 0 4px; }
 .l5-slide { margin-top: 12px; }
 .l5-note-push { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-.l5-line { margin-top: 12px; }
+.l5-line { margin: 0 0 10px; }
 .l5-line[hidden] { display: none; }
 .l5-rows > .fig-move { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .l5-ov { position: absolute; }
@@ -112,7 +116,7 @@
     vtype: ["V-type engine", "Two rows of cylinders set at an angle to each other, in the shape of a V, working one crankshaft. Two connecting rods, one from each bank, work on one crankpin."],
     opposed: ["Horizontally opposed engine", "The cylinders lie flat, 180° apart, on opposite sides of the crankshaft. Only one pair of cylinders is drawn here, and not how their rods join the crankshaft."],
     bank: ["Bank", "One row of cylinders. A V-type engine has two banks, one on each side of the V."],
-    angle: ["Angle between the banks", "90° in this drawing, the angle TM 9-8000 usually gives for a V-type engine. Some engines use a smaller angle."],
+    angle: ["Angle between the banks", "90° in this drawing, the angle the army manual usually gives for a V-type engine. Some engines use a smaller angle."],
     cylinder: ["Cylinder", "The round bore the piston moves up and down in. Seen end-on from the crankshaft, it looks like a tube."],
     piston: ["Piston", "Slides in the cylinder. Gas pressure pushes on it, and it passes the push to the connecting rod."],
     rod: ["Connecting rod", "Joins the piston to the crankshaft. In the V-type drawing, two rods share one crankpin."],
@@ -127,7 +131,7 @@
     const defs = [
       { key: "inline", title: "In-line engine", cx: 118, cy: 200, axes: [0], pin: 48, note: "all cylinders in one row; each has its own crank throw" },
       { key: "vtype", title: "V-type engine", cx: 150, cy: 200, axes: [-45, 45], pin: 22, note: "two cylinders, one in each bank, share one crankpin, so it carries two connecting rods" },
-      { key: "opposed", title: "Horizontally opposed engine", cx: 150, cy: 132, axes: [-90, 90], pin: null, note: "cylinders lie flat, on opposite sides of the crankshaft; one pair drawn. How the rods join the crankshaft is not drawn: TM 9-8000 says only that opposing cylinders share \u201ca common crankshaft journal\u201d" },
+      { key: "opposed", title: "Horizontally opposed engine", cx: 150, cy: 132, axes: [-90, 90], pin: null, note: "cylinders lie flat, on opposite sides of the crankshaft; one pair drawn. How the rods join the crankshaft is not drawn: the army manual says only that opposing cylinders share \u201ca common crankshaft journal\u201d" },
     ];
     for (const d of defs) {
       const cell = h("div", { class: "l5-panel" });
@@ -202,7 +206,7 @@
         const ag = part(LP, "angle", svg);
         el("path", { d: `M${C.x + r * Math.sin(a0)} ${C.y - r * Math.cos(a0)} A${r} ${r} 0 0 1 ${C.x + r * Math.sin(a1)} ${C.y - r * Math.cos(a1)}`, fill: "none", stroke: "var(--ink)", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, ag);
         halo(T(ag, C.x, C.y - r - 14, "90°", 16, { "text-anchor": "middle", "font-weight": 700 }));
-        halo(T(ag, C.x, C.y - r - 48, "TM 9-8000's", 12, { "text-anchor": "middle", fill: "var(--muted)" }));
+        halo(T(ag, C.x, C.y - r - 48, "the army manual's", 12, { "text-anchor": "middle", fill: "var(--muted)" }));
         halo(T(ag, C.x, C.y - r - 34, "usual angle", 12, { "text-anchor": "middle", fill: "var(--muted)" }));
         lab("rod", [(cyls[0].P.x + pin.x) / 2, (cyls[0].P.y + pin.y) / 2], 8, 246, "Connecting rods", "start");
         lab("crankpin", [pin.x + 4, pin.y + 4], 292, 246, "Crankpin", "end");
@@ -225,7 +229,7 @@
     throw: ["Crank throw", "The offset part of the crankshaft that carries a crankpin: the crankpin and the two side pieces that hold it out from the main journals."],
     crankpin: ["Crankpin", "The offset pin each connecting rod's lower end turns on. It goes round a circle as the crankshaft turns."],
     journal: ["Main journal", "A smooth surface on the crankshaft's own center line. It does not move up and down."],
-    cylinder: ["Cylinder", "The bore each piston slides in. The cylinders are numbered 1 to 6 from the left, as TM 9-8000 numbers them in its example."],
+    cylinder: ["Cylinder", "The bore each piston slides in. The cylinders are numbered 1 to 6 from the left, as the army manual numbers them in its example."],
     piston: ["Piston", "Rises and falls as its throw goes round."],
     rod: ["Connecting rod", "Joins each piston to its crankpin. Seen from the side, the rod swings toward and away from you, so it looks straight."],
     tdc: ["TDC", "The highest point of the piston's travel."],
@@ -347,12 +351,12 @@
       <p class="fig-state" aria-live="polite" data-r="state"></p>
       <label class="fig-speed">Turn the crankshaft <input type="range" min="0" max="720" step="1" value="0" data-a="turn" aria-label="Turn the crankshaft, crank angle in degrees from 0 to 720"></label>
       <label class="l5-check"><input type="checkbox" data-a="pairs"> Show pairs</label>
-      <div class="l5-swatches" data-r="sw"><span style="--c: ${PAIR[0]}">1 and 6</span><span style="--c: ${PAIR[1]}">2 and 5</span><span style="--c: ${PAIR[2]}">3 and 4</span></div>
+      <div class="l5-swatches" data-r="sw">${pairKey(0, "1 and 6")}${pairKey(1, "2 and 5")}${pairKey(2, "3 and 4")}</div>
       <p class="fig-hint">The crankshaft turns clockwise as you look at the end view in this drawing. Which way a real engine turns, and how its cylinders are numbered, come from its manual.</p>`;
     const R_ = k => side.querySelector(`[data-r="${k}"]`), slider = side.querySelector('[data-a="turn"]'), chk = side.querySelector('[data-a="pairs"]');
     let phi = 0, pairs = false, svgW = 640;
     function paint() {
-      const col = i => pairs ? PAIR[PAIR_OF[i]] : "var(--metal)";
+      const col = () => "var(--metal)";
       for (let i = 0; i < 6; i++) {
         const base = PAIRS[PAIR_OF[i]].base, al = base + phi;
         const k = sliderCrank(al, A, RR);
@@ -363,20 +367,20 @@
         rods[i].setAttribute("y1", P); rods[i].setAttribute("y2", pinY);
         pis[i].body.setAttribute("y", P - 14); pis[i].pinc.setAttribute("cy", P);
         pis[i].body.style.fill = col(i);
-        badges[i].style.stroke = pairs ? PAIR[PAIR_OF[i]] : "var(--ink)"; badges[i].style.strokeWidth = pairs ? 4 : 1.5;
+        pairMark(badges[i], pairs ? PAIR_OF[i] : null, 3.5);
       }
       // end view
       const pts = PAIRS.map(p => { const a = rad(p.base + phi); return { x: O.x + RH * Math.sin(a), y: O.y - RH * Math.cos(a), a }; });
       PAIRS.forEach((p, i) => {
-        const c = pairs ? PAIR[i] : "var(--metal)", q = pts[i];
-        hand[i].ln.setAttribute("x2", q.x); hand[i].ln.setAttribute("y2", q.y); hand[i].ln.style.stroke = c;
+        const c = "var(--metal)", q = pts[i];
+        hand[i].ln.setAttribute("x2", q.x); hand[i].ln.setAttribute("y2", q.y); hand[i].ln.style.stroke = c; hand[i].ln.style.strokeDasharray = pairs ? ["none", "12 7", "0.1 12"][i] : "";
         hand[i].dot.setAttribute("cx", q.x); hand[i].dot.setAttribute("cy", q.y); hand[i].dot.style.fill = c;
         // labels beyond the end dot: hands pointing sideways get a label anchored away from the dot, so it never runs into it
         const sx = Math.sin(q.a), side = Math.abs(sx) > 0.7;
         const LR = side ? RH + 18 : RH + 27;
         hand[i].lab.setAttribute("x", O.x + LR * sx); hand[i].lab.setAttribute("y", O.y - LR * Math.cos(q.a) + 5);
         hand[i].lab.setAttribute("text-anchor", side ? (sx > 0 ? "start" : "end") : "middle");
-        hand[i].lab.style.fill = pairs ? c : "var(--ink)";
+        hand[i].lab.style.fill = "var(--ink)";
       });
       // 120 degrees between the hand "1 and 6" and the next one clockwise ("3 and 4")
       const a0 = rad(phi), a1 = a0 + rad(120), r = 34;
@@ -424,7 +428,7 @@
 
   /* ------------------------------------------------------------------------------------------------ ring */
   const RP = {
-    push: ["A cylinder's useful push", "The part of a power stroke that pushes usefully: about 145° of crank rotation in TM 9-8000's example. The exhaust valve opens before BDC, so the stroke's last part gives little."],
+    push: ["A cylinder's useful push", "The part of a power stroke that pushes usefully: about 145° of crank rotation in the army manual's example. The exhaust valve opens before BDC, so the stroke's last part gives little."],
     overlap: ["Power overlap", "Where one cylinder's push starts before the previous one has ended, so two cylinders push at once."],
     nopush: ["No push", "Where no cylinder is pushing. The flywheel alone carries the crankshaft and its load through it."],
     ring: ["The 720° ring", "The ring stands for the whole 720° cycle, two turns of the crankshaft, with 0° at the top. One crank degree is half a degree round the ring."],
@@ -564,12 +568,12 @@
     host.appendChild(root);
     root.innerHTML = `
       <p class="fig-hint" style="margin:0 0 8px">Firing order 1-5-3-6-2-4, top to bottom. Every bar is one cylinder's 720° cycle. The scale is crank angle counted from now, the moment cylinder 1 is at TDC on the compression stroke: 360° before now at the left, 360° after now at the right.</p>
+      <div class="fig-controls l5-line" hidden><button type="button" data-m="line">Line them up</button></div>
       <div class="l5-axis" aria-hidden="true"></div>
       <div class="l5-rows"></div>
       <div class="l5-swatchline" style="margin-top:6px"></div>
       <div class="l5-slide" hidden><label class="fig-speed">Move the pointer <input type="range" min="0" max="720" step="1" value="360" aria-label="Move the pointer: crank angle from 360 degrees before now to 360 degrees after now"></label>
         <p class="l5-note-push" data-r="push"></p></div>
-      <div class="fig-controls l5-line" hidden><button type="button" data-m="line">Line them up</button></div>
       <p class="fig-state" aria-live="polite" data-r="state"></p>`;
     const axis = root.querySelector(".l5-axis"), rowsBox = root.querySelector(".l5-rows");
     // the scale counts from now (cylinder 1 at TDC on the compression stroke), so no stroke name sits above all six bars
@@ -709,7 +713,7 @@
       },
       frame: p => ov.forEach(o => paintCopy(o, slid(o.k, p))),
       clear: () => { rows.forEach(r => { r.read.style.visibility = ""; }); layer.replaceChildren(); ov = []; },
-      done: "Each bar moved left by its firing delay, 120° for each place after cylinder 1, and now matches cylinder 1's: every cylinder runs the same cycle, only later. A bar that had to move X degrees left had its own TDC on the compression stroke X degrees after now, so at now that cylinder was X degrees before it.",
+      done: "Each bar moved left by its firing delay, 120° for each place after cylinder 1, until it matched cylinder 1's: every cylinder runs the same cycle, only later. A bar that had to move X degrees had its own TDC on the compression stroke X degrees after now, so at now that cylinder was X degrees before it. 600° before is the same as 120° after, because a whole cycle is 720°.",
     });
     slider.addEventListener("input", () => { lineMove.stop(); state.x = +slider.value; redraw(); });
     redraw();
@@ -723,7 +727,7 @@
     host.appendChild(box);
     box.appendChild(h("p", { class: "fig-hint", style: "margin:0 0 8px" }, "The army manual's six, firing order 1-5-3-6-2-4. Degrees count from cylinder 1's TDC on its compression stroke."));
     const svg = el("svg", { viewBox: `0 0 ${FOLD_W} 270`, role: "img", "aria-label": "A strip for the 720 degree cycle with the six cylinders' compression TDCs marked every 120 degrees: 1 at 0, 5 at 120, 3 at 240, 6 at 360, 2 at 480, 4 at 600" }, box);
-    const PAIR_OF = { 1: 0, 6: 0, 2: 1, 5: 1, 3: 2, 4: 2 };
+    const PAIR_OF = { 1: 0, 6: 0, 2: 1, 5: 1, 3: 2, 4: 2 };       // as the six-crankshaft figure: 1 and 6, 2 and 5, 3 and 4
     const half = (g, from, dy) => {
       el("rect", { x: FX(from), y: FY + dy, width: FX(from + 360) - FX(from), height: 12, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1 }, g);
       [0, 120, 240].forEach(d => {
@@ -753,8 +757,7 @@
     side.innerHTML = `<div class="fig-controls"><button type="button" data-m="fold">Fold the second turn onto the first</button></div>
       <p class="fig-state" aria-live="polite" data-r="state">Six firings, 120° apart, fill the two turns of one cycle.</p>`;
     const color = on => [first, copy].forEach(g => g.querySelectorAll("[data-cyl] circle").forEach(c => {
-      c.style.stroke = on ? PAIR[PAIR_OF[c.parentNode.dataset.cyl]] : "var(--ink)";   // as the six-crankshaft figure's pair badges
-      c.style.strokeWidth = on ? "4" : "1.5";
+      pairMark(c, on ? PAIR_OF[c.parentNode.dataset.cyl] : null, 3.5);        // the outline styles of the six-crankshaft figure's pairs
     }));
     oneMove(host, side.querySelector('[data-m="fold"]'), side.querySelector('[data-r="state"]'), layer, {
       T: 2600, hold: 2500,
@@ -767,7 +770,7 @@
         color(p >= 1);
       },
       clear: () => { second.style.visibility = ""; color(false); copy.removeAttribute("transform"); },
-      done: "The second turn lies under the first: 1 and 6, 5 and 2, 3 and 4 reach TDC at the same crankshaft position, one turn (360°) apart. So when one of a pair is at TDC on its compression stroke, the other is at TDC on its exhaust stroke, and an in-line six needs its throws to point only three ways, two throws each way.",
+      done: "The second turn slid under the first, and 1 and 6, 5 and 2, 3 and 4 landed together: each pair reaches TDC at the same crankshaft position, one turn (360°) apart. So when one of a pair is at TDC on its compression stroke, the other is at TDC on its exhaust stroke, and an in-line six needs its throws to point only three ways, two throws each way.",
     });
   }
 

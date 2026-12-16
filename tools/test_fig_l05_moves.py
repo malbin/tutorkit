@@ -7,7 +7,7 @@ would press it, with the clock slowed so the drawing can be read at many moments
 - fold-turns: the six marks stand at 0, 120, ..., 600 degrees of a 720 degree strip, in the firing order 1-5-3-6-2-4, each
   120 degrees after the one before; during the move the second turn only moves down and then to the left, never past one
   turn; at the end it lies one turn (360 degrees) to the left, under the first, and the marks stand in three columns,
-  1 over 6, 5 over 2, 3 over 4, each column 360 degrees apart and in one pair color. No two labels overlap at any moment.
+  1 over 6, 5 over 2, 3 over 4, each column 360 degrees apart and in one outline style per pair, never in a stroke color. No two labels overlap at any moment.
 - Line them up: the button is there only once every row is uncovered. At every sampled moment each row's copy fills the
   same 720 degree window, its strokes are the ones the cylinder is on at that point of its own cycle, shifted to the left
   by how far the bar has moved (a stroke leaving the left end comes back in at the right with its own name), the slide
@@ -35,12 +35,14 @@ ORDER = [1, 5, 3, 6, 2, 4]                      # TM 9-8000's six (claim FIG-L05
 STROKES = ["intake", "compression", "power", "exhaust"]
 PARTNER = {1: 6, 5: 2, 3: 4}
 
-FOLD_SAID = ("The second turn lies under the first: 1 and 6, 5 and 2, 3 and 4 reach TDC at the same crankshaft position, "
-             "one turn (360°) apart. So when one of a pair is at TDC on its compression stroke, the other is at TDC on its "
-             "exhaust stroke, and an in-line six needs its throws to point only three ways, two throws each way.")
-LINE_SAID = ("Each bar moved left by its firing delay, 120° for each place after cylinder 1, and now matches cylinder 1's: "
-             "every cylinder runs the same cycle, only later. A bar that had to move X degrees left had its own TDC on the "
-             "compression stroke X degrees after now, so at now that cylinder was X degrees before it.")
+FOLD_SAID = ("The second turn slid under the first, and 1 and 6, 5 and 2, 3 and 4 landed together: each pair reaches TDC "
+             "at the same crankshaft position, one turn (360°) apart. So when one of a pair is at TDC on its compression stroke, "
+             "the other is at TDC on its exhaust stroke, and an in-line six needs its throws to point only three ways, two "
+             "throws each way.")
+LINE_SAID = ("Each bar moved left by its firing delay, 120° for each place after cylinder 1, until it matched cylinder 1's: "
+             "every cylinder runs the same cycle, only later. A bar that had to move X degrees had its own TDC on the "
+             "compression stroke X degrees after now, so at now that cylinder was X degrees before it. 600° before is the "
+             "same as 120° after, because a whole cycle is 720°.")
 
 
 def stroke_at(k, d, slid):
@@ -85,7 +87,7 @@ addEventListener("load", () => setTimeout(async () => {
     { const f = fig("fold-turns"), b = f.querySelector('[data-m="fold"]');
       const svg = f.querySelector("svg"), vb = svg.viewBox.baseVal;
       const marks = half => [...f.querySelectorAll(`[data-half="${half}"] [data-cyl]`)].map(g => { const c = g.querySelector("circle");
-        return { cyl: +g.dataset.cyl, deg: +g.dataset.deg, cx: +c.getAttribute("cx"), cy: +c.getAttribute("cy"), stroke: c.style.stroke }; });
+        return { cyl: +g.dataset.cyl, deg: +g.dataset.deg, cx: +c.getAttribute("cx"), cy: +c.getAttribute("cy"), stroke: c.style.stroke, dash: c.style.strokeDasharray }; });
       res.fold = { first: marks("first"), second: marks("second"), scale: svg.getBoundingClientRect().width / vb.width,
         sizes: [...f.querySelectorAll("svg text")].map(t => +t.getAttribute("font-size")),
         strip: [...f.querySelectorAll('[data-half="first"] > rect, [data-half="second"] > rect')].map(r => [+r.getAttribute("x"), +r.getAttribute("width")]) };
@@ -264,8 +266,9 @@ class Moves(unittest.TestCase):
                 partner = next(c for c, p in PARTNER.items() if p == m["cyl"])
                 self.assertAlmostEqual(m["cx"] + end["dx"], top[partner]["cx"], places=3, msg=m)  # lands under its partner
                 self.assertEqual(m["deg"] - top[partner]["deg"], 360)                           # one turn apart
-                self.assertTrue(m["stroke"] and m["stroke"] == top[partner]["stroke"], m)       # one color per pair
-            self.assertEqual(len({m["stroke"] for m in end["marks"]}), 3)
+                self.assertTrue(m["dash"] and m["dash"] == top[partner]["dash"], m)             # one outline style per pair
+                self.assertEqual(m["stroke"], "var(--ink)", m)                                  # never a stroke color
+            self.assertEqual(len({m["dash"] for m in end["marks"]}), 3)
             self.assertEqual(mv["said"], FOLD_SAID)
             self.check_button(mv, "Fold the second turn onto the first")
             self.check_same(fold["drawn"])

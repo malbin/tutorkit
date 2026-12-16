@@ -17,6 +17,11 @@
    "date": "2026-12-16",
    "by": "generator (claude-opus-5-5), two one-press moves for L05; not yet reviewed",
    "change": "FIG-L05-C15 (new fold-turns figure) and FIG-L05-C16 (the stroke chart's Line them up move) added."
+  },
+  {
+   "date": "2026-12-16",
+   "by": "generator (claude-opus-5-5), round-1 fixes; not yet re-reviewed",
+   "change": "Pairs marked by outline style instead of stroke colors (fold and Show pairs); C16 adds 600 before = 120 after; figure texts name the army manual."
   }
  ],
  "claims": [
@@ -305,7 +310,7 @@
   {
    "id": "FIG-L05-C15",
    "text": "Fold figure for TM's six (firing order 1-5-3-6-2-4): the cylinders reach TDC on the compression stroke at 0, 120, 240, 360, 480 and 600 degrees of the 720-degree cycle, counted from cylinder 1's (1, 5, 3, 6, 2, 4); moving the second turn (360 to 720) back by one turn lays 6 on 1, 2 on 5 and 4 on 3, so each pair reaches TDC at the same crankshaft position, 360 degrees apart: when one is at TDC on its compression stroke the other is at TDC on its exhaust stroke; in an in-line six the six firings therefore need only three throw directions, two cylinders on each.",
-   "where": "l05-figures.js foldTurns and its 'Fold the second turn onto the first' button; figures.json fold-turns",
+   "where": "l05-figures.js foldTurns and its 'Fold the second turn onto the first' button; figures.json fold-turns; the closing sentence and resting sentence",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "principle",
@@ -318,11 +323,11 @@
      "loc": "para 2-15 a, p. 2-17 (720 degrees per cycle); Fig. 2-26, p. 2-19 (firing order 153624); Fig. 3-35, p. 3-21 (throws of 1 and 6, 2 and 5, 3 and 4 point the same way)"
     }
    ],
-   "note": "Same chain as L05's 'Pistons that move together' (even spacing 720 / 6 = 120; place k in the firing order fires 120 k after cylinder 1). Places 3, 4 and 5 (cylinders 6, 2, 4) are 360 after places 0, 1 and 2 (cylinders 1, 5, 3). Pairs agree with TM Fig. 3-35. Three throw directions: a piston of an in-line engine is at TDC when its throw points straight up, so the six TDC positions, taken modulo 360, give the throw directions, and there are three. The strip shows only TDC on the compression stroke, not strokes; the colors are the six-crankshaft figure's pair colors. Checked in tools/test_fig_l05_moves.py from the drawing's own coordinates during and after the move."
+   "note": "Same chain as L05's 'Pistons that move together' (even spacing 720 / 6 = 120; place k in the firing order fires 120 k after cylinder 1). Places 3, 4 and 5 (cylinders 6, 2, 4) are 360 after places 0, 1 and 2 (cylinders 1, 5, 3). Pairs agree with TM Fig. 3-35. Three throw directions: a piston of an in-line engine is at TDC when its throw points straight up, so the six TDC positions, taken modulo 360, give the throw directions, and there are three. The strip shows only TDC on the compression stroke, not strokes; the pairs are marked by outline style (solid, dashed, dotted), as in the six-crankshaft figure's Show pairs, not by color, because the page's colors mean strokes. Checked in tools/test_fig_l05_moves.py from the drawing's own coordinates during and after the move."
   },
   {
    "id": "FIG-L05-C16",
-   "text": "'Line them up' on the stroke chart: each bar slides to the left by its firing delay after cylinder 1, 120 degrees times its place in the firing order, until every bar matches cylinder 1's; the window stays 720 degrees wide, so a stroke that leaves the left end comes back in at the right with its own name. Since each bar then shows its own TDC on the compression stroke at now, a cylinder that fires X degrees after cylinder 1 was X degrees before that TDC at now, the lesson's first rule.",
+   "text": "'Line them up' on the stroke chart: each bar slides to the left by its firing delay after cylinder 1, 120 degrees times its place in the firing order, until every bar matches cylinder 1's; the window stays 720 degrees wide, so a stroke that leaves the left end comes back in at the right with its own name. Since each bar then shows its own TDC on the compression stroke at now, a cylinder that fires X degrees after cylinder 1 was X degrees before that TDC at now, the lesson's first rule. A bar that moved more than 360 degrees (600 for cylinder 4) ends 120 degrees after its TDC on the compression stroke, since 600 before is 120 after in a 720-degree cycle.",
    "where": "l05-figures.js strokeChart 'Line them up' button (only once all six rows are uncovered)",
    "status": "reasoning",
    "kind": "simplified-model",

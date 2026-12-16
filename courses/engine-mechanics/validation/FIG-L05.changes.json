@@ -1,603 +1,181 @@
 {
   "artifact": "FIG-L05",
-  "since": "bae2624",
-  "note": "Changes since bae2624, the last commit whose FIG-L05 content hashes to the current approval (53f17c0 holds it too; later commits changed the shared figure-kit.js and figures.css for other sets). For the hand-laid page every L05 figure gained a 'look' line (what to do with it) and an 'about' line (what is simplified, whose numbers they are). Two one-press moves were added: a new figure, 'One cycle folded onto one turn' (fold-turns, claim C15), and 'Line them up' on the stroke chart (C16). The shared one-press helper came into figure-kit.js unchanged from Lesson 3's branch. Lines from other sets' entries in the shared figures.json and figures.css are marked as such.",
+  "since": "ea5148b",
+  "note": "Round-1 fixes since ea5148b, the commit recording review round 1. Pairs are marked by outline style (solid, dashed, dotted) instead of the stroke colors, in the fold and in Show pairs; the Line them up button sits above the bars; both closing sentences are in the past tense, and Line them up's says why 600 degrees before is 120 after; figure texts say 'the army manual' (credit lines keep TM 9-8000); the Fig. 3-35 look line no longer asks for its printed numbers to be read.",
   "changes": [
     {
-      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 o",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced ",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyb",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "const HOLD = 2200, FADE = 700;",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "if (!run) return;",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "if (o.clear) o.clear();",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "if (run) return;",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "if (o.start) o.start();",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "o.frame(still ? 1 : 0);",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "if (run !== me) return;",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimati",
-      "framing": true,
-      "why": "Shared one-press helper in figure-kit.js, copied unchanged from Lesson 3's branch (2503664) and already used by FIG-L02; timing and interaction only, no fact."
-    },
-    {
-      "text": "covered. After all are uncovered: a pointer control and the 145 degree push on each row, a",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "\"Line them up\": each bar slides left by its firing delay after cylinder 1 (120 degrees per",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "every bar is cylinder 1's; the window stays 720 degrees wide, so a stroke leaving the left",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "fold-turns: the six firings of TM 9-8000's six (1-5-3-6-2-4) as numbered marks on a straig",
+      "text": "marks land in three columns, 1 over 6, 5 over 2, 3 over 4, outlined as the pairs of the six-cylinder crankshaft.",
       "claims": [
         "FIG-L05-C15"
       ]
     },
     {
-      "text": "..., 600 degrees counted from cylinder 1's TDC on the compression stroke. One press (\"Fold",
+      "text": "the three pairs are told apart by the style of their outline (solid, dashed, dotted), never by color",
+      "framing": true,
+      "why": "code comment on how pairs are drawn (review note FIG-L05-F012)"
+    },
+    {
+      "text": "const PAIR_DASH = [\"none\", \"7 4\", \"0.1 5.5\"];",
+      "framing": true,
+      "why": "drawing style: outline dash patterns for the three pairs"
+    },
+    {
+      "text": "const pairMark = (c, i, w) =>",
+      "framing": true,
+      "why": "drawing style: sets a pair mark's outline"
+    },
+    {
+      "text": "const pairKey = (i, label) =>",
+      "framing": true,
+      "why": "drawing style: key swatch with the pair's outline"
+    },
+    {
+      "text": ".l5-swatches span { display: inline-flex;",
+      "framing": true,
+      "why": "layout"
+    },
+    {
+      "text": ".l5-line { margin: 0 0 10px; }",
+      "framing": true,
+      "why": "layout: Line them up button now above the bars"
+    },
+    {
+      "text": "the angle the army manual usually gives for a V-type engine.",
       "claims": [
-        "FIG-L05-C15"
+        "FIG-L05-C08"
       ]
     },
     {
-      "text": "first\") moves the second turn (360 to 720) down and then 360 degrees to the left, so it li",
+      "text": "How the rods join the crankshaft is not drawn: the army manual says only that",
       "claims": [
-        "FIG-L05-C15"
+        "FIG-L05-C08"
       ]
     },
     {
-      "text": "marks land in three columns, 1 over 6, 5 over 2, 3 over 4, colored as the pairs of the six",
+      "text": "\"the army manual's\", 12,",
       "claims": [
-        "FIG-L05-C15"
+        "FIG-L05-C08"
       ]
     },
     {
-      "text": "const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * p);",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".l5-line { margin-top: 12px; }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".l5-line[hidden] { display: none; }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".l5-rows > .fig-move { position: absolute; inset: 0; z-index: 6; pointer-events: none; }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".l5-ov { position: absolute; }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".l5-ov .l5-bar { height: 100%; box-sizing: border-box; }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".l5-ovread { position: absolute; font-size: 14px; color: var(--ink); white-space: nowrap; ",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".fig.fig-fold5 { display: block; }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": ".fig-fold5 .fig-engine svg { width: 100%; height: auto; max-width: 560px; display: block; ",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "<div class=\"fig-controls l5-line\" hidden><button type=\"button\" data-m=\"line\">Line them up<",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const lineBox = root.querySelector(\".l5-line\");",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "/* Line them up (one press, only once every row is uncovered): a copy of each bar slides t",
+      "text": "as the army manual numbers them in its example.",
       "claims": [
-        "FIG-L05-C16"
+        "FIG-L05-C14"
       ]
     },
     {
-      "text": "delay after cylinder 1, k x 120 degrees for place k in the firing order, until all six bar",
+      "text": "<div class=\"l5-swatches\" data-r=\"sw\">${pairKey(0, \"1 and 6\")}${pairKey(1, \"2 and 5\")}${pairKey(2, \"3 and 4\")}</div>",
       "claims": [
-        "FIG-L05-C16"
+        "FIG-L05-C10",
+        "FIG-L05-C11"
       ]
     },
     {
-      "text": "always shows the same 720 degree window: at a slide of s degrees, the point d of the windo",
+      "text": "pairMark(badges[i], pairs ? PAIR_OF[i] : null, 3.5);",
+      "claims": [
+        "FIG-L05-C10"
+      ]
+    },
+    {
+      "text": "hand[i].ln.style.strokeDasharray = pairs ? [\"none\", \"12 7\", \"0.1 12\"][i] : \"\";",
+      "claims": [
+        "FIG-L05-C11"
+      ]
+    },
+    {
+      "text": "about 145° of crank rotation in the army manual's example.",
+      "claims": [
+        "FIG-L05-C06"
+      ]
+    },
+    {
+      "text": "Each bar moved left by its firing delay, 120° for each place after cylinder 1, until it matched cylinder 1's",
       "claims": [
         "FIG-L05-C16"
       ]
     },
     {
-      "text": "cycle at d + s, so a stroke that leaves the left end comes back in at the right, with its ",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "line says how far its bar has moved; the readings come back when the copies fade. */",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "const cuts = [...new Set([0, 720, ...[0, 180, 360, 540].map(b => mod(b + SHIFT * o.k - s, ",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "for (let i = 0; i < cuts.length - 1; i++) {",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const a = cuts[i], b = cuts[i + 1];",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "if (b - a < 1e-6) continue;",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const st = STROKES[Math.floor(own(o.k, (a + b) / 2 + s) / 180)];",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "const seg = h(\"div\", { class: \"l5-seg\" }, STROKE[st][0]);",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "seg.style.left = `${a / 7.2}%`; seg.style.width = `${(b - a) / 7.2}%`; seg.style.backgroun",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const ps = mod(360 + SHIFT * o.k - s, 720), pe = ps + PUSH;",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "(pe > 720 ? [[ps, 720], [0, pe - 720]] : [[ps, pe]]).forEach(([a, b]) => {",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "const q = h(\"div\", { class: \"l5-push\" }); q.style.left = `${a / 7.2}%`; q.style.width = `$",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "[180, 360, 540].forEach(d => { const tk = h(\"div\", { class: \"l5-tick\" }); tk.style.left = ",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const m = h(\"div\", { class: \"l5-mark\" }); m.style.left = `${state.x / 7.2}%`; o.bar.append",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "o.bar.querySelectorAll(\".l5-seg\").forEach(g => { g.style.color = g.scrollWidth > g.clientW",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "T: 2600, hold: 2500,",
-      "framing": true,
-      "why": "Timing of the move (play and hold, in milliseconds); no fact."
-    },
-    {
-      "text": "const box = h(\"div\", { class: \"l5-ov\" });",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const bar = h(\"div\", { class: \"l5-bar\" });",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const read = h(\"div\", { class: \"l5-ovread\" });",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "done: \"Each bar moved left by its firing delay, 120° for each place after cylinder 1, and ",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "const FOLD_W = 360, FX = d => 24 + 312 * d / 720, FY = 74, FDY = 132, FR = 13;",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "host.classList.add(\"fig\", \"fig-fold5\");",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "box.appendChild(h(\"p\", { class: \"fig-hint\", style: \"margin:0 0 8px\" }, \"The army manual's ",
-      "claims": [
-        "FIG-L05-C14",
-        "FIG-L05-C15"
-      ]
-    },
-    {
-      "text": "const svg = el(\"svg\", { viewBox: `0 0 ${FOLD_W} 270`, role: \"img\", \"aria-label\": \"A strip ",
+      "text": "pairMark(c, on ? PAIR_OF[c.parentNode.dataset.cyl] : null, 3.5);",
       "claims": [
         "FIG-L05-C15"
       ]
     },
     {
-      "text": "const PAIR_OF = { 1: 0, 6: 0, 2: 1, 5: 1, 3: 2, 4: 2 };",
+      "text": "The second turn slid under the first, and 1 and 6, 5 and 2, 3 and 4 landed together",
       "claims": [
         "FIG-L05-C15"
       ]
     },
     {
-      "text": "el(\"rect\", { x: FX(from), y: FY + dy, width: FX(from + 360) - FX(from), height: 12, fill: ",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "[0, 120, 240].forEach(d => {",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const k = (from + d) / 120, cyl = ORDER[k], x = FX(from + d);",
+      "text": "The army manual's own drawing of its in-line four and six, each with its end view.",
       "claims": [
-        "FIG-L05-C15"
+        "FIG-L05-C02",
+        "FIG-L05-C03"
       ]
     },
     {
-      "text": "el(\"line\", { x1: x, x2: x, y1: FY + dy - 32 + FR, y2: FY + dy, stroke: \"var(--ink)\", \"stro",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "el(\"circle\", { cx: x, cy: FY + dy - 32, r: FR, fill: \"var(--panel)\", stroke: \"var(--ink)\",",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "T(m, x, FY + dy - 32 + 6, String(cyl), 16, { \"text-anchor\": \"middle\", \"font-weight\": 700 }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "T(m, x, FY + dy - 52, `${from + d}°`, 13, { \"text-anchor\": \"middle\", fill: \"var(--muted)\" ",
+      "text": "This is the army manual's",
       "claims": [
-        "FIG-L05-C15"
+        "FIG-L05-C01"
       ]
     },
     {
-      "text": "const c = (FX(from) + FX(from + 360)) / 2;",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "T(g, c, FY + dy + 32, from ? \"second turn\" : \"first turn\", 15, { \"text-anchor\": \"middle\" }",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "T(g, c, FY + dy + 50, from ? \"360° to 720°\" : \"0° to 360°\", 14, { \"text-anchor\": \"middle\",",
-      "claims": [
-        "FIG-L05-C15"
-      ]
-    },
-    {
-      "text": "// where the second turn lands: a faint dashed outline, with no numbers or pair colors, so",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "el(\"rect\", { x: FX(0) - FR - 6, y: FY + FDY - 74, width: FX(360) - FX(0) + 2 * FR + 12, he",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "stroke: \"var(--muted)\", \"stroke-width\": 1, \"stroke-dasharray\": \"4 4\", opacity: 0.6, \"data-",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "half(first, 0, 0); half(second, 360, 0);",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "half(copy, 360, 0);",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "<p class=\"fig-state\" aria-live=\"polite\" data-r=\"state\">Six firings, 120° apart, fill the t",
-      "claims": [
-        "FIG-L05-C15"
-      ]
-    },
-    {
-      "text": "c.style.strokeWidth = on ? \"4\" : \"1.5\";",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "T: 2600, hold: 2500,",
-      "framing": true,
-      "why": "Timing of the move (play and hold, in milliseconds); no fact."
-    },
-    {
-      "text": "// first down (0 to 0.4), then left by one turn, 360 degrees (0.4 to 1); the pairs are col",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "const down = ease(Math.min(1, p / 0.4)), left = ease(Math.max(0, (p - 0.4) / 0.6));",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "copy.setAttribute(\"transform\", `translate(${(-(FX(360) - FX(0)) * left).toFixed(3)} ${(FDY",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "copy.dataset.dx = String(-(FX(360) - FX(0)) * left); copy.dataset.dy = String(FDY * down);",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "color(p >= 1);",
-      "framing": true,
-      "why": "Drawing or layout code for the two new moves (sizes, positions, styles, controls); it asserts nothing itself, and what it draws is checked against FIG-L05-C15 and C16 from the drawing's own coordinates in tools/test_fig_l05_moves.py."
-    },
-    {
-      "text": "done: \"The second turn lies under the first: 1 and 6, 5 and 2, 3 and 4 reach TDC at the sa",
-      "claims": [
-        "FIG-L05-C15"
-      ]
-    },
-    {
-      "text": "/* Follow the push, under the exploded view: every step's line is laid in one cell (all bu",
-      "framing": true,
-      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (a shared stylesheet); nothing in FIG-L05 uses them."
-    },
-    {
-      "text": ".fig-push { display: grid; gap: 10px; margin-top: 10px; }",
-      "framing": true,
-      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (a shared stylesheet); nothing in FIG-L05 uses them."
-    },
-    {
-      "text": ".fig-push-line > * { grid-area: 1 / 1; }",
-      "framing": true,
-      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (a shared stylesheet); nothing in FIG-L05 uses them."
-    },
-    {
-      "text": "svg.push-on > .fig-part { transition: opacity .25s; }",
-      "framing": true,
-      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (a shared stylesheet); nothing in FIG-L05 uses them."
-    },
-    {
-      "text": "svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }",
-      "framing": true,
-      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (a shared stylesheet); nothing in FIG-L05 uses them."
-    },
-    {
-      "text": ".fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--mute",
-      "framing": true,
-      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (a shared stylesheet); nothing in FIG-L05 uses them."
-    },
-    {
-      "text": "\"about\": \"One common layout, with the camshaft in the block. Not to scale: the lash gap is",
-      "framing": true,
-      "why": "Not FIG-L05: an entry of FIG-L01 or FIG-L02 in the shared figures.json, changed and reviewed with that set."
-    },
-    {
-      "text": "\"about\": \"One layout of many, not to scale: here the gears are on the front of the block,[",
-      "framing": true,
-      "why": "Not FIG-L05: an entry of FIG-L01 or FIG-L02 in the shared figures.json, changed and reviewed with that set."
-    },
-    {
-      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lin",
-      "framing": true,
-      "why": "Not FIG-L05: an entry of FIG-L01 or FIG-L02 in the shared figures.json, changed and reviewed with that set."
-    },
-    {
-      "text": "\"about\": \"One gear-driven layout. The tooth counts (24, 30, 48, 48) are made up for this d",
-      "framing": true,
-      "why": "Not FIG-L05: an entry of FIG-L01 or FIG-L02 in the shared figures.json, changed and reviewed with that set."
-    },
-    {
-      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361, with its timing cover off. The phot",
-      "framing": true,
-      "why": "Not FIG-L05: an entry of FIG-L01 or FIG-L02 in the shared figures.json, changed and reviewed with that set."
-    },
-    {
-      "text": "\"about\": \"The valve timing is typical,[^4] and so is the injection, which starts about 20°",
-      "framing": true,
-      "why": "Not FIG-L05: an entry of FIG-L01 or FIG-L02 in the shared figures.json, changed and reviewed with that set."
-    },
-    {
-      "text": "\"look\": \"Turn the crank and watch the crankpin's center go round its circle: top to bottom",
-      "framing": true,
-      "why": "Not FIG-L05: an entry of FIG-L01 or FIG-L02 in the shared figures.json, changed and reviewed with that set."
-    },
-    {
-      "text": "\"caption\": \"Throws 1 and 6 point the same way, so pistons 1 and 6 reach TDC together. So d",
-      "framing": true,
-      "why": "Caption text unchanged; only a comma added because a look and an about field now follow it."
-    },
-    {
-      "text": "\"look\": \"The army manual's in-line four and six, each with its end view. Find which throws",
+      "text": "The army manual's Fig. 3-35, cut down to its in-line four-cylinder and six-cylinder crankshafts",
       "claims": [
         "FIG-L05-C02"
       ]
     },
     {
-      "text": "\"caption\": \"Each colored arc is one cylinder's useful push, about 145° in TM 9-8000's exam",
-      "framing": true,
-      "why": "Caption text unchanged; only a comma added because a look and an about field now follow it."
-    },
-    {
-      "text": "\"look\": \"Choose 1, 4, 6 or 8 cylinders, and compare the gaps, where nothing pushes, with t",
+      "text": "Each colored arc is one cylinder's useful push, about 145° in the army manual's example.",
       "claims": [
-        "FIG-L05-C05",
-        "FIG-L05-C06"
-      ]
-    },
-    {
-      "text": "\"about\": \"Each arc is one cylinder's push, about 145° in the army manual's example, and th",
-      "claims": [
-        "FIG-L05-C05",
         "FIG-L05-C06",
         "FIG-L05-C07"
       ]
     },
     {
-      "text": "\"about\": \"Each circle stands for the whole 720° cycle, not one turn. The firing orders are",
+      "text": "The army manual's drawing. Each circle stands for the whole 720° cycle, not one turn.",
       "claims": [
-        "FIG-L05-C04",
-        "FIG-L05-C14"
+        "FIG-L05-C04"
       ]
     },
     {
-      "text": "\"caption\": \"TM 9-8000's six, firing order 1-5-3-6-2-4: each cylinder's TDC on the compress",
-      "claims": [
-        "FIG-L05-C15",
-        "FIG-L05-C14"
-      ]
-    },
-    {
-      "text": "\"about\": \"Simplified: the strip shows only where each cylinder is at TDC on its compressio",
+      "text": "The army manual's six, firing order 1-5-3-6-2-4: each cylinder's TDC on the compression stroke, 120° apart",
       "claims": [
         "FIG-L05-C15",
         "FIG-L05-C14"
       ]
     },
     {
-      "text": "\"caption\": \"TM 9-8000's six-cylinder example, firing order 1-5-3-6-2-4. Now, in the middle",
-      "framing": true,
-      "why": "Caption text unchanged; only a comma added because a look and an about field now follow it."
-    },
-    {
-      "text": "\"look\": \"Practice on the six from the last part, with cylinder 1 at TDC on its compression",
+      "text": "The army manual's six-cylinder example, firing order 1-5-3-6-2-4.",
       "claims": [
         "FIG-L05-C12",
+        "FIG-L05-C14"
+      ]
+    },
+    {
+      "text": "Cylinder numbers are the army manual's example",
+      "claims": [
+        "FIG-L05-C10",
+        "FIG-L05-C14"
+      ]
+    },
+    {
+      "text": "Turn on Show pairs to mark",
+      "claims": [
+        "FIG-L05-C10"
+      ]
+    },
+    {
+      "text": "<div class=\"fig-controls l5-line\" hidden><button type=\"button\" data-m=\"line\">Line them up</button></div>",
+      "claims": [
         "FIG-L05-C16"
       ]
     },
     {
-      "text": "\"about\": \"Each stroke is drawn as exactly 180°. The firing order and cylinder numbers are ",
+      "text": "const PAIR_OF = { 1: 0, 6: 0, 2: 1, 5: 1, 3: 2, 4: 2 };       // as the six-crankshaft figure: 1 and 6, 2 and 5, 3 and 4",
       "claims": [
-        "FIG-L05-C12",
-        "FIG-L05-C14"
+        "FIG-L05-C15",
+        "FIG-L05-C10"
       ]
     }
   ]
