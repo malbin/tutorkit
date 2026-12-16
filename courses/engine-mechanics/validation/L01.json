@@ -3377,6 +3377,176 @@
           "L01-F251"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:53:45+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:53:45+00:00",
+          "content_hash": "1c3c27b89372980b1329fa05c831f3e1ac52da240e78fc698ce9932764e187e4",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Delta review of commit 4c3dcd2 against 1a0bd80 in worktree english-l01 (lessons/L01.md, claims/L01.json, validation/L01.changes.json). Gate A examined in depth: every changed lesson line re-read against its mapped claims and the surrounding lesson; the 2:1 gear-tooth and 180/720 degree statements re-derived; the reordered pump bullet checked against L01-C31 (half a pump turn = one crank revolution; fuel at overlap TDC, none at TDC on the compression stroke; unchanged facts). Changed claims differ only in 'where'; each new locator resolves to the new text. Spot-checked TM 9-8000 (camshaft at one-half crank speed, crank gear one-half as many teeth as cam gear) and DOE ME-01 (720 deg per four-stroke cycle) in the local text files. Gates B-D: light pass only. The added misconception corrections were compared with the bank: the fuel/air correction restates Q03(a)'s answer, but the lesson already states it in core mechanism steps 1 and 3 and the spark-vs-compression paragraph, so no new leakage; the rising-piston and strokes corrections do not give away Q05, Q02 or Q06 beyond what the lesson already teaches. Each changed passage reads clearer, not merely longer. The four leftover notes are all Gate A notes on material the diff does not touch and are carried unchanged; no other reviewer's carry is involved since they are in this reviewer's focus."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Delta review of commit 4c3dcd2 against 1a0bd80, worktree english-l01. Gates B, C and D were examined in depth for every changed line: lessons/L01.md lines 30, 56, 80, 90 and 96-102, read against the surrounding lesson text and the full bank assessments/L01.json (Q01-Q06, Q18, Q19). Gate A was not examined in depth (a second reviewer covers it); I report only what I noticed while checking the manifest mappings against the claims ledger. No source pages were opened: every added sentence restates a fact the approved lesson already gives elsewhere. I checked tools/build_site.py: the 'Common misconceptions' section is in REMOVED, so the six corrections added there never reach the learner page and cannot give away a practice step or bank item. Carried notes: the packet names a second (technical) reviewer for this artifact in this round, so I carry only leftover notes of Gates B-D. All four leftovers (L01-F248 to F251) are Gate A notes on material this diff does not touch, so none is carried here; they are left to the technical reviewer. Files edited: none.",
+                "content_hash": "1c3c27b89372980b1329fa05c831f3e1ac52da240e78fc698ce9932764e187e4"
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "1a0bd80"
+          },
+          "sources_used": [
+            "tm-9-8000: TM_9-8000_CHG-1.txt text around line 1837 (para 2-9, camshaft at one-half crank speed; crank gear one-half as many teeth as cam gear)",
+            "doe-hdbk-1018-v1: DOE-HDBK-1018-93_VOL1.txt text around line 1208 (ME-01, 720 deg of crankshaft rotation per four-stroke cycle)",
+            "course glossary (approved): connecting rod, interference engine, glow plug entries for consistency",
+            "repository only: courses/engine-mechanics/lessons/L01.md (full), assessments/L01.json (all items), claims/L01.json (C01, C02, C03, C07, C08, C19, C27, C28, C31, C33, C45, C50, C52), validation/L01.changes.json, glossary entries in the packet, tools/build_site.py (REMOVED / TUTOR_FACING lists); no source files under sources/files were needed"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All ten reworded passages keep the approved facts, numbers, conditions and qualifiers; each added sentence is true as stated, agrees with the rest of the lesson, and restates material the lesson already teaches, so no assessment answer is newly handed over. Two record-keeping defects in the change manifest: the pump bullet is marked framing although it restates factual content (supported by L01-C31), and two added clauses rest on glossary entries rather than on the mapped claims. Four earlier Gate A notes are carried. | The ten reworded passages keep every fact, number, condition and qualifier of the approved text, and each is at least as clear as before; the mistimed-pump step and the interference bullet now read more directly. The added corrections sit in the misconceptions list, which the site build removes from the learner page, and none of the other added sentences gives the periodicity argument Q02 needs, the 720/N shift Q04/Q19 need, or the answers to practice steps 2 and 6. Two record-keeping notes on the change manifest; no teaching, depth or assessment defect.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "validation/L01.changes.json (entry for lessons/L01.md:80, 'When does the mistimed pump send fuel?')",
+              "description": "The manifest marks this bullet as framing, but the changed line carries factual content (half a pump turn is one crank revolution away from the valve events; fuel near the overlap TDC and none at TDC on the compression stroke; the cylinder will not fire, the engine will not start). The facts are the same as in the approved version and are supported by L01-C31, so nothing taught is wrong; the mislabel only means the manifest did not route the line to a claim check.",
+              "evidence": "Diff of L01.md line 80 vs 1a0bd80: sentences reordered and merged, facts unchanged; L01-C31 text covers each clause.",
+              "correction": "Map this entry to L01-C31 instead of framing: true.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F252",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "validation/L01.changes.json entries for lessons/L01.md:97 (camshaft and pistons) and lessons/L01.md:90 (interference)",
+              "description": "Two added clauses are true and match the approved glossary and the lesson's own text, but the mapped claims do not state them: 'The connecting rod links each piston to the crankshaft' (mapped only to L01-C07, which covers cam lobes opening valves; the fact is in the Prerequisites line 23 and the glossary 'Connecting rod' entry) and 'If the timing is wrong, they can occupy the same space; that is what makes an engine an interference engine' (mapped to L01-C28 and L01-C52, which say many diesels are interference engines and describe the clearance at correct timing, but not the definition; that is in Core definitions and the glossary 'Interference engine' entry).",
+              "evidence": "L01-C07, L01-C28, L01-C52 texts; glossary entries 'Connecting rod' and 'Interference engine'.",
+              "correction": "In the manifest, cite the glossary entries (or note 'restated from Prerequisites / Core definitions, glossary-backed') for these two clauses; no lesson change needed.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F253",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C31 and L01-C45 ('where' and 'text'); L01-C39 'where'",
+              "description": "Carried, not re-checked (former L01-F248): Re-check of the ledger part of former L01-F246 (material changed by this diff). The C31 and C45 locators no longer use 'claim 1'/'claim 2' and resolve correctly to the worked example's title and steps. Some old labels are still in the ledger: (1) the 'where' parts 'assumption' and 'plausibility check' are not labels on the page; the matching steps are headed 'When can the pump be half a turn off?' and 'How would a mistimed pump show up?'; (2) the claim texts of C31 and C45 still open 'Worked example 4, claim 2' / 'claim 1'; (3) C39's 'where' still says 'Worked example 3 (which TDC)'. Everything still resolves (the page numbers the list items, and the mechanics' claims are in the example's opening), so this is record-keeping only; nothing taught is wrong.",
+              "evidence": "Carried from previous cycle; not re-checked.",
+              "correction": "Update the old labels in the C31, C45 and C39 records at the next ledger edit.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F254",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F249, originally L01-F238): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried from previous cycle; not re-checked.",
+              "correction": "Optional: add 'on an engine with its valves in the head' or similar.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F255",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F250, originally L01-F239): The citation loc for TM p. 4-55 says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried from previous cycle; not re-checked.",
+              "correction": "Reword chain step (3) of the C55 note to match the citation loc.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F256",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F251, originally L01-F240): The Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried from previous cycle; not re-checked.",
+              "correction": "Confirm the numbers on the page image (scan 0118 L) at the next ledger edit.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F257",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "validation/L01.changes.json, change 3 (lessons/L01.md:80, 'When does the mistimed pump send fuel?')",
+              "description": "The manifest marks this line as framing, but it carries factual content (half a pump turn = one crank revolution; fuel delivered at the overlap TDC and none at TDC on compression; no normal firing, no start). The facts are unchanged from the approved text and claim L01-C31 covers all of them, so nothing taught is affected; the mapping is only mislabelled.",
+              "evidence": "lessons/L01.md:80 vs 1a0bd80; claims L01-C31 text covers every fact in the step",
+              "correction": "Map this change to L01-C31 (and L01-C45 for 'whichever gear was moved') instead of marking it framing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F258",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "validation/L01.changes.json, change 6 (lessons/L01.md:97, camshaft misconception)",
+              "description": "The added correction has two facts; the manifest maps only L01-C07 (cam lobes open the valves). The first clause, that the connecting rod links each piston to the crankshaft, has no claim in the ledger; it is supported by the approved glossary entry 'Connecting rod' and by the warm-up line 23. The line is tutor-facing only (removed from the learner page).",
+              "evidence": "No claim in claims/L01.json mentions the connecting rod; glossary: 'The rod that joins the piston to the crankshaft.'",
+              "correction": "Note in the manifest that the connecting-rod clause rests on the approved glossary entry, or add it to a claim's 'where'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F259",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:53:46+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "1c3c27b89372980b1329fa05c831f3e1ac52da240e78fc698ce9932764e187e4",
+        "notes": "",
+        "open_findings": [
+          "L01-F252",
+          "L01-F253",
+          "L01-F254",
+          "L01-F255",
+          "L01-F256",
+          "L01-F257",
+          "L01-F258",
+          "L01-F259"
+        ]
+      }
     }
   ]
 }
