@@ -1,0 +1,233 @@
+"""The one-press move in the Lesson 4 drawings: "Crank it slowly" (crank-slowly), beside worked example 1.
+
+Two identical worn cylinders compress the same air, one at 2000 rpm and one at 200 rpm. The model is worked example 1's own:
+the leak takes the same share of the air every millisecond, so the share lost is that rate times the time, not compounded.
+The facts the drawing must show, each checked here with arithmetic done from the drawing's own coordinates, independently of
+the figure code:
+
+1. One compression stroke is half a revolution: 15 ms at 2000 rpm and 150 ms at 200 rpm, ten times as long.
+2. Both cylinders are slowed by the same factor (30): the running piston reaches TDC after about 0.45 s, the cranking one after
+   about 4.5 s, and the two times are in the ratio 10.
+3. Each bar grows at the same steady rate while its piston rises (rate x time, a straight line), and the running bar stops when
+   its piston reaches TDC.
+4. The bars end at 1% and 10% on the shared scale (15 drawing units per percent); compounding would have given 9.6%.
+5. Both pistons start at BDC and end at TDC.
+6. No text in the drawing overlaps another text or a shape at any moment of the move.
+7. The button hides while the move plays (keeping its place and the keyboard focus), its sentence stays, the button comes back
+   and the drawing is as it was. With reduced motion the end state shows at once, then clears.
+
+Without Edge, Chrome or Chromium the browser tests are skipped."""
+import html
+import json
+import re
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+import build_site
+import study
+import test_practice
+
+DOMAIN = "engine-mechanics"
+COURSE = Path(study.__file__).resolve().parent.parent / "courses" / DOMAIN
+
+# The drawing's coordinates (l04-figures.js crankSlowly): piston crown at TDC and BDC, the bars' top and base (0% to 12%).
+TDC, BDC, BAR_TOP, BAR_BASE = 62, 182, 56, 236
+PER = (BAR_BASE - BAR_TOP) / 12                      # drawing units per percent
+RPM = (2000, 200)
+SLOW = 30
+LOSS = 1                                             # % over one compression stroke at 2000 rpm
+STROKE_MS = tuple(60000 / n / 2 for n in RPM)        # half a revolution
+DONE = ("Both lost air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 ms and about 1% had leaked; "
+        "at 200 rpm it took 150 ms, ten times as long, so about 10% leaked. A rough estimate, not a measurement.")
+# Worked example 1's own numbers, which the figure must not use (it sits after the example's steps, but keeps its own).
+EXAMPLE_NUMBERS = ("1800", "150 rpm", "0.5%", "1.5%", "18%", "6%", "12 times", "0.4 s", "0.033")
+
+COLLECT = r"""<script>
+// A headless browser on virtual time draws no animation frames; a frame every 16 ms of its time stands in for them.
+window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16);
+addEventListener("load", () => setTimeout(async () => {
+  const out = { errors: PRACTICE_ERRORS };
+  const f = document.querySelector('[data-figure="crank-slowly"]'), svg = f.querySelector(".fig-engine svg");
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const until = async (ok, max = 15000) => { const t = performance.now(); while (!ok() && performance.now() - t < max) await wait(20); return ok(); };
+  const btnState = b => ({ opacity: b.style.opacity, events: b.style.pointerEvents, disabled: b.getAttribute("aria-disabled"),
+    focused: document.activeElement === b, visible: b.checkVisibility(), text: b.textContent.trim() });
+  const shown = n => { for (let e = n; e && e.nodeType === 1; e = e.parentNode) { const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return false; } return true; };
+  const drawn = () => [...svg.querySelectorAll("*")].filter(n => !n.children.length && shown(n))
+    .map(n => n.tagName + [...n.attributes].filter(a => a.name !== "class").map(a => a.name + "=" + a.value).join(" ") + n.textContent).join("\n");
+  // every text against every other drawn text and shape, in drawing units (screen boxes, so transforms count)
+  const overlaps = () => {
+    const sr = svg.getBoundingClientRect(), k = svg.viewBox.baseVal.width / sr.width;
+    const box = n => { const r = n.getBoundingClientRect(); return { x: (r.left - sr.left) * k + 0.5, y: (r.top - sr.top) * k + 0.5, w: r.width * k - 1, h: r.height * k - 1 }; };
+    const items = [...svg.querySelectorAll("text, rect, line")].filter(shown).filter(n => n.tagName !== "text" || n.textContent).map(n => ({ n, b: box(n) }));
+    const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const bad = [];
+    for (const a of items) if (a.n.tagName === "text") for (const b of items) if (a !== b && hit(a.b, b.b)) bad.push(a.n.textContent + " / " + (b.n.textContent || b.n.tagName));
+    return bad;
+  };
+  const read = () => ({
+    crowns: [...f.querySelectorAll('[data-part="piston"] > g')].map(g => +/translate\(0 ([-\d.]+)\)/.exec(g.getAttribute("transform"))[1]),
+    fills: [...f.querySelectorAll(".fig-move rect")].map(r => ({ y: +r.getAttribute("y"), h: +r.getAttribute("height") })),
+    vals: [...f.querySelectorAll(".fig-move text")].map(t => t.textContent),
+  });
+  out.labels = [...svg.querySelectorAll("text")].map(t => t.textContent).filter(Boolean);
+  out.rest = read();
+  out.restOverlaps = overlaps();
+  const before = drawn(), b = f.querySelector('[data-m="crank"]'), state = f.querySelector('[data-r="state"]');
+  out.restSaid = state.textContent;
+  // one press, sampled every 20 ms of the page's time until the layer starts to fade
+  b.focus(); b.click();
+  const t0 = performance.now();
+  out.during = btnState(b);
+  out.samples = []; out.overlaps = [];
+  const layer = f.querySelector(".fig-move");
+  while (performance.now() - t0 < 12000 && !(parseFloat(layer.style.opacity) < 1)) {
+    out.samples.push(Object.assign({ t: performance.now() - t0 }, read()));
+    out.overlaps.push(...overlaps());
+    await wait(20);
+  }
+  out.end = read();
+  out.said = state.textContent;
+  out.layerAtEnd = shown(layer);
+  await until(() => b.getAttribute("aria-disabled") === "false");
+  out.after = btnState(b);
+  out.layerAfter = shown(layer);
+  out.stateAfter = state.textContent;
+  out.sameAfter = drawn() === before;
+  out.afterRead = read();
+  // with reduced motion: the end state at once, then cleared
+  const mm = window.matchMedia;
+  window.matchMedia = q => /reduce/.test(q) ? { matches: true } : mm.call(window, q);
+  b.click();
+  await wait(100);
+  out.still = Object.assign({ layer: shown(layer) }, read());
+  await until(() => b.getAttribute("aria-disabled") === "false");
+  out.still.layerAfter = shown(layer);
+  out.still.sameAfter = drawn() === before;
+  window.matchMedia = mm;
+  const pre = document.createElement("pre"); pre.id = "l4result"; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+}, 800));
+</script>"""
+
+
+def figure(fid):
+    return next(f for s in json.loads((COURSE / "visuals" / "figures.json").read_text(encoding="utf-8"))["sets"]
+                for f in s["figures"] if f["id"] == fid)
+
+
+class Records(unittest.TestCase):
+    def test_the_move_has_its_claim(self):
+        claims = json.loads((COURSE / "claims" / "FIG-L04.json").read_text(encoding="utf-8"))["claims"]
+        c = next(c for c in claims if "crankSlowly" in c["where"])
+        for words in ("same share of the trapped air every millisecond", "15 ms", "150 ms", "30 times slower", "10%", "no compounding"):
+            self.assertIn(words, c["text"])
+
+    def test_the_arithmetic(self):
+        self.assertEqual(STROKE_MS, (15, 150))
+        self.assertEqual(STROKE_MS[1] / STROKE_MS[0], 10)
+        self.assertEqual(LOSS * STROKE_MS[1] / STROKE_MS[0], 10)                 # rate x time
+        self.assertAlmostEqual(100 * (1 - (1 - LOSS / 100) ** 10), 9.56, places=2)   # compounded would be a little less
+        self.assertEqual(PER, 15)
+
+    def test_the_look_names_the_button_and_the_about_says_what_is_simplified(self):
+        f = figure("crank-slowly")
+        self.assertIn("Crank it slowly", f["look"])
+        for words in ("worked example 1", "every millisecond", "rough estimate", "30 times", "illustrative"):
+            self.assertIn(words, f["about"])
+
+    def test_the_figure_keeps_its_own_numbers(self):
+        f = figure("crank-slowly")
+        code = (COURSE / "visuals" / "l04-figures.js").read_text(encoding="utf-8")
+        body = code[code.index("function crankSlowly"):code.index('K.register("cylinder-seals"')]
+        for text in (f["caption"], f["look"], f["about"], body):
+            for n in EXAMPLE_NUMBERS:
+                self.assertNotIn(n, text)
+
+
+@unittest.skipUnless(test_practice.BROWSER, "no Edge, Chrome or Chromium found (set PRACTICE_BROWSER to its path)")
+class Move(unittest.TestCase):
+    maxDiff = None
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+            page = next(p.read_text(encoding="utf-8") for p in build_site.build(DOMAIN, t, only="L04") if p.stem == "L04")
+            page = re.sub(r"<link [^>]*https?://[^>]*>", "", page).replace(f'<script src="{build_site.MARKED}"></script>', "")
+            page = page.replace("<head>", "<head>\n" + test_practice.PRELUDE % json.dumps({"seed": 7, "width": 390}), 1)
+            f = Path(t) / "run.html"
+            f.write_text(page.replace("</body>", COLLECT + "\n</body>", 1), encoding="utf-8")
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+                run = subprocess.run([test_practice.BROWSER, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions",
+                                      "--allow-file-access-from-files", f"--user-data-dir={profile}", "--window-size=390,844",
+                                      "--virtual-time-budget=60000", "--dump-dom", f.as_uri()],
+                                     capture_output=True, timeout=240, encoding="utf-8")
+        found = re.search(r'<pre id="l4result">(.*?)</pre>', run.stdout, re.S)
+        if not found:
+            raise AssertionError("the figure did not report; stderr: " + run.stderr[-500:])
+        cls.out = json.loads(html.unescape(found.group(1)))
+
+    def test_no_errors(self):
+        self.assertEqual(self.out["errors"], [])
+
+    def test_at_rest_both_pistons_at_bdc_with_empty_bars_and_the_stroke_times(self):
+        self.assertEqual(self.out["rest"]["crowns"], [BDC, BDC])
+        self.assertEqual([f["h"] for f in self.out["rest"]["fills"]], [0, 0])
+        for n, ms in zip(RPM, STROKE_MS):
+            self.assertIn(f"{n} rpm", " ".join(self.out["labels"]))
+            self.assertIn(f"one stroke: {ms:g} ms", self.out["labels"])
+        self.assertIn(f"both shown {SLOW} times slower", self.out["labels"])
+        self.assertEqual(self.out["restOverlaps"], [])
+
+    def reach_tdc(self, i):
+        return next(s["t"] for s in self.out["samples"] if s["crowns"][i] <= TDC + 0.01)
+
+    def test_the_same_slow_motion_factor_for_both(self):
+        fast, slow = self.reach_tdc(0), self.reach_tdc(1)
+        self.assertAlmostEqual(fast, STROKE_MS[0] * SLOW, delta=60)              # 450 ms
+        self.assertAlmostEqual(slow, STROKE_MS[1] * SLOW, delta=60)              # 4500 ms
+        self.assertAlmostEqual(slow / fast, 10, delta=1.5)
+
+    def test_each_bar_grows_as_rate_times_time_and_stops_at_tdc(self):
+        rate = LOSS / STROKE_MS[0] * PER                                         # drawing units per engine millisecond
+        for s in self.out["samples"][1:]:
+            for i in (0, 1):
+                engine_ms = min(s["t"] / SLOW, STROKE_MS[i])
+                self.assertAlmostEqual(s["fills"][i]["h"], rate * engine_ms, delta=rate * 50 / SLOW + 0.01)   # within a 50 ms sample
+                self.assertAlmostEqual(s["fills"][i]["y"] + s["fills"][i]["h"], BAR_BASE, places=1)            # it grows up from 0%
+        later = [s["fills"][0]["h"] for s in self.out["samples"] if s["t"] > STROKE_MS[0] * SLOW + 60]
+        self.assertTrue(later and all(abs(h - LOSS * PER) < 0.01 for h in later))   # the running bar has stopped
+
+    def test_the_end(self):
+        e = self.out["end"]
+        self.assertEqual(e["crowns"], [TDC, TDC])
+        self.assertEqual([round(f["h"], 2) for f in e["fills"]], [LOSS * PER, 10 * LOSS * PER])   # 15 and 150 drawing units
+        self.assertEqual(e["vals"], ["1%", "10%"])
+        self.assertTrue(self.out["layerAtEnd"])
+        self.assertEqual(self.out["said"], DONE)
+
+    def test_nothing_overlaps_at_any_moment(self):
+        self.assertGreater(len(self.out["samples"]), 100)
+        self.assertEqual(sorted(set(self.out["overlaps"])), [])
+
+    def test_the_button_goes_and_comes_back_and_the_drawing_is_as_it_was(self):
+        d, a = self.out["during"], self.out["after"]
+        self.assertEqual((d["opacity"], d["events"], d["disabled"], d["focused"]), ("0", "none", "true", True))
+        self.assertEqual((a["opacity"], a["events"], a["disabled"], a["visible"], a["text"]), ("", "", "false", True, "Crank it slowly"))
+        self.assertFalse(self.out["layerAfter"])
+        self.assertEqual(self.out["stateAfter"], DONE)                           # the sentence stays
+        self.assertTrue(self.out["sameAfter"])
+        self.assertEqual(self.out["afterRead"]["crowns"], [BDC, BDC])
+
+    def test_with_reduced_motion_the_end_shows_then_clears(self):
+        s = self.out["still"]
+        self.assertTrue(s["layer"])
+        self.assertEqual(s["crowns"], [TDC, TDC])
+        self.assertEqual(s["vals"], ["1%", "10%"])
+        self.assertFalse(s["layerAfter"])
+        self.assertTrue(s["sameAfter"])
+
+
+if __name__ == "__main__":
+    unittest.main()

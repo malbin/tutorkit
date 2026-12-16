@@ -14,12 +14,16 @@
      the lower side of the groove and pressure behind it adds to ring tension in pushing it out against the wall
      (Heywood pp. 14, 362, 730; TM Fig. 3-21). A side view at the gap shows the leak through the ring gap; at a given
      speed and load blowby grows in proportion to the smallest compression-ring gap area (Heywood p. 363, Fig. 8-30).
-     Relative sizes only, no numbers. */
+     Relative sizes only, no numbers.
+   crank-slowly: "Crank it slowly", a one-press move beside worked example 1. Two identical worn cylinders compress the same
+     air, at 2000 rpm and at 200 rpm (illustrative). The worked example's model: the same share of the air leaks away every
+     millisecond, so the share lost is rate x time (not compounded). A compression stroke takes 15 ms and 150 ms; at an
+     illustrative 1% per running stroke the bars end at 1% and 10%. Both shown 30 times slower (claim FIG-L04-C22). */
 (function () {
   "use strict";
   const K = window.FigureKit;
   if (!K) return;
-  const { el, h, part, attachLabels, partsKey, sliderCrank } = K;
+  const { el, h, part, attachLabels, partsKey, sliderCrank, oneMove } = K;
   const W = 360;
   const mx = (x, w) => W - x - w;                  // mirror a rect's x about the cylinder axis
   const pair = (g, x, y, w, ht, attrs) => {        // the same rect on both sides of the cylinder
@@ -872,9 +876,80 @@
     draw();
   }
 
+  // ---------------------------------------------------------------- crank it slowly: the same leak, ten times the time
+  const SPARTS = {
+    cylinder: ["Worn cylinder", "The two cylinders are the same, with the same worn rings, so the same gap lets air out of each."],
+    air: ["Trapped air", "The air being squeezed above the piston. Both cylinders start with the same amount."],
+    piston: ["Piston and rings", "It rises from BDC to TDC during the compression stroke. Air leaks down past the worn rings while it rises."],
+    bar: ["Share of the air lost", "How much of the trapped air has leaked past the rings so far, as a share of what was there. Both bars use the same scale."],
+  };
+  const SLOW = 30, LOSS = 1;                               // shown 30 times slower; 1% lost over one stroke at the higher speed
+  const strokeMs = rpm => 60000 / rpm / 2;                 // one compression stroke is half a revolution
+  function crankSlowly(host) {
+    host.classList.add("fig", "fig-crank-slowly");
+    const box = h("div", { class: "fig-engine", style: "max-width:520px" });
+    host.appendChild(box);
+    const svg = el("svg", { viewBox: "0 0 360 290", role: "group", "aria-label": "Two identical worn cylinders with their pistons at the bottom, one marked 2000 rpm and one 200 rpm, each with an empty bar for the share of its air lost past the rings" }, box);
+    const T = (x, y, s, a, extra, parent) => { const t = el("text", Object.assign({ x, y, "text-anchor": a || "middle", "font-size": 12 }, MONO, extra || {}), parent || svg); t.textContent = s; return t; };
+    const HEAD = 52, TDC = 62, BDC = 182, BW = 60, PH = 44, BT = 56, BB = 236, PER = (BB - BT) / 12, RR = 3.5, r = (BDC - TDC) / 2;
+    const RATE = LOSS / strokeMs(2000);                    // share lost per millisecond, the same in both (% per ms)
+    const cyl = [{ k: "run", x: 66, rpm: 2000, name: "2000 rpm, running", bar: 128 }, { k: "crank", x: 234, rpm: 200, name: "200 rpm, cranking", bar: 300 }];
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" });
+    layer.style.display = "none";
+    cyl.forEach(c => {
+      c.ms = strokeMs(c.rpm);
+      T(c.x, 16, c.name);
+      const wall = part(SPARTS, "cylinder", svg);
+      el("rect", { x: c.x - BW / 2 - 6, y: HEAD - 8, width: BW + 12, height: 8, fill: "var(--metal-dark)" }, wall);
+      for (const x of [c.x - BW / 2 - 6, c.x + BW / 2]) el("rect", { x, y: HEAD, width: 6, height: BB + 2 - HEAD, fill: "var(--metal)" }, wall);
+      c.air = el("rect", { x: c.x - BW / 2, y: HEAD, width: BW, fill: "var(--gas-air)" }, part(SPARTS, "air", svg));
+      const pg = part(SPARTS, "piston", svg);
+      c.piston = el("g", {}, pg);
+      el("rect", { x: c.x - BW / 2, y: 0, width: BW, height: PH, rx: 2, fill: "var(--metal)", stroke: "var(--metal-dark)" }, c.piston);
+      for (const y of [7, 13, 21]) el("line", { x1: c.x - BW / 2, x2: c.x + BW / 2, y1: y, y2: y, stroke: "var(--metal-dark)", "stroke-width": 2 }, c.piston);
+      T(c.x, 256, `one stroke: ${c.ms} ms`);
+      const bg = part(SPARTS, "bar", svg);
+      T(c.bar + 9, 40, "air lost", "middle", {}, bg);
+      el("rect", { x: c.bar, y: BT, width: 18, height: BB - BT, fill: "none", stroke: "var(--ink)", "stroke-width": 1 }, bg);
+      for (const v of [0, 5, 10]) {
+        el("line", { x1: c.bar, x2: c.bar + 18, y1: BB - v * PER, y2: BB - v * PER, stroke: "var(--ink)", "stroke-width": 0.8 }, bg);
+        T(c.bar + 22, BB - v * PER + 4, v + "%", "start", { fill: "var(--muted)" }, bg);
+      }
+      c.fill = el("rect", { x: c.bar + 2, width: 14, fill: "var(--intake)", "data-k": c.k }, layer);
+      c.val = T(c.bar - 3, 0, "", "end", { "font-weight": 700, "data-k": c.k }, layer);
+    });
+    T(180, 280, `both shown ${SLOW} times slower`, "middle", { fill: "var(--muted)" });
+    svg.appendChild(layer);
+    function pose(c, ms) {                                 // engine time ms since BDC (capped at the end of the stroke)
+      const t = Math.min(ms, c.ms), crown = BDC - (sliderCrank(180 + 180 * t / c.ms, r, RR).s - sliderCrank(180, r, RR).s);
+      c.piston.setAttribute("transform", `translate(0 ${crown.toFixed(2)})`);
+      c.air.setAttribute("height", (crown - HEAD).toFixed(2));
+      const lost = RATE * t, ht = lost * PER;
+      c.fill.setAttribute("y", (BB - ht).toFixed(2)); c.fill.setAttribute("height", ht.toFixed(2));
+      c.val.setAttribute("y", (BB - ht + 4).toFixed(2));         // beside the top of its bar, between bar and wall
+      c.val.textContent = t >= c.ms ? `${+lost.toFixed(1)}%` : "";
+    }
+    attachLabels(svg, box, SPARTS);
+    partsKey(box, SPARTS, ["cylinder", "air", "piston", "bar"]);
+    const side = h("div", { class: "fig-side" });
+    host.appendChild(side);
+    side.innerHTML = `
+      <p class="fig-state" aria-live="polite" data-r="state">Two identical worn cylinders with the same air and the same rings. Left: running at 2000 rpm. Right: cranking at 200 rpm.</p>
+      <div class="fig-controls"><button type="button" data-m="crank">Crank it slowly</button></div>`;
+    const longest = Math.max(...cyl.map(c => c.ms));
+    oneMove(host, side.querySelector('[data-m="crank"]'), side.querySelector('[data-r="state"]'), layer, {
+      T: longest * SLOW,
+      frame: p => cyl.forEach(c => pose(c, longest * p)),
+      clear: () => cyl.forEach(c => pose(c, 0)),
+      done: "Both lost air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 ms and about 1% had leaked; at 200 rpm it took 150 ms, ten times as long, so about 10% leaked. A rough estimate, not a measurement.",
+    });
+    cyl.forEach(c => pose(c, 0));
+  }
+
   K.register("cylinder-seals", cylinderSeals);
   K.register("ring-sealing", ringSealing);
   K.register("ring-gaps", ringGaps);
   K.register("side-thrust", sideThrust);
   K.register("oil-control", oilControl);
+  K.register("crank-slowly", crankSlowly);
 })();

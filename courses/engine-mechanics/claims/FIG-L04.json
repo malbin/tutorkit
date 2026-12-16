@@ -619,6 +619,25 @@
         }
       ],
       "note": "Same points and identifications as the approved photo labels; glossary definitions shortened."
+    },
+    {
+      "id": "FIG-L04-C22",
+      "text": "Crank it slowly: two identical worn cylinders compress the same air, one at 2000 rpm and one at 200 rpm (illustrative speeds, not any engine's). As in worked example 1, the leak past the rings is taken to carry away the same share of the trapped air every millisecond, whatever the speed, so the share lost is that rate times the time (no compounding, an estimate). One compression stroke is half a revolution: 60 / 2000 / 2 s = 15 ms at 2000 rpm and 60 / 200 / 2 s = 150 ms at 200 rpm, ten times as long. With an illustrative loss of 1% of the air over one compression stroke at 2000 rpm (a rate of 1/15 % per ms), the same rings lose about 10 × 1% = 10% over a compression stroke at 200 rpm. Both cylinders are shown 30 times slower than real time (0.45 s and 4.5 s of animation); each piston rises from BDC to TDC at a steady crank speed (slider-crank motion, rod 3.5 crank radii), and each bar grows at the same steady rate while its piston rises and stops when it reaches TDC. Only the compression stroke is shown; the slowing of the leak as pressure drops, the lower gas pressure on the rings while cranking and the heat taken by cold metal are left out.",
+      "where": "l04-figures.js crankSlowly (RPM, LOSS, SLOW, stroke times, bars, the 'Crank it slowly' button and its sentence); figures.json crank-slowly caption, look and about",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, Fig. 8-30, p. 364 (blowby at a given speed and load grows with gap area), as used by worked example 1 (L04-C30)"
+        }
+      ],
+      "note": "Chain: the model is worked example 1's own (L04-C30): a constant share lost per millisecond, multiplied by time, not compounded. Stroke times: 60 s / 2000 rev = 30 ms per revolution, half is 15 ms; 60 s / 200 rev = 300 ms, half is 150 ms; ratio 10. Rate 1% / 15 ms; over 150 ms, 10%. Compounded, 1 - 0.99^10 = 9.6%, so the linear 10% overstates slightly, the same direction as worked example 1 says. Animation: 15 ms x 30 = 450 ms, 150 ms x 30 = 4500 ms; one factor for both. Collision check: worked example 1 uses 1800 and 150 rpm, a factor of 12, 0.5% healthy, 1.5% worn and 18% / 6% cranked; the figure's 2000 and 200 rpm, factor 10, 1% and 10% match none of them, so the figure, placed after the example, does not give the example's steps away. Bank: Q24(c) credits 'low compression already in a compression check made while cranking, because each stroke lasts much longer, so even a slower leak lets out a bigger share of the air (worked example 1's logic)'; the figure shows exactly that logic for a ring leak, as worked example 1 and Core mechanism, continued: wear 2 already state it, and says nothing about liners, gaskets, liner height or load. Q22(a) (a tight gap not showing when cranked cold) concerns heat growth, not leak time, and is not touched. No other bank item uses cranking time."
     }
   ],
   "revisions": [
@@ -631,6 +650,11 @@
       "date": "2026-11-20",
       "by": "independent validator, c5 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
       "change": "Checked the photo-figure claims against the photos (label points marked and zoomed), the built page in light and dark, the Commons file pages, _meta.json, and TM 9-8000, DOE ME-01 and Heywood where cited. Notes added. No status changed."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "page layout agent (claude-opus-5-5)",
+      "change": "Added FIG-L04-C22 for the new 'Crank it slowly' figure (crank-slowly), written before the figure."
     }
   ]
 }
