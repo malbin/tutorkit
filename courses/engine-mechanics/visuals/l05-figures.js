@@ -721,8 +721,8 @@
     host.classList.add("fig", "fig-fold5");
     const box = h("div", { class: "fig-engine" });
     host.appendChild(box);
-    box.appendChild(h("p", { class: "fig-hint", style: "margin:0 0 8px" }, "The army manual's six, firing order 1-5-3-6-2-4. One cycle, two turns, laid out on one line and counted from cylinder 1's TDC on the compression stroke. Each number is a cylinder at TDC on its compression stroke: 120° after the one before it."));
-    const svg = el("svg", { viewBox: `0 0 ${FOLD_W} 262`, role: "img", "aria-label": "A strip for the 720 degree cycle with the six cylinders' compression TDCs marked every 120 degrees: 1 at 0, 5 at 120, 3 at 240, 6 at 360, 2 at 480, 4 at 600" }, box);
+    box.appendChild(h("p", { class: "fig-hint", style: "margin:0 0 8px" }, "The army manual's six, firing order 1-5-3-6-2-4. Degrees count from cylinder 1's TDC on its compression stroke."));
+    const svg = el("svg", { viewBox: `0 0 ${FOLD_W} 270`, role: "img", "aria-label": "A strip for the 720 degree cycle with the six cylinders' compression TDCs marked every 120 degrees: 1 at 0, 5 at 120, 3 at 240, 6 at 360, 2 at 480, 4 at 600" }, box);
     const PAIR_OF = { 1: 0, 6: 0, 2: 1, 5: 1, 3: 2, 4: 2 };
     const half = (g, from, dy) => {
       el("rect", { x: FX(from), y: FY + dy, width: FX(from + 360) - FX(from), height: 12, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1 }, g);
@@ -738,6 +738,10 @@
       T(g, c, FY + dy + 32, from ? "second turn" : "first turn", 15, { "text-anchor": "middle" });
       T(g, c, FY + dy + 50, from ? "360° to 720°" : "0° to 360°", 14, { "text-anchor": "middle", fill: "var(--muted)" });
     };
+    // where the second turn lands: a faint dashed outline, with no numbers or pair colors, so the space under the strip is
+    // plainly waiting for something and gives nothing away
+    el("rect", { x: FX(0) - FR - 6, y: FY + FDY - 74, width: FX(360) - FX(0) + 2 * FR + 12, height: 134, rx: 8, fill: "none",
+      stroke: "var(--muted)", "stroke-width": 1, "stroke-dasharray": "4 4", opacity: 0.6, "data-k": "landing" }, svg);
     const first = el("g", { "data-half": "first" }, svg), second = el("g", { "data-half": "second" }, svg);
     half(first, 0, 0); half(second, 360, 0);
     const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
@@ -747,7 +751,7 @@
     const side = h("div", { class: "fig-side" });
     host.appendChild(side);
     side.innerHTML = `<div class="fig-controls"><button type="button" data-m="fold">Fold the second turn onto the first</button></div>
-      <p class="fig-state" aria-live="polite" data-r="state"></p>`;
+      <p class="fig-state" aria-live="polite" data-r="state">Six firings, 120° apart, fill the two turns of one cycle.</p>`;
     const color = on => [first, copy].forEach(g => g.querySelectorAll("[data-cyl] circle").forEach(c => {
       c.style.stroke = on ? PAIR[PAIR_OF[c.parentNode.dataset.cyl]] : "var(--ink)";   // as the six-crankshaft figure's pair badges
       c.style.strokeWidth = on ? "4" : "1.5";

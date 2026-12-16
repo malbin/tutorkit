@@ -62,10 +62,11 @@ addEventListener("load", () => setTimeout(async () => {
   const shown = n => { for (let e = n; e && e.nodeType === 1; e = e.parentNode) { const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return false; } return true; };
   const btnState = b => ({ opacity: b.style.opacity, events: b.style.pointerEvents, disabled: b.getAttribute("aria-disabled"),
     focused: document.activeElement === b, visible: b.checkVisibility(), text: b.textContent.trim() });
-  // what a reader sees: every shown element with no child elements, where it is, its text and its colors
+  // what a reader sees: every shown element with no child elements, where it is relative to the drawing, its text and its
+  // colors (compared in Python to a tenth of a pixel, so a fractional scroll position does not count)
   const drawn = root => { const o = root.getBoundingClientRect();
     return [...root.querySelectorAll("*")].filter(n => !n.children.length && shown(n)).map(n => { const cs = getComputedStyle(n), r = n.getBoundingClientRect();
-      return [n.tagName, n.textContent, cs.fill, cs.stroke, cs.strokeWidth, cs.backgroundColor, cs.color, r.left - o.left, r.top - o.top, r.width, r.height].map(v => typeof v === "number" ? v.toFixed(2) : v).join("|"); }).join("\n"); };
+      return [[n.tagName, n.textContent, cs.fill, cs.stroke, cs.strokeWidth, cs.backgroundColor, cs.color].join("|"), r.left - o.left, r.top - o.top, r.width, r.height]; }); };
   const rect = n => { const r = n.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, s: n.textContent }; };
   async function press(f, b, sample, said) {
     const state = f.querySelector('[data-r="state"]'), layer = f.querySelector(".fig-move");
@@ -93,7 +94,7 @@ addEventListener("load", () => setTimeout(async () => {
           texts: [...f.querySelectorAll("svg text")].filter(shown).map(rect), view: rect(svg) }; };
       const before = drawn(svg);
       res.fold.move = await press(f, b, sample, "The second turn");
-      res.fold.sameAfter = drawn(svg) === before;
+      res.fold.drawn = [before, drawn(svg)];
     }
     // ---- stroke chart: Line them up
     { const f = fig("stroke-chart"), lineBox = f.querySelector(".l5-line"), b = lineBox.querySelector("button");
@@ -114,7 +115,7 @@ addEventListener("load", () => setTimeout(async () => {
         bars: [...f.querySelectorAll(".l5-row > .l5-bar")].map(rect) });
       const before = drawn(f.querySelector(".l5-rows"));
       res.line.move = await press(f, b, sample, "Each bar moved");
-      res.line.sameAfter = drawn(f.querySelector(".l5-rows")) === before;
+      res.line.drawn = [before, drawn(f.querySelector(".l5-rows"))];
     }
   }
   // ---- reduced motion: the end state at once, then cleared
@@ -213,6 +214,14 @@ class Moves(unittest.TestCase):
         for res in self.widths:
             self.assertEqual(res["errors"], [])
 
+    def check_same(self, drawn):
+        """The drawing after the move is the drawing before it: the same elements, text and colors, in the same places."""
+        before, after = drawn
+        self.assertEqual([d[0] for d in after], [d[0] for d in before])
+        for a, b in zip(after, before):
+            for x, y in zip(a[1:], b[1:]):
+                self.assertAlmostEqual(x, y, delta=0.1, msg=a[0])
+
     def check_button(self, r, text):
         d, a = r["during"], r["after"]
         self.assertEqual((d["opacity"], d["events"], d["disabled"], d["focused"]), ("0", "none", "true", True), text)
@@ -259,7 +268,7 @@ class Moves(unittest.TestCase):
             self.assertEqual(len({m["stroke"] for m in end["marks"]}), 3)
             self.assertEqual(mv["said"], FOLD_SAID)
             self.check_button(mv, "Fold the second turn onto the first")
-            self.assertTrue(fold["sameAfter"])
+            self.check_same(fold["drawn"])
 
     def test_nothing_overlaps_in_the_fold_and_it_reads_on_a_phone(self):
         for res in self.widths:
@@ -326,7 +335,7 @@ class Moves(unittest.TestCase):
             mv = res["line"]["move"]
             self.assertEqual(mv["said"], LINE_SAID)
             self.check_button(mv, "Line them up")
-            self.assertTrue(res["line"]["sameAfter"])
+            self.check_same(res["line"]["drawn"])
 
     def test_the_copies_lie_on_the_bars_and_cover_no_heading(self):
         for res in self.widths:
