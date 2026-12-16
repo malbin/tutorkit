@@ -11,9 +11,10 @@ would press it. What the drawing shows is compared with arithmetic done here, in
 - stroke-speed: the two cylinders have the same displacement (bore squared times stroke), strokes 3 to 2, the same rod
   ratio, stroke = 2 x crank radius; during the run the short crank has turned 1.5 times as far as the tall one, and each
   bar is the real slider-crank distance at that moment; at the end 2 and 3 turns, 12 units each, both back at TDC.
-- twice-rpm: the speed curve is zero at BDC and TDC, up before TDC and down after, largest before 90 degrees, and its slope
-  at TDC is r omega^2 (1 + r/l) on the drawing's scale; doubled, the copy is the same curve half as long and twice as tall,
-  and its slope triangle has half the run and twice the rise.
+- twice-rpm: one reversal (mid-stroke up to mid-stroke down) changes the speed by exactly 2 r omega for any rod; the move
+  pauses with the block twice as tall, then half as wide; the ramp keeps the block's steepness at every moment; at the end it
+  reaches the top of four stacked unit blocks, counted 1 to 4. No two labels overlap at any moment of the move, and the
+  labels are at least as large, for the drawing's width, as the rod-load figure's.
 
 Each move must hide its button while it plays, leave its sentence, bring the button back and leave nothing on the drawing;
 moving another control of the figure ends a move cleanly; with reduced motion the end state shows, then clears. Without
@@ -41,8 +42,8 @@ GAS_DY, INERTIA_DY, NET_DY = 16, 36, 56
 # stroke-speed: crank axis height, drawing px per unit, bar px per unit, rod ratio, strokes in units
 YC, U, DU, RR = 318, 30, 20, 3.5
 STROKES = {"tall": 3, "short": 2}
-# twice-rpm: TDC on the drawing, px per turn, px per (crank radius x angular speed), slope-triangle run
-X0, Y0, W, VY, RUN = 210, 120, 340, 40, 40
+# twice-rpm: origin of the axes, unit block (one reversal) width and height, x of the stack
+X0, Y0, WU, HU, SX = 70, 296, 140, 62, 234
 
 LAY_FIRE = ("At TDC the inertia force points back toward the pulled side and lies back over the gas bar; what is left, "
             "from zero, is the load on the rod: still pushed (compression), by less than the gas force.")
@@ -53,8 +54,8 @@ LAY_BDC = ("At BDC the inertia force points the same way as the gas force and ad
 LAY_NONE = "The engine is barely turning, so there is almost no inertia force to lay on: the load on the rod is the gas force alone"
 RUN_SAID = ("Both pistons travelled 12 units in the same time, so their mean piston speeds are equal, but the short-stroke "
             "crank made 3 turns to the long-stroke crank's 2.")
-DOUBLE_SAID = ("At twice the rpm the same part of the turn takes half the time and every speed is twice as high, so at TDC the "
-               "speed changes twice as much in half the time: the slope, which is the acceleration, is four times as steep.")
+DOUBLE_SAID = ("At twice the rpm the speed changes twice as much in half the time; in the same time that is four times as much, "
+               "so the acceleration, and the force, is four times as large.")
 # (position, speed slider, load slider)
 CASES = [("fire", 90, 100), ("fire", 100, 0), ("fire", 40, 50), ("exh", 90, 100), ("exh", 100, 0), ("exh", 30, 60),
          ("bdc", 90, 100), ("bdc", 100, 0), ("bdc", 50, 0), ("fire", 0, 50), ("exh", 0, 0), ("bdc", 0, 100)]
@@ -175,15 +176,19 @@ addEventListener("load", () => setTimeout(async () => {
     out.runRest = dyn();
   }
   // ---- twice-rpm
-  { const f = fig("twice-rpm");
-    const ptsOf = s => s.trim().split(/\s+/).map(p => p.split(",").map(Number));
-    out.base = ptsOf(f.querySelector('g[data-part="curve"][role="img"] polyline').getAttribute("points"));
-    out.baseTri = ptsOf(f.querySelector('g[data-part="slope"][role="img"] polygon').getAttribute("points"));
-    const read = () => ({ copy: ptsOf(f.querySelector(".fig-move polyline").getAttribute("points")), tri: ptsOf(f.querySelector(".fig-move polygon").getAttribute("points")),
-      labels: [...f.querySelectorAll(".fig-move text")].filter(shown).map(t => t.textContent) });
+  { const f = fig("twice-rpm"), q = k => f.querySelector(`[data-k="${k}"]`);
+    const line = n => ["x1", "y1", "x2", "y2"].map(a => +n.getAttribute(a));
+    out.unit = box(q("unit")); out.unitRamp = line(q("unitRamp"));
+    const vb = s => +s.getAttribute("viewBox").split(" ")[2];
+    out.sizes = { twice: 15 / vb(f.querySelector(".fig-engine svg")), rod: 13 / vb(fig("rod-load").querySelector(".fig-engine svg")),
+      fs: [...f.querySelectorAll("svg text")].map(t => +t.getAttribute("font-size")) };
+    const texts = () => [...f.querySelectorAll("svg text")].filter(shown).map(t => { const r = t.getBoundingClientRect(); return { s: t.textContent, l: r.left, r: r.right, t: r.top, b: r.bottom }; });
+    const read = () => ({ block: box(q("block")), ramp: line(q("ramp")), texts: texts(), on: ["twice", "half", "sc", "reach"].filter(k => shown(q(k))),
+      copies: [...f.querySelectorAll('[data-k="copy"]')].map(g => Object.assign(box(g.querySelector("rect")), { n: g.querySelector("text").textContent, shown: shown(g), nShown: shown(g.querySelector("text")) })) });
     const before = drawn(f);
-    out.dbl = await press(f, '[data-m="double"]', read);
+    out.dbl = await press(f, '[data-m="double"]', read, { read, until: "At twice" });
     out.dbl.sameAfter = drawn(f) === before;
+    out.dbl.restOn = ["sc"].filter(k => shown(q(k)));
     const mm = window.matchMedia;
     window.matchMedia = q => /reduce/.test(q) ? { matches: true } : mm.call(window, q);
     const b = f.querySelector('[data-m="double"]');
@@ -191,6 +196,7 @@ addEventListener("load", () => setTimeout(async () => {
     out.dblStill = { end: read(), layer: moving(f) };
     await until(() => b.getAttribute("aria-disabled") === "false");
     out.dblStill.layerAfter = moving(f);
+    out.dblStill.scAfter = shown(q("sc"));
     window.matchMedia = mm;
   }
   const pre = document.createElement("pre"); pre.id = "l3result"; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
@@ -412,59 +418,76 @@ class Moves(unittest.TestCase):
         self.assertEqual([d["fill"]["h"] for d in self.out["runRest"]], [0, 0])
 
     # ---- twice-rpm
-    def test_the_speed_curve_is_the_piston_motion(self):
-        base = self.out["base"]
-        self.assertEqual(len(base), 181)
-        for (x, y), th in zip(base, range(-180, 181, 2)):
-            self.assertAlmostEqual(x, X0 + W * th / 360, delta=0.01)
-            self.assertAlmostEqual(y, Y0 - VY * up_speed(th, RR), delta=0.02)
-        mid = base[90]
-        self.assertEqual(mid, [X0, Y0])                                                          # zero at TDC
-        self.assertAlmostEqual(base[0][1], Y0, delta=0.01); self.assertAlmostEqual(base[-1][1], Y0, delta=0.01)   # and at BDC
-        self.assertTrue(all(y < Y0 for x, y in base[1:90]))                                    # going up before TDC
-        self.assertTrue(all(y > Y0 for x, y in base[91:-1]))                                   # going down after
-        peak = max(range(181), key=lambda i: abs(base[i][1] - Y0))
-        self.assertLess(abs(range(-180, 181, 2)[peak]), 90)                                    # fastest nearer TDC than mid-turn
+    def test_one_reversal_changes_the_speed_by_two_r_omega_for_any_rod(self):
+        for R in (3, 3.5, 4, 1000):
+            self.assertAlmostEqual(up_speed(-90, R), 1, places=6)                           # mid-stroke going up: r omega up
+            self.assertAlmostEqual(up_speed(90, R), -1, places=6)                           # mid-stroke going down: r omega down
+        # at twice the rpm: change x 2, time x 1/2, so the average rate (and every rate) x 4
+        self.assertEqual((2 * 2) / (1 / 2) / (2 / 1), 4)
 
-    def test_the_slope_triangle_sits_on_the_tangent_at_tdc(self):
-        k = VY * (1 + 1 / RR) * 2 * math.pi / W                                                # r w^2 (1 + r/l), drawn
-        base = self.out["base"]
-        self.assertAlmostEqual((base[91][1] - base[89][1]) / (base[91][0] - base[89][0]), k, delta=0.005 * k)
-        (ax, ay), (bx, by), (cx, cy) = self.out["baseTri"]
-        self.assertEqual(((ax, ay), (bx, by)), ((X0, Y0), (X0 + RUN, Y0)))
-        self.assertAlmostEqual(cx, X0 + RUN, places=2)
-        self.assertAlmostEqual((cy - ay) / (cx - ax), k, delta=0.01)
+    def test_the_unit_block_and_its_ramp(self):
+        self.assertEqual(self.out["unit"], {"x": X0, "y": Y0 - HU, "w": WU, "h": HU})
+        self.assertEqual(self.out["unitRamp"], [X0, Y0, X0 + WU, Y0 - HU])
 
-    def test_doubling_makes_the_curve_half_as_long_and_twice_as_tall(self):
-        r = self.out["dbl"]
-        self.assertEqual(r["said"], DOUBLE_SAID)
-        copy, base = r["atEnd"]["copy"], self.out["base"]
-        self.assertEqual(len(copy), len(base))
-        for (x, y), (bx, by) in zip(copy, base):
-            self.assertAlmostEqual(x, X0 + (bx - X0) / 2, delta=0.02)
-            self.assertAlmostEqual(y, Y0 + (by - Y0) * 2, delta=0.02)
-        self.assertAlmostEqual(copy[0][0] - copy[-1][0], (base[0][0] - base[-1][0]) / 2, delta=0.02)
+    def test_the_move_pauses_twice_as_tall_then_half_as_wide(self):
+        blocks = [(round(s["block"]["w"], 2), round(s["block"]["h"], 2)) for s in self.out["dbl"]["samples"]]
+        self.assertGreaterEqual(blocks.count((WU, 2 * HU)), 3)                               # step 1, held
+        self.assertGreaterEqual(blocks.count((WU / 2, 2 * HU)), 8)                           # step 2, held, then step 3
+        first = blocks.index((WU, 2 * HU))
+        self.assertLess(first, blocks.index((WU / 2, 2 * HU)))                               # taller first, then narrower
+        self.assertTrue(all(h >= HU - 0.01 and w <= WU + 0.01 for w, h in blocks))
 
-    def test_the_doubled_slope_is_four_times_as_steep(self):
-        k = VY * (1 + 1 / RR) * 2 * math.pi / W
-        (ax, ay), (bx, by), (cx, cy) = self.out["dbl"]["atEnd"]["tri"]
-        (bax, bay), (bbx, bby), (bcx, bcy) = self.out["baseTri"]
-        run, rise = ax - bx, ay - cy
-        self.assertEqual((ax, ay), (X0, Y0))
-        self.assertAlmostEqual(by, Y0, places=2)
-        self.assertAlmostEqual(cx, bx, places=2)
-        self.assertAlmostEqual(run, (bbx - bax) / 2, delta=0.02)                               # half the time
-        self.assertAlmostEqual(rise, 2 * (bcy - bay), delta=0.02)                              # twice the change of speed
-        self.assertAlmostEqual((rise / run) / k, 4, delta=0.01)
-        self.assertEqual(sorted(self.out["dbl"]["atEnd"]["labels"]), sorted(["½", "× 2", "at twice that rpm"]))
+    def test_the_ramp_keeps_the_blocks_steepness_and_ends_at_four_blocks(self):
+        for s in self.out["dbl"]["samples"] + [self.out["dbl"]["atEnd"]]:
+            b, (x1, y1, x2, y2) = s["block"], s["ramp"]
+            self.assertEqual((x1, y1), (X0, Y0))
+            self.assertAlmostEqual((y1 - y2) / (x2 - x1), b["h"] / b["w"], delta=0.01)
+            self.assertTrue(all(c["shown"] or not c["nShown"] for c in s["copies"]))
+        end = self.out["dbl"]["atEnd"]
+        self.assertEqual(end["ramp"], [X0, Y0, X0 + WU, Y0 - 4 * HU])                          # the original time, four times the change
+        self.assertAlmostEqual(((Y0 - end["ramp"][3]) / WU) / (HU / WU), 4, places=6)
+        copies = end["copies"]
+        self.assertEqual([c["n"] for c in copies], ["1", "2", "3", "4"])
+        top = Y0
+        for c in copies:                                                                       # stacked from the axis, no gap, no overlap
+            self.assertTrue(c["shown"] and c["nShown"])
+            self.assertAlmostEqual(c["y"] + c["h"], top, places=2)
+            self.assertEqual((c["x"], c["w"], c["h"]), (SX, WU, HU))
+            top = c["y"]
+        self.assertAlmostEqual(top, end["ramp"][3], places=2)                                  # the stack reaches the ramp's end
+        self.assertEqual(sorted(end["on"]), ["half", "reach"])
+        self.assertEqual(self.out["dbl"]["said"], DOUBLE_SAID)
+
+    def test_the_numbers_appear_one_by_one_in_order(self):
+        counts = [sum(c["nShown"] for c in s["copies"]) for s in self.out["dbl"]["samples"]]
+        self.assertEqual(counts, sorted(counts))
+        self.assertEqual(sorted(set(counts)), [0, 1, 2, 3, 4] if 4 in counts else sorted(set(counts)))
+        for s in self.out["dbl"]["samples"]:
+            n = [c["n"] for c in s["copies"] if c["nShown"]]
+            self.assertEqual(n, [str(k + 1) for k in range(len(n))])
+
+    def test_no_two_labels_overlap_at_any_moment(self):
+        for s in self.out["dbl"]["samples"] + [self.out["dbl"]["atEnd"], self.out["dblStill"]["end"]]:
+            ts = s["texts"]
+            for i in range(len(ts)):
+                for j in range(i + 1, len(ts)):
+                    a, b = ts[i], ts[j]
+                    hit = a["l"] < b["r"] - 1 and b["l"] < a["r"] - 1 and a["t"] < b["b"] - 1 and b["t"] < a["b"] - 1
+                    self.assertFalse(hit, (a["s"], b["s"]))
+
+    def test_the_labels_are_as_large_as_the_rod_load_labels(self):
+        z = self.out["sizes"]
+        self.assertGreaterEqual(min(z["fs"]), 15)
+        self.assertGreaterEqual(z["twice"], z["rod"])
 
     def test_the_double_button_goes_and_comes_back(self):
         self.check_button(self.out["dbl"], "Double the rpm")
+        self.assertEqual(self.out["dbl"]["restOn"], ["sc"])                                   # the "speed change" label is back
         s = self.out["dblStill"]
         self.assertTrue(s["layer"])
-        self.assertAlmostEqual(s["end"]["tri"][1][0], X0 - RUN / 2, delta=0.02)
+        self.assertEqual(s["end"]["ramp"], [X0, Y0, X0 + WU, Y0 - 4 * HU])
         self.assertFalse(s["layerAfter"])
-
+        self.assertTrue(s["scAfter"])
 
 if __name__ == "__main__":
     unittest.main()

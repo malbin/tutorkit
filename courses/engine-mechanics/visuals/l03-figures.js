@@ -22,6 +22,7 @@
     s.textContent = `
 .fig.fig-accel { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
 .fig.fig-rodload { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig.fig-strokespeed { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .fig .fig-wide { grid-column: 1 / -1; }
 .fig-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .fig-chart-title { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
@@ -33,7 +34,7 @@
 .fig-rodload [data-r="said"]:empty { display: none; }
 .fig-rodload .l03-push { filter: drop-shadow(0 0 2px var(--ink)); }
 .fig-rodload .l03-pull { filter: drop-shadow(0 0 3px var(--exhaust)); }
-@media (max-width: 760px) { .fig.fig-accel, .fig.fig-rodload, .fig-charts, .fig-rodload .fig-side { grid-template-columns: 1fr; } }`;
+@media (max-width: 760px) { .fig.fig-accel, .fig.fig-rodload, .fig.fig-strokespeed, .fig-charts, .fig-rodload .fig-side { grid-template-columns: 1fr; } }`;
     (document.head || document.documentElement).appendChild(s);
   })();
 
@@ -562,7 +563,7 @@
     return f * 4 * r + (t <= 180 ? s(0) - s(t) : 2 * r + s(t) - s(180));
   };
   function strokeSpeed(host) {
-    host.classList.add("fig", "fig-stroke");
+    host.classList.add("fig", "fig-strokespeed");
     const box = h("div", { class: "fig-engine" });
     host.appendChild(box);
     const svg = el("svg", { viewBox: "0 0 420 404", role: "group", "aria-label": "Two cylinders with the same displacement, one tall and narrow, one short and wide, with bore and stroke marked, a bar for the distance each piston has travelled and a turn counter for each" }, box);
@@ -645,82 +646,84 @@
     cyl.forEach(c => pose(c, 0));
   }
 
-  // ---------------------------------------------------------------- twice the rpm: the piston's speed against time
-  /* The piston's upward speed (exact slider-crank motion, rod 3.5 crank radii) over one turn, BDC - TDC - BDC, drawn
-     against time. At twice the rpm every crank angle is reached in half the time and every speed is twice as large, so
-     the curve becomes half as long and twice as tall, and its slope at TDC (the acceleration there) four times as steep. */
-  const VPARTS = {
-    curve: ["Piston speed at a given rpm", "How fast the piston moves as time passes, through one turn: above the line it is going up, below it going down. It is zero at BDC and TDC, where the piston stops."],
-    slope: ["Slope at TDC", "Over a short time (the flat side), the speed changes by the upright side. Speed change ÷ time is how quickly the speed changes at TDC: the piston's acceleration there."],
-    axes: ["Time and speed", "Time runs to the right. Speed is up from the line when the piston goes up, down from it when the piston goes down. No numbers: only the shapes are compared."],
-  };
-  const upSpeed = (th, R) => {                            // upward piston speed, in units of crank radius x angular speed
-    const t = deg(th), s = Math.sin(t);
-    return -(s + s * Math.cos(t) / Math.sqrt(R * R - s * s));
+  // ---------------------------------------------------------------- twice the rpm, counted
+  /* One reversal, from mid-stroke going up to mid-stroke going down (crank 90 degrees before TDC to 90 degrees after): the
+     piston's speed goes from r*omega upward to r*omega downward (exactly, whatever the rod length, since cos(theta) = 0
+     there), a change of 2 r omega, in half a turn. Drawn as a block one unit of time wide and one unit of speed change high,
+     with a straight ramp: the average over the reversal. At twice the rpm every speed is twice as large and every time
+     half as long, so the change is twice as large and takes half the time; carried on at that steepness for the original
+     time it reaches four units: four unit blocks, counted. */
+  const TPARTS = {
+    unit: ["One reversal", "From mid-stroke going up to mid-stroke going down. Its height is how much the piston's speed changes; its width is how long that takes."],
+    ramp: ["Speed change so far", "Drawn straight: the average over the reversal. How steep it is says how quickly the speed changes: the acceleration."],
+    axes: ["Time and speed change", "Time runs to the right; the change of the piston's speed since the reversal began goes up. No numbers: only sizes are compared."],
   };
   function twiceRpm(host) {
     host.classList.add("fig", "fig-twice");
     const box = h("div", { class: "fig-engine" });
     host.appendChild(box);
-    const svg = el("svg", { viewBox: "0 0 420 250", role: "group", "aria-label": "The piston's speed against time through one turn, with a slope triangle at TDC; doubling the rpm makes the curve half as long and twice as tall" }, box);
-    const X0 = 210, Y0 = 120, W = 340, VY = 40, RUN = 40, RR = 3.5;
-    const T = (x, y, s, a, extra, parent) => { const t = el("text", Object.assign({ x, y, "text-anchor": a || "start", "font-size": 13 }, MONO, extra || {}), parent || svg); t.textContent = s; return t; };
-    const X = th => X0 + W * th / 360, Y = v => Y0 - VY * v;
-    const base = [];
-    for (let th = -180; th <= 180; th += 2) base.push([X(th), Y(upSpeed(th, RR))]);
-    const k = VY * (1 + 1 / RR) * 2 * Math.PI / W;              // the curve's slope at TDC on the drawing (down per across)
-    const ax = part(VPARTS, "axes", svg);
-    el("line", { x1: 22, x2: 398, y1: Y0, y2: Y0, stroke: "var(--ink)", "stroke-width": 1 }, ax);
-    el("path", { d: `M404 ${Y0} l-9 -4 v8 z`, fill: "var(--ink)" }, ax);
-    el("line", { x1: 22, x2: 22, y1: 12, y2: 228, stroke: "var(--ink)", "stroke-width": 1 }, ax);
-    T(398, Y0 - 6, "time", "end", {}, ax);
-    el("line", { x1: X0, x2: X0, y1: 16, y2: 228, stroke: "var(--line)", "stroke-dasharray": "2 4" }, ax);
-    T(X0, 11, "TDC", "middle", { fill: "var(--muted)" }, ax);
-    T(36, 16, "speed, going up", "start", { fill: "var(--muted)" }, ax);
-    T(36, 226, "speed, going down", "start", { fill: "var(--muted)" }, ax);
-    for (const th of [-180, 180]) {
-      el("line", { x1: X(th), x2: X(th), y1: Y0 - 4, y2: Y0 + 4, stroke: "var(--ink)" }, ax);
-      T(X(th), Y0 + 18, "BDC", "middle", { fill: "var(--muted)" }, ax);
-    }
-    const cg = part(VPARTS, "curve", svg);
-    el("polyline", { points: base.map(p => p.map(v => v.toFixed(2)).join(",")).join(" "), fill: "none", stroke: "var(--intake)", "stroke-width": 2.5 }, cg);
-    T(40, 60, "at a given rpm", "start", { fill: "var(--intake)" }, cg);
-    const sg = part(VPARTS, "slope", svg);                    // the slope triangle on the tangent at TDC, to the right
-    el("polygon", { points: `${X0},${Y0} ${X0 + RUN},${Y0} ${X0 + RUN},${(Y0 + k * RUN).toFixed(2)}`, fill: "var(--intake)", "fill-opacity": 0.15, stroke: "var(--ink)", "stroke-width": 1.2 }, sg);
-    T(X0 + RUN / 2, Y0 - 6, "time", "middle", {}, sg);
-    T(X0 + RUN + 5, Y0 + k * RUN / 2 + 4, "speed change", "start", {}, sg);
-    // the move: a copy of the curve and of the slope triangle (mirrored to the left of TDC, on the same tangent) squeezed
-    // in time and stretched in speed by the same factor f, from 1 to 2
+    const svg = el("svg", { viewBox: "0 0 440 352", role: "group", "aria-label": "One reversal of the piston drawn as a block: its height is the change of the piston's speed, its width the time it takes" }, box);
+    const X0 = 70, Y0 = 296, WU = 140, HU = 62, SX = X0 + WU + 24, FS = 15;
+    const T = (x, y, s, a, extra, parent) => { const t = el("text", Object.assign({ x, y, "text-anchor": a || "start", "font-size": FS }, MONO, extra || {}), parent || svg); t.textContent = s; return t; };
+    const f2 = v => v.toFixed(2);
+    const rect = (r, x, y, w, hh) => { r.setAttribute("x", f2(x)); r.setAttribute("y", f2(y)); r.setAttribute("width", f2(w)); r.setAttribute("height", f2(hh)); };
+    const ax = part(TPARTS, "axes", svg);
+    el("line", { x1: X0, x2: 426, y1: Y0, y2: Y0, stroke: "var(--ink)", "stroke-width": 1.2 }, ax);
+    el("path", { d: `M434 ${Y0} l-10 -5 v10 z`, fill: "var(--ink)" }, ax);
+    el("line", { x1: X0, x2: X0, y1: Y0, y2: 38, stroke: "var(--ink)", "stroke-width": 1.2 }, ax);
+    el("path", { d: `M${X0} 30 l-5 10 h10 z`, fill: "var(--ink)" }, ax);
+    T(X0 - 10, 20, "change of the piston's speed", "start", {}, ax);
+    T(432, Y0 - 10, "time", "end", {}, ax);
+    const ug = part(TPARTS, "unit", svg);
+    el("rect", { x: X0, y: Y0 - HU, width: WU, height: HU, fill: "var(--ink)", "fill-opacity": 0.07, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "5 3", "data-k": "unit" }, ug);
+    T(X0 + WU / 2, Y0 + 22, "time for one reversal", "middle", {}, ug);
+    const sc = T(X0 + WU + 8, Y0 - HU / 2 + 5, "speed change", "start", { "data-k": "sc" }, ug);
+    const rg = part(TPARTS, "ramp", svg);
+    el("line", { x1: X0, y1: Y0, x2: X0 + WU, y2: Y0 - HU, stroke: "var(--muted)", "stroke-width": 2.5, "data-k": "unitRamp" }, rg);
+    // the move
     const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
     layer.style.display = "none";
-    const copy = el("polyline", { fill: "none", stroke: "var(--exhaust)", "stroke-width": 2.5, "stroke-dasharray": "6 3" }, layer);
-    const tri = el("polygon", { fill: "var(--exhaust)", "fill-opacity": 0.15, stroke: "var(--exhaust)", "stroke-width": 1.5 }, layer);
-    const ends = [0, 1].map(() => el("line", { stroke: "var(--exhaust)", "stroke-width": 1.5 }, layer));
-    const lab = T(40, 34, "at twice that rpm", "start", { fill: "var(--exhaust)" }, layer);
-    const runLab = T(0, Y0 + 18, "", "middle", { fill: "var(--exhaust)" }, layer);
-    const riseLab = T(0, 0, "", "end", { fill: "var(--exhaust)" }, layer);
-    const map = (f, [x, y]) => [X0 + (x - X0) / f, Y0 + (y - Y0) * f];
+    const copies = [0, 1, 2, 3].map(k => {
+      const g = el("g", { "data-k": "copy" }, layer);
+      const r = el("rect", { fill: "var(--intake)", "fill-opacity": 0.22, stroke: "var(--intake)", "stroke-width": 1.5 }, g);
+      const n = T(0, 0, String(k + 1), "middle", { "font-size": 18, "font-weight": 600 }, g);
+      return { g, r, n };
+    });
+    const blk = el("rect", { fill: "var(--exhaust)", "fill-opacity": 0.18, stroke: "var(--exhaust)", "stroke-width": 2, "data-k": "block" }, layer);
+    const ramp = el("line", { x1: X0, y1: Y0, stroke: "var(--exhaust)", "stroke-width": 3.5, "stroke-linecap": "round", "data-k": "ramp" }, layer);
+    const reach = el("line", { stroke: "var(--exhaust)", "stroke-width": 1.2, "stroke-dasharray": "3 3", "data-k": "reach" }, layer);
+    const twice = T(X0 + WU + 8, Y0 - HU + 5, "twice the speed change", "start", { fill: "var(--exhaust)", "data-k": "twice" }, layer);
+    const half = T(X0 + WU / 4, Y0 + 44, "in half the time", "middle", { fill: "var(--exhaust)", "data-k": "half" }, layer);
+    attachLabels(svg, box, TPARTS);
+    partsKey(box, TPARTS, ["unit", "ramp", "axes"]);
+    // phases in ms: grow, pause, squeeze, pause, two unit blocks stacked, then the ramp carries on as two more are stacked
+    const GROW = 1000, P1 = 1700, SQ = 2700, P2 = 3400, C2 = 4200, END = 5800;
+    const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
+    const show = (n, v) => { n.style.display = v ? "" : "none"; };
     const frame = p => {
-      const f = 1 + (p <= 0 ? 0 : p >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * p));
-      copy.setAttribute("points", base.map(q => map(f, q).map(v => v.toFixed(2)).join(",")).join(" "));
-      const A = [X0, Y0], B = map(f, [X0 - RUN, Y0]), C = map(f, [X0 - RUN, Y0 - k * RUN]);
-      tri.setAttribute("points", [A, B, C].map(q => q.map(v => v.toFixed(2)).join(",")).join(" "));
-      ends.forEach((e, i) => { const x = map(f, [X(i ? 180 : -180), Y0])[0].toFixed(2); e.setAttribute("x1", x); e.setAttribute("x2", x); e.setAttribute("y1", Y0 - 7); e.setAttribute("y2", Y0 + 7); });
-      runLab.setAttribute("x", ((A[0] + B[0]) / 2).toFixed(2)); runLab.textContent = p >= 1 ? "½" : "";
-      riseLab.setAttribute("x", (B[0] - 5).toFixed(2)); riseLab.setAttribute("y", ((B[1] + C[1]) / 2).toFixed(2));
-      riseLab.textContent = p >= 1 ? "× 2" : "";
-      lab.style.display = p >= 1 ? "" : "none";
+      const t = p * END;
+      const hgt = HU * (1 + ease(t / GROW)), wid = WU * (1 - 0.5 * ease((t - P1) / (SQ - P1)));
+      rect(blk, X0, Y0 - hgt, wid, hgt);
+      const rx = t < C2 ? wid : WU / 2 + (WU / 2) * Math.min(1, (t - C2) / (END - C2));   // the ramp keeps the block's steepness
+      const ry = hgt * rx / wid;
+      ramp.setAttribute("x2", f2(X0 + rx)); ramp.setAttribute("y2", f2(Y0 - ry));
+      copies.forEach((c, k) => {
+        const t0 = k < 2 ? P2 + 400 * k : C2 + 800 * (k - 2), d = k < 2 ? 400 : 800, s = Math.min(1, (t - t0) / d);
+        show(c.g, s > 0); show(c.n, s >= 1);
+        const x = X0 + ease(s) * (SX - X0), y = (Y0 - HU) + ease(s) * (-k * HU);
+        rect(c.r, x, y, WU, HU); c.n.setAttribute("x", f2(x + WU / 2)); c.n.setAttribute("y", f2(y + HU / 2 + 6));
+      });
+      show(reach, t >= C2); reach.setAttribute("x1", f2(X0 + rx)); reach.setAttribute("x2", SX); reach.setAttribute("y1", f2(Y0 - ry)); reach.setAttribute("y2", f2(Y0 - ry));
+      show(twice, t >= GROW && t < P2); show(half, t >= SQ); show(sc, t < P2);
     };
-    attachLabels(svg, box, VPARTS);
-    partsKey(box, VPARTS, ["curve", "slope", "axes"]);
     const side = h("div", { class: "fig-side" });
     host.appendChild(side);
     side.innerHTML = `
-      <p class="fig-state" aria-live="polite" data-r="state">At TDC the piston's speed falls through zero: from going up to going down. The steeper it falls, the harder the reversal.</p>
+      <p class="fig-state" aria-live="polite" data-r="state">In one reversal the piston goes from moving up to moving down. The block shows how much its speed changes, and how long that takes.</p>
       <div class="fig-controls"><button type="button" data-m="double">Double the rpm</button></div>`;
     oneMove(host, side.querySelector('[data-m="double"]'), side.querySelector('[data-r="state"]'), layer, {
-      T: 2000, frame,
-      done: "At twice the rpm the same part of the turn takes half the time and every speed is twice as high, so at TDC the speed changes twice as much in half the time: the slope, which is the acceleration, is four times as steep.",
+      T: END, hold: 2500, frame, clear: () => show(sc, true),
+      done: "At twice the rpm the speed changes twice as much in half the time; in the same time that is four times as much, so the acceleration, and the force, is four times as large.",
     });
   }
 

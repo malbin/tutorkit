@@ -94,7 +94,7 @@
   /* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays long enough
      to compare, fades out, and the button comes back. No undo. The ending sentence o.done (a string, or a function called
      when the move is complete) goes into the figure's live line and stays there. With reduced motion the end state shows
-     at once, holds, then clears. The button keeps its place and the keyboard focus while out of sight. The drawn copies
+     at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyboard focus while out of sight. The drawn copies
      live in `layer`, which is cleared afterwards; a names practice on the figure, or stop() from the figure, ends the
      move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */
   const HOLD = 2200, FADE = 700;
@@ -123,7 +123,7 @@
         const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;
         o.frame(p);
         if (p === 1 && !said) { said = true; state.textContent = typeof o.done === "function" ? o.done() : o.done; }
-        const out = dt - T - HOLD;
+        const out = dt - T - (o.hold || HOLD);
         if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); return; }
         stop();
       };
