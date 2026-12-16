@@ -4274,6 +4274,197 @@
           "L04-F258"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T23:11:47+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T23:11:47+00:00",
+          "content_hash": "c695ac7e913f9abacb9f7692e9d780dda8b6c8bc6b7c5fd8eb1654394d3ae444",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "148e76f",
+                "notes": "Delta review of L04 since 148e76f, technical focus. Gate A examined in depth; gates B-D given a light pass only (a teaching reviewer covers them this round, so the leftover B/C/D notes L04-F251 to F258 are carried by that reviewer, not here; no leftover Gate A notes or minors exist for L04). Read the rendered page http://localhost:8765/l04-page/L04.html (built from 10f01ba) in full, and the diff, manifest and changed claims in the packet. Every changed condition sentence was tested at TDC and BDC and in between, in all four strokes and with pressure rising and falling: prerequisite 2 (outward push from late compression through the main power stroke: true; it does not claim 'only'); counterexample 'Leak direction is not always outward' (gas leaks out only while cylinder pressure exceeds the far side: physics, true at every crank angle; 'far above' only for late compression through main power stroke: true); worked example 2 'Which way would a leak go?' (stated for the end of the compression stroke, with the neighbor exception; checked against inline-4 1-3-4-2, inline-6 1-5-3-6-2-4 and a crossplane V8 same-bank pair 90 deg apart, all hold at the end of compression and under cranking); side thrust 'zero at TDC and BDC ... largest where the rod leans while the gas force is still large' (Heywood eq. 13.16, OCR text p. 732: Ft = tan(phi) x (gas force - inertia +/- friction), so it is zero at both dead centers even with inertia and friction, for a pin on the bore axis; largest early in expansion; the side-thrust figure's state text says the same at 0 and 180 deg and names the side correctly from 1 to 359 deg); 'the leak paths past the rings bigger' (true; narrower than the old 'every leak path'). Footnote citations checked on the page images: note 1 Heywood Fig. 8-30 is on p. 364 (scan 0197, lower half of p. 364), and the extrapolation to nearly zero blowby is in the p. 365 text; note 2 p. 195 (scan 0112), item 4 'Crevice effects and leakage': leakage in a well-designed and maintained engine usually less than one percent of the charge; note 3 Fig. 10-43 is on p. 554 (scan 0293), warm 0-2500 rev/min and cold starting 0-200 rev/min. Page images were rendered with tools/scan/ocr_spreads.ps1 -KeepPng into the git-ignored sources folder, viewed, and deleted again; the worktree is clean. The bank did not change, so no bank item was re-solved; Q21 and Q24 were read for the figure leak check. The moved definitions, shop boxes, gasoline box and tutor-only practice section were compared with the removed text: same facts. Not checked: the TM 9-8000 and DOE pages behind claims whose text did not change (only their 'where' fields moved), and a human-eye playback of the page in a visible window (the browser pane was hidden; see the FIG-L04 report).",
+                "examined_in_depth": [
+                  "A"
+                ]
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "148e76f",
+                "notes": "Delta review, teaching focus. Gates B, C and D examined in depth; Gate A only as noticed (no source pages opened). Read the rendered page http://localhost:8765/l04-page/L04.html top to bottom as a learner who has done L01-L03, at 439 px and 1280 px wide, used every part, toggle and names practice in place, and ran 'Crank it slowly' several times (logged its frames). Read lessons/L04.md in full, the lesson diff since 148e76f, and the unchanged bank (Q20-Q25). Checked that every term is explained before it is needed after the definitions were spread over Parts 2, 4 and 5, and compared every cut line (old Core mechanism 1, the two cut counterexamples, trimmed definition sentences) with the objectives and bank criteria: nothing an objective or item needs was lost (the three-spaces overview survives in the page's opening paragraph; the gap-proportion limit survives in Core mechanism 2; the model's limits survive in worked example 1). 'Crank it slowly' demonstrates worked example 1's rate-times-time logic, which Q24(c) line 2 credits explicitly; it shows ring leakage only, says nothing about a gasket leak or load, so it rehearses the worked example, not the bank item. Not checked: source pages, claims mapping (technical reviewer), reduced-motion behaviour, screen readers, a real phone."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "148e76f"
+          },
+          "sources_used": [
+            "heywood-1e: p. 195 (scan 0112, page image: crevice effects and leakage, usually less than one percent of the charge); p. 364 Fig. 8-30 and p. 365 text (scan 0197, page image: blowby linear in smallest ring gap area, extrapolates to nearly zero, fails with rough bore, poor contact or ring lift); p. 554 Fig. 10-43 (scan 0293, page image: end-of-compression temperature, warm vs cold cranking 0-200 rev/min); pp. 731-732 eqs. 13.15-13.16 and side-thrust paragraph (OCR text only)",
+            "courses/engine-mechanics/assessments/L04.json: Q21 v2, Q24 v5 (read, unchanged)",
+            "rendered page http://localhost:8765/l04-page/L04.html at 439 px, 1280 px and 375 px widths",
+            "none opened: teaching focus; lesson file, bank, diff, rendered page and figure code only"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The reorganized lesson keeps its facts, and the five corrected condition sentences now hold at TDC, BDC and in between in all four strokes; the three new source notes point to the right Heywood pages, checked on the page images. One minor ledger defect: the sentence added to claim L04-C31 about another cylinder's pressure is false for neighbors that fire close together (it is correct as worded on the learner page). A few ledger 'where' and objective fields are stale. | The reorganized lesson reads in a sensible order, the trimming lost nothing an objective or bank item needs, and the five corrected condition sentences read correctly. One minor sequencing defect: Part 2 opens with the cylinder drawing and a names practice on block, head, gasket, liner, flange, liner seals and water jacket, whose text explanation now comes two parts later in Part 4, and Part 4 itself, which explains the liner types and the flange clamp, has no figure. The gasoline double-'On' note is resolved; the other leftovers are carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "claims/L04.json L04-C31 (text, last sentence)",
+              "description": "The added sentence 'Another cylinder is far below it then too, unless that cylinder is also near the end of its compression stroke' covers the whole span 'from late in the compression stroke through the main part of the power stroke'. While this cylinder is in its power stroke, a neighbor that has just fired is far above it, not below, and it is not 'near the end of its compression stroke'. That happens wherever two cylinders sharing a gasket strip fire close together, e.g. the same-bank pair 5 and 7 of a crossplane V8 (firing order 1-8-4-3-6-5-7-2, 90 deg apart): with cylinder 5 at 100 deg after TDC, cylinder 7 is 10 deg after its firing TDC. The learner page is not affected: worked example 2 states the rule only for the end of the compression stroke, where it holds for the layouts checked.",
+              "evidence": "Firing-interval check: inline-4 adjacent pairs 180 or 360 deg apart, inline-6 at least 240 deg, crossplane V8 same-bank pairs can be 90 deg apart.",
+              "correction": "Limit the sentence to the end of the compression stroke, as worked example 2 does, or add 'or early in its power stroke' to the exception.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L04-F259",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L04.json L04-C51 objective_ids; L04-C26 where; L04-C03 and L04-C04 where; L04-C31 note",
+              "description": "Stale ledger fields after the reorganization. L04-C51 (side thrust zero at the dead centers) lists objective L04-O3 (comparing liners), but side thrust is in no objective since L04-O4 v2; its siblings L04-C26 and L04-C27 have empty objective_ids. L04-C26's 'where' points to 'Practice questions the tutor asks (on your own)', whose item (all four low) has no side thrust. L04-C03 and L04-C04 point to the guided practice (one cylinder low), which does not use liners. L04-C31's older note still refers to 'Counterexamples 4'; the leak-direction counterexample is now the third.",
+              "evidence": "curriculum entry L04-O4 history (side thrust dropped); lessons/L04.md Practice questions section; Counterexamples list order.",
+              "correction": "Set L04-C51 objective_ids to []; remove the practice references from L04-C26, L04-C03 and L04-C04 (or name the place that holds the claim); update the counterexample number in the L04-C31 note.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L04-F260",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "pages/L04.html Part 2 (cylinder-seals figure and 'Practice the names: block, head and liner') vs Part 4 'The cylinder wall and its fixed seals'; lessons/L04.md:27-36, 60-73",
+              "description": "After the reorganization, Core definitions (page Part 2) holds only ring, piston and crankcase words, but Part 2 still opens with the cylinder drawing, its wet/dry/bored switch and a names practice on cylinder head, head gasket, block, wet liner, liner flange, liner seals and water jacket. The text that explains those parts and the three wall types comes two parts later, in Part 4, which has no figure at all although it explains a mechanism (the flange clamp and how the head's force is shared). The learner practises names before reading about them, and reads the clamp explanation with the drawing that shows flange, ledge and gasket (and its pulled-apart view) two parts back. The drawing's tooltips and practice lines do define each part, so nothing is left undefined.",
+              "evidence": "Part 2 tutor button covers data-secs 'Core definitions' only; Part 4 structure: two H3 sections and a shop box, no .fig element.",
+              "correction": "Place the cylinder drawing (or at least its 'block, head and liner' practice set) in Part 4 under 'The liner, or the block, is the wall the rings ride on', keeping a rings-only view or the close-up in Part 2; or, at minimum, add a sentence in Part 4 (lesson and page alike) pointing back to the drawing and its pulled-apart view.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F261",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L04.md:101 (worked example 2, 'Which way would a leak go?')",
+              "description": "The exception names only a neighbor 'also near the end of its compression stroke'. In a compression check (cranking, no firing) the neighbor just past its TDC is also at similar pressure while its air re-expands, and on engines with six or more cylinders the firing intervals put a neighbor there more often. The conclusion (a leak lowers that cylinder's compression) is unaffected. Noticed only; for the technical reviewer.",
+              "evidence": "Pressure is symmetric about TDC when cranking without fuel.",
+              "correction": "Consider 'unless that one is also near its own TDC at the end of compression'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F262",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L04.md:92-98, 113-116 (worked examples 1-2; On your own: all four low)",
+              "description": "Re-checked (former L04-F251; worked examples 1 and 2 changed in wording and the practice moved), still present: worked example 1 still compares running with cranking, not one crank with a slower one or a cold engine with a warm one, and its closing line is about saying what a model leaves out. Worked example 2 still teaches listing boundaries. The On your own tutor note still gives no hint path if the learner stalls after ruling out the shared seals. The new 'Crank it slowly' figure makes the rate-times-time idea more visible, which helps the slower-cranking step a little. Small risk.",
+              "evidence": "L04.md:98, 104, 116.",
+              "correction": "Optionally add one hint line to the On your own tutor note (e.g. 'What do all four cylinders share during the check itself?').",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F263",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L04.md:115-116 (On your own: all four low, and tutor note)",
+              "description": "Re-checked (former L04-F252; moved unchanged into the tutor-only section), still present: the tutor note says four separate faults of about equal size are unlikely, then keeps even wear of all rings and walls as possible without naming the shared cause (the same hours of running), and does not use the prompt's 'runs as it did before', which weighs against a sealing loss large enough to cost power and supports the check-conditions explanation.",
+              "evidence": "L04.md:116, text identical to the approved version.",
+              "correction": "Name the shared cause and use the 'runs as before' observation in the tutor note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F264",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js:159 (Ring grooves tooltip, Close-up A)",
+              "description": "Carried, not re-checked (former L04-F253): the lesson lead-in is fixed ('a little room to move'), but the tooltip still says the ring has room 'above, below and behind it' over a drawing with no gap below. Read as room to move it is correct. Small risk.",
+              "evidence": "Carried.",
+              "correction": "Say 'a little room to move up and down and behind it', or draw the gap.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F265",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L04.md:66 (side-view sentence); visuals/figures.json FIG-L04 cylinder-seals about/caption",
+              "description": "Re-checked (former L04-F254; the sentence changed), still present and slightly weaker: the side-view sentence asks the learner to picture each liner top standing above the block's top surface while the drawing's about text says this height is not shown; the trimming also removed the parenthesis '(the small height step between those two flat surfaces)' that helped in the absence of a drawing.",
+              "evidence": "Page Part 4 'Seen from the side...'; cylinder-seals about: 'the small height of the liner top above the block is not shown'.",
+              "correction": "Draw the step (exaggerated, labelled not to scale) in the pulled-apart or a small side view, or restore the parenthesis.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F266",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "L04-O4; assessments/L04.json (Q25 only)",
+              "description": "Carried, not re-checked (former L04-F256): O4 is evidenced by Q25 alone: no other L04 bank item lists L04-O4, so one answer on one scenario decides O4. The advancement criteria let O4 stay 'developing', and the later lessons on starting and troubleshooting are named as revisiting it.",
+              "evidence": "Carried.",
+              "correction": "Add a second O4 item when the bank is next revised.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F267",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L04.json Q24 v5 prompt (c)",
+              "description": "Carried, not re-checked (former L04-F257): part (a) asks 'which leaks could follow' (plural) and criterion (c) says to judge each predicted leak, but prompt (c) asks how 'it' would show. A learner who predicted two leaks may answer for only one. Wording point only; leaks nothing.",
+              "evidence": "Carried.",
+              "correction": "Prompt (c): 'For each leak you predicted in (a)...'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F268",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L04.json Q25 v4 criteria (b), (c); lessons/L04.md:54 ('Gasoline vs diesel' box)",
+              "description": "Re-checked (former L04-F258; the paragraph became a box with the same words), still present: the box teaches fuel thinning the oil, so a learner may offer fuel in the oil as a path for machine B's rising level or borrow 'in normal amounts this does no harm' for (c). Fuel cannot explain B's coolant loss, so the criteria as written still grade it correctly. Grading watch-point, not a leak.",
+              "evidence": "L04.md:54.",
+              "correction": "Optionally add to Q25(b) a misconception line: 'offers fuel dilution, which does not explain the coolant loss'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L04-F269",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
