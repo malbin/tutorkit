@@ -1,7 +1,7 @@
 {
   "artifact": "L03",
   "since": "c406933",
-  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson numbered them, and every reference to the old numbers now names the title. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named). Each step's lead is written to make sense on its own, before the step is opened, and the closing line, 'The idea to keep', is plain text, not a step.",
+  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson's text numbered them, and references to those numbers now name the title; where the examples are items of one numbered list (L01, L04), the page still shows the list numbers, and references to an item's place in that list ('example 4') were kept. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named). Each step's lead is written to make sense on its own, before the step is opened, and the closing line, 'The idea to keep', is plain text, not a step. Premises and given values a reader needs before thinking are in the text that stays open; text that stays open does not give away what a closed step works out.",
   "changes": [
     {
       "text": "**Duration:** the page is about 7,700 words, with six stops to chat with your tu",
@@ -16,7 +16,7 @@
     {
       "text": "**Worked example: how hard does the gas push on a piston?** Here is one cylinder",
       "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+      "why": "Opening question worded differently from the title; same question."
     },
     {
       "text": "*What is the pressure in pascals?* 1 bar is 100 000 Pa. So 100 bar is 100 × 100",
@@ -51,6 +51,11 @@
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
+      "text": "*What are steps 3 and 4 in symbols?* F = p × (π/4)·B².",
+      "framing": true,
+      "why": "The 'In symbols' line, unchanged, is now a closed step under a question lead, so that open text does not give away the working."
+    },
+    {
       "text": "A shortcut for another cylinder: take a 105 mm bore at 150 bar. Instead of start",
       "framing": true,
       "why": "The shortcut's opening is now plain text that stays in view, not a closed step; same numbers and instruction."
@@ -74,9 +79,14 @@
       "why": "The step now says why the two ratios are multiplied."
     },
     {
-      "text": "*Does working it out in full agree?* Repeat steps 1 to 5 above with 105 mm and 1",
+      "text": "Check it the long way: repeat steps 1 to 5 above with 105 mm and 150 bar.",
       "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+      "why": "The check's instruction is now open text, a task for the reader; its result stays in a closed step. Same content."
+    },
+    {
+      "text": "*What force does the long way give?* You should get about 130 kN again.",
+      "framing": true,
+      "why": "The check's result, unchanged, now under a neutral question lead."
     },
     {
       "text": "The idea to keep: put every quantity into pascals and meters before you multiply",
@@ -106,7 +116,7 @@
     {
       "text": "*What is the angular speed?* One turn is about 6.2832 radians, so 100 × 6.2832 ≈",
       "claims": [
-        "L03-C32"
+        "L03-C02"
       ],
       "why": "The step now says where 6.2832 comes from."
     },
@@ -143,6 +153,11 @@
       "text": "*How many g at TDC and at BDC?* Divide by 9.81. At TDC: 19 800 ÷ 9.81 ≈ 2 020 g.",
       "framing": true,
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*What are steps 4 to 7 in symbols?* a_TDC = r·ω²·(1 + r/l) and a_BDC = r·ω²·(1 −",
+      "framing": true,
+      "why": "The 'In symbols' line, unchanged, is now a closed step under a question lead, so that open text does not give away the working."
     },
     {
       "text": "*Part 2: is the claim right?*",
@@ -282,6 +297,11 @@
       "why": "The step now says where 12.57 comes from (Core definitions)."
     },
     {
+      "text": "*Does the shape change the torque?* Nothing in these steps depends on the cylind",
+      "framing": true,
+      "why": "Unchanged sentence now a closed step, so that open text does not give away the torque comparison."
+    },
+    {
       "text": "*Part 3: how much power can each make?*",
       "framing": true,
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
@@ -307,9 +327,14 @@
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "*Do the piston areas give the same ratio?* B's bore is 115 ÷ 100 = 1.15 times A'",
+      "text": "*What ratio do the piston areas give?* B's bore is 115 ÷ 100 = 1.15 times A's, s",
       "framing": true,
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*What is part 3 in symbols?* P = bmep × A × Ū / 4.",
+      "framing": true,
+      "why": "The 'In symbols' line, unchanged, is now a closed step under a question lead, so that open text does not give away the working."
     },
     {
       "text": "*Part 4: what does the higher rpm cost?*",
@@ -337,9 +362,14 @@
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "*Why do both ratios come out at 1.32?* Both pistons have the same average speed.",
+      "text": "*Where do the two ratios come from?* Both pistons have the same average speed. B",
       "framing": true,
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+    },
+    {
+      "text": "*Optional: what is r·ω² in symbols?* You do not need this to follow the rest of",
+      "framing": true,
+      "why": "The 'In symbols' line, unchanged, is now a closed step under a question lead, so that open text does not give away the working."
     },
     {
       "text": "*Is the long-stroke design \"torquey\"?* Design A is not stronger. It makes the sa",

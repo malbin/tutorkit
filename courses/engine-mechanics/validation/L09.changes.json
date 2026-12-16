@@ -1,7 +1,7 @@
 {
   "artifact": "L09",
   "since": "13bbd45",
-  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson numbered them, and every reference to the old numbers now names the title. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named). Each step's lead is written to make sense on its own, before the step is opened, and the closing line, 'The idea to keep', is plain text, not a step.",
+  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson's text numbered them, and references to those numbers now name the title; where the examples are items of one numbered list (L01, L04), the page still shows the list numbers, and references to an item's place in that list ('example 4') were kept. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named). Each step's lead is written to make sense on its own, before the step is opened, and the closing line, 'The idea to keep', is plain text, not a step. Premises and given values a reader needs before thinking are in the text that stays open; text that stays open does not give away what a closed step works out.",
   "changes": [
     {
       "text": "*Tutor note:* check with one question: \"A cylinder sweeps 450 cm³ and leaves 50",
@@ -25,13 +25,15 @@
     },
     {
       "text": "**Worked example: pumping work at light load.** One cylinder displaces 0.5 L (il",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+      "claims": [
+        "L09-C30"
+      ],
+      "why": "Opening now gives the unthrottled intake pressure that step 4 uses, so it is in view before the steps are opened."
     },
     {
       "text": "*Which units should you use?* Work in pascals and cubic meters, so that the answ",
       "claims": [
-        "L09-C30"
+        "L09-C27"
       ],
       "why": "The step now says why the units are converted first."
     },
@@ -94,8 +96,11 @@
     },
     {
       "text": "**Worked example: from time to crank degrees.** At 2000 rpm, how far does the cr",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+      "claims": [
+        "L09-C55",
+        "L09-C50"
+      ],
+      "why": "Opening now gives the burn time and where the peak is wanted, which the steps use, so they are in view before the steps are opened."
     },
     {
       "text": "*How fast is the crank turning?* Turn the speed into degrees per millisecond. 20",
@@ -103,9 +108,11 @@
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "*How far does the crank turn in the burn?* Suppose the flame takes 2.5 ms (illus",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
+      "text": "*How far does the crank turn in the burn?* The flame takes 2.5 ms from the spark",
+      "claims": [
+        "L09-C55"
+      ],
+      "why": "The step refers to the burn time now given in the opening; same number."
     },
     {
       "text": "*Where must the spark fire?* Count back from the peak. The peak is wanted about",
@@ -148,9 +155,14 @@
       "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before; running number removed from the title."
     },
     {
-      "text": "So going from 8 to 10 raises the ideal efficiency by about 3.5 points, and going",
+      "text": "*How big are the two gains?* Going from 8 to 10 raises the ideal efficiency by a",
       "framing": true,
-      "why": "Unchanged sentence, split from the 'expert's choice' line that followed it."
+      "why": "Unchanged sentences, now a closed step, so that open text does not give away the gains in efficiency."
+    },
+    {
+      "text": "Real engines reach less than the ideal cycle, and in the engine data Heywood sho",
+      "framing": true,
+      "why": "Unchanged sentence, kept open after the closed step."
     },
     {
       "text": "The idea to keep: work the power first, then the division, then the subtraction,",
