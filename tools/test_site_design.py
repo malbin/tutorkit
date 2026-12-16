@@ -126,6 +126,10 @@ class BuiltPages(unittest.TestCase):
                 self.assertNotIn(build_site.FIGURE_TOKENS, page)
                 continue
             with self.subTest(page=name):
+                if 'class="shell"' in page:                 # a hand-laid page: the figure styles as lesson_page.py scopes them, its own symbols
+                    import lesson_page
+                    self.assertIn(lesson_page.figure_css(study.load_course(name.split("/")[0])[0]), page)
+                    continue
                 self.assertIn(build_site.FIGURE_TOKENS, page)
                 if not name.endswith("-practice.html"):
                     data = json.loads(page.split('id="lesson-data">')[1].split("</script>")[0])

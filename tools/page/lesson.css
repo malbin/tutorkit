@@ -40,12 +40,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .rail { position: sticky; top: var(--s6); align-self: start; font-size: var(--t-small); line-height: var(--lh-small); max-height: calc(100vh - 2 * var(--s6)); overflow: auto; }
 .rail p { margin: 0; }
 .rail-course { color: var(--muted); }
+.rail-course a { color: inherit; }
 .rail-lesson { color: var(--ink); font-weight: 600; margin-bottom: var(--s5) !important; }
 .rail ol, .rail ul { list-style: none; margin: 0; padding: 0; }
 .rail a { display: block; padding: var(--s2) 0 var(--s2) var(--s3); border-left: 2px solid var(--hair); color: var(--muted); text-decoration: none; }
 .rail a:hover { color: var(--ink); }
 .rail li li a { padding-left: var(--s6); }
 .rail a.here { color: var(--ink); border-left-color: var(--amber-mark); font-weight: 600; }
+/* a long contents list that does not fit the window: the idea headings only under the part being read (lesson.js sets .compact);
+   all of them again while the keyboard is in the list */
+.rail.compact:not(:focus-within) li:not(.cur) > ul { display: none; }
+.rail { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.rail::-webkit-scrollbar { width: var(--s2); }
+.rail::-webkit-scrollbar-track { background: transparent; }
+.rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--r1); }
 .theme { display: inline-flex; gap: var(--s2); align-items: center; margin: 0 0 var(--s5); padding: var(--s2) var(--s3); font: 400 var(--t-small)/var(--lh-small) var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: var(--r1); cursor: pointer; }
 .theme:hover { border-color: var(--ink); }
 
@@ -98,6 +106,8 @@ dd { margin: 0; }
 #lesson ol.seq { list-style: none; counter-reset: q; padding: 0; margin: 0 0 var(--s4); }
 .seq > li { counter-increment: q; position: relative; padding: 0 0 var(--s3) var(--s7); }
 .seq > li::before { content: counter(q); position: absolute; left: 0; top: 0; width: var(--s6); text-align: center; font-weight: 600; color: var(--amber); border-right: 2px solid var(--hair); }
+.seq > li > :first-child { margin-top: 0; }
+.seq > li > :last-child { margin-bottom: 0; }
 
 /* tables: their own box scrolls sideways, never the page */
 .table { overflow-x: auto; margin: var(--s5) 0; border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); }
@@ -105,6 +115,9 @@ dd { margin: 0; }
 .table th, .table td { padding: var(--s2) var(--s3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--hair); }
 .table th { color: var(--ink); font-weight: 600; border-bottom-color: var(--line); }
 .table tr:last-child td { border-bottom: 0; }
+/* a table wider than its box: an edge fade until the end is reached (lesson.js sets .more and .end) */
+.table.more:not(.end) { mask-image: linear-gradient(to right, var(--ink) calc(100% - var(--s7)), transparent); -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - var(--s7)), transparent); }
+.table:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .table td:first-child { color: var(--ink); }
 
 /* formula, after the idea in words */
@@ -173,6 +186,12 @@ details.optional > :not(summary) { font-size: var(--t-note); line-height: var(--
 #lesson .fig-block .fig-title { font: 600 var(--t-lead)/var(--lh-lead) var(--sans); color: var(--ink); }
 #lesson .fig-block .fig-caption { font-size: var(--t-note); color: var(--ink); }
 #lesson .fig-about { margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid var(--line); font-size: var(--t-small); line-height: var(--lh-small); color: var(--muted); max-width: 80ch; }
+.np-on > .fig-about { display: none; }
+/* neighbouring figures with the same "fold" text: one closed box, titled with that text */
+#lesson .fig-fold { margin: var(--s6) 0; padding: 0 var(--s5); background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r2); box-shadow: none; color: var(--ink); }
+#lesson .fig-fold > summary { padding: var(--s4) 0; font: 600 var(--t-lead)/var(--lh-lead) var(--sans); color: var(--ink); }
+#lesson .fig-fold > .fig-block { margin: 0; padding: var(--s4) 0 var(--s5); background: none; border: 0; border-top: 1px solid var(--hair); border-radius: 0; }
+#lesson .fig-fold .vf-dup .fig-title { display: none; }
 #lesson .fig-block h4 { font: 600 var(--t-small)/var(--lh-small) var(--sans); color: var(--ink); }
 #lesson .vf-names { margin-top: var(--s3); }
 #lesson .vf-names > summary { cursor: pointer; font-size: var(--t-small); color: var(--link); }
@@ -219,4 +238,6 @@ details.optional > :not(summary) { font-size: var(--t-note); line-height: var(--
   .kinds > div { padding-left: var(--s4); }
   .seq > li { padding-left: var(--s6); }
   .seq > li::before { width: var(--s5); }
+  .table th, .table td { padding: var(--s1) var(--s2); }
+  #lesson .fig-fold { margin-inline: calc(-1 * var(--s2)); padding: 0 var(--s3); }
 }

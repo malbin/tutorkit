@@ -740,12 +740,12 @@ def figure_css(folder):
     return old + "\n" + (figs.read_text(encoding="utf-8") if figs.exists() else "")
 
 
-def page_js(data, figures, terms):
+def page_js():
     js = B.PAGE_JS
     terms_js = js[js.index("// Glossary terms"):js.index("// The kinds of block")]
     prompts = js[js.index("  const quote = list"):js.index("  function tutorButton")]
     hint = re.search(r"  const HINT = \{.*?\n  \};\n", js, re.S)[0]
-    return (f"const data = {B.esc_json(data)}, FIGS = {B.esc_json(figures)}, TERMS = {B.esc_json(terms)};\n"
+    return ('const data = JSON.parse(document.getElementById("lesson-data").textContent), FIGS = data.figures, TERMS = data.terms;\n'
             + B.FIGURE_JS + terms_js + prompts + hint + (KIT / "lesson.js").read_text(encoding="utf-8"))
 
 
@@ -759,8 +759,8 @@ def compose(root, figures, notes, numbers, here):
     order, refs, examples, parts = [], Counter(), 0, [k for k in root.kids if isinstance(k, El) and k.tag == "section"]
     for el, parents in list(walk_with_parents(root)):
         el.a.pop(WHY, None)
-        if len((el.a.get("data-toc") or "").split()) > LABEL_MAX:
-            rep.fails.append((el.line, f"a contents label of more than {LABEL_MAX} words"))
+        if el.tag == "section" and el in parts:              # drawn figures use data-part for their parts
+            el.a.pop("data-part", None)
         if el.tag == "figure-slot":
             f = figs[el.a["id"]]
             look, about = f.get("look"), f.get("about") if f.get("look") or f.get("about") else f.get("caption", "")
@@ -768,7 +768,31 @@ def compose(root, figures, notes, numbers, here):
                           f'{html.escape(f["title"])}</span>' + (f'<span class="fig-caption">{md_inline(look)}</span>' if look else "")
                           + f'</header><div data-figure="{html.escape(f["id"])}"></div>'
                           + (f'<p class="fig-about">{md_inline(about)}</p>' if about else "") + "</section>").kids[0]
+            block.a["data-fold"] = f.get("fold") or ""
             parents[-1].kids[parents[-1].kids.index(el)] = block
+    for el, _ in list(walk_with_parents(root)):          # neighbouring figures with the same "fold" text share one closed box
+        kids, i = el.kids, 0
+        while i < len(kids):
+            k = kids[i]
+            fold = k.a.pop("data-fold", "") if isinstance(k, El) and "fig-block" in k.classes().split() else ""
+            if fold:
+                box = El("details", {"class": "fig-fold"}, [El("summary", {}, [fold])])
+                kids[i] = box
+                j = i + 1
+                while True:
+                    if fold == k.a.get("aria-label"):
+                        k.a["class"] += " vf-dup"
+                    box.kids += ["\n", k]
+                    n = j
+                    while n < len(kids) and isinstance(kids[n], str) and not kids[n].strip():
+                        n += 1
+                    nxt = kids[n] if n < len(kids) else None
+                    if not (isinstance(nxt, El) and nxt.a.get("data-fold") == fold):
+                        break
+                    k = nxt
+                    k.a.pop("data-fold")
+                    del kids[j:n + 1]
+            i += 1
     for el, parents in list(walk_with_parents(root)):
         if el.tag == "a" and "fn" in el.classes().split():
             label = el.a["href"][len("#note-"):]
@@ -788,13 +812,20 @@ def compose(root, figures, notes, numbers, here):
             examples += 1
             n = examples
             el.a["class"] = "ex" + (" try" if ic == "pencil" else "")
-            steps = [k for k in el.kids if isinstance(k, El) and k.tag == "details" and k.classes() == "step"]
-            if steps:
-                at = el.kids.index(steps[0])
-                el.kids = [k for k in el.kids if k not in steps]
-                el.kids.insert(at, El("div", {"class": "steps"}, [k for s in steps for k in ("\n", s)]))
-            for s in steps:
-                s.a.pop("class")
+            kids, run = [], None                              # each run of steps in one box; text written between steps stays between them
+            for k in el.kids:
+                if isinstance(k, El) and k.tag == "details" and k.classes() == "step":
+                    k.a.pop("class")
+                    if run is None:
+                        run = El("div", {"class": "steps"}, [])
+                        kids.append(run)
+                    run.kids += ["\n", k]
+                elif isinstance(k, str) and not k.strip():
+                    kids.append(k)
+                else:
+                    run = None
+                    kids.append(k)
+            el.kids = kids
             el.kids[:0] = frag(f'<p class="ex-k">{icon(ic)}<span>Example {n}</span><span class="kind">{word}</span></p>')
         elif el.tag == "#root" or el.tag in ("style", "script"):
             pass
@@ -828,16 +859,17 @@ def build_page(domain, lesson_id, links=False, cache=None, sources=None, src=Non
     figures = numbers.data(figures, here)
     root = parse(src)
     parts_n = len([k for k in root.kids if isinstance(k, El) and k.tag == "section"])
-    stops = []
+    practice = B.practice_file(here) if B.practice_sections(folder, course, les.l) else None
     for n, s in enumerate([k for k in root.kids if isinstance(k, El) and k.tag == "section"], 1):
         secs = html.escape("|".join(c for c in s.a.get("data-covers", "").split("|") if c))
         end = n == parts_n
         later = ""
-        if end and B.practice_sections(folder, course, les.l):
+        if end and practice:
             later = f'<p class="later">Later, for a spare moment: <a href="{B.practice_file(here)}">practice the names on their own page</a>.</p>'
         s.kids += frag(f'<div class="stop{" end" if end else ""}"><p class="stop-k">{icon("speech-bubble")}'
                        f'{"End of the lesson" if end else f"End of part {n}"}</p><p>{END_TEXT if end else STOP_TEXT}</p>'
-                       f'<button type="button" data-part="{"end" if end else n}" data-secs="{secs}">{BUTTON}</button>{later}</div>')
+                       f'<button type="button" class="tutor-btn" aria-label="{BUTTON} {f"about part {n} and the end-of-lesson questions" if end else f"about part {n}"}" '
+                       f'data-stop="{"end" if end else n}" data-secs="{secs}">{BUTTON}</button>{later}</div>')
     article, lead, toc, order, parts = compose(root, figures, les.notes, numbers, here)
     glossary = quality.load_glossary(folder)
     terms = [{"term": e["term"], "match": e.get("match", []), "definition": e["definition"], "also": e.get("also_called", []),
@@ -858,12 +890,12 @@ def build_page(domain, lesson_id, links=False, cache=None, sources=None, src=Non
     words_n = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
     minutes = f"About {les.l['time_minutes']} minutes, in " if les.l.get("time_minutes") else "In "
     fill = {"title": html.escape(f"{numbers.name(here)}: {title}"), "fonts": B.FONTS, "figure_css": figure_css(folder),
-            "css": (KIT / "lesson.css").read_text(encoding="utf-8"), "course": html.escape(course["title"]), "place": numbers.place(here),
+            "css": (KIT / "lesson.css").read_text(encoding="utf-8"), "course": f'<a href="{B.INDEX_FILE}">{html.escape(course["title"])}</a>' if links else html.escape(course["title"]), "place": numbers.place(here),
             "toc": toc, "heading": html.escape(title), "lead": lead, "article": article,
             "meta": f"{minutes}{words_n[parts_n] if parts_n < len(words_n) else parts_n} parts. At the end of each part, stop and talk it over with your tutor.",
             "notes": f'<ol class="notes">{notes}</ol>', "sources": srcs, "footer": f"<p>{html.escape(B.MANUAL)}</p>\n{about}",
             "dialog": dialog(), "photos": f'<script type="application/json" id="photo-data">{B.esc_json(photos)}</script>\n' if photos else "",
-            "figure_js": numbers.script("\n".join(js), here), "js": page_js(data, figures, terms)}
+            "figure_js": numbers.script("\n".join(js), here), "js": page_js(), "data": B.esc_json(dict(data, figures=figures, terms=numbers.data(terms, here), practiceUrl=practice))}
     shell = (KIT / "shell.html").read_text(encoding="utf-8")
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m[1]], shell)
 
@@ -924,7 +956,7 @@ def guide_html():
     icons = json.loads((KIT / "icons.json").read_text(encoding="utf-8"))["icons"]
     ics = "".join(f'<li>{icon(n)} <code>{n}</code>: {html.escape(", ".join(v["words"]))}</li>' for n, v in icons.items())
     src = (KIT / "guide.html").read_text(encoding="utf-8")
-    les.figures = [f for f in les.figures if f["id"] == "strokes"]
+    les.figures = [f if f["id"] == "strokes" else dict(f, fold=f["title"]) for f in les.figures if f["id"] in ("strokes", "valve-train")]
     les.notes = {"1": "Heywood 1988, p. 10."}
     root = parse(src)
     for n, s in enumerate([k for k in root.kids if isinstance(k, El) and k.tag == "section"], 1):
@@ -932,12 +964,13 @@ def guide_html():
         later = '<p class="later">Later, for a spare moment: <a href="#guide-components">practice the names on their own page</a>.</p>' if end else ""
         s.kids += frag(f'<div class="stop{" end" if end else ""}"><p class="stop-k">{icon("speech-bubble")}'
                        f'{"End of the lesson" if end else f"End of part {n}"}</p><p>{END_TEXT if end else STOP_TEXT}</p>'
-                       f'<button type="button" data-part="{"end" if end else n}" data-secs="{html.escape(s.a.get("data-covers", ""))}">{BUTTON}</button>{later}</div>')
+                       f'<button type="button" class="tutor-btn" aria-label="{BUTTON} about part {n}" data-stop="{"end" if end else n}" data-secs="{html.escape(s.a.get("data-covers", ""))}">{BUTTON}</button>{later}</div>')
     figures = les.numbers.data(les.figures, "L01")
     article, lead, toc, order, _ = compose(root, figures, les.notes, les.numbers, "L01")
     head = (f'<section id="tokens"><h2>Colour</h2><div class="table"><table><thead><tr><th></th><th>Token</th><th>Job</th></tr></thead><tbody>{sw}</tbody></table></div>'
             f'<h3>Contrast, measured</h3><div class="table"><table><thead><tr><th>Text on</th><th>Light</th><th>Dark</th></tr></thead><tbody>{con}</tbody></table></div>'
-            f'<h2 id="type">Type</h2>{sizes}<h2 id="space">Space</h2>{space}<h2 id="icons">Icons</h2><ul>{ics}</ul></section>')
+            f'</section><section id="type"><h2>Type</h2>{sizes}</section><section id="space"><h2>Space</h2>{space}</section>'
+            f'<section id="icons"><h2>Icons</h2><ul>{ics}</ul></section>')
     sets = [s for s in quality.load_figure_sets(les.folder).values() if s["lesson"] == "L01"]
     _, js, _ = B.figure_assets(les.folder, sets)
     terms = [{"term": "TDC", "match": ["TDC"], "definition": "Top dead center: the top limit of piston travel.", "also": [], "verified": True}]
@@ -951,7 +984,7 @@ def guide_html():
             "article": head + article, "meta": "Built from tools/page/lesson.css, icons.json and lesson.js.", "notes": f'<ol class="notes">{notes}</ol>',
             "sources": '<li><a href="https://openlibrary.org/books/OL2386270M">J. B. Heywood, <em>Internal Combustion Engine Fundamentals</em>, 1st ed.</a> (McGraw-Hill, 1988).</li>',
             "footer": f"<p>{html.escape(B.MANUAL)}</p>", "dialog": dialog(), "photos": "",
-            "figure_js": les.numbers.script("\n".join(js), "L01"), "js": page_js(data, figures, terms)}
+            "figure_js": les.numbers.script("\n".join(js), "L01"), "js": page_js(), "data": B.esc_json(dict(data, figures=figures, terms=terms, practiceUrl=None))}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m[1]], (KIT / "shell.html").read_text(encoding="utf-8"))
 
 

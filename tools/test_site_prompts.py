@@ -111,11 +111,14 @@ class BuiltPages(unittest.TestCase):
                         self.assertNotIn(gone, shown)
                     if p.name in ("index.html", "about.html") or p.name.endswith("-practice.html"):
                         continue
-                    self.assertRegex(shown, r'<p class="duration">About \d+ minutes</p>')
+                    self.assertRegex(shown, r'<p class="(?:duration">About \d+ minutes</p>|meta">About \d+ minutes)')   # generated or hand-laid
                     self.assertIn(build_site.MANUAL, shown)
-                    md = json.loads(page.split('id="lesson-data">')[1].split("</script>")[0])["markdown"]
+                    md = json.loads(page.split('id="lesson-data">')[1].split("</script>")[0]).get("markdown")
                     for label in ("**Duration:**", "**Prerequisite lessons:**", "**Leads to:**", "**Where it connects:**", "**Curriculum status:**"):
-                        self.assertFalse([l for l in md.split("\n") if l.startswith(label)], label)
+                        if md is None:                        # a hand-laid page carries no Markdown: look at what it shows
+                            self.assertNotIn(label.strip("*"), shown, label)
+                        else:
+                            self.assertFalse([l for l in md.split("\n") if l.startswith(label)], label)
 
     def test_about_page(self):
         for d in self.built:
@@ -141,7 +144,7 @@ class BuiltPages(unittest.TestCase):
                 with self.subTest(page=f"{d}/{p.name}"):
                     head = page.split("</head>")[0]
                     self.assertNotIn('<div class="page', head)
-                    self.assertRegex(page.split("<body>")[1], r'^\s*<div class="page[" ]')
+                    self.assertRegex(page.split("<body>")[1], r'^\s*<div class="(?:page|shell)[" ]')
 
     def test_relative_links_resolve(self):
         """The index and the lesson pages sit side by side in the folder build() was given, so their relative links resolve there."""

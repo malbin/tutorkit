@@ -2598,6 +2598,9 @@ def document(body):
             + "</head>\n<body>\n" + rest + "</body>\n</html>\n")
 
 
+STYLE_GUIDE = "design/style-guide.html"     # beside the lessons, out of the way of the learner pages; no page links to it
+
+
 def write_atomic(path, text, newline=None):
     """Writes text to path under a temporary name in the same folder, then puts it in place, so a reader never sees half a file.
     The file gets the mode a new file would get (0o666 less the umask): mkstemp makes it 0600, which a web server running as
@@ -2634,6 +2637,9 @@ def build(domain, out, only=None, bare=False, sources=None, written=None, failed
     built, practice = [], []
 
     def write(name, body, whole=False):
+        if whole and bare:                                      # a whole document (a hand-laid page) as a fragment
+            body = CHARSET + "\n" + re.sub(r"(?s)^.*?<head>\s*|</head>\s*<body>\s*|\s*</body>\s*</html>\s*$", "", body).replace(CHARSET, "", 1).lstrip()
+        (target / name).parent.mkdir(parents=True, exist_ok=True)
         write_atomic(target / name, body if whole else wrap(body))
         if written is not None:
             written.append(target / name)
@@ -2668,6 +2674,14 @@ def build(domain, out, only=None, bare=False, sources=None, written=None, failed
     if not only:
         write(INDEX_FILE, index_page(domain, folder, course, built, practice))
         write(ABOUT_FILE, about_page(domain, folder, course, built))
+        if (folder / "pages").is_dir():                         # the style guide of hand-laid pages; no learner page links to it
+            try:
+                import lesson_page as hand
+                write(STYLE_GUIDE, hand.guide_html(), True)
+            except Exception as e:
+                print(f"{domain} style guide: not built, its old file is kept: {e}", file=sys.stderr)
+                if failed is not None:
+                    failed.append("style-guide")
     return [target / f"{b}.html" for b in built]
 
 

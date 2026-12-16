@@ -6,12 +6,24 @@
   markTerms(art, TERMS);
   mountFigures(art, FIGS);
   // steps: open all, and everything opens for print
-  document.querySelectorAll(".ex .steps").forEach(s => {
-    const d = [...s.querySelectorAll("details")], b = document.createElement("button");
+  document.querySelectorAll(".ex").forEach(ex => {
+    const runs = ex.querySelectorAll(".steps"), d = [...ex.querySelectorAll(".steps details")], b = document.createElement("button");
+    if (!runs.length) return;
     const sync = () => { b.textContent = d.every(x => x.open) ? "Hide all steps" : "Show all steps"; };
-    b.type = "button"; b.className = "all"; s.before(b); sync();
+    b.type = "button"; b.className = "all"; runs[0].before(b); sync();
     b.addEventListener("click", () => { const on = !d.every(x => x.open); d.forEach(x => { x.open = on; }); });
     d.forEach(x => x.addEventListener("toggle", sync));
+  });
+  // a link to a place inside a closed box (a fold of figures, a step) opens the box first
+  const reveal = id => { const t = id && document.getElementById(decodeURIComponent(id)); for (let d = t && t.closest("details:not([open])"); d; d = d.parentElement.closest("details:not([open])")) d.open = true; };
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) reveal(a.hash.slice(1)); });
+  addEventListener("hashchange", () => { reveal(location.hash.slice(1)); const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); });
+  reveal(location.hash.slice(1));
+  // a table wider than its box: reachable by keyboard, with an edge fade until its end
+  document.querySelectorAll(".table").forEach(t => {
+    const sync = () => { const more = t.scrollWidth > t.clientWidth + 1; t.classList.toggle("more", more); t.classList.toggle("end", t.scrollLeft + t.clientWidth >= t.scrollWidth - 1);
+      if (more) { t.tabIndex = 0; t.setAttribute("role", "region"); t.setAttribute("aria-label", "Table, scrolls sideways"); } else { t.removeAttribute("tabindex"); t.removeAttribute("role"); t.removeAttribute("aria-label"); } };
+    t.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
   });
   addEventListener("beforeprint", () => document.querySelectorAll(".ex details").forEach(d => { d.open = true; }));
   // a source number shows its note on hover, focus or tap; Escape or a tap elsewhere closes it. The link still leads to the
@@ -45,8 +57,12 @@
   const toc = document.querySelector(".toc"), narrow = matchMedia("(max-width: 1180px)"), fit = () => { toc.open = !narrow.matches; };
   fit(); narrow.addEventListener("change", fit); toc.addEventListener("click", e => { if (narrow.matches && e.target.closest("a")) toc.open = false; });
   const links = [...document.querySelectorAll(".rail a")], to = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
-  const here = () => { let k = -1; to.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * .35) k = i; }); links.forEach((a, i) => a.classList.toggle("here", i === k)); };
-  addEventListener("scroll", here, { passive: true }); here();
+  const rail = document.querySelector(".rail"), parts = [...document.querySelectorAll(".rail .toc > ol > li")];
+  const here = () => { let k = -1; to.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * .35) k = i; }); links.forEach((a, i) => a.classList.toggle("here", i === k));
+    const cur = k < 0 ? parts[0] : links[k].closest(".toc > ol > li"); parts.forEach(li => li.classList.toggle("cur", li === cur)); };
+  // when the whole list does not fit the window, the idea headings show only under the part being read
+  const compact = () => { rail.classList.remove("compact"); rail.classList.toggle("compact", !narrow.matches && rail.scrollHeight > rail.clientHeight + 1); };
+  addEventListener("scroll", here, { passive: true }); addEventListener("resize", compact); narrow.addEventListener("change", compact); here(); compact();
   // the message for a tutor: build_site's wording; the end box also asks about the last part, since it ends that part too
   const dlg = document.getElementById("tutor"), ta = dlg.querySelector("textarea"), kinds = [...dlg.querySelectorAll("input[name=tutor-kind]")];
   let texts = null, opener = null;
@@ -55,10 +71,10 @@
   kinds.forEach(k => k.addEventListener("change", fill));
   document.querySelectorAll(".stop button").forEach(b => b.addEventListener("click", () => {
     const secs = b.dataset.secs.split("|");
-    if (b.dataset.part === "end") {
+    if (b.dataset.stop === "end") {
       const t = tiePrompts(), ask = `Ask me about the last part, ${quote(secs)}, first. Then start the end-of-lesson session`;
       texts = { code: t.code.replace("Start the end-of-lesson session", ask), chat: t.chat.replace("Start the end-of-lesson session", ask) };
-    } else texts = chunkPrompts(b.dataset.part, secs);
+    } else texts = chunkPrompts(b.dataset.stop, secs);
     opener = b; fill(); dlg.hidden = false; dlg.querySelector("[data-a=copy]").focus();
   }));
   const close = () => { dlg.hidden = true; if (opener) opener.focus(); };

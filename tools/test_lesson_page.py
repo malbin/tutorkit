@@ -148,6 +148,57 @@ class L01Page(unittest.TestCase):
             LP.build_page(DOMAIN, "L01", src=self.src.replace("gets very hot", "gets hot", 1), les=self.les)
 
 
+class Compose(unittest.TestCase):
+    """What the build adds round a hand-laid page."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.les = LP.Lesson(DOMAIN, "L01")
+
+    def compose(self, body, figures=()):
+        root = LP.parse(f'<section id="p1" data-part="1" data-covers="Orientation"><h2>Part one</h2>{body}</section>')
+        return LP.compose(root, list(figures), {}, self.les.numbers, "L01")[0]
+
+    def test_neighbouring_figures_with_one_fold_share_a_closed_box(self):
+        figs = [{"id": "a", "title": "A", "fold": "Photos"}, {"id": "b", "title": "Photos", "fold": "Photos"}, {"id": "c", "title": "C"},
+                {"id": "d", "title": "D", "fold": "Photos"}]
+        out = self.compose('<figure-slot id="a"></figure-slot>\n<figure-slot id="b"></figure-slot>\n<figure-slot id="c"></figure-slot>'
+                           '<p>Text.</p><figure-slot id="d"></figure-slot>', figs)
+        self.assertEqual(out.count('<details class="fig-fold"><summary>Photos</summary>'), 2)
+        first = out.split('<details class="fig-fold">')[1].split("</details>")[0]
+        self.assertIn('data-figure="a"', first)
+        self.assertIn('data-figure="b"', first)
+        self.assertNotIn('data-figure="c"', first)
+        self.assertIn('class="fig-block vf-dup" aria-label="Photos"', first)
+        self.assertNotIn("data-fold", out)
+        self.assertNotIn("data-part", out)
+
+    def test_example_keeps_text_written_between_steps(self):
+        out = self.compose('<article class="ex worked"><h3>Q</h3><p class="ask">Ask?</p>'
+                           '<details class="step"><summary>One</summary><p>1</p></details>\n<details class="step"><summary>Two</summary><p>2</p></details>'
+                           '<h4>Between</h4><p>Middle.</p><details class="step"><summary>Three</summary><p>3</p></details>'
+                           '<details class="keep"><summary>The idea to keep</summary><p>K</p></details></article>')
+        order = [out.index(w) for w in ("Ask?", ">One<", ">Two<", "Between", "Middle.", ">Three<", "The idea to keep")]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(out.count('<div class="steps">'), 2)
+
+    def test_stop_buttons_are_tutor_buttons(self):
+        page = LP.build_page(DOMAIN, "L01", les=self.les)
+        self.assertIn('class="tutor-btn" aria-label="Copy a message for your tutor about part 1"', page)
+        self.assertIn('aria-label="Copy a message for your tutor about part 5 and the end-of-lesson questions"', page)
+        self.assertIn('<a href="index.html">', LP.build_page(DOMAIN, "L01", links=True, les=self.les))
+
+    def test_page_script_and_styles_for_long_lessons(self):
+        css, js = (LP.KIT / "lesson.css").read_text(encoding="utf-8"), (LP.KIT / "lesson.js").read_text(encoding="utf-8")
+        self.assertIn(".rail.compact:not(:focus-within) li:not(.cur) > ul { display: none; }", css)   # keyboard reaches every entry
+        self.assertIn("scrollbar-width: thin", css)
+        self.assertIn(".seq > li > :first-child { margin-top: 0; }", css)
+        self.assertIn(".table.more:not(.end)", css)
+        self.assertIn(".table th, .table td { padding: var(--s1) var(--s2); }", css)
+        self.assertIn("t.tabIndex = 0", js)
+        self.assertIn('closest("details:not([open])")', js)
+
+
 class Scaffolds(unittest.TestCase):
     def test_new_then_check_passes_for_every_lesson(self):
         folder, course = study.load_course(DOMAIN)
@@ -236,6 +287,22 @@ class SiteBuild(unittest.TestCase):
             self.assertEqual(failed, ["L01"])
             self.assertIn("a script in the page", err.getvalue())
             self.assertEqual([p for p in os.listdir(out) if p.startswith(".")], [])
+
+    def test_full_build_writes_style_guide_and_survives_its_failure(self):
+        with tempfile.TemporaryDirectory() as out, \
+                mock.patch.object(build_site, "lesson_page", return_value="<p>lesson</p>"), \
+                mock.patch.object(build_site, "practice_page", return_value="<p>practice</p>"), \
+                mock.patch.object(LP, "build_page", return_value="<!doctype html>hand"):
+            with mock.patch.object(LP, "guide_html", return_value="<!doctype html>guide"):
+                build_site.build(DOMAIN, out)
+            self.assertEqual((Path(out) / build_site.STYLE_GUIDE).read_text(encoding="utf-8"), "<!doctype html>guide")
+            failed, err = [], io.StringIO()
+            with mock.patch.object(LP, "guide_html", side_effect=RuntimeError("no figure")), contextlib.redirect_stderr(err):
+                build_site.build(DOMAIN, out, failed=failed)
+            self.assertEqual(failed, ["style-guide"])
+            self.assertIn("no figure", err.getvalue())
+            self.assertEqual((Path(out) / build_site.STYLE_GUIDE).read_text(encoding="utf-8"), "<!doctype html>guide")
+            self.assertTrue((Path(out) / "L02.html").is_file())
 
     def test_main_exits_non_zero(self):
         with tempfile.TemporaryDirectory() as out, \
