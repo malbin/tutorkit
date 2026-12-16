@@ -2657,6 +2657,374 @@
           "GLOSSARY-F436"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T19:29:57+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T19:29:57+00:00",
+          "content_hash": "0cc3e71e009357d64e89f2d2a8562f3e5782b33e5c03986e527245d1d1d1f66c",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "bc9b4a3",
+                "notes": "Delta review since bc9b4a3: one entry added (mean-effective-pressure), one removed (slider-crank), three changed (displacement citation, vibration-damper alias, spark-plug note), and one purpose sentence. Gate A in depth: mean-effective-pressure checked on Heywood page images scan 0040 R (p. 50, sec. 2.7: work per cycle divided by the cylinder volume displaced per cycle, eq. 2.19a) and 0040 L (eq. 2.20a); 'the steady pressure that would do the same work in one stroke' follows (p_m x V_s = W). Its note on bmep matches L03.md:70. displacement: TM 9-8000 text layer, para 2-21 'Piston Displacement' sits above the page footer 2-27 (the TOC numbers it 2-44; the body text is 2-21), so 'para 2-21, p. 2-27' is right. vibration-damper: the bracketed remark fixes the comma reading (former B note, teaching focus). slider-crank removal: no learner text in L02, banks or figure labels uses it; L03's header still does (finding). Gates B-D: light pass. Leftover notes: the brief lists each A note up to three times under different ids; I report each once with all its ids. Teaching-focus leftovers (B, C, D) are left to the teaching reviewer. Former F402/F428/F376 (first_lesson rule) is resolved by the new purpose sentence, which states the rule; recorded here for information only."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "bc9b4a3",
+                "notes": "Delta review since bc9b4a3, teaching focus. Examined in depth: Gates B, C and D for the five changed entries and the glossary purpose. Checked: the new mean-effective-pressure entry against L02's new passage and L03's bmep line (the page marker tries longer matches first, so 'brake mean effective pressure' keeps the bmep pop-up); its definition gives no Q57 reasoning; the vibration-damper alias now in brackets; the purpose now states the first_lesson rule; grep of lessons, banks and figure files for 'slider-crank' and 'harmonic balancer'. Gate A: light pass only, sources not opened; Gate A leftovers are left to the technical reviewer. Leftovers resolved on re-check, not reported: F376/F402/F428 (purpose now says what first_lesson means) and F378/F404/F430 (alias remark now in brackets). Duplicated leftover ids are carried once each, naming all ids. Could not check: the L03 page as rendered (not in staging)."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "bc9b4a3"
+          },
+          "sources_used": [
+            "heywood-1e: page images scan 0040 R (p. 50, sec. 2.7, eq. 2.19a) and 0040 L (eq. 2.20a)",
+            "tm-9-8000: para 2-21 Piston Displacement, p. 2-27 (text layer, page footer)",
+            "lessons/L03.md lines 4 and 70; grep of lessons, assessments and visuals for 'slider-crank'",
+            "none opened (teaching focus); glossary.json, lessons/L02.md, lessons/L03.md, tools/build_site.py markTerms"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The new mean-effective-pressure entry matches Heywood sec. 2.7 on the page image, and the displacement citation's new page (TM para 2-21, p. 2-27) is right. The vibration-damper alias now reads as one name. Removing slider-crank leaves one learner-facing use in L03's header. The older technical notes are carried; the two vibration-damper notes were re-checked and still apply. | The new mean effective pressure entry is plain, matches the lesson's wording and does not collide with L03's bmep entry; it gives away nothing in Q57. Removing slider-crank fits L02's new wording; L03's header line still names it as an L02 prerequisite. Two old notes are fixed (alias in brackets, first_lesson rule in the purpose); the rest are carried.",
+          "findings": [
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "slider-crank (removed); lessons/L03.md:4",
+              "description": "Effect beyond the diff: L03's header still lists 'slider-crank' among what L02 taught; with the entry removed and L02 no longer using the name, the term appears on a learner page with no glossary entry and no teaching. Figure code uses it only in comments. The manifest assigns the fix to the L03 work; recorded so it is not lost.",
+              "evidence": "L03.md:4 'Prerequisite lessons: L02 (slider-crank, bore, stroke, ...'; grep of lessons, banks and figure files",
+              "correction": "Replace the word in L03's header when L03 is next revised.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F437",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (also_called)",
+              "description": "(former GLOSSARY-F358, GLOSSARY-F386, GLOSSARY-F412) Re-checked (material changed: the alias is now in brackets), still present: the alias says 'none of the course's sources uses' the name, but three catalogued sources (engine-manual, navedtra-14264c, openstax-university-physics) are not acquired and were never searched.",
+              "evidence": "former GLOSSARY-F358, GLOSSARY-F386, GLOSSARY-F412",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F438",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "vibration-damper (status, also_called, match)",
+              "description": "(former GLOSSARY-F359, GLOSSARY-F387, GLOSSARY-F413) Re-checked (material changed), still present: the entry stays 'verified' while one of its also_called names has no citation; the bracketed remark discloses this. The only course record of the usage is spine/M04 line 22, which the note does not cite.",
+              "evidence": "former GLOSSARY-F359, GLOSSARY-F387, GLOSSARY-F413",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F439",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-keepers",
+              "description": "Carried, not re-checked (former GLOSSARY-F414; also listed as GLOSSARY-F360, GLOSSARY-F388): shop synonyms 'valve locks', 'collets' and 'cotters' are not listed; no catalogued source uses them. With 'harmonic balancer' listed as an unsourced shop name, the glossary treats like cases differently.",
+              "evidence": "former GLOSSARY-F360, GLOSSARY-F388, GLOSSARY-F414",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F440",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "horizontally-opposed-engine",
+              "description": "Carried, not re-checked (former GLOSSARY-F415; also listed as GLOSSARY-F361, GLOSSARY-F389): 'boxer engine' and 'flat engine' are listed under avoid only because the sources do not use them, the same reason 'harmonic balancer' had before; the two are handled inconsistently.",
+              "evidence": "former GLOSSARY-F361, GLOSSARY-F389, GLOSSARY-F415",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F441",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "angular-speed",
+              "description": "Carried, not re-checked (former GLOSSARY-F416; also listed as GLOSSARY-F362, GLOSSARY-F390): Heywood p. 46 does not write omega or 'radians per second'; 'verified' slightly overstates the cited page.",
+              "evidence": "former GLOSSARY-F362, GLOSSARY-F390, GLOSSARY-F416",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F442",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "valve-stem; valve-guide",
+              "description": "Carried, not re-checked (former GLOSSARY-F417; also listed as GLOSSARY-F363, GLOSSARY-F391): 'in the cylinder head' and 'the bore in the cylinder head'; on an L-head engine the guide is in the block.",
+              "evidence": "former GLOSSARY-F363, GLOSSARY-F391, GLOSSARY-F417",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F443",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length (status)",
+              "description": "Carried, not re-checked (former GLOSSARY-F418; also listed as GLOSSARY-F364, GLOSSARY-F392): the entry is 'verified' while claim L03-C24 is 'reasoning'.",
+              "evidence": "former GLOSSARY-F364, GLOSSARY-F392, GLOSSARY-F418",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F444",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-length (also_called)",
+              "description": "Carried, not re-checked (former GLOSSARY-F419; also listed as GLOSSARY-F365, GLOSSARY-F393): Heywood's 'connecting rod length' is not in also_called.",
+              "evidence": "former GLOSSARY-F365, GLOSSARY-F393, GLOSSARY-F419",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F445",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F420; also listed as GLOSSARY-F366, GLOSSARY-F394): 'Larger, slower engines almost always pivot their rocker arms on a shared shaft' widens TM's statement about cast-iron rockers (para 3-14 c).",
+              "evidence": "former GLOSSARY-F366, GLOSSARY-F394, GLOSSARY-F420",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F446",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lever-arm",
+              "description": "Carried, not re-checked (former GLOSSARY-F421; also listed as GLOSSARY-F367, GLOSSARY-F395): the general perpendicular-distance wording is standard physics that no catalogued engine source states; 'verified' overstates the citations.",
+              "evidence": "former GLOSSARY-F367, GLOSSARY-F395, GLOSSARY-F421",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F447",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F422; also listed as GLOSSARY-F368, GLOSSARY-F396): neither cited source uses the name 'rod bolt'.",
+              "evidence": "former GLOSSARY-F368, GLOSSARY-F396, GLOSSARY-F422",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F448",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "wear-in",
+              "description": "Carried, not re-checked (former GLOSSARY-F423; also listed as GLOSSARY-F369, GLOSSARY-F397): 'for which the manual gives the procedure' is a claim about the engine manual, which has not been acquired.",
+              "evidence": "former GLOSSARY-F369, GLOSSARY-F397, GLOSSARY-F423",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F449",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "gas-force; inertia-force; reciprocating-mass",
+              "description": "Carried, not re-checked (former GLOSSARY-F424; also listed as GLOSSARY-F370, GLOSSARY-F398): 'above crankcase pressure' comes from Heywood p. 746, which is not cited; eq. 13.15 is on p. 732; reciprocating-mass loosely paraphrases TM para 3-7b.",
+              "evidence": "former GLOSSARY-F370, GLOSSARY-F398, GLOSSARY-F424",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F450",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "timing-mark; valve-train; rocker-arm",
+              "description": "(former GLOSSARY-F371, GLOSSARY-F399, GLOSSARY-F425) Re-checked for the displacement part only (material changed): resolved, para 2-21 'Piston Displacement' is on p. 2-27 in the TM text layer. Still present for the rest: injection-timing use uncited; valve-train implies every cam-in-block engine has pushrods; rocker-arm cites a figure without rockers.",
+              "evidence": "former GLOSSARY-F371, GLOSSARY-F399, GLOSSARY-F425",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F451",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "main-bearing-cap",
+              "description": "Carried, not re-checked (former GLOSSARY-F426; also listed as GLOSSARY-F372, GLOSSARY-F400): the cited text does not say 'removable'.",
+              "evidence": "former GLOSSARY-F372, GLOSSARY-F400, GLOSSARY-F426",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F452",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "opening-point",
+              "description": "Carried, not re-checked (former GLOSSARY-F427; also listed as GLOSSARY-F373, GLOSSARY-F401): the note says the abbreviations IVO/EVO 'are the names Heywood and manuals use'. Heywood uses them, but no catalogued manual does, and the engine manual has not been acquired.",
+              "evidence": "former GLOSSARY-F373, GLOSSARY-F401, GLOSSARY-F427",
+              "correction": "As in the earlier finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "GLOSSARY-F453",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "slider-crank (removed)",
+              "description": "Effect beyond the diff: L03.md line 4 ('Prerequisite lessons: L02 (slider-crank, bore, stroke, ...)') still names slider-crank as something L02 teaches. L02 no longer uses the name and the glossary no longer defines it. The marker starts at the first section heading, so no pop-up is lost, and the manifest says the line belongs to the L03 work. Figure code comments also use the name, which is fine (not learner text). A full review is not needed.",
+              "evidence": "grep: lessons/L03.md:4 '(slider-crank, bore, stroke, crank radius, ...)'.",
+              "correction": "When L03 is next revised, say 'the piston, rod and crank' there as L02 now does.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F454",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "vibration-damper (avoid removed, match extended)",
+              "description": "Re-checked (former GLOSSARY-F431; same as F379, F405; the entry changed), still present: no avoid item guards 'harmonic balancer', and plans/L07-figures.md line 10 still lists names never to write on a figure. A grep of lessons, banks and visuals finds the name only at L06.md:183 (the 'A name you will hear' box), so nothing is affected today; a full review is not needed.",
+              "evidence": "grep -i 'harmonic balancer' over lessons, assessments, visuals.",
+              "correction": "None required now.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F455",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "knock (match)",
+              "description": "Carried, not re-checked (former GLOSSARY-F411; same as F357, F385): Bare 'knock' also marks the diesel-knock text in L09 ('Diesel knock is a different event'). There the pop-up shows a definition that begins 'In a gasoline engine'. The definition limits itself, so this probably helps the contrast. Recorded only so that a later lesson on diesel combustion checks it.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F456",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "knock (first_lesson L01)",
+              "description": "Carried, not re-checked (former GLOSSARY-F429; same as F377, F403): The Knock pop-up appears on L01's page next to material for L01's transfer item Q18. The definition describes the gasoline case only and does not hand over Q18's reasoning about uncontrolled timing. No change needed; a full review is not needed.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F457",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "bank",
+              "description": "Carried, not re-checked (former GLOSSARY-F432; same as F380, F406): bare 'bank'/'banks' would also mark 'assessment bank'; L08's 'Bank assessments/L08.json' line is in Check for understanding, which the builder removes, so nothing is mis-marked today.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F458",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "rocker-shaft",
+              "description": "Carried, not re-checked (former GLOSSARY-F433; same as F381, F407): 'stud and ball' is neither an entry nor plain English for a novice.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F459",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "rod-bolt",
+              "description": "Carried, not re-checked (former GLOSSARY-F434; same as F382, F408): bare 'cap bolt(s)' would also mark main-bearing-cap bolts; no current text triggers it.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F460",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "cam",
+              "description": "Carried, not re-checked (former GLOSSARY-F435; same as F383, F409): L01's shop use of 'cam' for the camshaft is not recorded.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F461",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "valve-stem-seal",
+              "description": "Carried, not re-checked (former GLOSSARY-F436; same as F384, F410): the note's example of the verb risk misstates the case it guards against (harmless).",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "GLOSSARY-F462",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

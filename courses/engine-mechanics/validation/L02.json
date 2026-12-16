@@ -2772,6 +2772,302 @@
           "L02-F248"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T19:29:54+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T19:29:54+00:00",
+          "content_hash": "87b64cd7e8c5fdd76b0ff5dd68eb9e35aaf83ba0e0899de7461f5d4a7a569d05",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Delta review since 1a0bd80; packet diff matches git diff 1a0bd80 in the hand-pages worktree. Gate A examined in depth: every changed line of L02.md, Q57, and the changed claims C01, C04, C05, C10, C11, C15, C16, C18, C19, C25, C27-C29, C34-C37, C44-C46 and their 'where' fields. Recomputed: 100 000 N cm = 1000 N m; 1000/(4 pi) = 79.58; 2 pi x 33.33 x 79.58 = 16 667 W (lesson's rounded 2 pi x 33.3 x 80 = 16 738, 'about 16 700 W, about 17 kW' is fair); 1.1^2 = 1.21; 2 x 0.12 x 33.33 = 8.0 m/s; 942.5/16 = 58.9; 1001.5/59 = 16.97; 132/2 = 66. Q57 solved from the prompt before reading the criteria: torque x1.25 at any speed; power x1.25 x 0.8 = 1.00, top power unchanged at 60 kW; T = 60 000/(2 pi x 40) = 238.7 N m (also 190.99 x 1.25 = 238.7); claim (d) fails for top power, holds only at equal speed. All criteria agree. Viewed Heywood page images p0038R (p. 46, eq. 2.12, 2.13a P = 2 pi N T, N in rev/s per 2.13b), p0040R (p. 50, sec. 2.7, work per cycle / displaced volume, eq. 2.19a mep = P n_R/(V_d N), n_R = 2 for four-stroke) and p0040L (foot of p. 50, eq. 2.20a mep = 6.28 n_R T/V_d, so T = mep V_d/(4 pi) for n_R = 2). Gates B-D got a light pass; I carried no B-D leftovers because a teaching reviewer covers them this round. Leftover A note L02-F235 is resolved (C35 'where' now reads 'Checking the answers (first two bullets) and notes [^2] and [^3]'). Rendered page checked at localhost:8765/staging/L02.html (figure placement after 'In the figure below'). Not checked: Heywood p. 43 and p. 45 page images (footnotes [^1]-[^3] only moved, the claims are unchanged)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Delta review since 1a0bd80, teaching focus. Examined in depth: Gates B, C and D (lesson diff, the rendered staging page read top to bottom at desktop width and at 375 px, the new Pressure/size/speed passage, the tutor-only practice section, the bank including new Q57, which I solved from the prompt before reading its criteria: torque x1.25 at any speed; power 1.25 x 0.8 = 1, so 60 kW; torque at 2400 rpm 60 000 / (2 pi x 40) = 238.7 N m; claim unsound because power = torque x speed). Gate A: light pass only; I re-did the lesson's new arithmetic (1000 / 4 pi = 79.6; 2 pi x 33.3 x 80 = 16 740, given as about 16 700 W) and found nothing; sources were not opened. Leftovers: F236 (second example's step-3 lead) resolved, the example is rewritten in symbols; F237 resolved, 'Checking the answers' is now its own heading outside the third example's closed steps; F241 resolved, Stage 2 step 2 now shows 13.2 cm = 132 mm; F245 resolved, at 375 px '(CR - 1)' stays on one line. Gate A leftovers (F235) are left to the technical reviewer. Could not check: screen-reader behaviour of the new passage; phone widths other than 375 px."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "1a0bd80"
+          },
+          "sources_used": [
+            "heywood-1e: page images scan 0038 R (p. 46-47, eqs. 2.12, 2.13a, 2.14), scan 0040 R (p. 50 sec. 2.7, eq. 2.19a-c; p. 51), scan 0040 L (foot of p. 50, eqs. 2.20a-b)",
+            "assessments/L02.json Q07, Q08, Q11 (coverage list check); lessons/L03.md lines 4, 40, 70-76, 239 (effects beyond the diff)",
+            "rendered page http://localhost:8765/staging/L02.html",
+            "none opened (teaching focus); rendered page http://localhost:8765/staging/L02.html; lessons/L02.md, assessments/L02.json, curriculum entry in the packet"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The new torque-and-power passage is correct: W = closed integral of p dV, W = p_m V_s, T = p_m V_s/(4 pi) per cylinder and P = 2 pi N T match Heywood eqs. 2.13a, 2.19a and 2.20a on the page images, and the table, the worked numbers and Q57's four criteria all re-derive. The second worked example in symbols and the moved shop boxes are correct. What remains is ledger wording that still describes removed lesson text, a lesson objective line that was not widened with L02-O4 v2, and two light teaching notes on explanations that were cut. | The changes read well in order: the force path now lives in the exploded view's steps, the second worked example is shorter in symbols, and the new 'Pressure, size and speed' passage teaches every relation Q57 needs (p_m, T = p_m V_s / 4 pi, P = 2 pi N T, rpm to turns per second, speed changes power but not torque). Q57 is correct, unambiguous and not given away by any text, worked example or figure. Two minor gaps: the learner-facing objective list still shows O4's old wording, and the new torque/power material has a single one-direction number example and no practice question before Q57.",
+          "findings": [
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "lessons/L02.md:14 (Objectives, L02-O4)",
+              "description": "The learner-facing objective still reads only 'Predict what changing bore, stroke or clearance volume does' plus the shortcut. L02-O4 v2 in the curriculum (and the new section, table and Q57) adds mean effective pressure, speed, average torque and power. The page's stated objective no longer matches what is taught and assessed.",
+              "evidence": "curriculum L02-O4 v2 text vs L02.md line 14; Q57 objective_ids L02-O4",
+              "correction": "Widen the lesson's O4 line to name cylinder pressure (mean effective pressure) and speed, and torque and power as quantities predicted.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F249",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json C06, C11, C14, C28, C44 (text)",
+              "description": "Claim texts still describe wording the diff removed: C06 'holds for any slider-crank' (lesson now 'any piston, rod and crank'); C11 gives 12.57 and 6.28 (no longer on the page); C14 the three-step 2000/60, 0.24 m per turn example (now one line); C28 '10% is one tenth: 12 + 1.2' (step removed); C44 the symbol-reading line for pi, B^2, the dot and the about sign (removed, as the manifest says). The facts are still right; the ledger misdescribes the page.",
+              "evidence": "L02.md lines 78, 98, 'Stage 1' step 2, line 24; manifest entry 'the symbol-reading line is gone'",
+              "correction": "Update the five claim texts to the current wording (or add a dated note saying which parts no longer appear).",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F250",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json C45 (status, kind)",
+              "description": "C45 is 'verified' / 'sourced-fact', but most of it is computed or illustrative: the proportions with B^2 S N, the 10% table and the 1000 N m -> 80 N m -> 17 kW example. Only P = 2 pi N T and the mep-torque relation are on the cited pages; the note says the rest is computed.",
+              "evidence": "Heywood p. 46 eq. 2.13a and p. 50 eq. 2.20a (page images) give the relations, not the table or example",
+              "correction": "Either split the sourced relations from the computed table/example, or mark the claim 'reasoning' with the citations kept.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F251",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:78 (Average torque bullet)",
+              "description": "Light pass: the removed optional note defined the radian ('a unit of angle, like the degree'). The new bullet uses 'with the angle in radians' and '2 pi radians' without saying what a radian is; L03 defines it later (L03.md:40). Readers are assumed to know basic algebra and geometry, so this may be covered; flagged for the teaching reviewer.",
+              "evidence": "diff: '- A **radian** is a unit of angle, like the degree.' removed; L03.md:40 defines radian",
+              "correction": "Keep a half-sentence: 'a radian is a unit of angle; one turn is 2 pi, about 6.28, radians'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F252",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:24-25 and worked example step 1",
+              "description": "Light pass: the line explaining pi (about 3.1416), B squared, the raised dot and the 'about' sign was removed. The page still uses all four, and step 1 now writes 'pi x 5^2 ~ 78.54' without pi's value. L01 does not explain the 'about' sign either (grep). Probably covered by the basic-algebra assumption; flagged for the teaching reviewer.",
+              "evidence": "diff removes '*How to read the symbols:* ...'; grep of L01.md finds no explanation of the about sign",
+              "correction": "None required if the basic-math assumption covers it; otherwise restore one short line.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F253",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L03.md:4, 70-76, 239 (effect beyond the diff)",
+              "description": "L02 now teaches mean effective pressure and works 1000 N m per cycle -> about 80 N m. L03 defines bmep from scratch and its worked example repeats the same 1000/12.57 = 80 N m step. Its header still lists 'slider-crank' as an L02 prerequisite, a term L02 no longer uses and the glossary no longer has. Not wrong, but L03 now repeats L02 and points to a removed term; L03 needs a look (the manifest assigns this to the L03 work).",
+              "evidence": "L03.md:4 'L02 (slider-crank, bore, stroke, ...'; L03.md:239 '1000 / 12.57 = 80 newton-meters'; L02.md:92",
+              "correction": "In L03, refer back to L02's mean effective pressure and torque rule instead of re-teaching it, and replace 'slider-crank' in the header.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F254",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "lessons/L02.md:15 (Objectives, L02-O4); rendered page 'What you will be able to do'",
+              "description": "The learner-facing objective O4 still has its version-1 wording (bore, stroke or clearance volume, and the leverage shortcut). Curriculum O4 is now version 2 and adds mean effective pressure, speed, average torque and power, which the new passage teaches and Q57 tests. A learner reading the page's objectives is not told that torque against power is something they will have to predict and work out.",
+              "evidence": "Page shows 'Predict what changing bore, stroke or clearance volume does.'; curriculum O4 v2 text in the packet.",
+              "correction": "Rewrite the O4 line in plain words to match version 2 (for example: predict and work out how a change in cylinder pressure, bore, stroke, speed or clearance volume changes the work per cycle, average torque, power and compression ratio, and say when the leverage shortcut holds).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F255",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L02.md:74-93 ('Pressure, size and speed: torque and power'); 'Practice questions the tutor asks'",
+              "description": "The newly taught relations (mean effective pressure, average torque, power) get one short number example that runs one way only (work to torque to power) and no guided or independent practice: both tutor practice questions are about compression ratio. Q57 asks the learner to go from power back to torque, turn a speed change into a factor and combine it with a pressure change. The worked to guided to independent sequence the gate asks for is missing for this part, so Q57 becomes the learner's first attempt at it.",
+              "evidence": "Worked examples section has no torque/power example; tutor practice is 'Guided practice' (CR 16) and 'On your own' (gasket and swept volume, CR).",
+              "correction": "Add one tutor practice question on torque and power with other numbers and other changes than Q57 (for example a wider bore at the same speed, or power known and torque asked at one speed), so the reverse step T = P / (2 pi N) is rehearsed without rehearsing Q57's pressure-plus-speed trade.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F256",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L02.md:126 (Stage 1 step 2) and :83-88 (table) vs assessments/L02.json Q11 (a), (c), (d) and Q57 (b), (d)",
+              "description": "Re-checked (former L02-F238; Stage 1 rewritten), still present and now wider: the only percentage-to-factor steps on the page are '10% more is x 1.1' and the table's 'piston area 21% larger'. Q11 needs a decrease as a factor (12% shorter = x 0.88) and two factors multiplied; Q57 needs 2400/3000 = 0.8 (20% lower) multiplied by 1.25, against its listed misconception of adding percentages. 'Torque goes with p_m B^2 S, power with p_m B^2 S N' supports the multiplication, and the course assumes basic algebra, so this stays a note.",
+              "evidence": "Q57 misconception 'Adds the percentages (+25% and -20% gives +5%)'; no lesson line combines two changes.",
+              "correction": "Optional: one sentence under the table saying that two changes at once multiply their factors (for example 10% more and 10% less give 1.1 x 0.9 = 0.99).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F257",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (b) vs lessons/L02.md worked example 2",
+              "description": "Re-checked (former L02-F239; the example's steps were rewritten), still present: Q11's first design has compression ratio 17, the example's number, and the example now states the general rule outright ('V_c = V_s / (CR - 1)'; 'The swept volume is then always CR - 1 of them'), which is Q11(b)'s first move. The figure's new 'Count the compression ratio' move shows the same unit-counting idea. Scaling by part (a)'s factor is still the learner's own work.",
+              "evidence": "Worked example 2 takeaway: 'take the clearance volume as the unit'.",
+              "correction": "Optional: change Q11's first design to another ratio (for example 18) so part (b) does not start from the example's number.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F258",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (b), (c); lessons/L02.md worked example 3",
+              "description": "Re-checked (former L02-F240; Stage 1 touched by the diff), still present: parts (b) and (c) use the same operations as the third worked example (compression ratio from a swept-volume factor with the clearance volume fixed; mean piston speed scaling with stroke). Parts (a) and (d) carry the transfer.",
+              "evidence": "Stage 3 steps 3-4 vs Q11 (b), (c).",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F259",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:131, 133 (Stage 2 steps 1 and 3)",
+              "description": "Re-checked in part (former L02-F242): point (1) no longer applies, as Stage 1 no longer works out 1.2 cm, so step 1's '13.2 - 12 = 1.2 cm' stands on its own. Point (2), carried, not re-checked: step 3 splits the extra 12 mm evenly but does not say the middle of the travel stays put because the rod is unchanged at that point, and step 5 then offers a shorter rod.",
+              "evidence": "Stage 1 now reads '12 x 1.1 = 13.2 cm' only.",
+              "correction": "Optional: half a sentence in step 3 ('with the same rod, the middle of the travel stays where it was').",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F260",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md worked examples 2 and 3 on a phone (375 px)",
+              "description": "Re-checked (former L02-F243; lines in both examples changed): numbers still split from their units at 375 px. Measured with all steps open: 'drilled 6 / mm nearer' in Stage 2 step 5 and '59 / cm3' in worked example 2 step 2 break between number and unit.",
+              "evidence": "Line boxes measured in the rendered page at 375 x 812.",
+              "correction": "Join numbers to their units with a no-break space in the page builder, as operators already are.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F261",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md Core definitions and Core mechanism; visuals FIG-L02",
+              "description": "Carried, not re-checked (former L02-F244): the picture-first explanations (crank end-on, swept floor, lever arm) depend on FIG-L02 being approved in its own review, and that set has changed since its last approval. A dependency, not a defect. (FIG-L02 is under review in this same round.)",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F262",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L02.md 'Practice questions the tutor asks', On your own vs assessments/L02.json Q10 (a)-(b)",
+              "description": "Carried, not re-checked (former L02-F246): 'On your own' practises Q10(a)-(b)'s operation (new ratio after a change in clearance volume, and why a small change matters) on other numbers. It is not a leak: Q10 adds the cut depth, the consequences and the gasket choice. Noted so that Q10(a)-(b) is not read as fully independent evidence. (The questions moved to the tutor-only section unchanged.)",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F263",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (d) rubric, force-and-arm route",
+              "description": "Carried, not re-checked (former L02-F247): the route takes the arm as proportional to crank radius 'to first order'. At fixed rod length the arm at a given angle falls slightly more than 12%, so a learner who raises this is right and should not be marked down.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F264",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 criterion (d)",
+              "description": "Carried, not re-checked (former L02-F248): the rubric does not say whether naming the larger piston area, without comparing it with the shorter arm or giving a net direction, is full or partial credit.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F265",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:79 (Power bullet)",
+              "description": "P = 2 pi N T is given as a formula after 'Power is the work done each second'; the one-line link (one turn does T x 2 pi of work, and there are N turns each second) is left to the learner. Everything needed is on the page, so a D2 learner can make it, but it is the step Q57(c) reverses.",
+              "evidence": "Bullet: 'Power is the work done each second: P = 2 pi N T'.",
+              "correction": "Optional: add 'one turn does 2 pi x T of work, and there are N turns each second'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F266",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:96 (Mean piston speed, symbols line)",
+              "description": "The rewrite dropped 'in meters' from 'S the stroke'. The example uses meters, so the answer comes out right, but the units the formula needs for m/s are no longer stated.",
+              "evidence": "Old: 'S the stroke in meters'; new: 'S the stroke'.",
+              "correction": "Optional: restore 'in meters'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F267",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:23-27 (first entry of Core definitions) with FIG-L02 exploded view",
+              "description": "The ordered force path, which Q07's second part asks for, is no longer in the lesson text; it is now only in the figure's 'Follow the push' steps (behind a button) and its names practice. The text does say to follow the push in the drawing, and the steps read well, so this is a dependency to keep in mind rather than a defect: a learner who skips the button gets the parts' names but not their order from the text.",
+              "evidence": "Text: 'Follow the push from part to part in the drawing below.'",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F268",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
