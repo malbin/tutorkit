@@ -1,17 +1,89 @@
 {
   "artifact": "L06",
-  "since": "53f17c0",
-  "note": "Framing-only revision (course generalised from one planned engine job to a general course). 'since' stays 53f17c0, the commit holding the approved version. Every entry rewords framing: references to that one job or engine, stale validator notes, or module codes replaced by lesson numbers or topics. No technical statement, number, objective, criterion or figure changed; no claim was added or changed.",
+  "since": "c406933",
+  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson numbered them, and every reference to the old numbers now names the title. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named).",
   "changes": [
     {
-      "text": "**Why it matters:** counterweights on a crankshaft",
+      "text": "**Worked example: one cylinder.** The tractor-type cylinder from L03's guided pr",
       "framing": true,
-      "why": "Orientation label made general."
+      "why": "Opening: situation and question; 'guided practice 3' now names L03's practice, whose number was removed. Same numbers."
     },
     {
-      "text": "whether the engine you are working on has a vibration damper.",
+      "text": "*What do the units mean?* m/s² is meters per second, per second (L03). N is the",
       "framing": true,
-      "why": "Was 'whether this engine has'."
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*Which forces count here?* Only the reciprocating mass counts here. The parts th",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*How many turns a second?* 2000 ÷ 60 ≈ 33.33.",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*What is the angular speed?* Multiply by 6.2832, the radians in one turn: 33.33",
+      "claims": [
+        "L06-C15"
+      ],
+      "why": "The step now says where 6.2832 comes from."
+    },
+    {
+      "text": "*What is the crank radius?* It is half the stroke: 120 ÷ 2 = 60 mm, which is 0.0",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*What is radius × angular speed squared?* The crank radius times the angular spe",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*How big is the once-per-turn peak?* It is the reciprocating mass times that: 2.",
+      "claims": [
+        "L06-C11"
+      ],
+      "why": "The step now names the relation it uses."
+    },
+    {
+      "text": "*How big is the twice-per-turn peak?* It is the once-per-turn peak divided by th",
+      "claims": [
+        "L06-C10",
+        "L06-C12"
+      ],
+      "why": "The step now names the relation it uses."
+    },
+    {
+      "text": "*What happens at TDC?* At TDC the two add: 6 575 + 1 644 = 8 219 N, about 8.2 kN",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*And at BDC?* At BDC they subtract: 6 575 − 1 644 = 4 931 N, about 4.9 kN, towar",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*Does L03's way agree?* 2 630 × (1 + 1 ÷ 4) = 2 630 × 1.25 ≈ 3 288 m/s² at TDC,",
+      "framing": true,
+      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+    },
+    {
+      "text": "*Does it make sense?* L03 found about 10 kN at 2200 rpm. The force grows with th",
+      "claims": [
+        "L06-C14"
+      ],
+      "why": "The check now says why 1.1 is squared."
+    },
+    {
+      "text": "The idea to keep: only the parts that move up and down count here. Work out the",
+      "claims": [
+        "L06-C10",
+        "L06-C11"
+      ],
+      "why": "Closing sentence restating the choices and sizes already in the example."
     }
   ]
 }
