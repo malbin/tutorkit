@@ -39,7 +39,7 @@ RPM = (2000, 200)
 SLOW = 30
 LOSS = 1                                             # % over one compression stroke at 2000 rpm
 STROKE_MS = tuple(60000 / n / 2 for n in RPM)        # half a revolution
-DONE = ("Both lost air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 ms and about 1% had leaked; "
+DONE = ("In this model both lose air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 ms and about 1% had leaked; "
         "at 200 rpm it took 150 ms, ten times as long, so about 10% leaked. A rough estimate, not a measurement.")
 # Worked example 1's own numbers, which the figure must not use (it sits after the example's steps, but keeps its own).
 EXAMPLE_NUMBERS = ("1800", "150 rpm", "0.5%", "1.5%", "18%", "6%", "12 times", "0.4 s", "0.033")

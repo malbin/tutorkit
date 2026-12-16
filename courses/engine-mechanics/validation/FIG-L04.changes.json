@@ -1,6 +1,443 @@
 {
   "artifact": "FIG-L04",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+  "since": "148e76f",
+  "note": "Delta since 148e76f, a commit that holds exactly the current approval of FIG-L04 (content hash 7bc667af… checked with study.hash_at_revision). What changed: every figure gained the 'look' and 'about' texts the hand-laid page shows above and below it (from the caption, shortened); the captions' item numbers follow the renumbered Core mechanism; side-thrust is now placed under 'Core mechanism, continued: wear'. New: the one-press figure 'Crank it slowly' (crank-slowly) beside worked example 1, with claim FIG-L04-C22 written first, and the shared helper K.oneMove in figure-kit.js, copied unchanged from branch l03-page (b662df2). Review preparation: two condition sentences in the drawings were made exact (the ring gap 'can always' let gas through; the blowby-gap proportion now says 'at a given speed and load'), and the combustion gas part says 'then' for the pressures at the end of compression and after the fuel burns. Code that states no engine fact is framing.",
+  "changes": [
+    {
+      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays l",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced motion the end state",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "const HOLD = 2200, FADE = 700;",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"none\"; btn.setAttrib",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "if (!run) return;",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "if (o.clear) o.clear();",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "if (run) return;",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "if (o.start) o.start();",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "o.frame(still ? 1 : 0);",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "if (run !== me) return;",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.done() : o.done; }",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); retur",
+      "framing": true,
+      "why": "K.oneMove, copied unchanged from branch l03-page (b662df2): button, timing and fade mechanics of a one-press move; states no engine fact."
+    },
+    {
+      "text": "crank-slowly: \"Crank it slowly\", a one-press move beside worked example 1. Two identical worn cylinders compre",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "air, at 2000 rpm and at 200 rpm (illustrative). The worked example's model: the same share of the air leaks aw",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "millisecond, so the share lost is rate x time (not compounded). A compression stroke takes 15 ms and 150 ms; a",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "illustrative 1% per running stroke the bars end at 1% and 10%. Both shown 30 times slower (claim FIG-L04-C22).",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "\".fig.fig-crank-slowly { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }\" +   // the drawing larger be",
+      "framing": true,
+      "why": "Layout only: the crank-slowly drawing is wider beside its text, one column when narrow."
+    },
+    {
+      "text": "\"@media (max-width: 760px) { .fig.fig-crank-slowly { grid-template-columns: 1fr; } }\";",
+      "framing": true,
+      "why": "Layout only: the crank-slowly drawing is wider beside its text, one column when narrow."
+    },
+    {
+      "text": ": \"Gas on top holds the ring down on the lower side of its groove; gas behind it adds to ring tension in pushi",
+      "claims": [
+        "FIG-L04-C06",
+        "FIG-L04-C07"
+      ],
+      "why": "Ring-sealing state line: 'at a given speed and load' added to the blowby-gap proportion, the condition under which it holds."
+    },
+    {
+      "text": "gap: [\"Ring gap\", \"The split in the ring. It goes right through the ring, so it is always open: gas gets throu",
+      "claims": [
+        "FIG-L04-C11"
+      ],
+      "why": "'gas can always get through it' was true only while the pressures differ; now: the gap is always open, gas gets through whenever the pressures on its two sides differ."
+    },
+    {
+      "text": "cylinder: [\"Worn cylinder\", \"The two cylinders are the same, with the same worn rings, so the same gap lets ai",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const SLOW = 30, LOSS = 1;                               // shown 30 times slower; 1% lost over one stroke at ",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const strokeMs = rpm => 60000 / rpm / 2;                 // one compression stroke is half a revolution",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const svg = el(\"svg\", { viewBox: \"0 0 360 290\", role: \"group\", \"aria-label\": \"Two identical worn cylinders wit",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const T = (x, y, s, a, extra, parent) => { const t = el(\"text\", Object.assign({ x, y, \"text-anchor\": a || \"mid",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const HEAD = 52, TDC = 62, BDC = 182, BW = 60, PH = 44, BT = 56, BB = 236, PER = (BB - BT) / 12, RR = 3.5, r =",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const RATE = LOSS / strokeMs(2000);                    // share lost per millisecond, the same in both (% per ",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const cyl = [{ k: \"run\", x: 66, rpm: 2000, name: \"2000 rpm, running\", bar: 128 }, { k: \"crank\", x: 234, rpm: 2",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "T(c.x, 16, c.name);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "el(\"rect\", { x: c.x - BW / 2 - 6, y: HEAD - 8, width: BW + 12, height: 8, fill: \"var(--metal-dark)\" }, wall);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "for (const x of [c.x - BW / 2 - 6, c.x + BW / 2]) el(\"rect\", { x, y: HEAD, width: 6, height: BB + 2 - HEAD, fi",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.air = el(\"rect\", { x: c.x - BW / 2, y: HEAD, width: BW, fill: \"var(--gas-air)\" }, part(SPARTS, \"air\", svg));",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "el(\"rect\", { x: c.x - BW / 2, y: 0, width: BW, height: PH, rx: 2, fill: \"var(--metal)\", stroke: \"var(--metal-d",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "for (const y of [7, 13, 21]) el(\"line\", { x1: c.x - BW / 2, x2: c.x + BW / 2, y1: y, y2: y, stroke: \"var(--met",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "T(c.x, 256, `one stroke: ${c.ms} ms`);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "T(c.bar + 9, 40, \"air lost\", \"middle\", {}, bg);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "el(\"rect\", { x: c.bar, y: BT, width: 18, height: BB - BT, fill: \"none\", stroke: \"var(--ink)\", \"stroke-width\": ",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "for (const v of [0, 5, 10]) {",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "el(\"line\", { x1: c.bar, x2: c.bar + 18, y1: BB - v * PER, y2: BB - v * PER, stroke: \"var(--ink)\", \"stroke-widt",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "T(c.bar + 22, BB - v * PER + 4, v + \"%\", \"start\", { fill: \"var(--muted)\" }, bg);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.fill = el(\"rect\", { x: c.bar + 2, width: 14, fill: \"var(--intake)\", \"data-k\": c.k }, layer);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.val = T(c.bar - 3, 0, \"\", \"end\", { \"font-weight\": 700, \"data-k\": c.k }, layer);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "T(180, 280, `both shown ${SLOW} times slower`, \"middle\", { fill: \"var(--muted)\" });",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "const t = Math.min(ms, c.ms), crown = BDC - (sliderCrank(180 + 180 * t / c.ms, r, RR).s - sliderCrank(180, r, ",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.piston.setAttribute(\"transform\", `translate(0 ${crown.toFixed(2)})`);",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.air.setAttribute(\"height\", (crown - HEAD).toFixed(2));",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.fill.setAttribute(\"y\", (BB - ht).toFixed(2)); c.fill.setAttribute(\"height\", ht.toFixed(2));",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.val.setAttribute(\"y\", (BB - ht + 4).toFixed(2));         // beside the top of its bar, between bar and wall",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "c.val.textContent = t >= c.ms ? `${+lost.toFixed(1)}%` : \"\";",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "<p class=\"fig-state\" aria-live=\"polite\" data-r=\"state\">Two identical worn cylinders with the same air and the ",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "clear: () => cyl.forEach(c => pose(c, 0)),",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "done: \"In this model both lose air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 m",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "cyl.forEach(c => pose(c, 0));",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "\"caption\": \"One cylinder, not this engine, drawn in 3D with the near quarter cut away. Switch between a wet li",
+      "claims": [
+        "FIG-L04-C09",
+        "FIG-L04-C10"
+      ],
+      "why": "Caption line touched only by the new look and about fields after it; content unchanged."
+    },
+    {
+      "text": "\"about\": \"A used piston, a Nüral, off the engine. Off the engine the rings spring out wider than the piston, s",
+      "claims": [
+        "FIG-L04-C15"
+      ],
+      "why": "New about text for the hand-laid page: the photo caption's facts, shortened."
+    },
+    {
+      "text": "\"caption\": \"Goes with Core mechanism items 1 and 2. A close-up of the top compression ring at the cylinder wal",
+      "claims": [
+        "FIG-L04-C06",
+        "FIG-L04-C07"
+      ],
+      "why": "Item numbers follow the renumbered Core mechanism (the old point 1 was cut)."
+    },
+    {
+      "text": "\"caption\": \"Goes with Core mechanism item 2. A piston with its rings, not this engine; the cylinder wall is le",
+      "claims": [
+        "FIG-L04-C11"
+      ],
+      "why": "Item number follows the renumbered Core mechanism."
+    },
+    {
+      "text": "\"caption\": \"Goes with Core mechanism item 4. A large close-up of the piston's edge at the cylinder wall in nor",
+      "claims": [
+        "FIG-L04-C13"
+      ],
+      "why": "Item number follows the renumbered Core mechanism."
+    },
+    {
+      "text": "\"caption\": \"Front view of a piston, connecting rod and crank, not this engine and not to scale; the rod is dra",
+      "claims": [
+        "FIG-L04-C12"
+      ],
+      "why": "Side-thrust caption and its new about text; the about repeats the caption's simplifications."
+    },
+    {
+      "text": "\"about\": \"Seen from the front, not to scale. The rod is drawn 3.5 times the crank radius, one example length. ",
+      "claims": [
+        "FIG-L04-C12"
+      ],
+      "why": "Side-thrust caption and its new about text; the about repeats the caption's simplifications."
+    },
+    {
+      "text": "\"caption\": \"Two identical worn cylinders compress the same air, one at 2000 rpm (running) and one at 200 rpm (",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "\"look\": \"Press Crank it slowly and watch both bars: each fills only while its piston is still rising.\",",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    },
+    {
+      "text": "\"about\": \"The model is worked example 1's: the same share of the air lost every millisecond, multiplied by the",
+      "claims": [
+        "FIG-L04-C22"
+      ],
+      "why": "New figure 'Crank it slowly': its drawing coordinates, stroke times, slow-motion factor, bars, texts and simplifications, all in claim FIG-L04-C22 (worked example 1's model, rate x time)."
+    }
+  ]
 }

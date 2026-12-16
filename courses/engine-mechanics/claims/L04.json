@@ -621,7 +621,7 @@
     },
     {
       "id": "L04-C31",
-      "text": "Leaks run from high to low pressure; cylinder gas is at tens of bar by the end of compression and around a hundred bar or more once the fuel burns, the vented crankcase is near atmospheric, and a hot pressurized cooling system is above atmospheric but far below cylinder pressure; so failed gas seals push gas outward into the crankcase, coolant or oil passages, and a failed lower liner seal lets coolant run down into the crankcase.",
+      "text": "Leaks run from high to low pressure; cylinder gas is at tens of bar by the end of compression and around a hundred bar or more once the fuel burns, the vented crankcase is near atmospheric, and a hot pressurized cooling system is above atmospheric but far below cylinder pressure; so failed gas seals push gas outward into the crankcase, coolant or oil passages, and a failed lower liner seal lets coolant run down into the crankcase. Gas leaks out of the cylinder only while the cylinder's pressure is above the pressure on the other side; it is far above the crankcase, the ports and the coolant and oil passages from late in the compression stroke through the main part of the power stroke, and near atmospheric during the intake and exhaust strokes. Another cylinder is far below it then too, unless that cylinder is also near the end of its compression stroke.",
       "where": "Prerequisites 1-2; Orientation (What this is); worked example 2; Counterexamples 3; Q20; Q24; Q25",
       "status": "reasoning",
       "kind": "simplified-model",
@@ -640,7 +640,7 @@
           "loc": "para 9-10a, p. 9-7 (pressurized cooling system)"
         }
       ],
-      "note": "Flow through an opening goes toward lower pressure (physics; no physics text catalogued). Cylinder pressures from L03 (claims L03-C01 and worked examples). Coolant lies above the lower liner seals and the crankcase below them, so a leak there carries coolant down by both pressure difference and gravity. During the intake and exhaust strokes the cylinder is near atmospheric, so the outward-gas rule is limited to the high-pressure part of the cycle (Counterexamples 4). | Generator c1r2 (2026-11-18): pressure wording (L04-F006): L03 uses 90-150 bar for firing pressure and about 37 bar for compression alone (claims L03-C16)."
+      "note": "Flow through an opening goes toward lower pressure (physics; no physics text catalogued). Cylinder pressures from L03 (claims L03-C01 and worked examples). Coolant lies above the lower liner seals and the crankcase below them, so a leak there carries coolant down by both pressure difference and gravity. During the intake and exhaust strokes the cylinder is near atmospheric, so the outward-gas rule is limited to the high-pressure part of the cycle (Counterexamples 4). | Generator c1r2 (2026-11-18): pressure wording (L04-F006): L03 uses 90-150 bar for firing pressure and about 37 bar for compression alone (claims L03-C16). 2026-12-16: the condition sentences were made exact (Prerequisite 2 said 'near TDC', which also includes the TDC between exhaust and intake; worked example 2 said every boundary has lower pressure on the far side at all times; Counterexample 3 said 'well above'). The added sentence follows from leaks running from high to low pressure and the pressures already in this claim; the neighbor cylinder's pressure depends on where it is in its own cycle."
     },
     {
       "id": "L04-C32",
@@ -1011,6 +1011,24 @@
         }
       ],
       "note": "Generator 2026-12-15. Dated: TM 1985 and Heywood 1988; older engines vented the crankcase to the air (TM para 7-7 a, draft tube). Says nothing about where a diesel's crankcase vents. The plan cited pp. 7-5 to 7-6; the text of 7-7 b and b(1) is on pp. 7-5 and 7-7, p. 7-6 is the figure."
+    },
+    {
+      "id": "L04-C51",
+      "text": "The sideways push of the piston on the wall (side thrust) is zero at TDC and BDC, where the rod is in line with the bore, and is largest where the rod leans while the gas force on the piston is still large.",
+      "where": "Core mechanism, continued: wear 1 (side thrust)",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "pp. 731-732, eqs. 13.15-13.16 (transverse force balance on the piston; side thrust changes direction at top and bottom center)"
+        }
+      ],
+      "note": "Added 2026-12-16 when 'the push is largest when the gas force is large' was found wrong at TDC, where the gas force is largest but the rod is in line with the bore. Chain as in FIG-L04-C12: with friction and inertia left out, the side force is the rod force times the tangent of the rod's lean, so it is zero when the lean is zero and needs both a lean and a large force."
     }
   ]
 }

@@ -70,7 +70,9 @@
     const st = document.createElement("style");
     st.id = "l04-iso-style";
     st.textContent = ".fig-iso polygon.fig-hot, .fig-iso path.fig-hot { filter: none; fill: var(--fuel) !important; stroke: var(--fuel) !important; }" +
-      ".fig-iso path.fig-edge.fig-hot { fill: none !important; stroke: var(--ink) !important; }";
+      ".fig-iso path.fig-edge.fig-hot { fill: none !important; stroke: var(--ink) !important; }" +
+      ".fig.fig-crank-slowly { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }" +   // the drawing larger beside its text
+      "@media (max-width: 760px) { .fig.fig-crank-slowly { grid-template-columns: 1fr; } }";
     document.head.appendChild(st);
   }
 
@@ -142,7 +144,7 @@
     head: ["Cylinder head", "Closes the top of the cylinder. Bolted down, it clamps the head gasket against the block (and, on a flanged liner, the liner's flange)."],
     headJacket: ["Water jacket in the head", "Coolant passages in the cylinder head. They join the block's water jacket through holes in the head gasket."],
     gasket: ["Head gasket", "Seals the head to the block. The ring around the cylinder opening holds in the combustion gas; its other holes seal the coolant (and oil) passages between block and head."],
-    gas: ["Combustion gas", "Tens of bar at the end of compression and around a hundred bar or more once the fuel burns: far above the coolant and crankcase pressures, so it pushes outward through any opening."],
+    gas: ["Combustion gas", "Tens of bar at the end of compression and around a hundred bar or more once the fuel burns: then far above the coolant and crankcase pressures, so it pushes outward through any opening."],
     block: ["Cylinder block", "The main casting: it holds the cylinders, the coolant and oil passages, and the crankshaft bearings."],
     jacketWet: ["Water jacket (coolant)", "The coolant flows right against the outside of the wet liner, which forms the jacket's inner wall."],
     jacketDry: ["Water jacket (coolant)", "Coolant passages in the block. Block metal lies between the coolant and the cylinder."],
@@ -513,7 +515,7 @@
       side.querySelectorAll("[data-g]").forEach(b => { b.classList.toggle("primary", +b.dataset.g === gap); b.setAttribute("aria-pressed", +b.dataset.g === gap); });
       side.querySelector('[data-r="state"]').textContent = !loaded
         ? "Low pressure: ring tension holds the ring lightly against the wall. Where it sits in its groove is then set by other forces (friction and the piston's motion), not shown here."
-        : "Gas on top holds the ring down on the lower side of its groove; gas behind it adds to ring tension in pushing it out against the wall. Both pushes grow with pressure, so the seal tightens as pressure rises. The way left for the gas is the ring gap. Blowby grows in proportion to the smallest compression-ring gap area: "
+        : "Gas on top holds the ring down on the lower side of its groove; gas behind it adds to ring tension in pushing it out against the wall. Both pushes grow with pressure, so the seal tightens as pressure rises. The way left for the gas is the ring gap. At a given speed and load, blowby grows in proportion to the smallest compression-ring gap area: "
           + (gap === 1 ? "with new rings, a small leak." : "with every compression ring's gap twice the area, about twice the leak at the same speed and load.");
       slider.value = Math.round(p * 100);
     }
@@ -534,7 +536,7 @@
     skirt: ["Piston skirt", "The part of the piston below the rings. It keeps the piston from rocking and carries the sideways push against the wall."],
     pin: ["Piston pin", "Joins the piston to the connecting rod; it fits through the hole in the side of the piston."],
     freeRing: ["A compression ring off the piston", "A ring is split at one place. The split lets it be fitted over the piston and leaves room for it to grow when hot."],
-    gap: ["Ring gap", "The split in the ring. It goes right through the ring, so gas can always get through it."],
+    gap: ["Ring gap", "The split in the ring. It goes right through the ring, so it is always open: gas gets through whenever the pressures on its two sides differ."],
     path: ["Leak path through the gaps (blowby)", "Gas that gets through the top ring's gap fills the narrow space between the rings, then leaves through the second ring's gap. With the gaps offset it has to travel round the piston first."],
   };
   const GSHORT = { piston: "piston", topRing: "top compression ring", secondRing: "second compression ring", oilRing: "oil control ring",
@@ -887,7 +889,7 @@
   const strokeMs = rpm => 60000 / rpm / 2;                 // one compression stroke is half a revolution
   function crankSlowly(host) {
     host.classList.add("fig", "fig-crank-slowly");
-    const box = h("div", { class: "fig-engine", style: "max-width:520px" });
+    const box = h("div", { class: "fig-engine" });
     host.appendChild(box);
     const svg = el("svg", { viewBox: "0 0 360 290", role: "group", "aria-label": "Two identical worn cylinders with their pistons at the bottom, one marked 2000 rpm and one 200 rpm, each with an empty bar for the share of its air lost past the rings" }, box);
     const T = (x, y, s, a, extra, parent) => { const t = el("text", Object.assign({ x, y, "text-anchor": a || "middle", "font-size": 12 }, MONO, extra || {}), parent || svg); t.textContent = s; return t; };
@@ -941,7 +943,7 @@
       T: longest * SLOW,
       frame: p => cyl.forEach(c => pose(c, longest * p)),
       clear: () => cyl.forEach(c => pose(c, 0)),
-      done: "Both lost air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 ms and about 1% had leaked; at 200 rpm it took 150 ms, ten times as long, so about 10% leaked. A rough estimate, not a measurement.",
+      done: "In this model both lose air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 ms and about 1% had leaked; at 200 rpm it took 150 ms, ten times as long, so about 10% leaked. A rough estimate, not a measurement.",
     });
     cyl.forEach(c => pose(c, 0));
   }
