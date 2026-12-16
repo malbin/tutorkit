@@ -1,0 +1,134 @@
+<p class="lead">The sequence of events that every four-stroke diesel repeats, and how the engine keeps its valves and its fuel injection in step with the pistons. Timing marks, the TDC you set before checking valves, and the risk of valves hitting pistons all follow from this cycle.</p>
+
+<section id="start" data-part="1" data-covers="Orientation|Objectives|Prerequisites and warm-up">
+<h2>Before you begin</h2>
+<h3>What you will be able to do</h3>
+<ul>
+  <li>Trace one cycle over 720° of crank rotation. For each stroke, give the piston direction, the valve state(s) including overlap, and what the gas is doing.</li><li>Explain from the cycle itself, not the gear ratio, why the valve camshaft of a four-stroke turns once per two crank revolutions. Say what would change in a two-stroke.</li><li>Explain compression ignition: what is compressed, when fuel arrives, and why compression temperature is critical. Contrast it with spark ignition.</li><li>Predict the consequences of a cam-timing or injection-timing error during reassembly.</li><li>Decide whether a piston at TDC, or coming up to it, is on the compression stroke or the exhaust stroke, using evidence other than piston position.</li>
+</ul>
+<h3>What you need already</h3>
+<ul>
+  <li>A piston moves up and down in a bore. The crankshaft rotates continuously, and the connecting rod links the two. The details are in L02. Here, only "1 crank revolution = piston down once and up once" is needed.</li>
+  <li><dfn>TDC/BDC:</dfn> the top and bottom limits of piston travel, where the piston momentarily stops and reverses.</li>
+  <li><dfn>Cam lobe:</dfn> a bump on a rotating shaft. Once per cam revolution it pushes the lifter, which opens a valve (through a pushrod and rocker arm on many engines). A spring closes the valve. The round part of the cam away from the lobe is the <dfn>base circle</dfn>: while the lifter rides on it, the valve is closed.</li>
+</ul>
+<p>If any of these is shaky, sketch it first, before adding parts.</p>
+</section>
+
+<section id="words" data-part="2" data-covers="Core definitions">
+<h2>The words you need</h2>
+<dl class="defs">
+  <div><dt>Stroke</dt><dd>One piston travel between TDC and BDC, equal to 180° of crank rotation, because one crank revolution moves the piston down once and up once.</dd></div>
+  <div><dt>Cycle</dt><dd>The full sequence of events needed to produce one power stroke, after which everything repeats.</dd></div>
+  <div><dt>Valve head</dt><dd>The wide, round end of a valve, on the end of a long, thin rod, the <dfn>valve stem</dfn>. When the valve is closed, the valve head rests on the <dfn>valve seat</dfn>, a ring-shaped surface in the cylinder head, and closes the opening between a port (the passage that leads air in or burned gas out; more in L07) and the cylinder. To open, the whole valve moves straight down into the cylinder; it does not tilt like the throttle valve in a carburetor.</dd></div>
+  <div><dt>Valve overlap</dt><dd>A short period around TDC at the end of the exhaust stroke, when the exhaust valve has not finished closing and the intake has already begun to open. It lets the fresh air coming in help sweep the burned gas out of the cylinder (how long it lasts is in L08).</dd></div>
+  <div><dt>Valve lash, or clearance</dt><dd>A small designed gap in the valvetrain when the valve is fully closed and the lifter is on the cam's base circle. It leaves room for the parts to grow as they heat up, so that the valve still closes (more in L08). Engines with hydraulic lifters run at zero lash and are not adjusted this way.</dd></div>
+</dl>
+<h3>From cam to valve</h3>
+<p>A cam lobe is the raised bump on one side of a round cam; the round part away from the bump is the base circle (see the warm-up). On a pushrod engine with the camshaft in the block, the push goes up a chain: lobe, lifter, pushrod, rocker arm, valve stem. Lash is a small gap somewhere in that chain.</p>
+<p>In the drawing below it sits between the rocker arm and the top of the valve stem; engines differ in where it is set, and the manual shows where.</p>
+<figure-slot id="valve-train"></figure-slot>
+<p>The valve spring holds the valve shut. While the lifter rides the base circle the gap is fully open. As the bump starts to lift the lifter, it first closes the gap, and only then does the valve start to open.</p>
+<figure-slot id="valve-train-photo"></figure-slot>
+</section>
+
+<section id="cycle" data-part="3" data-covers="Core mechanism">
+<h2>How the cycle works</h2>
+<h3 id="strokes4">The four strokes</h3>
+<figure-slot id="strokes"></figure-slot>
+<ol class="grid">
+  <li><h4>Intake</h4><p>The piston descends with the intake valve open and fills the cylinder with air. On a naturally aspirated engine, atmospheric pressure pushes air into the low-pressure cylinder. On a turbocharged engine, the air arrives above atmospheric pressure.</p></li>
+  <li><h4>Compression</h4><p>Both valves are closed and the piston rises. The trapped air is squeezed into a small volume and gets very hot.</p></li>
+  <li><h4>Power</h4><p>Fuel is injected into the hot air near the end of compression and ignites by itself after a short delay. Rising pressure pushes the piston down, and both valves stay closed.</p></li>
+  <li><h4>Exhaust</h4><p>The exhaust valve is open and the rising piston pushes the burned gas out. Around the next TDC the valves overlap, and then the cycle repeats.</p></li>
+</ol>
+<aside class="box compare"><p>A diesel draws in air only, and its fuel is injected near the end of compression. In the gasoline engines this course covers, fuel is mixed into the air before it enters the cylinder. A diesel also compresses far more: typically about 12–24:1, against about 8–12:1 for gasoline.<a class="fn" href="#note-1"></a></p></aside>
+<h3 id="half" data-toc="Camshaft at half speed">Why the camshaft turns at half speed</h3>
+<p>Each valve must open exactly once per cycle. A cycle takes four strokes, which is 720° of crank rotation. A single cam lobe opens its valve once per cam revolution, so the cam must make one revolution per two crank revolutions. So the half speed is not a design choice: the four-stroke cycle requires it.</p>
+<h3 id="two-tdc">Two TDCs in one cycle</h3>
+<p>The piston reaches the top twice in each 720°: at the end of the compression stroke and at the end of the exhaust stroke. Those two moments are 360° of crank rotation apart, so the crankshaft and the piston are in the same position at both. What differs is the camshaft, which has turned half a turn between them, so its lobes are in different places.</p>
+<p class="aside"><em>The four-strokes figure is schematic: real valves open before and close after the dead centers. The figure below shows representative timing.</em></p>
+<figure-slot id="cycle720"></figure-slot>
+<h3 id="timed" data-toc="What is timed to the crank">Two things are timed to the crank on a diesel</h3>
+<p>The <em>valves</em> are timed by the cam drive, which on heavy diesels is commonly a gear train with timing marks (belts and chains also exist).</p>
+<p><em>Fuel injection</em> must also be timed, and how that is done depends on the engine:</p>
+<dl class="kinds">
+  <div><dt>Mechanical injection pump</dt><dd>The pump is driven from the timing gears at camshaft speed and must be installed at the correct angle relative to the crank, because that angle sets when injection starts.</dd></div>
+  <div><dt>Electronic control</dt><dd><p>On electronically controlled engines (common rail, or electronic unit injectors), an electronic controller sets injection timing (for example, solenoid-controlled injectors) instead of the mechanical timing of an injection pump. There are several kinds:</p>
+    <ul><li><strong>Common rail:</strong> the injectors receive fuel already at high pressure, from a supply called the rail, and the controller sets when each one opens.</li><li><strong>Cam-actuated electronic unit injectors:</strong> these are still pressurized by the engine camshaft, so cam timing still matters on them; only the start and length of injection within that cam-driven stroke are electronic.</li><li><strong>Hydraulically actuated unit injectors,</strong> such as Caterpillar's HEUI: these are pressurized hydraulically, by oil, rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's.<a class="fn" href="#note-2"></a></li></ul></dd></div>
+</dl>
+<figure-slot id="timing-gears-place"></figure-slot>
+<h3 id="align">Lining up the gears</h3>
+<p>On a gear-driven engine, one gear is fixed on the crankshaft and another on the camshaft. They mesh, directly or through an idler gear, so that one turns the other. The crankshaft gear has half as many teeth as the camshaft gear. That matches the one camshaft revolution per two crank revolutions that the cycle requires.</p>
+<p>Each of these gears carries a mark, and at assembly the marks are brought to one position, the one the manual shows. The camshaft's angle relative to the crankshaft is fixed by where its gear's mark meets its partner's mark.</p>
+<figure-slot id="timing-gears"></figure-slot>
+<aside class="box shop"><p>Timing marks on the gears exist so that reassembly restores the cam timing and, where the injection pump is gear-driven, the pump gear's mesh. The pump's own timing is set by the manual's method. Note what the marks look like on the engine you are working on and ask how they are aligned.</p></aside>
+<p>A separate injection pump, if gear-driven, has its own gear in the same train. The gear mesh is part of its timing, and the manual gives the pump's own timing method.</p>
+<p>On an engine with a separately driven injection pump, these are two separate alignments, and each can be right while the other is wrong. On an engine whose injectors are driven by the engine camshaft (mechanical unit injectors), one cam timing sets both. <strong>The engine-specific method for each is in the service manual. This lesson gives none.</strong></p>
+<p>The gear-train figures in this section show the gears at the front of the engine. In the drawn figures, find the crankshaft gear, the camshaft gear and the pump gear, and the mark on each.</p>
+<figure-slot id="timing-gears-photo"></figure-slot>
+<h3 id="spark" data-toc="Spark or compression">Spark ignition or compression ignition</h3>
+<p>A typical gasoline engine compresses a fuel–air mixture and lights it with a timed spark. The compression ratio has to stay low enough that the mixture does not ignite on its own (knock).</p>
+<p>A diesel compresses <em>air only</em>, so it can use a much higher ratio. The fuel ignites because the air is already hotter than the fuel's autoignition point. Traditionally, diesel power is controlled mostly by <em>how much fuel</em> is injected rather than by throttling the intake air.</p>
+<aside class="box compare"><p>On a gasoline engine, the spark is also timed to the crank. Ignition timing is the crank position at which the spark plug fires, given in crank degrees before or after TDC on the compression stroke. The spark is normally set to fire before TDC; L09 explains why. The timing for a particular engine comes from its manual.</p></aside>
+</section>
+
+<section id="examples" data-part="4" data-covers="Worked examples and practice">
+<h2>Worked examples and practice</h2>
+<p>In a worked example, read the situation, decide what you would do first, then open the steps one at a time. The practice questions are for you and your tutor.</p>
+<article class="ex worked">
+  <h3>Which stroke is this?</h3>
+  <p class="ask">A piston is moving up. Both of its valves are closed, and no fuel has been injected yet. Which stroke is it on?</p>
+    <details class="step"><summary>Which upstroke has both valves closed?</summary><p>Compression is the only upstroke with both valves closed. So the piston is on its compression stroke.</p></details>
+    <details class="step"><summary>What is happening to the air?</summary><p>The air is being heated as it is compressed. The fuel will be injected near the top.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Two things you can see, which way the piston moves and which valves are open, were enough to name the stroke.</p></details>
+</article>
+<article class="ex practice">
+  <h3>Name the stroke</h3>
+  <p class="ask">A piston is moving up and the exhaust valve is open. Which stroke is it, what is leaving, and which valve starts to open as the piston nears the top?</p>
+</article>
+<article class="ex worked">
+  <h3>Which TDC is this?</h3>
+  <p class="ask">A piston is coming up toward TDC, and the cylinder head is on. Is it coming up to TDC on the compression stroke, or to TDC on the exhaust stroke?</p>
+    <details class="step"><summary>Can the timing mark tell you?</summary><p>The crank, the flywheel and its timing mark come back to the same place every 360°. The cycle repeats only every 720°. So a timing mark, or the piston being at the top, cannot tell you which TDC it is. Only the parts driven at <em>camshaft</em> speed show which stroke the cylinder is on: the valves and rocker arms, and the injection-pump drive.</p></details>
+    <details class="step"><summary>What should you watch?</summary><p>Watch that cylinder's <em>intake</em> valve or rocker while you turn the crank slowly forward with the piston rising. If the intake valve has just <em>closed</em> on this upstroke, the cylinder is now sealed and compressing. So the piston is coming up to TDC on the compression stroke. If the <em>exhaust</em> valve is open while the piston rises, the piston is coming up to TDC on the exhaust stroke.</p></details>
+    <details class="step"><summary>How can you check the answer?</summary><p>At TDC on the compression stroke, both valves stay closed for a while on either side of TDC. At TDC on the exhaust stroke, the valves are in overlap: one is closing as the other opens.</p></details>
+    <details class="step"><summary>What if the piston is at the wrong TDC?</summary><p>Turn the crank one more full revolution (360°). The piston comes back to TDC, and the cam has moved half a turn. So the cylinder is now at the other TDC.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Ask of each part how often it comes back to the same place, every crank revolution or only every cycle. Only a part that comes back once a cycle can tell the two TDCs apart.</p></details>
+</article>
+<figure-slot id="which-tdc"></figure-slot>
+<article class="ex worked">
+  <h3>Which “half a turn” errors are real?</h3>
+  <p class="ask">Two mechanics are arguing about a gear-driven diesel whose injection pump has its own drive. Each says the engine could be put together half a turn off.</p>
+  <ul><li>The first says: “The cam gear could go in half a cam turn off the crank.”</li><li>The second says: “The injection pump could be timed half a pump turn off the valve cam.”</li></ul>
+  <p class="ask">Which of the two errors really matters?</p>
+    <details class="step"><summary>What is half a cam turn at the crank?</summary><p>The cam turns at half crank speed, so half a cam turn is a full crank revolution. Every piston is back in the same place after one crank revolution. So, <em>for the valves alone</em>, a cam half a turn off the crank looks exactly like the correctly timed engine one revolution later. The valve-to-piston relationship is still right. This is the same 360° against 720° fact as in the worked example "which TDC is this?".</p></details>
+    <details class="step"><summary>Is the cam error harmless for the pump?</summary><p>On this engine the pump has its own drive and its own timing. If the cam is re-meshed half a turn while the pump stays put, the pump is left one revolution away from the valves. That is exactly the fault the second mechanic describes. A half-turn cam re-mesh is harmless only if nothing else that turns at camshaft speed is timed on its own.</p></details>
+    <details class="step"><summary>When does the mistimed pump send fuel?</summary><p>The mistimed pump is the fault that matters, whichever gear was moved. The pump also turns at camshaft speed, so half a pump turn puts it one crank revolution away from the valve events. It delivers fuel near the TDC where that cylinder's valves are in overlap, and none at TDC on its compression stroke. Nothing is trapped or compressed at overlap, so the cylinder will not fire normally, and an engine with every cylinder like this will not start.</p></details>
+    <details class="step"><summary>When can the pump be half a turn off?</summary><p>The pump and the valve camshaft must be timed <em>separately at assembly</em>, each gear meshed to its own mark. Only then can either one be installed half a turn off the other. With mechanical unit injectors pushed by the same camshaft as the valves, there is nothing separate to time. An engine's manual shows how its pump is driven and marked.</p></details>
+    <details class="step"><summary>How would a mistimed pump show up?</summary><p>An engine that turns over freely but will not fire after the pump was refitted, or after the timing gears were re-meshed, points to this error. It is not proof: fuel and air faults also cause no-start.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Turn a half-turn error into crank revolutions first, then ask whether it puts two separately timed drives out of step.</p></details>
+</article>
+<article class="ex practice">
+  <h3>A very cold morning</h3>
+  <p class="ask">On a very cold morning the air drawn into a diesel is much colder than usual. What does that do to the air temperature at the end of compression, and why could that matter for whether the fuel ignites?</p>
+</article>
+<article class="ex solo"><h3>Two full turns</h3>
+  <p class="ask">A mechanic turns the crank exactly two full turns. How many times did each valve on one cylinder open, and how many turns did the cam make? Now do the same for a two-stroke diesel that has exhaust valves and completes a cycle every revolution.</p>
+</article>
+</section>
+
+<section id="limits" data-part="5" data-covers="Counterexamples and boundary conditions">
+<h2>Where this does not hold</h2>
+<h3>Two-stroke diesels</h3>
+<p>Two-stroke diesels complete a cycle every crank revolution. Detroit Diesel Series 53 engines, for example,<a class="fn" href="#note-3"></a> have exhaust valves in the head and intake ports in the liner (the tube fitted into the block that forms the cylinder wall; more in L04). Their exhaust cam must therefore turn at <em>crank</em> speed. "Cams always turn at half speed" is a four-stroke fact, not a law.</p>
+<h3>Interference engines</h3>
+<p>A high compression ratio requires a very small volume above the piston at TDC, so many four-stroke diesels have little piston-to-valve room.</p>
+<p>A valve opens by being pushed down into the cylinder, from its seat in the cylinder head toward the piston. At TDC the piston comes up close under the cylinder head, and at TDC on the exhaust stroke both valves are slightly open (overlap), so an open valve head and the highest piston share that small space. With correct timing they clear each other. If the timing is wrong, they can occupy the same space and collide. An engine where that can happen is called an <dfn>interference engine</dfn>.</p>
+<aside class="box caution"><p><em>Treat any diesel as an interference engine unless its manual says otherwise.</em> If hand rotation meets unexpected resistance, stop. Never force it.</p></aside>
+<aside class="box shop"><p>Before rotating a headless wet-liner engine, ask the mechanic whether the liners need hold-down clamps. <em>This is engine-specific and unverified here.</em></p><p>A wet liner is one the coolant touches directly. Where a liner has a lip around its top (a flange), the bolted-down cylinder head clamps that flange and locks the liner in place (more in L04).</p></aside>
+<h3>Off by one tooth</h3>
+<p>Unlike a half-turn re-mesh, which matters only relative to other drives that turn at camshaft speed (example 4), being off by one <em>tooth</em> (the cam gear meshed one tooth round from where its mark meets its partner's mark) is always a real valve-timing error: the valve events now happen earlier (<em>advanced</em>) or later (<em>retarded</em>) relative to the piston, by a fixed number of crank degrees that depends on how many teeth the cam gear has. Whether that causes valve-to-piston contact is engine-specific, so treat it as a risk.</p>
+<h3>Cold-start aids</h3>
+<p>Their job is to help a diesel start in cold weather. These vary by design: glow plugs (common on indirect-injection and smaller engines), intake-air heaters, ether, or nothing. Glow plugs heat; they do not fire a timed spark for each combustion event.</p>
+</section>

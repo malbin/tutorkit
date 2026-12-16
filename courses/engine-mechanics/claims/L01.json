@@ -32,7 +32,7 @@
     {
       "id": "L01-C02",
       "text": "Stroke-by-stroke states: intake (down, intake open), compression (up, both closed), power (down, both closed, gas pushes piston), exhaust (up, exhaust open, gas pushed out); real valve events open/close before or after the dead centres.",
-      "where": "Core mechanism steps 1-4 and the schematic note after step 4 (the text chart was removed; its content is now figure FIG-L01 'strokes', claim FIG-L01-C31); Q01 criteria; Q01 criterion 6; Common misconceptions (rising piston)",
+      "where": "Core mechanism, strokes 1-4 (Intake to Exhaust) and the schematic note after them (the text chart was removed; its content is now figure FIG-L01 'strokes', claim FIG-L01-C31); Q01 criteria; Q01 criterion 6; Common misconceptions (rising piston)",
       "status": "verified",
       "kind": "simplified-model",
       "category": "principle",
@@ -58,7 +58,7 @@
     {
       "id": "L01-C03",
       "text": "A diesel inducts air only; fuel is not carried in with the intake air.",
-      "where": "Core mechanism step 1; Spark vs compression ignition; Q03(a); misconception list",
+      "where": "Core mechanism, stroke 1 (Intake); Spark vs compression ignition; Q03(a); misconception list",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -85,7 +85,7 @@
     {
       "id": "L01-C04",
       "text": "On a naturally aspirated engine atmospheric pressure pushes air into the low-pressure cylinder; on a turbocharged engine the air arrives above atmospheric pressure.",
-      "where": "Core mechanism step 1",
+      "where": "Core mechanism, stroke 1 (Intake)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -279,7 +279,7 @@
     {
       "id": "L01-C13",
       "text": "During compression both valves are closed and the trapped air is squeezed into a small volume and becomes very hot.",
-      "where": "Core mechanism step 2; Worked example; Q01 criterion 2",
+      "where": "Core mechanism, stroke 2 (Compression); Worked example; Q01 criterion 2",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -306,7 +306,7 @@
     {
       "id": "L01-C14",
       "text": "Diesel compression ratios are typically about 12-24:1 (lesson revised from 14-23 to Heywood's range).",
-      "where": "Core mechanism step 2",
+      "where": "Core mechanism, stroke 2 (Compression)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "typical-range",
@@ -332,7 +332,7 @@
     {
       "id": "L01-C15",
       "text": "Most gasoline engines have compression ratios of about 8-12:1.",
-      "where": "Core mechanism step 2",
+      "where": "Core mechanism, stroke 2 (Compression)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "typical-range",
@@ -410,7 +410,7 @@
     {
       "id": "L01-C19",
       "text": "Fuel is injected late in the compression stroke, near TDC.",
-      "where": "Core mechanism step 3 (the former text chart is now figure FIG-L01 'strokes'); Q03 criterion 1; Common misconceptions (fuel with the intake air)",
+      "where": "Core mechanism, stroke 3 (Power) (the former text chart is now figure FIG-L01 'strokes'); Q03 criterion 1; Common misconceptions (fuel with the intake air)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -437,7 +437,7 @@
     {
       "id": "L01-C20",
       "text": "Injected fuel ignites by itself after a short delay (ignition delay).",
-      "where": "Core mechanism step 3",
+      "where": "Core mechanism, stroke 3 (Power)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -497,7 +497,7 @@
     {
       "id": "L01-C23",
       "text": "Valve timing is set by the cam drive, which on heavy diesels is commonly a gear train with timing marks (belts and chains also exist).",
-      "where": "Two things are timed; Shop connection (timing marks)",
+      "where": "Two things are timed; In the shop box under Two things are timed (timing marks on the gears)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -838,7 +838,7 @@
     {
       "id": "L01-C38",
       "text": "Engine-specific timing methods, valve-clearance values and procedures, and whether a wet-liner engine needs liner hold-down clamps before rotation are in the service manual; the lesson gives none.",
-      "where": "Two things are timed; Shop connection; Q06 criterion 4",
+      "where": "Two things are timed, and its In the shop box; Q06 criterion 4",
       "status": "defers-to-manual",
       "kind": "safety",
       "category": "engine-specific",
@@ -1024,7 +1024,7 @@
     {
       "id": "L01-C47",
       "text": "Gear-to-gear timing marks on a 2:1 cam drive line up at most once every 720 deg of crank rotation; with idler gears in the train it can take many turns; unlike a crank-pulley or flywheel mark they carry the cycle phase; which mark to use is in the manual.",
-      "where": "Common misconceptions (timing mark, parenthetical); Shop connection (timing marks on the gears)",
+      "where": "Common misconceptions (timing mark, parenthetical); In the shop box under Two things are timed (timing marks on the gears)",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -1091,7 +1091,7 @@
     {
       "id": "L01-C50",
       "text": "On a gear-driven engine, one gear is fixed on the crankshaft and another on the camshaft; they mesh directly or through an idler gear, and the crankshaft gear has half as many teeth as the camshaft gear. Each carries a timing mark, and the marks are aligned at assembly (as the manual shows); that fixes the camshaft's angle relative to the crank.",
-      "where": "Two things are timed (picturing the alignment, camshaft part); Shop connection (timing marks on the gears)",
+      "where": "Two things are timed (picturing the alignment, camshaft part); In the shop box under Two things are timed (timing marks on the gears)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -1176,7 +1176,7 @@
     {
       "id": "L01-C54",
       "text": "A separate injection pump, where it is gear-driven, has its own gear in the timing gear train at camshaft speed; the gear mesh is part of its timing. The pump has its own timing step, whose method is in the manual; on pumps with a timing device, the manual's procedure reads a timing pointer against a mark on the timing device hub.",
-      "where": "Two things are timed (picturing the alignment, pump part); Shop connection (timing marks on the gears, 'where the injection pump is gear-driven')",
+      "where": "Two things are timed (picturing the alignment, pump part); In the shop box under Two things are timed ('where the injection pump is gear-driven')",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -1449,7 +1449,7 @@
     {
       "id": "L01-C67",
       "text": "A cylinder liner is a tube fitted into the block that forms the cylinder wall the piston rides against; a wet liner is one the coolant touches directly (it completes the water jacket); where a liner has a flange (a lip) at its top, the bolted-down cylinder head clamps it and locks the liner in place.",
-      "where": "Counterexamples (two-stroke: '(the tube fitted into the block that forms the cylinder wall; more in L04)'); Shop connection (wet-liner bullet, two sentences after the italic note, added 2026-12-16)",
+      "where": "Counterexamples (two-stroke: '(the tube fitted into the block that forms the cylinder wall; more in L04)'); In the shop box under Counterexamples (wet liners, two sentences after the italic note, added 2026-12-16)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
