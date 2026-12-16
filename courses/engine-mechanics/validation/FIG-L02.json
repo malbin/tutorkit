@@ -3445,6 +3445,267 @@
           "FIG-L02-F496"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T23:45:30+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T23:45:30+00:00",
+          "content_hash": "b69d522958294330ed46f6b80129ee47f41695aad026f28d38d46c33d70fd07b",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "technical and teaching",
+            "scope": "delta",
+            "since": "41e2d1d",
+            "notes": "Delta review of FIG-L02 since 41e2d1d (worktree l02-push, commit a6b4807), one reviewer covering both focuses: Gate A (technical) and Gates B, C and D (teaching) all examined in depth on the changed material, so every leftover note of every gate is carried here. Read: the packet's diff and manifest; l02-figures.js explodedView() parts and STEPS, leverArm() crankLabels(); figure-kit.js oneMove(); claims FIG-L02-C24; lessons/L02.md Core definitions; assessments/L02.json Q07, Q08; glossary entries used. Source: TM 9-8000 PDF page 95 (printed 3-20) read in the text layer and on a rendered page image. tools/scan has no page renderer (pdf_figure.py and pdf_ccitt_extract.py only decode embedded images), so the page was rendered with the Windows built-in PDF API (Windows.Data.Pdf from PowerShell) into the session scratchpad, viewed and deleted. Rendered page (localhost:8765/l02-push/L02.html), own tab, closed afterwards: all seven 'Follow the push' steps read in a row beside the drawing at 439 px (pane) and step 1 to 7 marks checked by computed opacity; the big end lit in steps 3 and 4 and on hover; lever-arm figure swept at every whole degree 0 to 180 for all three rod lengths (label positions and label boxes measured with getBBox), with screenshots at 8, 9, 30, 72, 74, 75, 77, 119, 120, 124, 131 and 165 degrees at 439 and 390 px; the 1440 px view was opened but the pane scales it down, so detail was judged at the narrower widths (the lever-arm SVG layout is in viewBox units and does not change with width). The three one-press moves watched once each: they play, the ending sentence comes and stays, the button returns; no console errors. Tests run read-only (no bytecode written): tools/test_fig_l02*.py, 28 tests OK; working tree left clean. Steps 1 to 7 follow one push from the piston top to the block without a break, and each sentence is true at TDC as drawn and at every other crank angle (the push always reaches the main journals through the side pieces and is taken by the main bearings; neither step 6 nor 7 says when the push turns the crankshaft). Not done: the claims ledger was not edited (no repository edits allowed); reduced-motion and screen-reader behaviour of the moves not tried; the wide view not inspected at full resolution. Report written to the scratchpad review folder."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "41e2d1d"
+          },
+          "sources_used": [
+            "tm-9-8000: PDF page 95 (printed p. 3-20), paras 3-10 a, b, d, d (1), text layer and rendered page image; text layer of para 3-10 f (p. 3-22)",
+            "repository: visuals/l02-figures.js (explodedView, STEPS, leverArm crankLabels, oneMove callers), visuals/figure-kit.js (oneMove), visuals/figures.json exploded-view entry, claims/FIG-L02.json FIG-L02-C24, lessons/L02.md:12-30, assessments/L02.json Q07/Q08, glossary entries in the packet, tools/test_fig_l02.py",
+            "rendered page http://localhost:8765/l02-push/L02.html (exploded view, lever arm, cylinder volumes, crank end-on, equal displacement)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Steps 6 and 7 now carry the push to the main journals, the main bearings and the block. Read with the other five beside the drawing they follow one push without a break, and they are true at TDC and at every other crank angle. The new TM p. 3-20 citation checks out on the page image. The big end now lights, and steps 5 and 7 mark the lines they name, so F477, F478, F479 and F486 are resolved, and so is F485's 30-degree crossing. New: the lever-arm figure's new upper slot puts 'Crankpin' flush on 'lever arm' around the largest-arm angle, so the two read as one label (minor). Step 7 names the block, which is not drawn, while the cap that holds the lit shell stays dim (minor). The labels also hop back and forth around 120 degrees (note). F484 is still open.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js leverArm() crankLabels(): slot 'ru' {x:210, y:296} for the crankpin's label, with the 'lever arm' label at F.x+16, F.y; tools/test_fig_l02.py (lever-arm leader test)",
+              "description": "New with this change: from about 51 to 76 degrees (rod 3 x crank radius), 60 to 79 (3.5 x) and 72 to 80 (4 x) the crankpin's label sits in the upper right slot directly on top of the 'lever arm' label, same type, left edges a character apart, with 4 units or less between the lines (touching or overlapping by up to 0.7 units at 68 to 76 degrees for 3 x). The two read as one label, 'Crankpin lever arm'. This is exactly where the 'Largest arm' button lands (72, 74, 76 degrees) and where the state text says the lever arm equals the crank radius, so a novice can take the crankpin for the lever arm or the label for one part. crankLabels() checks leaders against label boxes but never a label box against another label box, and the new test does the same, so it passes.",
+              "evidence": "Rendered page (localhost:8765/l02-push/L02.html) at 439 px and 390 px wide, rod 3 x, 'Largest arm' (72 degrees): 'Crankpin' stacked on 'lever arm'. Sweep of every whole degree for the three rod lengths with getBBox(): vertical gap between the two label boxes 4.0 down to -0.7 units (3 x), 3.9 to 1.6 (3.5 x), 3.9 to 3.5 (4 x), boxes overlapping horizontally. The old layout kept the crankpin's label in the lower right slots up to 130 degrees.",
+              "correction": "Add label-to-label clearance to crankLabels() (for example the crankpin's label box at least 6 units from the 'lever arm' label box, or reject slot 'ru' while the lever-arm label is shown near it), and extend tools/test_fig_l02.py to check the label boxes against each other at every whole degree.",
+              "status": "open",
+              "id": "FIG-L02-F497",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js exploded-view STEPS[6] (step 7) marks ['mainJ', 'mainShell', 'centerLine']; explodedView() draws no block; claims/FIG-L02.json FIG-L02-C24",
+              "description": "Step 7 ends the push at 'the main bearings, which the block holds', but the block is not in the drawing. The one main bearing half that is drawn, the lower shell, is lit, and it visibly sits in the main bearing cap, which stays faded with the unmarked parts. So the last part the sentence names cannot be found, and the part that does hold the lit shell on the drawing is the one left dim; a novice may take the faded cap for the block. The sentence is true (the cap is bolted to the block; glossary 'main bearing cap'), and the rest of the seven steps follow one push without a break.",
+              "evidence": "Rendered page, step 7 at 439 px: Main journal, Main bearing shell (lower) and Crankshaft center line lit; Main bearing cap at 28% opacity; no block part in explodedView() (parts: mainCap, mainShell, mainJ, throw, crankpin, rod shells, rod, rodUpper, bigEnd, radius, rodCap, piston, pin, centerLine). Q07 criterion 2 and L02-O1 end at the block/main bearings.",
+              "correction": "Mark 'mainCap' in step 7 as well and name it, for example: 'They sit on the line the crankshaft turns about and press on the main bearings, held by the main bearing caps and the block (not drawn).' Update C24's text and the test's copy of STEPS to match.",
+              "status": "open",
+              "id": "FIG-L02-F498",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js leverArm() crankLabels() (order of layouts tried, no memory of the last layout)",
+              "description": "Turning the crank from TDC to BDC moves the crankpin's and crank throw's labels six times for each rod length, and the crank throw's label crosses the figure five times: at 9 degrees from lower right to upper left, at 75 back to lower right, at about 115 to 120 to lower left, 4 to 6 degrees later back to lower right, and at 131 to lower left again. The short flip near 120 degrees in particular is a back-and-forth while the learner turns the crank. Every layout is correct and readable on its own, so this is a distraction, not an error.",
+              "evidence": "Sweep of every whole degree with getBBox(): 3 x: 0, 9, 75, 77, 120, 124, 131; 3.5 x: 0, 9, 75, 80, 117, 122, 131; 4 x: 0, 9, 75, 81, 115, 121, 131. Seen in the rendered page at 119, 120, 124 and 131 degrees (3 x).",
+              "correction": "Keep the current layout while it still clears (hysteresis), or let the lower right / lower left layout cover 115 to 131 degrees so the short flip goes.",
+              "status": "open",
+              "id": "FIG-L02-F499",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json FIG-L02-C24, new citation 'tm-9-8000 para 3-10 a and d (1), p. 3-20 (PDF page 95)'",
+              "description": "The citation supports the new wording, and I confirmed it on the rendered page image: PDF page 95 is printed p. 3-20; para 3-10 a says the crankshaft is supported in the crankcase and rotates in the main bearings; para d says bearings must support the crankshaft rotation and deliver power-stroke thrusts; d (1) speaks of tremendous forces from the thrust of the power strokes. Small locator point: the 'support ... and deliver the power-stroke thrusts' paraphrase is from para d's lead-in, not d (1), and para d is about crankshaft bearings in general (main and rod). The note's statement that the page was not checked on an image is now out of date.",
+              "evidence": "TM 9-8000 PDF page 95 rendered to an image with the Windows built-in PDF renderer (Windows.Data.Pdf, called from PowerShell; tools/scan has no page renderer, only image extractors); the image was viewed and deleted, nothing kept.",
+              "correction": "Write the locator as 'para 3-10 a, d and d (1), p. 3-20'; record in the note that the page was checked on a rendered image in this review.",
+              "status": "open",
+              "id": "FIG-L02-F500",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "validation/FIG-L02.changes.json (manifest, oneMove entries); visuals/figure-kit.js oneMove()",
+              "description": "The manifest and the l02-figures.js comment say oneMove 'moved unchanged'. Two optional extensions came with it: o.done may now be a function, and o.hold sets the hold time. FIG-L02's three calls pass a string and no hold, so their behaviour is unchanged; only the description is slightly off.",
+              "evidence": "Packet diff: old 'state.textContent = o.done' and 'dt - T - HOLD'; new handles a function and '(o.hold || HOLD)'. Callers at l02-figures.js:351, 740, 837 pass done strings and no hold. Each move watched once on the rendered page: it played, the ending sentence came and stayed, the button came back after about 4.4 to 6.2 s; no console errors.",
+              "correction": "Say 'moved, with two optional settings added (done as a function, hold) that Lesson 2 does not use'.",
+              "status": "open",
+              "id": "FIG-L02-F501",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "figures.css .fig-engine svg; 680-unit viewBoxes (exploded-view, equal-displacement) and photo-figures.js",
+              "description": "Re-checked (former FIG-L02-F484), still present; the code is unchanged. Exploded-view labels are 13 viewBox units in a 680-unit viewBox: about 7.3 px at the 382 px drawing width measured here, about 6 px on a 375 px phone. 'Follow the push' and the names practice ask the learner to match names to these labels. (NOTES record this as a known separate fix, outside this round.)",
+              "evidence": "Rendered page at 439 px: exploded-view SVG 382 px wide; labels read but small.",
+              "correction": "As planned under F484: larger label type or a taller layout on narrow screens.",
+              "status": "open",
+              "id": "FIG-L02-F502",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "exploded-view 'Follow the push' steps 1 to 7 and lever-arm state text vs assessments/L02.json Q07, Q08",
+              "description": "Re-checked (former FIG-L02-F494), material changed: with steps 6 and 7 the seven steps now give Q07's whole second part in order, to the main bearings and the block, and the lever-arm state text still gives the substance of Q08. All of it is the lesson's own taught path (L02-O1; Core definitions hand the path to this figure), so it is rehearsal with the page open, not a leak; Q07 and Q08 stay independent evidence only when asked with the page closed or in a later session (METHOD section 3). Steps 6 and 7 say nothing about when the push turns the crankshaft, so they add nothing toward Q08.",
+              "evidence": "Q07 criterion 2: '... -> main journal -> main bearings -> block'; steps 1 to 7 as rendered.",
+              "correction": "None needed beyond asking Q07 and Q08 with the page closed.",
+              "status": "open",
+              "id": "FIG-L02-F503",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json FIG-L02-C25, FIG-L02-C26 (citations)",
+              "description": "Carried, not re-checked (former FIG-L02-F480): Re-checked (former FIG-L02-F438), still present: both notes say the cited sources were not opened and the citations were copied from L02 claims. Heywood p. 43 on the page image (compression ratio (Vd + Vc)/Vc, 12 to 24 for CI engines, L = 2a) and the DOE ME-01 text (offset determines the stroke) support both claims. Recorded so the ledger is not read as fresh source checks; the ledger was not edited in this review.",
+              "evidence": "Leftover FIG-L02-F480 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F504",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json FIG-L02-C07 note",
+              "description": "Carried, not re-checked (former FIG-L02-F481): Re-checked (former FIG-L02-F442), still present: the C07 note still carries the appended correction that the figure does show the larger gas force on the large-bore piston, after the generator sentence it corrects. The figure itself is right (arrows scaled to bore squared: 45 and 67.5 units at half scale).",
+              "evidence": "Leftover FIG-L02-F481 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F505",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js sweptFloor() at 1% (gp = max(g x S, 6)); on-figure note about strips drawn wider than scale",
+              "description": "Carried, not re-checked (former FIG-L02-F482): At 1% the corner square is drawn 6 x 6 px against a true 1.8 x 1.8, about 11 times its true area, but the figure's note names only the strips. The labels give the true numbers (1 x 1 = 1, 0.01%), so nothing false is stated; the illustrative enlargement of the corner is just not labelled as such.",
+              "evidence": "Leftover FIG-L02-F482 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F506",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js explodedView(): bearing shell and seat radii",
+              "description": "Carried, not re-checked (former FIG-L02-F483): The shells do not quite fit the parts they sit in: the rod bearing shells have outer radius 24 but the big-end and rod-cap bore is 22; the lower main shell has outer radius 26 but the main bearing cap's seat is radius 30. Small at page size and the caption says simplified shapes, not to scale; noted only because the figure claims to show parts pulled apart along the paths they fit together on. (The new filled big-end face keeps the 22 bore; the shells were not changed.)",
+              "evidence": "Leftover FIG-L02-F483 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F507",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js names(): 'N left in this round'",
+              "description": "Carried, not re-checked (former FIG-L02-F487): In each group's Name round the current group's names are asked twice, but the counter counts distinct names still queued, so it does not move after the first correct answer to each. A learner may think the answer did not count.",
+              "evidence": "Leftover FIG-L02-F487 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F508",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.css .fig-exploded .fig-engine svg (max-height 760px) with the 'Follow the push' line under it",
+              "description": "Carried, not re-checked (former FIG-L02-F488): Re-checked (former FIG-L02-F444): at 439x557 the marked piston and the step 1 sentence fit together, but on a wider, shorter window the drawing grows toward 760 px and the reader scrolls between mark and sentence for the first steps.",
+              "evidence": "Leftover FIG-L02-F488 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F509",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view practice in Find/Name on a narrow window",
+              "description": "Carried, not re-checked (former FIG-L02-F489): The sticky practice panel takes about 40% of a 557 px high window and covers the top of the drawing (the piston) while lower parts are asked; the learner scrolls. Works, but tight on a short screen.",
+              "evidence": "Leftover FIG-L02-F489 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F510",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equalDisplacement() default state text",
+              "description": "Carried, not re-checked (former FIG-L02-F490): Re-checked (former FIG-L02-F456), still present: the state text gives the verdict ('gas force x lever arm comes out the same') before 'Lay one rectangle on the other' is pressed, and still says gas force x lever arm without the step to rod force (F454).",
+              "evidence": "Leftover FIG-L02-F490 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F511",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() on-drawing label 'Original floor / 100 x 100 = 10000 / 100%'",
+              "description": "Carried, not re-checked (former FIG-L02-F491): Re-checked (former FIG-L02-F461), still present: the drawing's own label works out the floor as side x side with no pi/4, the misconception Q09's rubric looks for; the stand-in explanation is in the caption, the state text and the second panel.",
+              "evidence": "Leftover FIG-L02-F491 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F512",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() state text 'pi/4 is that share. It is not the corner piece.'",
+              "description": "Carried, not re-checked (former FIG-L02-F492): Re-checked (former FIG-L02-F462), still present: corrects a confusion the lesson never raises.",
+              "evidence": "Leftover FIG-L02-F492 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F513",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "swept-floor 1%/5%/10% moves vs assessments/L02.json Q11(a)",
+              "description": "Carried, not re-checked (former FIG-L02-F493): Correction to carried FIG-L02-F464: Q11(a) changes the bore (8% wider) as well as the crank radius, so the swept-floor figure rehearses Q11(a)'s first step (square the bore factor) with other numbers (1, 5, 10% giving 2.01, 10.25, 21%). Not a leak: the lesson's own table already gives 'bore 10% wider, piston area 21% larger', and 8% and the combination with the shorter stroke are not shown.",
+              "evidence": "Leftover FIG-L02-F493 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F514",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "crank-end-on readout '2r (the stroke)' and 'Lay the radius on the stroke' vs Q07 (first part)",
+              "description": "Carried, not re-checked (former FIG-L02-F495): Re-checked (F452, F463): shows stroke = 2r with no numbers, the lesson's own definition. Not a leak. (The move itself was watched once in this review after the helper moved; it plays as before.)",
+              "evidence": "Leftover FIG-L02-F495 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F515",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "several FIG-L02 figures (bundle of older notes)",
+              "description": "Carried, not re-checked (former FIG-L02-F496): Carried, unchanged: FIG-L02-F445 (repeated 'about' lines), F453 (flywheel a pale strip at crop edge), F455 (no rod bolts drawn), F457 (long leaders in equal-displacement), F458 (line of push hidden under the rod from 90 deg), F459 (two exploded-view leaders cross part edges), F465 (crankpin label crossed by the path circle; the 'Lay the radius' move's first r copy also crosses the label while moving), F466 (aria-live on the angle readout, now at l02-figures.js:799, not tried with a screen reader), F468 (Meet labels 'Big end, top half', 'Rod bearing shell, upper/lower' vs practice names), F469 (brass crank-radius line visible during Find/Name), F470 (practice long for one sitting), F471 (crank throw one dot in Meet), F473 (crankshaft photo about 255 px wide).",
+              "evidence": "Leftover FIG-L02-F496 from the previous cycle; its material is outside this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "FIG-L02-F516",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
