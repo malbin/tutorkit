@@ -235,7 +235,7 @@ article > .fig-block, .fig-fold { box-shadow: var(--shadow); }
 .fig-part.fig-hot { filter: drop-shadow(0 0 3px var(--brass)); }
 .fig-tip { position: absolute; z-index: 5; background: var(--ink); color: var(--panel); border-radius: 6px; padding: 8px 10px; font-size: 13px;
   line-height: 1.4; display: grid; gap: 2px; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-.fig-tip strong { font-weight: 600; }
+.fig-tip strong { font-weight: 600; color: inherit; }   /* not the page's colour for bold words: that is the tip's own background */
 .fig-side { display: grid; gap: 14px; min-width: 0; align-content: start; }
 .fig-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
 .fig-readout div { display: grid; min-width: 0; }
