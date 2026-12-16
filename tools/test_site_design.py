@@ -427,12 +427,30 @@ class SitePages(unittest.TestCase):
         site_css = (build_site.PAGE_KIT / "site.css").read_text(encoding="utf-8")
         for name, page in self.site().items():
             with self.subTest(page=name):
-                self.assertIn(site_css, page)
+                index = name.endswith("/index.html")        # the index has a design of its own (tools/page/index.css)
+                self.assertIn((build_site.PAGE_KIT / "index.css").read_text(encoding="utf-8") if index else site_css, page)
                 self.assertIn((build_site.PAGE_KIT / "lesson.css").read_text(encoding="utf-8"), page)
                 self.assertIn(build_site.THEME_BUTTON, page)
-                self.assertRegex(page, r'<div class="page shell site (?:index|about|practice)">')
+                self.assertRegex(page, r'<div class="page index">' if index else r'<div class="page shell site (?:about|practice)">')
                 for old in ('class="crumbs"', 'class="duration"', 'class="index-grid"'):          # the old frame is gone
                     self.assertFalse(old in page, old)
+
+    def test_index_shows_the_course_drawing_in_both_themes(self):
+        """The index opens with one of the course's own drawings, when the course has one: decoration, so hidden from screen
+        readers, and every colour it uses is set for light and for dark."""
+        for d in study.domains():
+            page = self.pages[f"{d}/index.html"]
+            has = (study.ROOT / "courses" / d / "visuals" / "cover.svg").exists()
+            with self.subTest(domain=d):
+                self.assertEqual(page.count('<div class="cover">'), int(has))
+                self.assertLess(page.index('id="lessons-h"'), page.index('id="start-h"'))
+                if has:
+                    svg = page.split('<div class="cover">')[1].split("</svg>")[0]
+                    self.assertRegex(svg[:400], r'aria-hidden="true"')
+                    for text in ("<text", "data-part", "<script", "http"):
+                        self.assertNotIn(text, svg.replace("http://www.w3.org/2000/svg", ""))
+                    for name in set(re.findall(r"var\((--(?:x-[\w-]+|brass))\)", svg)):
+                        self.assertGreaterEqual(len(re.findall(rf"{name}: #", page)), 3, name)
 
     def test_site_css_holds_no_raw_values(self):
         """As below the tokens of lesson.css (lesson_page.sheet): colours, sizes, spaces and radii come from the tokens."""

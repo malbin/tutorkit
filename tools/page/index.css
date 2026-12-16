@@ -1,0 +1,80 @@
+/* ===== The course index. Its job is not a lesson's: say what this is, start you off, and show the whole course at a glance.
+   So it has a layout and sizes of its own; only the colours, the typeface and the light/dark button come from lesson.css. ===== */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.index { max-width: 1180px; margin: 0 auto; padding: 0 40px 72px; font-size: 17px; line-height: 1.6; }
+.index p { margin: 0; }
+.index code { font-family: var(--mono); font-size: .92em; color: var(--ink); white-space: nowrap; }
+
+/* the opening: what it is on the left, one of the course's own drawings on the right */
+.mast { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 72px; align-items: center; min-height: 660px; padding: 72px 0 48px; }
+.mast.plain { grid-template-columns: minmax(0, 760px); min-height: 0; }
+.mast h1 { font: 700 68px/1.02 var(--sans); letter-spacing: -.03em; margin: 0 0 28px; max-width: 9em; text-wrap: balance; }
+.mast .goal { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 33em; }
+.mast .about { margin-top: 18px; max-width: 40em; }
+.mast .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 32px 0 36px; font-weight: 600; }
+.mast .go { display: inline-block; padding: 13px 24px; border-radius: 8px; background: var(--fill); color: var(--on-fill); text-decoration: none; }
+.mast .go:hover { background: var(--ink); color: var(--ground); }
+.mast .made { font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 44em; }
+.cover { align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.cover svg { display: block; height: 590px; width: auto; max-width: 100%; }
+.mast .theme { position: absolute; top: 24px; right: 0; margin: 0; }
+
+/* the course at a glance: modules on the left, their lessons on the right */
+.index h2 { font: 700 34px/1.15 var(--sans); letter-spacing: -.02em; color: var(--ink); margin: 0; scroll-margin-top: 32px; }
+.lessons { padding-top: 40px; border-top: 2px solid var(--ink); }
+.lessons .order { margin: 8px 0 32px; color: var(--muted); }
+.mod { display: grid; grid-template-columns: 270px minmax(0, 1fr); column-gap: 56px; padding: 26px 0; border-top: 1px solid var(--line); }
+.mod > .module { grid-column: 1; grid-row: 1 / span 2; margin: 0; font: 600 17px/1.4 var(--sans); color: var(--amber); text-wrap: balance; }
+.mod > :is(ol, ul) { grid-column: 2; }
+.lesson-list, .planned { list-style: none; margin: 0; padding: 0; }
+.lesson { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline; padding: 10px 0; }
+.lesson:first-child { padding-top: 0; }
+.lesson .num { color: var(--muted); font: 400 21px/1.35 var(--sans); font-variant-numeric: tabular-nums; }
+.lesson-title { margin: 0; font: 600 21px/1.35 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
+.lesson-title a { color: var(--ink); text-decoration: none; }
+.lesson-title a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
+.lesson .info { font-size: 15px; color: var(--muted); text-align: right; white-space: nowrap; }
+.lesson .info a { color: var(--muted); }
+.lesson .info a:hover { color: var(--link); }
+.lesson .info .time { display: inline-block; min-width: 136px; }
+.planned { padding-left: 52px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.lesson-list + .planned { margin-top: 10px; }
+.planned li + li { margin-top: 5px; }
+.planned .what + .label { white-space: nowrap; }
+.planned .what + .label::before { content: "· "; }
+
+/* two ways to study, side by side */
+.start { margin-top: 56px; padding-top: 40px; border-top: 2px solid var(--ink); }
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; margin-top: 28px; align-items: start; }
+.way { padding: 28px 30px 30px; border-radius: 12px; background: var(--surface); }
+.way h3 { margin: 0 0 12px; font: 600 21px/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.index ol.steps { list-style: none; counter-reset: step; margin: 20px 0 0; padding: 0; border: 0; border-radius: 0; overflow: visible; }
+.index .steps > li { counter-increment: step; position: relative; padding: 0 0 12px 34px; }
+.index .steps > li:last-child { padding-bottom: 0; }
+.index .steps > li::before { content: counter(step); position: absolute; left: 0; font-weight: 600; color: var(--amber); font-variant-numeric: tabular-nums; }
+
+.index footer { margin-top: 56px; font-size: 15px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .mast { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 40px; min-height: 0; }
+  .mast h1 { font-size: 52px; }
+  .cover svg { height: 480px; }
+  .mod { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .mod > .module, .mod > :is(ol, ul) { grid-column: 1; grid-row: auto; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .index { padding: 0 20px 48px; }
+  .mast { display: block; padding: 76px 0 36px; }
+  .mast h1 { font-size: 42px; margin-bottom: 20px; }
+  .mast .goal { font-size: 19px; }
+  .mast .theme { top: 18px; right: auto; left: 0; }
+  .cover { margin-top: 28px; }
+  .cover svg { height: 320px; }
+  .lesson { grid-template-columns: 32px minmax(0, 1fr); }
+  .lesson .info { grid-column: 2; text-align: left; margin-top: 2px; white-space: normal; }
+  .lesson .info { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 14px; }
+  .lesson .info .time { min-width: 0; }
+  .planned { padding-left: 40px; }
+  .way { padding: 22px 20px 24px; }
+}
