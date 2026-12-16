@@ -1,0 +1,220 @@
+<p class="lead">How an engine with several cylinders shares out its power strokes over the cycle, how the cylinders are arranged on the crankshaft, and how knowing where one cylinder is in its cycle tells you where every other cylinder is.</p>
+
+<section id="start" data-part="1" data-covers="Orientation|Objectives|Prerequisites taught here">
+<h2>Before you begin</h2>
+<h3 id="picture">One push, or many</h3>
+<p>A one-cylinder four-stroke engine gets one push every two turns of the crankshaft and coasts the rest of the time on its flywheel. Give it more cylinders that take turns, and the pushes come closer together, the way a merry-go-round turns more steadily when several people take turns pushing it instead of one person pushing once a lap.</p>
+<p>Unlike a person's push, a cylinder's push is not steady, and it lasts less than half a turn; this lesson works out how long. With enough cylinders, the next push starts before the last one has finished.</p>
+<h3 id="why">Why it matters</h3>
+<p>A job may start with "bring cylinder 1 to TDC on the compression stroke" (L01). The moment one cylinder is placed, every other cylinder's position follows from two facts about the engine: how its crankshaft throws are arranged and its firing order. This lesson shows how to work that out. The real values for your engine come from its manual.</p>
+<p>The engines worked through in this lesson, and their numbers, come from a US army training manual of 1985, called here the army manual.<a class="fn" href="#note-1"></a> The figures with "as the manual draws" in their titles are its own drawings.</p>
+<h3>What you will be able to do</h3>
+<ul>
+  <li>Name the common cylinder arrangements (in-line, V-type, horizontally opposed), say for each how the pistons share the crank throws, and explain why engines spread their displacement over several smaller cylinders instead of one large one.</li>
+  <li>Work out how many degrees of crank rotation separate the power strokes of a four-stroke engine with a given number of cylinders, compare that with how long one power stroke really pushes, and predict how the resulting gaps or overlaps change the flywheel's job.</li>
+  <li>From a crankshaft's throw arrangement, say which pistons move together and why one of each such pair is near TDC on the compression stroke while the other is near TDC on the exhaust stroke. Given a firing order and one cylinder's stroke, work out every other cylinder's stroke. The engine's own firing order and cylinder numbering come from its manual.</li>
+</ul>
+<h3 id="cycle">One cylinder's cycle, again</h3>
+<ul>
+  <li>A four-stroke cylinder repeats four strokes: intake, compression, power, exhaust.</li>
+  <li>Each stroke is half a turn of the crankshaft: 180°. The whole cycle is two turns: 720°.</li>
+  <li>The piston reaches the top twice in each cycle: at the end of the compression stroke (<strong>TDC on the compression stroke</strong>) and at the end of the exhaust stroke (<strong>TDC on the exhaust stroke</strong>). These two moments are one turn, 360°, apart.</li>
+  <li>At both of them the crankshaft, the piston and any timing mark on the crankshaft pulley or flywheel are in exactly the same place. Only the camshaft and the parts it works (the valves and rocker arms), and the drive of the injection pump, are in a different place.</li>
+  <li>At TDC on the compression stroke both valves are closed. At TDC on the exhaust stroke the valves are in overlap: the exhaust valve is closing and the intake valve is starting to open.</li>
+</ul>
+<p>L01's figure "The 720° cycle, one cylinder" draws all of this.</p>
+<h3 id="angle" data-toc="Crank angle">Measuring how far the crankshaft has turned</h3>
+<p>Picture a clock hand painted on the front of the crankshaft. When the piston of cylinder 1 is at TDC, the hand points to 12 o'clock.</p>
+<ul>
+  <li>The turn is measured in degrees, counted from the piston at TDC. Half a turn (the piston at BDC) is 180°, and a full turn brings the hand back to 12 o'clock at 360°.</li>
+  <li>A position is said as so many degrees <em>before</em> TDC (the piston still coming up) or <em>after</em> TDC (the piston going down).</li>
+  <li>For a four-stroke engine we keep counting past 360, up to 720, because the cycle only repeats after two turns.</li>
+</ul>
+<p>This measure is the <dfn>crank angle</dfn>. The figure "Measuring crank rotation, as the manual draws it" shows it at each quarter turn.</p>
+<figure-slot id="crank-angle-tm"></figure-slot>
+</section>
+
+<section id="layouts" data-part="2" data-covers="Core definitions">
+<h2>Why many cylinders, and how they are lined up</h2>
+<h3 id="smaller" data-toc="Why smaller cylinders">Why several smaller cylinders instead of one big one</h3>
+<p>In L03 you saw that the piston stops and reverses twice every turn, and that the force needed to do that, the <strong>inertia force</strong>, grows with the mass of the piston and with the <em>square</em> of the engine speed. A big cylinder needs a big, heavy piston.</p>
+<ul>
+  <li>Designers set an upper limit on cylinder size, because the inertia forces of large pistons and rods would soon limit how fast the engine could run. So the displacement is spread over several smaller cylinders.<a class="fn" href="#note-2"></a></li>
+  <li>The power strokes then come more often, so the turning push on the crankshaft is much smoother.<a class="fn" href="#note-2"></a></li>
+  <li>Each smaller piston is also lighter, and a heavy piston changing direction wears the bearings more. A single-cylinder engine is also less smooth, which shortens the life of the engine and of the machine it drives.<a class="fn" href="#note-3"></a></li>
+</ul>
+<p>The army manual also calls many small cylinders "the most practical way" to get more power.<a class="fn" href="#note-3"></a> Read that together with L02 and L03: torque is set by the displacement and by bmep, however the displacement is divided up, so the number of cylinders adds no torque by itself.</p>
+<p>What smaller, lighter pistons give is a higher speed before the inertia forces get too large, and the same torque at a higher speed is more power. They also give a smoother push.</p>
+
+<h3 id="arrangements" data-toc="In a row, in a V, or lying flat">In a row, in a V, or lying flat</h3>
+<p>Cylinders can be lined up in one straight row; in two rows that lean apart like the letter V; or in two rows lying flat on either side of the crankshaft, facing each other across it. The figure "Three ways to line up the cylinders" draws the three.</p>
+<dl class="kinds">
+  <div><dt>In-line engine</dt><dd><p>All the cylinders in a single row. It is very common in cars and trucks. Each cylinder has its own crank throw.<a class="fn" href="#note-4"></a></p></dd></div>
+  <div><dt>V-type engine</dt><dd><p>Two rows of cylinders set at an angle to each other, in the shape of a V, working one crankshaft. The army manual describes the rows as usually 90° apart;<a class="fn" href="#note-4"></a> another text gives 90° or less, with a six-cylinder example at 60°.<a class="fn" href="#note-2"></a></p>
+    <p>Two cylinders opposite each other across the V, one from each row, share one crankpin, so each crankpin carries two connecting rods. So an eight-cylinder V-type engine has four throws.</p>
+    <p><dfn>Bank:</dfn> one row of cylinders. A V-type engine has two banks, one on each side of the V.<a class="fn" href="#note-5"></a></p></dd></div>
+  <div><dt>Horizontally opposed engine</dt><dd><p>The cylinders lie flat in two rows, 180° apart, on opposite sides of the crankshaft. The army manual says that the layout is used where height is limited, mostly in air-cooled engines, and that opposing cylinders share "a common crankshaft journal".<a class="fn" href="#note-4"></a> It does not say whether that means one crankpin, and our sources say no more about how the throws are arranged.</p></dd></div>
+  <div><dt>Radial engine</dt><dd><p>Cylinders set in a circle round a crankshaft with a single throw; almost only used in aircraft.<a class="fn" href="#note-4"></a> It is not met in this course again.</p></dd></div>
+</dl>
+<figure-slot id="cylinder-layouts"></figure-slot>
+<aside class="box shop"><p>Which layout your own engine has, and how many cylinders, is for you to confirm on the engine itself or in its manual: see whether the cylinders stand in one row, and count them. On an assembled engine the cylinders themselves are out of sight, so ask the mechanic to show you the layout.</p></aside>
+</section>
+
+<section id="throws" data-part="3" data-covers="Core definitions, continued: crank throws and firing order">
+<h2>Crank throws and firing order</h2>
+<h3 id="many-throws">Many throws on one crankshaft</h3>
+<p>L02 showed one crank throw: a crankpin and the two side pieces that hold it out from the main journals. Build up the many-cylinder picture in steps.</p>
+<ol class="seq">
+  <li><em>The shape.</em> A crankshaft for several cylinders has a row of throws along its length, with main journals between them.</li>
+  <li><em>The reference line.</em> All the main journals share one center line: the line the crankshaft turns about.</li>
+  <li><em>Each throw against it.</em> Each crankpin's center line runs parallel to that line, one crank radius off to the side. The throws stick out from it in different directions.</li>
+  <li><em>The measurement.</em> The angle between two throws is measured round the crankshaft's center line, the way you would measure the angle between two clock hands.</li>
+  <li><em>The view that makes it simple.</em> Look along the crankshaft from one end. Each throw is now a hand pointing out from the center.</li>
+</ol>
+<h3 id="which-way">Which way the throws point</h3>
+<p>What that view shows, in the army manual's examples (its cylinder numbers):<a class="fn" href="#note-6"></a></p>
+<ul>
+  <li><em>In-line four:</em> throws 1 and 4 point one way; throws 2 and 3 point the opposite way, 180° round.</li>
+  <li><em>In-line six:</em> the throws point in three directions, 120° apart, two throws in each direction: 1 and 6, 2 and 5, 3 and 4. The army manual calls each direction a <em>plane</em>: "two throws on each plane".</li>
+  <li><em>Eight-cylinder V-type:</em> four throws, each carrying two cylinders, one from each bank. The two end throws point opposite ways, the two middle throws also point opposite ways, and the two pairs are 90° apart. So no two throws point the same way.</li>
+  <li><em>Twelve-cylinder V-type:</em> throws arranged like the in-line six, with two cylinders on each throw.</li>
+</ul>
+<p>The figure "An in-line six crankshaft, from the side and from the end" draws the in-line six; the figure "Crank throws, as the manual draws them" is the army manual's own drawing of the four and the six.</p>
+<figure-slot id="six-crankshaft"></figure-slot>
+<figure-slot id="crank-throws-tm"></figure-slot>
+<h3 id="firing">Firing order</h3>
+<p><dfn>Firing order:</dfn> the order in which the cylinders deliver their power strokes, written as a list of cylinder numbers. The army manual's six-cylinder example is 1-5-3-6-2-4: cylinder 1 fires, then 5, then 3, and so on, and then 1 again.<a class="fn" href="#note-7"></a> A firing order is not the order in which the cylinders are numbered.</p>
+<p><em>How the cylinders are numbered.</em> Which end of the engine is cylinder 1, and how the cylinders of a V are counted, is set by the engine's maker and given in its manual. The numbers in this lesson are the ones the army manual prints on its figures; they are examples, not your engine's.</p>
+<aside class="box shop"><p>Ask the mechanic where your engine's firing order and cylinder numbering are given, which end is cylinder 1, and whether the manual uses another cylinder as the reference for any job. Record the answer; take no numbers from this lesson.</p></aside>
+</section>
+
+<section id="pushes" data-part="4" data-covers="Core mechanism">
+<h2>When the pushes come</h2>
+<h3 id="even">Pushes at even intervals</h3>
+<p><em>The big picture:</em> the pushes should come at a steady beat, not two at once followed by a long wait.</p>
+<ul>
+  <li>One cycle is 720° of crank rotation, and each cylinder gives one power stroke per cycle.</li>
+  <li>If n cylinders share the 720° equally, one power stroke starts every 720 ÷ n degrees.</li>
+</ul>
+<div class="table"><table><thead><tr><th>Cylinders</th><th>A power stroke starts every</th></tr></thead><tbody><tr><td>4</td><td>720 ÷ 4 = 180°</td></tr><tr><td>6</td><td>720 ÷ 6 = 120°</td></tr><tr><td>8</td><td>720 ÷ 8 = 90°</td></tr></tbody></table></div>
+<p>In words, the number in the table is the crank angle from the start of one power stroke to the start of the next.<a class="fn" href="#note-7"></a> So a four gives two pushes in each turn, and a six three.<a class="fn" href="#note-2"></a> Engines are designed so that the power strokes are as even as possible, which cuts vibration and smooths the power.<a class="fn" href="#note-8"></a></p>
+
+<h3 id="push" data-toc="How long one push lasts">How long one push really lasts</h3>
+<p><em>The big picture:</em> on paper the power stroke is the whole downstroke, 180°. In a real engine the exhaust valve opens before the piston reaches the bottom, to give the burnt gas a start on leaving, and from then on the gas no longer pushes usefully.</p>
+<ul>
+  <li>In the army manual's example the exhaust valve begins to open about four-fifths of the way through the power stroke.<a class="fn" href="#note-7"></a></li>
+  <li>Four-fifths of 180° is 144°, and the army manual gives the push as about 145°.</li>
+  <li>That is an example value, not a number for every engine (see <a href="#limits">"Where this does not hold"</a>, near the end of the lesson).</li>
+</ul>
+<p>Now compare the push with the spacing:</p>
+<div class="table"><table><thead><tr><th>Cylinders</th><th>A push starts every</th><th>Each push lasts</th><th>Gap or overlap</th></tr></thead><tbody><tr><td>1</td><td>720°</td><td>145°</td><td>gap: 720 − 145 = 575°</td></tr><tr><td>4</td><td>180°</td><td>145°</td><td>gap: 180 − 145 = 35°</td></tr><tr><td>6</td><td>120°</td><td>145°</td><td>overlap: 145 − 120 = 25°</td></tr><tr><td>8</td><td>90°</td><td>145°</td><td>overlap: 145 − 90 = 55°</td></tr></tbody></table></div>
+<p>A gap comes after every push: once per cycle with one cylinder, four times per cycle with four. An overlap means that each push starts before the last one has ended.</p>
+<p>All the numbers are the army manual's.<a class="fn" href="#note-7"></a> When a new power stroke begins before the previous one has finished, so that two or more cylinders push at once, it is called <dfn>power overlap</dfn>.</p>
+<ul>
+  <li>It happens whenever one push lasts longer than the spacing between power strokes (720 ÷ n).</li>
+  <li>With a push of about 145°, that is every four-stroke engine with more than four cylinders. With a shorter or longer push, the dividing line moves.</li>
+  <li>To count how many cylinders push at one moment, count the pushes that started within the last push length (within the last 145°, in the army manual's example).</li>
+</ul>
+<p>The figures "Power strokes around the 720° cycle" and "Power strokes, as the manual draws them" draw the same pushes, gaps and overlaps.</p>
+<figure-slot id="power-ring"></figure-slot>
+<figure-slot id="power-strokes-tm"></figure-slot>
+
+<h3 id="flywheel" data-toc="The flywheel's job">What this does to the flywheel's job</h3>
+<p>The flywheel stores energy from the power strokes and gives it back to the crankshaft between them.<a class="fn" href="#note-9"></a></p>
+<ul>
+  <li><em>With gaps</em> (one or four cylinders), nothing pushes during a gap, so the flywheel alone carries the crankshaft and its load through it. The crankshaft slows a little in each gap and speeds up again in each push. The one-cylinder engine coasts through 575° of every 720°; the four has four short gaps of 35°.</li>
+  <li><em>With overlap</em> (six or eight cylinders), there is never a moment without a push, so the flywheel has less to make up.</li>
+  <li><em>The flywheel is still needed.</em> The push within one power stroke is not steady (L02: the gas pressure falls as it expands, and the lever arm changes with crank angle), and the load changes too.</li>
+</ul>
+<p>Our sources give no numbers for flywheel size or for how much the speed varies. This comparison is in words only.</p>
+</section>
+
+<section id="where" data-part="5" data-covers="Core mechanism, continued: which cylinder is where">
+<h2>Which cylinder is where</h2>
+<p>The last part was about when the pushes come. This part is about where each cylinder is in its own cycle at a given moment.</p>
+<h3 id="together">Pistons that move together</h3>
+<p><em>The big picture:</em> in the in-line six, throws 1 and 6 point the same way. So pistons 1 and 6 arrive at the top together and at the bottom together, always. To see it, go back to the figure <a href="#which-way">"An in-line six crankshaft, from the side and from the end"</a>, earlier in the lesson, turn the crankshaft and watch pistons 1 and 6. Are they both about to fire? Follow the steps:</p>
+<ol class="seq">
+  <li>Two pistons on throws that point the same way are always at the same height.</li>
+  <li>A piston's height depends only on where the crankshaft is, and that repeats every turn (360°). So the two cylinders' cycles are either exactly in step or exactly one turn (360°) apart.</li>
+  <li>Exactly in step would mean both fire at the same moment. Even spacing rules that out.</li>
+  <li>So they are 360°, half a cycle, apart: <strong>when one is at TDC on the compression stroke, the other is at TDC on the exhaust stroke.</strong></li>
+</ol>
+<p>This is L01's "two TDCs in one cycle", now happening in two cylinders at the same moment. The pistons are in the same place; only the valves and the camshaft differ. That is why the crankshaft's position alone cannot tell you which of the two is about to fire.</p>
+<p><em>Check it against the army manual's firing order.</em> In 1-5-3-6-2-4, cylinder 6 comes three places after cylinder 1, and three firings of 120° each is 3 × 120 = 360°. So 6 is half a cycle behind 1, as step 4 says. The same rule gives the in-line four's pairs, 1 with 4 and 2 with 3.</p>
+<aside class="box shop"><p>When the crankshaft is out, look along it from one end. Count the throws, see which ones point the same way, and say which pistons will move together. Then check that against the firing order the manual gives.</p></aside>
+
+<h3 id="all" data-toc="From one cylinder to all">From one cylinder to all the others</h3>
+<p><em>The big picture:</em> every cylinder runs the same 720° cycle. The firing order tells you how far behind cylinder 1 each one runs. Three rules turn that into a stroke:</p>
+<ol class="seq">
+  <li>A cylinder that fires X degrees after cylinder 1 is, right now, X degrees <em>before</em> its own TDC on the compression stroke.</li>
+  <li>Because the cycle repeats every 720°, X degrees before is the same as 720 − X degrees <em>after</em>. Use whichever is smaller than 360.</li>
+  <li><p>Read off the stroke from where the cylinder is in its own cycle, counted from its own TDC on the compression stroke:</p>
+    <div class="table"><table><thead><tr><th>Where the cylinder is</th><th>Its stroke</th></tr></thead><tbody><tr><td>0° to 180° after</td><td>power</td></tr><tr><td>180° to 360° after</td><td>exhaust</td></tr><tr><td>360° (the same as 360° before)</td><td>TDC on the exhaust stroke</td></tr><tr><td>360° to 180° before</td><td>intake</td></tr><tr><td>180° to 0° before</td><td>compression</td></tr></tbody></table></div></li>
+</ol>
+<p>This treats each stroke as exactly 180°, as L01 did. Real valves open and close a little before and after the dead centers, so near the ends of a stroke the valves may already be moving.</p>
+<p><em>Example, the army manual's six, firing order 1-5-3-6-2-4, cylinder 1 at TDC on the compression stroke.</em> The cylinders fire 120° apart.</p>
+<ul>
+  <li>Cylinder 5 fires next, 120° after cylinder 1. It is 120° before its own TDC on the compression stroke: on its compression stroke, 60° past BDC.</li>
+  <li>Cylinder 6 is fourth in the order: it fires 3 × 120 = 360° after cylinder 1. It is 360° before its own TDC on the compression stroke, which is TDC on the exhaust stroke. Its piston is at the top beside cylinder 1's, as the pairs above said.</li>
+  <li>Cylinders 3, 2 and 4 are for you to work out in the next part, with the figure "Which stroke is each cylinder on?", which comes there.</li>
+</ul>
+<aside class="box shop"><p>Before any timing or valve work, find which stroke cylinder 1 is on (L01). Then the firing order tells you where every other cylinder is.</p></aside>
+
+<h3 id="keeps">Which part keeps the order</h3>
+<p>In a diesel whose injection pump has a row of small pumps, one for each cylinder, a camshaft inside the injection pump, driven at half crankshaft speed, works the small pumps one after another. Its cam lobes are arranged in the engine's firing order.<a class="fn" href="#note-10"></a> Other diesel injection systems come in a later lesson.</p>
+<p>Engines with electronic control are not covered by our sources on this point; their manual says how the order is set.</p>
+<aside class="box compare"><p>Nothing in this lesson so far depends on the fuel: it holds for diesel and gasoline four-strokes alike. What differs is the part that hands out the firing. In the gasoline engines the army manual describes, the ignition system hands the spark to each cylinder in turn, in firing order.<a class="fn" href="#note-11"></a></p></aside>
+</section>
+
+<section id="example" data-part="6" data-covers="Worked examples and practice">
+<h2>Worked example</h2>
+<p>All numbers here are the army manual's example values, not any particular engine's.</p>
+<article class="ex worked">
+  <h3>An in-line four</h3>
+  <p class="ask">Take the army manual's example of an in-line four, with the firing order 1-3-4-2. How are its power strokes spaced, does its firing order fit its crankshaft, and where is every piston when cylinder 1 is at TDC on its compression stroke?</p>
+  <details class="step"><summary>Stage 1: how are the power strokes spaced?</summary>
+    <ol class="seq">
+      <li><em>How far apart are the power strokes?</em> The four-stroke cycle is 720°, shared among four cylinders: 720 ÷ 4 = 180°. So a power stroke starts every 180°.</li>
+      <li><em>Is there a gap between the pushes?</em> The army manual's push lasts about 145°. So after each push there is a gap of 180 − 145 = 35°.</li>
+      <li><em>How much of the cycle has no push?</em> There are four gaps per cycle: 4 × 35 = 140° of every 720°.</li>
+    </ol>
+  </details>
+  <details class="step"><summary>Stage 2: does the firing order fit the crankshaft?</summary>
+    <ol class="seq">
+      <li><em>Which pistons move together?</em> Throws 1 and 4 point one way, and throws 2 and 3 point the other way. So the pairs that move together are 1 with 4, and 2 with 3.</li>
+      <li><em>Does the firing order fit the pairs?</em> The army manual gives 1-3-4-2. Cylinder 4 is two places after cylinder 1, and two firings of 180° each is 2 × 180 = 360°, half a cycle. Cylinder 2 is two places after cylinder 3: also 360°. Partners on throws that point the same way must be half a cycle apart, and both pairs are.</li>
+    </ol>
+  </details>
+  <details class="step"><summary>Stage 3: where is every piston?</summary>
+    <ol class="seq">
+      <li><p><em>Where is each piston when 1 is at TDC?</em> Put cylinder 1 at TDC on its compression stroke, and count how much later each other cylinder fires.</p>
+        <ul>
+          <li>Cylinder 3 fires 180° later. So it is 180° before its TDC on the compression stroke: at BDC, starting its compression stroke.</li>
+          <li>Cylinder 4 fires 360° later, so it is at TDC on the exhaust stroke.</li>
+          <li>Cylinder 2 fires 540° later. Being 540° before its own TDC on the compression stroke is the same as being 720 − 540 = 180° after it. So it is at BDC, at the end of its power stroke, starting its exhaust stroke.</li>
+        </ul></li>
+      <li><em>Do the pistons' places fit the throws?</em> Because of the throws, pistons 1 and 4 should be at the top, and 2 and 3 at the bottom. The last step puts 1 and 4 at TDC and 2 and 3 at BDC. It agrees.</li>
+    </ol>
+  </details>
+  <details class="step"><summary>Is 1-3-4-2 the only possible order?</summary><p>The only rule is that partners sit two places apart in the order. Cylinder 1's partner, 4, must then be third. Cylinders 2 and 3 can take the second and fourth places either way round: 1-3-4-2, or 1-2-4-3. So one throw arrangement can allow more than one firing order. Our sources show only 1-3-4-2 for this crankshaft; 1-2-4-3 is simply what the rule allows.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>In an evenly firing four-stroke, the firing order tells you how many degrees after cylinder 1 each cylinder fires, and from that its stroke. In an in-line engine, throws that point the same way tell you which pistons move together, which is a check on the answer.</p></details>
+</article>
+<figure-slot id="stroke-chart"></figure-slot>
+</section>
+
+<section id="limits" data-part="7" data-covers="Counterexamples and boundary conditions">
+<h2>Where this does not hold</h2>
+<h3 id="two-stroke">A two-stroke engine fires every turn</h3>
+<p>Its cycle is one turn, 360°, and each cylinder pushes on every downstroke.<a class="fn" href="#note-12"></a> So evenly spaced power strokes come every 360 ÷ n degrees, not 720 ÷ n. The rule is "the cycle's length divided by the number of cylinders", not a number to memorize.</p>
+<h3 id="not-a-law">145° is not a law</h3>
+<p>The push ends when the exhaust valve opens, and engines open it at different points. The engines in one text open it 50 to 60° before BDC;<a class="fn" href="#note-13"></a> a generic four-stroke diesel in another opens it 48° before BDC.<a class="fn" href="#note-14"></a> A different push length changes the gaps and the overlaps; it does not change the 720 ÷ n spacing, which comes from the cycle alone.</p>
+<h3 id="orders" data-toc="More than one firing order">One crankshaft, more than one firing order</h3>
+<p>The throws limit the choice of firing order but need not fix it (worked example above). Your engine's firing order comes from its manual or from the mechanic. Never deduce it from a book example.</p>
+<h3 id="v-pairs" data-toc="Pairs in a V-type engine">In a V-type engine the pair is found differently</h3>
+<p>The two cylinders that share a crankpin are in different banks. A piston is at TDC when its crankpin points straight along its own cylinder, and the two banks point in different directions, so the shared crankpin points along one and then, a little later, along the other.</p>
+<p>Look again at the V-type drawing in the figure <a href="#arrangements">"Three ways to line up the cylinders"</a>: the shared crankpin can point straight along only one bank at a time. So in a V-type engine, find the piston that is at the top together with cylinder 1 from the firing order, not from the crankpin: it is the cylinder whose firing comes 360° after cylinder 1's.</p>
+<p>V-type engines need the bank angle and the throws to suit each other. The army manual's eight-cylinder V pairs 90° banks with throws in two planes at 90°. Our sources do not cover V-type engines whose power strokes are unevenly spaced, so this lesson assumes even spacing throughout.</p>
+<h3 id="top-together" data-toc="Together at the top, not firing together">At the top together is not firing together</h3>
+<p>The pistons that are at the top together are not the ones about to fire together. That holds only for a four-stroke, and only because the even spacing forbids two firings at once (see <a href="#together">"Pistons that move together"</a>).</p>
+</section>
