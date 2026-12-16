@@ -90,7 +90,7 @@ CONTINUED = ", continued"
 TUTOR_FACING = []
 # Sections removed from the learner page entirely (they show answers or criteria before the learner has tried the questions,
 # or, for the misconceptions, the wrong ideas the tutor will probe together with their corrections).
-REMOVED = ["Advancement criteria", "Check for understanding", "Common misconceptions"]
+REMOVED = ["Advancement criteria", "Check for understanding", "Common misconceptions", "Practice questions the tutor asks"]
 # Sections outside the reading parts that get no tutor button of their own: nobody goes back to a tutor from the reference list.
 NO_PROMPT = ["References"]
 # Labelled lines in a lesson's header and orientation that serve the tutor and the planner, not the reader: the session plan,
@@ -1167,7 +1167,7 @@ function revealWorked(art, P, FRAME) {
 // button or moved one of its sliders (their choice holds from then on); and for a figure next to work the reader is asked to do
 // with it: a practice task (P.practice) after it, before the next figure and within the next section, or a line just before or after
 // it that asks for a prediction first (P.predict). Works on both page layouts: one run of blocks, or (hand-laid pages) one section
-// per part, where a practice task is an example box. Returns each playable figure's decision, for checking.
+// per part. Returns each playable figure's decision, for checking.
 function autoplayFigures(art, P) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const txt = n => n.textContent.replace(/\s+/g, " ").trim();
@@ -1195,7 +1195,6 @@ function autoplayFigures(art, P) {
     for (let n = next(top); n && !isFig(n); n = next(n)) {
       if (n.tagName === "H2" && ++headings > 1) break;
       if (n.matches(".stop-box, .stop")) continue;
-      if (n.matches(".ex.try")) return "a practice task follows it: " + txt(n.querySelector("h3, h4") || n).slice(0, 60);
       const marked = n.matches(".vf-practice") ? n : n.querySelector(".vf-practice, .vh-k-try");
       const task = marked ? txt(marked.closest("p, li") || marked) : leads(n).find(l => starts(l, P.practice));
       if (task) return "a practice task follows it: " + task.slice(0, 60);

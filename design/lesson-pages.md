@@ -89,7 +89,7 @@ Write plain HTML with these. They cover most passages. Try them first, then comb
 <figure-slot id="strokes"></figure-slot>
 <a class="fn" href="#note-1"></a>                            <!-- note 1 of the lesson file; empty: the build writes the number -->
 
-<article class="ex worked">                                  <!-- or: ex practice, ex solo (both show as "Practice question") -->
+<article class="ex worked">
   <h3>Which stroke is this?</h3>
   <p class="ask">the situation and the question</p>
   <details class="step"><summary>Which upstroke has both valves closed?</summary><p>…</p></details>
@@ -107,11 +107,12 @@ The build (`tools/lesson_page.py build`) numbers the examples, adds the stop box
 - **An example worked in stages** has one `step` for each stage, with a `seq` inside it. A stage is called a stage: "part" means a part of the lesson.
 - **Several photographs of the same things** share a `fold` text in `figures.json`. The build puts neighbours with the same text in one closed box.
 - **A formula** keeps the words the lesson gives it, such as "In symbols,", on its line.
+- **Questions on the page have their steps on the page.** One without (guided practice, "on your own") is for the tutor to ask: in the lesson file it goes in the section "Practice questions the tutor asks", which the page leaves out. Make it a worked example instead only if it teaches something the page does not already show, and no item in the question bank tests the same reasoning. Moving it is a change to the lesson: report it.
 - **Titles of examples** come from the lesson. Where it gives none, write a short label that says what the question is about and gives nothing away.
 - **No source notes in the lesson, but sources named in its text:** that is a change to the lesson. Report it.
 - **A gasoline and diesel difference** gets a box when the reader could otherwise carry away the wrong fact. A passage that is about the comparison stays as text.
 - **Figures** are never restyled, recoloured or redrawn to suit the page.
-- **A figure with a play button** starts by itself when it comes into view and pauses when it leaves. The build leaves it still when the words beside it ask for a prediction, or when a practice task follows before the next figure. So after placing a figure, check that what follows it is right for that.
+- **A figure with a play button** starts by itself when it comes into view and pauses when it leaves. The build leaves it still when the words beside it ask for a prediction.
 
 ## What went wrong before
 Check your page against these; each was a real complaint from a reader.

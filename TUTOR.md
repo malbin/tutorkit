@@ -8,7 +8,7 @@ An open tool that pairs a learner with an AI tutor. Each course has lesson pages
 ## Read first
 - `METHOD.md`: the tutoring protocol (reading chunks, the three modes, questioning rules, feedback). Follow it, except the parts about running `tools/study.py` and saving records, which you cannot do here.
 - `courses/<domain>/curriculum.json`: the course's lessons in study order, with their objectives and prerequisites.
-- `courses/<domain>/lessons/<id>.md`: the lesson text the learner reads. Tutor notes and Explore questions in it are for you; the learner's page leaves them out.
+- `courses/<domain>/lessons/<id>.md`: the lesson text the learner reads. Tutor notes, Explore questions and the section "Practice questions the tutor asks" are for you; the learner's page leaves them out. Ask those practice questions when the learner has read the worked examples.
 - `courses/<domain>/assessments/<id>.json`: the question bank. The answer criteria and rubrics in it are for you only. Never show them, quote them or hint at them before the learner has answered.
 - `courses/<domain>/glossary.json`: the checked terms and definitions. Use these terms and plain words; no other jargon.
 

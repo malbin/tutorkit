@@ -365,10 +365,6 @@ class InTheBrowser(unittest.TestCase):
       tip.hidden = false; tip.innerHTML = "<strong>rocker arm</strong><span>What it does.</span>";
       out.tips = ["light", "dark"].map(t => { document.documentElement.dataset.theme = t;
         return [c(tip, "backgroundColor"), c(tip.firstChild, "color"), c(tip.lastChild, "color")]; });
-      // with the figures after it gone, the next thing the reader does with the figure is the practice task in the next part
-      const figs = [...art.querySelectorAll(".fig-block")], at = figs.findIndex(f => f.querySelector('[data-figure="cycle720"]'));
-      figs.slice(at + 1).forEach(f => (f.closest(".fig-fold") || f).remove());
-      out.second = autoplayFigures(art, data.blockPhrases);
       const pre = document.createElement("pre"); pre.id = "dump"; pre.textContent = JSON.stringify(out); document.body.append(pre);
     })();</script>"""
 
@@ -391,11 +387,14 @@ class InTheBrowser(unittest.TestCase):
     def test_playable_figures_start_by_themselves(self):
         self.assertEqual({f["id"]: f["autoplay"] for f in self.r["first"]}, {"valve-train": True, "cycle720": True})
 
-    def test_a_figure_the_next_practice_task_uses_does_not(self):
-        d = {f["id"]: f for f in self.r["second"]}
-        self.assertTrue(d["valve-train"]["autoplay"])
-        self.assertFalse(d["cycle720"]["autoplay"])
-        self.assertIn("practice task", d["cycle720"]["why"])
+    def test_the_tutors_practice_questions_are_not_on_the_page(self):
+        for lesson in ("L01", "L02"):
+            les = LP.Lesson(DOMAIN, lesson)
+            text = (les.folder / les.l["lesson_file"]).read_text(encoding="utf-8")
+            self.assertIn("## Practice questions the tutor asks", text)
+            page = LP.build_page(DOMAIN, lesson, les=les)
+            for words in ("Practice questions the tutor asks", "two full turns", "adds 3 cm"):
+                self.assertNotIn(words, page, lesson)
 
     def test_the_heading_of_a_figure_pop_up_can_be_read(self):
         for back, heading, text in self.r["tips"]:
