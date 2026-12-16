@@ -1687,6 +1687,539 @@
           "L01-F192"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T08:02:08+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T08:02:08+00:00",
+          "content_hash": "2b1f319ec342ebed82a7897f96e557554e3d43cf41047bddefa9a9b72295b5f0",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "bc9b4a3",
+            "notes": "Delta review of the worked-example rewording in courses/engine-mechanics/lessons/L01.md (22 changed lines; assessments and claims unchanged since bc9b4a3, checked with git diff --stat). Read in worktree C:/src/tutorkit/.claude/worktrees/worked-text. Covered all gates as the only reviewer. Each reworded line compared with its old text: no fact, number, unit, condition, qualifier or step order changed; all manifest lines marked framing are framing; the three 'idea to keep' lines restate the steps (C39, C45, C31) and add no assertion. Arithmetic re-done (half a cam turn = 180 cam deg = 360 crank deg; one crank revolution returns every piston). Step leads checked as stand-alone questions; none states its own step's answer. Worked examples checked against Q01-Q06, Q18, Q19 and the practice items: no new overlap or leakage introduced. Learner-page behaviour checked in tools/build_site.py (revealWorked; ordered-list counters still shown). No sources needed: no new or changed claims. The claims ledger was not written because the brief forbids edits. The leftover list holds many duplicate entries (the same six notes repeated up to seven times); each was carried separately as the packet requires, and the six Q06 notes were re-checked because the diff changed example 3's check step."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "bc9b4a3"
+          },
+          "sources_used": [
+            "none: no new or changed claims; changed lines compared with the approved text in git revision bc9b4a3 and with claims/L01.json C31, C39, C45"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The rewording of L01's worked examples keeps every fact, number, condition and step order, and the arithmetic still follows; the step leads stand alone and give nothing away, and no new overlap with the bank or practice items appears. One minor defect: worked example O4 still refers to 'claim 2' although the Claim 1/Claim 2 labels were removed. Two new notes: the O4 premise is hidden behind closed steps, and cross-references mix titles and list numbers (all still resolve). All 42 leftover notes are carried; the six Q06 notes were re-checked and are still present.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L01.md:80 (worked example O4, step 'Is the cam error harmless for the pump?')",
+              "description": "The step says 'That is exactly the fault in claim 2', but the rewording removed the 'Claim 1'/'Claim 2' labels: the example now speaks only of the first and second mechanic. 'claim 2' no longer points at any label on the page, and on the learner page the second mechanic's claim sits in a later step that is closed when this step is read.",
+              "evidence": "L01.md:78 and :81 now read 'What does the first/second mechanic say?'; no 'Claim 2' label remains in the example.",
+              "correction": "Name it in the new terms, e.g. 'That is the fault the second mechanic describes (below).'",
+              "status": "open",
+              "id": "L01-F193",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L01.md:77-81 (worked example O4)",
+              "description": "The two mechanics' claims, which are the premise of the example, are now steps whose leads ('What does the first mechanic say?', 'What does the second mechanic say?') open onto nothing but the quote. With steps closed by default, the opener asks 'Which of the two errors really matters?' before the reader can see either error, and the frame's advice (think what you would do first, then open) has nothing to act on for these two steps.",
+              "evidence": "tools/build_site.py revealWorked: every list item with a bold lead and following text becomes a closed step; L01.md:78, :81.",
+              "correction": "Recommended: state both claims in the example's opening text and keep steps only for the reasoning.",
+              "status": "open",
+              "id": "L01-F194",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L01.md:79, :94, :107; lessons/L05.md:32; claims/L01.json C31, C45",
+              "description": "Cross-references to the worked examples are now mixed. L01.md:79 refers to 'the worked example on which TDC this is' (an awkward paraphrase of the title 'which TDC is this?'), while L01.md:94 '(example 4)', the tutor note at :107 '(example 3)', L05.md:32 \"L01's worked example 3\" and the ledger texts still use list numbers. The numbers still resolve, because the page shows the ordered-list counter (build_site.py CSS on ol > li), so nothing is broken; but the manifest's statement that every reference to the old numbers now names the title is not accurate for L01.",
+              "evidence": "build_site.py lines ~409-411, 443: ol items numbered by counter(vf); L01.md:94 '(example 4)'.",
+              "correction": "Optional: use one convention; if titles, quote the title ('the worked example \"Which TDC is this?\"').",
+              "status": "open",
+              "id": "L01-F195",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F151): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F196",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F152): Carried (F103, F108), still present: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F197",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F153): Carried (F109), still present: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F198",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F154): Carried from L01-F103, L01-F108: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F199",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F155): Carried from L01-F109: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F200",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F156): Carried (F092, F102, F105), still present: Carry-over of F086, unchanged. The caption shown with the lesson still says 'dead centres' (British spelling), while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F201",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5; lessons/L01.md:74",
+              "description": "Re-checked against the current files (the diff rewrote example 3's check step, now L01.md:74, under the lead 'How can you check the answer?'), still present: Q06's prediction sub-question (what the two rockers do when the crank is rocked) is still answered almost word for word by example 3's check step: 'one is closing as the other opens'. The step is now closed by default, but its text is unchanged in substance, so criterion 5 still tests recall of a worked fact. Q06 remains a valid integration item through its other criteria. (Former L01-F157.)",
+              "evidence": "L01.md:74; assessments/L01.json Q06 v5 prompt.",
+              "correction": "Optional: change the rocking sub-question so it needs inference (e.g. a cylinder other than the one worked), or accept it as a recall check.",
+              "status": "open",
+              "id": "L01-F202",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F158): Carried (F094, F100, F107), still present: Carry-over of F070, unchanged (not touched by this delta). The Interference paragraph already gives the 'why it matters' half of Q04(b). The distinctive step, working out which valve is further open, is still untaught and still has to be reasoned out.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F203",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F159): The contrast \"like the throttle valve in a carburetor\" helps only a reader who knows that part. Neither term is in the glossary, and the lesson does not use them elsewhere. The sentence is still clear without the comparison.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F204",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F160): One bullet brings in valve head, valve stem and valve seat and uses \"port\", which the lesson text does not explain, and the drawing that shows them comes later in the section. The glossary pop-up explains port, so nothing is missing, but it is the densest of the definitions.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F205",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F161): Carried from L01-F092, L01-F102, L01-F105: Carry-over of F092/F102, unchanged: the caption shown with the lesson says 'dead centres' while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F206",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5 (line 189); lessons/L01.md:74",
+              "description": "Re-checked against the current files (the diff rewrote example 3's check step, now L01.md:74, under the lead 'How can you check the answer?'), still present: Q06's prediction sub-question (what the two rockers do when the crank is rocked) is still answered almost word for word by example 3's check step: 'one is closing as the other opens'. The step is now closed by default, but its text is unchanged in substance, so criterion 5 still tests recall of a worked fact. Q06 remains a valid integration item through its other criteria. (Former L01-F162.)",
+              "evidence": "L01.md:74; assessments/L01.json Q06 v5 prompt.",
+              "correction": "Optional: change the rocking sub-question so it needs inference (e.g. a cylinder other than the one worked), or accept it as a recall check.",
+              "status": "open",
+              "id": "L01-F207",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F163): Carried from L01-F094, L01-F100, L01-F107: Leftover F070, unchanged: the Interference bullet states that at TDC on the exhaust stroke both valves are slightly open and share the small space with the piston, which gives most of the 'why does that matter' half of Q04(b). The distinctive step (which valve is further open when the cam is advanced) is still untaught and must be worked out.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F208",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F164): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F209",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F165): Carried (F103, F108), still present: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F210",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F166): Carried (F109), still present: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F211",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F167): Carried from L01-F103, L01-F108: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F212",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F168): Carried from L01-F109: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F213",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F169): Carried (F092, F102, F105), still present: Carry-over of F086, unchanged. The caption shown with the lesson still says 'dead centres' (British spelling), while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F214",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5; lessons/L01.md:74",
+              "description": "Re-checked against the current files (the diff rewrote example 3's check step, now L01.md:74, under the lead 'How can you check the answer?'), still present: Q06's prediction sub-question (what the two rockers do when the crank is rocked) is still answered almost word for word by example 3's check step: 'one is closing as the other opens'. The step is now closed by default, but its text is unchanged in substance, so criterion 5 still tests recall of a worked fact. Q06 remains a valid integration item through its other criteria. (Former L01-F170.)",
+              "evidence": "L01.md:74; assessments/L01.json Q06 v5 prompt.",
+              "correction": "Optional: change the rocking sub-question so it needs inference (e.g. a cylinder other than the one worked), or accept it as a recall check.",
+              "status": "open",
+              "id": "L01-F215",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F171): Carried (F094, F100, F107), still present: Carry-over of F070, unchanged (not touched by this delta). The Interference paragraph already gives the 'why it matters' half of Q04(b). The distinctive step, working out which valve is further open, is still untaught and still has to be reasoned out.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F216",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F172): The contrast \"like the throttle valve in a carburetor\" helps only a reader who knows that part. Neither term is in the glossary, and the lesson does not use them elsewhere. The sentence is still clear without the comparison.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F217",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F173): One bullet brings in valve head, valve stem and valve seat and uses \"port\", which the lesson text does not explain, and the drawing that shows them comes later in the section. The glossary pop-up explains port, so nothing is missing, but it is the densest of the definitions.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F218",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F174): Carried from L01-F092, L01-F102, L01-F105: Carry-over of F092/F102, unchanged: the caption shown with the lesson says 'dead centres' while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F219",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5 (line 189); lessons/L01.md:74",
+              "description": "Re-checked against the current files (the diff rewrote example 3's check step, now L01.md:74, under the lead 'How can you check the answer?'), still present: Q06's prediction sub-question (what the two rockers do when the crank is rocked) is still answered almost word for word by example 3's check step: 'one is closing as the other opens'. The step is now closed by default, but its text is unchanged in substance, so criterion 5 still tests recall of a worked fact. Q06 remains a valid integration item through its other criteria. (Former L01-F175.)",
+              "evidence": "L01.md:74; assessments/L01.json Q06 v5 prompt.",
+              "correction": "Optional: change the rocking sub-question so it needs inference (e.g. a cylinder other than the one worked), or accept it as a recall check.",
+              "status": "open",
+              "id": "L01-F220",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F176): Carried from L01-F094, L01-F100, L01-F107: Leftover F070, unchanged: the Interference bullet states that at TDC on the exhaust stroke both valves are slightly open and share the small space with the piston, which gives most of the 'why does that matter' half of Q04(b). The distinctive step (which valve is further open when the cam is advanced) is still untaught and must be worked out.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F221",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F177): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F222",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F178): Carried (F103, F108), still present: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F223",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F179): Carried (F109), still present: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F224",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F180): Carried (F092, F102, F105), still present: Carry-over of F086, unchanged. The caption shown with the lesson still says 'dead centres' (British spelling), while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F225",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5; lessons/L01.md:74",
+              "description": "Re-checked against the current files (the diff rewrote example 3's check step, now L01.md:74, under the lead 'How can you check the answer?'), still present: Q06's prediction sub-question (what the two rockers do when the crank is rocked) is still answered almost word for word by example 3's check step: 'one is closing as the other opens'. The step is now closed by default, but its text is unchanged in substance, so criterion 5 still tests recall of a worked fact. Q06 remains a valid integration item through its other criteria. (Former L01-F181.)",
+              "evidence": "L01.md:74; assessments/L01.json Q06 v5 prompt.",
+              "correction": "Optional: change the rocking sub-question so it needs inference (e.g. a cylinder other than the one worked), or accept it as a recall check.",
+              "status": "open",
+              "id": "L01-F226",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F182): Carried (F094, F100, F107), still present: Carry-over of F070, unchanged (not touched by this delta). The Interference paragraph already gives the 'why it matters' half of Q04(b). The distinctive step, working out which valve is further open, is still untaught and still has to be reasoned out.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F227",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F183): The contrast \"like the throttle valve in a carburetor\" helps only a reader who knows that part. Neither term is in the glossary, and the lesson does not use them elsewhere. The sentence is still clear without the comparison.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F228",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F184): One bullet brings in valve head, valve stem and valve seat and uses \"port\", which the lesson text does not explain, and the drawing that shows them comes later in the section. The glossary pop-up explains port, so nothing is missing, but it is the densest of the definitions.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F229",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F185): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F230",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F186): Carried (F103, F108), still present: The citation loc for TM p. 4-55 now says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger now contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F231",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F187): Carried (F109), still present: The new Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F232",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json:56 (strokes caption)",
+              "description": "Carried, not re-checked (former L01-F188): Carried (F092, F102, F105), still present: Carry-over of F086, unchanged. The caption shown with the lesson still says 'dead centres' (British spelling), while the lesson and glossary use 'center'. The file belongs to the figure artifact.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F233",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q06 v5 criterion 5; lessons/L01.md:74",
+              "description": "Re-checked against the current files (the diff rewrote example 3's check step, now L01.md:74, under the lead 'How can you check the answer?'), still present: Q06's prediction sub-question (what the two rockers do when the crank is rocked) is still answered almost word for word by example 3's check step: 'one is closing as the other opens'. The step is now closed by default, but its text is unchanged in substance, so criterion 5 still tests recall of a worked fact. Q06 remains a valid integration item through its other criteria. (Former L01-F189.)",
+              "evidence": "L01.md:74; assessments/L01.json Q06 v5 prompt.",
+              "correction": "Optional: change the rocking sub-question so it needs inference (e.g. a cylinder other than the one worked), or accept it as a recall check.",
+              "status": "open",
+              "id": "L01-F234",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04(b); lessons/L01.md:78",
+              "description": "Carried, not re-checked (former L01-F190): Carried (F094, F100, F107), still present: Carry-over of F070, unchanged (not touched by this delta). The Interference paragraph already gives the 'why it matters' half of Q04(b). The distinctive step, working out which valve is further open, is still untaught and still has to be reasoned out.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F235",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F191): The contrast \"like the throttle valve in a carburetor\" helps only a reader who knows that part. Neither term is in the glossary, and the lesson does not use them elsewhere. The sentence is still clear without the comparison.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F236",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F192): One bullet brings in valve head, valve stem and valve seat and uses \"port\", which the lesson text does not explain, and the drawing that shows them comes later in the section. The glossary pop-up explains port, so nothing is missing, but it is the densest of the definitions.",
+              "evidence": "Carried leftover; material not touched by this diff (lesson lines 32 and 92, claims ledger and figures.json are unchanged since bc9b4a3).",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "id": "L01-F237",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

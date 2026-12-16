@@ -785,6 +785,83 @@
           "FIG-L09-F008"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T08:02:11+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T08:02:11+00:00",
+          "content_hash": "fc9262967e6d60dc29320c6b02123b194df762ae171d6a7786b56ffbd5880baa",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "all gates (sole reviewer of this artifact this round)",
+            "scope": "delta",
+            "since": "13bbd45",
+            "notes": "Delta review of FIG-L09 in worktree worked-text. git diff 13bbd45 over the artifact files touches only l09-figures.js (4 lines: pt8, pt10, pt16 descriptions and the l9-note under 'Squeeze more, get more work') and the text of claim FIG-L09-C10; figure-kit.js, figures.css, photo-figures.js and the FIG-L09 entry of figures.json are unchanged. The title 'what a higher compression ratio buys' exists in lessons/L09.md line 163 ('**Worked example: what a higher compression ratio buys.**'), and that example computes 0.464, 0.499, 0.565 at r = 8, 10, 16, matching the labels (re-done: 8^0.3 = 1.866, 10^0.3 = 1.995, 16^0.3 = 2.297; 1 - 1/x = 0.464, 0.499, 0.565). No other worked example in L09 carries these numbers, so the reference is unambiguous. Fit: the changed text is not drawn in the SVG; the in-chart point labels are the values only (T(g, ..., eff(r).toFixed(3))). The pt descriptions appear only in the tap/hover description line (figure-kit partsKey 'say', HTML text node) and in the 'List of the parts drawn' details box, and the l9-note is a flowing <p>; all wrap, so the longer wording cannot overflow or collide with the drawing. No screenshots were listed in the packet; judged from the code. Checks run: study.py validate exit 0 (warnings only about lessons L07-L09 changed since approval, outside this artifact); tools/test_fig_l09.py 38 tests OK. The bank (assessments/L09.json) also changed since 13bbd45 (Q54 rubric references to 'partly guided 6' renamed); not this artifact, and the chart's points 8/10/16 do not hand over the bank's r = 9 and r = 11 computation (unchanged since approval)."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "13bbd45"
+          },
+          "sources_used": [
+            "courses/engine-mechanics/lessons/L09.md (worked example 'what a higher compression ratio buys', lines 163-171; line 126 reference)",
+            "courses/engine-mechanics/visuals/l09-figures.js (lines 248-280, 1026-1068)",
+            "courses/engine-mechanics/visuals/figure-kit.js (partsKey, tooltip)",
+            "courses/engine-mechanics/claims/FIG-L09.json (FIG-L09-C10)",
+            "courses/engine-mechanics/assessments/L09.json (diff since 13bbd45; compression-ratio item)",
+            "git diff 13bbd45 over the artifact files"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The four changed labels name the worked example by a title that exists in L09.md and whose numbers match the chart; the change is pure framing, the manifest mapping (framing) is correct, and claim C10's text change only swaps the reference. Nothing else in the set changed. The changed text lives in flowing HTML (tap description, parts list, note), not in the SVG, so it fits. One new note on quoting style; the leftover minor F007 is unchanged in the current files and is reported again; the leftover note F008 is carried.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js VP.pt8/pt10/pt16 and the l9-note of compressionEfficiency",
+              "description": "The new labels quote the worked example's title in single quotes with a capital W ('What a higher compression ratio buys'), while the lesson prints it as 'Worked example: what a higher compression ratio buys' and the same figure set quotes titles in double quotes elsewhere (for example the burn-fraction and spark-best notes). The reference is still clear; this is only a consistency point.",
+              "evidence": "l09-figures.js lines 267-269 and 1032 use '...'; lines 832, 964 use \"...\" for figure titles; L09.md line 163 has lower-case 'what'.",
+              "correction": "Optional: use double quotes (escaped or via the template literal) to match the set's other title references.",
+              "status": "open",
+              "id": "FIG-L09-F013",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); intake-strokes-tm, power-control-tm, normal-combustion-tm, detonation-tm, preignition-tm, spark-timing-tm",
+              "description": "Leftover FIG-L09-F007, still present: photo-figures.js and these figures' registry entries are unchanged since 13bbd45, so at 390 px the manual drawings and our labels on them remain small (the TM intake-stroke drawing about 240 px wide, its printed words unreadable without zoom). Known site-wide issue; the captions tell the learner to turn the phone or open the picture larger.",
+              "evidence": "git diff 13bbd45 shows no change to photo-figures.js, figures.css or the FIG-L09 entry of figures.json; captions still carry the 'turn the phone sideways, or open the picture larger' line.",
+              "correction": "Site-wide fix in photo-figures.js (for example a larger default on narrow screens); not caused by this change.",
+              "status": "open",
+              "id": "FIG-L09-F014",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js throttleOrFuel, diesel panel spray",
+              "description": "Carried, not re-checked (former FIG-L09-F008): The diesel's spray is drawn into a cylinder shown at BDC at the end of the intake stroke; the dash and the note explain that it comes near the end of compression, but the picture still puts two moments together, just after 'Where the fuel meets the air' stressed that the injector is closed on the intake stroke.",
+              "evidence": "Carried from the previous cycle; material untouched by the diff.",
+              "correction": "As previously proposed.",
+              "status": "open",
+              "id": "FIG-L09-F015",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1200,6 +1200,409 @@
           "L02-F183"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T08:02:12+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T08:02:12+00:00",
+          "content_hash": "f362744428ec1e7690d9f803ecf137154e3641ed73160dda706c3d3db80740f8",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the worked-example rewording (git diff c406933 in worktree worked-text: lessons/L02.md and claims/L02.json 'where'/C16 text; assessments unchanged). Gate A examined in depth: every changed line read against its mapped claims (C03, C04, C16, C28, C34, C38, C41, C44) and the glossary; all arithmetic re-done (3.1416 x 25 = 78.54; x 12 = 942.48 ~ 942.5; x 4 = 3770; 942.5/16 = 58.9 ~ 59; 1001.5/59 = 16.97 ~ 17; 12/10 = 1.2; 12 x 1.1 = 13.2; 132/2 - 120/2 = 6 mm; 942.5 x 1.1 = 1036.75 ~ 1037; 1037 x 4 = 4148 ~ 4150; 1096/59 = 18.58 ~ 18.6); no number, unit, condition, qualifier or step order changed; framing lines checked as restatements. Every in-file reference to a worked example now names an existing title; no numbered references remain in L02.md, L02.json (assessments) or claims (validation history files still use old numbers, which is historical record). Heywood p. 43 range (12 to 24 for CI) spot-checked in the OCR only; the claim citations are unchanged, so page images were not re-viewed. Gates B-D: light pass only; nothing new noticed beyond the carried notes the teaching reviewer owns. Carried notes: only Gate A notes are carried here (a teaching reviewer covers B-D in this round). F176, F182 and F183 touch changed lines and were re-checked against the current files; F177-F181 are carried unchanged. verified_previous is empty because the packet says this is a new cycle."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review of the worked-example rewording in lessons/L02.md (lines 98-167) and the 'where' updates in claims/L02.json, read in the worked-text worktree (HEAD 5384d87). Gates B, C and D examined in depth; Gate A only for what I noticed (arithmetic re-done line by line: 3.1416 x 25 = 78.54; x 12 = 942.5; x 4 = 3770; 942.5/16 = 58.9; 1001.5/59 = 16.97; 942.5 x 1.1 = 1036.75; 1037 x 4 = 4148; 1096/59 = 18.58; all as printed). The closed-step behaviour was judged from the page script (tools/build_site.py revealWorked, lines 1012-1131) and tools/test_worked_reveal.py, not from a rendered page: the page loads its Markdown renderer from a CDN, so a headless render was not attempted, and phone-width line breaks (former F174) were not re-measured. From the code: every list item and every top-level paragraph whose italic lead ends in '?' after a 'Worked example' title is closed, up to the next practice block; so in the third example the three italic sub-heads with text ('Which part has to change?', 'Which sizes stay the same?', 'Why are other new parts needed too?') and the whole 'Do these answers make sense?' block are closed, while 'What does the longer stroke give?' (no text after it), the 'If the block, head and gasket...' paragraph and its list, the 'In symbols' line and the 'The idea to keep' lines stay open. The assessment bank is unchanged since c406933. Carried notes: only Gates B, C and D (a technical reviewer covers Gate A in this round). Former F160/F167, F161/F168, F162/F169 and F163/F170 are pairs of duplicates carried from earlier rounds; each is reported once per former id as the rule requires, and merging them is recommended. verified_previous is empty because the packet says this is a new cycle."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "repository: courses/engine-mechanics/lessons/L02.md (lines 96-165, and Core mechanism for context), claims/L02.json (C03, C04, C16, C28, C29, C34, C38, C41, C44), glossary entries in the packet",
+            "heywood-1e: OCR text p. 43 compression-ratio range (12 to 24 for CI), spot check only",
+            "none: delta changes within my focus needed no source pages; arithmetic re-done by hand"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The reworded worked examples keep every number, unit, condition and result of the approved version, the arithmetic still follows line by line, and the new explanatory sentences (piston sweeps the circle through the stroke; displacement counts every cylinder; clearance volume as the space above the piston at the top) are supported by C03, C38 and C04. Step leads are questions that do not state their own step's answer, and all cross-references now point at named examples that exist. Two new ledger-consistency notes (C04 and C38 'where' fields); Gate A notes from the previous cycle are carried or re-checked and remain notes. | The rewording keeps every number, unit, condition and step order; the arithmetic still follows line by line, references to the renamed examples point at real titles, and each step lead is a self-standing question that does not state its own answer. One new minor: with the steps closed, the open paragraph and list just under the third example's 'Why are other new parts needed too?' steps ('two simple ways': a rod or pin position 6 mm different) shows the answers of those closed steps in plain view. Two new notes (inconsistent treatment of the third example's sub-heads; a ledger 'where' that names all three examples for a claim the first does not use). The re-checked teaching notes are all still present and stay notes; no item now repeats a worked example more than before.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C04 'where'",
+              "description": "The rewritten 'where' says C04 is used in 'all three worked examples', but the first worked example (how big is the engine?) computes area, swept volume and displacement only; it uses neither clearance volume nor compression ratio. The old text ('Worked examples 1-3') had the same over-reach; the line was rewritten in this diff.",
+              "evidence": "lessons/L02.md:104-109 contains no clearance volume or compression ratio.",
+              "correction": "Change to 'the worked examples on clearance space and the longer stroke, and both practice items'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F184",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C38 'where'; lessons/L02.md:106, 109",
+              "description": "The manifest maps the new sentence 'The piston sweeps that circle through the whole stroke' and the closing 'The idea to keep' (floor times height) to C38, and C38 supports them, but C38's 'where' still lists only Core definitions and FIG-L02 swept-floor, not the worked example.",
+              "evidence": "C38 where: 'Core definitions (Swept volume sub-bullet); FIG-L02 swept-floor'.",
+              "correction": "Add 'Worked example: how big is the engine? (step 2 and The idea to keep)' to C38's 'where'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F185",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L02.md:148-150 ('Do these answers make sense?')",
+              "description": "Re-checked (former L02-F176; line touched by the diff), still present: the first two checks use the original engine (17 and 100/120); the first now names 'the longer stroke' for 18.6. A learner who applies the shape check to the longer-stroke engine gets bore/stroke 100/132 = 0.76, just below 0.8, and nothing on the page says what to make of that. Both statements are true as written.",
+              "evidence": "100/132 = 0.758; Heywood p. 43 range 0.8 to 1.2 (C35).",
+              "correction": "Optional: add that the longer-stroke engine's 0.76 sits just outside the usual range, which is a reason such a change is unusual, not an error.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F186",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L02.md:130 (worked example: what if the stroke were 10% longer?, step 'Where does the extra travel go?')",
+              "description": "Re-checked (former L02-F182; lead reworded in this diff), still present: the even 6 mm / 6 mm split depends on the middle of the travel staying put, which holds because at this step the rod length is unchanged (pin mid-travel at one rod length above the crankshaft's center line). The page states the split but not why the middle does not move; the next lines then offer a shorter rod. Result correct.",
+              "evidence": "Pin height l + a at TDC, l - a at BDC; mid-travel l independent of a (C34 note).",
+              "correction": "Optional: add 'With the same rod, the middle of the travel stays where it was.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F187",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C34 (text and note)",
+              "description": "Re-checked (former L02-F183; C34's 'where' changed in this diff, text unchanged), still present: the text lists 'a deeper recess in the piston or the head' as another way to keep V_c. As volume accounting it is right, but it leaves the crown 6 mm nearer the head face, using up piston-to-head room the lesson says matters. A thicker gasket or spacer does not have this problem. Tutor-facing only.",
+              "evidence": "C34 text: 'a deeper recess in the piston or the head would also keep V_c'.",
+              "correction": "Add to the C34 note that a recess keeps V_c but not piston-to-head clearance.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F188",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C29 (text) and On your own, question 2",
+              "description": "Carried, not re-checked (former L02-F177): The claim text gives about 17.05 for 3 cm^3 more swept volume, from unrounded inputs. With the numbers printed in the exercise the result is 17.03, and the unchanged engine itself works out at 16.97. The conclusion does not depend on this, and the note already gives 17.03; only the text a tutor reads first differs from what the learner will get.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "As before: give 17.03 in the claim text.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F189",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L02.md:69 (last row of the number table)",
+              "description": "Carried, not re-checked (former L02-F178): Carried (F094), still present and outside the diff: push x crank radius leaves out the factor for the rod's lean (a few percent), and the comparison holds for rods that are the same multiple of their crank radius. The claim note of C43 says so; the page does not. A fair simplification.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F190",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C39",
+              "description": "Carried, not re-checked (former L02-F179): Carried (F080, F089, F095, F100), still present: status 'reasoning' is paired with kind 'sourced-fact'. Content correct; ledger consistency only.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "Align status and kind.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F191",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C39 status/kind; L02-C12 'where'",
+              "description": "Carried, not re-checked (former L02-F180): Carried from L02-F080, L02-F089, L02-F095, L02-F100, still present: C39 pairs status 'reasoning' with kind 'sourced-fact'. Content is correct; ledger consistency only. C12's 'where' entry 'Q11(d) (comparison case)' is accurate but vague.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "Align C39; sharpen C12 'where'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F192",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L02.md:69 (sentence under the number table)",
+              "description": "Carried, not re-checked (former L02-F181): Carried from L02-F094, still present: 'The last row stands for the turning effect at one moment' is a fair simplification; the true value is the force along the rod (push / cosine of the rod's lean) times the crank radius, a few percent more. Claim C43's note says so; the page does not.",
+              "evidence": "Carried from the previous cycle.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L02-F193",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:130-138 (third worked example, 'Why are other new parts needed too?' steps 1-4 and the list after them)",
+              "description": "On the learner page the four steps that work out the extra 6 mm at the top are closed, so the reader is meant to think first and then open them. But the paragraph and two-item list straight after them ('If the block, head and gasket stay the same, there are two simple ways: a connecting rod that is 6 mm shorter, or a piston with its pin hole drilled 6 mm nearer the top') have no lead, so they stay open and show the 6 mm, and that the piston top must come down, while the steps that find it are still closed. The same open text also answers the closed sub-head 'Why are other new parts needed too?'. This undoes the think-first purpose of the closing for that block; nothing taught is wrong.",
+              "evidence": "build_site.py revealWorked: a block is closed only if its first child is an em/strong lead (paragraphs: lead ending in '?'); the 'If the block...' paragraph and its list items have no lead, so step() returns null and they stay shown. Open text: 'a connecting rod that is 6 mm shorter'.",
+              "correction": "Make the two ways a closed step of their own: e.g. add step 5 '*What can take those 6 mm back out?*' and put the condition and the two ways inside that list item (as a sentence or a nested list), so they are hidden until the reader opens it.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F194",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:124, 128, 130, 140 (third worked example sub-heads)",
+              "description": "The third example has four italic sub-heads that group its numbered steps. Three have a short answer after them and so become closed steps ('Which part has to change?', 'Which sizes stay the same?', 'Why are other new parts needed too?'); the fourth, 'What does the longer stroke give?', has no text after it and is shown as a plain line. With everything closed the reader sees a mix of closed group heads, closed numbered steps whose numbers restart three times, and one open head, which makes the structure of the longest example harder to follow. The assumption 'which sizes stay the same' is also hidden by default, though it governs every later step.",
+              "evidence": "revealWorked: top-level paragraphs with a lead ending in '?' become steps; an empty body returns null. Lines 124, 128, 130 have text after the lead; line 140 does not.",
+              "correction": "Optional: treat the four group heads the same way (for example keep 'Which sizes stay the same?' open as a stated assumption, written without a question lead, and give the others the same form), so closing applies to the working steps only.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F195",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L02.json L02-C04 'where'",
+              "description": "The new 'where' says the clearance-volume and compression-ratio definition is used in 'all three worked examples', but the first worked example ('how big is the engine?') uses neither. The old entry ('Worked examples 1-3') had the same slip; the rewording carried it over. Ledger wording only.",
+              "evidence": "lessons/L02.md:104-109: the first example computes area, swept volume and displacement only.",
+              "correction": "Name the two examples that use it: 'Worked example: how much space is left at the top?; Worked example: what if the stroke were 10% longer?'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F196",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:126 (third worked example, 'Is there a shortcut for 10% more?')",
+              "description": "Re-checked (former L02-F172), still present: 'The steps below use this' still points at the wrong steps. The steps directly below ('Which sizes stay the same?', 'Why are other new parts needed too?' and its steps 1-4) do not use x 1.1; the first use is step 1 under 'What does the longer stroke give?'. With the steps now closed by default, the reader cannot scan for it either.",
+              "evidence": "Lines 128-134 contain no x 1.1; first use at line 141 ('942.5 x 1.1').",
+              "correction": "Say where it is used: 'The swept volume below uses this.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F197",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:131-132",
+              "description": "Re-checked (former L02-F171), still present: step 1 gives the new stroke as 13.2 cm and converts only the 1.2 cm difference to mm; step 2 then uses 132 mm, a conversion the page has not shown. Easy to follow, but the section is written for a reader uneasy with numbers.",
+              "evidence": "Line 132: 'it is now 132 ÷ 2 = 66 mm'; 13.2 cm = 132 mm is not stated.",
+              "correction": "Add 'The new stroke, 13.2 cm, is 132 mm.' to step 1 or 2.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F198",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:131, 133",
+              "description": "Re-checked (former L02-F173), still present: (1) step 1 'How much longer is the stroke?' works out 13.2 - 12 = 1.2 cm, the same 1.2 cm found as one tenth of 12 cm a few lines up, without saying it is the same number; (2) step 3 says the piston goes one crank radius above and below the middle of its travel, so 6 mm higher at the top, but not that the middle stays put because the rod is still the same length, and the list after it then changes the rod.",
+              "evidence": "Lines 125 and 131 both compute 1.2 cm; line 133 has no condition on rod length.",
+              "correction": "Step 1: 'That is the 1.2 cm found above, 12 mm.' Step 3: add 'With the same rod, the middle of the travel does not move.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F199",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:125, 131, 132 on a phone (375 px)",
+              "description": "Re-checked in the text only (former L02-F174): the calculation strings that broke at 375 px ('12 ÷ 10 = 1.2 cm', '120 ÷ 2 = 60 mm', '6 mm') are unchanged, and each line now starts with a longer question lead, so the breaks are likely still present; not re-measured on a rendered page in this round.",
+              "evidence": "Lines 125, 132 unchanged after the lead; the page renders its Markdown from a CDN, so no headless render was made.",
+              "correction": "Keep sums and units together (non-breaking spaces around operators and before units), as recommended before; re-measure at 375 px.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F200",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:125-126 vs assessments/L02.json Q11 v6 (a), (c), (d)",
+              "description": "Re-checked (former L02-F175), still present: the shortcut teaches '10% more = x 1.1', still the only percentage-to-factor step in the lesson text. Q11 needs a percentage decrease as a factor (12% shorter = x 0.88) and two changes combined by multiplying (1.166 x 0.88), against the listed misconception of adding the percentages. The new closing line of the third example (follow the change to every length and volume) is a good strategy statement but does not add either move.",
+              "evidence": "Lesson lines 124-146; Q11 criteria (a) '1.166 x 0.88 = 1.026'; misconception 'Adds the percentages'.",
+              "correction": "One line after the shortcut: '10% less is x 0.9; two changes together multiply: x 1.1 then x 0.9 is x 0.99, not x 1.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F201",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (b) vs courses/engine-mechanics/lessons/L02.md:110-114 (worked example: how much space is left at the top?)",
+              "description": "Re-checked (former L02-F164), still present: Q11's first design has compression ratio 17, the same number as this worked example, and Q11(b)'s first step (swept volume = 16 parts of clearance volume) is the example's step 3 with the same numbers. The new closing line ('a compression ratio counts equal parts. Find how many parts the piston sweeps...') states that move even more directly. The rest of (b), scaling by part (a)'s factor, is still the learner's own work, so it stays a note.",
+              "evidence": "Lesson line 112: '17 − 1 = 16 parts'; line 120 closing line; Q11 prompt 'compression ratio of 17'; Q11 criterion (b) 'V_s/V_c = 16 before'.",
+              "correction": "Optional: give Q11's first design a different ratio (e.g. 18) and recompute criterion (b), bumping the item version.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F202",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (b), (c); courses/engine-mechanics/lessons/L02.md:122-146 (worked example: what if the stroke were 10% longer?)",
+              "description": "Re-checked (former L02-F161), still present: parts (b) and (c) use the same operations as the third worked example (compression ratio from a swept-volume factor with the clearance volume fixed; mean piston speed scaling with stroke). Parts (a) and (d) carry the transfer. The rewording did not change the operations shown.",
+              "evidence": "Lesson lines 141-144 vs Q11 criteria (b), (c).",
+              "correction": "None required; keep reading Q11 (b), (c) as near transfer.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F203",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (v6) parts (b), (c); courses/engine-mechanics/lessons/L02.md:122-146",
+              "description": "Re-checked (former L02-F168, duplicate of former L02-F161), still present: parts (b) and (c) use the same operations as the third worked example; parts (a) and (d) carry the transfer. Noted so the item is not read as transfer in all five parts.",
+              "evidence": "As for former L02-F161.",
+              "correction": "Merge with the finding above in the next ledger.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F204",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:160-163 ('On your own') vs assessments/L02.json Q10 (a)-(b)",
+              "description": "Re-checked (former L02-F166), still present: only the heading line changed (the example names). 'On your own' practises Q10(a)-(b)'s operation (new ratio after a change in clearance volume, and why a small change matters) on other numbers. Not a leak: Q10 adds the cut depth, the consequences and the gasket choice. Noted only so that Q10(a)-(b) is not read as fully independent evidence.",
+              "evidence": "Lesson lines 160-163; Q10 criteria (a), (b).",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F205",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md Core definitions and Core mechanism; visuals FIG-L02",
+              "description": "Carried, not re-checked (former L02-F160): Carried (F081, F090, F096, F101), still present: the picture-first explanations depend on FIG-L02 being approved in its own review, and that set has changed since its last approval.",
+              "evidence": "Carried.",
+              "correction": "Merge with former L02-F167.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F206",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L02.md:118 (formula line on a phone)",
+              "description": "Carried, not re-checked (former L02-F165): At 375 px the line 'V_c = V_s ÷ (CR − 1)' breaks between 'CR −' and '1)', so the bracket is split across two lines.",
+              "evidence": "Carried.",
+              "correction": "Keep the bracket together.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F207",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:31, 45, 35; visuals FIG-L02",
+              "description": "Carried, not re-checked (former L02-F167): Carried from L02-F081, L02-F090, L02-F096, L02-F101, still present: dependency, not a defect: the picture-first explanations rely on the FIG-L02 figures (crank end-on, swept floor, lever arm) being approved in their own review.",
+              "evidence": "Carried.",
+              "correction": "Merge with former L02-F160.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F208",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (d) rubric",
+              "description": "Carried, not re-checked (former L02-F162): Carried (F083, F092, F098, F103), still present: the force-and-arm route takes the arm as proportional to crank radius to first order. At fixed rod length the arm falls slightly more than 12% in the first half of the stroke, so a learner who says this is right.",
+              "evidence": "Carried.",
+              "correction": "Merge with former L02-F169.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F209",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (d) rubric",
+              "description": "Carried, not re-checked (former L02-F163): Carried (F084, F093, F099, F104), still present: the rubric does not say whether naming the larger piston area, without comparing it with the shorter arm or giving a net direction, is full or partial credit.",
+              "evidence": "Carried.",
+              "correction": "Merge with former L02-F170.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F210",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 (d) rubric, force-and-arm route",
+              "description": "Carried, not re-checked (former L02-F169): Carried from L02-F083, L02-F092, L02-F098, L02-F103, still present: the route assumes the arm scales with the crank radius 'to first order'. With the rod length fixed, the arm at a given angle falls slightly more than 12%, so a learner who raises this is right and should not be marked down.",
+              "evidence": "Carried.",
+              "correction": "Merge with former L02-F162.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F211",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 v6 criterion (d)",
+              "description": "Carried, not re-checked (former L02-F170): Carried from L02-F084, L02-F093, L02-F099, L02-F104, still present: the rubric does not say whether naming the larger piston area without comparing it with the shorter arm (no net direction) is full or partial credit.",
+              "evidence": "Carried.",
+              "correction": "Merge with former L02-F163.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L02-F212",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

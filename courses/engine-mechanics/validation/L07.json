@@ -326,6 +326,143 @@
           "L07-F082"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T08:02:10+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T08:02:10+00:00",
+          "content_hash": "933b2de279cb1ff82b539607de92c1cbebe180fcf8e6d998d8b3ac3ce9874d41",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "c406933",
+            "notes": "Delta review of the L07 worked-example rewording (lessons/L07.md:85-102 in the worktree worked-text at 5384d87; claims/L07.json L07-C41 'where'). Sole reviewer this round: all gates covered and every leftover note carried. Read the changed lines with their surroundings (L07.md:57-126, 217, 260), the step-reveal rules in tools/build_site.py (revealWorked, WORKED_FRAME) to judge how the closed steps read, and TM 9-8000 para 3-12 d(2) for the reworded step 3. Untouched material not re-audited. Leftover minor F076 re-checked against visuals/photo-figures.js; leftover notes carried without re-checking, as the packet requires."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "tm-9-8000: para 3-12 d(1)-(3), p. 3-28 (guide close-fit reasons; exhaust gas into the crankcase area during the exhaust stroke), checked for step 3"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The six reworded steps and the closing line keep every fact, direction, condition, assumption and step order of the approved version; all seven manifest entries really are framing, and step 3's 'one of the reasons TM 9-8000 gives' matches TM para 3-12 d(2) and the list at L07.md:61-64. Each question lead stands alone in sequence and none gives away its own step's answer; the button text 'draws steps 1 to 3' still points at the numbered steps, and the C41 'where' now names the closing summary correctly. No new findings; the leftover minor on photo-figure label size is still present (shared code unchanged), and the leftover notes are carried.",
+          "findings": [
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L07.json:35 (Q38 (a))",
+              "description": "Carried, not re-checked (former L07-F074): Carried, not re-checked (former L07-F065): Still present (former L07-F057): Q38 (a)'s 'Which engine would you expect to lose more' still presupposes a difference and supplies the method (leftover F049, first half). Its second half is resolved: L07.md:32 now ends with the diesel-not-throttled reminder.",
+              "evidence": "Carried from the previous cycle; the diff does not touch Q38.",
+              "correction": "Optional: reword Q38 (a) so it does not presuppose which engine loses more.",
+              "status": "open",
+              "id": "L07-F083",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L07.md:244 (Check note) with assessments/L07.json:85 (Q40 (a))",
+              "description": "Carried, not re-checked (former L07-F075): Carried, not re-checked (former L07-F066): Still present (former L07-F058): The new instruction splits Q40 (a) 'each engine in turn', but each engine's message still asks three things (what leaves with the head, what stays, what has to be undone and put right). It reads as one sorting task, so this is acceptable; it is the one listed part where a message still carries more than one question as worded.",
+              "evidence": "Carried from the previous cycle; the diff does not touch Q40 or the Check note.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "L07-F084",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L07.md figures 'Lifters, as the manual draws them', 'Camshaft drives, as the manual draws them', photo figures",
+              "description": "Re-checked against the current files (former L07-F076), still present: Known site-wide issue, reported once: labels on photo figures and manual drawings are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px, too small to read without zooming. This delta does not touch the shared code.",
+              "evidence": "courses/engine-mechanics/visuals/photo-figures.js:12 'const W = 680, FONT = 13'; git diff c406933..HEAD on that file is empty.",
+              "correction": "Site-wide fix in visuals/photo-figures.js (larger label font or a narrow-screen layout); not specific to L07.",
+              "status": "open",
+              "id": "L07-F085",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q43 (b)",
+              "description": "Carried, not re-checked (former L07-F077): Carried, not re-checked (former L07-F068): Hard facing is still evidenced only by Q43 (b), a D1 unit item joining two page sentences; O2's D2 demand rests on Q38, Q39 and Q41. Not a defect.",
+              "evidence": "Carried from the previous cycle; the diff does not touch the bank.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "L07-F086",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q42 (a), Q40 (c), Q39 (b)",
+              "description": "Carried, not re-checked (former L07-F078): Carried, not re-checked (former L07-F069): Still present (former L07-F061): Some sub-parts stay close to page text; another part of each item carries the reasoning. Unchanged by the touch-up.",
+              "evidence": "Carried from the previous cycle; the diff does not touch the bank.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "L07-F087",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L07.md:126-151 (stop 6)",
+              "description": "Carried, not re-checked (former L07-F079): Carried, not re-checked (former L07-F070): Stop 6 is still the longest chunk (about 830 words plus several figures) and opens session 2. The 'fresh charge' wording the same note named is gone.",
+              "evidence": "Carried from the previous cycle; the diff does not touch stop 6.",
+              "correction": "Optional: split stop 6.",
+              "status": "open",
+              "id": "L07-F088",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' button 'Worked example: worn exhaust guide'",
+              "description": "Carried, not re-checked (former L07-F080): Carried, not re-checked (former L07-F071): The worked-example button is still reachable in stop 3, two stops before the worked example; nothing assessed leaks.",
+              "evidence": "Carried from the previous cycle; the diff does not touch the figure.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "L07-F089",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "curriculum.json L07-O1, L07-O3 with assessments/L07.json",
+              "description": "Carried, not re-checked (former L07-F081): Carried, not re-checked (former L07-F072): Still uncovered by any essential criterion: O1's 'locate' and the names valve head, stem and spring; O3's overhead camshaft through rocker arms.",
+              "evidence": "Carried from the previous cycle; the diff does not touch objectives or the bank.",
+              "correction": "Optional: add essential criteria covering these.",
+              "status": "open",
+              "id": "L07-F090",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L07.json:331 (L07-C16 text)",
+              "description": "Carried, not re-checked (former L07-F082): Carried, not re-checked (former L07-F073): The new clause opens 'A diesel is not throttled in this way' without the 'traditionally' hedge that L01-C21 and the page (L07.md:32) carry; the second half of the same sentence does hedge, and 'in this way' (power control) keeps it true for diesels with an intake throttle for other purposes.",
+              "evidence": "Carried from the previous cycle; the diff does not touch L07-C16.",
+              "correction": "Optional: add the hedge to L07-C16.",
+              "status": "open",
+              "id": "L07-F091",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
