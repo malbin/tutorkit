@@ -2551,6 +2551,227 @@
           "L02-F234"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:01:01+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:01:01+00:00",
+          "content_hash": "ad74c316fedd3be6311841f4469f14f2eb59f4ba9415abed6b779c21aa7274d2",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "teaching",
+            "scope": "delta",
+            "since": "5774cf8",
+            "notes": "Delta review of git diff 5774cf8..HEAD for L02 (4 lesson lines, 2 claim 'where' fields), read in worktree C:/src/tutorkit/.claude/worktrees/takeaway (HEAD 3052606). The assessment bank is unchanged since 5774cf8. Gates B, C and D examined in depth; Gate A only for what I noticed. Closed-step behaviour judged from tools/build_site.py revealWorked (lines 1002-1140), not a rendered page: a paragraph is a step only if its bold/italic lead ends in '?' and has text after it; list items with a lead and text are steps; 'The idea to keep' becomes the last closed step. So: '**Checking the answers.**' (lead ends in '.') now stays visible, while its three bullets remain closed steps of the third example; the Part 1-3 sub-heads (no text after) stay visible, so 'Part 3 uses this' points at a visible heading, and Part 3 step 1 (942.5 x 1.1) is the first use of x 1.1. Second example: the new leads of steps 3 and 4 no longer name the equal-parts method, and its takeaway line is itself closed, so former F223 is resolved. Former F222's main defect (hidden habit instruction) is fixed; a narrowed residue is reported. Former F197/F224 (pointer) resolved. Gate A, noticed only: former F213 is fixed (C28 and C34 'where' now name 'Part 3: what does the new engine give?', 'Checking the answers' and 'Part 2: what else has to change?', all present on the page, and Q11 prompt still exists), but the rename left C35's 'where' stale (new note). No changed line alters a fact, number, unit, condition or qualifier; every manifest line marked framing is framing. Carried notes: only Gates B, C and D, because the packet names a second (technical) reviewer for this artifact this round; Gate A leftovers F186-F193 and F214-F221 are left to that reviewer. Duplicates merged as the brief allows: F198/F225, F199/F226, F200/F227, F201/F228, F202/F229, F203/F204/F230, F205/F231, F206/F208/F232, F209/F211/F233, F210/F212/F234. F207 is carried although a previous round's summary called it resolved, because it is listed as open and its line is outside the diff. verified_previous is empty because the packet says this is a new cycle.",
+            "gates_in_depth": [
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "none opened: the delta changes no fact, number or citation; claims ledger and lesson/bank files read in the worktree; tools/build_site.py revealWorked read to judge what is visible with steps closed"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The six changes are framing and locator fixes that change no fact, number, unit, condition or step order, and each manifest mapping is accurate. With steps closed, the check-after-every-calculation instruction is now visible, the second example's visible leads no longer give away the equal-parts method, and the x 1.1 pointer now names Part 3, which uses it; former F222 (main part), F223 and F224 are resolved. New notes: claim C35's 'where' still names the old 'Do these answers make sense?' heading, and the new step-3 lead 'How much does the piston sweep?' invites the already-known 942.5 cm3 while the step answers in parts. Remaining teaching notes are carried or re-checked and still present; none blocks approval.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L02.json L02-C35 'where'",
+              "description": "Side effect of renaming the check paragraph: C35's 'where' still reads 'Do these answers make sense? (first two bullets)', but the paragraph's lead is now 'Checking the answers.' The phrase survives only as a quotation inside that paragraph. C28's 'where' was updated to 'Checking the answers'; C35's was not. Locator only; the claim still supports the two bullets.",
+              "evidence": "claims/L02.json:728 vs lessons/L02.md:148 '**Checking the answers.**'",
+              "correction": "Change C35 'where' to 'Checking the answers (first two bullets); References (p. 43)'.",
+              "status": "open",
+              "id": "L02-F235",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:113 (second worked example, step 3 lead)",
+              "description": "The new neutral lead 'How much does the piston sweep?' no longer gives away the method, but a reader who thinks first, as the frame asks, will answer 942.5 cm3, already found in the first example and used in the very next step. The closed step answers '16 parts'. The lead stands alone, but the question it asks is not the one the step works out, so the think-first moment is likely to misfire.",
+              "evidence": "Lead vs body: 'the swept volume is 17 − 1 = 16 parts'; step 4 then uses 942.5 cm³.",
+              "correction": "Recommended: a lead that asks for the sweep in the counting of step 2 without naming the method, e.g. 'How much of the total does the piston sweep?'.",
+              "status": "open",
+              "id": "L02-F236",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:148-151 ('Checking the answers') as rendered by revealWorked",
+              "description": "Re-checked (former L02-F222), narrowed: the habit instruction is now visible, which fixes the main defect. The three checks are still taken in as closed steps of the third worked example (its 'Show all steps' controls them), although the first check also covers the second example's 17. Closing the 'Yes. ...' answers is fine as think-first.",
+              "evidence": "build_site.py revealWorked: blocks run to the next heading or practice opener ('Guided practice'); list items with an italic lead and text are steps.",
+              "correction": "Optional; acceptable as is.",
+              "status": "open",
+              "id": "L02-F237",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L02.md:125-126 vs assessments/L02.json Q11 (a), (c), (d)",
+              "description": "Re-checked (former L02-F228, merged with former L02-F201; line 126 touched by the diff), still present: the only percentage-to-factor step taught is '10% more = x 1.1'. Q11 needs a decrease as a factor (12% shorter = x 0.88) and two changes combined by multiplying (1.166 x 0.88), against the listed misconception of adding percentages. The pointer fix does not add either move.",
+              "evidence": "Q11 prompt: 'bore 8% wider and a crank radius 12% shorter'.",
+              "correction": "Recommended: one line showing a decrease as a factor and two changes combined by multiplying, on numbers other than Q11's.",
+              "status": "open",
+              "id": "L02-F238",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (b) vs lessons/L02.md:110-117 (worked example: how much space is left at the top?)",
+              "description": "Re-checked (former L02-F229, merged with former L02-F202; steps 3-4 touched by the diff), still present but weaker: Q11's first design has compression ratio 17, the example's number, and Q11(b)'s first move (swept volume = 16 parts of clearance volume) is the example's step 3 with the same numbers. The step-3 and step-4 leads no longer state the move, and the takeaway line is now closed. Scaling by part (a)'s factor is still the learner's own work.",
+              "evidence": "Step 3: '17 − 1 = 16 parts'; Q11: 'The first has a compression ratio of 17.'",
+              "correction": "Optional: give Q11's first design a ratio other than 17.",
+              "status": "open",
+              "id": "L02-F239",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (b), (c); lessons/L02.md:122-146",
+              "description": "Re-checked (former L02-F230, merged with former L02-F203 and L02-F204; line 126 touched by the diff), still present: parts (b) and (c) use the same operations as the third worked example (compression ratio from a swept-volume factor with the clearance volume fixed; mean piston speed scaling with stroke). Parts (a) and (d) carry the transfer. The pointer fix did not change the operations shown.",
+              "evidence": "Part 3 steps 1, 3, 4 vs Q11 (b), (c).",
+              "correction": "None required; do not read Q11 as transfer in all five parts.",
+              "status": "open",
+              "id": "L02-F240",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:131-132 (Part 2 steps 1-2)",
+              "description": "Carried, not re-checked (former L02-F225, merged with former L02-F198): Step 1 converts only the 1.2 cm difference to 12 mm. Step 2 then uses 132 mm for the new stroke, a conversion the page has not shown.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F241",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:131, 133 (Part 2 steps 1 and 3)",
+              "description": "Carried, not re-checked (former L02-F226, merged with former L02-F199): (1) Step 1 works out 13.2 − 12 = 1.2 cm without saying it is the 1.2 cm found in Part 1. (2) Step 3 splits the extra 12 mm evenly but does not say the middle of the travel stays put because the rod is unchanged at that point, and step 5 then offers a shorter rod.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F242",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:131-133 on narrow screens; tools/build_site.py FORMULA_SPACE",
+              "description": "Carried, not re-checked (former L02-F227, merged with former L02-F200): Measured with all steps open: at 375 px none of the worked example's sums or units break. At 496 px, '60 mm' in '120 ÷ 2 = 60 mm' and '6 mm' in Part 2 step 3 split between number and unit. Operators are joined by no-break spaces, but numbers are not joined to their units, so such splits can occur at other widths.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F243",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md Core definitions and Core mechanism; visuals FIG-L02",
+              "description": "Carried, not re-checked (former L02-F232, merged with former L02-F206 and L02-F208): the picture-first explanations (crank end-on, swept floor, lever arm) depend on FIG-L02 being approved in its own review, and that set has changed since its last approval. A dependency, not a defect.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F244",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L02.md:118 (formula line on a phone)",
+              "description": "Carried, not re-checked (former L02-F207): At 375 px the line 'V_c = V_s ÷ (CR − 1)' breaks between 'CR −' and '1)', so the bracket is split across two lines.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F245",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L02.md:160-163 ('On your own') vs assessments/L02.json Q10 (a)-(b)",
+              "description": "Carried, not re-checked (former L02-F231, merged with former L02-F205): 'On your own' practises Q10(a)-(b)'s operation (new ratio after a change in clearance volume, and why a small change matters) on other numbers. It is not a leak: Q10 adds the cut depth, the consequences and the gasket choice. Noted so that Q10(a)-(b) is not read as fully independent evidence.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F246",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 (d) rubric, force-and-arm route",
+              "description": "Carried, not re-checked (former L02-F233, merged with former L02-F209 and L02-F211): the route takes the arm as proportional to crank radius 'to first order'. At fixed rod length the arm at a given angle falls slightly more than 12%, so a learner who raises this is right and should not be marked down.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F247",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L02.json Q11 criterion (d)",
+              "description": "Carried, not re-checked (former L02-F234, merged with former L02-F210 and L02-F212): the rubric does not say whether naming the larger piston area, without comparing it with the shorter arm or giving a net direction, is full or partial credit.",
+              "evidence": "Carried.",
+              "correction": "As before.",
+              "status": "open",
+              "id": "L02-F248",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:01:06+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "ad74c316fedd3be6311841f4469f14f2eb59f4ba9415abed6b779c21aa7274d2",
+        "notes": "",
+        "open_findings": [
+          "L02-F235",
+          "L02-F236",
+          "L02-F237",
+          "L02-F238",
+          "L02-F239",
+          "L02-F240",
+          "L02-F241",
+          "L02-F242",
+          "L02-F243",
+          "L02-F244",
+          "L02-F245",
+          "L02-F246",
+          "L02-F247",
+          "L02-F248"
+        ]
+      }
     }
   ]
 }

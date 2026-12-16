@@ -3280,6 +3280,103 @@
           "L01-F247"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:01:04+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:01:04+00:00",
+          "content_hash": "87463549c9c8f3156580e7131d2f6f58452f1939f4988fa8d7bec32427435aa7",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "technical",
+            "scope": "delta",
+            "since": "5774cf8",
+            "notes": "Delta review of L01 since 5774cf8, read in worktree C:/src/tutorkit/.claude/worktrees/takeaway (HEAD 3052606). git diff 5774cf8 HEAD shows changes only in claims/L01.json (the 'where' fields of L01-C31 and L01-C45); lessons/L01.md and assessments/L01.json are unchanged. Gate A examined in depth for the changed material: both new locators checked against the current lesson text (worked example 4 title at L01.md:77, its steps at :78-:82, Counterexamples 'Off by one tooth' at :92). No claim text, status, kind, citation or note changed, so no source page needed re-reading; the reasoning chains were not re-derived (approval covers them). Gates B-D: light pass only; no learner-facing or bank text changed. A second reviewer covers teaching for this artifact in this round, so only Gate A leftover notes are carried here; the Gate B and D leftovers (F241-F247) are left to that reviewer. Duplicate carried Gate A notes were already merged by the packet (F238 covers F196/F209/F222/F230; F239 covers F197/F199/F210/F212/F223/F231; F240 covers F198/F200/F211/F213/F224/F232); those three are carried once each. verified_previous is empty because the packet says this is a new cycle."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "none re-read: the change is to claim locators only; claim texts, citations and notes are unchanged",
+            "repository: courses/engine-mechanics/lessons/L01.md lines 50-105; claims/L01.json 'where' fields and C31/C45 records; validation/L01.changes.json; git diff 5774cf8 HEAD"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The only changes since 5774cf8 are the 'where' locators of L01-C31 and L01-C45. Both now name the current worked-example title, which exists at L01.md:77, and the parts they name (the second mechanic's fault with its assumption and plausibility steps; the first mechanic's half-cam-turn step; the 'Off by one tooth' opening clause) all exist and carry what the claims say. The manifest's 'framing' label is accurate: no fact, number or condition changed. One new note: the ledger still mixes locator conventions (C39 'Worked example 3', C31/C45 claim texts 'Worked example 4, claim 1/2', and the labels 'assumption'/'plausibility check' that the page shows as question leads); three Gate A notes are carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C31 and L01-C45 ('where' and 'text'); L01-C39 'where' (line 855)",
+              "description": "Re-check of the ledger part of former L01-F246 (material changed by this diff). The C31 and C45 locators no longer use 'claim 1'/'claim 2' and resolve correctly to the worked example's title and steps. Some old labels are still in the ledger: (1) the 'where' parts 'assumption' and 'plausibility check' are not labels on the page; the matching steps are headed 'When can the pump be half a turn off?' and 'How would a mistimed pump show up?'; (2) the claim texts of C31 and C45 still open 'Worked example 4, claim 2' / 'claim 1'; (3) C39's 'where' still says 'Worked example 3 (which TDC)'. Everything still resolves (the page numbers the list items, and the mechanics' claims are in the example's opening), so this is record-keeping only; nothing taught is wrong.",
+              "evidence": "L01.md:77 title 'which \"half a turn\" errors are real?'; L01.md:81-82 step leads; claims/L01.json:657, :855, :985",
+              "correction": "Optional: in the C31 locator use the step leads (or 'when the pump sends fuel; when it can be half a turn off; how it shows up'); change C39's 'where' to 'Worked example: which TDC is this?'; at the next text revision of C31/C45 replace 'Worked example 4, claim 1/2' with the title and 'the first/second mechanic's claim'.",
+              "status": "open",
+              "id": "L01-F248",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Carried, not re-checked (former L01-F238): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: optionally qualify for valves in the cylinder head.",
+              "status": "open",
+              "id": "L01-F249",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F239): The citation loc for TM p. 4-55 says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: strike or annotate the old chain step (3) text.",
+              "status": "open",
+              "id": "L01-F250",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F240): The Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: confirm on the page image or drop the numbers from the citation.",
+              "status": "open",
+              "id": "L01-F251",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:01:06+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "87463549c9c8f3156580e7131d2f6f58452f1939f4988fa8d7bec32427435aa7",
+        "notes": "",
+        "open_findings": [
+          "L01-F248",
+          "L01-F249",
+          "L01-F250",
+          "L01-F251"
+        ]
+      }
     }
   ]
 }

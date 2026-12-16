@@ -1449,6 +1449,114 @@
           "L03-F155"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:01:02+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:01:02+00:00",
+          "content_hash": "bb3ff3364ad4a33dab36aad44e7e1826f1c8bf30fe318486957485240f01451b",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "teaching",
+            "scope": "delta",
+            "since": "5774cf8",
+            "notes": "Delta review of the takeaway worktree (HEAD 3052606) against 5774cf8. git diff --stat confirms the only change in L03's artifact files is the two added lines at L03.md:264-265; the bank (assessments/L03.json) and the claims ledger are unchanged. Gates B, C and D examined in depth for the changed material: the new visible line before the closed step 'Is the long-stroke design \"torquey\"?' and its surroundings (L03.md:217-268), including what is visible with every step closed, whether the step lead now stands alone, and whether the reference back to the reversal example resolves (title at L03.md:173, site named at L03.md:175). Gate A only as noticed: the new line repeats an attribution the approved closed body already made ('What the site calls a \"torquey\" long-stroke engine') and adds no fact, number or condition; spine/howengineswork-car-engines.json hew-03 lists 'Bore, stroke, character' and the curriculum rationale (line 331) records the unit's long-stroke/torque claim; the word 'torquey' itself was not checked against the website (not catalogued locally). Leftovers: the packet names a second (technical) reviewer for this artifact in this round, so only the Gate B, C and D leftover notes are carried here; the Gate A notes (former L03-F132/F145, F133/F146, F134/F147, F135/F148, F136/F149) are left to that reviewer. Duplicate leftovers were merged: F139+F151, F140+F141+F152, F142+F153, F143+F154, F144+F155. Former L03-F150 (the only leftover whose material the diff changed) was re-checked and is resolved: the open line now states whose word 'torquey' is before the closed step, without giving away the step's answer. As the packet instructs for a new cycle, verified_previous is left empty and still-present defects are reported as new findings. Line numbers in carried notes are as previously recorded; lines after L03.md:264 have shifted by 2."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "Repository files only (no source texts needed for the teaching focus): courses/engine-mechanics/lessons/L03.md (lines 173-214, 215-272, 288), git diff 5774cf8 HEAD for L03 lesson, bank and claims, courses/engine-mechanics/claims/L03.json (grep for site/spine claims), courses/engine-mechanics/spine/howengineswork-car-engines.json (hew-03 entry), courses/engine-mechanics/curriculum.json rationale for hew-03"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The single change, a visible line naming the How Engines Work website as the source of the word 'torquey' before the closed step on the long-stroke design, is framing as the manifest says: it restates an attribution the approved closed body already made, gives away nothing the closed step works out, and makes the step lead stand alone, resolving former L03-F150. Its reference back to the reversal example resolves. No new defects; the bank and ledger are untouched. Leftover Gate B, C and D notes are carried unchanged (merged where duplicated); the Gate A notes are left to the technical reviewer.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l02-figures.js:257-259 (built L02.html, swept-volume figure panel)",
+              "description": "Carried, not re-checked (former L03-F154, which carried L03-F143; merged as the same defect): The builder change sets V_s and V_c as subscripts in L02's lesson text, but the figure panel next to that text still shows the raw 'V_s + V_c', 'V_c alone' and 'V_s = (π/4) × B² × S'. So the same page now writes the same symbol two ways, and only one of them has the underscore. Unlike L03, L02 also never tells the reader what the lowered label means.",
+              "evidence": "Carried from the previous cycle; not re-checked (material untouched by this diff).",
+              "correction": "Render the figure labels with the same subscript style as the text, or say once what the lowered label means.",
+              "status": "open",
+              "id": "L03-F156",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:278-281 (On your own: working backwards from a requirement); L03-O4",
+              "description": "Carried, not re-checked (former L03-F152, which merged L03-F140 and L03-F141, the same defect): the only independent O4 practice is a compute step on the speed limit and displacement geometry; torque proportional to displacement, power per piston area and judging 'long stroke = more torque' are seen only in the fully worked example before Q15(b)-(d) and Q16(c)-(d). Acceptable while advancement lets O4 stay 'developing'.",
+              "evidence": "Carried from the previous cycle; not re-checked (material untouched by this diff).",
+              "correction": "Optionally add a guided or independent step that asks the learner to judge a bore/stroke torque or power claim before the bank items.",
+              "status": "open",
+              "id": "L03-F157",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:310 (Check for understanding)",
+              "description": "Carried, not re-checked (former L03-F151, which carried L03-F139; merged as the same defect): the Check note still says every bank item uses different numbers and a different case from the worked examples, while Q15 reuses the 115 mm bore and 127 mm stroke of 'Worked example: wide and short, or narrow and tall?' and Q17 its 100 mm bore, and Q15 is the same kind of case (two equal-displacement bore/stroke designs). Operations differ (Q15 fixes rpm; the example fixes mean piston speed), so no leakage.",
+              "evidence": "Carried from the previous cycle; not re-checked (material untouched by this diff).",
+              "correction": "Either change Q15/Q17's numbers or soften the Check note's claim.",
+              "status": "open",
+              "id": "L03-F158",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q15 criterion 1, Q16 criteria (a) and (e)",
+              "description": "Carried, not re-checked (former L03-F153, which carried L03-F142; merged as the same defect): Q15's criterion 1 still writes '2 x L x N', and Q16's criteria still use '/(2L)' and 'proportional to 1/L', while the lesson writes the stroke as S. Learners never see the criteria and ledger C33 records the difference, but a tutor reading a criterion aloud would use a letter the page no longer uses for the stroke.",
+              "evidence": "Carried from the previous cycle; not re-checked (bank unchanged in this diff).",
+              "correction": "Write the stroke as S in the criteria (item version bump).",
+              "status": "open",
+              "id": "L03-F159",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q12(b) criterion 3; L03.md:31 (Prerequisite 2, area to bore)",
+              "description": "Carried, not re-checked (former L03-F155, which carried L03-F144; merged as the same defect): Now that the page teaches the step from area back to bore, a learner can answer Q12(b) by doubling the area and converting it back (2 × 0.0095 m², then ÷ 0.7854 and √, giving about 156 mm), without naming the √2 factor. Criterion 3 is written for the √2 route ('doubling force needs bore x sqrt(2)'), so a tutor could mark a correct, independent answer as partial. This is not a leak: the learner still has to see that twice the force needs twice the area, not twice the bore.",
+              "evidence": "Carried from the previous cycle; not re-checked (material untouched by this diff).",
+              "correction": "Let criterion 3 accept either route (√2 factor or doubled area converted back).",
+              "status": "open",
+              "id": "L03-F160",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:01:06+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "bb3ff3364ad4a33dab36aad44e7e1826f1c8bf30fe318486957485240f01451b",
+        "notes": "",
+        "open_findings": [
+          "L03-F156",
+          "L03-F157",
+          "L03-F158",
+          "L03-F159",
+          "L03-F160"
+        ]
+      }
     }
   ]
 }

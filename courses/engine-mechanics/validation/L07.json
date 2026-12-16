@@ -818,6 +818,150 @@
           "L07-F102"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:01:03+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:01:03+00:00",
+          "content_hash": "9af643c6e799a2242cbc828866335be3c3afeac1fa0712ee7ebde8a0b363e52f",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "teaching",
+            "scope": "delta",
+            "since": "5774cf8",
+            "notes": "Delta review of the two reworded step leads in the L07 worked example (L07.md:103-104), read in worktree takeaway at 3052606. Gates B and D were examined in depth for the change: each lead stands alone; nothing visible before a step is opened gives away its result; the bodies, the facts and the step order are unchanged. Gate C was checked only for whether the change affects objective or item alignment; it does not. Gate A: both changed lines are framing as the manifest says, the step bodies are byte-identical, and no claim is touched; not examined further (a second reviewer covers it). verified_previous is empty because the packet says this is a new cycle. The leftover notes are carried for Gates B, C and D only, because the packet names a second reviewer for technical accuracy. Leftovers F091/F102 (Gate A) are left to that reviewer. Duplicate leftovers are merged into one finding each: F083/F094, F084/F095, F086/F097, F087/F098, F088/F099, F090/F101; F089/F100 merged and carried in F100's re-checked form. F085/F096 (minor) was re-checked: git diff 5774cf8..HEAD shows no change to courses/engine-mechanics/visuals, and the tools/build_site.py change (b73b6f4) only adds the closed takeaway step, so the issue is still present. F093 was re-checked because the diff changed those leads: resolved, not re-reported. F092 was re-checked because commit b73b6f4 (after 5774cf8) changed how the line renders: 'The idea to keep' is now the last closed step, with only its lead visible, so the visible conclusion it described no longer shows. Resolved, not re-reported."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "none: the change is framing only (two step leads); no source was needed. Read courses/engine-mechanics/lessons/L07.md:95-112, git diff 5774cf8..HEAD, git show b73b6f4 (commit message and file list)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The two changed step leads ('Which way does the leak go?', 'What does the leak do?') are neutral framing. They take the word 'leak' from the opening question, stand alone, and do not reveal the direction, timing or contents that steps 2-4 work out. The step bodies are unchanged, so no fact, condition or order changed and no claim mapping is involved. The earlier notes about the 'gas' leads (F093) and the open takeaway line (F092, fixed by the renderer change b73b6f4) are resolved. Only carried teaching notes and the known site-wide minor issue with figure label size remain.",
+          "findings": [
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L07.json:35 (Q38 (a))",
+              "description": "Carried, not re-checked (former L07-F083, merged with its duplicate L07-F094): Q38 (a)'s 'Which engine would you expect to lose more' still presupposes a difference and supplies the method (leftover F049, first half). Its second half is resolved: L07.md:32 now ends with the diesel-not-throttled reminder.",
+              "evidence": "Carried from the previous cycle; not re-checked under the delta rule.",
+              "correction": "Optional: ask whether the two engines differ, and why, without presupposing which loses more.",
+              "status": "open",
+              "id": "L07-F103",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L07.md:244 (Check note) with assessments/L07.json:85 (Q40 (a))",
+              "description": "Carried, not re-checked (former L07-F084, merged with its duplicate L07-F095): The new instruction splits Q40 (a) 'each engine in turn', but each engine's message still asks three things (what leaves with the head, what stays, what has to be undone and put right). It reads as one sorting task, so this is acceptable; it is the one listed part where a message still carries more than one question as worded.",
+              "evidence": "Carried from the previous cycle; not re-checked under the delta rule.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "L07-F104",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L07.md figures 'Lifters, as the manual draws them', 'Camshaft drives, as the manual draws them', photo figures",
+              "description": "Re-checked against the current files (former L07-F085, merged with its duplicate L07-F096), still present: Known site-wide issue, reported once: labels on photo figures and manual drawings are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px, too small to read without zooming. This delta does not touch the shared figure code.",
+              "evidence": "git diff --stat 5774cf8 HEAD -- courses/engine-mechanics/visuals is empty; the only tools/build_site.py change (b73b6f4) adds the closed takeaway step.",
+              "correction": "Site-wide fix in the shared figure code: larger label size, or a narrow-screen layout for labels.",
+              "status": "open",
+              "id": "L07-F105",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q43 (b)",
+              "description": "Carried, not re-checked (former L07-F086, merged with its duplicate L07-F097): Hard facing is still evidenced only by Q43 (b), a D1 unit item joining two page sentences; O2's D2 demand rests on Q38, Q39 and Q41. Not a defect.",
+              "evidence": "Carried from the previous cycle; not re-checked under the delta rule.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "L07-F106",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q42 (a), Q40 (c), Q39 (b)",
+              "description": "Carried, not re-checked (former L07-F087, merged with its duplicate L07-F098): Some sub-parts stay close to page text; another part of each item carries the reasoning. Unchanged by the touch-up.",
+              "evidence": "Carried from the previous cycle; not re-checked under the delta rule.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "L07-F107",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L07.md:126-151 (stop 6)",
+              "description": "Carried, not re-checked (former L07-F088, merged with its duplicate L07-F099): Stop 6 is still the longest chunk (about 830 words plus several figures) and opens session 2. The 'fresh charge' wording the same note named is gone.",
+              "evidence": "Carried from the previous cycle; not re-checked under the delta rule.",
+              "correction": "Optional: split stop 6 into two reading chunks.",
+              "status": "open",
+              "id": "L07-F108",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' button 'Worked example: worn exhaust guide'",
+              "description": "Carried, not re-checked (former L07-F100, merged with its earlier form L07-F089): the worked-example button is still reachable in stop 3 (figure introduced at L07.md:52), two stops before the worked example, and its caption states the gas going up the guide on the exhaust stroke; nothing assessed leaks. The page pointer at L07.md:106 does not state the direction.",
+              "evidence": "Carried from the previous cycle; not re-checked under the delta rule (the diff does not touch the figure or line 106).",
+              "correction": "Optional: hide the button's caption, or show the button only from the worked example.",
+              "status": "open",
+              "id": "L07-F109",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "curriculum.json L07-O1, L07-O3 with assessments/L07.json",
+              "description": "Carried, not re-checked (former L07-F090, merged with its duplicate L07-F101): Still uncovered by any essential criterion: O1's 'locate' and the names valve head, stem and spring; O3's overhead camshaft through rocker arms.",
+              "evidence": "Carried from the previous cycle; not re-checked under the delta rule.",
+              "correction": "Optional: add an essential criterion for these at the next substantive revision.",
+              "status": "open",
+              "id": "L07-F110",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:01:07+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "9af643c6e799a2242cbc828866335be3c3afeac1fa0712ee7ebde8a0b363e52f",
+        "notes": "",
+        "open_findings": [
+          "L07-F103",
+          "L07-F104",
+          "L07-F105",
+          "L07-F106",
+          "L07-F107",
+          "L07-F108",
+          "L07-F109",
+          "L07-F110"
+        ]
+      }
     }
   ]
 }

@@ -4125,6 +4125,155 @@
           "L04-F250"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:01:02+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:01:02+00:00",
+          "content_hash": "85fd873a2222a83b4ae2e22ac3cb03bf708b205f3eb8aab6c1e33edd96aac3d1",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "teaching",
+            "scope": "delta",
+            "since": "5774cf8",
+            "notes": "Delta review of L04 since 5774cf8, read in worktree takeaway (HEAD 3052606). Gates B, C and D examined in depth for the changed material; Gate A only noticed. The diff removes the closed step 'Where does a healthy engine start?' from worked example 1 and moves its one new sentence ('That is inside Heywood's \"usually less than one percent\".') into the visible opening, word for word; the 0.5% at 1800 rpm was already in the opening. L04-C23's 'where' now reads 'worked example 1 (the opening)', which matches the lesson. No other file in the course (claims, bank, figure claims, lesson) still refers to the removed step. Nothing visible in the opening gives away a closed step's result (0.5%, 1800 rpm, 3x gap and 150 rpm are givens; 1.5%, 12x, 18%, 6% and 17% stay in closed steps). Each remaining step lead stands alone. Former L04-F218 (closed step repeating the opening) is resolved by this change and is therefore not reported again. The packet names a second reviewer for technical accuracy this round, so only leftover notes of my own focus (Gates B, C, D) are carried; the Gate A leftovers (former L04-F162-F166, F177-F181, F191-F194, F201-F205, F213-F217) are left to that reviewer. Duplicate leftover notes describing the same defect are merged, each merged finding listing the former ids. Removing one line shifted later line numbers by one: worked example 2's boundary step is now line 102, practice 3's tutor note line 112, On your own lines 113-114. verified_previous is empty because the packet says this is a new cycle. No source files were needed: the moved sentence and the claim text and citation are unchanged.",
+            "examined_in_depth": [
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "none: the changed lines restate an unchanged claim (L04-C23, heywood-1e p. 195) whose text, status and citation are unchanged; lesson line 65 already gives the same Heywood figure"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The change removes a closed step of worked example 1 that only repeated the opening and moves its one new sentence, unchanged, into the opening; the L04-C23 locator now names the opening correctly. No fact, number or qualifier changed, nothing visible gives away a closed step's result, and no reference points at the removed step. Former L04-F218 is resolved. Only carried teaching notes remain, merged where duplicated.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L04.md:95-107, 113-114 (worked examples 1-2; On your own: all four low)",
+              "description": "Re-checked against the current files (former L04-F169, L04-F184, L04-F196, L04-F207, L04-F221, L04-F231, L04-F239, L04-F245; merged, same defect; re-checked because worked example 1 changed), still present: worked example 1 still compares running with cranking, not one crank with a slower one or a cold engine with a warm one, and its closing line is about saying what a model leaves out, not about questioning a measurement. Worked example 2 still teaches listing boundaries. The On your own tutor note (line 114, unchanged) still gives no hint path if the learner stalls after ruling out the shared seals. A bounded D2 transfer step, so the risk stays small.",
+              "evidence": "WE1 now has steps: what sets the leak, wear, cranking speed, trust, limits; closing line unchanged.",
+              "correction": "Optional: add a one-line hint path to the On your own tutor note (e.g. ask what all four readings share besides the engine).",
+              "status": "open",
+              "id": "L04-F251",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L04.md:113-114 (On your own: all four low, and tutor note)",
+              "description": "Carried, not re-checked (former L04-F168, L04-F183, L04-F220, L04-F230; merged, same defect): the tutor note says four separate faults of about equal size are unlikely and then keeps even wear of all rings and walls as possible without naming the shared cause (the same hours of running), and it does not use the prompt's observation that the engine 'runs as it did before', which weighs against a sealing loss large enough to cost power and supports the check-conditions explanation.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional: name the shared cause of even wear and use 'runs as it did before' in the expected answer.",
+              "status": "open",
+              "id": "L04-F252",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js:153 (Ring grooves tooltip, Close-up A)",
+              "description": "Carried, not re-checked (former L04-F170, L04-F172, L04-F185, L04-F187, L04-F197, L04-F208, L04-F222, L04-F224, L04-F232, L04-F234, L04-F240, L04-F246; merged, same defect): leftover from L04-F060: the lesson lead-in is fixed ('a little room to move'), but the tooltip still says the ring has room 'above, below and behind it' over a drawing with no gap below. Read as room to move it is correct. Small risk.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional: align the tooltip with the drawing or with the lesson's 'a little room to move'.",
+              "status": "open",
+              "id": "L04-F253",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L04.md:77 (Core mechanism 7, side-view sentence); visuals/figures.json FIG-L04 cylinder caption",
+              "description": "Carried, not re-checked (former L04-F171, L04-F173, L04-F186, L04-F188, L04-F198, L04-F209, L04-F223, L04-F225, L04-F233, L04-F235, L04-F241, L04-F247; merged, same defect): still present from L04-F052: the side-view sentence asks the learner to picture each liner's top standing above the block's flat top surface, while the cylinder drawing's caption says this small height is not shown, so this mechanism's key picture is not drawn.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional: draw an exaggerated, labelled protrusion or point the sentence at a figure that shows it.",
+              "status": "open",
+              "id": "L04-F254",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L04.md:65 (gasoline note)",
+              "description": "Carried, not re-checked (former L04-F212, L04-F250; merged, same defect): the note opens with two 'On ...' phrases in a row ('On a gasoline engine.' then 'On an engine that mixes its fuel and air before the cylinder, as most gasoline engines do, ...'). The first sentence is long for a novice, and the qualifier comes before the point. It is still clear, and L01 has already said that a gasoline engine compresses a fuel-air mixture.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional: put the point first and the qualifier after it.",
+              "status": "open",
+              "id": "L04-F255",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "L04-O4; assessments/L04.json (Q25 only)",
+              "description": "Carried, not re-checked (former L04-F167, L04-F182, L04-F195, L04-F206, L04-F219, L04-F229, L04-F238, L04-F244; merged, same defect): O4 is evidenced by Q25 alone: no other L04 bank item lists L04-O4, so one answer on one scenario decides O4. The advancement criteria let O4 stay 'developing', and the later lessons on starting and troubleshooting (formerly 'M08') are named as revisiting it.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional: add a second O4 item on a different scenario.",
+              "status": "open",
+              "id": "L04-F256",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L04.json Q24 v5 prompt (c)",
+              "description": "Carried, not re-checked (former L04-F174, L04-F175, L04-F189, L04-F190, L04-F199, L04-F210, L04-F226, L04-F227, L04-F236, L04-F237, L04-F242, L04-F248; merged, same defect): part (a) asks 'which leaks could follow' (plural) and criterion (c) says to judge each predicted leak, but prompt (c) asks how 'it' would show. A learner who predicted two leaks may answer for only one. The criterion already handles several predictions, so this is a wording point only; it leaks nothing.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional: make prompt (c) say 'each leak you predicted'.",
+              "status": "open",
+              "id": "L04-F257",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L04.json Q25 v4 criterion (b) and (c); lessons/L04.md:65",
+              "description": "Carried, not re-checked (former L04-F176, L04-F200, L04-F211, L04-F228, L04-F243, L04-F249; merged, same defect): the note teaches a second way the oil gets thinned: fuel leaking past the rings. Q25's machine B has the oil level creeping up, and criterion (b) credits 'any taught path', so a learner may offer fuel in the oil as one of the two paths. It cannot account for machine B's coolant loss, so it does not meet 'could explain it', and the note is about gasoline engines warming up in normal amounts. A learner might also borrow 'in normal amounts this does no harm' for (c). The criteria as written still grade both cases correctly; this is a grading watch-point, not a leak.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional: add a line to criterion (b) saying fuel in the oil does not explain the coolant loss.",
+              "status": "open",
+              "id": "L04-F258",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:01:06+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "85fd873a2222a83b4ae2e22ac3cb03bf708b205f3eb8aab6c1e33edd96aac3d1",
+        "notes": "",
+        "open_findings": [
+          "L04-F251",
+          "L04-F252",
+          "L04-F253",
+          "L04-F254",
+          "L04-F255",
+          "L04-F256",
+          "L04-F257",
+          "L04-F258"
+        ]
+      }
     }
   ]
 }

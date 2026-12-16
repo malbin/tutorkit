@@ -1904,6 +1904,91 @@
           "L09-F047"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:01:05+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:01:05+00:00",
+          "content_hash": "afbd867ef155a326b7405d454ef446119edd5a2f2a80c86f3ac4d80eb70899e0",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "technical",
+            "scope": "delta",
+            "since": "5774cf8",
+            "notes": "Delta review in worktree C:/src/tutorkit/.claude/worktrees/takeaway (HEAD 3052606). The diff for L09 is three record lines: L09-C23 'where', L09-C57 'where', and the curriculum.json L09 plan_note (two Q52 letters). No lesson text, bank item or claim text changed (git diff 5774cf8 HEAD on lessons/L09.md and assessments/L09.json is empty). Gate A examined in depth: each changed locator checked against the current headings of lessons/L09.md (lines 65, 147, 157) and against Q52 v3; the plan_note letters checked against Q52's parts. No source pages were needed, because no claim text, number or citation changed. Gates B-D: light pass only; nothing in the diff is learner-facing. Carried notes: the packet names a second (teaching) reviewer this round, so only Gate A notes are carried here; the Gate B/C/D notes (former L09-F033 to F038, F042 to F047) are left to that reviewer. The one leftover minor (Gate D, Q52(e)) was re-checked as the rule requires and is reported again below. Where several leftovers describe the same defect they are merged, as stated in each finding. verified_previous is empty because the packet says this is a new cycle."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "repository: courses/engine-mechanics/lessons/L09.md (headings; lines 65-77, 155-161), assessments/L09.json (Q52 v3), claims/L09.json (all 'where' fields; C23, C24-C26, C56, C57), curriculum.json L09 plan_note; git diff 5774cf8 HEAD",
+            "no catalogued source pages read: the diff changes no claim text, number or citation"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The three changed record lines are correct: L09-C23's locator now names the current heading 'Core mechanism, continued: the throttle and part load', item 2, which states the claim, and Q52(e) does rely on it; L09-C57's locator names the current heading, under which the 4000 rpm practice sits; the plan_note's Q52(d) and Q52(c) now match the bank. Nothing learner-facing changed. Left open: C57's text still says '1.6 times for twice the speed', many other claim locators still use the shortened old headings, and the Q52(e) scoring minor carried from before (unchanged, left to the teaching reviewer's judgment).",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L09.json L09-C57 text",
+              "description": "Re-checked (former L09-F030 and L09-F040, same defect, merged; the diff touched C57, C23 and the plan_note). Partly resolved: C23's 'where' now includes Q52(e) and the current heading; the plan_note now reads Q52(d) for the pumping work run backwards and Q52(c) for the diesel's reason, matching Q52 v3, and no longer uses old running numbers. Still present: C57's text says the advance grows 'about 1.6 times for twice the speed', which can be confused with L09-C56's 1.6 times the crank degrees at four times the speed. The arithmetic (22 / 14 = 1.57) is right. Not learner-facing.",
+              "evidence": "C57 text 'about 1.6 times for twice the speed'; C56 text 'about 1.6 times as many crank degrees at 4 times the speed'",
+              "correction": "Recommended: reword C57 to 'the advance grows from 14 to 22 degrees (22/14 = 1.57) for twice the speed, against 28 in proportion', or otherwise avoid repeating the 1.6 figure.",
+              "status": "open",
+              "id": "L09-F048",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L09.json 'where' of L09-C09, C11, C12, C21, C22, C24, C25, C26, C27, C28, C55, C56, C58, C59, C60, C61, C62, C63, C69",
+              "description": "The locator fix was applied only to C23 and C57. Nineteen other claims still name the shortened old headings 'Core mechanism, continued: the throttle', 'Worked examples, continued' and 'Core mechanism, continued: knock', which the manifest treats as wrong for C23 and C57. Each is still an unambiguous prefix of a current heading, so every reference can be found; the records are just inconsistent with each other. Not learner-facing.",
+              "evidence": "e.g. L09-C24 where 'Core mechanism, continued: the throttle 2'; L09-C56 where 'Worked examples, continued (Partly guided: the same engine at 4000 rpm)'; lesson headings at L09.md:65, 117, 147",
+              "correction": "Recommended: correct the remaining locators to the full current headings in one pass, or accept the prefixes as a convention and leave C23/C57 as they are.",
+              "status": "open",
+              "id": "L09-F049",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "assessments/L09.json Q52(e) (version 3)",
+              "description": "Re-checked (former L09-F031, L09-F032 and L09-F041, same defect, merged); the diff does not touch Q52, so it is still present. The prompt asks only 'Which of the two loads is the heavier one? Explain.' Full credit also needs which way the pumping work goes as the throttle closes, and 'the higher pressure means more air' is scored partial, so an answer that fully meets the prompt as asked would be recorded as partial. The criterion's physics is correct: 39 J / 0.0006 m3 = 0.65 bar, so 0.38 bar; 12 J / 0.0006 m3 = 0.20 bar, so 0.83 bar; the 12 J load is the heavier. The new C23 locator correctly maps Q52(e) to the throttle claim. Judgment on the scoring is left to the teaching reviewer.",
+              "evidence": "Q52(e) prompt 'Which of the two loads is the heavier one? Explain.'; criterion 'including which way the pumping work goes as the throttle closes'",
+              "correction": "Either make the prompt ask for the pumping-work direction, or accept the named load with the throttle-to-pressure reason as full credit and make the direction credit-not-required.",
+              "status": "open",
+              "id": "L09-F050",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:01:07+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "afbd867ef155a326b7405d454ef446119edd5a2f2a80c86f3ac4d80eb70899e0",
+        "notes": "",
+        "open_findings": [
+          "L09-F048",
+          "L09-F049",
+          "L09-F050"
+        ]
+      }
     }
   ]
 }

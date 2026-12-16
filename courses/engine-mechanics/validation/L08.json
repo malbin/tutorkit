@@ -1403,6 +1403,67 @@
           "L08-F102"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T13:01:05+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T13:01:05+00:00",
+          "content_hash": "77a60e8f1e9447c9587758853deba9ecd4c1f143bc668b8721ae58428d49ab82",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "technical",
+            "scope": "delta",
+            "since": "5774cf8",
+            "notes": "Delta review in worktree C:/src/tutorkit/.claude/worktrees/takeaway (HEAD 3052606). For L08 the only change since 5774cf8 is the 'where' field of claim L08-C44; `git diff 5774cf8 HEAD` shows no change to lessons/L08.md or assessments/L08.json. Gate A examined in depth: each locator in the new 'where' checked against the current lesson and bank: the introduction (L08.md:195, restates the claim), the lead of 'Worked example: the DOE timing on the six' (L08.md:197, 'closed and well clear of opening or closing'), step 4 (L08.md:205), its 'The idea to keep' line (L08.md:212), 'On your own: the second position' (L08.md:221-224, asks which valves are well clear and which too near) and Q48 (a) and (b) (prompt and criteria require 'well clear', not only closed). All headings and titles exist verbatim; each named place states or uses what C44 says and nothing more; claim text, status, kind and citations are unchanged, so sources were not re-read. The manifest marks the change as framing (a record locator, no learner-facing text), which is correct. Gates B-D: light pass only; nothing learner-facing changed for L08. Leftover handling: the packet names a second reviewer (instruction and assessment design) for this round, so only Gate A notes are carried here; the B and D notes (F089-F094, F097-F102) are left to that reviewer. Former L08-F095 (A, note; C44 'where' did not name the lead or 'The idea to keep' and used the old heading) is the material this delta changed: re-checked and resolved, so it is not reported again. Former L08-F088 and L08-F096 (B, minor) describe the same defect and are merged into one finding: re-checked lightly by confirming that no figure code or visuals changed since 5774cf8 (git diff --stat on tools/ and courses/engine-mechanics/visuals shows only the worked-example reveal and the English-review tool), so the defect is still present. verified_previous is empty because the packet says this is a new cycle; the disposition of every leftover is stated here instead."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "none re-read: the delta changes only a locator; claim text and citations of L08-C44 are unchanged and covered by the prior approval",
+            "repository: courses/engine-mechanics/lessons/L08.md:194-224; courses/engine-mechanics/assessments/L08.json Q48 (lines 133-163); courses/engine-mechanics/claims/L08.json L08-C44; git diff 5774cf8 HEAD"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The only L08 change since 5774cf8 is the 'where' locator of claim L08-C44. Every place it now names exists under that exact heading or title and states or uses what the claim says, without going beyond it; the former bookkeeping note F095 is resolved. No learner-facing text changed. The site-wide small-label issue on photo figures and manual drawings (former F088/F096, minor) is still present and carried as one finding.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L08.md figures 'Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it' (merges former L08-F088 and L08-F096, same defect; leftovers F006, F027, F044, F071, F079)",
+              "description": "Re-checked against the current files (former L08-F096, merged with L08-F088), still present: known site-wide issue, reported once: labels on the photo figures and manual drawings are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px. The shared figure code is unchanged and this delta does not touch it.",
+              "evidence": "git diff --stat 5774cf8 HEAD -- tools courses/engine-mechanics/visuals: only build_site.py (worked-example reveal), english_review.py and two tests changed; no figure or label code.",
+              "correction": "Fix once in the shared figure code (larger label size or scaling at narrow widths); not a blocker for this delta.",
+              "status": "open",
+              "id": "L08-F103",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T13:01:07+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "77a60e8f1e9447c9587758853deba9ecd4c1f143bc668b8721ae58428d49ab82",
+        "notes": "",
+        "open_findings": [
+          "L08-F103"
+        ]
+      }
     }
   ]
 }
