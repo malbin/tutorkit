@@ -1,12 +1,15 @@
 """The exploded view's "Follow the push" steps (FIG-L02): what they say is on file as a claim, they never start by
 themselves, and (with a browser on this machine) they step through the parts in order, marking each one, and leave nothing
-marked when they end or when the names practice starts.
+marked when they end or when the names practice starts. The big end, marked by itself, shows on the drawing. On the
+lever-arm figure, at every whole degree and each rod length, the crankpin's and crank throw's leaders cross neither the
+lever arm, the line of the rod's push nor any other leader, and pass clear of them and of the other labels.
 
 The browser part builds the lesson page into a temporary folder and drives the steps the way a learner would: the buttons,
 a hover and a tap on another part, Back, Next, Done and the names practice. Without Edge, Chrome or Chromium the browser
 tests are skipped."""
 import html
 import json
+import math
 import re
 import subprocess
 import tempfile
@@ -24,9 +27,9 @@ STEPS = [
     (["pin"], "Piston pin", "It passes through the piston and the upper end of the rod, so the push goes into the rod."),
     (["rod", "rodUpper", "bigEnd"], "Connecting rod", "It carries the push down along its length."),
     (["bigEnd", "rodShellU", "rodCap"], "Big end, rod bearing and rod cap", "The top half of the big end pushes on the crankpin through the upper bearing shell; the cap holds the big end together round the pin."),
-    (["crankpin"], "Crankpin", "It takes the push, one crank radius away from the crankshaft's center line."),
-    (["crankpin", "throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals, and any turning effect passes through them to the journals."),
-    (["mainJ", "mainShell"], "Main journals", "They sit on the line the crankshaft turns about, and turn in the main bearings."),
+    (["crankpin", "radius", "centerLine"], "Crankpin", "It takes the push, one crank radius away from the crankshaft's center line."),
+    (["crankpin", "throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals and carry the push to them."),
+    (["mainJ", "mainShell", "centerLine"], "Main journals", "They sit on the line the crankshaft turns about and press on the main bearings, which the block holds."),
 ]
 
 
@@ -76,9 +79,13 @@ async function drive(out) {
   const partNode = k => svg.querySelector(`[data-part="${k}"][role="img"]`);
   const at = (k, type) => { const r = partNode(k).getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }; };
   out.rest = state();
+  const be = svg.querySelector('[data-part="bigEnd"][role="img"] polygon');
+  out.bigEndFill = getComputedStyle(be).fill;
+  out.rodFill = getComputedStyle(svg.querySelector('[data-part="rod"][role="img"] polygon:last-of-type')).fill;
   b("go").click(); await wait(200);
   for (let k = 0; k < 7; k++) {
     const s = state(); s.backDisabled = b("back").disabled; s.height = lineBox.getBoundingClientRect().height;
+    s.bigEndFaded = svg.querySelector('[data-part="bigEnd"][role="img"]').matches("svg.push-on > .fig-part:not(.fig-hot)");
     out.steps.push(s);
     if (k < 6) { b("next").click(); await wait(20); }
   }
@@ -112,6 +119,30 @@ async function drive(out) {
   out.practiceLate = live.textContent;
   [...document.querySelectorAll(".np-exit")].find(shown).click(); await wait(200);
   out.leftPractice = state(); out.leftPush = shown(fig.querySelector(".fig-push"));
+  leverSweep(out);
+}
+// the lever-arm figure at every whole degree for each rod length: the lines and label boxes, in drawing units
+function leverSweep(out) {
+  const fig = document.querySelector('[data-figure="lever-arm"]'), svg = fig.querySelector("svg");
+  const slider = fig.querySelector('input[data-a="th"]');
+  const ln = n => ["x1", "y1", "x2", "y2"].map(a => +n.getAttribute(a));
+  const lab = k => svg.querySelector(`g[data-part="${k}"][aria-hidden="true"]`);
+  const box = g => { if (!g || g.style.display === "none") return null; const b = g.querySelector("text").getBBox(); return [b.x, b.y, b.x + b.width, b.y + b.height]; };
+  out.lever = [];
+  for (const R of ["3", "3.5", "4"]) {
+    fig.querySelector(`[data-r3="${R}"]`).click();
+    for (let th = 0; th <= 180; th++) {
+      slider.value = th; slider.dispatchEvent(new Event("input"));
+      const armG = svg.querySelector('[data-part="arm"][role="img"]'), sq = armG.querySelector("path").getAttribute("d");
+      const cp = svg.querySelector('[data-part="crankpin"][role="img"] circle');
+      const rec = { R: +R, th, arm: ln(armG.querySelector("line")), square: sq ? sq.match(/-?[\d.]+/g).map(Number) : [],
+        rodLine: ln(svg.querySelector('[data-part="rodLine"][role="img"] line')), pin: [+cp.getAttribute("cx"), +cp.getAttribute("cy"), +cp.getAttribute("r")],
+        journal: [150, 330, 9], leaders: {}, boxes: {} };
+      for (const k of ["crankpin", "crank", "rod", "pin", "journal", "wall"]) { const l = lab(k).querySelector("line"); if (l) rec.leaders[k] = ln(l); }
+      for (const k of ["crankpin", "crank", "rod", "pin", "journal", "wall", "arm", "piston"]) rec.boxes[k] = box(lab(k));
+      out.lever.push(rec);
+    }
+  }
 }
 </script>"""
 
@@ -192,9 +223,85 @@ class FollowThePush(unittest.TestCase):
         self.assertEqual(self.out["practiceLate"], "")
         self.assertEqual(self.out["practiceHot"], [])
 
+    def test_the_big_end_shows_when_marked(self):
+        """The big end is drawn in the rod's colour over the rod (not a see-through overlay), and it is not faded in the
+        steps that mark it."""
+        self.assertNotIn(self.out["bigEndFill"], ("transparent", "none", "rgba(0, 0, 0, 0)"))
+        self.assertEqual(self.out["bigEndFill"], self.out["rodFill"])
+        for k, s in enumerate(self.out["steps"]):
+            self.assertEqual(s["bigEndFaded"], "bigEnd" not in STEPS[k][0], k)
+
+    def test_lever_arm_leaders_stay_clear(self):
+        """At every whole degree and each rod length, the crankpin's and crank throw's leaders (outside the crankpin's
+        circle) cross no lever arm, line of the rod's push or other leader, keep at least 2 units from the drawn edge of
+        the lever arm, its right-angle mark and the rod's line, and run through no other label."""
+        recs = self.out["lever"]
+        self.assertEqual(len(recs), 3 * 181)
+        bad = []
+        for r in recs:
+            for k in ("crankpin", "crank"):
+                ax, ay, bx, by = r["leaders"][k]
+                a, b = (ax, ay), (bx, by)
+                if k == "crankpin":
+                    a = leave_circle(a, b, r["pin"][:2], r["pin"][2])
+                others = [(r["rodLine"], 0.75)]
+                if math.dist(r["arm"][:2], r["arm"][2:]) > 6:
+                    others.append((r["arm"], 2))
+                    sq = r["square"]
+                    others += [((sq[0], sq[1], sq[2], sq[3]), 0.75), ((sq[2], sq[3], sq[4], sq[5]), 0.75)]
+                others += [(v, 0.4) for n, v in r["leaders"].items() if n != k]
+                for (x1, y1, x2, y2), w in others:
+                    if seg_gap(a, b, (x1, y1), (x2, y2)) - w < 2:
+                        bad.append((r["R"], r["th"], k, "line", (x1, y1, x2, y2)))
+                for n, bx_ in r["boxes"].items():
+                    if bx_ and n != k and seg_box_gap(a, b, bx_) < 1:
+                        bad.append((r["R"], r["th"], k, "label", n))
+                if seg_gap(a, b, (150, 330), (150, 330)) < 9:
+                    bad.append((r["R"], r["th"], k, "journal"))
+        self.assertEqual(bad, [])
+
     def test_after_the_practice_the_control_is_at_rest(self):
         self.assertTrue(self.out["leftPush"])
         self.at_rest(self.out["leftPractice"])
+
+
+def _pd(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    q = dx * dx + dy * dy
+    t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / q)) if q else 0
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+
+def _crosses(a, b, c, d):
+    o = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+
+
+def seg_gap(a, b, c, d):
+    """Least distance between segments a-b and c-d (0 if they cross)."""
+    if _crosses(a, b, c, d):
+        return 0
+    return min(_pd(a, c, d), _pd(b, c, d), _pd(c, a, b), _pd(d, a, b))
+
+
+def seg_box_gap(a, b, box):
+    x0, y0, x1, y1 = box
+    if x0 <= a[0] <= x1 and y0 <= a[1] <= y1:
+        return 0
+    c = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    return min(seg_gap(a, b, c[i], c[(i + 1) % 4]) for i in range(4))
+
+
+def leave_circle(a, b, c, r):
+    """Where the segment from a (inside the circle) toward b leaves the circle about c of radius r."""
+    L = math.dist(a, b)
+    ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    fx, fy = a[0] - c[0], a[1] - c[1]
+    k, q = fx * ux + fy * uy, fx * fx + fy * fy - r * r
+    if q >= 0:
+        return a
+    s = -k + math.sqrt(k * k - q)
+    return (a[0] + ux * s, a[1] + uy * s)
 
 
 if __name__ == "__main__":

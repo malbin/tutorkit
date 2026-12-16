@@ -1,14 +1,384 @@
 {
   "artifact": "FIG-L02",
-  "since": "50df131",
-  "note": "Correction after round 3 (FAIL). 'Follow the push' step 5 states only that the crankpin takes the push one crank radius away from the crankshaft's center line. A full review follows, because the latest decision was not an approval.",
+  "since": "41e2d1d",
+  "note": "Delta against FIG-L02's last approval (cycle 12, content at 41e2d1d). FIG-L02 changes: 'Follow the push' steps 6 and 7 finish the path to the main bearings and the block, steps 5 and 7 also mark the lines they name, the big end shows when marked, and the lever-arm figure's crankpin and crank throw leaders keep clear of the lever arm and the rod's line. Also covered: the move of oneMove into figure-kit.js and Lesson 3's figure text in the shared figures.json (FIG-L03, approved in its own review). figures.css is unchanged since 41e2d1d.",
   "changes": [
     {
       "text": "It takes the push, one crank radius away from the crankshaft's center line.",
       "claims": [
         "FIG-L02-C24"
       ],
-      "why": "The old sentence gave a wrong condition for when the push turns the crankshaft."
+      "why": "Step 5's sentence is unchanged; the step now also marks the crank radius and the crankshaft center line, the two lines it names (FIG-L02-F479, F486)."
+    },
+    {
+      "text": "Its two side pieces hold the crankpin out from the main journals and carry the push to them.",
+      "claims": [
+        "FIG-L02-C24"
+      ],
+      "why": "Step 6 now carries the push on to the main journals (FIG-L02-F477); the old sentence passed on only 'any turning effect', which is zero at TDC, where the drawing stands."
+    },
+    {
+      "text": "They sit on the line the crankshaft turns about and press on the main bearings, which the block holds.",
+      "claims": [
+        "FIG-L02-C24",
+        "FIG-L02-C05"
+      ],
+      "why": "Step 7 now ends the path at the main bearings and the block (FIG-L02-F477, objective L02-O1, the lesson's force path L02-C01); it also marks the crankshaft center line it names (F479)."
+    },
+    {
+      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays l",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced motion the end state",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyboard focus while out",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "const HOLD = 2200, FADE = 700;",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"none\"; btn.setAttrib",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "if (!run) return;",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "if (o.clear) o.clear();",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "if (run) return;",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "if (o.start) o.start();",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "o.frame(still ? 1 : 0);",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "if (run !== me) return;",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.done() : o.done; }",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); retur",
+      "framing": true,
+      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+    },
+    {
+      "text": "// Clearances are in drawing units; a leader is checked only outside the crankpin's circle, where it leaves it",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const SLOT = { r1: { x: 210, y: 404 }, r2: { x: 210, y: 426 }, ru: { x: 210, y: 296 }, ll: { x: 98, y: 426 }, ",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const CLEAR = 3, CHAR = 7.8;                       // CHAR: width of one 13-unit monospace character",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const t = q ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / q)) : 0;",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const crosses = (a, b, c, d) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const gap = (a, b, c, d) => crosses(a, b, c, d) ? 0 : Math.min(segDist(a, c, d), segDist(b, c, d), segDist(c, ",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const boxGap = (a, b, [x0, y0, x1, y1]) => {",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "if (a.x >= x0 && a.x <= x1 && a.y >= y0 && a.y <= y1) return 0;",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const c = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "return Math.min(...c.map((p, i) => gap(a, b, p, c[(i + 1) % 4])));",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const t = -((P.x - O.x) * dx + (P.y - O.y) * dy) / (l * l), t1 = Math.max(1.1, t + 0.15);",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "// what a leader must keep clear of: [a, b, half its drawn width]",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const segs = [[{ x: P.x - 0.15 * dx, y: P.y - 0.15 * dy }, { x: P.x + t1 * dx, y: P.y + t1 * dy }, 0.75],   //",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "[{ x: O.x - 9, y: O.y }, { x: 90, y: O.y }, 0.4],                     // the main journal's leader",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "[{ x: P.x + 5, y: 260 }, { x: 210, y: 260 }, 0.4]];                   // the rod's leader (from the rod's edge",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const boxes = [[86 - 7 * CHAR, 315, 88, 344], [214, 252, 214 + 10 * CHAR, 282]];   // the main journal's and t",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "if (len > 6) {",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "segs.push([O, F, 2]);",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const ux = (O.x - F.x) / len, uy = (O.y - F.y) / len, rx = dx / l, ry = dy / l, q = 7;     // the right-angle ",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "segs.push([a, b, 0.75], [b, c, 0.75]);",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "if (len > 20) boxes.push([F.x + 16, F.y - 8, F.x + 16 + 9 * CHAR, F.y + 7]);   // the \"lever arm\" label",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const clearOf = (a, b) => Math.min(...segs.map(([p, q, w]) => gap(a, b, p, q) - w), ...boxes.map(x => boxGap(a",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const outside = (a, b) => {                       // where the leader a-b leaves the crankpin's circle (radius",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const k = fx * ux + fy * uy, c = fx * fx + fy * fy - 49;",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "if (c >= 0) return a;",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const pinDots = [C].concat([0, 45, 90, 135, 180, 225, 270, 315].map(d => ({ x: C.x + 5 * Math.cos(deg(d)), y: ",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const S = SLOT, first = th <= 130 ? [[\"r1\", \"r2\"]] : [[\"r1\", \"ll\"]];",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const rest = th < 75",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "? [[\"ru\", \"lu\"], [\"r1\", \"ll\"], [\"r2\", \"ll\"], [\"ru\", \"r1\"], [\"r1\", \"r2\"], [\"r2\", \"r1\"], [\"r1\", \"lu\"], [\"r2\", \"l",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": ": [[\"r1\", \"ll\"], [\"r2\", \"ll\"], [\"ru\", \"r1\"], [\"r1\", \"r2\"], [\"ru\", \"lu\"], [\"r2\", \"r1\"], [\"r1\", \"lu\"], [\"r2\", \"l",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "for (const [pk, ck] of first.concat(rest.filter(p => p[0] !== first[0][0] || p[1] !== first[0][1]))) {",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "let m1 = clearOf(e, ps);",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "if (crosses(e, ps, O, C)) m1 = -9;            // never across the crank's own center line",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "for (const f of [0.45, 0.3, 0.6, 0.75]) {",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const s0 = (cs.x - O.x) * -uy + (cs.y - O.y) * ux > 0 ? 1 : -1;",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "for (const sn of [s0, -s0]) {                 // the crank's edge facing the label first",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const M = { x: O.x + f * (C.x - O.x) - 6.5 * sn * uy, y: O.y + f * (C.y - O.y) + 6.5 * sn * ux };",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const m = Math.min(m1, clearOf(M, cs), gap(pd, ps, M, cs));",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "if (!best || m > best.m) best = { m, pin: { dot: pd, slot: ps }, crank: { dot: M, slot: cs } };",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "if (m >= CLEAR) return best;",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "// Crankpin and crank throw labels, as in rod-load (l03-figures.js): each has a few allowed dots and label slo",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "put(L.crankpin, lay.pin.slot.x + 4, lay.pin.slot.y + 4, lay.pin.dot, lay.pin.slot);",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "put(L.crank, lay.crank.slot.x < O.x ? 8 : lay.crank.slot.x + 4, lay.crank.slot.y + 4, lay.crank.dot, lay.crank",
+      "framing": true,
+      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+    },
+    {
+      "text": "const beFace = ring(34, 22, 0, 180, bz).map(([y, z]) => P(M, sR + tR, y, z)), beN = beFace.length / 2;   // ou",
+      "framing": true,
+      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
+    },
+    {
+      "text": "// its edges are the rod face's own: the outer arc where it is not joined to the shank (0 to 70 and 110 to 180",
+      "framing": true,
+      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
+    },
+    {
+      "text": "const beArc = (a0, a1) => circ(34, bz, a0, a1, 5).map(([y, z]) => P(M, sR + tR, y, z));",
+      "framing": true,
+      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
+    },
+    {
+      "text": "el(\"path\", { d: [beArc(0, 70), beArc(110, 180), [beFace[beN - 1], beFace[beN]], beFace.slice(beN), [beFace[2 *",
+      "framing": true,
+      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
+    },
+    {
+      "text": ".map(a => \"M\" + pts(a).replace(/ /g, \" L\")).join(\" \"), fill: \"none\", stroke: \"var(--x-edge)\", \"stroke-width\": ",
+      "framing": true,
+      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
+    },
+    {
+      "text": "\"caption\": \"Computed from the exact motion of piston, rod and crank, in units of crank radius × rotation rate ",
+      "framing": true,
+      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
+    },
+    {
+      "text": "\"caption\": \"The force balance on the piston at three crank positions, as in step 4 above: load on the rod = ga",
+      "framing": true,
+      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
+    },
+    {
+      "text": "\"caption\": \"One reversal of the piston, from a quarter turn before TDC, going up, to a quarter turn after, goi",
+      "framing": true,
+      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
+    },
+    {
+      "text": "\"after_text\": \"The most turns per second the limit allows is the limit ÷ (2 × stroke).\",",
+      "framing": true,
+      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
+    },
+    {
+      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores are in the ratio 1 t",
+      "framing": true,
+      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
+    },
+    {
+      "text": "\"about\": \"The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22 for the same displa",
+      "framing": true,
+      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
     }
   ]
 }
