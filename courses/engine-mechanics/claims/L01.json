@@ -523,7 +523,7 @@
     {
       "id": "L01-C24",
       "text": "A mechanical injection pump is driven at camshaft (half-crank) speed and must be installed at the correct angle relative to the crank, because its phase sets the start of injection.",
-      "where": "Two things are timed (first bullet); Q04 setup",
+      "where": "Two things are timed (first bullet); Q04 setup; Two things are timed (first bullet: 'because that angle sets when injection starts', added 2026-12-16)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -540,7 +540,7 @@
           "loc": "sec. 1.7, p. 29 (scan 0029 R); p. 34 (scan 0032 L); sec. 10.3, p. 519 (scan 0275 R)"
         }
       ],
-      "note": "TM: in-line pump camshaft is driven through gears at exactly one-half crank speed; pumps have a timing pointer/mark used in pump-timing procedures. Heywood: phase of the pump camshaft relative to the crankshaft controls start of injection (p. 29); a distributor pump driven off the camshaft at half crank speed by toothed belt (p. 34, 'half' confirmed on image); single-barrel pumps driven by an auxiliary cam on the engine camshaft (p. 519). Drive can be gear, belt, or the engine camshaft itself, not only 'the timing gears'. | Validator r1 (claude-opus-5-5, 2026-11-12): Lesson text now 'driven from the timing gears at camshaft speed': correct for gear-train engines; Heywood p. 34 shows a belt drive off the camshaft on a small engine, so the drive path varies."
+      "note": "TM: in-line pump camshaft is driven through gears at exactly one-half crank speed; pumps have a timing pointer/mark used in pump-timing procedures. Heywood: phase of the pump camshaft relative to the crankshaft controls start of injection (p. 29); a distributor pump driven off the camshaft at half crank speed by toothed belt (p. 34, 'half' confirmed on image); single-barrel pumps driven by an auxiliary cam on the engine camshaft (p. 519). Drive can be gear, belt, or the engine camshaft itself, not only 'the timing gears'. | Validator r1 (claude-opus-5-5, 2026-11-12): Lesson text now 'driven from the timing gears at camshaft speed': correct for gear-train engines; Heywood p. 34 shows a belt drive off the camshaft on a small engine, so the drive path varies. | Generator 2026-12-16 (pointers pass): the lesson now states the reason in the first bullet ('because that angle sets when injection starts'); this claim already carried it (Heywood p. 29: pump-camshaft phase controls start of injection). No change to the text."
     },
     {
       "id": "L01-C25",
@@ -681,8 +681,8 @@
     },
     {
       "id": "L01-C32",
-      "text": "Cold-start aids vary by design: glow plugs (common on indirect-injection and smaller engines), intake-air heaters, ether, or nothing.",
-      "where": "Counterexamples (cold-start aids)",
+      "text": "Cold-start aids help a diesel start in cold weather. They vary by design: glow plugs (common on indirect-injection and smaller engines), intake-air heaters, ether, or nothing.",
+      "where": "Counterexamples (cold-start aids); Counterexamples (cold-start aids, first sentence: 'Their job is to help a diesel start in cold weather', added 2026-12-16)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -703,7 +703,7 @@
           "loc": "Section VII Cold Weather Starting Aids, paras 5-31 to 5-33, p. 5-35; glossary 'Glow Plug', p. A-11"
         }
       ],
-      "note": "DOE: some engines, usually small to medium, have glowplugs; larger engines rely on block heating and powerful starters. Heywood: glow plug in the auxiliary chamber of a small IDI engine; IDI engines need higher CR than DI to start cold. TM 1985: intake-manifold flame heater and ether injection are the two popular aids. Note TM's intake heater is a fuel-burning flame heater, not an electric grid heater; the lesson's generic 'intake-air heaters' covers both. The lesson's References can drop this item from its 'still unverified' list. | Validator r1 (claude-opus-5-5, 2026-11-12): The lesson no longer has a 'still unverified' list; the 'where' field is updated."
+      "note": "DOE: some engines, usually small to medium, have glowplugs; larger engines rely on block heating and powerful starters. Heywood: glow plug in the auxiliary chamber of a small IDI engine; IDI engines need higher CR than DI to start cold. TM 1985: intake-manifold flame heater and ether injection are the two popular aids. Note TM's intake heater is a fuel-burning flame heater, not an electric grid heater; the lesson's generic 'intake-air heaters' covers both. The lesson's References can drop this item from its 'still unverified' list. | Validator r1 (claude-opus-5-5, 2026-11-12): The lesson no longer has a 'still unverified' list; the 'where' field is updated. | Generator 2026-12-16 (pointers pass): first sentence added to the text. TM para 5-31, p. 5-35 ('Purpose'): the aids assist a diesel in starting in cold weather; DOE p. 38: glowplugs help ignite the fuel in a cold engine. The lesson's sentence states only the aids' purpose, not why cold hurts starting (guided practice 5 asks that; C42)."
     },
     {
       "id": "L01-C33",
@@ -1351,6 +1351,122 @@
       ],
       "citations": [],
       "note": "Generator 2026-12-15. Course rule: engine-specific values come from the engine's manual (sources/README.md)."
+    },
+    {
+      "id": "L01-C62",
+      "text": "Valve lash leaves room for the valve-train parts to grow as they heat up, so that the valve still closes.",
+      "where": "Core definitions (Valve lash, second sentence, added 2026-12-16)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Valve train, p. 11 (the engine goes from ambient to running temperature, so valves, pushrods and rocker arms must allow for thermal expansion; valve lash does this)"
+        }
+      ],
+      "note": "Generator 2026-12-16 (pointers pass): chain: DOE p. 11 states the first half directly (lash allows for the thermal expansion of the valve-train parts). 'So that the valve still closes' follows: with no gap, a valve train that grew longer would push on the valve while the lifter is on the base circle and could hold it off its seat. L08 states the same step as reasoning (L08-C38, L08-C39) and teaches it; the pointer 'more in L08' was checked against L08's Orientation and 'what lash changes' section. L08 bank item Q50(b) asks why lash exists; L08's own Orientation states the reason before that item, so this adds nothing the learner would not have read there."
+    },
+    {
+      "id": "L01-C63",
+      "text": "A port is the passage that leads air into the cylinder (intake port) or burned gas out of it (exhaust port); the valve opens and closes it.",
+      "where": "Core definitions (Valve head: '(the passage that leads air in or burned gas out; more in L07)', added 2026-12-16)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-3 'Intake and Exhaust', pp. 2-1 to 2-2 (a passage to the combustion chamber called the intake port and a passage from it to the exhaust system called the exhaust port; a valve opens and closes each)"
+        }
+      ],
+      "note": "Generator 2026-12-16 (pointers pass): text layer read. TM's wording is for a gasoline engine (fuel and air mixture); on a diesel what comes in is air only (L01-C03). L07 covers the port as one of the spaces the valve separates (its Core mechanism on the valve's seals), checked for the pointer."
+    },
+    {
+      "id": "L01-C64",
+      "text": "Engines have valve overlap so that the fresh air coming in helps sweep the burned gas out of the cylinder.",
+      "where": "Core definitions (Valve overlap, second sentence, added 2026-12-16)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Fundamentals of the Diesel Cycle, p. 23 (overlap lets the fresh air help scavenge, that is remove, the spent exhaust gas and cool the cylinder)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-26 d(1), p. 2-35 (overlap is introduced to increase volumetric efficiency; the incoming charge helps sweep the cylinder of exhaust gases)"
+        }
+      ],
+      "note": "Generator 2026-12-16 (pointers pass): text layers read. Both sources give the sweeping reason; the lesson gives only that one in plain words. DOE also names cooling, TM and Heywood (p. 19, p. 206) the breathing gain at high speed; not used. No later lesson gives the reason: L08 defines overlap and works out its length (L08 worked example 'the DOE handbook's diesel'), so the pointer says only that L08 gives how long it lasts. L09 discusses backflow in throttled engines at idle; this diesel sentence does not answer that practice step."
+    },
+    {
+      "id": "L01-C65",
+      "text": "In a common rail system each injector receives fuel already at high pressure (from the rail), and a solenoid valve in the injector controls when it opens.",
+      "where": "Core mechanism: Two things are timed (second bullet, sentence added 2026-12-16)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "mit-2-61",
+          "loc": "lec 16, p. 2 (typical systems: common rail); p. 15 'Common Rail Injector' figure, image checked 2026-12-16 (labels: fuel inlet, high pressure, from the rail; triggering element, solenoid valve; injector closed and opened)"
+        }
+      ],
+      "note": "Generator 2026-12-16 (pointers pass): the figure (Bosch, copyrighted) was viewed on the slide image only; nothing copied. The glossary entry 'common-rail' (unverified, no citations) says the rail is a pipe shared by all injectors; the lesson sentence does not rely on that and uses neither 'pipe' nor 'shared'. No later lesson covers common rail, so there is no pointer."
+    },
+    {
+      "id": "L01-C66",
+      "text": "In a hydraulically actuated unit injector (Caterpillar HEUI) the intensifier raises the fuel to a much higher pressure than the oil's.",
+      "where": "Core mechanism: Two things are timed (second bullet, HEUI parenthetical: 'a part that raises the fuel to a much higher pressure than the oil's', added 2026-12-16)",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O4"
+      ],
+      "citations": [
+        {
+          "source": "mit-2-61",
+          "loc": "lec 16, p. 16 (Caterpillar HEUI; text layer: high-pressure oil up to 23 MPa, intensifier area ratio 7:1, injection pressure up to 150 MPa)"
+        }
+      ],
+      "note": "Generator 2026-12-16 (pointers pass): chain: the slide gives oil up to 23 MPa and injection up to 150 MPa, with an intensifier of area ratio 7:1 between them; 23 x 7 = 161 MPa covers 150 MPa, so the intensifier is what turns the oil pressure into the much higher injection pressure. The slide does not say how the part is built, so the lesson names only what it does. Same slide and caveats as L01-C46 (figure not rendered: JBIG2)."
+    },
+    {
+      "id": "L01-C67",
+      "text": "A cylinder liner is a tube fitted into the block that forms the cylinder wall the piston rides against; a wet liner is one the coolant touches directly (it completes the water jacket); where a liner has a flange (a lip) at its top, the bolted-down cylinder head clamps it and locks the liner in place.",
+      "where": "Counterexamples (two-stroke: '(the tube fitted into the block that forms the cylinder wall; more in L04)'); Shop connection (wet-liner bullet, two sentences after the italic note, added 2026-12-16)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L01-O1"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-1d, pp. 3-1 to 3-2 (sleeves or liners give the pistons a wearing surface to ride against; wet type: the water jacket is open in the block and completed by the sleeve; d(2): a flange at the top locks the sleeve in place when the cylinder head is bolted on)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, p. 12, scan 0021 L (removable cylinder sleeves; wet or dry liners), via glossary entry cylinder-liner"
+        }
+      ],
+      "note": "Generator 2026-12-16 (pointers pass): TM text layer read. The lesson says only what normally holds a flanged liner; it does not say why a liner might move when the crank is turned with the head off, or whether clamps are needed: that stays engine-specific and deferred (L01-C38). TM lists two other ways to secure a liner (friction fit, cast in), so the lesson says 'where a liner has a lip'. L04 covers liners, wet liners and the head clamping the flange (L04-C06), checked for both pointers."
     }
   ],
   "revisions": [
@@ -1438,6 +1554,11 @@
       "date": "2026-12-15",
       "by": "generator (authoring context, not independent)",
       "change": "Core mechanism: 'On a gasoline engine.' note after 'Spark ignition vs compression ignition' (plans/gasoline-notes.md): new claims L01-C59, L01-C60, L01-C61. Not yet independently checked."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "generator (authoring context, not independent)",
+      "change": "Plain explanations and later-lesson pointers at first use (valve lash, valve overlap, port, liner and wet liner, cold-start aids, common rail, intensifier, why the pump angle matters): new claims L01-C62 to L01-C67; L01-C24 and L01-C32 extended. Not yet independently checked."
     }
   ]
 }
