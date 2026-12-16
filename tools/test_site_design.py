@@ -372,5 +372,32 @@ class FiguresOnThePage(unittest.TestCase):
         self.assertEqual({s for _, s in before}, {"Play Play"}, self.reduced["steps"])
 
 
+def tip_colours(folder, css, theme):
+    """The colours a part's pop-up in a figure really gets: [background, heading, text]."""
+    page = (f'<!doctype html><html data-theme="{theme}"><head><meta charset="utf-8"><style>{css}</style></head><body><article id="lesson"><section>'
+            '<div class="fig-block"><div class="fig-tip"><strong>rocker arm</strong><span>What it does.</span></div></div></section></article><pre id="dump"></pre>'
+            '<script>const c = (s, p) => getComputedStyle(document.querySelector(s))[p];'
+            'document.getElementById("dump").textContent = JSON.stringify([c(".fig-tip", "backgroundColor"), c(".fig-tip strong", "color"), c(".fig-tip span", "color")]);</script></body></html>')
+    path = Path(folder) / f"tip-{theme}.html"
+    path.write_text(page, encoding="utf-8")
+    dom = subprocess.run([BROWSER, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions", "--host-resolver-rules=MAP * ~NOTFOUND",
+                          f"--user-data-dir={Path(folder) / 'profile-t'}", "--dump-dom", path.as_uri()],
+                         capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
+    return json.loads(build_site.html.unescape(re.search(r'<pre id="dump">(.*?)</pre>', dom, re.S).group(1)))
+
+
+@unittest.skipUnless(BROWSER, "no Edge, Chrome or Chromium found (set PRACTICE_BROWSER to its path)")
+class FigurePopUps(unittest.TestCase):
+    def check(self, css):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+            for theme in ("light", "dark"):
+                back, heading, text = tip_colours(t, css, theme)
+                self.assertNotEqual(heading, back, f"{theme}: the heading has the colour of its background")
+                self.assertEqual(heading, text, theme)
+
+    def test_heading_can_be_read(self):
+        self.check(build_site.PAGE_CSS + build_site.FIGURE_TOKENS + build_site.SHEET_CSS + build_site.LESSON_CSS)
+
+
 if __name__ == "__main__":
     unittest.main()
