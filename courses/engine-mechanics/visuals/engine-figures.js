@@ -632,6 +632,7 @@
     camGear: ["Camshaft gear", "Twice as many teeth as the crankshaft gear (48 here), so the camshaft turns once for every two crankshaft turns."],
     pumpGear: ["Injection pump gear", "Drives the injection pump at camshaft speed (48 teeth here). On an engine like this, its timing is set separately from the camshaft's."],
     gearMark: ["Timing marks", "Marks on meshing timing gears. At assembly each pair is lined up so the camshaft and the pump are timed to the crankshaft."],
+    camMarkDue: ["Where the camshaft gear's mark should be", "Shown only while the camshaft gear is one tooth off: where its mark would be if the gear had gone in on its mark. It stays one tooth away from the real mark however far the crankshaft turns."],
   });
   function gearPath(n, m) {
     const rp = n * m / 2, ro = rp + m, rr = rp - 1.25 * m, p = 2 * Math.PI / n, pts = [];
@@ -693,6 +694,14 @@
       if (g === G.cam || g === G.pump) t.setAttribute("y", g.y - g.n * M / 2 - 10);
       if (g === G.idler) t.setAttribute("y", g.y - g.n * M / 2 - 12);
     }
+    // Where the camshaft gear's mark should be: drawn only while the gear is one tooth off. It turns with the camshaft as
+    // if the gear were on its mark, so the gap between it and the real mark is the error, the same at every crank angle.
+    const camMark = (() => { const beta = angTo(G.idler, G.cam), lb = beta + 180 - G.cam.r0, rb = G.cam.n * M / 2 - 6;
+      return { x: rb * Math.cos(lb * Math.PI / 180), y: rb * Math.sin(lb * Math.PI / 180) }; })();
+    const due = el("g", {}, svg);
+    const dueMark = part("camMarkDue", due);
+    el("circle", { cx: camMark.x, cy: camMark.y, r: 5.5, fill: "none", stroke: "var(--brass)", "stroke-width": 1.6, "stroke-dasharray": "2.5 2" }, dueMark);
+    due.style.display = "none";
     attachLabels(svg, box);
     const side = h("div", { class: "fig-side" });
     host.appendChild(side);
@@ -707,27 +716,156 @@
         <button type="button" data-a="one">+1 crankshaft turn</button>
         <button type="button" data-a="reset">Back to the start</button>
       </div>
-      <label class="fig-speed">Turn the crankshaft <input type="range" min="0" max="3600" step="15" value="0" data-a="th"></label>`;
+      <label class="fig-speed">Turn the crankshaft <input type="range" min="0" max="3600" step="15" value="0" data-a="th"></label>
+      <div class="fig-controls"><button type="button" data-a="tooth">Put the camshaft gear on one tooth off</button></div>
+      <div class="fig-strip fig-tooth-strip"></div>
+      <p class="fig-state" aria-live="polite" data-r="tooth"></p>`;
     const R_ = k => side.querySelector(`[data-r="${k}"]`), slider = side.querySelector('[data-a="th"]');
-    let th = 0;
+    const toothBtn = side.querySelector('[data-a="tooth"]');
+    // One tooth of the camshaft gear, in camshaft degrees, and what it is in crankshaft degrees: from this drawing's counts.
+    const CAM_TOOTH = 360 / G.cam.n, CRANK_PER_TOOTH = CAM_TOOTH / G.cam.ratio;
+    let th = 0, teeth = 0, off = 0, slide = 0, busy = false;      // teeth: 0 on its mark, 1 one tooth ahead; off and slide animate the change
     const fmt = x => (Math.round(x * 100) / 100).toString();
+    const deg = x => `${fmt(x)}°`;
+
+    // Strip: one cycle (720 crank degrees) counted from where the marks start lined up, which this drawing takes as TDC
+    // at the start of the intake stroke. For each valve, a dashed outline where the camshaft gear's mark puts its open
+    // period and a solid bar where it is now. Valve events are the cycle figure's (VALVES).
+    const stripBox = side.querySelector(".fig-tooth-strip");
+    const strip = el("svg", { viewBox: "0 0 720 150", role: "img", "aria-label": "One cycle, 720 crankshaft degrees from TDC: each valve's open period where the camshaft gear's mark puts it (dashed outline) and where it is now (solid)" }, stripBox);
+    stripBox.appendChild(h("div", { class: "fig-legend" },
+      '<span style="--c: var(--intake)">Intake valve open</span><span style="--c: var(--exhaust)">Exhaust valve open</span>'
+      + '<span class="fig-due" style="--c: transparent">Dashed outline: where the mark puts it</span>'));
+    if (!document.getElementById("tooth-fig-style")) {
+      const st = document.createElement("style");
+      st.id = "tooth-fig-style";
+      st.textContent = ".fig-tooth-strip svg { cursor: default; touch-action: auto; } .fig-legend .fig-due::before { border: 1.5px dashed var(--muted); box-sizing: border-box; }";
+      document.head.appendChild(st);
+    }
+    const sx = d => 10 + 700 * d / 720;
+    const spans = (a, b) => { a = wrap(a); b = wrap(b); return a < b ? [[a, b]] : [[a, 720], [0, b]]; };
+    const dcLines = [], dcText = [], rowsDue = {}, rowsNow = {};
+    [[0, "TDC"], [180, "BDC"], [360, "TDC"], [540, "BDC"], [720, "TDC"]].forEach(([d, t]) => {
+      dcLines.push(el("line", { x1: sx(d), x2: sx(d), y1: 2, stroke: "var(--muted)", "stroke-dasharray": "2 3" }, strip));
+      const tx = el("text", { x: sx(d), "text-anchor": d === 0 ? "start" : d === 720 ? "end" : "middle", "font-family": "var(--mono)", fill: "var(--muted)" }, strip);
+      tx.textContent = t; dcText.push(tx);
+    });
+    for (const k of ["intake", "exhaust"]) {
+      rowsNow[k] = [0, 1].map(() => el("rect", { rx: 2, fill: `var(--${k})` }, strip));
+      rowsDue[k] = [0, 1].map(() => el("rect", { rx: 2, fill: "none", stroke: `var(--${k})`, "stroke-width": 2.5, "stroke-dasharray": "7 5" }, strip));
+    }
+    const cursor = el("line", { y1: 0, stroke: "var(--brass)", "stroke-width": 4 }, strip);
+    let BAR = 16, ROW = 0, TOP = 4;
+    // Labels keep at least 12 px on screen, whatever the strip's rendered width; the bars grow with them.
+    function layout(w) {
+      const fs = Math.min(40, Math.max(18, 12 * 720 / (w || 360)));
+      BAR = Math.round(fs * 0.6); ROW = 2 * BAR + Math.round(fs * 0.5);
+      const bottom = TOP + ROW + 2 * BAR;
+      dcLines.forEach(l => { l.setAttribute("y2", bottom + 4); });
+      dcText.forEach(t => { t.setAttribute("font-size", fs.toFixed(1)); t.setAttribute("y", (bottom + 6 + fs).toFixed(1)); });
+      cursor.setAttribute("y2", bottom + 4);
+      strip.setAttribute("viewBox", `0 0 720 ${Math.ceil(bottom + 12 + fs)}`);
+      bars();
+    }
+    function bars() {
+      ["intake", "exhaust"].forEach((k, i) => {
+        const v = VALVES[k], y = TOP + i * ROW, shift = -teeth * CRANK_PER_TOOTH;
+        const place = (rs, a, b, yy) => { const s = spans(a, b); rs.forEach((r, j) => {
+          r.style.display = s[j] ? "" : "none";
+          if (s[j]) { r.setAttribute("x", sx(s[j][0])); r.setAttribute("width", sx(s[j][1]) - sx(s[j][0])); r.setAttribute("y", yy); r.setAttribute("height", BAR); }
+        }); };
+        place(rowsNow[k], v.open + shift, v.close + shift, y + BAR);
+        place(rowsDue[k], v.open, v.close, y);
+      });
+    }
+    // Words for a valve event at crank angle a (0-720, TDC at 0, 360 and 720): degrees before or after the nearest dead centre.
+    function at(a) {
+      a = wrap(a);
+      const c = Math.round(a / 180) * 180, d = a - c, name = c % 360 ? "BDC" : "TDC";
+      return Math.abs(d) < 1e-9 ? `at ${name}` : `${deg(Math.abs(d))} ${d < 0 ? "before" : "after"} ${name}`;
+    }
+    function toothText() {
+      const shift = -teeth * CRANK_PER_TOOTH, ev = (k, e) => at(VALVES[k][e] + shift), was = (k, e) => at(VALVES[k][e]);
+      if (!teeth) return `Camshaft gear on its mark. The intake valve opens ${was("intake", "open")} and closes ${was("intake", "close")}; `
+        + `the exhaust valve opens ${was("exhaust", "open")} and closes ${was("exhaust", "close")}. (Valve timing from the cycle figure; not this engine's.)`;
+      return `Camshaft gear one tooth ahead of its mark, in the direction it turns: one tooth of its ${G.cam.n} is ${deg(CAM_TOOTH)} of camshaft, `
+        + `so ${deg(CRANK_PER_TOOTH)} of crankshaft. Every valve event now comes ${deg(CRANK_PER_TOOTH)} early, in every cycle: `
+        + `the intake valve opens ${ev("intake", "open")} (should be ${was("intake", "open")}) and closes ${ev("intake", "close")} (should be ${was("intake", "close")}); `
+        + `the exhaust valve opens ${ev("exhaust", "open")} (should be ${was("exhaust", "open")}) and closes ${ev("exhaust", "close")} (should be ${was("exhaust", "close")}). `
+        + `The pistons still follow the crankshaft as before. Tooth counts are this drawing's.`;
+    }
+    const home = x => { const d = ((x % 360) + 360) % 360; return Math.min(d, 360 - d) < 1e-6; };
     function update() {
-      for (const g of Object.values(G)) g.rot.setAttribute("transform", `translate(${g.x} ${g.y}) rotate(${(g.r0 + g.ratio * th).toFixed(3)})`);
+      for (const g of Object.values(G)) {
+        let x = g.x, y = g.y, r = g.r0 + g.ratio * th;
+        if (g === G.cam) {
+          const b = angTo(G.idler, G.cam) * Math.PI / 180;
+          x += slide * Math.cos(b); y += slide * Math.sin(b); r += off;
+        }
+        g.rot.setAttribute("transform", `translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${r.toFixed(3)})`);
+      }
+      due.setAttribute("transform", `translate(${G.cam.x} ${G.cam.y}) rotate(${(G.cam.r0 + G.cam.ratio * th).toFixed(3)})`);
+      due.style.display = teeth || off ? "" : "none";
       R_("crank").textContent = fmt(th / 360);
       R_("cam").textContent = fmt(th / 720);
-      const home = x => { const d = ((x % 360) + 360) % 360; return Math.min(d, 360 - d) < 1e-6; };
-      const aligned = ([a, b]) => home(G[a].ratio * th) && home(G[b].ratio * th);
-      const both = home(th) && home(th / 2);                     // crankshaft and camshaft both back at their start
-      R_("marks").innerHTML = `<li class="${both ? "on" : ""}">crankshaft and camshaft both back at the start: ${both ? "yes" : "no"}</li>`
-        + PAIRS.map(p => `<li class="${aligned(p) ? "on" : ""}">${p[2]} marks: ${aligned(p) ? "lined up" : "not lined up"}</li>`).join("")
-        + (both && !PAIRS.every(aligned) ? `<li class="note">Still correctly timed: the gears never slipped. The idler's marks simply have not come round to their start yet; they only matter at assembly.</li>` : "");
+      // a gear's own angle from its starting place; the camshaft gear's includes the tooth it was put off by
+      const ang = k => G[k].ratio * th + (k === "cam" ? teeth * CAM_TOOTH : 0);
+      const aligned = ([a, b]) => home(ang(a)) && home(ang(b));
+      const both = home(th) && home(th / 2);                     // crankshaft and camshaft both back where they started
+      // with the gear one tooth off, the idler-camshaft marks come round together one tooth apart instead of lined up
+      const apart = ([a, b]) => teeth && b === "cam" && home(ang(a)) && home(G.cam.ratio * th);
+      const pairText = p => aligned(p) ? "lined up" : apart(p) ? "one tooth apart" : "not lined up";
+      let note = "";
+      if (!teeth && both && !PAIRS.every(aligned)) note = "Still correctly timed: the gears never slipped. The idler's marks simply have not come round to their start yet; they only matter at assembly.";
+      if (teeth && both) note = PAIRS.some(apart)
+        ? `The idler–camshaft marks are one tooth apart; the other pairs are lined up. The camshaft is ${deg(CRANK_PER_TOOTH)} of crankshaft early.`
+        : `Crankshaft and camshaft are back where they started, and the camshaft is still one tooth ahead of its mark: ${deg(CRANK_PER_TOOTH)} of crankshaft early. Turning does not take the error away.`;
+      R_("marks").innerHTML = `<li class="${both ? "on" : ""}">crankshaft and camshaft both back ${teeth ? "where they started" : "at the start"}: ${both ? "yes" : "no"}</li>`
+        + PAIRS.map(p => `<li class="${aligned(p) ? "on" : ""}">${p[2]} marks: ${pairText(p)}</li>`).join("")
+        + (note ? `<li class="note">${note}</li>` : "");
+      const w = wrap(th);
+      cursor.setAttribute("x1", sx(w)); cursor.setAttribute("x2", sx(w));
       slider.value = th;
     }
-    slider.addEventListener("input", () => { th = +slider.value; update(); });
-    side.querySelector('[data-a="half"]').addEventListener("click", () => { th = Math.min(3600, th + 180); update(); });
-    side.querySelector('[data-a="one"]').addEventListener("click", () => { th = Math.min(3600, th + 360); update(); });
-    side.querySelector('[data-a="reset"]').addEventListener("click", () => { th = 0; update(); });
-    update();
+    function setTooth() {
+      bars();
+      R_("tooth").textContent = toothText();
+      toothBtn.textContent = teeth ? "Put the camshaft gear back on its mark" : "Put the camshaft gear on one tooth off";
+    }
+    // At assembly, with the marks lined up: the camshaft gear is moved out of mesh, turned one tooth and put back.
+    // The setting stays until it is changed back, so the crankshaft can be turned with the error in place.
+    toothBtn.addEventListener("click", () => {
+      if (busy) return;
+      busy = true;
+      th = 0;
+      const to = teeth ? 0 : 1, from = off, goal = to * CAM_TOOTH, OUT = 2.5 * M;
+      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const T = still ? 0 : 1500, t0 = performance.now();
+      const ease = x => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)));
+      // The frames only draw the move; a timer ends it, so the setting is made even where frames are not drawn (a hidden tab).
+      let done = false;
+      const finish = () => { if (done) return; done = true; slide = 0; off = goal; teeth = to; busy = false; update(); setTooth(); };
+      const step = now => {
+        if (done) return;
+        const t = T ? Math.min(1, (now - t0) / T) : 1;
+        if (t >= 1) { finish(); return; }
+        slide = OUT * (t < 1 / 3 ? ease(3 * t) : t < 2 / 3 ? 1 : 1 - ease(3 * t - 2));
+        off = from + (goal - from) * ease(3 * t - 1);
+        update();
+        requestAnimationFrame(step);
+      };
+      R_("tooth").textContent = to ? "The crankshaft is turned back to where the marks line up; the camshaft gear is moved out of mesh, turned one tooth and put back."
+        : "The crankshaft is turned back to where the marks line up; the camshaft gear is moved out of mesh, turned back one tooth onto its mark and put back.";
+      update();
+      if (T) { requestAnimationFrame(step); setTimeout(finish, T + 100); } else finish();
+    });
+    slider.addEventListener("input", () => { if (busy) { slider.value = th; return; } th = +slider.value; update(); });
+    side.querySelector('[data-a="half"]').addEventListener("click", () => { if (!busy) { th = Math.min(3600, th + 180); update(); } });
+    side.querySelector('[data-a="one"]').addEventListener("click", () => { if (!busy) { th = Math.min(3600, th + 360); update(); } });
+    side.querySelector('[data-a="reset"]').addEventListener("click", () => { if (!busy) { th = 0; update(); } });
+    if (window.ResizeObserver) new ResizeObserver(es => { const w = es[0].contentRect.width; if (w > 0) layout(w); }).observe(stripBox);
+    layout(360);
+    update(); setTooth();
   }
 
   const FIGURES = { cycle720, "which-tdc": whichTdc, strokes, "timing-gears": timingGears };
