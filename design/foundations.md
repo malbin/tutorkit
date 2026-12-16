@@ -68,7 +68,7 @@ One family, in `tools/page/icons.json`: a 24 by 24 grid, 1.8 line, round ends, a
 | Icon | Word beside it |
 |---|---|
 | steps | Worked example |
-| pencil | Practice with your tutor, On your own |
+| pencil | Practice question |
 | split drop | Gasoline vs diesel |
 | wrench | In the shop |
 | triangle | Caution |

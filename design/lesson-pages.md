@@ -28,7 +28,7 @@ Someone reads one part, stops, and talks it over with a tutor. The page should r
 - The page adds only labels: headings, part names, button text, box names. Up to 12 words each. A longer sentence belongs in the lesson file first, where it is reviewed.
 - Nothing meant for the tutor, the reviewers or the authors appears. What the site leaves out of a lesson (the objectives' codes, the "Where it connects" line, the check-for-understanding and later sections) stays out.
 - How the check compares (`tools/lesson_page.py check`): both sides are cut into sentences after markup, spacing, quote style, lesson ids (L02 becomes Lesson 2) and objective codes are evened out, and a bold lead that became a heading is set aside. Then each lesson sentence must be on the page exactly once, and the page may hold nothing else outside headings, part names, `summary` and `dt` labels of up to 12 words. It does not check order, or a change of capital letters only.
-- Figure text comes from `figures.json`: `look` (one or two sentences above the drawing: what to do or watch for) and `about` (below it: how it was drawn, its limits, what it is a picture of; it may carry source numbers `[^4]` from the lesson's notes). A figure without them shows its `caption` below the drawing, as the generated pages do.
+- Figure text comes from `figures.json`: `look` (one or two sentences above the drawing: what to do or watch for) and `about` (below it: only what the reader would otherwise get wrong, such as a gap drawn larger than real or a part left out, and what a photo shows; it may carry source numbers `[^4]` from the lesson's notes). How the figure was made, what was computed and where a photo's name came from stay out: they go in `caption` and the claims record, which reviewers read. Many figures need no `about`. A figure without them shows its `caption` below the drawing, as the generated pages do.
 - The sources at the foot of the page are the lesson's References that the course catalogue knows, shown as the catalogue entry's `link` (Markdown, public links only) or else its authors, title and year.
 
 ## Layout
@@ -89,7 +89,7 @@ Write plain HTML with these. They cover most passages. Try them first, then comb
 <figure-slot id="strokes"></figure-slot>
 <a class="fn" href="#note-1"></a>                            <!-- note 1 of the lesson file; empty: the build writes the number -->
 
-<article class="ex worked">                                  <!-- or: ex practice, ex solo -->
+<article class="ex worked">                                  <!-- or: ex practice, ex solo (both show as "Practice question") -->
   <h3>Which stroke is this?</h3>
   <p class="ask">the situation and the question</p>
   <details class="step"><summary>Which upstroke has both valves closed?</summary><p>…</p></details>

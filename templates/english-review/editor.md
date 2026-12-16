@@ -27,6 +27,10 @@ You are an editor reviewing one lesson for clear, concise English. You are not c
 6. Uses two different words for one thing, or one word for two things.
 7. Uses a term, a name or a conclusion whose reason is not evident at that point (for example a named thing whose name is never explained, or a rule given with no reason the reader can see). This applies to definitions too: a definition that says what a thing is but never what it is for, where the reader needs that, has fault 7.
 
+8. Leans on something the reader does not have in mind at that spot: a comparison with ("unlike ..."), or a name for, a thing explained only in another section, or an example number. Ask whether this passage needs it. If it does, say the thing itself in a few words. If it does not, you may not drop it yourself, because a cut fact needs the owner's decision: list it under `gaps`, with `missing` starting "Cut: " and the words to take out, even when you also rewrite the rest.
+
+A rewrite that only reorders a passage around such a clause has not fixed it.
+
 ## What each sentence is for sets how exact it must be
 Before judging a passage, label it (or, in a mixed passage, each sentence) by its job:
 - **picture**: gives the reader a model to hang details on: orientation, a big idea, a "picture it" passage, the first plain statement of how something works. Here you have leeway. Explain it the way a good teacher would to a bright newcomer: plain words, the concrete image, one thing at a time. You may drop a qualifier, a side condition or a detail if that makes the idea much easier to grasp, provided (a) nothing you write is false or would have to be unlearned later, and (b) the exact statement you loosened is still given elsewhere in the lesson; name that line in `exact_at`. If the passage is the lesson's only statement of that fact, it is not a picture sentence for this purpose: keep it exact.

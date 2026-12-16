@@ -37,7 +37,8 @@ LABEL_MAX = 12
 PARA_MAX, STOP_MIN, STOP_MAX = 90, 300, 800
 BOX_WORDS = {"compare": ("split-drop", "Gasoline vs diesel"), "shop": ("wrench", "In the shop"), "caution": ("triangle", "Caution")}
 BOX_LEADS = {"gasoline vs diesel": "compare", "in the shop": "shop", "caution": "caution"}
-EX_KINDS = {"worked": ("steps", "Worked example"), "practice": ("pencil", "Practice with your tutor"), "solo": ("pencil", "On your own")}
+EX_KINDS = {"worked": ("steps", "Worked example"), "practice": ("pencil", "Practice question"), "solo": ("pencil", "Practice question")}
+TRY_TEXT = "Work out your answer, then tell your tutor."
 STOP_TEXT = "Stop here and talk this part over with your tutor."
 END_TEXT = ("Close this page and go to your tutor. First talk over this last part, then take the end-of-lesson questions on "
             "the whole lesson.")
@@ -827,7 +828,11 @@ def compose(root, figures, notes, numbers, here):
                     run = None
                     kids.append(k)
             el.kids = kids
-            el.kids[:0] = frag(f'<p class="ex-k">{icon(ic)}<span>Example {n}</span><span class="kind">{word}</span></p>')
+            if ic == "pencil":                                # no answer on the page: say what to do, with the message for the tutor
+                q = html.escape(next(k for k in el.kids if isinstance(k, El) and k.tag in ("h3", "h4")).text())
+                el.kids += frag(f'<p class="do">{TRY_TEXT} <button type="button" class="tutor-btn" data-stop="ask" data-secs="{q}" '
+                                f'aria-label="{BUTTON} about the question {q}">{BUTTON}</button></p>')
+            el.kids[:0] = frag(f'<p class="ex-k">{icon(ic)}<span>{word} {n}</span></p>')
         elif el.tag == "#root" or el.tag in ("style", "script"):
             pass
         for i, k in enumerate(el.kids):

@@ -14,6 +14,7 @@ You see the lesson as it is now. You do not see, and must not ask for, any propo
 ## Rules
 - Do not write a question whose answer is only a term, a number or a list copied from the passage, unless the passage exists to give that number.
 - Do not hint at the answer's shape in the question.
+- Do not build a question on a comparison with something the passage does not explain ("unlike a ..."). Ask about the passage's own point, and list the comparison under `no_point`.
 - Do not judge the writing. You are not the editor.
 - Do not bring in facts from outside the lesson, in questions or answers.
 

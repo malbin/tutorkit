@@ -148,9 +148,10 @@ details.optional > :not(summary) { font-size: var(--t-note); line-height: var(--
 /* examples */
 .ex { margin: var(--s8) 0 0; }
 .ex-k { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s2); color: var(--amber); font-weight: 600; font-size: var(--t-note); }
-.ex-k .kind { color: var(--muted); font-weight: 400; }
 #lesson .ex h3 { margin: 0 0 var(--s3); }
 .ask { color: var(--ink); margin: 0 0 var(--s4); }
+.ex .do { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin: 0; color: var(--muted); font-size: var(--t-note); line-height: var(--lh-note); }
+.ex .do button { font: 400 var(--t-note)/var(--lh-note) var(--sans); color: var(--link); background: none; border: 0; padding: var(--s1) 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .steps { border: 1px solid var(--line); border-radius: var(--r1); overflow: hidden; }
 .steps details + details { border-top: 1px solid var(--line); }
 .ex summary { cursor: pointer; list-style: none; padding: var(--s3) var(--s5) var(--s3) var(--s7); font-weight: 600; color: var(--ink); position: relative; }

@@ -69,9 +69,12 @@
   const fill = () => { const k = kinds.find(x => x.checked).value; ta.value = texts[k]; ta.rows = Math.min(12, texts[k].split("\n").length + Math.ceil(texts[k].length / 90));
     dlg.querySelector(".dlg-hint").textContent = HINT[k]; dlg.querySelector("[data-a=status]").textContent = ""; };
   kinds.forEach(k => k.addEventListener("change", fill));
-  document.querySelectorAll(".stop button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("button[data-stop]").forEach(b => b.addEventListener("click", () => {
     const secs = b.dataset.secs.split("|");
-    if (b.dataset.stop === "end") {
+    if (b.dataset.stop === "ask") {
+      const t = `I'm answering the practice question ${quote(secs)} in ${data.lessonName}`, then = "Ask me for my answer and my reasoning, then tell me what is right and what is missing.";
+      texts = { code: `${t} ${where}. ${then}`, chat: chatApp(`${t}. ${then}`) };
+    } else if (b.dataset.stop === "end") {
       const t = tiePrompts(), ask = `Ask me about the last part, ${quote(secs)}, first. Then start the end-of-lesson session`;
       texts = { code: t.code.replace("Start the end-of-lesson session", ask), chat: t.chat.replace("Start the end-of-lesson session", ask) };
     } else texts = chunkPrompts(b.dataset.stop, secs);
