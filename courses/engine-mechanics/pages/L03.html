@@ -106,6 +106,7 @@
   <li><strong>Twice the rpm gives four times the inertia force.</strong> At twice the rpm the piston moves twice as fast, so there is twice as much speed to take away at each dead center. And each stroke lasts half as long, so there is only half the time to do it in. Twice the change of speed in half the time is four times the acceleration.</li>
   <li><strong>A 10% longer stroke, at the same rpm and rod ratio, gives 10% more.</strong> The piston has 10% further to go in the same time, so it moves 10% faster, and it has the same time to stop.</li>
 </ul>
+<figure-slot id="twice-rpm"></figure-slot>
 <p>This is what r·ω², the crank radius × the angular speed squared, says. The angular speed is in it twice, and the crank radius (half the stroke) once.</p>
 <aside class="box shop"><p>Ask what the engine's governed (maximum) speed is, where the manual gives it, and what the manual says to check on an engine that has been run above it. <strong>Take no speed or limit from this lesson.</strong></p></aside>
 
@@ -130,19 +131,15 @@
 
 <h3 id="rod-force" data-toc="The load on the rod">Combining the two on the rod</h3>
 <p>The rod is what joins the piston to the crank. So the rod carries whatever is left over between two things: the gas force pushing the piston toward the crank, and the force the piston needs for its reversal. Look only at the dead centers, where the rod is in line with the cylinder, and leave out friction.</p>
-<p><em>At either TDC</em> the piston has to be accelerated toward the crank: it is stopping its upward travel and starting down. That takes a force toward the crank, equal to the inertia force. Two things can happen.</p>
-<ul>
-  <li>The gas force is larger than the inertia force. The gas supplies the reversal, and what is left over presses down on the rod. The rod is squeezed, which is called <dfn>compression</dfn>. The amount is the gas force minus the inertia force.</li>
-  <li>The gas force is smaller than the inertia force. The gas cannot supply the reversal, so the rod has to pull the piston down. The rod is stretched, which is called <dfn>tension</dfn>. The amount is the inertia force minus the gas force.</li>
-</ul>
-<p><em>At BDC</em> the piston has to be accelerated away from the crank: it is stopping its downward travel and starting up. Only the rod can push it up. So here the inertia force adds to the rod's compression: gas force plus inertia force.</p>
+<p><em>At either TDC</em> the piston is stopping its upward travel and starting down, so it has to be accelerated toward the crank. That takes a force toward the crank, equal to the inertia force. The gas force pushes that way. What the gas force cannot supply, the rod has to, by pulling the piston down.</p>
+<p><em>At BDC</em> the piston is stopping its downward travel and starting up, so it has to be accelerated away from the crank. Only the rod can push it up, and the rod is also holding up the gas force.</p>
 <p>The three cases that matter:</p>
 <dl class="kinds">
-  <div><dt>Firing TDC (TDC on the compression stroke)</dt><dd>The gas force is large. Inertia <em>subtracts</em> a little, so the rod is strongly in compression.</dd></div>
-  <div><dt>TDC on the exhaust stroke (valve overlap)</dt><dd><p>The cylinder is near atmospheric, so the gas force is about zero. The rod is pulled in <strong>tension</strong> by the whole inertia force: the crankpin must pull the piston back down, and the big-end cap and its bolts carry that pull. The real bolt load is somewhat larger, because they also stop the rod's own big end; this model counts only the reciprocating mass m.</p>
+  <div><dt>Firing TDC (TDC on the compression stroke)</dt><dd>The gas force is large. Where it is larger than the inertia force, the gas supplies the reversal, and what is left over presses down on the rod. The rod is squeezed, which is called <dfn>compression</dfn>. The amount is the gas force minus the inertia force: inertia <em>subtracts</em> a little, so the rod is strongly in compression.</dd></div>
+  <div><dt>TDC on the exhaust stroke (valve overlap)</dt><dd><p>The cylinder is near atmospheric, so the gas force is about zero. The gas cannot supply the reversal, so the crankpin must pull the piston back down through the rod. The rod is stretched, which is called <dfn>tension</dfn>. The amount is the inertia force minus the gas force, here the whole inertia force. The big-end cap and its bolts carry that pull. The real bolt load is somewhat larger, because they also stop the rod's own big end; this model counts only the reciprocating mass m.</p>
     <p><em>Picture the cap:</em> the big end is a ring round the crankpin, cut across into two halves. The upper half is part of the rod. The lower half is the separate <dfn>rod cap</dfn>, on the side of the crankpin away from the piston, held on by the rod bolts.</p>
     <p>To pull the piston back down, the crankpin presses on the cap's half of the ring, down and away from the piston, toward the crankshaft's center line. The cap can pass that pull to the rest of the rod only through its bolts, so the bolts are pulled on. The big-end drawing in the figure "Gas force, inertia and the load on the rod" shows this, with two bolts as an example.</p></dd></div>
-  <div><dt>BDC</dt><dd>Acceleration points away from the crank, so inertia <em>adds</em> compression, a smaller amount.</dd></div>
+  <div><dt>BDC</dt><dd>The rod pushes the piston up for the reversal and also holds up the gas force, so inertia <em>adds</em> compression: the rod carries the gas force plus the inertia force. The inertia force at BDC is the smaller one, because the reversal there is gentler.</dd></div>
 </dl>
 <figure-slot id="rod-load"></figure-slot>
 <aside class="box shop"><p>Ask how the rod-cap bolts are tightened and whether they can be reused. Those bolts carry the tension at TDC on the exhaust stroke described above. <strong>The procedure and the values come only from the engine manual.</strong></p></aside>
@@ -188,7 +185,7 @@
     <p>Check it the long way: repeat steps 1 to 5 above with 105 mm and 150 bar.</p>
     <p><em>What force does the long way give?</em> You should get about 130 kN again.</p>
   </details>
-  <details class="keep"><summary>The idea to keep</summary><p>put every quantity into pascals and meters before you multiply, and then ask whether the size of the answer makes sense.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Put every quantity into pascals and meters before you multiply, and then ask whether the size of the answer makes sense.</p></details>
 </article>
 
 <article class="ex worked">
@@ -229,7 +226,7 @@
       <li><em>Rod load at TDC on the exhaust stroke?</em> The gas force is about zero there, so the rod carries the whole inertia force: about 10 kN of <strong>tension</strong>.</li>
     </ol>
   </details>
-  <details class="keep"><summary>The idea to keep</summary><p>write down the dimensions you have to assume, work the reversal out from them, and only then judge the claim, saying what it depends on.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Write down the dimensions you have to assume, work the reversal out from them, and only then judge the claim, saying what it depends on.</p></details>
 </article>
 </section>
 
@@ -241,6 +238,7 @@
 <p>Inertia, gas-flow resistance and friction all limit mean piston speed. The typical <em>maximum</em> is about 8–15 m/s, and rated speed falls as engines get bigger so that the mean piston speed stays in that range.<a class="fn" href="#note-3"></a></p>
 <p>Mean piston speed is 2 × stroke × turns per second. So a longer stroke reaches a given limit at fewer turns per second. The most turns per second the limit allows is the limit ÷ (2 × stroke).</p>
 <p class="formula">In symbols: N<sub>max</sub> = Ū<sub>max</sub> / (2·S), where "max" marks the largest allowed value.</p>
+<figure-slot id="stroke-speed"></figure-slot>
 <p>Running below the range is not a fault. It means the engine is not using all the speed its stroke would allow. For example, a very large, slow marine diesel runs at about 6.5 m/s.<a class="fn" href="#note-4"></a></p>
 
 <h3 id="torque">Torque follows displacement</h3>
@@ -307,7 +305,7 @@
     <p>The How Engines Work website, from the worked example on how hard a piston reverses, also calls a long-stroke engine "torquey".</p>
     <p>Design A is not stronger. It makes the same torque, but its speed limit comes sooner. What the site calls a "torquey" long-stroke engine is one whose useful output is concentrated at low rpm.</p>
   </details>
-  <details class="keep"><summary>The idea to keep</summary><p>hold fixed what the two designs share (displacement, bmep and the piston-speed limit), then let each quantity follow from those, one at a time.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Hold fixed what the two designs share (displacement, bmep and the piston-speed limit), then let each quantity follow from those, one at a time.</p></details>
 </article>
 </section>
 

@@ -29,46 +29,9 @@
   const deg = x => x * Math.PI / 180;
   const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * p);
 
-  /* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays long enough
-     to compare, fades out, and the button comes back. No undo. The ending sentence o.done goes into the figure's live line
-     when the move is complete and stays there. With reduced motion the end state shows at once, holds, then clears. The
-     button keeps its place and the keyboard focus while out of sight. The drawn copies live in `layer`, which is cleared
-     afterwards; a names practice on the figure, or stop() from the figure, ends the move cleanly at once. */
-  const HOLD = 2200, FADE = 700;
-  function oneMove(host, btn, state, layer, o) {
-    let run = null;
-    const show = v => { btn.style.opacity = v ? "" : "0"; btn.style.pointerEvents = v ? "" : "none"; btn.setAttribute("aria-disabled", String(!v)); };
-    const stop = () => {
-      if (!run) return;
-      run = null;
-      layer.style.display = "none"; layer.style.opacity = "";
-      if (o.clear) o.clear();
-      show(true);
-    };
-    btn.addEventListener("click", () => {
-      if (run) return;
-      const me = run = {};
-      show(false);
-      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;
-      let said = false;
-      if (o.start) o.start();
-      o.frame(still ? 1 : 0);
-      layer.style.opacity = "1"; layer.style.display = "";
-      const step = now => {
-        if (run !== me) return;
-        const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;
-        o.frame(p);
-        if (p === 1 && !said) { said = true; state.textContent = o.done; }
-        const out = dt - T - HOLD;
-        if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); return; }
-        stop();
-      };
-      requestAnimationFrame(step);
-    });
-    host.addEventListener("np-start", stop);
-    return { stop };
-  }
+  // A move that proves a point, on one press: the shared helper in figure-kit.js (one press plays it through, it holds,
+  // fades out and the button comes back; no undo; reduced motion shows the end state, then clears).
+  const oneMove = K.oneMove;
 
   function leverArm(host) {
     host.classList.add("fig", "fig-lever");

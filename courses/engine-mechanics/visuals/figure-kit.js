@@ -91,9 +91,50 @@
     const s = a * Math.cos(t) + Math.sqrt(l * l - a * a * Math.sin(t) ** 2);
     return { s, cx: a * Math.sin(t), cy: a * Math.cos(t), l };
   }
+  /* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays long enough
+     to compare, fades out, and the button comes back. No undo. The ending sentence o.done (a string, or a function called
+     when the move is complete) goes into the figure's live line and stays there. With reduced motion the end state shows
+     at once, holds, then clears. The button keeps its place and the keyboard focus while out of sight. The drawn copies
+     live in `layer`, which is cleared afterwards; a names practice on the figure, or stop() from the figure, ends the
+     move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */
+  const HOLD = 2200, FADE = 700;
+  function oneMove(host, btn, state, layer, o) {
+    let run = null;
+    const show = v => { btn.style.opacity = v ? "" : "0"; btn.style.pointerEvents = v ? "" : "none"; btn.setAttribute("aria-disabled", String(!v)); };
+    const stop = () => {
+      if (!run) return;
+      run = null;
+      layer.style.display = "none"; layer.style.opacity = "";
+      if (o.clear) o.clear();
+      show(true);
+    };
+    btn.addEventListener("click", () => {
+      if (run) return;
+      const me = run = {};
+      show(false);
+      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;
+      let said = false;
+      if (o.start) o.start();
+      o.frame(still ? 1 : 0);
+      layer.style.opacity = "1"; layer.style.display = "";
+      const step = now => {
+        if (run !== me) return;
+        const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;
+        o.frame(p);
+        if (p === 1 && !said) { said = true; state.textContent = typeof o.done === "function" ? o.done() : o.done; }
+        const out = dt - T - HOLD;
+        if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); return; }
+        stop();
+      };
+      requestAnimationFrame(step);
+    });
+    host.addEventListener("np-start", stop);
+    return { stop };
+  }
   const registry = {};
   window.FigureKit = {
-    el, h, part, attachLabels, partsKey, sliderCrank,
+    el, h, part, attachLabels, partsKey, sliderCrank, oneMove,
     register(name, fn) { registry[name] = fn; },
     mountAll(root) {
       (root || document).querySelectorAll("[data-figure]").forEach(n => {
