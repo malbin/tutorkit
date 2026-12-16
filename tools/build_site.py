@@ -1166,7 +1166,8 @@ function revealWorked(art, P, FRAME) {
 // Never: with reduced motion asked for; while its names practice is on; inside a closed box; once the reader has pressed its play
 // button or moved one of its sliders (their choice holds from then on); and for a figure next to work the reader is asked to do
 // with it: a practice task (P.practice) after it, before the next figure and within the next section, or a line just before or after
-// it that asks for a prediction first (P.predict). Returns each playable figure's decision, for checking.
+// it that asks for a prediction first (P.predict). Works on both page layouts: one run of blocks, or (hand-laid pages) one section
+// per part, where a practice task is an example box. Returns each playable figure's decision, for checking.
 function autoplayFigures(art, P) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const txt = n => n.textContent.replace(/\s+/g, " ").trim();
@@ -1179,6 +1180,9 @@ function autoplayFigures(art, P) {
     if (c && c.nodeType === 1 && c.classList.contains("vf-name")) c = c.querySelector("strong, em");
     return c && c.nodeType === 1 && /^(STRONG|EM)$/.test(c.tagName) ? txt(c) : "";
   }).filter(Boolean);
+  // the block after n, going on into the next part's section at the end of one
+  const next = n => n.nextElementSibling || (n.parentElement.matches("#lesson > section") && n.parentElement.nextElementSibling
+    && n.parentElement.nextElementSibling.matches("section") ? n.parentElement.nextElementSibling.firstElementChild : null);
   // the work the text asks for next to a figure, or "" when there is none
   function workNear(block) {
     const top = block.parentElement && block.parentElement.classList.contains("fig-fold") ? block.parentElement : block;
@@ -1188,9 +1192,10 @@ function autoplayFigures(art, P) {
     let after = top.nextElementSibling;
     if (after && !isFig(after) && PREDICT.test(txt(after))) return "asks for a prediction just after it";
     let headings = 0;
-    for (let n = top.nextElementSibling; n && !isFig(n); n = n.nextElementSibling) {
+    for (let n = next(top); n && !isFig(n); n = next(n)) {
       if (n.tagName === "H2" && ++headings > 1) break;
-      if (n.classList.contains("stop-box")) continue;
+      if (n.matches(".stop-box, .stop")) continue;
+      if (n.matches(".ex.try")) return "a practice task follows it: " + txt(n.querySelector("h3, h4") || n).slice(0, 60);
       const marked = n.matches(".vf-practice") ? n : n.querySelector(".vf-practice, .vh-k-try");
       const task = marked ? txt(marked.closest("p, li") || marked) : leads(n).find(l => starts(l, P.practice));
       if (task) return "a practice task follows it: " + task.slice(0, 60);

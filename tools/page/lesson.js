@@ -1,4 +1,4 @@
-// The lesson page's own behaviour. Before it, lesson_page.py puts FIGURE_JS and markTerms from build_site.py, and build_site's
+// The lesson page's own behaviour. Before it, lesson_page.py puts FIGURE_JS, markTerms and autoplayFigures from build_site.py, and build_site's
 // wording of the tutor messages (chunkPrompts, tiePrompts, HINT), which read the object `data`. FIGS and TERMS are the figures and
 // glossary words of this page. Nothing is stored except the reader's light or dark choice.
 (() => {
@@ -82,4 +82,6 @@
   dlg.querySelector("[data-a=copy]").addEventListener("click", () => { const st = dlg.querySelector("[data-a=status]");
     const manual = () => { ta.select(); st.textContent = "Select-all is on; copy with Ctrl+C or the share menu."; };
     try { navigator.clipboard.writeText(ta.value).then(() => { st.textContent = "Copied. Paste it into your tutor."; }, manual); } catch (e) { manual(); } });
+  // figures start by themselves when they come into view, under the rules written at autoplayFigures
+  window.vfAutoplay = autoplayFigures(art, data.blockPhrases);
 })();

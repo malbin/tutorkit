@@ -111,6 +111,7 @@ The build (`tools/lesson_page.py build`) numbers the examples, adds the stop box
 - **No source notes in the lesson, but sources named in its text:** that is a change to the lesson. Report it.
 - **A gasoline and diesel difference** gets a box when the reader could otherwise carry away the wrong fact. A passage that is about the comparison stays as text.
 - **Figures** are never restyled, recoloured or redrawn to suit the page.
+- **A figure with a play button** starts by itself when it comes into view and pauses when it leaves. The build leaves it still when the words beside it ask for a prediction, or when a practice task follows before the next figure. So after placing a figure, check that what follows it is right for that.
 
 ## What went wrong before
 Check your page against these; each was a real complaint from a reader.

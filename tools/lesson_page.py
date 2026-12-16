@@ -744,9 +744,10 @@ def page_js():
     js = B.PAGE_JS
     terms_js = js[js.index("// Glossary terms"):js.index("// The kinds of block")]
     prompts = js[js.index("  const quote = list"):js.index("  function tutorButton")]
+    autoplay = js[js.index("// A figure with a play control starts by itself"):js.index("\n(() => {")] + "\n"
     hint = re.search(r"  const HINT = \{.*?\n  \};\n", js, re.S)[0]
     return ('const data = JSON.parse(document.getElementById("lesson-data").textContent), FIGS = data.figures, TERMS = data.terms;\n'
-            + B.FIGURE_JS + terms_js + prompts + hint + (KIT / "lesson.js").read_text(encoding="utf-8"))
+            + B.FIGURE_JS + terms_js + autoplay + prompts + hint + (KIT / "lesson.js").read_text(encoding="utf-8"))
 
 
 def dialog():
@@ -876,7 +877,7 @@ def build_page(domain, lesson_id, links=False, cache=None, sources=None, src=Non
               "verified": e["status"] == "verified"} for e in quality.glossary_terms_in(les.md, glossary)] if glossary else []
     title = numbers.text(les.l["title"], here)
     data = {"domain": domain, "courseTitle": course["title"], "lessonId": here, "lessonName": numbers.name(here), "lessonTitle": title,
-            "repoUrl": B.REPO_URL, "lessonPath": f"courses/{domain}/{les.l['lesson_file']}", "bankPath": f"courses/{domain}/{les.l.get('assessment_file')}"}
+            "repoUrl": B.REPO_URL, "lessonPath": f"courses/{domain}/{les.l['lesson_file']}", "bankPath": f"courses/{domain}/{les.l.get('assessment_file')}", "blockPhrases": B.BLOCK_PHRASES}
     photos = B.photo_data(sources or folder / "sources" / "files", [f for s in sets for f in s.get("figures", [])],
                           Path(cache or (study.ROOT / "site" / ".cache")) / "photos", tracked=folder / "visuals" / "photos")
     photos = numbers.data(photos, here)
@@ -975,7 +976,7 @@ def guide_html():
     _, js, _ = B.figure_assets(les.folder, sets)
     terms = [{"term": "TDC", "match": ["TDC"], "definition": "Top dead center: the top limit of piston travel.", "also": [], "verified": True}]
     data = {"domain": "guide", "courseTitle": "Style guide", "lessonId": "L00", "lessonName": "Lesson 1", "lessonTitle": "Style guide",
-            "repoUrl": B.REPO_URL, "lessonPath": "-", "bankPath": "-"}
+            "repoUrl": B.REPO_URL, "lessonPath": "-", "bankPath": "-", "blockPhrases": B.BLOCK_PHRASES}
     notes = "".join(f'<li id="note-{k}">{md_inline(les.notes[k])} <a href="#ref-{k}" aria-label="Back to the text">↩</a></li>' for k in order)
     fill = {"title": "Style guide for lesson pages", "fonts": B.FONTS, "figure_css": figure_css(les.folder) + ".g-sw{display:inline-block;width:var(--s7);height:var(--s6);border:1px solid var(--line);border-radius:var(--r1)}.g-bar{display:inline-block;height:var(--s3);background:var(--amber-mark);vertical-align:middle}",
             "css": (KIT / "lesson.css").read_text(encoding="utf-8"), "course": "Design system", "place": "Style guide",

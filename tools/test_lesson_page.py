@@ -1,9 +1,13 @@
 """Tests for tools/lesson_page.py: each check fails on Lesson 1's page broken in one way and passes on the page as it is;
 a scaffold from `new` passes for every lesson; the shared stylesheet checks; build_site keeps a failed lesson's old files."""
 import contextlib
+import html
 import io
+import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site  # noqa: E402
 import lesson_page as LP  # noqa: E402
 import study  # noqa: E402
+import test_practice  # noqa: E402
 
 DOMAIN = "engine-mechanics"
 
@@ -349,6 +354,53 @@ class SiteBuild(unittest.TestCase):
                 build_site.write_atomic(p, "new")
             self.assertEqual(p.read_text(encoding="utf-8"), "old")
             self.assertEqual(os.listdir(out), ["x.html"])
+
+
+@unittest.skipUnless(test_practice.BROWSER, "no Edge, Chrome or Chromium found (set PRACTICE_BROWSER to its path)")
+class InTheBrowser(unittest.TestCase):
+    """What the built page does with its figures, in a headless browser."""
+    PROBE = """<script>(() => {
+      const art = document.getElementById("lesson"), out = { first: window.vfAutoplay };
+      const tip = art.querySelector('[data-figure="valve-train"] .fig-tip'), c = (e, p) => getComputedStyle(e)[p];
+      tip.hidden = false; tip.innerHTML = "<strong>rocker arm</strong><span>What it does.</span>";
+      out.tips = ["light", "dark"].map(t => { document.documentElement.dataset.theme = t;
+        return [c(tip, "backgroundColor"), c(tip.firstChild, "color"), c(tip.lastChild, "color")]; });
+      // with the figures after it gone, the next thing the reader does with the figure is the practice task in the next part
+      const figs = [...art.querySelectorAll(".fig-block")], at = figs.findIndex(f => f.querySelector('[data-figure="cycle720"]'));
+      figs.slice(at + 1).forEach(f => (f.closest(".fig-fold") || f).remove());
+      out.second = autoplayFigures(art, data.blockPhrases);
+      const pre = document.createElement("pre"); pre.id = "dump"; pre.textContent = JSON.stringify(out); document.body.append(pre);
+    })();</script>"""
+
+    @classmethod
+    def setUpClass(cls):
+        page = LP.build_page(DOMAIN, "L01")
+        at = page.rindex("</body>")
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+            path = Path(t) / "page.html"
+            path.write_text(page[:at] + cls.PROBE + page[at:], encoding="utf-8")
+            dom = subprocess.run([test_practice.BROWSER, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions",
+                                  "--host-resolver-rules=MAP * ~NOTFOUND", f"--user-data-dir={Path(t) / 'profile'}",
+                                  "--virtual-time-budget=10000", "--dump-dom", path.as_uri()],
+                                 capture_output=True, timeout=180).stdout.decode("utf-8", "replace")
+        m = re.search(r'<pre id="dump">(.*?)</pre>', dom, re.S)
+        if not m:
+            raise AssertionError("the page did not finish: " + dom[-300:])
+        cls.r = json.loads(html.unescape(m[1]))
+
+    def test_playable_figures_start_by_themselves(self):
+        self.assertEqual({f["id"]: f["autoplay"] for f in self.r["first"]}, {"valve-train": True, "cycle720": True})
+
+    def test_a_figure_the_next_practice_task_uses_does_not(self):
+        d = {f["id"]: f for f in self.r["second"]}
+        self.assertTrue(d["valve-train"]["autoplay"])
+        self.assertFalse(d["cycle720"]["autoplay"])
+        self.assertIn("practice task", d["cycle720"]["why"])
+
+    def test_the_heading_of_a_figure_pop_up_can_be_read(self):
+        for back, heading, text in self.r["tips"]:
+            self.assertNotEqual(heading, back)
+            self.assertEqual(heading, text)
 
 
 if __name__ == "__main__":
