@@ -1,19 +1,25 @@
 """The one-press moves in the Lesson 3 drawings: "Lay the inertia force on the gas force" (rod-load), "Run both at the same
-piston speed" (stroke-speed) and "Double the rpm" (twice-rpm), and the physical facts of the two new drawings.
+mean piston speed" (stroke-speed) and "Double the rpm" (twice-rpm), and the physical facts of the two new drawings.
 
 With a browser on this machine, the lesson page is built into a temporary folder and each move is pressed the way a reader
 would press it. What the drawing shows is compared with arithmetic done here, independently of the figure code:
 
 - rod-load: at every crank position and across the speed and load sliders (no speed, low, high; light and full load), the
-  copy of the inertia bar starts at the tip of the gas bar and points the way the inertia force acts, and what is left,
+  copy of the inertia bar starts at the tip of the gas bar and points the way its effect on the rod goes, and what is left,
   measured from zero, is exactly the row's own load bar, from the illustrative model of claim FIG-L03-C03. That includes
   TDC on the exhaust stroke, where the gas force is smaller than the inertia force and the end falls on the pulled side.
+  The ending sentence says what the inertia part does to the load (adds, takes away, pulls), with no direction for the
+  inertia force, and it clears as soon as the position, a row or a slider changes, also during the move. The parts that
+  carry the load are outlined, and the shell filled, in the arrow's colour.
+- labels: in the acceleration drawing (every degree, every rod length) and the big end, no leader runs through another
+  label's dot.
 - stroke-speed: the two cylinders have the same displacement (bore squared times stroke), strokes 3 to 2, the same rod
   ratio, stroke = 2 x crank radius; during the run the short crank has turned 1.5 times as far as the tall one, and each
   bar is the real slider-crank distance at that moment; at the end 2 and 3 turns, 12 units each, both back at TDC.
 - twice-rpm: one reversal (mid-stroke up to mid-stroke down) changes the speed by exactly 2 r omega for any rod; the move
   pauses with the block twice as tall, then half as wide; the ramp keeps the block's steepness at every moment; at the end it
-  reaches the top of four stacked unit blocks, counted 1 to 4. No two labels overlap at any moment of the move, and the
+  reaches the top of four stacked unit blocks, counted 1 to 4; past the doubled block the ramp is dashed, and "in half the
+  time" has gone by then. No two labels overlap at any moment of the move, and the
   labels are at least as large, for the drawing's width, as the rod-load figure's.
 
 Each move must hide its button while it plays, leave its sentence, bring the button back and leave nothing on the drawing;
@@ -45,13 +51,16 @@ STROKES = {"tall": 3, "short": 2}
 # twice-rpm: origin of the axes, unit block (one reversal) width and height, x of the stack
 X0, Y0, WU, HU, SX = 70, 296, 140, 62, 234
 
-LAY_FIRE = ("At TDC the inertia force points back toward the pulled side and lies back over the gas bar; what is left, "
-            "from zero, is the load on the rod: still pushed (compression), by less than the gas force.")
-LAY_EXH = ("At TDC on the exhaust stroke there is almost no gas force, so the inertia force, laid on from zero, ends on the "
-           "pulled side: the rod is pulled (tension) by the whole inertia force.")
-LAY_BDC = ("At BDC the inertia force points the same way as the gas force and adds on; at the end of the intake stroke there "
-           "is almost no gas force, so the rod is pushed by the inertia force alone.")
-LAY_NONE = "The engine is barely turning, so there is almost no inertia force to lay on: the load on the rod is the gas force alone"
+# The ending sentences say what the inertia part does to the load on the rod, never which way the inertia force points:
+# the lesson defines that force as the one the reversal needs (toward the crank at TDC, away from it at BDC).
+LAY_FIRE = ("At TDC the inertia part takes away from the push on the rod: the gas force supplies the piston's reversal, and "
+            "what is left still pushes the rod (compression), by less than the gas force.")
+LAY_EXH = ("At TDC on the exhaust stroke there is almost no gas force to take the inertia part away from, so it pulls on the "
+           "rod: the rod is pulled (tension) by the whole inertia force.")
+LAY_BDC = ("At BDC the inertia part adds to the push on the rod: the rod has to push the piston up for its reversal. At the "
+           "end of the intake stroke there is almost no gas force, so all of the push comes from the reversal.")
+LAY_NONE = "The engine is barely turning, so the inertia part is almost zero: the load on the rod is the gas force alone"
+DIRECTION_WORDS = ("points", "toward", "same way", "opposite")
 RUN_SAID = ("Both pistons travelled 12 units in the same time, so their mean piston speeds are equal, but the short-stroke "
             "crank made 3 turns to the long-stroke crank's 2.")
 DOUBLE_SAID = ("At twice the rpm the speed changes twice as much in half the time; in the same time that is four times as much, "
@@ -134,15 +143,33 @@ addEventListener("load", () => setTimeout(async () => {
     }
     // moving a slider, or choosing another position, during the move ends it
     const b = f.querySelector('[data-m="lay"]');
+    const saidLine = f.querySelector('[data-r="said"]');
     out.layStop = {};
-    for (const [name, act] of [["slider", () => set(spd, 70)], ["position", () => f.querySelector('[data-pos="fire"]').click()]]) {
+    for (const [name, act] of [["slider", () => set(spd, 70)], ["load", () => set(ld, 20)], ["position", () => f.querySelector('[data-pos="fire"]').click()]]) {
       b.click(); await wait(600);
       const mid = moving(f);
       act();
-      out.layStop[name] = { mid, layer: moving(f), button: btnState(b) };
+      out.layStop[name] = { mid, layer: moving(f), button: btnState(b), said: saidLine.textContent };
       await wait(5000);
-      out.layStop[name].later = moving(f);
+      Object.assign(out.layStop[name], { later: moving(f), saidLater: saidLine.textContent });
     }
+    // after a finished move the sentence stays only until the case changes
+    out.layClear = {};
+    for (const [name, act] of [["slider", () => set(spd, 20)], ["load", () => set(ld, 80)], ["position", () => f.querySelector('[data-pos="exh"]').click()],
+                               ["row", () => f.querySelector('[data-row="bdc"]').dispatchEvent(new MouseEvent("click", { bubbles: true }))]]) {
+      set(spd, 90); f.querySelector('[data-pos="fire"]').click();
+      const r = await press(f, '[data-m="lay"]', read, null, '[data-r="said"]');
+      act();
+      out.layClear[name] = { before: r.stateAfter, after: saidLine.textContent, shown: shown(saidLine) };
+    }
+    // the parts that carry the load, at 390 px: outlined, and the shell filled, in the arrow's colour
+    const bigSvg = f.querySelectorAll("svg")[1];
+    const look = name => [...bigSvg.querySelectorAll(`g[data-part="${name}"][role="img"] > *`)].map(n => { const cs = getComputedStyle(n); return { sw: cs.strokeWidth, stroke: cs.stroke, fill: cs.fill }; });
+    const arrow = () => getComputedStyle(bigSvg.querySelector('g[data-part="load"][role="img"] > line')).stroke;   // the arrow's colour, resolved here
+    out.carry = {};
+    set(spd, 90); set(ld, 100);
+    f.querySelector('[data-pos="fire"]').click(); out.carry.ink = arrow(); out.carry.push = { shellU: look("shellU"), shellL: look("shellL"), cap: look("cap"), bolt: look("bolt") };
+    f.querySelector('[data-pos="exh"]').click(); out.carry.pull_ = arrow(); out.carry.pull = { shellU: look("shellU"), shellL: look("shellL"), cap: look("cap"), bolt: look("bolt") };
     // with reduced motion: the end state at once, then cleared
     const mm = window.matchMedia;
     window.matchMedia = q => /reduce/.test(q) ? { matches: true } : mm.call(window, q);
@@ -152,6 +179,19 @@ addEventListener("load", () => setTimeout(async () => {
     await until(() => b.getAttribute("aria-disabled") === "false");
     out.layStill.layerAfter = moving(f);
     window.matchMedia = mm;
+  }
+  // ---- labels: no leader runs through another label's dot
+  { const leaders = svg => [...svg.querySelectorAll('g.fig-part[aria-hidden="true"]')].filter(g => g.querySelector(":scope > circle") && g.querySelector(":scope > line"))
+      .map(g => { const c = g.querySelector(":scope > circle"), l = g.querySelector(":scope > line");
+        return { name: g.dataset.part, dot: [+c.getAttribute("cx"), +c.getAttribute("cy")], line: ["x1", "y1", "x2", "y2"].map(a => +l.getAttribute(a)) }; });
+    const f = fig("piston-acceleration"), th = f.querySelector('input[data-a="th"]');
+    out.leaders = [];
+    for (const R of ["3", "3.5", "4", "1000"]) {
+      f.querySelector(`[data-r3="${R}"]`).click();
+      for (let a = 0; a < 360; a += 1) { set(th, a); out.leaders.push({ fig: "accel", R, a, ls: leaders(f.querySelector(".fig-engine svg")) }); }
+    }
+    const rl = fig("rod-load");
+    for (const pos of ["fire", "exh", "bdc"]) { rl.querySelector(`[data-pos="${pos}"]`).click(); out.leaders.push({ fig: "bigEnd", pos, ls: leaders(rl.querySelectorAll("svg")[1]) }); }
   }
   // ---- stroke-speed
   { const f = fig("stroke-speed");
@@ -183,7 +223,8 @@ addEventListener("load", () => setTimeout(async () => {
     out.sizes = { twice: 15 / vb(f.querySelector(".fig-engine svg")), rod: 13 / vb(fig("rod-load").querySelector(".fig-engine svg")),
       fs: [...f.querySelectorAll("svg text")].map(t => +t.getAttribute("font-size")) };
     const texts = () => [...f.querySelectorAll("svg text")].filter(shown).map(t => { const r = t.getBoundingClientRect(); return { s: t.textContent, l: r.left, r: r.right, t: r.top, b: r.bottom }; });
-    const read = () => ({ block: box(q("block")), ramp: line(q("ramp")), texts: texts(), on: ["twice", "half", "sc", "reach"].filter(k => shown(q(k))),
+    const read = () => ({ block: box(q("block")), ramp: line(q("ramp")), rampOn: line(q("rampOn")), rampOnShown: shown(q("rampOn")),
+      rampOnDash: q("rampOn").getAttribute("stroke-dasharray"), twiceY: +q("twice").getAttribute("y"), texts: texts(), on: ["twice", "half", "sc", "reach"].filter(k => shown(q(k))),
       copies: [...f.querySelectorAll('[data-k="copy"]')].map(g => Object.assign(box(g.querySelector("rect")), { n: g.querySelector("text").textContent, shown: shown(g), nShown: shown(g.querySelector("text")) })) });
     const before = drawn(f);
     out.dbl = await press(f, '[data-m="double"]', read, { read, until: "At twice" });
@@ -208,7 +249,7 @@ class Records(unittest.TestCase):
     def test_each_move_has_its_claim(self):
         claims = json.loads((COURSE / "claims" / "FIG-L03.json").read_text(encoding="utf-8"))["claims"]
         where = " ".join(c["where"] for c in claims)
-        for words in ("'Lay the inertia force on the gas force' button", "'Run both at the same piston speed' button",
+        for words in ("'Lay the inertia force on the gas force' button", "'Run both at the same mean piston speed' button",
                       "'Double the rpm' button", "strokeSpeed (cylinders, bore and stroke dimensions"):
             self.assertIn(words, where)
 
@@ -216,7 +257,8 @@ class Records(unittest.TestCase):
         figs = {f["id"]: f for s in json.loads((COURSE / "visuals" / "figures.json").read_text(encoding="utf-8"))["sets"]
                 for f in s["figures"]}
         self.assertIn("Lay the inertia force on the gas force", figs["rod-load"]["look"])
-        self.assertIn("Run both at the same piston speed", figs["stroke-speed"]["look"])
+        self.assertIn("Run both at the same mean piston speed", figs["stroke-speed"]["look"])
+        self.assertIn("mean piston speed", figs["stroke-speed"]["title"])
         self.assertIn("Double the rpm", figs["twice-rpm"]["look"])
         self.assertIn("example", figs["stroke-speed"]["about"])
         lesson = (COURSE / "lessons" / "L03.md").read_text(encoding="utf-8")
@@ -325,6 +367,14 @@ class Moves(unittest.TestCase):
                 self.assertEqual(r["said"].endswith("about zero here."), gas < 0.5, key)
             else:
                 self.assertEqual(r["said"], {"fire": LAY_FIRE, "exh": LAY_EXH, "bdc": LAY_BDC}[r["pos"]], key)
+            for w in DIRECTION_WORDS:                                                         # no direction for the inertia force
+                self.assertNotIn(w, r["said"], key)
+            if r["pos"] == "fire" and abs(inertia) >= 0.5:                                    # the lesson: the gas force supplies it
+                self.assertGreater(net, 0, key)
+            if r["pos"] == "exh" and abs(inertia) >= 0.5:
+                self.assertLess(net, 0, key)
+            if r["pos"] == "bdc":
+                self.assertGreaterEqual(net, gas, key)
 
     def test_the_lay_button_goes_and_comes_back(self):
         for r in self.out["lay"]:
@@ -336,6 +386,42 @@ class Moves(unittest.TestCase):
             self.assertFalse(s["layer"], name)
             self.assertFalse(s["later"], name)
             self.assertEqual((s["button"]["opacity"], s["button"]["disabled"], s["button"]["visible"]), ("", "false", True), name)
+            self.assertEqual((s["said"], s["saidLater"]), ("", ""), name)                          # no sentence for a case gone
+
+    def test_the_sentence_clears_when_the_case_changes(self):
+        self.assertEqual(sorted(self.out["layClear"]), ["load", "position", "row", "slider"])
+        for name, c in self.out["layClear"].items():
+            self.assertEqual(c["before"], LAY_FIRE, name)
+            self.assertEqual(c["after"], "", name)
+            self.assertFalse(c["shown"], name)
+
+    def test_the_parts_that_carry_the_load_are_marked(self):
+        z = self.out["carry"]
+        def marked(parts, colour):
+            return all(n["sw"] == "3px" and n["stroke"] == colour for n in parts)
+        push, pull = z["push"], z["pull"]
+        self.assertTrue(marked(push["shellU"], z["ink"]))
+        self.assertTrue(all(n["fill"] == z["ink"] for n in push["shellU"]))
+        for k in ("shellL", "cap", "bolt"):
+            self.assertFalse(any(n["sw"] == "3px" for n in push[k]), k)
+            self.assertTrue(marked(pull[k], z["pull_"]), k)
+        self.assertNotEqual(z["ink"], z["pull_"])
+        self.assertTrue(all(n["fill"] == z["pull_"] for n in pull["shellL"]))
+        self.assertFalse(any(n["sw"] == "3px" for n in pull["shellU"]))
+
+    def test_no_leader_runs_through_another_labels_dot(self):
+        def dist(p, x1, y1, x2, y2):
+            dx, dy = x2 - x1, y2 - y1
+            t = max(0, min(1, ((p[0] - x1) * dx + (p[1] - y1) * dy) / (dx * dx + dy * dy))) if dx or dy else 0
+            return math.hypot(p[0] - x1 - t * dx, p[1] - y1 - t * dy)
+        self.assertEqual(len(self.out["leaders"]), 4 * 360 + 3)
+        for case in self.out["leaders"]:
+            ls = case["ls"]
+            self.assertGreaterEqual(len(ls), 6, case.get("a"))
+            for p in ls:
+                for q in ls:
+                    if p is not q:
+                        self.assertGreaterEqual(dist(q["dot"], *p["line"]), 5.9, (case["fig"], case.get("R"), case.get("a"), case.get("pos"), p["name"], q["name"]))
 
     def test_with_reduced_motion_the_lay_move_shows_the_end_then_clears(self):
         s = self.out["layStill"]
@@ -414,7 +500,7 @@ class Moves(unittest.TestCase):
             self.assertAlmostEqual(d["fill"]["h"], 12 * DU, delta=0.01)
             self.assertAlmostEqual(d["cp"]["x"], c["cp"]["x"], delta=0.01)                     # back at TDC
             self.assertAlmostEqual(d["cp"]["y"], c["cp"]["y"], delta=0.01)
-        self.check_button(r, "Run both at the same piston speed")
+        self.check_button(r, "Run both at the same mean piston speed")
         self.assertEqual([d["fill"]["h"] for d in self.out["runRest"]], [0, 0])
 
     # ---- twice-rpm
@@ -442,10 +528,21 @@ class Moves(unittest.TestCase):
             b, (x1, y1, x2, y2) = s["block"], s["ramp"]
             self.assertEqual((x1, y1), (X0, Y0))
             self.assertAlmostEqual((y1 - y2) / (x2 - x1), b["h"] / b["w"], delta=0.01)
+            self.assertLessEqual(x2, X0 + b["w"] + 0.01)                                       # solid only across the block
+            if s["rampOnShown"]:                                                               # carried on past it: dashed
+                u1, v1, u2, v2 = s["rampOn"]
+                self.assertEqual((u1, v1), (x2, y2))
+                self.assertAlmostEqual((v1 - v2) / (u2 - u1), b["h"] / b["w"], delta=0.01)
+                self.assertTrue(s["rampOnDash"])
+                self.assertNotIn("half", s["on"])                                              # "in half the time" has gone
+            if "twice" in s["on"]:                                                             # beside the doubled block's top
+                self.assertAlmostEqual(s["twiceY"], b["y"] + 5, delta=0.01)
             self.assertTrue(all(c["shown"] or not c["nShown"] for c in s["copies"]))
         end = self.out["dbl"]["atEnd"]
-        self.assertEqual(end["ramp"], [X0, Y0, X0 + WU, Y0 - 4 * HU])                          # the original time, four times the change
-        self.assertAlmostEqual(((Y0 - end["ramp"][3]) / WU) / (HU / WU), 4, places=6)
+        self.assertEqual(end["ramp"], [X0, Y0, X0 + WU / 2, Y0 - 2 * HU])                      # one reversal at twice the rpm
+        self.assertTrue(end["rampOnShown"])
+        self.assertEqual(end["rampOn"], [X0 + WU / 2, Y0 - 2 * HU, X0 + WU, Y0 - 4 * HU])      # the original time, four times the change
+        self.assertAlmostEqual(((Y0 - end["rampOn"][3]) / WU) / (HU / WU), 4, places=6)
         copies = end["copies"]
         self.assertEqual([c["n"] for c in copies], ["1", "2", "3", "4"])
         top = Y0
@@ -454,8 +551,8 @@ class Moves(unittest.TestCase):
             self.assertAlmostEqual(c["y"] + c["h"], top, places=2)
             self.assertEqual((c["x"], c["w"], c["h"]), (SX, WU, HU))
             top = c["y"]
-        self.assertAlmostEqual(top, end["ramp"][3], places=2)                                  # the stack reaches the ramp's end
-        self.assertEqual(sorted(end["on"]), ["half", "reach"])
+        self.assertAlmostEqual(top, end["rampOn"][3], places=2)                                # the stack reaches the ramp's end
+        self.assertEqual(sorted(end["on"]), ["reach"])
         self.assertEqual(self.out["dbl"]["said"], DOUBLE_SAID)
 
     def test_the_numbers_appear_one_by_one_in_order(self):
@@ -485,7 +582,7 @@ class Moves(unittest.TestCase):
         self.assertEqual(self.out["dbl"]["restOn"], ["sc"])                                   # the "speed change" label is back
         s = self.out["dblStill"]
         self.assertTrue(s["layer"])
-        self.assertEqual(s["end"]["ramp"], [X0, Y0, X0 + WU, Y0 - 4 * HU])
+        self.assertEqual(s["end"]["rampOn"], [X0 + WU / 2, Y0 - 2 * HU, X0 + WU, Y0 - 4 * HU])
         self.assertFalse(s["layerAfter"])
         self.assertTrue(s["scAfter"])
 

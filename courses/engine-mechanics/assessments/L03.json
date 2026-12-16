@@ -33,7 +33,7 @@
       "id": "Q13",
       "type": "mechanism",
       "difficulty": 2,
-      "version": 4,
+      "version": 5,
       "depth": "D2",
       "demands": [
         "quantify",
@@ -45,13 +45,13 @@
       "objective_ids": [
         "L03-O2"
       ],
-      "prompt": "An engine has a 130 mm stroke and a connecting rod 3.8 times as long as its crank radius. It runs at 2000 rpm, and the parts that move up and down with each piston total about 3.2 kg (illustrative). (a) Estimate the piston's acceleration as it reverses at the top of the stroke, and the force the rod must supply to reverse those parts. (b) Is the reversal at the bottom of the stroke gentler or harsher, and why? (c) The engine is then run at 2600 rpm. Without redoing the whole calculation, by what factor does that force change, and why that factor?",
+      "prompt": "An engine has a 130 mm stroke and a connecting rod 3.8 times as long as its crank radius. It runs at 2000 rpm, and the parts that move up and down with each piston total about 3.2 kg (illustrative). (a) Estimate the piston's acceleration as it reverses at the top of the stroke, and the inertia force: the force needed to stop those parts and send them back down. (b) Is the reversal at the bottom of the stroke gentler or harsher, and why? (c) The engine is then run at 2600 rpm. Without redoing the whole calculation, by what factor does that force change, and why that factor?",
       "answer_criteria": [
         "Uses r = 0.065 m and omega = 2 pi x 2000/60 = about 209 rad/s; r x omega^2 = about 2850 m/s^2",
         "Top: a = r omega^2 (1 + 1/3.8) = about 3600 m/s^2 (about 370 g); force = 3.2 x 3600 = about 11.5 kN (accept 10-13 kN)",
         "Bottom is gentler: factor (1 - r/l) instead of (1 + r/l), about 2100 m/s^2. Causal chain: the rod's tilt shortens its vertical reach near both dead centers; near TDC this adds to the crankpin's downward motion, near BDC it opposes the crankpin's upward motion",
         "Force scales with rpm squared: (2600/2000)^2 = 1.69, so about 19.5 kN",
-        "States or uses that force = mass x acceleration (the rod must decelerate and reverse the reciprocating mass)"
+        "States or uses that the inertia force = mass x acceleration: the force needed to stop and reverse the reciprocating mass (at TDC the gas force and the rod between them supply it)"
       ],
       "common_misconceptions": [
         "Uses stroke instead of crank radius for r",

@@ -58,7 +58,7 @@
 
 <h3 id="gas-mass" data-toc="Gas force and moving mass">Gas force and the mass that moves with the piston</h3>
 <p><dfn>Gas force:</dfn> the push of the cylinder pressure on the top of the piston (the crown), toward the crank. It is the cylinder gauge pressure times the piston's area.</p>
-<p class="formula">In symbols: F<sub>gas</sub> = p × (π/4)·B², with p the cylinder gauge pressure and B the bore.</p>
+<p class="formula">In symbols: F<sub>gas</sub> = p × (π/4)·B², with p the cylinder gauge pressure and B the bore. The small lowered word after the F says which force it is.</p>
 <p><dfn>Reciprocating mass (m):</dfn> the parts that slide up and down with the piston: piston, rings, wrist pin, and part of the connecting rod. <em>Simplified model:</em> how much of the rod's mass to count is a modeling choice; this lesson uses illustrative totals.</p>
 <aside class="box shop"><p>Ask the mechanic whether the manual requires pistons or rods in a set to be matched by weight, and why. The answer connects to inertia forces and to balance (L06). Record the method; take no numbers from this lesson.</p></aside>
 
@@ -104,16 +104,18 @@
 <p>The piston stops at each dead center and goes back the other way, twice per revolution. Stopping a mass and sending it back takes force: force = mass × acceleration. So the question is how big the acceleration is, and what makes it grow.</p>
 <ul>
   <li><strong>Twice the rpm gives four times the inertia force.</strong> At twice the rpm the piston moves twice as fast, so there is twice as much speed to take away at each dead center. And each stroke lasts half as long, so there is only half the time to do it in. Twice the change of speed in half the time is four times the acceleration.</li>
-  <li><strong>A 10% longer stroke, at the same rpm and rod ratio, gives 10% more.</strong> The piston has 10% further to go in the same time, so it moves 10% faster, and it has the same time to stop.</li>
 </ul>
 <figure-slot id="twice-rpm"></figure-slot>
+<ul>
+  <li><strong>A 10% longer stroke, at the same rpm and rod ratio, gives 10% more.</strong> The piston has 10% further to go in the same time, so it moves 10% faster, and it has the same time to stop.</li>
+</ul>
 <p>This is what r·ω², the crank radius × the angular speed squared, says. The angular speed is in it twice, and the crank radius (half the stroke) once.</p>
 <aside class="box shop"><p>Ask what the engine's governed (maximum) speed is, where the manual gives it, and what the manual says to check on an engine that has been run above it. <strong>Take no speed or limit from this lesson.</strong></p></aside>
 
 <h3 id="harsher">The top is harsher than the bottom</h3>
 <p>Use the "Turn the crank" control of the figure "Piston acceleration over one turn" as you read.</p>
 <figure-slot id="piston-acceleration"></figure-slot>
-<p>With the crankpin directly above or below the axis, on the cylinder's center line, the rod stands upright and reaches its full length. With the crankpin off to one side, the rod has to lean to join the two ends, and a leaning rod of fixed length reaches less far up the cylinder's center line. The figure marks that vertical reach.</p>
+<p>The rod's top end, the piston pin, stays on the cylinder's center line, because the piston is held in the bore. With the crankpin directly above or below the crankshaft's axis, on the cylinder's center line, the rod stands upright and reaches its full length. With the crankpin off to one side, the rod has to lean to join the two ends, and a leaning rod of fixed length reaches less far up the cylinder's center line. The figure marks that vertical reach.</p>
 <p>The piston's height is the crankpin's height plus the rod's vertical reach. Whenever the rod tilts away from vertical, its vertical reach shortens, which lowers the piston. That happens around <em>both</em> dead centers.</p>
 <ul>
   <li><strong>Near TDC</strong> the crankpin is moving down over the top of its circle, and the rod's tilt lowers the piston as well. The two effects add, so the piston's motion reverses more sharply.</li>
@@ -132,14 +134,14 @@
 <h3 id="rod-force" data-toc="The load on the rod">Combining the two on the rod</h3>
 <p>The rod is what joins the piston to the crank. So the rod carries whatever is left over between two things: the gas force pushing the piston toward the crank, and the force the piston needs for its reversal. Look only at the dead centers, where the rod is in line with the cylinder, and leave out friction.</p>
 <p><em>At either TDC</em> the piston is stopping its upward travel and starting down, so it has to be accelerated toward the crank. That takes a force toward the crank, equal to the inertia force. The gas force pushes that way. What the gas force cannot supply, the rod has to, by pulling the piston down.</p>
-<p><em>At BDC</em> the piston is stopping its downward travel and starting up, so it has to be accelerated away from the crank. Only the rod can push it up, and the rod is also holding up the gas force.</p>
+<p><em>At BDC</em> the piston is stopping its downward travel and starting up, so it has to be accelerated away from the crank. With the cylinder at or above atmospheric, the gas force pushes the other way, so only the rod can push it up, and the rod is also holding up the gas force.</p>
 <p>The three cases that matter:</p>
 <dl class="kinds">
-  <div><dt>Firing TDC (TDC on the compression stroke)</dt><dd>The gas force is large. Where it is larger than the inertia force, the gas supplies the reversal, and what is left over presses down on the rod. The rod is squeezed, which is called <dfn>compression</dfn>. The amount is the gas force minus the inertia force: inertia <em>subtracts</em> a little, so the rod is strongly in compression.</dd></div>
+  <div><dt>Firing TDC (TDC on the compression stroke)</dt><dd>The gas force is large. Where it is larger than the inertia force, the gas supplies the reversal, and what is left over presses down on the rod. The rod is squeezed, which is called <dfn>compression</dfn>. The amount is the gas force minus the inertia force: inertia <em>subtracts</em> from the push, so the rod is squeezed by less than the gas force alone.</dd></div>
   <div><dt>TDC on the exhaust stroke (valve overlap)</dt><dd><p>The cylinder is near atmospheric, so the gas force is about zero. The gas cannot supply the reversal, so the crankpin must pull the piston back down through the rod. The rod is stretched, which is called <dfn>tension</dfn>. The amount is the inertia force minus the gas force, here the whole inertia force. The big-end cap and its bolts carry that pull. The real bolt load is somewhat larger, because they also stop the rod's own big end; this model counts only the reciprocating mass m.</p>
     <p><em>Picture the cap:</em> the big end is a ring round the crankpin, cut across into two halves. The upper half is part of the rod. The lower half is the separate <dfn>rod cap</dfn>, on the side of the crankpin away from the piston, held on by the rod bolts.</p>
     <p>To pull the piston back down, the crankpin presses on the cap's half of the ring, down and away from the piston, toward the crankshaft's center line. The cap can pass that pull to the rest of the rod only through its bolts, so the bolts are pulled on. The big-end drawing in the figure "Gas force, inertia and the load on the rod" shows this, with two bolts as an example.</p></dd></div>
-  <div><dt>BDC</dt><dd>The rod pushes the piston up for the reversal and also holds up the gas force, so inertia <em>adds</em> compression: the rod carries the gas force plus the inertia force. The inertia force at BDC is the smaller one, because the reversal there is gentler.</dd></div>
+  <div><dt>BDC</dt><dd>Inertia <em>adds</em> compression: the rod carries the gas force plus the inertia force. With the cylinder at or above atmospheric, that is because the rod pushes the piston up for the reversal and also holds up the gas force. The inertia force at BDC is the smaller one, because the reversal there is gentler.</dd></div>
 </dl>
 <figure-slot id="rod-load"></figure-slot>
 <aside class="box shop"><p>Ask how the rod-cap bolts are tightened and whether they can be reused. Those bolts carry the tension at TDC on the exhaust stroke described above. <strong>The procedure and the values come only from the engine manual.</strong></p></aside>
@@ -152,8 +154,8 @@
 </ul>
 
 <h3 id="speed-load">Speed and load (simplified)</h3>
-<p>Inertia grows with the square of the rpm. The gas force at firing TDC depends on the compression pressure plus whatever combustion adds, and combustion adds more as the load rises. At low rpm and full load, gas force dominates everywhere near firing TDC.</p>
-<aside class="box compare"><p>In a diesel, compression pressure alone keeps the firing-TDC gas force large even at light load. So the situations where <em>inertia</em> dominates are mainly TDC on the exhaust stroke and BDC at high rpm, or a throttled gasoline engine at part load.</p></aside>
+<p>Inertia grows with the square of the rpm. The gas force at firing TDC depends on the compression pressure plus whatever combustion adds, and combustion adds more as the load rises. At low rpm and full load, gas force dominates everywhere near firing TDC. At high rpm, inertia dominates mainly at TDC on the exhaust stroke and at BDC, where the gas force is small.</p>
+<aside class="box compare"><p>In a diesel, compression pressure alone keeps the firing-TDC gas force large even at light load. In a throttled gasoline engine at part load, <em>inertia</em> can dominate at firing TDC as well.</p></aside>
 </section>
 
 <section id="examples" data-part="4" data-covers="Worked examples and practice">
