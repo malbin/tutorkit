@@ -78,7 +78,7 @@ python3 tools/study.py position [--lesson L01 --section "Core mechanism" --next 
 python3 tools/study.py backup [--dest DIR] [--force]   # copy state/ and notes/ to your backup folder (see below)
 python3 tools/build_site.py [--domain D] [--lesson L] [--out DIR] [--bare] [--sources DIR]   # lesson and practice pages -> DIR (default site/<domain>/, git-ignored)
 python3 tools/export_photos.py --domain D [--sources DIR]   # refresh the tracked photo-figure images (needs sources/files)
-python3 -m unittest discover -s tools -v
+python3 tools/run_tests.py          # every test; add "pages", or part of a test file's name, for fewer
 ```
 
 **Sources:** each course lists its reference material in `courses/<domain>/sources/catalog.json`, along with instructions for how reviewers use it and which source wins when they disagree. The files themselves stay on your machine in `sources/files/` and are never committed (the only images taken from them into git are the freely licensed ones in `visuals/photos/`). After a fresh clone, put the files back in place and run `study.py sources` to check them against the recorded hashes.

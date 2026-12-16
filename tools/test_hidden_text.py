@@ -25,7 +25,9 @@ def norm(text):
 
 
 def page_text(page):
-    """The whole page source, with the escapes of its embedded JSON and HTML undone, normalized as norm()."""
+    """The whole page source, with the escapes of its embedded JSON and HTML undone, normalized as norm(). Embedded photos (long
+    base64 runs, most of a page's size and without a space in them) are left out: they can hold no phrase."""
+    page = re.sub(r"(;base64,)[A-Za-z0-9+/=]{200,}", r"\1", page)
     page = page.replace("<\\/", "</").replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
     return norm(html.unescape(page))
 
