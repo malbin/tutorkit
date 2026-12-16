@@ -569,6 +569,230 @@
           "FIG-L05-F016"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T23:34:31+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T23:34:31+00:00",
+          "content_hash": "aca4f0e60e91c1bb2a9fa67cd0402201c5006a69a438250978c1809b56c71bea",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "bae2624",
+                "notes": "Delta review of FIG-L05 since bae2624 (worktree at e38ca82). Gate A examined in depth: the two new one-press moves were run on the rendered page from start to end (screenshots during the move, at rest and after the fade, at 800 px and 1440 px), and then stepped through the page's own code with a controlled clock (performance.now and requestAnimationFrame replaced in the page for the test, restored afterwards), reading the drawn DOM every 100 ms over the whole move and fade. Line them up: at every one of 61 samples, every drawn segment of every row carries the stroke of that cylinder's own cycle at that window point (own angle = window point + slide - 120 x place, TDC on the compression stroke at own 360), every segment boundary falls on a stroke boundary or a window end, the segments cover 720 degrees, each push strip is 145 degrees long and starts at the cylinder's own TDC on the compression stroke, the six slides stay in the ratio 1:2:3:4:5 and end at exactly 120, 240, 360, 480 and 600 degrees, and the row readings say the matching 'moved N° to the left'. Fold: the copy goes down 132 units, then left exactly one turn (156 units), and 6, 2 and 4 land at the same screen x as 1, 5 and 3 (469, 550, 631 px); the pair colors come on only at the end; after the fade the second turn returns. Every new look and about line was checked against the figure and the lesson. Gates B to D: light pass (a teaching reviewer covers them); only Gate A leftover notes are carried, minors of any gate re-checked lightly. Not checked: reduced-motion behaviour on the page (read from the shared helper only), keyboard operation, dark/light themes.",
+                "date": "2026-12-16"
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "bae2624",
+                "notes": "Teaching focus. Gates B, C and D examined in depth for the changed FIG-L05 material: the look and about lines, the new fold-turns figure, and the stroke chart's Line them up move. Gate A only for what was noticed; the Gate A leftover FIG-L05-F014 is carried by the technical reviewer. Watched the fold move twice (start, landing with pair colours, fade, button return) and Line them up once to its end, at the pane width (about 440 px). Measured the stroke chart and the photo figures at 375x812. Checked the moves' numbers by hand: place k slides 120k, so cylinder 4 slides 600; folded pairs 1/6, 5/2, 3/4. Re-checked the minor leftovers F006 and F010 against the current files and the render. Re-checked F012 because the diff reuses its colours in the new fold figure. F011, F015 and F016 are on untouched code (names-practice.js and photo-figures.js unchanged since bae2624; covered row and layouts panel untouched) and are carried. Not checked: reduced-motion path (the helper was reviewed with FIG-L02), keyboard-only use, light theme, a real phone browser with its toolbar."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "bae2624"
+          },
+          "sources_used": [
+            "tm-9-8000: para 2-15 a-b, pp. 2-17 to 2-19 (180 degrees per stroke, 720 per cycle, 145-degree push; text layer); Fig. 2-26 and Fig. 3-35 as shown in the page's photo figures",
+            "rendered page http://localhost:8765/l05-page/L05.html: figures fold-turns and stroke-chart run end to end; look and about lines of all eight L05 figures read",
+            "FIG-L05 packet diff, claims C15-C16 and manifest; visuals/l05-figures.js, figures.json, names-practice.js in the l05-page worktree; assessments/L05.json; rendered page L05.html. No source PDFs opened (teaching focus)."
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Both new moves are mechanically correct through their whole run. 'Line them up' always shows each cylinder's true stroke and push, and ends with all six bars matching cylinder 1's at slides of 120 times the place in the firing order. The fold lays 6 on 1, 2 on 5 and 4 on 3 exactly, matching TM's throw pairs. Claims C15 and C16 and the new look and about lines are supported. Remaining items are notes on wording after the fade and carried layout points; nothing gives away a bank answer. | Both new one-press moves prove their point cleanly and agree with the lesson text. The fold lands 1/6, 5/2, 3/4 in columns under a dashed outline that gives nothing away. Line them up makes rule 1 visible once the practice rows are uncovered. Neither move gives away or rehearses a bank item: Q28 uses a different firing order and reference cylinder, and Q29 a different engine. The look and about lines replace the pointers trimmed from the lesson text without loss. Two earlier minor findings are still present (the unreadable photo figures on a phone, and number buttons beside printed cylinder numbers); the new notes are small.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:770 (fold done) and :712 (Line them up done)",
+              "description": "Each move's closing sentence stays in the live line after the drawing fades back to its starting state, and it is in the present tense: 'The second turn lies under the first' and 'now matches cylinder 1's'. At rest after the move the second turn is beside the first again and the bars are back in their staggered places, so the sentence a learner reads no longer describes the drawing beside it. The shared helper keeps the sentence on purpose; only the wording is at issue.",
+              "evidence": "Rendered page after the fade: strip back to two turns side by side, live line still 'The second turn lies under the first: ...'; stroke chart bars restored, live line still '... and now matches cylinder 1's'.",
+              "correction": "Put both in the past: 'Folded, the second turn lay under the first: ...' and 'Moved left by its firing delay, each bar matched cylinder 1's: ...'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F017",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js foldTurns color() (PAIR colors on the fold)",
+              "description": "Light pass, related to the Show pairs note (former FIG-L05-F012, carried by the teaching reviewer): the new fold also colors the pairs with the course's intake blue, exhaust orange and green, so at the end 1 and 6 are both drawn in the intake color, though the closing sentence says one is at TDC on compression and the other on exhaust.",
+              "evidence": "Final frame: circles of 1 and 6 stroked var(--intake), 5 and 2 var(--exhaust), 3 and 4 var(--ok).",
+              "correction": "Use pair colors that are not stroke colors, or leave the choice to the teaching reviewer's handling of F012.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F018",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-angle-tm, crank-throws-tm, power-strokes-tm (layout from visuals/photo-figures.js)",
+              "description": "Re-check of former FIG-L05-F006 (TM drawings too small to read at 375 px). Improved in the hand-laid page: at 375 px the three drawings are now 334 x 124, 334 x 123 and 334 x 209 CSS px (before about 182 x 96, 223 x 95 and 175 x 167). Fig. 2-24 still puts five throws across 334 px, so its printed degree marks are very small; legibility of the printed numbers was not judged closely by this reviewer.",
+              "evidence": "Measured on the rendered page with a 375 x 812 viewport.",
+              "correction": "Teaching reviewer to confirm whether the printed numbers the lesson points to can now be read on a phone; if not, offer a tap-to-enlarge or a crop.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F019",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-throws-tm practice; visuals/names-practice.js number buttons",
+              "description": "Re-check of former FIG-L05-F010. The second half is resolved: the where-text for Crank throw now describes the block it refers to on its own. The first half is unchanged (names-practice.js not in the diff): numbered circles 1 to 6 sit beside a drawing whose printed cylinder numbers are also 1 to 6, so 'Tap its number' can be read as a cylinder number.",
+              "evidence": "figures.json where.throw: 'the upright side piece just left of the short filled-in block at the top right of the six-cylinder drawing, next to the big disc'.",
+              "correction": "Mark the practice's own number buttons differently (letters, or a distinct shape) on figures that print their own numbers.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F020",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:256 and :261 (cylinder-layouts, opposed panel)",
+              "description": "Carried, not re-checked (former FIG-L05-F014): The opposed panel places each piston at its mid-stroke height for a 90-degree crank angle but draws the rod straight along the cylinder axis to the disc edge, so the drawn rod is about 48 units long against a 77-unit rod in the other panels. This is a schematic hidden-joint drawing, not a kinematic one; harmless because the caption says how the rods join is not drawn, but the panel is not to the same scale rule as the code comment says ('rod length 3.5 x the crank radius').",
+              "evidence": "Carried from the previous cycle; the layouts drawing code is not in the diff.",
+              "correction": "Change the code comment to say the opposed panel is schematic, or draw the rods to the same length.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F021",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-angle-tm, crank-throws-tm, power-strokes-tm (layout from visuals/photo-figures.js, unchanged since bae2624)",
+              "description": "Re-checked, still present (former FIG-L05-F006). At 375 px the manual's drawings are still drawn about 175 CSS px wide beside their label column (Fig. 3-35 screenshot at 375x812). The printed cylinder and end-view numbers, degree marks and firing orders cannot be read. The new look line for Fig. 3-35 now asks the learner to 'Find which throws point the same way' on exactly those numbers. The lesson's own drawn figures carry the same ideas and work on a phone, and the drawings are folded, so it does not block.",
+              "evidence": "Rendered at 375x812: crank-throws-tm drawing about 175 px wide with labels on the right; printed numbers a few px high.",
+              "correction": "On narrow screens put the labels under the drawing so the image takes the full width, or let the image be tapped to enlarge.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F022",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/names-practice.js:400 and :414 (number buttons) with crank-throws-tm practice",
+              "description": "Re-checked: half resolved, half still present (former FIG-L05-F010). The where-text for Crank throw is now self-contained (resolved). During Find, the practice still puts numbered circles beside a drawing whose printed cylinder numbers are also 1 to 6 (and 1-4, 2-3, 1-6, 2-5, 3-4). 'Tap ... or its number' can be read as a cylinder number. names-practice.js is unchanged since bae2624.",
+              "evidence": "names-practice.js:400 'Tap ... or its number'.",
+              "correction": "On this figure, label the practice markers with letters or say 'the numbered dot', not 'its number'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F023",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js:400 (wording when the figure contains an image)",
+              "description": "Carried, not re-checked (former FIG-L05-F011): On the manual's line drawing the practice says 'Tap its dot on the photo' and 'find it on the photo'. It is a drawing; the figure's own credit says 'Drawing'.",
+              "evidence": "Carried.",
+              "correction": "Say 'drawing' when the credit kind is drawing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F024",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js PAIR colours, now also in foldTurns color()",
+              "description": "Re-checked because the diff reuses the colours; still present and now in two figures (former FIG-L05-F012). Show pairs, and now the fold's landing, colour the pairs with the course's intake blue and exhaust orange (plus green). The fold's ending sentence says one of each pair is on its compression stroke and the other on its exhaust stroke, so a learner may read the colours as stroke colours.",
+              "evidence": "Fold landing at 440 px: 1 and 6 blue, 5 and 2 orange, 3 and 4 green.",
+              "correction": "Use three pair colours that are not stroke colours in both figures.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F025",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js stroke chart covered row and .l5-mark",
+              "description": "Carried, not re-checked (former FIG-L05-F015): At 375 px the pointer mark shows through the covered-row message: the thin line runs between the letters of 'stroke' in 'Covered. Say which stroke cylinder 3 is on'. Cosmetic; the text stays readable.",
+              "evidence": "Carried.",
+              "correction": "Hide the mark on covered rows.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F026",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js opposed panel (cylinder-layouts)",
+              "description": "Carried, not re-checked (former FIG-L05-F016): The opposed panel's rods run straight into a round disc on the crankshaft's axis. Without the caption, a novice could read it as the rods joining the shaft on its axis, with no crank offset, which contradicts L02's crank throw. The caption and panel note do say the joint is not drawn.",
+              "evidence": "Carried.",
+              "correction": "End the rods short of the disc or hide the joint behind a cover shape.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F027",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:572 (Line them up button placed under all six rows)",
+              "description": "On a phone the button sits under all six bars. At 375x812 it is about 790 px from the top of the rows, so after pressing, cylinder 1's bar is at or past the top of the screen in a real phone browser with its toolbar. That is the bar every other bar comes to match. The proof works only if the learner can see that bar as the others slide.",
+              "evidence": "Measured at 375x812: rows 637 px tall, rows top to button bottom 793 px; at the 440x557 pane the top three rows were off screen during the move.",
+              "correction": "Put the button above the rows (by the hint line), or scroll the top of the rows into view when it is pressed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F028",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:712 (Line them up ending sentence)",
+              "description": "Cylinder 4's reading says 'moved 600° to the left' while its row's label says 'Power stroke, 120° after its TDC'. The ending sentence explains X degrees before (rule 1) but not that 600 before is 120 after (rule 2). A novice can be left wondering why a bar 120 degrees past its TDC moved 600.",
+              "evidence": "Rendered end state: cylinder 4 'moved 600° to the left'.",
+              "correction": "Add one clause to the ending: 'Cylinder 4 moved 600°, and 600° before is the same as 120° after: the lesson's second rule.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F029",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:130 and :205 (cylinder-layouts text)",
+              "description": "The lesson now names its source once and then calls it 'the army manual' (claim L05-C48), and the new look/about lines follow that. The layouts figure still prints 'TM 9-8000's usual angle' and 'TM 9-8000 says only...'. A learner meets an unexplained name in Part 2, and the link to 'the army manual' is only in note 1.",
+              "evidence": "Rendered Part 2 V-type and opposed panels.",
+              "correction": "Change both strings to 'the army manual'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F030",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

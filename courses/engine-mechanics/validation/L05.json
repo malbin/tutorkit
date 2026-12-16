@@ -793,6 +793,220 @@
           "L05-F056"
         ]
       }
+    },
+    {
+      "started": "2026-12-16T23:34:30+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T23:34:30+00:00",
+          "content_hash": "8c707af087ec38e2dfad95b1093585a5a6e92fc4d2244f68f8d431deb1e460b1",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "5774cf8",
+                "notes": "Delta review of L05 since 5774cf8 (worktree C:/src/tutorkit/.claude/worktrees/l05-page at e38ca82). Gate A examined in depth: every changed line of lessons/L05.md and claims/L05.json, the change manifest mappings, and the rendered page http://localhost:8765/l05-page/L05.html read in full (text matches the lesson file). Every sentence with a condition was tested for 1, 4, 5, 6, 8 and 12 cylinders and for in-line and V layouts, at TDC and BDC. The 14 new footnotes were checked against the TM 9-8000 text layer (pp. 2-7, 2-15, 2-17 to 2-19, 2-25 to 2-27, 3-22, 5-8, 15-6, title page and Change 1 dates), the DOE text (pp. 7, 17) and the Heywood p. 20 page image (scan p0025: 90 degrees or more acute, the 60-degree V-6, the inertia limit, two and three torque pulses per turn). TM page images were not rendered (no PDF renderer on this machine); TM claims here are words and numbers already page-image-checked in the approved ledger. The bank is unchanged since 5774cf8; no bank item needed solving, but Q26 and Q27 were solved from the prompt before reading their criteria to judge the effect of the new five-cylinder sentence. Gates B, C and D: light pass only (a teaching reviewer covers them); only Gate A leftover notes are carried, as the brief directs.",
+                "date": "2026-12-16"
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "5774cf8",
+                "notes": "Teaching focus. Gates B, C and D examined in depth over the diff since 5774cf8, the change manifest and the surroundings of each change; Gate A only for what was noticed (the technical reviewer covers it, and carries the Gate A leftover L05-F052/F046). Read the rendered page http://localhost:8765/l05-page/L05.html top to bottom as a learner after Lessons 1-4, at the pane width (about 440 px) and at 375x812; used both one-press moves (fold, Line them up), uncovered the stroke-chart rows, looked at the photo figures. Solved the bank items from their prompts before reading criteria for Q26, Q27, Q29. The bank is unchanged since 5774cf8. Leftovers: F046-F051 are older copies of F052-F056, so each is reported once under its newest id. F053, F055 and F056 sit on material the diff moved or reworded and were re-checked; F054 (bank untouched) is carried. Not checked: source page images (technical reviewer's job), reduced-motion behaviour, keyboard-only use, dark/light switch."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "5774cf8"
+          },
+          "sources_used": [
+            "tm-9-8000: title page and Change 1 (25 Oct 1985, 14 Nov 1988); para 2-10 e p. 2-7; para 2-14 a p. 2-15; para 2-15 a-c pp. 2-17 to 2-19; para 2-19 a-d pp. 2-25 to 2-27; para 3-11 a p. 3-22; para 5-14 b p. 5-8; ch. 15 p. 15-6; Definition of Terms 'Firing Order', 'In-Line Engine' (text layer)",
+            "heywood-1e: sec. 1.6 p. 20 (OCR and page image, scan p0025)",
+            "doe-hdbk-1018-v1: ME-01 p. 17 'Firing Order'; p. 7 'bank' (text layer)",
+            "rendered page http://localhost:8765/l05-page/L05.html (full text; figures fold-turns and stroke-chart run end to end)",
+            "L05 packet diff, claims and manifest; courses/engine-mechanics/lessons/L05.md, assessments/L05.json, claims/L05.json in the l05-page worktree; rendered page L05.html. No source PDFs opened (teaching focus)."
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The re-ordering, the shop boxes, the footnotes and the four condition-check corrections are technically sound; the new 'In an in-line engine' step, the 'not more than 360' rule and the C48 provenance sentence are correct. Two citation or scope slips remain: footnote 9 cites only p. 3-22, which does not say the flywheel gives energy back to the crankshaft (p. 2-7 does), and the 'Gasoline vs diesel' box says nothing in the lesson so far depends on the fuel, right after a paragraph about the diesel injection pump. The new five-cylinder clause also prints 720 / 5 = 144, the answer to bank item Q26(c) and a step of Q27(b). No critical or major defect. | The re-ordering into seven parts reads well for a novice: each term is met before it is needed, the shop boxes sit beside the text they belong to, and nothing an objective or bank item needs was lost in the trimming (the dropped symbol explanations fall under the basic-math decision; the moved figure pointers now live in each figure's look line). The four condition fixes are correct and clearer. One new defect: the corrected power-overlap sentence now prints the five-cylinder spacing, 144 degrees, which is the answer to half of Q26(c). The remaining findings are carried notes.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L05.md:123 and :269 (footnote [^9]); page Part 4 'What this does to the flywheel's job'",
+              "description": "The sentence says the flywheel stores energy from the power strokes and gives it back to the crankshaft between them, but its only note, [^9], cites TM p. 3-22. That page says the flywheel stores energy and delivers it to the drive train; the giving-back to the crankshaft is on p. 2-7 (para 2-10 e), which C12 cites and the References list keeps but the page note dropped.",
+              "evidence": "TM para 3-11 a, p. 3-22: 'smoothly delivers it to the drive train'; para 2-10 e, p. 2-7: 'release the energy back to the crankshaft'.",
+              "correction": "Make [^9] read 'TM 9-8000 (1985), pp. 2-7 and 3-22.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F057",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L05.md:174 (Gasoline vs diesel box); claims/L05.json C41",
+              "description": "'Nothing in this lesson so far depends on the fuel' is a sweeping condition sentence that is false as placed: it comes straight after the paragraph on the diesel injection pump (a camshaft working one small pump per cylinder), and the prerequisites name the injection pump drive. The old text limited it to points 1 to 4; C41 itself limits it to 'the spacing or partner reasoning'.",
+              "evidence": "Page Part 5: 'Which part keeps the order' (diesel pump) is followed by the box; C41 text: 'None of the spacing or partner reasoning depends on the fuel'.",
+              "correction": "Write 'None of the spacing, overlap or partner reasoning in this lesson depends on the fuel: ...' (matching C41).",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F058",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "lessons/L05.md:118 (new five-cylinder clause); assessments/L05.json Q26(c), Q27(b)",
+              "description": "The condition-check fix states 'with five, a power stroke every 144°'. Bank item Q26(c) asks exactly how many degrees separate the power strokes of an evenly firing five-cylinder four-stroke (criterion: 720 / 5 = 144), so the page now gives away half of Q26(c). It also gives Q27(b) its key comparison (five cylinders: 144-degree spacing against a 130-degree push). The lesson's tutor note says the bank uses cylinder counts the page does not.",
+              "evidence": "Q26 criterion (c): '720 / 5 = 144 degrees'; Q27 criterion (b): 'five gives 144-degree spacing, 14-degree gaps'.",
+              "correction": "Either drop the number from the page ('though with five cylinders the overlap is only about 1°', or leave the five case to the tutor), or change Q26(c) to a count the page does not mention (for example ten: 72°) and bump its version.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F059",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L05.md:118",
+              "description": "With five cylinders the overlap exists only if the push is longer than 144 degrees. The line just above computes four-fifths of 180 as exactly 144, so a learner who uses that number finds the pushes just meet with no overlap, against 'every four-stroke engine with more than four cylinders'. The sentence is true for TM's 145 (TM itself says more than four cylinders overlap), but 'a push of about 145°' leaves the five case borderline.",
+              "evidence": "720 / 5 = 144; 145 - 144 = 1; 4/5 x 180 = 144 gives 0. TM para 2-15 b, p. 2-18: 'more than four cylinders, the power strokes overlap'.",
+              "correction": "Say 'With the army manual's push of 145°' and, if the five case stays, add that at exactly four-fifths (144°) the pushes would just meet.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F060",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L05.md:140 (and Prerequisites bullet 'Only the camshaft and the parts it works')",
+              "description": "The condition-check fix adds the injection pump drive to 'only the valves, the camshaft and the injection pump drive differ', but the list is still not complete for the gasoline engines the same section says the reasoning covers: their ignition distributor also turns at camshaft speed and is in a different place at the two TDCs. C03 states the rule as all parts driven at camshaft speed.",
+              "evidence": "C03: 'only parts driven at camshaft speed (valves, rockers, injection pump drive) show which'; TM p. 15-6 (distributor hands out the sparks in firing order).",
+              "correction": "Word it by rule rather than by list: 'only the camshaft and the parts driven at its half speed (the valves and rockers, the injection pump drive) differ'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F061",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L05.md:55 and :264 (footnote [^4] on 'Each cylinder has its own crank throw')",
+              "description": "[^4] cites TM pp. 2-25 to 2-27 and the Definition of Terms; neither says each cylinder of an in-line engine has its own throw. C18 takes that from Fig. 3-35 (p. 3-21).",
+              "evidence": "TM para 2-19 a, p. 2-25 and Definition of Terms 'In-Line Engine' (single row only); C18 citation: Fig. 3-35, p. 3-21.",
+              "correction": "Add 'and Fig. 3-35' to [^4], or put [^6] on that sentence.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F062",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "page Parts 2-6: 'the army manual' in the text against 'TM 9-8000' in figure texts (visuals/l05-figures.js:205 'TM 9-8000's usual angle'; the opposed-panel note)",
+              "description": "The running text now names the source only as 'the army manual' (TM 9-8000 appears only in note 1), but figure labels on the same page still say 'TM 9-8000's usual angle' and 'TM 9-8000 says only that ...'. A novice may not connect the two names. Light-pass observation; the teaching reviewer owns Gate B.",
+              "evidence": "Rendered page, figure 'Three ways to line up the cylinders': '90° TM 9-8000's usual angle'.",
+              "correction": "Say 'the army manual's usual angle' in the figure, or name TM 9-8000 once in the orientation sentence.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F063",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "assessments/L05.json:126 (Q29 (b) third criterion); claims/L05.json:925 (C46 note)",
+              "description": "Carried, not re-checked (former L05-F052; it repeats L05-F046): The parenthesis says cylinder 3's exhaust valve 'may already be starting to open' at BDC. By the lesson's own model the push ends when the exhaust valve opens, at 145 degrees after TDC in TM's example (50-60 degrees before BDC in Heywood's engines), so at BDC it is already open, not possibly starting. The hedge understates; a learner who says 'its exhaust valve is already open' is right and must not be marked down.",
+              "evidence": "Carried from the previous cycle; bank and C46 unchanged since 5774cf8.",
+              "correction": "Say 'its exhaust valve is already open (it opened before BDC)' and credit either wording.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L05-F064",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "lessons/L05.md:118 (How long one push really lasts, power-overlap bullet); assessments/L05.json Q26(c)",
+              "description": "The condition fix adds 'with five, a power stroke every 144°' on the learner page. Q26(c) asks for exactly this: the even spacing of a five-cylinder four-stroke (criterion: 720 / 5 = 144). Half of the sub-part is now printed on the page and no longer independent evidence. The same sentence also works the five-cylinder check that Q27(b) needs (its criterion cites five giving 144-degree spacing), though with a different push length. Kept minor because Q26 is a D1 unit item that cannot establish D2, and its twelve-cylinder half still tests the same operation.",
+              "evidence": "Page: 'though with five, a power stroke every 144°'; Q26(c): 'A four-stroke engine with five cylinders fires them at even intervals'.",
+              "correction": "Change Q26(c)'s cylinder count (for example ten, 72 degrees; not three or twelve, which Q27 uses) and bump the item version. Or keep the bank and drop the number from the page: 'though with five cylinders the overlap is only about 1°'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F065",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L05.md:61 (In the shop box after the layout list)",
+              "description": "Re-checked because the diff moved this text into a box; the wording is unchanged and the issue is still present (former L05-F053, earlier L05-F048). The sentence first tells the learner to 'see whether the cylinders stand in one row, and count them', then says the cylinders 'are out of sight' on an assembled engine. Read in order, it contradicts itself and may leave a novice unsure whether checking is possible.",
+              "evidence": "Rendered Part 2, In the shop box.",
+              "correction": "Lead with the assembled case: 'On an assembled engine the cylinders are out of sight; ask the mechanic to show you the layout, or count them in the manual or with the head off.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F066",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L05.json Q26",
+              "description": "Carried, not re-checked (former L05-F054, earlier L05-F049): Q26 is a four-part unit item spanning two objectives (names, a computation, and an explanation of why several cylinders). It is valid, but in chat it is four questions; METHOD asks for one question per message.",
+              "evidence": "Carried.",
+              "correction": "Tutor asks the parts one at a time, or split the item.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F067",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L05.md:243 (Check for understanding) and :214 (On your own tutor note, now under Practice questions the tutor asks)",
+              "description": "Re-checked because both lines were reworded or moved; still present (former L05-F055, earlier L05-F050). The note says the page works out which pistons are at BDC 'only for the in-line four'. On the same V-8, the On your own q3 expected answer puts cylinder 7 at 180 degrees after its TDC (BDC, end of the power stroke). That is the same step as the cylinder-3 half of Q29(b). A tutor walking through q3 rehearses half of Q29(b) on this engine, though without the word BDC and counting from cylinder 1 rather than 5.",
+              "evidence": "L05.md:214 'cylinder 7, at 180° after its TDC, stopped pushing at 145°'.",
+              "correction": "Drop the cylinder-7 parenthesis from q3's expected answer (count only the pushes still running), or qualify the Check for understanding sentence.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F068",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L05.md:224 (V-type figure pointer, now under Where this does not hold); visuals/l05-figures.js layouts()",
+              "description": "Re-checked because the pointer moved to Part 7; the figure is unchanged and the issue is still present (former L05-F056, earlier L05-F051). The pointer asks the learner to look at the V-type drawing to see that the shared crankpin 'can point straight along only one bank at a time'. The drawing is static, with the crankpin drawn between the banks, so it points along neither bank. What the drawing does show is that the two pistons on the one crankpin sit at different heights. A novice may look for a crankpin pointing along a bank and not find one. The move also puts the pointer five parts after the figure.",
+              "evidence": "Rendered Part 2 V-type panel; Part 7 pointer text.",
+              "correction": "Point at what the drawing shows: 'the two pistons on the shared crankpin are at different heights', or draw the crankpin along one bank.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L05-F069",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
