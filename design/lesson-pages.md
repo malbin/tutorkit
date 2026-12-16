@@ -24,7 +24,7 @@ Put the reason where the deviation is, on the element: `data-why="the two tables
 Someone reads one part, stops, and talks it over with a tutor. The page should read like a good textbook: calm, one thing at a time, easy to find your place in, easy to skim back through.
 
 ## Words (fixed)
-- The lesson file is the source. Every sentence the learner should see is on the page, word for word, once. Order within a part may change.
+- The lesson file is the source. Every sentence the learner should see is on the page, word for word, once. Order within a part may change. Moving a sentence to another part changes the lesson, because the tutor's stops follow the lesson: report it, with where it should go.
 - The page adds only labels: headings, part names, button text, box names. Up to 12 words each. A longer sentence belongs in the lesson file first, where it is reviewed.
 - Nothing meant for the tutor, the reviewers or the authors appears. What the site leaves out of a lesson (the objectives' codes, the "Where it connects" line, the check-for-understanding and later sections) stays out.
 - How the check compares (`tools/lesson_page.py check`): both sides are cut into sentences after markup, spacing, quote style, lesson ids (L02 becomes Lesson 2) and objective codes are evened out, and a bold lead that became a heading is set aside. Then each lesson sentence must be on the page exactly once, and the page may hold nothing else outside headings, part names, `summary` and `dt` labels of up to 12 words. It does not check order, or a change of capital letters only.
@@ -39,7 +39,7 @@ All defaults.
 | One reading column, 700px. Headings, text, lists and boxes share its left edge. Figures may run to 900px. Nothing hangs in a margin. | The eye returns to one place. Text far from its heading was the first complaint. |
 | Contents list on the left, a closed box above the title on narrow screens. | Finding your place. |
 | The lesson is 3 to 6 parts (more for a long one). Each part ends with one stop box. The last has a single "End of the lesson" box that covers the last part and the end-of-lesson questions. | One clear thing to do at each stop. |
-| 300 to 800 words of reading between stops, following the stops the tutor uses. | About what a reader can talk over at once. |
+| 300 to 800 words of reading between stops, following the stops the tutor uses. | About what a reader can talk over at once. The tutor's stops decide the parts, so a part outside this range is reported as a point about the lesson, not fixed on the page. |
 | Part titles say what the part is about in plain words: "The words you need", not "Core definitions". | The contents list should make sense before the lesson does. |
 | A heading for each idea, so a part can be skimmed from its headings. | Skimming and looking back. |
 | A paragraph is at most about 90 words. Break where the thought turns. | Dense paragraphs were reread or skipped. |
@@ -55,6 +55,7 @@ A look has one meaning on every page. Do not borrow one for decoration.
 | Amber heading | a new idea within a part |
 | Blue word (`<dfn>`) | a word being defined here, once per page |
 | Dotted underline | a glossary word (added by the script) |
+| Bold in running text | the sentence or words to remember from the passage. Comes from the lesson; do not add any |
 | Amber box, split drop | a gasoline and diesel difference |
 | Green box, wrench | shop advice, placed where the reader would need it |
 | Red outlined box, triangle | caution: risk of injury or damage. Never for emphasis. Rare |
@@ -103,6 +104,11 @@ The build (`tools/lesson_page.py build`) numbers the examples, adds the stop box
 - **A light mention early, depth later:** keep it where its context is, and point to the later lesson.
 - **Two or more `kinds`, `grid` or boxes in a row** usually means the text needs rethinking, not more components. More than two boxes in a row is rarely right.
 - **Numbers in a chain of working** go in `seq`, one step each, not in a paragraph.
+- **An example worked in stages** has one `step` for each stage, with a `seq` inside it. A stage is called a stage: "part" means a part of the lesson.
+- **Several photographs of the same things** share a `fold` text in `figures.json`. The build puts neighbours with the same text in one closed box.
+- **A formula** keeps the words the lesson gives it, such as "In symbols,", on its line.
+- **Titles of examples** come from the lesson. Where it gives none, write a short label that says what the question is about and gives nothing away.
+- **No source notes in the lesson, but sources named in its text:** that is a change to the lesson. Report it.
 - **A gasoline and diesel difference** gets a box when the reader could otherwise carry away the wrong fact. A passage that is about the comparison stays as text.
 - **Figures** are never restyled, recoloured or redrawn to suit the page.
 
@@ -115,5 +121,6 @@ Check your page against these; each was a real complaint from a reader.
 - Two markers on one line; the same instruction repeated in every example.
 - A safety warning at the end of a paragraph. Shop tips collected in a section of their own.
 - Two "end" boxes, one after the other.
+- A heading that says the same as the sentence under it, or as the figure title next to it.
 - A figure titled for one detail when it shows the whole mechanism.
 - A vague closing sentence. If a sentence does not say something definite, report it; do not reword it on the page.
