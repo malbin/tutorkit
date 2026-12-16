@@ -630,6 +630,7 @@ BLOCK_PHRASES = {
     "shop": ["In the shop"],
     "shop_section": ["Shop connection"],
     "references": ["References"],
+    "takeaway": ["The idea to keep"],
     "predict": r"\b(?:predict|guess|before (?:you )?(?:press|play|turn|move|run|start))",
     "caution": r"^(?:every\b[^.]*\bcomes? from (?:the|its) (?:service )?manual|.*\b(?:comes?|only)\b.{0,60}?\b(?:from|by) (?:the|its) (?:\w+'s |service )?manual)",
 }
@@ -1006,7 +1007,9 @@ function tagBlocks(art, P, S, glossary) {
 // the rest, which stays in the page (hidden, not removed). Items without a lead, given values with nothing after the lead,
 // the example's own opening and the text after the steps stay as they are. Every worked example gets the line FRAME above it
 // (inside a list item: at the start of its text), with one "Show all steps" button where it has steps; where it has none, only
-// FRAME's first sentence, since the rest is about closed steps. Without scripts nothing
+// FRAME's first sentence, since the rest is about closed steps. In an example with steps, the paragraph or list item that sums it
+// up (its text opens with a P.takeaway phrase and a colon) is one more closed step, last in the example, whose lead is that
+// phrase; in one without steps it stays as it is. Without scripts nothing
 // here runs, so every step is open; the print rule opens them all on paper. Returns, per worked example, its opening words and
 // its count of steps, for checking.
 function revealWorked(art, P, FRAME) {
@@ -1091,6 +1094,27 @@ function revealWorked(art, P, FRAME) {
     return { f, all };
   };
   const stepsIn = lists => lists.flatMap(l => [...l.children].filter(li => li.tagName === "LI").map(step).filter(Boolean));
+  // the takeaways among blocks (paragraphs and list items not already steps), made steps after the example's other steps, their
+  // lead set like the first step's (bold or italic) and the colon left at the start of the rest
+  const TAKE = new RegExp("^\\s*(" + P.takeaway.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?=\\s*:)", "i");
+  function takeaways(blocks, steps) {
+    if (!steps.length) return;
+    const tag = steps[0].querySelector(".wr-step").firstElementChild.tagName;
+    blocks.flatMap(b => /^(UL|OL)$/.test(b.tagName) ? [...b.children].filter(li => li.tagName === "LI") : b.tagName === "P" ? [b] : [])
+      .filter(el => !el.classList.contains("wr-item")).forEach(el => {
+        let t = el.firstChild;
+        while (t && ((t.nodeType === 3 && !t.textContent.trim()) || (t.nodeType === 1 && t.classList.contains("vh-mark")))) t = t.nextSibling;
+        if (t && t.nodeType === 1 && t.tagName === "P" && el.tagName === "LI") t = t.firstChild;   // a loose list's item
+        const m = t && t.nodeType === 3 && t.textContent.match(TAKE);
+        if (!m) return;
+        t.splitText(m[0].length);
+        const L = document.createElement(tag);
+        L.textContent = m[1];
+        t.replaceWith(L);
+        const s = step(el);
+        if (s) steps.push(s);
+      });
+  }
   const out = [];
   // worked examples given as paragraphs at the top level (inside the chunk tagBlocks wraps them in)
   for (const p of [...art.querySelectorAll(":scope > p, :scope > .vf-chunk > p")]) {
@@ -1109,6 +1133,7 @@ function revealWorked(art, P, FRAME) {
       if (/^(UL|OL)$/.test(b.tagName)) steps.push(...stepsIn([b]));
       else if (b.tagName === "P") { const bl = leadOf(b); if (bl && /\?\s*$/.test(txt(bl))) { const s = step(b); if (s) steps.push(s); } }
     });
+    takeaways(blocks, steps);
     const { f, all } = frame("p", steps);
     top.before(f);
     groups.push({ steps, all });
@@ -1118,7 +1143,9 @@ function revealWorked(art, P, FRAME) {
   for (const li of [...art.querySelectorAll(":scope > ul > li, :scope > ol > li, :scope > .vf-chunk > ul > li, :scope > .vf-chunk > ol > li")]) {
     const L = leadOf(li);
     if (!L || !starts(txt(L), P.worked) || starts(txt(L), P.practice)) continue;
-    const steps = stepsIn([...li.querySelectorAll(":scope > ul, :scope > ol, :scope > .vf-text > ul, :scope > .vf-text > ol")]);
+    const lists = [...li.querySelectorAll(":scope > ul, :scope > ol, :scope > .vf-text > ul, :scope > .vf-text > ol")];
+    const steps = stepsIn(lists);
+    takeaways(lists, steps);
     const { f, all } = frame("span", steps);
     // at the start of the item's text, after its name; when the name is run into the text (too long to hang), just before the
     // steps, so that the sentence it starts is not split

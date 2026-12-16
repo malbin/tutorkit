@@ -22,6 +22,7 @@ FIXTURE = """
 <li>A plain step with no lead, shown as it is.</li>
 </ol>
 <p><em>Does it make sense?</em> Yes: full things push on empty ones.</p>
+<p>The idea to keep: name the two sides first, then compare them.</p>
 <p>The expert's choices were: name the sides, then compare them.</p>
 <p><strong>Partly guided: a task.</strong> Do the same for another case.</p>
 <ol>
@@ -29,11 +30,13 @@ FIXTURE = """
 <li><em>Which is higher?</em> Say why.</li>
 </ol>
 <p><strong>Worked example: told as prose.</strong> Here the case is told in one paragraph, with no steps.</p>
+<p>The idea to keep: a case told as prose has nothing to open.</p>
 <ol>
 <li><strong>Worked example (in a list): a listed case.</strong> Two people disagree.
 <ul>
 <li><strong>Claim 1:</strong> the first claim, and why it fails.</li>
 <li><strong>Claim 2:</strong> the second claim, and why it holds.</li>
+<li>The idea to keep: test each claim on its own.</li>
 </ul>
 </li>
 <li><strong>On your own.</strong> <em>Try one more?</em></li>
@@ -56,6 +59,11 @@ const find = text => [...art.querySelectorAll("li, p")].find(x => t(x).includes(
 out.plainStep = { item: find("A plain step").classList.contains("wr-item"), shown: shown(find("A plain step")) };
 out.expert = shown(find("The expert's choices"));
 out.practice = [...art.querySelectorAll("li")].filter(li => /Name them|Say why|Try one more/.test(t(li))).map(li => ({ item: li.classList.contains("wr-item"), button: !!li.querySelector("button") }));
+out.takeaways = [...art.querySelectorAll("li, p")].filter(x => t(x).startsWith("The idea to keep")).map(x => ({ item: x.classList.contains("wr-item"),
+  lead: x.querySelector(".wr-step") ? t(x.querySelector(".wr-step")) : null, shown: shown(x), restShown: x.classList.contains("wr-item") ? bodies(x).some(shown) : null,
+  rest: x.classList.contains("wr-item") ? bodies(x).map(t).join(" ") : t(x),
+  lastInAll: (() => { const a = x.closest("li") && x.closest("li").parentElement.closest("li") ? x.closest("li").parentElement.closest("li").querySelector(".wr-all") : art.querySelector(".wr-all");
+    return x.classList.contains("wr-item") && !!a && a.getAttribute("aria-controls").split(" ").pop() === bodies(x).pop().id; })() }));
 steps[0].querySelector(".wr-step").click();
 out.oneOpen = [bodies(steps[0]).every(shown), steps[0].querySelector(".wr-step").getAttribute("aria-expanded"), bodies(steps[1]).some(shown)];
 steps[0].querySelector(".wr-step").click();
@@ -64,6 +72,7 @@ out.allLabels = all.map(t);
 all[0].click();
 const first = steps.filter(s => all[0].getAttribute("aria-controls").split(" ").includes(bodies(s)[0].id));
 out.afterShowAll = { label: t(all[0]), open: first.length && first.every(s => bodies(s).every(shown)), othersClosed: steps.filter(s => !first.includes(s)).every(s => !bodies(s).some(shown)) };
+out.takeawayInShowAll = first.some(s => t(s).startsWith("The idea to keep") && bodies(s).every(shown));
 all[0].click();
 out.afterHideAll = { label: t(all[0]), closed: first.every(s => !bodies(s).some(shown)) };
 // print: the same rules with the print rule applied to the screen
@@ -72,6 +81,7 @@ const m = css.match(/@media print\s*\{[\s\S]*?\n\}/);
 out.printRule = !!m;
 if (m) { const st = document.createElement("style"); st.textContent = m[0].replace("@media print", "@media all"); document.head.appendChild(st); }
 out.printOpen = steps.every(s => bodies(s).every(shown));
+out.printTakeaways = steps.filter(s => t(s).startsWith("The idea to keep")).map(s => bodies(s).every(shown));
 out.printNoControls = all.every(a => !shown(a));
 const pre = document.createElement("pre"); pre.id = "dump"; pre.textContent = JSON.stringify(out);
 document.body.appendChild(pre);
@@ -137,7 +147,8 @@ class WorkedStepsOnThePage(unittest.TestCase):
                 self.assertEqual(self.r["frames"][i], build_site.WORKED_FRAME)
 
     def test_steps_closed_by_default_with_their_leads_visible_and_reasoning_in_the_page(self):
-        self.assertEqual([s["lead"] for s in self.r["closed"]], ["Which two sides?", "Which side is higher?", "Does it make sense?", "Claim 1:", "Claim 2:"])
+        self.assertEqual([s["lead"] for s in self.r["closed"]],
+                         ["Which two sides?", "Which side is higher?", "Does it make sense?", "The idea to keep", "Claim 1:", "Claim 2:", "The idea to keep"])
         for s in self.r["closed"]:
             with self.subTest(step=s["lead"]):
                 self.assertTrue(s["leadShown"])
@@ -145,6 +156,30 @@ class WorkedStepsOnThePage(unittest.TestCase):
                 self.assertEqual(s["expanded"], "false")
                 self.assertTrue(s["inDom"])
         self.assertIn("because it is fuller", self.r["closed"][1]["inDom"])
+
+    def test_the_takeaway_is_the_last_closed_step_where_there_are_steps(self):
+        self.assertEqual([f["steps"] for f in self.r["found"]], [4, 0, 3])
+        with_steps = [x for x in self.r["takeaways"] if x["item"]]
+        self.assertEqual(len(with_steps), 2)
+        for x in with_steps:
+            with self.subTest(rest=x["rest"]):
+                self.assertEqual(x["lead"], "The idea to keep")
+                self.assertFalse(x["restShown"])
+                self.assertTrue(x["lastInAll"])
+                self.assertTrue(x["rest"].startswith(":"))
+        self.assertIn("compare them", with_steps[0]["rest"])
+        self.assertIn("each claim on its own", with_steps[1]["rest"])
+
+    def test_the_takeaway_stays_plain_text_where_there_are_no_steps(self):
+        plain = [x for x in self.r["takeaways"] if not x["item"]]
+        self.assertEqual(len(plain), 1)
+        self.assertIsNone(plain[0]["lead"])
+        self.assertTrue(plain[0]["shown"])
+        self.assertEqual(plain[0]["rest"], "The idea to keep: a case told as prose has nothing to open.")
+
+    def test_show_all_and_print_open_the_takeaway(self):
+        self.assertTrue(self.r["takeawayInShowAll"])
+        self.assertEqual(self.r["printTakeaways"], [True, True])
 
     def test_one_step_opens_alone(self):
         self.assertEqual(self.r["oneOpen"], [True, "true", False])
