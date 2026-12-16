@@ -408,6 +408,12 @@ def validate(domain, folder=None, quiet=False):
     depth_warnings += quality.validate_tracked_photos(folder, figure_sets)
     depth_warnings += validate_language(folder, course, figure_sets)
     depth_warnings += validate_position(domain, course, folder)
+    if (folder / "pages").is_dir():                       # hand-laid lesson pages: the same check as lesson_page.py check
+        import lesson_page                                # here, not at the top: lesson_page imports this module
+        ok, lines = lesson_page.check(domain)
+        if not ok:
+            raise ValueError("lesson page check failed (python3 tools/lesson_page.py check):\n"
+                             + "\n".join(l for l in lines if ": FAIL " in l))
     for lid, lesson in lessons.items():
         rep = quality.load_report(folder, lid)
         if rep:

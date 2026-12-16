@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+{{fonts}}
+<script>try { const t = localStorage.getItem("lesson-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>{{figure_css}}</style>
+<style>{{css}}</style>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" aria-label="Lesson parts">
+  <p class="rail-course">{{course}}</p>
+  <p class="rail-lesson">{{place}}</p>
+  <button type="button" class="theme"><span aria-hidden="true">&#9680;</span> <span class="theme-t">Dark mode</span></button>
+  <details class="toc" open><summary>In this lesson</summary>
+  <ol>{{toc}}</ol></details>
+</nav>
+<main id="lesson">
+<header>
+  <h1>{{heading}}</h1>
+  {{lead}}
+  <p class="meta">{{meta}}</p>
+</header>
+{{article}}
+<footer class="foot">
+<h2>Notes and sources</h2>
+{{notes}}
+<h3>The sources</h3>
+<ul>{{sources}}</ul>
+{{footer}}
+</footer>
+</main>
+</div>
+{{dialog}}
+{{photos}}<script>{{figure_js}}</script>
+<script>{{js}}</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<p class="lead">Every token, icon and component as the real stylesheet and script draw them.</p>
+<section id="guide-components" data-part="1" data-covers="Components: text">
+<h2>Components: text</h2>
+<p class="aside">Each component below is drawn by the real stylesheet. The grey line under each says when to use it.</p>
+<h3 id="g-idea" data-toc="Idea heading">An idea heading</h3>
+<p>A paragraph of running text. A word being defined here is a <dfn>stroke</dfn>; a glossary word, such as TDC, gets a dotted line and its definition on hover or tap. A source number sits after the claim it supports.<a class="fn" href="#note-1"></a></p>
+<p class="aside">Idea heading: one for each idea, so a part can be skimmed. Source number: never a page number or title in the text.</p>
+<p>A list that belongs to a sentence sits under it:</p>
+<ul><li>the crankshaft turns twice in one cycle;</li><li>the camshaft turns once.</li></ul>
+<p class="aside">A note that can be skipped is set like this, grey and smaller.</p>
+<dl class="defs">
+  <div><dt>Stroke</dt><dd>One piston travel between TDC and BDC, equal to 180° of crank rotation.</dd></div>
+  <div><dt>Cycle</dt><dd>The full sequence of events needed to produce one power stroke.</dd></div>
+</dl>
+<p class="aside">Word list (defs): only the words the main text needs.</p>
+<p>Fuel injection is timed in one of two ways:</p>
+<dl class="kinds">
+  <div><dt>Mechanical injection pump</dt><dd>The pump is driven from the timing gears and must be installed at the correct angle.</dd></div>
+  <div><dt>Electronic control</dt><dd><p>A controller sets when each injector opens. There are several kinds:</p><ul><li>common rail;</li><li>electronic unit injectors.</li></ul></dd></div>
+</dl>
+<p class="aside">Kinds: the kinds of one thing, under the sentence that introduces them.</p>
+<ol class="grid">
+  <li><h4>Intake</h4><p>The piston goes down with the intake valve open.</p></li>
+  <li><h4>Compression</h4><p>Both valves are closed and the piston rises.</p></li>
+</ol>
+<p class="aside">Grid: two to four short parallel items, numbered.</p>
+<ol class="seq">
+  <li>One cam turn is two crank turns, 720°.</li>
+  <li>A 36-tooth cam gear: 720° ÷ 36 = 20° per tooth.</li>
+  <li>So one tooth off moves the valve events 20° of crank.</li>
+</ol>
+<p class="aside">Seq: steps or a chain of working, one step each.</p>
+<div class="table"><table><thead><tr><th>Cylinders</th><th>A power stroke starts every</th><th>Each one lasts about</th></tr></thead>
+<tbody><tr><td>4</td><td>720 ÷ 4 = 180°</td><td>145°</td></tr><tr><td>6</td><td>720 ÷ 6 = 120°</td><td>145°</td></tr></tbody></table></div>
+<p class="aside">Table: values to compare along a row; it scrolls inside its own box on a phone.</p>
+<p>The swept volume is the piston area times the stroke:</p>
+<p class="formula">V<sub>s</sub> = (π/4) · B² · S</p>
+<p class="aside">Formula: after the idea has been said in words.</p>
+<details class="optional"><summary>The same in symbols</summary><p>With bore B and stroke S, the area is (π/4) · B².</p></details>
+<p class="aside">Optional: only what the lesson calls optional.</p>
+</section>
+
+<section id="g-boxes" data-part="2" data-covers="Components: boxes and figures">
+<h2>Components: boxes and figures</h2>
+<aside class="box compare"><p>A diesel draws in air only; a gasoline engine mixes the fuel into the air first.</p></aside>
+<p class="aside">Gasoline vs diesel: where the reader could otherwise carry away the wrong fact.</p>
+<aside class="box shop"><p>Note what the timing marks look like on the engine you are working on.</p></aside>
+<p class="aside">In the shop: placed where the reader would need it.</p>
+<aside class="box caution"><p><em>Treat any diesel as an interference engine unless its manual says otherwise.</em> Never force it.</p></aside>
+<p class="aside">Caution: risk of injury or damage only. Never for emphasis.</p>
+<figure-slot id="strokes"></figure-slot>
+<p class="aside">Figure: with the idea it explains. What to do above the drawing, how it was drawn below it.</p>
+</section>
+
+<section id="g-examples" data-part="3" data-covers="Components: examples" data-end="1">
+<h2>Components: examples</h2>
+<article class="ex worked">
+  <h3>Which stroke is this? (closed)</h3>
+  <p class="ask">A piston is moving up and both valves are closed. Which stroke is it on?</p>
+  <details class="step"><summary>Which upstroke has both valves closed?</summary><p>Compression is the only one.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Piston direction and valves name the stroke.</p></details>
+</article>
+<article class="ex worked">
+  <h3>Which stroke is this? (open)</h3>
+  <p class="ask">The same example with its step open.</p>
+  <details class="step" open><summary>Which upstroke has both valves closed?</summary><p>Compression is the only one.</p></details>
+  <details class="keep" open><summary>The idea to keep</summary><p>Piston direction and valves name the stroke.</p></details>
+</article>
+<article class="ex practice">
+  <h3>Name the stroke</h3>
+  <p class="ask">A piston is moving up and the exhaust valve is open. Which stroke is it?</p>
+</article>
+<article class="ex solo">
+  <h3>Two full turns</h3>
+  <p class="ask">How many times does each valve open in two crank turns?</p>
+</article>
+<p class="aside">Worked examples are numbered by the build; practice is for the reader and the tutor; "on your own" has no help. Below: a stop box ends a part, the end box ends the lesson.</p>
+</section>

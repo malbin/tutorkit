@@ -47,6 +47,7 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quality  # noqa: E402
@@ -2597,12 +2598,15 @@ def document(body):
             + "</head>\n<body>\n" + rest + "</body>\n</html>\n")
 
 
-def build(domain, out, only=None, bare=False, sources=None, written=None):
+def build(domain, out, only=None, bare=False, sources=None, written=None, failed=None):
     """Writes the pages into the folder out and returns the paths of the lesson pages. sources: folder holding the course's source files
     (default courses/<d>/sources/files), for photo figures that have no tracked image in visuals/photos. written: a list
     that gets the path of every file written (lesson pages, practice pages, index, About page).
     A one-lesson build (only) writes no index or About page; its pages link to them only if both are already in out, so that a
-    page built on its own has no link that leads nowhere."""
+    page built on its own has no link that leads nowhere.
+    A lesson with a hand-laid page (courses/<d>/pages/<id>.html) is built by lesson_page.py. A lesson whose page fails its check
+    or cannot be built keeps the files it already has in out; the reason goes to stderr and into failed (a list), and the other
+    pages are still built. Every file is written under a temporary name in out and then put in place."""
     wrap = (lambda b: b) if bare else document
     folder, course = study.load_course(domain)
     target = Path(out)
@@ -2611,18 +2615,42 @@ def build(domain, out, only=None, bare=False, sources=None, written=None):
     links = not only or all((target / f).is_file() for f in (INDEX_FILE, ABOUT_FILE))
     built, practice = [], []
 
-    def write(name, body):
-        (target / name).write_text(wrap(body), encoding="utf-8")
+    def write(name, body, whole=False):
+        fd, tmp = tempfile.mkstemp(prefix=f".{name}.", dir=target)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(body if whole else wrap(body))
+            os.replace(tmp, target / name)
+        except BaseException:
+            os.unlink(tmp)
+            raise
         if written is not None:
             written.append(target / name)
 
     for l in course["lessons"]:
         if l["status"] not in study.READY or (only and l["id"] != only):
             continue
-        write(f"{l['id']}.html", lesson_page(domain, folder, course, l, cache, sources, links))
+        try:
+            if (folder / "pages" / f"{l['id']}.html").is_file():
+                import lesson_page as hand                     # here, not at the top: lesson_page imports this module
+                pages = [(f"{l['id']}.html", hand.build_page(domain, l["id"], links, cache, sources), True)]
+            else:
+                pages = [(f"{l['id']}.html", lesson_page(domain, folder, course, l, cache, sources, links), False)]
+            if practice_sections(folder, course, l):
+                pages.append((practice_file(l["id"]), practice_page(domain, folder, course, l, cache, sources, links), False))
+        except Exception as e:                                  # this lesson keeps the files it has; the others are still built
+            print(f"{domain} {l['id']}: not built, its old files are kept: {e}", file=sys.stderr)
+            if failed is not None:
+                failed.append(l["id"])
+            if (target / f"{l['id']}.html").is_file():
+                built.append(l["id"])
+                if (target / practice_file(l["id"])).is_file():
+                    practice.append(l["id"])
+            continue
+        for name, body, whole in pages:
+            write(name, body, whole)
         built.append(l["id"])
-        if practice_sections(folder, course, l):
-            write(practice_file(l["id"]), practice_page(domain, folder, course, l, cache, sources, links))
+        if len(pages) > 1:
             practice.append(l["id"])
         elif (target / practice_file(l["id"])).exists():
             (target / practice_file(l["id"])).unlink()          # the lesson had a practice page once; nothing links to it now
@@ -2645,12 +2673,15 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     chosen = [args.domain] if args.domain else study.domains()
+    failed = []
     for d in chosen:
         written = []
         out = study.ROOT / "site" / d if not args.out else Path(args.out) / d if len(chosen) > 1 else Path(args.out)
-        build(d, out, args.lesson, args.bare, args.sources, written)
+        build(d, out, args.lesson, args.bare, args.sources, written, failed)
         for p in written:
             print(f"wrote {p}")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
