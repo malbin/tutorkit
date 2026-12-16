@@ -15,6 +15,11 @@ the figure code:
 6. No text in the drawing overlaps another text or a shape at any moment of the move.
 7. The button hides while the move plays (keeping its place and the keyboard focus), its sentence stays, the button comes back
    and the drawing is as it was. With reduced motion the end state shows at once, then clears.
+8. A second press starts again from the opening line, and the pistons go back to BDC by fading, not by a jump.
+
+Also the oil-control drawing (FIG-L04-C13): on the way up the oil control ring's rails stay pressed against the wall (no
+lift, no oil under them); on the way down the oil they scrape collects between the rails, and the lower rail pushes a bead
+of oil ahead of it.
 
 Without Edge, Chrome or Chromium the browser tests are skipped."""
 import html
@@ -68,8 +73,8 @@ addEventListener("load", () => setTimeout(async () => {
     return bad;
   };
   const read = () => ({
-    crowns: [...f.querySelectorAll('[data-part="piston"] > g')].map(g => +/translate\(0 ([-\d.]+)\)/.exec(g.getAttribute("transform"))[1]),
-    fills: [...f.querySelectorAll(".fig-move rect")].map(r => ({ y: +r.getAttribute("y"), h: +r.getAttribute("height") })),
+    crowns: [...f.querySelectorAll(".fig-move .cs-piston")].map(g => +/translate\(0 ([-\d.]+)\)/.exec(g.getAttribute("transform"))[1]),
+    fills: [...f.querySelectorAll(".fig-move rect[data-k]")].map(r => ({ y: +r.getAttribute("y"), h: +r.getAttribute("height") })),
     vals: [...f.querySelectorAll(".fig-move text")].map(t => t.textContent),
   });
   out.labels = [...svg.querySelectorAll("text")].map(t => t.textContent).filter(Boolean);
@@ -107,6 +112,35 @@ addEventListener("load", () => setTimeout(async () => {
   out.still.layerAfter = shown(layer);
   out.still.sameAfter = drawn() === before;
   window.matchMedia = mm;
+  // a second press starts from the opening line; as the bars fade, the moving pistons fade and the pistons at BDC fade in
+  b.click();
+  await wait(100);
+  out.second = { state: state.textContent, stillAtStart: [...f.querySelectorAll(".cs-still")].map(g => g.style.opacity) };
+  await until(() => parseFloat(layer.style.opacity) < 0.6);
+  await wait(40);
+  out.second.fade = { layer: parseFloat(layer.style.opacity), still: [...f.querySelectorAll(".cs-still")].map(g => parseFloat(g.style.opacity)),
+    crowns: read().crowns };
+  await until(() => b.getAttribute("aria-disabled") === "false");
+  out.second.after = [...f.querySelectorAll(".cs-still")].map(g => g.style.opacity);
+  // ---- oil-control: what the rails do going down and going up, and where the scraped oil collects
+  { const o = document.querySelector('[data-figure="oil-control"]'), osvg = o.querySelector("svg"), slider = o.querySelector('input[data-a="pos"]');
+    const setPos = v => { slider.value = v; slider.dispatchEvent(new Event("input", { bubbles: true })); };
+    const nums = d => (d.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+    const readOil = () => {
+      const p = nums(osvg.querySelector('[data-part="piston"] path').getAttribute("d"))[1];
+      const rails = [...osvg.querySelectorAll('[data-part="oilRing"] rect')].filter(r => +r.getAttribute("height") === 8 && +r.getAttribute("width") > 20)   // the rails, not the back piece
+        .map(r => ({ y: +r.getAttribute("y") - p, right: +r.getAttribute("x") + +r.getAttribute("width") }));
+      const filmRects = [...osvg.querySelectorAll('[data-part="oilFilm"] rect')].map(r => +r.getAttribute("y") - p);
+      const paths = sel => [...osvg.querySelectorAll(sel)].map(e => { const n = nums(e.getAttribute("d")); const ys = n.filter((_, i) => i % 2); return { top: Math.min(...ys) - p, bottom: Math.max(...ys) - p }; });
+      return { p, rails, filmRects, gather: paths('[data-part="slots"] path'), beads: paths('[data-part="oilFilm"] path').slice(1),
+        state: o.querySelector('[data-r="state"]').textContent };
+    };
+    for (let v = 0; v <= 100; v += 2) { setPos(v); await wait(20); }
+    out.oilDown = readOil();
+    await wait(30);
+    for (let v = 100; v >= 0; v -= 2) { setPos(v); await wait(20); }
+    out.oilUp = readOil();
+  }
   const pre = document.createElement("pre"); pre.id = "l4result"; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
 }, 800));
 </script>"""
@@ -219,6 +253,35 @@ class Move(unittest.TestCase):
         self.assertEqual(self.out["stateAfter"], DONE)                           # the sentence stays
         self.assertTrue(self.out["sameAfter"])
         self.assertEqual(self.out["afterRead"]["crowns"], [BDC, BDC])
+
+    def test_a_second_press_starts_from_the_opening_line_and_the_pistons_fade_back(self):
+        s = self.out["second"]
+        self.assertEqual(s["state"], self.out["restSaid"])
+        self.assertEqual(s["stillAtStart"], ["0", "0"])                         # the pistons at BDC are hidden while the move plays
+        f = s["fade"]
+        self.assertEqual(f["crowns"], [TDC, TDC])                                 # the moving pistons stay at TDC while they fade
+        for v in f["still"]:
+            self.assertGreater(v, 0.2)                                            # and the pistons at BDC are fading in
+            self.assertAlmostEqual(v, 1 - f["layer"], delta=0.25)
+        self.assertEqual(s["after"], ["", ""])
+
+    # ---- oil-control (FIG-L04-C13): the rails stay on the wall both ways; the scraped oil collects between the rails
+    def test_oil_rails_stay_pressed_against_the_wall_going_up(self):
+        down, up = self.out["oilDown"], self.out["oilUp"]
+        self.assertEqual(sorted(r["y"] for r in up["rails"]), [134, 170])
+        self.assertEqual(sorted((r["y"], r["right"]) for r in up["rails"]), sorted((r["y"], r["right"]) for r in down["rails"]))   # no lift
+        for y in (134, 170):
+            self.assertNotIn(y, up["filmRects"])                                  # no oil drawn under a rail on the way up
+        self.assertIn("rails stay pressed against the wall", up["state"])
+
+    def test_scraped_oil_collects_between_the_rails_and_the_lower_rail_pushes_some_ahead(self):
+        down = self.out["oilDown"]
+        self.assertTrue(down["gather"], "no oil collected between the rails on the way down")
+        for g in down["gather"]:
+            self.assertGreaterEqual(g["top"], 142)                                 # below the upper rail's scraping edge
+            self.assertLessEqual(g["bottom"], 170)                                 # above the lower rail
+        self.assertTrue(any(b["top"] >= 178 for b in down["beads"]), "no bead under the lower rail")
+        self.assertIn("collects between the rails", down["state"])
 
     def test_with_reduced_motion_the_end_shows_then_clears(self):
         s = self.out["still"]

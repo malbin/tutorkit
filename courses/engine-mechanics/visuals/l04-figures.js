@@ -9,7 +9,7 @@
    ring-gaps: an isometric piston with its rings; with the gaps lined up or offset, the leak path through them.
    side-thrust: the rod's push on the piston pin split into a part along the bore and a sideways part (predict first).
    oil-control: an animated close-up of the rings on the wall: the oil control ring scrapes oil off on the way down and
-     it drains back through slots; the rings ride over the oil film on the way up.
+     it drains back through slots; the compression rings ride over the oil film on the way up, the oil ring's rails do not.
    ring-sealing: a close-up of the top compression ring in its groove. Cylinder pressure on top of the ring holds it on
      the lower side of the groove and pressure behind it adds to ring tension in pushing it out against the wall
      (Heywood pp. 14, 362, 730; TM Fig. 3-21). A side view at the gap shows the leak through the ring gap; at a given
@@ -760,7 +760,7 @@
     piston: ["Piston (cut away)", "Only the edge near the wall is drawn. Its inside is hollow and open to the crankcase below."],
     topRing: ["Top compression ring", "Its lower edge touches the wall. On the way down it wipes off oil that got past the oil control ring; on the way up it rides over the film."],
     secondRing: ["Second compression ring", "Also wipes with its lower edge on the way down and rides over the film on the way up."],
-    oilRing: ["Oil control ring", "Two thin rails pressed hard against the wall. On the way down they scrape the extra oil off; on the way up they ride over the film."],
+    oilRing: ["Oil control ring", "Two thin rails pressed hard against the wall, going down and going up. On the way down they scrape the extra oil off and leave only a thin film."],
     slots: ["Slots (drain path)", "Slots through the oil control ring and a hole in the bottom of its groove. The scraped oil drains through them into the piston and falls back to the crankcase."],
     drops: ["Oil draining back", "Scraped oil falling from the drain hole, through the inside of the piston, back to the crankcase."],
     crankcase: ["Crankcase (below)", "Where the oil collects. Oil thrown up from here keeps the wall below the piston wet."],
@@ -787,20 +787,24 @@
     const keyNames = ["wall", "oilFilm", "piston", "topRing", "secondRing", "oilRing", "slots", "drops", "crankcase"];
     foldedKey(host, OPARTS, keyNames, [svg]);
     // wall face, piston travel (top of the crown), film thicknesses, faces of the lands and skirt, groove bottom, inside of the piston
-    const WALL = 470, TOP = 46, BOT = 226, T_SPLASH = 20, T_OIL = 9, T_COMP = 4, LAND = WALL - 14, SKIRT_FACE = WALL - 10, GB = 400, INNER = 372;
+    const WALL = 470, TOP = 46, BOT = 226, T_SPLASH = 20, T_LOWER = 13, T_OIL = 7, T_COMP = 4, LAND = WALL - 14, SKIRT_FACE = WALL - 10, GB = 400, INNER = 372;
     const SKIRT = 250, HOLE = [150, 162], DROP_X = 360;
-    // ring lower edges below the crown top: [offset, film left behind, drains through the slots?]
-    const SCRAPE = [[178, T_OIL, true], [142, T_OIL, true], [107, T_COMP, false], [57, T_COMP, false]];
+    // ring lower edges below the crown top: [offset, film left behind, where the scraped oil goes]. The lower rail takes
+    // part of the oil and pushes it ahead of it down the wall; the upper rail takes the rest down to a thin film, and that
+    // oil collects between the rails and drains through the slots (TM 9-8000 Fig. 3-27: the oil is collected in the ring
+    // and passes through the drain slot). How the oil divides between the two rails is not in the sources: plain choice.
+    const SCRAPE = [[178, T_LOWER, "ahead"], [142, T_OIL, "drain"], [107, T_COMP, "wipe"], [57, T_COMP, "wipe"]];
     const film = new Float32Array(VBH + 1);
-    let py = TOP, drops = [], acc = 0, gather = 0, flow = 0, wipe = 0, dir = 0, playing = false, phase = 0, raf = 0;
-    for (let y = 0; y <= VBH; y++) film[y] = y < py + 107 ? T_COMP : y <= py + SKIRT ? T_OIL : T_SPLASH;
+    let py = TOP, drops = [], acc = 0, gather = 0, flow = 0, wipe = 0, ahead = 0, dir = 0, playing = false, phase = 0, raf = 0;
+    for (let y = 0; y <= VBH; y++) film[y] = y < py + 107 ? T_COMP : y < py + 142 ? T_OIL : y <= py + SKIRT ? T_LOWER : T_SPLASH;
     const slider = side.querySelector('[data-a="pos"]'), playB = side.querySelector('[data-a="play"]');
     function moveTo(ny) {
       const dy = ny - py;
-      if (dy > 0) for (const [o, t, drains] of SCRAPE) for (let y = Math.floor(py + o) + 1; y <= Math.floor(ny + o) && y <= VBH; y++) {
+      if (dy > 0) for (const [o, t, goes] of SCRAPE) for (let y = Math.floor(py + o) + 1; y <= Math.floor(ny + o) && y <= VBH; y++) {
         const extra = Math.max(0, film[y] - t);
         film[y] = Math.min(film[y], t);
-        if (drains) { acc += extra; gather = Math.min(10, gather + extra * 0.08); flow = Math.min(1, flow + extra * 0.02); }
+        if (goes === "drain") { acc += extra; gather = Math.min(10, gather + extra * 0.08); flow = Math.min(1, flow + extra * 0.02); }
+        else if (goes === "ahead") ahead = Math.min(7, ahead + extra * 0.1);
         else wipe = Math.min(7, wipe + extra * 0.12);
       }
       const wet = Math.min(1, 0.03 * Math.abs(dy));
@@ -838,16 +842,16 @@
       // drain path: the hole through the bottom of the oil ring's groove, and the slot through the ring between its rails
       const sl = part(OPARTS, "slots", svg);
       el("rect", { x: INNER, y: p + HOLE[0], width: GB - INNER, height: HOLE[1] - HOLE[0], fill: "var(--panel)", stroke: "var(--metal-dark)", "stroke-width": 1 }, sl);
-      // oil control ring: two rails against the wall, joined behind by a slotted back piece
+      // oil control ring: two rails pressed against the wall in both directions (no lift on the way up), each reaching the
+      // film it leaves, joined behind by a slotted back piece
       const orr = part(OPARTS, "oilRing", svg);
-      for (const y of [p + 134, p + 170]) {
-        if (up) el("rect", { x: WALL - T_OIL - 2, y, width: T_OIL + 2, height: 8, fill: "var(--fuel)" }, fg);
-        el("rect", { x: GB + 4, y, width: WALL - T_OIL - GB - 4 - (up ? 2 : 0), height: 8, fill: "var(--ink)" }, orr);
-      }
+      for (const [y, t] of [[p + 134, T_OIL], [p + 170, T_LOWER]]) el("rect", { x: GB + 4, y, width: WALL - t - GB - 4, height: 8, fill: "var(--ink)" }, orr);
+      // the oil the lower rail pushes ahead of it on the way down: a bead under its lower edge
+      if (ahead > 0.3) el("path", { d: `M${WALL} ${p + 178}L${fx(WALL - T_LOWER - ahead)} ${p + 178}L${WALL - T_SPLASH} ${fx(p + 180 + 2 * ahead)}L${WALL} ${fx(p + 180 + 2 * ahead)}Z`, fill: "var(--fuel)" }, fg);
       for (const [y0, y1] of [[142, HOLE[0]], [HOLE[1], 170]]) el("rect", { x: GB + 4, y: p + y0, width: 12, height: y1 - y0, fill: "var(--ink)" }, orr);
       // scraped oil gathered between the rails, and oil running through the slot and the hole
-      if (gather > 0.3) el("path", { d: `M${WALL} ${p + 142}L${fx(WALL - T_OIL - gather * 3)} ${p + 142}L${fx(WALL - T_OIL - gather * 3)} ${p + 170}L${WALL} ${p + 170}Z`, fill: "var(--fuel)" }, sl);
-      if (flow > 0.05) el("rect", { x: INNER, y: p + HOLE[0] + 2, width: WALL - T_OIL - INNER - gather * 3 + 1, height: HOLE[1] - HOLE[0] - 4, fill: "var(--fuel)", "fill-opacity": Math.min(1, flow).toFixed(2) }, sl);
+      if (gather > 0.3) el("path", { d: `M${WALL} ${p + 142}L${fx(WALL - T_LOWER - gather * 3)} ${p + 142}L${fx(WALL - T_LOWER - gather * 3)} ${p + 170}L${WALL} ${p + 170}Z`, fill: "var(--fuel)" }, sl);
+      if (flow > 0.05) el("rect", { x: INNER, y: p + HOLE[0] + 2, width: WALL - T_LOWER - INNER - gather * 3 + 1, height: HOLE[1] - HOLE[0] - 4, fill: "var(--fuel)", "fill-opacity": Math.min(1, flow).toFixed(2) }, sl);
       // oil falling back through the inside of the piston
       const dg = part(OPARTS, "drops", svg);
       drops.forEach(d => el("circle", { cx: DROP_X, cy: fx(d.y), r: 5, fill: "var(--fuel)", stroke: "var(--ink)", "stroke-width": 0.6 }, dg));
@@ -858,9 +862,9 @@
       if (low) items.push(["drops", [DROP_X, low.y]]);                   // label one drop once it is below the piston
       labelColumn(svg, OPARTS, items.map(([n, a]) => [n, a, OSHORT[n]]), 236, "left", 24, 17, 14);
       side.querySelector('[data-r="state"]').textContent = dir > 0
-        ? "Moving down: the rails of the oil control ring scrape the extra oil off the wall. It drains through the slots and the hole behind them into the piston and falls back to the crankcase. The compression rings' lower edges wipe off oil that got past it."
-        : dir < 0 ? "Moving up: the rings ride over the oil film instead of scraping it, and oil from the crankcase wets the wall below the piston again."
-          : "Press Play or move the slider. Moving down, the rings scrape; moving up, they ride over the film.";
+        ? "Moving down: the rails of the oil control ring scrape the extra oil off the wall. It collects between the rails and drains through the slots and the hole behind them into the piston, and falls back to the crankcase. The compression rings' lower edges wipe off oil that got past it."
+        : dir < 0 ? "Moving up: the compression rings ride over the oil film; the oil control ring's rails stay pressed against the wall. Oil from the crankcase wets the wall below the piston again."
+          : "Press Play or move the slider. Moving down, the rings scrape; moving up, the compression rings ride over the film.";
       slider.value = Math.round((py - TOP) / (BOT - TOP) * 100);
     }
     function tick() {
@@ -868,9 +872,10 @@
       if (playing) { phase += 0.02; moveTo((TOP + BOT) / 2 - (BOT - TOP) / 2 * Math.cos(phase)); }
       drops.forEach(d => { d.v += 0.35; d.y += d.v; });
       drops = drops.filter(d => d.y < 514);
-      gather *= 0.97; flow *= 0.97; wipe *= 0.96;
+      const k = dir < 0 ? 0.9 : 0.97;                       // no new oil reaches the slots on the way up
+      gather *= k; flow *= k; wipe *= 0.96; ahead *= 0.96;
       draw();
-      if ((playing || drops.length || gather > 0.3 || flow > 0.05 || wipe > 0.3) && host.isConnected) raf = requestAnimationFrame(tick);
+      if ((playing || drops.length || gather > 0.3 || flow > 0.05 || wipe > 0.3 || ahead > 0.3) && host.isConnected) raf = requestAnimationFrame(tick);
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     slider.addEventListener("input", () => { playing = false; playB.textContent = "Play"; moveTo(TOP + (BOT - TOP) * slider.value / 100); phase = Math.acos(Math.max(-1, Math.min(1, ((TOP + BOT) / 2 - py) / ((BOT - TOP) / 2)))); draw(); kick(); });
@@ -904,11 +909,21 @@
       const wall = part(SPARTS, "cylinder", svg);
       el("rect", { x: c.x - BW / 2 - 6, y: HEAD - 8, width: BW + 12, height: 8, fill: "var(--metal-dark)" }, wall);
       for (const x of [c.x - BW / 2 - 6, c.x + BW / 2]) el("rect", { x, y: HEAD, width: 6, height: BB + 2 - HEAD, fill: "var(--metal)" }, wall);
-      c.air = el("rect", { x: c.x - BW / 2, y: HEAD, width: BW, fill: "var(--gas-air)" }, part(SPARTS, "air", svg));
-      const pg = part(SPARTS, "piston", svg);
-      c.piston = el("g", {}, pg);
-      el("rect", { x: c.x - BW / 2, y: 0, width: BW, height: PH, rx: 2, fill: "var(--metal)", stroke: "var(--metal-dark)" }, c.piston);
-      for (const y of [7, 13, 21]) el("line", { x1: c.x - BW / 2, x2: c.x + BW / 2, y1: y, y2: y, stroke: "var(--metal-dark)", "stroke-width": 2 }, c.piston);
+      // the drawing at rest: air and piston at BDC. The move draws its own moving copies in the layer and fades them out
+      // with the bars while these fade back in, so the pistons return to BDC without a jump.
+      c.still = el("g", { class: "cs-still" }, svg);
+      const airAt = (parent, crown) => el("rect", { x: c.x - BW / 2, y: HEAD, width: BW, height: crown - HEAD, fill: "var(--gas-air)" }, parent);
+      const pistonAt = (parent, crown) => {
+        const g = el("g", { transform: `translate(0 ${crown})` }, parent);
+        el("rect", { x: c.x - BW / 2, y: 0, width: BW, height: PH, rx: 2, fill: "var(--metal)", stroke: "var(--metal-dark)" }, g);
+        for (const y of [7, 13, 21]) el("line", { x1: c.x - BW / 2, x2: c.x + BW / 2, y1: y, y2: y, stroke: "var(--metal-dark)", "stroke-width": 2 }, g);
+        return g;
+      };
+      airAt(part(SPARTS, "air", c.still), BDC);
+      pistonAt(part(SPARTS, "piston", c.still), BDC);
+      c.air = airAt(layer, BDC);
+      c.piston = pistonAt(layer, BDC);
+      c.piston.setAttribute("class", "cs-piston");
       T(c.x, 256, `one stroke: ${c.ms} ms`);
       const bg = part(SPARTS, "bar", svg);
       T(c.bar + 9, 40, "air lost", "middle", {}, bg);
@@ -938,11 +953,18 @@
     side.innerHTML = `
       <p class="fig-state" aria-live="polite" data-r="state">Two identical worn cylinders with the same air and the same rings. Left: running at 2000 rpm. Right: cranking at 200 rpm.</p>
       <div class="fig-controls"><button type="button" data-m="crank">Crank it slowly</button></div>`;
+    const state = side.querySelector('[data-r="state"]'), REST = state.textContent;
     const longest = Math.max(...cyl.map(c => c.ms));
-    oneMove(host, side.querySelector('[data-m="crank"]'), side.querySelector('[data-r="state"]'), layer, {
+    const still = v => cyl.forEach(c => { c.still.style.opacity = v; });
+    oneMove(host, side.querySelector('[data-m="crank"]'), state, layer, {
       T: longest * SLOW,
-      frame: p => cyl.forEach(c => pose(c, longest * p)),
-      clear: () => cyl.forEach(c => pose(c, 0)),
+      start: () => { state.textContent = REST; still("0"); },    // a second press starts again from the opening line
+      frame: p => {
+        cyl.forEach(c => pose(c, longest * p));
+        const o = parseFloat(layer.style.opacity);               // while the layer fades out, the pistons at BDC fade in
+        still(isNaN(o) ? "0" : (1 - o).toFixed(3));
+      },
+      clear: () => { cyl.forEach(c => pose(c, 0)); still(""); },
       done: "In this model both lose air at the same rate every millisecond. At 2000 rpm the stroke was over in 15 ms and about 1% had leaked; at 200 rpm it took 150 ms, ten times as long, so about 10% leaked. A rough estimate, not a measurement.",
     });
     cyl.forEach(c => pose(c, 0));
