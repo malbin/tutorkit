@@ -238,5 +238,139 @@ class TaggingRules(unittest.TestCase):
         self.assertFalse([n for n in self.r["names"] if "longer than any name" in n])
 
 
+# A lesson page in small: a long key idea, a drawing with its names lettered on it, the list of the same names under it, a legend
+# that only repeats those names and one that is a key, and two playable figures, one followed by a practice task.
+FIGURES_FIXTURE = """
+<h2>Core definitions</h2>
+<p><strong>The big picture.</strong> Short and first.</p>
+<p><strong>The big picture.</strong> %s</p>
+<section class="fig-block" id="named"><header><span class="fig-title">Named parts</span></header><div data-figure="named">
+  <svg viewBox="0 0 200 100" width="400" height="200"><text x="10" y="20">Top part</text><text x="10" y="60">Bottom</text><text x="10" y="80">part</text></svg>
+  <ul class="legend-a x-legend"><li>Top part</li><li>Bottom part</li></ul>
+  <ul class="legend-b x-legend"><li>Top part</li><li>Hatched: cut metal</li></ul>
+  <p class="fig-hint">Hover a part.</p>
+  <ul class="fig-key"><li><button type="button">Top part</button></li><li><button type="button">Bottom part</button></li></ul>
+  <p class="fig-key-desc"></p>
+</div></section>
+<div style="height: 3000px"></div>
+<section class="fig-block"><header><span class="fig-title">Plays</span></header><div data-figure="plays" style="height: 300px">
+  <button type="button" data-a="play">Play</button><label>Speed <input type="range" min="10" max="240" value="60"></label></div></section>
+<div style="height: 3000px"></div>
+<section class="fig-block"><header><span class="fig-title">Plays before a task</span></header><div data-figure="task" style="height: 300px">
+  <button type="button" data-a="play">Play</button></div></section>
+<h2>Worked examples and practice</h2>
+<p><strong>Partly guided: a task that uses the figure above.</strong> Work it out.</p>
+<div style="height: 3000px"></div>
+"""
+FIGURES_RUN = r"""<script>
+// stand-ins for figure code: a play button that only toggles its words, as the figures' own buttons do
+document.querySelectorAll('[data-a="play"]').forEach(b => b.addEventListener("click", () => { b.textContent = b.textContent === "Play" ? "Pause" : "Play"; }));
+const art = document.getElementById("lesson");
+tagBlocks(art, %s, %s, []);
+foldNameLists(art);
+const decisions = autoplayFigures(art, %s);
+const t = n => n.textContent.replace(/\s+/g, " ").trim();
+const shown = el => !!el && el.checkVisibility() && el.getBoundingClientRect().height > 0;
+const play = id => document.querySelector(`[data-figure="${id}"] [data-a="play"]`);
+const state = () => ["plays", "task"].map(id => t(play(id))).join(" ");
+const out = { decisions, keys: [...art.querySelectorAll(".vf-key")].map(p => ({ long: p.classList.contains("vf-key-long"), size: getComputedStyle(p.querySelector(".vf-text") || p).fontSize })) };
+const box = document.querySelector("#named details.vf-names");
+out.names = { box: !!box, open: box && box.open, summary: box && t(box.querySelector("summary")), keyShown: shown(document.querySelector("#named .fig-key")),
+  descShown: shown(document.querySelector("#named .fig-key-desc")), restates: shown(document.querySelector(".legend-a")), key: shown(document.querySelector(".legend-b")) };
+if (box) box.open = true;
+out.names.keyShownOpen = shown(document.querySelector("#named .fig-key"));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// scroll events come with drawn frames, which a headless run without a screen does not draw: send the event the scroll would
+const go = async (y, label) => { scrollTo(0, y); dispatchEvent(new Event("scroll")); await wait(300); out.steps.push([label, state()]); };
+out.steps = [];
+(async () => {
+  const at = id => document.querySelector(`[data-figure="${id}"]`).getBoundingClientRect().top + scrollY - 100;
+  await go(0, "top");
+  await go(at("plays"), "plays in view");
+  out.slowSpeed = document.querySelector('[data-figure="plays"] input').value;
+  await go(0, "back at top");
+  out.speedBack = document.querySelector('[data-figure="plays"] input').value;
+  await go(at("task"), "task figure in view");
+  await go(at("plays"), "plays in view again");
+  play("plays").click();                                  // the reader presses Pause
+  await go(at("plays") + 1, "after the reader's pause");
+  await go(0, "top again");
+  await go(at("plays"), "plays in view after the reader's pause");
+  const pre = document.createElement("pre"); pre.id = "dump"; pre.textContent = JSON.stringify(out);
+  document.body.appendChild(pre);
+})();
+</script>"""
+
+
+def figures_run(folder, reduced=False):
+    js = build_site.PAGE_JS[:build_site.PAGE_JS.index("\n(() => {")]
+    long = "A sentence that keeps going. " * 12
+    page = (f'<!doctype html><html><head><meta charset="utf-8"><style>{build_site.PAGE_CSS}{build_site.FIGURE_TOKENS}{build_site.SHEET_CSS}{build_site.LESSON_CSS}</style></head>'
+            f'<body><article id="lesson">{FIGURES_FIXTURE % long}</article><script>{build_site.FIGURE_JS}{js}</script>'
+            + FIGURES_RUN % (json.dumps(build_site.BLOCK_PHRASES), json.dumps(build_site.SYMBOLS), json.dumps(build_site.BLOCK_PHRASES)) + "</body></html>")
+    path = Path(folder) / ("reduced.html" if reduced else "figures.html")
+    path.write_text(page, encoding="utf-8")
+    extra = ["--force-prefers-reduced-motion"] if reduced else []
+    dom = subprocess.run([BROWSER, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions", "--host-resolver-rules=MAP * ~NOTFOUND",
+                          f"--user-data-dir={Path(folder) / ('profile-r' if reduced else 'profile-f')}", "--window-size=1280,900", *extra,
+                          "--virtual-time-budget=20000", "--dump-dom", path.as_uri()],
+                         capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
+    m = re.search(r'<pre id="dump">(.*?)</pre>', dom, re.S)
+    if not m:
+        raise AssertionError("the fixture did not finish: " + dom[-500:])
+    return json.loads(build_site.html.unescape(m.group(1)))
+
+
+@unittest.skipUnless(BROWSER, "no Edge, Chrome or Chromium found (set PRACTICE_BROWSER to its path)")
+class FiguresOnThePage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+            cls.r = figures_run(t)
+            cls.reduced = figures_run(t, reduced=True)
+
+    def test_no_names_list_under_a_drawing_shows_by_default(self):
+        n = self.r["names"]
+        self.assertTrue(n["box"])
+        self.assertFalse(n["open"])
+        self.assertEqual(n["summary"], "What each part does")
+        self.assertFalse(n["keyShown"])
+        self.assertFalse(n["descShown"])
+        self.assertTrue(n["keyShownOpen"])                 # still there, one press away
+
+    def test_a_legend_that_only_repeats_the_labels_is_hidden_and_a_key_stays(self):
+        self.assertFalse(self.r["names"]["restates"])
+        self.assertTrue(self.r["names"]["key"])
+
+    def test_lead_size_only_for_a_short_key_idea(self):
+        short, long = self.r["keys"]
+        self.assertFalse(short["long"])
+        self.assertTrue(long["long"])
+        self.assertNotEqual(short["size"], long["size"])
+        self.assertEqual(long["size"], "18px")             # the body size
+
+    def test_a_figure_followed_by_a_practice_task_stays_manual(self):
+        d = {x["id"]: x for x in self.r["decisions"]}
+        self.assertTrue(d["plays"]["autoplay"])
+        self.assertFalse(d["task"]["autoplay"])
+        self.assertIn("practice task", d["task"]["why"])
+
+    def test_autoplay_starts_in_view_pauses_out_of_view_and_yields_to_the_reader(self):
+        steps = dict(self.r["steps"])
+        self.assertEqual(steps["top"], "Play Play")
+        self.assertEqual(steps["plays in view"], "Pause Play")
+        self.assertEqual(self.r["slowSpeed"], "30")         # half its own starting speed
+        self.assertEqual(steps["back at top"], "Play Play")
+        self.assertEqual(self.r["speedBack"], "60")
+        self.assertEqual(steps["task figure in view"], "Play Play")
+        self.assertEqual(steps["plays in view again"], "Pause Play")
+        self.assertEqual(steps["after the reader's pause"], "Play Play")
+        self.assertEqual(steps["plays in view after the reader's pause"], "Play Play")
+
+    def test_never_with_reduced_motion(self):
+        before = self.reduced["steps"][:self.reduced["steps"].index(["plays in view again", "Play Play"]) + 1]   # up to the reader's own press
+        self.assertEqual({s for _, s in before}, {"Play Play"}, self.reduced["steps"])
+
+
 if __name__ == "__main__":
     unittest.main()

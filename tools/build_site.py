@@ -341,6 +341,15 @@ footer { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid va
 .fig-block .fig-caption { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
 .fig-block > header { gap: 6px; max-width: var(--vf-text); }
 .fig-fold > summary { font-family: var(--body); }
+/* the list of the names lettered on a drawing: closed under it (foldNameLists); its own box, and a figure's own list box, look alike */
+.fig-block details.vf-names:not([open]) ~ :is(.fig-key, .fig-key-desc) { display: none; }
+.fig-block .vf-restates { display: none !important; }
+.fig-block details.vf-names { margin: var(--s3) 0 0; }
+.fig-block :is(details.vf-names, details[class$="keybox"]) > summary { cursor: pointer; width: fit-content; min-height: 24px; padding: 2px 0;
+  font: 500 var(--t-small)/1.5 var(--body); color: var(--ink); }
+.fig-block :is(details.vf-names, details[class$="keybox"]) > summary:hover { color: var(--link); }
+.fig-block details.vf-names[open] ~ .fig-key { margin-top: var(--s2); }
+.np-on details.vf-names { display: none !important; }
 @media (max-width: 740px) {
   :root { --t-label: 11.5px; --t-small: 14px; --t-body: 17px; --t-lead: 20px; --t-h2: 27px; --t-h1: 34px; --vf-over: 16px; }
   body { line-height: 1.65; }
@@ -433,9 +442,11 @@ footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
 #lesson ol.vf-rows > li .vf-name > * { text-indent: 0; }
 #lesson ol.vf-rows > li .vf-name::before { content: counter(vf); display: inline-block; width: 24px; text-indent: 0; font: 500 13px/1 var(--mono); color: var(--brass-ink); }
 
-/* key idea: lead size; its own words ("The big picture") are the label */
+/* key idea: lead size when short (tagBlocks marks a long one vf-key-long: body size); its own words ("The big picture") are the label */
 #lesson .vf-key, #lesson .vf-key > .vf-text { font-size: var(--t-lead); line-height: 1.42; color: var(--ink); letter-spacing: -.005em; }
 #lesson .vf-key > .vf-name { font-size: var(--t-body); line-height: 1.667; letter-spacing: 0; align-self: start; padding-top: 3px; }
+#lesson .vf-key.vf-key-long, #lesson .vf-key.vf-key-long > .vf-text { font-size: var(--t-body); line-height: 1.667; letter-spacing: 0; }
+#lesson .vf-key.vf-key-long > .vf-name { padding-top: 0; }
 #lesson .vf-keymark { font-style: normal; font-weight: 600; color: var(--brass-ink); }
 #lesson .vf-caution > .vf-text { color: var(--ink); font-weight: 500; }
 /* references: small */
@@ -493,10 +504,6 @@ footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
 #lesson :is(.fig-controls, [class*="-btns"], .np-launch, .np-btns) button:not(.np-exit):hover { border-color: var(--ink); }
 #lesson [class*="-btns"] button[aria-pressed="true"], #lesson .fig-block button.primary, #lesson .fig-block button.primary:hover { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 #lesson .np-launch { margin-bottom: var(--s3); }
-/* the names under a photo repeat the labels beside it: one quiet wrapped line of them, each still a button */
-#lesson .fig-photo .fig-key { columns: auto; display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: var(--s3); align-items: baseline; }
-#lesson .fig-photo .fig-key::before { content: "What each part does"; font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: var(--s2); }
-#lesson .fig-photo .fig-key button { width: auto; padding: 3px 8px; border-radius: 6px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 
 /* symbols for the kinds of content: one family, drawn in the warm accent, always beside words (aria-hidden) */
 #lesson .vh-mark { color: var(--brass-ink); font-style: normal; text-indent: 0; }
@@ -589,7 +596,9 @@ footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
 # The teaching phrases the lessons share, which tagBlocks (PAGE_JS) uses to tell the kinds of block apart. Each entry is a list
 # of phrases a block's bold or italic lead starts with (case ignored), except "caution", a regular expression (Python and
 # JavaScript alike) for the first sentence of a list item that says where values and procedures must come from: the only
-# lines marked "Caution". Matching is on structure and these phrases only; nothing here names a subject.
+# lines marked "Caution"; and "predict", also a regular expression, for a line next to a playable figure that asks for a prediction
+# first, which keeps that figure from starting by itself (autoplayFigures). Matching is on structure and these phrases only;
+# nothing here names a subject.
 BLOCK_PHRASES = {
     "key": ["The big picture"],
     "worked": ["Worked example"],
@@ -598,6 +607,7 @@ BLOCK_PHRASES = {
     "shop": ["In the shop"],
     "shop_section": ["Shop connection"],
     "references": ["References"],
+    "predict": r"\b(?:predict|guess|before (?:you )?(?:press|play|turn|move|run|start))",
     "caution": r"^(?:every\b[^.]*\bcomes? from (?:the|its) (?:service )?manual|.*\b(?:comes?|only)\b.{0,60}?\b(?:from|by) (?:the|its) (?:\w+'s |service )?manual)",
 }
 # The symbols for the kinds of block: one family on a 24 px grid, 1.8 line, round ends and corners, one solid part each
@@ -630,6 +640,66 @@ function mountFigures(art, figures) {
   if (window.FigureKit) window.FigureKit.mountAll(art);
   if (window.PhotoFigures) window.PhotoFigures.mount(art);
   if (window.NamesPractice) window.NamesPractice.mount(art, figures);
+  foldNameLists(art);
+}
+// The names are lettered on the drawings, so a list of the same names under a drawing (.fig-key, with its description line) is
+// not shown at first: one closed box, "What each part does", comes before it, and the list shows only while that box is open
+// (the CSS hides the list while a closed box comes before it). The list itself is not moved, so a figure that redraws its list in
+// place keeps working; a list redrawn where the box is not gets a box again. A list already inside a box of its figure's own is
+// left there (its own summary is styled like this one). On a narrow screen the box starts open where the drawing's lettering is
+// too small to read there.
+// A legend whose every entry is lettered on the drawing only repeats the drawing (class vf-restates, hidden); a legend with any
+// entry that is not lettered (a pattern, a colour, a line style) is a key and stays.
+function foldNameLists(root) {
+  const SUMMARY = "What each part does", SMALL = 12, phone = matchMedia("(max-width: 740px)");
+  const norm = s => s.replace(/\s+/g, " ").trim().toLowerCase();
+  const smallLabels = host => {
+    const hs = [...host.querySelectorAll("svg text")].map(t => t.getBoundingClientRect().height).filter(h => h > 0).sort((a, b) => a - b);
+    return hs.length ? hs[hs.length >> 1] < SMALL : null;
+  };
+  const fit = (box, host) => {
+    if (box.dataset.chosen) return;                       // the reader opened or closed it: their choice holds
+    const small = phone.matches && smallLabels(host);
+    if (small === null && phone.matches) return;          // not laid out yet (inside a closed fold): decided when it opens
+    box.open = !!small;
+    box.classList.toggle("vf-open-small", !!small);
+  };
+  function tidy(host) {
+    host.querySelectorAll(".fig-key").forEach(key => {
+      const own = key.closest("details");
+      if (own && host.contains(own)) return;                   // inside a list box of the figure's own
+      const prev = [...key.parentElement.children].slice(0, [...key.parentElement.children].indexOf(key)).find(c => c.classList.contains("vf-names"));
+      if (prev) return;
+      const box = document.createElement("details");
+      box.className = "vf-names";
+      box.appendChild(document.createElement("summary")).textContent = SUMMARY;
+      box.querySelector("summary").addEventListener("click", () => { box.dataset.chosen = "1"; });
+      key.before(box);
+      fit(box, host);
+    });
+    host.querySelectorAll('.fig-legend, [class$="-legend"]').forEach(leg => {
+      if (leg.closest("svg") || leg.dataset.vfChecked) return;
+      leg.dataset.vfChecked = "1";
+      const entries = [...leg.querySelectorAll(":scope > li, :scope > span")].map(e => norm(e.textContent)).filter(Boolean);
+      const words = [];                                  // every run of lettering on the drawings, a line of a label at a time
+      host.querySelectorAll("svg text").forEach(t => { const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); while (w.nextNode()) words.push(w.currentNode.textContent); });
+      const lettered = norm(words.join(" "));
+      if (entries.length && entries.every(e => lettered.includes(e))) leg.classList.add("vf-restates");
+    });
+  }
+  (root || document).querySelectorAll(".fig-block").forEach(block => {
+    const host = block.querySelector("[data-figure]") || block;
+    tidy(host);
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; tidy(host); });
+    }).observe(host, { childList: true, subtree: true });
+    const fold = block.closest("details");
+    if (fold) fold.addEventListener("toggle", () => { if (fold.open) host.querySelectorAll(":scope details.vf-names").forEach(b => fit(b, host)); });
+  });
+  phone.addEventListener("change", () => (root || document).querySelectorAll("details.vf-names").forEach(b => fit(b, b.closest("[data-figure]") || b.closest(".fig-block"))));
 }
 """
 
@@ -699,7 +769,7 @@ function markTerms(art, terms) {
 function tagBlocks(art, P, S, glossary) {
   if (!art || art.dataset.tagged) return;
   art.dataset.tagged = "1";
-  const NAME_MAX = 40;
+  const NAME_MAX = 40, KEY_LEAD_MAX = 220;
   const txt = n => n.textContent.replace(/\s+/g, " ").trim();
   const starts = (t, list) => list.some(p => t.toLowerCase().startsWith(p.toLowerCase()));
   const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; if (text) s.textContent = text; return s; };
@@ -788,7 +858,11 @@ function tagBlocks(art, P, S, glossary) {
     if (refs) el.classList.add("vf-refs");
     if (tag === "P") {
       const km = keyMark(el);
-      if (km) { el.classList.add("vf-key"); km.classList.add("vf-keymark"); }
+      if (km) {
+        el.classList.add("vf-key"); km.classList.add("vf-keymark");
+        // only a short key idea is set in the lead size; a long one runs at body size, keeping its symbol and coloured opener
+        if (txt(el).length - txt(km).length > KEY_LEAD_MAX) el.classList.add("vf-key-long");
+      }
       const L = lead(el), s = nameEnd(el);
       if (!L) continue;
       const practice = starts(txt(L), P.practice), worked = !practice && starts(txt(L), P.worked);
@@ -895,6 +969,99 @@ function tagBlocks(art, P, S, glossary) {
   const bar = document.createElement("div");
   bar.className = "vf-progress"; bar.setAttribute("aria-hidden", "true");
   document.body.appendChild(bar);
+}
+
+// A figure with a play control starts by itself when about half of it is in view, and pauses when it leaves; only one plays at a
+// time. It is driven through its own controls (the same click a reader's press sends), so no figure code knows about it. A figure
+// with a speed control of its own (a slider labelled "Speed") plays at half its starting speed, put back when it stops.
+// Never: with reduced motion asked for; while its names practice is on; inside a closed box; once the reader has pressed its play
+// button or moved one of its sliders (their choice holds from then on); and for a figure next to work the reader is asked to do
+// with it: a practice task (P.practice) after it, before the next figure and within the next section, or a line just before or after
+// it that asks for a prediction first (P.predict). Returns each playable figure's decision, for checking.
+function autoplayFigures(art, P) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const txt = n => n.textContent.replace(/\s+/g, " ").trim();
+  const starts = (t, list) => list.some(p => t.toLowerCase().startsWith(p.toLowerCase()));
+  const PREDICT = new RegExp(P.predict, "i");
+  const isFig = n => n.classList && (n.classList.contains("fig-block") || n.classList.contains("fig-fold"));
+  const leads = n => [n, ...n.querySelectorAll("p, li")].map(b => {
+    let c = b.firstChild;
+    while (c && c.nodeType === 3 && !c.textContent.trim()) c = c.nextSibling;
+    if (c && c.nodeType === 1 && c.classList.contains("vf-name")) c = c.querySelector("strong, em");
+    return c && c.nodeType === 1 && /^(STRONG|EM)$/.test(c.tagName) ? txt(c) : "";
+  }).filter(Boolean);
+  // the work the text asks for next to a figure, or "" when there is none
+  function workNear(block) {
+    const top = block.parentElement && block.parentElement.classList.contains("fig-fold") ? block.parentElement : block;
+    let before = top.previousElementSibling;
+    while (before && isFig(before)) before = before.previousElementSibling;
+    if (before && !/^H[1-6]$/.test(before.tagName) && PREDICT.test(txt(before))) return "asks for a prediction just before it";
+    let after = top.nextElementSibling;
+    if (after && !isFig(after) && PREDICT.test(txt(after))) return "asks for a prediction just after it";
+    let headings = 0;
+    for (let n = top.nextElementSibling; n && !isFig(n); n = n.nextElementSibling) {
+      if (n.tagName === "H2" && ++headings > 1) break;
+      if (n.classList.contains("stop-box")) continue;
+      const marked = n.matches(".vf-practice") ? n : n.querySelector(".vf-practice, .vh-k-try");
+      const task = marked ? txt(marked.closest("p, li") || marked) : leads(n).find(l => starts(l, P.practice));
+      if (task) return "a practice task follows it: " + task.slice(0, 60);
+    }
+    return "";
+  }
+  const figs = [];
+  let driving = false;
+  const press = f => { driving = true; try { f.play.click(); } finally { driving = false; } };
+  art.querySelectorAll(".fig-block").forEach(block => {
+    const host = block.querySelector("[data-figure]");
+    const play = block.querySelector('button[data-a="play"], button[data-act="play"]')
+      || [...block.querySelectorAll("button")].find(b => /^(play|pause)$/i.test(txt(b)));
+    if (!host || !play) return;
+    const speed = [...block.querySelectorAll('input[type="range"]')].find(r => r.closest("label") && /^speed\b/i.test(txt(r.closest("label"))));
+    const f = { block, host, play, speed, id: host.dataset.figure, why: workNear(block), theirs: false, np: false, base: null };
+    // the reader's own press or slide: any press of the play button but this script's own, or the figure's while its names practice
+    // starts or stops (it pauses and resumes the figure itself); any slide of a slider (the figures set them without an event)
+    play.addEventListener("click", () => { if (!driving && !f.np) { f.theirs = true; restoreSpeed(f); } });
+    block.addEventListener("input", e => { if (e.target.matches('input[type="range"]')) { f.theirs = true; if (e.target === f.speed) f.base = null; } });
+    // only while the event is handled: it is sent to the figure, whose own listener (added first) runs before the one that clears it
+    ["np-start", "np-stop"].forEach(t => { block.addEventListener(t, () => { f.np = true; }, true); host.addEventListener(t, () => { f.np = false; }); });
+    figs.push(f);
+  });
+  const playing = f => f.play.getAttribute("aria-pressed") === "true" || /^pause/i.test(txt(f.play));
+  const restoreSpeed = f => { if (f.speed && f.base !== null) { f.speed.value = f.base; f.base = null; } };
+  const practising = f => f.block.classList.contains("np-on") || !!f.block.querySelector(".np-on");
+  const allowed = f => !f.why && !f.theirs && !reduce.matches && f.play.isConnected && !f.play.disabled
+    && !f.block.closest("details:not([open])") && !practising(f);
+  // how much of a figure is in view: the share of it, counted as half once it fills half the window (a figure taller than two windows)
+  function seen(f) {
+    const r = f.host.getBoundingClientRect(), h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    if (!r.height || !h) return 0;
+    return Math.max(h / r.height, h >= innerHeight / 2 ? 0.5 : 0);
+  }
+  // Until the reader takes a figure over, it plays only while it is the one chosen here; its names practice pauses and resumes it itself.
+  function choose() {
+    const want = figs.filter(f => allowed(f)).map(f => [f, seen(f)]).filter(([, s]) => s >= 0.5).sort((a, b) => b[1] - a[1]).map(([f]) => f)[0] || null;
+    figs.forEach(f => {
+      if (f === want || f.theirs || practising(f)) return;
+      if (playing(f)) press(f);
+      restoreSpeed(f);
+    });
+    if (want && !playing(want)) {
+      if (want.speed && want.base === null) {
+        want.base = want.speed.value;
+        want.speed.value = Math.max(+want.speed.min || 0, Math.round(+want.speed.value / 2));
+      }
+      press(want);
+      if (!playing(want)) restoreSpeed(want);
+    }
+  }
+  let queued = false;
+  const soon = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; choose(); }, 80); } };     // at most about 12 times a second
+  addEventListener("scroll", soon, { passive: true });
+  addEventListener("resize", soon);
+  document.addEventListener("toggle", soon, true);
+  reduce.addEventListener("change", soon);
+  soon();
+  return figs.map(f => ({ id: f.id, autoplay: !f.why, why: f.why, speed: !!f.speed }));
 }
 
 (() => {
@@ -1112,6 +1279,7 @@ function tagBlocks(art, P, S, glossary) {
   });
   dlg.querySelector("[data-a=close]").addEventListener("click", close);
   tagBlocks(art, data.blockPhrases, data.symbols, data.terms);
+  window.vfAutoplay = autoplayFigures(art, data.blockPhrases);
 })();
 """
 
@@ -1649,6 +1817,8 @@ article h2 .in-lesson { font-family: var(--body); font-size: var(--t-small); fon
 .fig-fold.set[open] > summary::before { content: "\\2212"; }
 .fig-fold.set .set-n { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .fig-fold.set[open]:has(.np-on) .set-title { display: none; }
+/* the box's own summary already names the figure: its title is not repeated inside */
+.fig-fold.set > .fig-block > header .fig-title { display: none; }
 @media (max-width: 560px) { .fig-fold.set { padding: 0 6px; } .fig-fold.set > .fig-block { padding: 10px; } }
 """
 
