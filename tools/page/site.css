@@ -1,0 +1,95 @@
+/* ===== The pages around the lessons: the course index, About, and the names practice (design/site-pages.md).
+   They come after lesson.css and use its tokens and its frame (.shell, .rail, .theme, h1, .lead); like lesson.css below its
+   tokens, nothing here holds a raw colour, size, space or radius. Figures are not touched: on the practice page they sit in
+   #lesson and look as on a lesson page. ===== */
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site main { min-width: 0; }
+.site main > :not(#practice) { max-width: var(--col); }
+.site main > header { margin-bottom: var(--s7); }
+.site main > header p:not(.lead) { margin: 0 0 var(--s4); }
+.site code { font-family: var(--mono); font-size: var(--t-note); color: var(--ink); }
+
+/* the contents beside the page: wide screens only; a narrow screen has the button alone above the title */
+.site-toc { margin-top: var(--s1) !important; }
+.site footer { margin-top: var(--s9); padding-top: var(--s5); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-small); line-height: var(--lh-small); }
+.site footer p { margin: 0 0 var(--s2); }
+
+/* index: two sections, each opened by a large title over a line, as a lesson part is */
+.index main > section { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); scroll-margin-top: var(--s6); }
+.index h2 { font: 700 var(--t-part)/var(--lh-part) var(--sans); letter-spacing: -.015em; color: var(--ink); margin: 0 0 var(--s5); scroll-margin-top: var(--s6); }
+.index h3 { font: 600 var(--t-idea)/var(--lh-idea) var(--sans); letter-spacing: -.01em; color: var(--amber); margin: var(--s7) 0 var(--s3); }
+.index h2 + h3, .index h2 + .order + .mod > h3:first-child { margin-top: 0; }
+.index main p { margin: 0 0 var(--s4); }
+.start > p:last-of-type { margin-bottom: var(--s5); }
+
+/* the second way to study: closed, so that the lessons stay near the top; its title is the heading */
+.way { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.way > summary { cursor: pointer; list-style: none; position: relative; padding: var(--s4) 0 var(--s4) var(--s6); }
+.way > summary::-webkit-details-marker { display: none; }
+.way > summary::before { content: ""; position: absolute; left: var(--s2); top: calc(var(--s4) + var(--s3)); width: var(--s2); height: var(--s2); border: solid var(--amber-mark); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+.way[open] > summary::before { transform: rotate(45deg); }
+.way > summary h3 { display: inline; margin: 0; }
+.way > summary:hover h3 { color: var(--ink); }
+.way > :not(summary) { margin-left: var(--s6); }
+.site ol.steps { list-style: none; counter-reset: step; margin: 0 0 var(--s5) var(--s6); padding: 0; border: 0; border-radius: 0; overflow: visible; }
+.site ol.steps > li { counter-increment: step; position: relative; padding: 0 0 var(--s3) var(--s7); }
+.site ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: var(--s6); text-align: center; font-weight: 600; color: var(--amber); border-right: 2px solid var(--hair); }
+
+/* the lessons: the module as an amber heading, a numbered row for each lesson, plain grey lines for what is not written yet */
+.lessons .order { color: var(--muted); font-size: var(--t-note); line-height: var(--lh-note); }
+.mod { scroll-margin-top: var(--s6); }
+.lesson-list { list-style: none; margin: 0; padding: 0; }
+.lesson { display: grid; grid-template-columns: var(--s7) minmax(0, 1fr); align-items: start; padding: var(--s4) 0; border-top: 1px solid var(--hair); }
+.lesson:last-child { border-bottom: 1px solid var(--hair); }
+.lesson .num { grid-row: 1 / span 2; color: var(--amber); font: 600 var(--t-lead)/var(--lh-lead) var(--sans); font-variant-numeric: tabular-nums; }
+.lesson-title { grid-column: 2; margin: 0; font: 600 var(--t-lead)/var(--lh-lead) var(--sans); letter-spacing: -.005em; }
+.lesson-title a { text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent); }
+.lesson-title a:hover { text-decoration-color: currentColor; }
+.index main .lesson .info { grid-column: 2; margin: var(--s1) 0 0; color: var(--muted); font-size: var(--t-note); line-height: var(--lh-note); }
+.planned { list-style: none; margin: var(--s3) 0 0; padding: 0 0 0 var(--s7); color: var(--muted); font-size: var(--t-note); line-height: var(--lh-note); }
+.planned li { margin: 0 0 var(--s2); }
+.planned .what + .label::before { content: "· "; }
+
+/* About: one text with an amber heading for each subject, as the ideas of a lesson */
+.about h2 { font: 600 var(--t-idea)/var(--lh-idea) var(--sans); letter-spacing: -.01em; color: var(--amber); margin: var(--s7) 0 var(--s3); scroll-margin-top: var(--s6); }
+.about h2:first-child { margin-top: 0; }
+#about p { margin: 0 0 var(--s4); }
+#about strong { font-weight: 600; color: var(--ink); }
+#about ul { margin: 0 0 var(--s4); padding-left: var(--s5); }
+#about li { margin-bottom: var(--s2); }
+#about li::marker { color: var(--amber); }
+
+/* names practice: the sets in the column of a lesson's figures, each in a closed box like a lesson's fold of figures */
+.practice .jump { margin: 0 0 var(--s7); font-size: var(--t-small); line-height: var(--lh-small); }
+.practice .jump .label { margin: 0 0 var(--s2); color: var(--muted); }
+.practice .jump ol { list-style: none; margin: 0; padding: 0; }
+.practice .jump a { display: block; padding: var(--s2) 0 var(--s2) var(--s3); border-left: 2px solid var(--hair); color: var(--muted); text-decoration: none; }
+.practice .jump a:hover { color: var(--ink); border-left-color: var(--amber-mark); }
+#lesson #practice > h2 { font: 600 var(--t-idea)/var(--lh-idea) var(--sans); letter-spacing: -.01em; color: var(--amber); margin: var(--s7) 0 var(--s3); max-width: var(--col); }
+#lesson #practice > h2:first-child { margin-top: 0; }
+#practice h2 .in-lesson { display: block; margin-top: var(--s1); font: 400 var(--t-note)/var(--lh-note) var(--sans); letter-spacing: 0; }
+#lesson .fig-fold.set { margin: var(--s3) 0; scroll-margin-top: var(--s2); }
+#lesson .fig-fold.set > summary { cursor: pointer; list-style: none; position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); padding-left: var(--s6); }
+#lesson .fig-fold.set > summary::-webkit-details-marker { display: none; }
+#lesson .fig-fold.set > summary::before { content: ""; position: absolute; left: var(--s2); top: calc(var(--s4) + var(--s3)); width: var(--s2); height: var(--s2); border: solid var(--amber-mark); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+#lesson .fig-fold.set[open] > summary::before { transform: rotate(45deg); }
+.fig-fold.set .set-n { font: 400 var(--t-note)/var(--lh-note) var(--sans); color: var(--muted); }
+.fig-fold.set[open]:has(.np-on) .set-title { display: none; }
+/* the box's own title already names the figure: its title is not repeated inside */
+.fig-fold.set > .fig-block > header .fig-title { display: none; }
+
+@media (max-width: 1180px) {
+  .site .site-toc { display: none; }
+  .site .rail { margin-bottom: var(--s3); }
+}
+@media (max-width: 740px) {
+  .index main > section { margin-top: var(--s7); padding-top: var(--s5); }
+  .lesson { grid-template-columns: var(--s6) minmax(0, 1fr); }
+  .planned { padding-left: var(--s6); }
+  .way > :not(summary), .site ol.steps { margin-left: 0; }
+  .site ol.steps > li { padding-left: var(--s6); }
+  .site ol.steps > li::before { width: var(--s5); }
+  #lesson .fig-fold.set > summary { padding-left: var(--s5); }
+  #lesson .fig-fold.set > summary::before { left: 0; }
+}

@@ -4,7 +4,7 @@ The design system has three layers. Each one uses only what the layer above it d
 
 1. **Foundations** (this file): colour, type, space, icons, layout.
 2. **Components and page rules**: `design/lesson-pages.md`.
-3. **Pages**: `courses/<d>/pages/<id>.html`.
+3. **Pages**: `courses/<d>/pages/<id>.html`. The index, About and names practice pages follow the same foundations: `design/site-pages.md`.
 
 `tools/page/lesson.css` holds the values, once, as named tokens at the top of the file. Below that block no rule may contain a raw colour, font size, spacing value or radius (the check fails on one). The style guide page, built by `python3 tools/lesson_page.py guide --out <folder>`, shows every token, icon and component as the real stylesheet draws them, in both themes. If this file and the style guide disagree, fix one of them.
 
@@ -79,6 +79,6 @@ An icon marks a kind of content the reader meets again and again. One-off conten
 - Reading column 700px, about 75 characters. Figures up to 900px, from the same left edge.
 - Contents list 216px on the left, `72px` from the column. Below 1180px it becomes a closed box above the title. Below 740px phone sizes apply.
 - The contents list stays in view; nothing else does.
-- Light and dark are equal. The page starts as the reader's system is set and remembers a change.
+- Light and dark are equal. The page starts as the reader's system is set and remembers a change, on every page of the site (`tools/page/theme.js`).
 - Motion: only drawings move, and only when asked or when in view with motion allowed. Small state changes take 150ms.
 - Print: every step open, controls hidden.

@@ -159,7 +159,7 @@ class MadeUpCourse(Box):
         self.build()
         page, lesson = self.read("L1-practice.html"), self.read("L1.html")
         self.assertIn("<title>Lesson 1: Practice the names</title>", page)
-        self.assertIn("· Lesson 1 of 2</div>", page)
+        self.assertIn('<p class="rail-lesson">Lesson 1 of 2</p>', page)
         self.assertIn('<a href="L1.html">Lesson 1: l</a>', page)
         self.assertIn('<a href="index.html">', page)
         text = visible(page.split("<footer>")[0])
