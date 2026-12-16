@@ -60,4 +60,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .fig-push-line { display: grid; }
 .fig-push-line > * { grid-area: 1 / 1; }
 .fig-push-line > [aria-hidden="true"] { visibility: hidden; }
+svg.push-on > .fig-part { transition: opacity .25s; }
+svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }
+@media (prefers-reduced-motion: reduce) { svg.push-on > .fig-part { transition: none; } }
 .fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }

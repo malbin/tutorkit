@@ -402,9 +402,9 @@
     const STEPS = [
       [["piston"], "Piston", "Gas pressure pushes down on its top."],
       [["pin"], "Piston pin", "It passes through the piston and the upper end of the rod, so the push goes into the rod."],
-      [["rod"], "Connecting rod", "It carries the push down along its length."],
+      [["rod", "rodUpper", "bigEnd"], "Connecting rod", "It carries the push down along its length."],
       [["bigEnd", "rodCap"], "Big end and rod cap", "They wrap around the crankpin and push on it."],
-      [["crankpin"], "Crankpin", "It sits off to one side of the line the crankshaft turns about, so the push turns the crankshaft."],
+      [["crankpin"], "Crankpin", "It sits off to one side of the line the crankshaft turns about, so the push can turn the crankshaft."],
       [["throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals and carry the turn to them."],
       [["mainJ", "mainShell"], "Main journals", "They sit on the line the crankshaft turns about, and turn in the main bearings."],
     ];
@@ -424,6 +424,7 @@
     const markStep = () => {
       svg.querySelectorAll("[data-part]").forEach(n => n.classList.toggle("fig-hot", step >= 0 && STEPS[step][0].includes(n.dataset.part)));
       pinHot();
+      svg.classList.toggle("push-on", step >= 0);         // the parts that are not marked fade back while a step is on
     };
     const unpin = () => svg.dispatchEvent(new MouseEvent("click"));      // a tap on no part: the kit forgets a tapped part and clears its mark
     for (const ev of ["pointermove", "pointerleave", "click"]) svg.addEventListener(ev, () => { if (step >= 0 && !svg.querySelector(".fig-hot")) markStep(); });
@@ -445,7 +446,7 @@
       if (step < 0) return;
       step = -1; run++;
       live.textContent = "";
-      unpin();
+      unpin(); svg.classList.remove("push-on");
       [line, back, next, done].forEach(n => seen(n, false)); seen(go, true);
       if (refocus) go.focus();
     }

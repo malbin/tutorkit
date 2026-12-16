@@ -22,9 +22,9 @@ COURSE = Path(study.__file__).resolve().parent.parent / "courses" / DOMAIN
 STEPS = [
     (["piston"], "Piston", "Gas pressure pushes down on its top."),
     (["pin"], "Piston pin", "It passes through the piston and the upper end of the rod, so the push goes into the rod."),
-    (["rod"], "Connecting rod", "It carries the push down along its length."),
+    (["rod", "rodUpper", "bigEnd"], "Connecting rod", "It carries the push down along its length."),
     (["bigEnd", "rodCap"], "Big end and rod cap", "They wrap around the crankpin and push on it."),
-    (["crankpin"], "Crankpin", "It sits off to one side of the line the crankshaft turns about, so the push turns the crankshaft."),
+    (["crankpin"], "Crankpin", "It sits off to one side of the line the crankshaft turns about, so the push can turn the crankshaft."),
     (["crankpin", "throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals and carry the turn to them."),
     (["mainJ", "mainShell"], "Main journals", "They sit on the line the crankshaft turns about, and turn in the main bearings."),
 ]
