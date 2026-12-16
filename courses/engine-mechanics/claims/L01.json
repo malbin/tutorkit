@@ -58,7 +58,7 @@
     {
       "id": "L01-C03",
       "text": "A diesel inducts air only; fuel is not carried in with the intake air.",
-      "where": "Core mechanism, stroke 1 (Intake); Spark vs compression ignition; Q03(a); misconception list",
+      "where": "Core mechanism, the first 'Gasoline vs diesel' box (first sentence); Spark vs compression ignition; Q03(a); misconception list",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -306,7 +306,7 @@
     {
       "id": "L01-C14",
       "text": "Diesel compression ratios are typically about 12-24:1 (lesson revised from 14-23 to Heywood's range).",
-      "where": "Core mechanism, stroke 2 (Compression)",
+      "where": "Core mechanism, the first 'Gasoline vs diesel' box (last sentence and note [^1])",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "typical-range",
@@ -332,7 +332,7 @@
     {
       "id": "L01-C15",
       "text": "Most gasoline engines have compression ratios of about 8-12:1.",
-      "where": "Core mechanism, stroke 2 (Compression)",
+      "where": "Core mechanism, the first 'Gasoline vs diesel' box (last sentence and note [^1])",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "typical-range",
@@ -410,7 +410,7 @@
     {
       "id": "L01-C19",
       "text": "Fuel is injected late in the compression stroke, near TDC.",
-      "where": "Core mechanism, stroke 3 (Power) (the former text chart is now figure FIG-L01 'strokes'); Q03 criterion 1; Common misconceptions (fuel with the intake air)",
+      "where": "Core mechanism, stroke 3 (Power) and the first 'Gasoline vs diesel' box (first sentence) (the former text chart is now figure FIG-L01 'strokes'); Q03 criterion 1; Common misconceptions (fuel with the intake air)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -654,8 +654,8 @@
     },
     {
       "id": "L01-C31",
-      "text": "Worked example on half-a-turn errors, claim 2: with a separately phased injection pump half a pump turn (one crank revolution) off the valve cam, whichever gear was moved, fuel is delivered near the TDC where that cylinder is in overlap, nothing is trapped or compressed there, and no fuel arrives at its TDC on the compression stroke, so the cylinder will not fire normally (an engine with every cylinder like this will not start). This needs pump and valve cam to be phased separately at assembly; with mechanical unit injectors on the valve camshaft it cannot happen. Plausibility: turns over freely but will not fire after the pump was refitted or the timing gears re-meshed points to it (not proof).",
-      "where": "Worked example: which \"half a turn\" errors are real? (the second mechanic's claim, assumption, plausibility check)",
+      "text": "Worked example on half-a-turn errors, the second mechanic's claim: with a separately phased injection pump half a pump turn (one crank revolution) off the valve cam, whichever gear was moved, fuel is delivered near the TDC where that cylinder is in overlap, nothing is trapped or compressed there, and no fuel arrives at its TDC on the compression stroke, so the cylinder will not fire normally (an engine with every cylinder like this will not start). This needs pump and valve cam to be phased separately at assembly; with mechanical unit injectors on the valve camshaft it cannot happen. Plausibility: turns over freely but will not fire after the pump was refitted or the timing gears re-meshed points to it (not proof).",
+      "where": "Worked example: which \"half a turn\" errors are real? (the second mechanic's claim; steps 'When does the mistimed pump send fuel?', 'When can the pump be half a turn off?' and 'How would a mistimed pump show up?')",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -833,7 +833,7 @@
           "loc": "sec. 6.1, p. 206 (scan 0118 L): exhaust valve closes about 15-30 deg after TC and the inlet valve opens about 10-20 deg before TC, so at the TDC on the exhaust stroke the exhaust is closing while the intake is already open and opening further"
         }
       ],
-      "note": "Chain: lash exists only while the valve is closed and the cam is off the lobe (DOE p. 11); around the exhaust-intake TDC both valves are partly open (overlap, DOE pp. 22-23), so lash is taken up and the rockers move in opposite senses as the crank rocks; at compression TDC both valves are closed (TM p. 2-4) so both have free play; the two TDCs are 360 crank deg apart (TM p. 2-2). Applies to mechanical lifters only: hydraulic tappets run at zero clearance (TM pp. 3-31 to 3-32). The lesson's manufacturer reference (Thermo King) is not in the catalog; the engine's own manual governs. | Validator r1 (claude-opus-5-5, 2026-11-12): The Thermo King reference mentioned above is no longer in the lesson. Re-checked the rocker logic: at overlap the exhaust is closing while the intake opens, so rocking the crank moves the two rockers in opposite senses. Sound. | Validator r2 (claude-opus-5-5, 2026-11-12): Lesson worked example 3 now states the governing fact and the 360-deg fix (L01-C39); its plausibility check also states the overlap signature (one valve closing as the other opens) that Q06 presents. | Validator r3 (claude-opus-5-5, 2026-11-12): Unchanged. Worked example 3's plausibility check still states the overlap signature (one valve closing as the other opens) that Q06 presents; r2 finding L01-F016 remains open as a note. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Unchanged; example 3's plausibility check still states the overlap signature that Q06 presents (previous-cycle note F016 carried over as a note). | Cycle 3 (technical validator, delta since 067d36f): Q06 v3 criteria are the same facts in the new terms; checked against DOE pp. 22-23 (overlap around the exhaust-intake TDC; valve lash taken up before the valve opens). | Generator, 2026-11-22 (F056/F069/F082): Q06 v5 no longer gives the rocking observation in the prompt; it asks the learner to predict it. Chain unchanged: around the exhaust-intake TDC the exhaust valve is closing while the intake opens, so the two rockers move in opposite senses as the crank rocks (DOE pp. 22-23). 'follower' in criterion 4 became 'lifter' (F084). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Q06 v5 criterion 5 re-derived and sound. Better support than DOE for 'exhaust closing, intake opening at that TDC': Heywood p. 206 (scan 0118 L, text) has the exhaust valve closing 15-30 deg after TC and the inlet opening 10-20 deg before TC, so at TC the exhaust's next event is closing and the intake has just opened; rocking the crank moves the two valves in opposite senses. DOE p. 23 literally says the exhaust valve 'will start to close' at about 12 deg ATDC, which read alone does not show it closing at TDC; consider adding the Heywood p. 206 citation. | Generator, 2026-11-22 (round 2): Heywood p. 206 citation added per the technical validator; I confirmed the wording in the Heywood OCR text (not re-read on the page image)."
+      "note": "Chain: lash exists only while the valve is closed and the cam is off the lobe (DOE p. 11); around the exhaust-intake TDC both valves are partly open (overlap, DOE pp. 22-23), so lash is taken up and the rockers move in opposite senses as the crank rocks; at compression TDC both valves are closed (TM p. 2-4) so both have free play; the two TDCs are 360 crank deg apart (TM p. 2-2). Applies to mechanical lifters only: hydraulic tappets run at zero clearance (TM pp. 3-31 to 3-32). The lesson's manufacturer reference (Thermo King) is not in the catalog; the engine's own manual governs. | Validator r1 (claude-opus-5-5, 2026-11-12): The Thermo King reference mentioned above is no longer in the lesson. Re-checked the rocker logic: at overlap the exhaust is closing while the intake opens, so rocking the crank moves the two rockers in opposite senses. Sound. | Validator r2 (claude-opus-5-5, 2026-11-12): Lesson worked example 3 now states the governing fact and the 360-deg fix (L01-C39); its plausibility check also states the overlap signature (one valve closing as the other opens) that Q06 presents. | Validator r3 (claude-opus-5-5, 2026-11-12): Unchanged. Worked example 3's plausibility check still states the overlap signature (one valve closing as the other opens) that Q06 presents; r2 finding L01-F016 remains open as a note. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Unchanged; example 3's plausibility check still states the overlap signature that Q06 presents (previous-cycle note F016 carried over as a note). | Cycle 3 (technical validator, delta since 067d36f): Q06 v3 criteria are the same facts in the new terms; checked against DOE pp. 22-23 (overlap around the exhaust-intake TDC; valve lash taken up before the valve opens). | Generator, 2026-11-22 (F056/F069/F082): Q06 v5 no longer gives the rocking observation in the prompt; it asks the learner to predict it. Chain unchanged: around the exhaust-intake TDC the exhaust valve is closing while the intake opens, so the two rockers move in opposite senses as the crank rocks (DOE pp. 22-23). 'follower' in criterion 4 became 'lifter' (F084). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Q06 v5 criterion 5 re-derived and sound. Better support than DOE for 'exhaust closing, intake opening at that TDC': Heywood p. 206 (scan 0118 L, text) has the exhaust valve closing 15-30 deg after TC and the inlet opening 10-20 deg before TC, so at TC the exhaust's next event is closing and the intake has just opened; rocking the crank moves the two valves in opposite senses. DOE p. 23 literally says the exhaust valve 'will start to close' at about 12 deg ATDC, which read alone does not show it closing at TDC; consider adding the Heywood p. 206 citation. | Generator, 2026-11-22 (round 2): Heywood p. 206 citation added per the technical validator; I confirmed the wording in the Heywood OCR text (not re-read on the page image). | Generator, 2026-12-16 (F277): both ranges confirmed on the page image, scan 0118 L: the exhaust valve closes 15 to 30 deg after TC and the inlet valve opens 10 to 20 deg before TC."
     },
     {
       "id": "L01-C38",
@@ -982,8 +982,8 @@
     },
     {
       "id": "L01-C45",
-      "text": "Worked example on half-a-turn errors, claim 1: half a cam turn is one crank revolution and every piston repeats each revolution, so for the valves alone a cam gear re-meshed half a cam turn looks like the correctly timed engine one revolution later; on an engine with a separately driven injection pump left in place, the same re-mesh leaves pump and valves one revolution apart (claim 2's fault). A half-turn cam re-mesh is harmless only if nothing else at cam speed keeps its own phase.",
-      "where": "Worked example: which \"half a turn\" errors are real? (the first mechanic's claim, assumption)",
+      "text": "Worked example on half-a-turn errors, the first mechanic's claim: half a cam turn is one crank revolution and every piston repeats each revolution, so for the valves alone a cam gear re-meshed half a cam turn looks like the correctly timed engine one revolution later; on an engine with a separately driven injection pump left in place, the same re-mesh leaves pump and valves one revolution apart (the second mechanic's fault). A half-turn cam re-mesh is harmless only if nothing else at cam speed keeps its own phase.",
+      "where": "Worked example: which \"half a turn\" errors are real? (the first mechanic's claim; steps 'What is half a cam turn at the crank?' and 'Is the cam error harmless for the pump?')",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -1219,7 +1219,7 @@
           "loc": "para 4-40e(1), p. 4-55: supports only that raising a gasoline engine's compression ratio too high causes detonation from the extra heat of compression (the preignition sentence is not used: TM attributes preignition to a hot spot)"
         }
       ],
-      "note": "Chain, no source states the converted-diesel case: (1) the intake would carry fuel, so the compression stroke squeezes a fuel-air mixture, not air only (C03; the converse of C17). (2) The unchanged compression ratio still heats the charge above the fuel's autoignition point by the end of compression (C13, C18). (3) A mixture exposed to such temperatures self-ignites; this is the effect that limits the compression ratio of a spark-ignition engine to a low value (C17; TM p. 4-55 states that raising the ratio too high causes detonation from excess heat of compression, and that ignition during compression before the spark is preignition). A diesel's ratio (12-24:1, C14) is well above the gasoline range (8-12:1, C15) and diesel fuel ignites readily at diesel compression temperatures, so a premixed charge at that ratio is beyond the self-ignition limit. (4) In a real diesel only air is compressed and fuel arrives near the end of compression (C03, C19), so the start of injection decides when burning starts; ignition follows after a short delay (C20). (5) Burning that starts while the piston is still rising pushes against it (same reasoning as C35, kept as a bonus). Hedged: 'can ignite' because the exact timing depends on the fuel, speed and load; the hammering noise in the prompt is an illustrative symptom (C35: symptoms engine-dependent). Not claimed: that such an engine could be run or started; the item is a thought experiment. TM 9-8000 is a 1985 gasoline-and-diesel practice manual; the theory sources agree. Added by the generator, not independently reviewed. | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Chain checked and sound as reasoning. Heywood p. 492 (scan 0261 L, text): because injection starts just before combustion there is no end-gas knock limit, so a higher compression ratio can be used, and injection timing is used to control combustion timing. MIT lec 15 pp. 2-3 and TM p. 4-55 (para e(1): too high a ratio gives detonation from the heat of extra compression) agree. Two wording issues: (i) the text says 'the injector sets the start of burning', but Heywood p. 492 says injection timing does; on pump engines the pump sets it and the nozzle only opens on pressure (lesson lines 49-50, glossary 'Injection pump'); 'the timing of injection' is accurate. (ii) TM p. 4-55 attributes preignition to a hot spot (overheated exhaust valve, plug or carbon), not to compression heat, so it is weak support for step 3; the detonation sentence is the relevant one. Also: the scenario's 'injectors removed' leaves the injector bores open, which would remove compression; the injectors must stay fitted (or the bores be plugged). | Generator, 2026-11-22 (round 2 fixes): scenario now leaves the injectors fitted but unsupplied so the cylinders stay sealed; 'the injector sets the start of burning' replaced by 'the timing of injection' (a pump sets it on pump engines); the essential step accepts early ignition or the whole charge lighting at once; TM p. 4-55 now cited only for the detonation sentence, with Heywood p. 492 and MIT lec 15 as the main support."
+      "note": "Chain, no source states the converted-diesel case: (1) the intake would carry fuel, so the compression stroke squeezes a fuel-air mixture, not air only (C03; the converse of C17). (2) The unchanged compression ratio still heats the charge above the fuel's autoignition point by the end of compression (C13, C18). (3) A mixture exposed to such temperatures self-ignites; this is the effect that limits the compression ratio of a spark-ignition engine to a low value (C17; TM p. 4-55 states that raising the ratio too high causes detonation from excess heat of compression; its preignition sentence is not used, because TM puts preignition down to a hot spot, see the citation). A diesel's ratio (12-24:1, C14) is well above the gasoline range (8-12:1, C15) and diesel fuel ignites readily at diesel compression temperatures, so a premixed charge at that ratio is beyond the self-ignition limit. (4) In a real diesel only air is compressed and fuel arrives near the end of compression (C03, C19), so the start of injection decides when burning starts; ignition follows after a short delay (C20). (5) Burning that starts while the piston is still rising pushes against it (same reasoning as C35, kept as a bonus). Hedged: 'can ignite' because the exact timing depends on the fuel, speed and load; the hammering noise in the prompt is an illustrative symptom (C35: symptoms engine-dependent). Not claimed: that such an engine could be run or started; the item is a thought experiment. TM 9-8000 is a 1985 gasoline-and-diesel practice manual; the theory sources agree. Added by the generator, not independently reviewed. | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Chain checked and sound as reasoning. Heywood p. 492 (scan 0261 L, text): because injection starts just before combustion there is no end-gas knock limit, so a higher compression ratio can be used, and injection timing is used to control combustion timing. MIT lec 15 pp. 2-3 and TM p. 4-55 (para e(1): too high a ratio gives detonation from the heat of extra compression) agree. Two wording issues: (i) the text says 'the injector sets the start of burning', but Heywood p. 492 says injection timing does; on pump engines the pump sets it and the nozzle only opens on pressure (lesson lines 49-50, glossary 'Injection pump'); 'the timing of injection' is accurate. (ii) TM p. 4-55 attributes preignition to a hot spot (overheated exhaust valve, plug or carbon), not to compression heat, so it is weak support for step 3; the detonation sentence is the relevant one. Also: the scenario's 'injectors removed' leaves the injector bores open, which would remove compression; the injectors must stay fitted (or the bores be plugged). | Generator, 2026-11-22 (round 2 fixes): scenario now leaves the injectors fitted but unsupplied so the cylinders stay sealed; 'the injector sets the start of burning' replaced by 'the timing of injection' (a pump sets it on pump engines); the essential step accepts early ignition or the whole charge lighting at once; TM p. 4-55 now cited only for the detonation sentence, with Heywood p. 492 and MIT lec 15 as the main support."
     },
     {
       "id": "L01-C56",
@@ -1301,12 +1301,12 @@
           "loc": "para 3-14a and c, pp. 3-32 to 3-33 (rocker arm pushes the valve open); para 4-13, p. 4-15 (a throttle valve is usually a plate that tilts with the throttle shaft)"
         }
       ],
-      "note": "Generator 2026-12-13: chain: the stem slides in its guide, so the valve can only move along its own line; the head lies on the cylinder side of its seat (L01-C57), so moving away from the seat takes it into the cylinder (same chain as L01-C52). 'Straight down' assumes an upright cylinder with upright valves, as drawn in this lesson; in some heads the valves are tilted. The contrast is there because a learner pictured an engine valve like the flap in a carburetor."
+      "note": "Generator 2026-12-13: chain: the stem slides in its guide, so the valve can only move along its own line; the head lies on the cylinder side of its seat (L01-C57), so moving away from the seat takes it into the cylinder (same chain as L01-C52). 'Straight down' assumes an upright cylinder with upright valves, as drawn in this lesson; in some heads the valves are tilted. The contrast is there because a learner pictured an engine valve like the flap in a carburetor. | Generator, 2026-12-16 (F274): the lesson sentence now says the valve 'slides along its stem into the cylinder', as L07 does, and no longer says 'straight down', which held only for upright valves."
     },
     {
       "id": "L01-C59",
       "text": "On a gasoline engine the spark is also timed to the crank: ignition timing is the crank position at which the spark plug fires, given in crank degrees before or after TDC on the compression stroke.",
-      "where": "Core mechanism, 'On a gasoline engine.' note after 'Spark ignition vs compression ignition'",
+      "where": "Core mechanism, the second 'Gasoline vs diesel' box, after 'Spark ignition vs compression ignition'",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -1324,7 +1324,7 @@
     {
       "id": "L01-C60",
       "text": "The spark is normally set to fire before TDC (the reason is taught in L09).",
-      "where": "Core mechanism, 'On a gasoline engine.' note after 'Spark ignition vs compression ignition'",
+      "where": "Core mechanism, the second 'Gasoline vs diesel' box, after 'Spark ignition vs compression ignition'",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -1342,7 +1342,7 @@
     {
       "id": "L01-C61",
       "text": "The ignition timing for a particular engine comes from its manual; the lesson gives no value.",
-      "where": "Core mechanism, 'On a gasoline engine.' note after 'Spark ignition vs compression ignition'",
+      "where": "Core mechanism, the second 'Gasoline vs diesel' box, after 'Spark ignition vs compression ignition'",
       "status": "defers-to-manual",
       "kind": "sourced-fact",
       "category": "engine-specific",
@@ -1412,8 +1412,8 @@
     },
     {
       "id": "L01-C65",
-      "text": "In a common rail system the injectors receive fuel already at high pressure from a supply called the rail, and the electronic controller sets when each one opens (L01-C25). What opens the injector differs: solenoid valves and piezoelectric elements are both used.",
-      "where": "Core mechanism: Two things are timed (second bullet, sentence added 2026-12-16)",
+      "text": "In a common rail system the injectors receive fuel already at high pressure from a supply called the rail, and the electronic controller sets when each one opens (L01-C25).",
+      "where": "Core mechanism: Two things are timed (the 'Common rail' bullet under the electronically controlled engines)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -1424,9 +1424,13 @@
         {
           "source": "mit-2-61",
           "loc": "lec 16, p. 2 (typical systems: common rail; piezoelectric injectors also listed); p. 15 'Common Rail Injector' figure, image checked 2026-12-16 (labels: fuel inlet, high pressure, from the rail; triggering element, solenoid valve; injector closed and opened)"
+        },
+        {
+          "source": "mit-2-61",
+          "loc": "lec 16, p. 16 'Piezoelectric injectors' slide, text layer read 2026-12-16 (used in diesel and gasoline direct-injection engines, up to 180 MPa; the slide does not say which fuel systems use them, so nothing about common rail is taken from it)"
         }
       ],
-      "note": "Generator 2026-12-16 (pointers pass): the figure (Bosch, copyrighted) was viewed on the slide image only; nothing copied. The glossary entry 'common-rail' (unverified, no citations) says the rail is a pipe shared by all injectors; the lesson sentence does not rely on that and uses neither 'pipe' nor 'shared'. No later lesson covers common rail, so there is no pointer. | Review round 1, 2026-12-16: the first wording said a solenoid valve opens every common rail injector, which the same lecture's piezoelectric injectors contradict; the lesson no longer names the opening device."
+      "note": "Generator 2026-12-16 (pointers pass): the figure (Bosch, copyrighted) was viewed on the slide image only; nothing copied. The glossary entry 'common-rail' (unverified, no citations) says the rail is a pipe shared by all injectors; the lesson sentence does not rely on that and uses neither 'pipe' nor 'shared'. No later lesson covers common rail, so there is no pointer. | Review round 1, 2026-12-16: the first wording said a solenoid valve opens every common rail injector, which the same lecture's piezoelectric injectors contradict; the lesson no longer names the opening device. | Generator, 2026-12-16 (F273): the claim's second sentence ('solenoid valves and piezoelectric elements are both used' in common rail injectors) is removed. No checked source ties piezoelectric injectors to common rail: p. 2 lists them as their own bullet beside the common rail system, and p. 16 says only that they serve diesel and gasoline direct-injection engines. The lesson names no opening device, so nothing taught changes."
     },
     {
       "id": "L01-C66",
@@ -1467,6 +1471,28 @@
         }
       ],
       "note": "Generator 2026-12-16 (pointers pass): TM text layer read. The lesson says only what normally holds a flanged liner; it does not say why a liner might move when the crank is turned with the head off, or whether clamps are needed: that stays engine-specific and deferred (L01-C38). TM lists two other ways to secure a liner (friction fit, cast in), so the lesson says 'where a liner has a lip'. L04 covers liners, wet liners and the head clamping the flange (L04-C06), checked for both pointers."
+    },
+    {
+      "id": "L01-C68",
+      "text": "In the gasoline engines the course covers (carburetor or port injection), the fuel is mixed into the air before it enters the cylinder; a diesel takes in air only and its fuel goes straight into the cylinder.",
+      "where": "Core mechanism, the first 'Gasoline vs diesel' box (second sentence)",
+      "status": "verified",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L01-O3"
+      ],
+      "citations": [
+        {
+          "source": "tm-9-8000",
+          "loc": "para 2-13a(3), p. 2-10, text layer read 2026-12-16 (the gasoline engine mixes the fuel and air before it reaches the combustion chamber; a diesel takes in only air)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.5, pp. 16-17 (carburetor and port injection put the fuel into the air on its way in; page images scans 0023 L and R, checked for L09-C20)"
+        }
+      ],
+      "note": "Generator, 2026-12-16: the same facts are claims L09-C02 and L09-C20, which the gasoline lesson teaches; this claim gives L01's sentence its own record. 'The gasoline engines the course covers' keeps the scope of L09 (the 1980s engines its sources describe); gasoline direct injection, which mixes in the cylinder, is outside it (MIT lec 16 p. 16 names it only in passing). The candidates L01-C03, C14 and C15 cover the diesel half and the compression ratios, not the gasoline mixture."
     }
   ],
   "revisions": [

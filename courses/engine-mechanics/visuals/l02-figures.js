@@ -546,7 +546,7 @@
      Oblique cut-away view: the front plane (across the crankshaft axis) is drawn true to shape, so the lever arm and the
      right angle look as they are; depth (along the crankshaft axis) runs up and away from the crank side at a reduced
      scale. The short-stroke cylinder is the mirror image, so each crank faces outward.
-     Proportions: crank radius 67.5 and 45 units (ratio 1.5), bores 98 and 120 units (area ratio 1.4996), so
+     Proportions: crank radius 67.5 and 45 units (ratio 1.5), bores 98 and 120 units (area ratio 1.4994), so
      bore^2 x stroke is equal within 0.05%. Rods are 3.5 x their crank radius in both. Gas force arrows are scaled to
      bore^2 (the piston area), so gas force x crank radius is the same for both: the two rectangles under the drawing
      are the same rectangle turned a quarter turn. Illustrative sizes, not any engine. */

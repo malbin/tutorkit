@@ -827,7 +827,7 @@
       const apart = ([a, b]) => teeth && b === "cam" && home(ang(a)) && home(G.cam.ratio * th);
       const pairText = p => aligned(p) ? "lined up" : apart(p) ? "one tooth apart" : "not lined up";
       let note = "";
-      if (!teeth && both && !PAIRS.every(aligned)) note = "Still correctly timed: the gears never slipped. The idler's marks simply have not come round to their start yet; they only matter at assembly.";
+      if (!teeth && both && !PAIRS.every(aligned)) note = "Still correctly timed: the gears never slipped. The idler's marks simply have not come round to their start yet.";
       if (teeth && both && !PAIRS.some(apart)) note = "Crankshaft and camshaft are back where they started, and the camshaft gear is still one tooth ahead of its mark.";
       R_("marks").innerHTML = `<li class="${both ? "on" : ""}">crankshaft and camshaft both back ${teeth ? "where they started" : "at the start"}: ${both ? "yes" : "no"}</li>`
         + PAIRS.map(p => `<li class="${aligned(p) ? "on" : ""}">${p[2]} marks: ${pairText(p)}</li>`).join("")
