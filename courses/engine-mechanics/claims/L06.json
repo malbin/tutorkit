@@ -6,7 +6,7 @@
   {
    "id": "L06-C01",
    "text": "Crankshaft design has three vibration concerns: vibration due to imbalance, vibration due to deflection (the crankshaft bending slightly under the piston thrust, minimized by heavy construction and enough bearings along its length), and torsional vibration.",
-   "where": "Core definitions (third concern, deflection); Orientation (two kinds of vibration)",
+   "where": "Counterexamples and boundary conditions (a third concern: bending); Orientation (two kinds of vibration)",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -25,7 +25,7 @@
   {
    "id": "L06-C02",
    "text": "The weight of the offset throws makes the crankshaft tend to swing off its center line as it turns (TM: rotate elliptically), made worse by the weight of the piston and rod; a counterweight is placed 180 degrees away from each throw; counterweights are usually part of the crankshaft but may be separate bolt-on items on small engines. TM's figure labels the counterweights as counterbalancing the imbalance caused by the weight of the piston-connecting rod assembly; DOE: large weights that balance the weight of the connecting rods.",
-   "where": "Core definitions (parts that go round; Counterweight); Core mechanism 1 (TM drawing sentence); figure 'Counterweights, as the manual draws them'; Shop connection; Q31",
+   "where": "Core definitions (parts that go round; Counterweight; the army manual's drawing sentence); figure 'Counterweights, as the manual draws them'; In the shop boxes; Q31",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -73,7 +73,7 @@
   {
    "id": "L06-C04",
    "text": "A part going round off the crankshaft's center line needs a pull toward the center to stay on its circle and pulls the crankshaft outward toward its own side just as hard; the pull has the same size all the way round, points along the throw (its direction turns with the crankshaft) and grows with the square of the speed.",
-   "where": "Core mechanism 1; Q31(c)",
+   "where": "Core definitions ('Parts that go round, and the counterweight'); Q31(c)",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "physics",
@@ -99,7 +99,7 @@
   {
    "id": "L06-C05",
    "text": "A counterweight 180 degrees from its throw pulls outward on the opposite side, so at every moment it pulls exactly against the throw's pull; if the two pulls are the same size they cancel at every crank angle and every speed.",
-   "where": "Core mechanism 1; Q31(c)",
+   "where": "Core definitions ('Parts that go round, and the counterweight'); Q31(c)",
    "status": "reasoning",
    "kind": "sourced-fact",
    "category": "physics",
@@ -121,7 +121,7 @@
   {
    "id": "L06-C06",
    "text": "A counterweight cannot cancel the reciprocating parts' inertia force completely: that force acts only along the cylinder, while a counterweight's pull points in every direction in turn. Extra counterweight that cancels part of the up-and-down once-per-turn force adds an equal sideways force when the throw is level; anything turning at crankshaft speed gives a once-per-turn force, so no counterweight can cancel the twice-per-turn part. So counterweights can cancel the parts that go round completely, but the up-and-down force only partly. Our sources do not say how designers choose counterweight size.",
-   "where": "Core mechanism 1 ('The limit', and the reading of TM's drawing label); Q34 criterion 2; misconception list",
+   "where": "Core definitions ('The limit', and the reading of the army manual's drawing label); Q34 criterion 2; misconception list",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "physics",
@@ -169,7 +169,7 @@
   {
    "id": "L06-C08",
    "text": "The height of the tip of a steadily turning hand rises and falls once per turn (largest pointing up, zero when level, lowest pointing down); a hand turning twice as fast gives a wave that repeats twice per turn; the height of a total of arrows is the total of their heights, so up-and-down forces can be added by adding the turning arrows and taking the height of the result, and if the arrows cancel, so do the heights.",
-   "where": "Prerequisites 3; Core mechanism 2 ('In symbols': cos as the height of a hand of length 1); Core mechanism, continued: adding the arrows",
+   "where": "Prerequisites 3; Core mechanism ('In symbols': cos as the height of a hand of length 1); Core mechanism, continued: adding the arrows",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "physics",
@@ -192,7 +192,7 @@
   {
    "id": "L06-C09",
    "text": "Heywood: the inertia forces created by accelerating and decelerating the reciprocating masses of the piston and rod can be cancelled through the choice of number and arrangement of cylinders, which is called primary balance; the piston moves faster in the upper half of its stroke than the lower half (a consequence of the connecting rod and crank mechanism), and the resulting inequality gives secondary inertia force effects, which certain combinations of cylinder number and arrangement balance out.",
-   "where": "Core definitions (primary and secondary inertia force, primary balance); Core mechanism 2; Q32(a) and (d)",
+   "where": "Core mechanism (primary and secondary inertia force); Core mechanism, continued: adding the arrows (primary balance); Q32(a) and (d)",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "principle",
@@ -210,7 +210,7 @@
   {
    "id": "L06-C10",
    "text": "Two-wave form: the piston acceleration is approximately r omega^2 (cos theta + cos 2 theta / R), theta from TDC; the once-per-turn part is what a very long rod would give; the form is exact at TDC and BDC and, for R = 4, within 0.82% of r omega^2 elsewhere (largest error at 90 degrees; 1.2% at R = 3.5). Heywood's exact formula has further small terms.",
-   "where": "Core definitions (primary = very long rod; once and twice per turn); Core mechanism 2 (sizes, 'In symbols', check against L03); Counterexamples (approximation); figure 'One curve, two waves'; Q32 (including (d))",
+   "where": "Core mechanism (primary = very long rod; once and twice per turn; sizes, 'In symbols', check against L03); Counterexamples (approximation); figure 'One curve, two waves'; Q32 (including (d))",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "principle",
@@ -228,7 +228,7 @@
   {
    "id": "L06-C11",
    "text": "The force the reciprocating parts put on the engine is reciprocating mass x the acceleration above, pointing opposite to the piston's acceleration: at TDC away from the crankshaft (toward the cylinder head), m r omega^2 (1 + 1/R), both waves adding; at BDC toward the crankshaft, m r omega^2 (1 - 1/R), the waves subtracting. The once-per-turn wave peaks at m r omega^2, pointing opposite ways at TDC and BDC; the twice-per-turn wave peaks at m r omega^2 / R and points away from the crankshaft at both TDC and BDC (toward it at 90 and 270 degrees).",
-   "where": "Core mechanism 2 (big picture, which way, sizes, symbol line and sign convention, check against L03); tutor note (go deeper); worked example steps 5-8; Q32(b)(c)",
+   "where": "Core mechanism (big picture, which way, sizes, symbol line and sign convention, check against L03); tutor note (go deeper); worked example steps 5-8; Q32(b)(c)",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "principle",
@@ -250,7 +250,7 @@
   {
    "id": "L06-C12",
    "text": "Each cylinder's once-per-turn force is the height (component along the cylinder) of an arrow pointing along its own throw, as long as its once-per-turn peak; its twice-per-turn force is the height of an imaginary arrow 1/R as long, turning twice as fast and pointing straight up when that piston is at TDC; no part of these engines turns twice as fast, the second arrow is a drawing aid. A throw 120 degrees behind another has its twice-as-fast arrow 240 degrees behind. If a set of arrows adds to zero, the forces cancel at every crank angle.",
-   "where": "Core mechanism, continued: adding the arrows (opening list); figure 'Adding the arrows'; partly guided and on-your-own tutor notes",
+   "where": "Core mechanism, continued: adding the arrows (opening list); figure 'Adding the arrows'; Practice questions the tutor asks (partly guided and on-your-own tutor notes)",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "principle",
@@ -268,7 +268,7 @@
   {
    "id": "L06-C13",
    "text": "The gas pressure's push along the cylinder does not shake the engine as a whole: it pushes the cylinder head away as hard as it pushes the piston toward the crankshaft, and both are parts of the engine, so along the cylinder the two cancel inside it. Its turning effect is not cancelled: the push that turns the crankshaft is matched by an equal push the opposite way on the block, so each power stroke also gives the engine a turning push on its mountings, against the crankshaft's turn; uneven power strokes reach the mountings that way.",
-   "where": "Core mechanism 2 ('Which way the engine is pushed'); worked example 'Which forces count here?' and The idea to keep; References (reasoning list); Q34 (power strokes); Q36 (other candidates)",
+   "where": "Core mechanism ('Which way the engine is pushed'); worked example 'Which forces count here?' and The idea to keep; References (reasoning list); Q34 (power strokes); Q36 (other candidates)",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "physics",
@@ -298,7 +298,7 @@
   {
    "id": "L06-C14",
    "text": "Every inertia force, including both waves and the pull of the parts that go round, grows with the square of the engine speed: at half the speed, a quarter of the force; so a diesel running slower than a high-revving gasoline engine with the same parts has much smaller inertia forces; none of the balance and damper reasoning depends on the fuel.",
-   "where": "Prerequisites 1; Core mechanism 1; Counterexamples (speed matters most); worked example plausibility check; partly guided 2400 rpm; Q33; Q34",
+   "where": "Prerequisites 1; Core definitions ('Parts that go round, and the counterweight'); Counterexamples (speed matters most); worked example plausibility check; Practice questions the tutor asks (partly guided, 2400 rpm); Q33; Q34",
    "status": "reasoning",
    "kind": "sourced-fact",
    "category": "principle",
@@ -339,7 +339,7 @@
   {
    "id": "L06-C16",
    "text": "In-line four: throws 1 and 4 offset 180 degrees from throws 2 and 3.",
-   "where": "Core mechanism, continued: adding the arrows (in-line four); partly guided; Q33; Q34",
+   "where": "Core mechanism, continued: adding the arrows (in-line four); Practice questions the tutor asks (partly guided); Q33; Q34",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -360,7 +360,7 @@
   {
    "id": "L06-C17",
    "text": "In an in-line four the once-per-turn forces cancel (two arrows one way, two the other) and the twice-per-turn forces add (doubling 0 and 180 degrees gives 0 and 360): the total is four times one cylinder's twice-per-turn peak, up and down twice per crankshaft turn. Heywood states the result: primary inertia forces balanced, secondary not.",
-   "where": "Core mechanism, continued: adding the arrows (in-line four); partly guided (table and tutor note: 0 and +6.6 kN at 0 degrees; 0 and 0 at 45; 0 and -6.6 at 90; 9.5 kN at 2400 rpm); Q33; Q34",
+   "where": "Core mechanism, continued: adding the arrows (in-line four); Practice questions the tutor asks (partly guided: table and tutor note: 0 and +6.6 kN at 0 degrees; 0 and 0 at 45; 0 and -6.6 at 90; 9.5 kN at 2400 rpm); Q33; Q34",
    "status": "reasoning",
    "kind": "sourced-fact",
    "category": "principle",
@@ -400,7 +400,7 @@
   {
    "id": "L06-C19",
    "text": "In-line six: throws on three planes 120 degrees apart, two throws in line on each plane: 1 and 6, 2 and 5, 3 and 4.",
-   "where": "Core mechanism, continued: adding the arrows (in-line six); on your own; Q36",
+   "where": "Core mechanism, continued: adding the arrows (in-line six); Practice questions the tutor asks (on your own); Q36",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -421,7 +421,7 @@
   {
    "id": "L06-C20",
    "text": "In an in-line six both waves cancel and nothing rocks: once-per-turn arrows at 0, 120 and 240 degrees (two each) close into a triangle; doubled, 0, 240 and 480 = 120 degrees, again three directions 120 degrees apart; the front three throws are a mirror image of the back three, so the rocking cancels. Heywood calls the in-line six better balanced than his V-6.",
-   "where": "Core mechanism, continued: adding the arrows (in-line six); on your own 1 (tutor note: 0 and 30 degrees; a turned closed triangle stays closed); Counterexamples (balanced does not mean no vibration); teach-back; Q36",
+   "where": "Core mechanism, continued: adding the arrows (in-line six); Practice questions the tutor asks (on your own 1, tutor note: 0 and 30 degrees; a turned closed triangle stays closed); Counterexamples (balanced does not mean no vibration); teach-back; Q36",
    "status": "reasoning",
    "kind": "sourced-fact",
    "category": "principle",
@@ -443,7 +443,7 @@
   {
    "id": "L06-C21",
    "text": "Heywood's example V-6, with its two banks of three cylinders 60 degrees apart, provides primary balance of the reciprocating components, but a rocking moment is imposed on the crankshaft by the secondary inertia forces, so it is less well balanced than the in-line version.",
-   "where": "Core definitions (Rocking moment); Core mechanism, continued: adding the arrows (V-6 contrast); Counterexamples (two sources)",
+   "where": "Core mechanism, continued: adding the arrows (rocking moment; V-6 contrast); Counterexamples (two sources)",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "principle",
@@ -460,7 +460,7 @@
   {
    "id": "L06-C22",
    "text": "A rocking moment: equal and opposite forces at two places along a body add up to zero but turn (rock) it; in an engine they rock it end to end; forces at the same place cannot rock it.",
-   "where": "Core definitions (Rocking moment, plank picture; tutor note: where the pushes go); Q33 optional criterion; Q36",
+   "where": "Core mechanism, continued: adding the arrows (rocking moment, plank picture; tutor note: where the pushes go); Q33 optional criterion; Q36",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "physics",
@@ -482,7 +482,7 @@
   {
    "id": "L06-C23",
    "text": "In-line three with throws 120 degrees apart (practice, reasoning only): both waves cancel, but with no mirror image the front and back cylinders' forces do not match, so it rocks end to end. Our sources do not describe three-cylinder engines; no claim about real ones.",
-   "where": "Worked examples and practice (on your own 3, and its tutor note)",
+   "where": "Practice questions the tutor asks (on your own 3, and its tutor note)",
    "status": "reasoning",
    "kind": "instructor-example",
    "category": "physics",
@@ -495,7 +495,7 @@
   {
    "id": "L06-C24",
    "text": "Torsional vibration: the crankshaft twists under the power-stroke thrusts and unwinds as the thrust decreases, which produces a vibration (TM Definition: vibration in a rotary direction, a portion of a rotating shaft repeatedly moving ahead or lagging behind the rest). It is particularly noticeable on engines with long crankshafts such as in-line engines, is a major reason why in-line eight-cylinder engines are no longer produced, and is caused by the cylinders furthest from the crankshaft output. Heywood: the in-line six's length gives rise to crankshaft torsional vibration.",
-   "where": "Core definitions (Torsional vibration); Core mechanism, continued: twisting (big picture; 'What twists it'); Counterexamples; Q35(a); Q36",
+   "where": "Core mechanism, continued: twisting (big picture; torsional vibration; 'What twists it'); Counterexamples; Q35(a); Q36",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -539,7 +539,7 @@
   {
    "id": "L06-C26",
    "text": "TM 9-8000: there are a few variations of the vibration damper, but they all employ a two-piece design; designs differ in how the two pieces are linked. Friction type: an adjustable friction clutch links them; a sudden change in crankshaft speed makes the clutch slip because the outer section tends to continue at the same speed, and the slippage absorbs the torsional vibration. Rubber type: rubber links them; as the crankshaft speeds up the rubber compresses, storing energy and minimizing the effect of the speed increase; as the crankshaft unwinds the rubber releases the energy, cushioning the speed change in the other direction. TM explains the rubber type no further, and the course's sources describe no other kind of damper; which kind an engine has, and how it is checked, come from its manual.",
-   "where": "Core definitions (Vibration damper); Core mechanism, continued: twisting ('How it works'); figure 'Inside a vibration damper'; Q35(c)",
+   "where": "Core mechanism, continued: twisting ('Where the damper goes', the definition; 'How it works'); figure 'Inside a vibration damper'; Q35(c)",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -557,7 +557,7 @@
   {
    "id": "L06-C27",
    "text": "TM 9-8000's drawing of the vibration damper shows it on the front end of the crankshaft, and three types: riveted rubber (rubber plugs between the outer piece, held by a washer and rivets, and a steel flange pressed on the crankshaft), bonded rubber (labels: damper on the outer ring, hub, rubber isolator), and friction clutch (labels: damper, friction clutch, hub, adjusting screws). In the riveted type the manual calls the outer piece a 'small flywheel' that can move independently of the flange; the lesson says it is the damper's weight, not the engine's flywheel.",
-   "where": "Core mechanism, continued: twisting ('How it works', rubber types; figure pointers); Shop connection (front, in TM's drawing); plans/L06-figures.md; Core mechanism, continued: twisting (the manual's 'small flywheel')",
+   "where": "Core mechanism, continued: twisting ('How it works', rubber types; figure pointers); plans/L06-figures.md; Core mechanism, continued: twisting (the manual's 'small flywheel')",
    "status": "verified",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -579,7 +579,7 @@
   {
    "id": "L06-C28",
    "text": "The damper is fitted at the end of the crankshaft opposite the power output; the flywheel is at the output end (the engine is bolted up to its load at the flywheel), so the damper is at the end away from the flywheel.",
-   "where": "Orientation; Core mechanism, continued: twisting ('Where the damper goes'); Shop connection (attributed to TM; the manual shows where it is on this engine); Q31(b); Q35(b)",
+   "where": "Orientation; Core mechanism, continued: twisting ('Where the damper goes'); In the shop box after 'Where the damper goes' (the manual shows where it is on this engine); Q31(b); Q35(b)",
    "status": "reasoning",
    "kind": "sourced-fact",
    "category": "hardware-practice",
@@ -646,7 +646,7 @@
   {
    "id": "L06-C31",
    "text": "A damper whose link no longer works no longer absorbs the twist, so the crankshaft's twisting vibration comes back; what else that leads to, and how a damper is checked, come from the engine's manual.",
-   "where": "Core mechanism, continued: twisting ('What it is not'); Shop connection; Q35(c); Q36",
+   "where": "Core mechanism, continued: twisting ('What it is not'); In the shop boxes; Q35(c); Q36",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "hardware-practice",
@@ -682,7 +682,7 @@
   {
    "id": "L06-C33",
    "text": "Balanced does not mean no vibration: an in-line six cancels its inertia forces and its rocking, yet its power strokes still come as separate pushes and its crankshaft still twists.",
-   "where": "Counterexamples; on your own 2 (tutor note); teach-back",
+   "where": "Counterexamples; Practice questions the tutor asks (on your own 2, tutor note); teach-back",
    "status": "reasoning",
    "kind": "sourced-fact",
    "category": "principle",
@@ -784,7 +784,7 @@
   {
    "id": "L06-C38",
    "text": "How a vibration damper is inspected, whether it is replaced at a rebuild, its limits, any weight-matching of pistons and rods, and the engine's own layout and firing order come from the engine's manual or the supervising mechanic.",
-   "where": "Orientation; Objectives (O3); Core mechanism, continued: twisting ('What it is not'); Shop connection; References; Q35(c); Q36",
+   "where": "Orientation; Objectives (O3); Core mechanism, continued: twisting ('What it is not'); In the shop boxes; References; Q35(c); Q36",
    "status": "defers-to-manual",
    "kind": "safety",
    "category": "engine-specific",
@@ -922,7 +922,7 @@
   {
    "id": "L06-C45",
    "text": "A single force acting away from the middle of a body both moves it as a whole and turns (rocks) it: it is not balanced, and it has a turning effect about the middle because it acts at a distance from it. In an engine, a single leftover force away from its middle shakes it and rocks it end to end.",
-   "where": "Core definitions (Rocking moment, single push); Q33 rocking criterion; Q36 criterion 2",
+   "where": "Core mechanism, continued: adding the arrows (rocking moment, single push); Q33 rocking criterion; Q36 criterion 2",
    "status": "reasoning",
    "kind": "simplified-model",
    "category": "physics",
