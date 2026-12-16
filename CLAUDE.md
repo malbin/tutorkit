@@ -60,5 +60,12 @@ A completed lesson specifies objectives with IDs, prerequisites, core definition
 
 ## Repo validation
 `python3 tools/study.py validate`
-`python3 -m unittest discover -s tools -v`
+`python3 tools/run_tests.py [name ...]`
 `python3 tools/study.py status` / `next` / `crosswalk` / `validation --lesson <id>` / `calibrate`
+
+Run only the tests a change can break, and the full suite once at the end:
+- While working: the test files for what changed (`python3 tools/run_tests.py lesson_page`).
+- Before pushing to `staging`: `python3 tools/run_tests.py pages` and `study.py validate`. Add `practice` when a figure or the names practice changed.
+- Before merging to `main`: every test, `python3 tools/run_tests.py` (about 4 minutes).
+
+`study.py validate` is a script that checks the files agree; it uses no AI. The AI review of a lesson is `/validate`, needed only when the lesson's content changed.
