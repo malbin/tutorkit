@@ -20,6 +20,8 @@ Every other stage is a separate agent with a fresh context.
 | 2 | Write text, question bank first | Opus, high | own worktree, merged from the previous lesson's branch | lesson, bank, claims, glossary entries, curriculum block, figure specification |
 | 2a | English review (`/english-review`) | editor Opus, medium; blind judge Opus, medium; question writer and fact check Sonnet, medium; cold readers Sonnet, low | read-only agents; the coordinator applies accepted rewrites in the lesson's worktree | rewrites that passed every check, applied; change manifest; gaps and dropped rewrites, reported |
 | 3 | Build figures | Opus, high for drawings of mechanisms; Sonnet, high for charts and photo figures | the lesson's worktree | figure code, figure claims, figure tests |
+| 3a | Lay out the lesson page (`/lesson-page`) | Opus, medium; one agent per lesson | the lesson's worktree; edits only `courses/<domain>/pages/<id>.html` | the hand-laid page, passing `tools/lesson_page.py check`; deviations with reasons; screenshots at 1440px and 390px; problems for others |
+| 3a | Lay out the lesson page (`/lesson-page`) | Opus, medium; one agent per lesson | the lesson's worktree; edits only `courses/<domain>/pages/<id>.html` | the hand-laid page, passing `tools/lesson_page.py check`; deviations with reasons; screenshots at 1440px and 390px; problems for others |
 | 4 | Pre-review pass | Opus, medium | the lesson's worktree | fixes; a list of doubts for reviewers |
 | 5 | Review round 1 | Opus, high; three reviewers | read-only | one report per packet |
 | 6 | Fix | Opus, high; one agent for text and figures | the lesson's worktree | fixes, change manifests |
@@ -28,6 +30,10 @@ Every other stage is a separate agent with a fresh context.
 | 9 | Review round 3 (last) | Opus, medium; two reviewers, each doing both focuses for one target | read-only | reports |
 | 10 | Approve, merge, test, push, publish | coordinator | main checkout | |
 | 11 | Touch-up after approval, if round 3 left small findings | Opus, medium, then one reviewer | own worktree | a new delta cycle |
+
+Stage 3a runs once the figures exist and before stage 4, so the pre-review pass reads the page as learners will. A later change to the lesson's words makes the page check fail and name the sentence; the page is then brought back in line (skill, "Later changes"). Its size is a choice, not a measurement.
+
+Stage 3a runs once the figures exist and before stage 4, so the pre-review pass reads the page as learners will. A later change to the lesson's words makes the page check fail and name the sentence; the page is then brought back in line (skill, "Later changes"). Its size is a choice, not a measurement.
 
 Stage 2a runs after stage 2 and may run alongside stage 3, since it touches only the lesson text and never figure captions; its rewrites must be applied before stage 4 starts. Run it again whenever a lesson's prose is substantially rewritten, including on an approved lesson (the approval then goes stale and the applied rewrites go to review as wording changes). The 2a sizes were used in a pilot on one lesson (`courses/<domain>/plans/english-review-pilot.md` of the first course); which Sonnet roles get low effort is a choice, not a measurement.
 
@@ -73,6 +79,16 @@ For the figure builder (stage 3):
 - A list of what must never be shown, taken from the bank.
 - If the specification lacks a fact or a rule, stop and ask. Never invent a motion, a curve or a number.
 - Verify each photograph's license, author and file hash at its source before export.
+
+For the page layout (stage 3a), the agent follows `.claude/skills/lesson-page/SKILL.md`; its brief adds:
+- The lesson, its figures and the bank are read-only. A sentence that only a change to the lesson would fix is reported, not edited.
+- Read `design/lesson-pages.md` and `design/foundations.md` first; a departure from a default carries a `data-why` reason.
+- Done means `python3 tools/lesson_page.py check <id>` reports no failures, and the page was read in a browser at both widths, in light and dark.
+
+For the page layout (stage 3a), the agent follows `.claude/skills/lesson-page/SKILL.md`; its brief adds:
+- The lesson, its figures and the bank are read-only. A sentence that only a change to the lesson would fix is reported, not edited.
+- Read `design/lesson-pages.md` and `design/foundations.md` first; a departure from a default carries a `data-why` reason.
+- Done means `python3 tools/lesson_page.py check <id>` reports no failures, and the page was read in a browser at both widths, in light and dark.
 
 For the pre-review pass (stage 4):
 - Look at the rendered page. The text author usually has not.

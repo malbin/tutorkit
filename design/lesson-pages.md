@@ -26,8 +26,10 @@ Someone reads one part, stops, and talks it over with a tutor. The page should r
 ## Words (fixed)
 - The lesson file is the source. Every sentence the learner should see is on the page, word for word, once. Order within a part may change.
 - The page adds only labels: headings, part names, button text, box names. Up to 12 words each. A longer sentence belongs in the lesson file first, where it is reviewed.
-- Nothing meant for the tutor, the reviewers or the authors appears.
-- Figure text comes from `figures.json`: `look` (one or two sentences above the drawing: what to do or watch for) and `about` (below it: how it was drawn, its limits, what it is a picture of).
+- Nothing meant for the tutor, the reviewers or the authors appears. What the site leaves out of a lesson (the objectives' codes, the "Where it connects" line, the check-for-understanding and later sections) stays out.
+- How the check compares (`tools/lesson_page.py check`): both sides are cut into sentences after markup, spacing, quote style, lesson ids (L02 becomes Lesson 2) and objective codes are evened out, and a bold lead that became a heading is set aside. Then each lesson sentence must be on the page exactly once, and the page may hold nothing else outside headings, part names, `summary` and `dt` labels of up to 12 words. It does not check order, or a change of capital letters only.
+- Figure text comes from `figures.json`: `look` (one or two sentences above the drawing: what to do or watch for) and `about` (below it: how it was drawn, its limits, what it is a picture of; it may carry source numbers `[^4]` from the lesson's notes). A figure without them shows its `caption` below the drawing, as the generated pages do.
+- The sources at the foot of the page are the lesson's References that the course catalogue knows, shown as the catalogue entry's `link` (Markdown, public links only) or else its authors, title and year.
 
 ## Layout
 All defaults.
@@ -63,8 +65,11 @@ A look has one meaning on every page. Do not borrow one for decoration.
 Write plain HTML with these. They cover most passages. Try them first, then combine them, then deviate. No scripts in a page.
 
 ```html
-<section id="words" data-part="2" data-covers="Core definitions">
-<h2>The words you need</h2>                              <!-- the script adds "Part 2" and the amber rule -->
+<p class="lead">…</p>                                        <!-- the lesson's opening paragraph, before part 1 -->
+<section id="words" data-part="2" data-covers="Core definitions">  <!-- data-covers: the lesson headings this part holds, "|" between
+                                                             them, without bracketed notes; the parts follow the tutor's stops in order -->
+<h2>The words you need</h2>                              <!-- the build adds "Part 2" and the amber rule -->
+<h3 id="half" data-toc="Camshaft at half speed">Why the camshaft turns at half speed</h3>  <!-- data-toc: a shorter label for the contents list -->
 
 <dl class="defs"><div><dt>Stroke</dt><dd>…</dd></div></dl>   <!-- vocabulary -->
 <dl class="kinds"><div><dt>Common rail</dt><dd>…</dd></div></dl>  <!-- the kinds of one thing, under the sentence that introduces them -->
@@ -76,12 +81,12 @@ Write plain HTML with these. They cover most passages. Try them first, then comb
 <p class="aside">…</p>                                       <!-- a note that can be skipped -->
 <details class="optional"><summary>The same in symbols</summary>…</details>  <!-- only what the lesson calls optional -->
 
-<aside class="box compare"><p>…</p></aside>                  <!-- the script adds symbol and name -->
+<aside class="box compare"><p>…</p></aside>                  <!-- the build adds symbol and name -->
 <aside class="box shop"><p>…</p></aside>
 <aside class="box caution"><p>…</p></aside>
 
 <figure-slot id="strokes"></figure-slot>
-<a class="fn" href="#note-1"></a>                            <!-- note 1 of the lesson file -->
+<a class="fn" href="#note-1"></a>                            <!-- note 1 of the lesson file; empty: the build writes the number -->
 
 <article class="ex worked">                                  <!-- or: ex practice, ex solo -->
   <h3>Which stroke is this?</h3>
@@ -91,7 +96,7 @@ Write plain HTML with these. They cover most passages. Try them first, then comb
 </article>
 </section>
 ```
-The script numbers the examples, adds "Show all steps", the stop boxes, the contents list and the notes list.
+The build (`tools/lesson_page.py build`) numbers the examples, adds the stop boxes, the contents list, the notes list and the sources, and removes every `data-why`; the page's own script adds "Show all steps" and the glossary words.
 
 ## Choosing
 - **Vocabulary list:** only words the main text needs. A word used in one place is defined in that place.
