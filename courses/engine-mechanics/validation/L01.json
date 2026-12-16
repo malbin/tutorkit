@@ -3716,8 +3716,374 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T14:14:55+00:00",
+          "content_hash": "beba03f023eedab0a37958f026dd3f036ee958d5b73d67da1f0beec0d1c3be55",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "b4805ad",
+                "notes": "Delta review, round 2, worktree C:/src/tutorkit/.claude/worktrees/l01-pointers at 0308986. Read the full diff since b4805ad and the round-1 fix diff (HEAD~1..HEAD): three changed sentences (common rail, HEUI intensifier, liner flange) and claim L01-C65. Gate A examined in depth: every added sentence checked against its cited source text (MIT 2.61 lec 16 pp. 2, 15, 16 text layer; TM 9-8000 para 3-1d pp. 3-1 to 3-2; DOE ME-01 pp. 11, 23); HEUI arithmetic re-done (23 MPa x 7 = 161 MPa >= 150 MPa; 150/23 = about 6.5x, so 'much higher' holds). Limit: no PDF renderer was available, so the MIT p. 15 figure labels ('from the rail', solenoid valve) could not be confirmed on the image; the slide title and p. 2 text ('Common rail system (1000 to 1800 bar)') support the lesson sentence without them. Gates B, C, D: light pass only (assessment bank grepped for leakage from the new sentences: none; Q03(b) cold-start item is not answered by the new cold-start sentence). Because the packet names a second reviewer (teaching), only Gate A notes are carried. Duplicate notes F261 and F268 merged into one finding. The wet-liner sentences say the head normally clamps the flange; read after the clamp question they imply nothing holds the liner with the head off, and do not suggest clamps are unnecessary. TM 3-1d(2) OCR reads 'a flange at the top of the block'; the lesson and glossary reading (flange on the liner, seated at the top of the block) is the standard one and matches TM Fig. 3-3 as cited in the glossary; not a finding.",
+                "round": 2
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "b4805ad",
+                "notes": "Delta review, round 2, worktree l01-pointers at 0308986. Gates B, C and D examined in depth for the nine added explanations and the three sentences changed after round 1 (common rail, HEUI intensifier, liner flange). Checked: word-level diff of lessons/L01.md since b4805ad (only the nine listed additions; nothing else reworded; assessments/L01.json unchanged); every bank item (Q01-Q06, Q18, Q19) and every worked and practice step for leakage from the additions; the pointer targets L04 (Core definitions lines 33-36, item 7 on what holds a wet liner), L07 (port as one of the spaces the valve separates, lines 56-70) and L08 (Orientation line 11 and the lash section line 159 for the reason for lash; overlap defined and its length worked out, lines 44 and 104-109, and no reason for overlap given there). Gate A only as noticed: MIT 2.61 lec 16 text layer lists common rail and piezoelectric injectors (supports the narrowed L01-C65); glossary entries common-rail (status needs-source, as the claim note says), cylinder-liner, wet-liner and liner-flange read. Carried notes F262-F264 were not re-checked, per the packet's rule; no other reviewer is named in the brief, so all leftover notes are carried whatever their gate. Outside the artifact: the same commit range also changes tools/build_site.py (a refactor of learner_markdown in the separate commit b273de5, English-review tooling); not reviewed here and not part of this artifact's diff."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "b4805ad"
+          },
+          "sources_used": [
+            "mit-2-61: lec 16 text layer pp. 2, 14-16 (typical systems list; Common Rail Fuel Injection System and Common Rail Injector slide; HEUI slide 23 MPa oil, 7:1 intensifier, 150 MPa injection; piezoelectric injectors slide). Page images not rendered (no renderer available).",
+            "tm-9-8000: para 3-1d, pp. 3-1 to 3-2 (wet sleeve completes the water jacket; flange locks the sleeve when the head is bolted on; friction fit and cast-in alternatives)",
+            "doe-hdbk-1018-v1: ME-01 p. 11 (valve train must allow for thermal expansion), p. 23 (fresh air helps scavenge spent gas)",
+            "repo: lessons/L01.md, claims/L01.json, assessments/L01.json (grep), glossary.json (common-rail, liner-flange), lessons/L04.md (flange lines), validation/L01.changes.json, git diff b4805ad..HEAD and HEAD~1..HEAD",
+            "mit-2-61: lec 16 text layer, slide list (common rail system; piezoelectric injectors) and figure titles 'Common Rail Fuel Injection System', 'Common Rail Injector', 'Piezoelectric injectors' (Gate A, noticed only)",
+            "glossary.json: entries common-rail, cylinder-liner, wet-liner, liner-flange",
+            "lessons/L04.md, L07.md, L08.md: sections named above, for the pointers"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The round-1 minor is fixed: the common rail sentence no longer names a solenoid valve for every engine, and says only that the injectors get high-pressure fuel from the rail and the controller times their opening, which the MIT 2.61 lecture 16 text supports. The split HEUI sentence is correct (23 MPa oil through a 7:1 intensifier covers the 150 MPa injection pressure) and the flange sentence matches TM para 3-1d(2) and the glossary's liner flange. One new note: claim L01-C65's added second sentence (solenoid and piezo both used in common rail injectors) cites pages that do not tie piezo injectors to common rail; the lesson does not state it. Four Gate A notes remain (one merged, three carried). | The three sentences changed after round 1 now read clearly and assert no more than their claims: the common rail sentence no longer names the opening device and says where the fuel comes from, the HEUI parenthetical is split so the cam-lobe contrast attaches to the oil, and the liner bullet gives the word flange. Each pointer names a lesson that covers the point, no addition answers a practice step, closed worked-example step or bank item, and the wet-liner sentences describe what the bolted-down head normally does, so they cannot be read as making clamps unnecessary with the head off. Only carried record-keeping and simplification notes remain.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L01.md:54 (Two things are timed, second bullet, added sentence); claims/L01.json L01-C65",
+              "description": "'On a common rail engine, each injector receives fuel already at high pressure, and a solenoid valve in the injector controls when it opens' states the solenoid valve as true of every common-rail engine. Many common-rail injectors are worked by a piezoelectric actuator instead. The claim rests on one Bosch injector figure (p. 15), which supports 'some' or 'many', not 'every'; the same lecture contradicts the general reading. The sentence just before it already hedges correctly ('for example, solenoid-controlled injectors'), so the new sentence asserts more than its source supports.",
+              "evidence": "MIT 2.61 lec 16, p. 2 lists 'Piezoelectric injectors (1800 bar)' among typical systems; p. 16 slide 'Piezoelectric injectors': 'For both diesel and GDI applications', 'In vehicle production already'.",
+              "correction": "Narrow the sentence and the claim, e.g. '...each injector receives fuel already at high pressure, and the engine's electronic control opens each injector at the right moment (on many, through a solenoid valve in the injector).' This also matches the glossary's common-rail wording. Update L01-C65's text to match and cite p. 2 / p. 16 for the piezo alternative.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L01-F260",
+              "round_found": 1,
+              "resolution": "lessons/L01.md:54 now reads 'the injectors receive fuel already at high pressure, from a supply called the rail, and the controller sets when each one opens'. No opening device is named; the earlier '(for example, solenoid-controlled injectors)' hedge is unchanged. Consistent with MIT lec 16 p. 2 and p. 15 slide title, with L01-C25, and with the glossary's common-rail wording. L01-C65 text updated to match (see new note on its second sentence). | lessons/L01.md line 54 now says 'the controller sets when each one opens'; no opening device is named, and the earlier 'for example, solenoid-controlled injectors' stays hedged. L01-C65 text now says solenoid valves and piezoelectric elements are both used and cites lec 16 p. 2; the lec 16 text layer lists 'Piezoelectric injectors' alongside 'Common rail system'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "lessons/L01.md:54 now reads 'the injectors receive fuel already at high pressure, from a supply called the rail, and the controller sets when each one opens'. No opening device is named; the earlier '(for example, solenoid-controlled injectors)' hedge is unchanged. Consistent with MIT lec 16 p. 2 and p. 15 slide title, with L01-C25, and with the glossary's common-rail wording. L01-C65 text updated to match (see new note on its second sentence). | lessons/L01.md line 54 now says 'the controller sets when each one opens'; no opening device is named, and the earlier 'for example, solenoid-controlled injectors' stays hedged. L01-C65 text now says solenoid valves and piezoelectric elements are both used and cites lec 16 p. 2; the lec 16 text layer lists 'Piezoelectric injectors' alongside 'Common rail system'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Re-checked (former L01-F255, originally L01-F249/F238; the diff touched this line by adding the port gloss): 'To open, the whole valve moves straight down into the cylinder' is still stated for every engine. Claim C58 limits it to valves in the cylinder head, and its note adds that 'straight down' assumes upright valves. The added port gloss does not change this. The lesson's drawing fits, and the sentence is safe as a simplification.",
+              "evidence": "Current L01.md line 32 unchanged in this respect; L01-C58 scope as described.",
+              "correction": "Optional: 'moves along its stem, straight down into the cylinder on an engine with upright valves'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F261",
+              "round_found": 1,
+              "resolution": "Same defect as L01-F268; merged into one finding below. Line 32 sentence 'To open, the whole valve moves straight down into the cylinder' unchanged. | Line 32 still says 'the whole valve moves straight down into the cylinder' for every engine. Same defect as L01-F268; merged into one carried note below.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Same defect as L01-F268; merged into one finding below. Line 32 sentence 'To open, the whole valve moves straight down into the cylinder' unchanged. | Line 32 still says 'the whole valve moves straight down into the cylinder' for every engine. Same defect as L01-F268; merged into one carried note below."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C31 and L01-C45 ('where' and 'text'); L01-C39 'where'",
+              "description": "Carried, not re-checked (former L01-F254): Carried, not re-checked (former L01-F248): Re-check of the ledger part of former L01-F246 (material changed by this diff). The C31 and C45 locators no longer use 'claim 1'/'claim 2' and resolve correctly to the worked example's title and steps. Some old labels are still in the ledger: (1) the 'where' parts 'assumption' and 'plausibility check' are not labels on the page; the matching steps are headed 'When can the pump be half a turn off?' and 'How would a mistimed pump show up?'; (2) the claim texts of C31 and C45 still open 'Worked example 4, claim 2' / 'claim 1'; (3) C39's 'where' still says 'Worked example 3 (which TDC)'. Everything still resolves (the page numbers the list items, and the mechanics' claims are in the example's opening), so this is record-keeping only; nothing taught is wrong.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Update the locators and claim-text openings to the current step headings.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F262",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (Gate A note on ledger material the diff does not touch). | Carried, not re-checked: the ledger entries C31, C45, C39 are untouched by the diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (Gate A note on ledger material the diff does not touch). | Carried, not re-checked: the ledger entries C31, C45, C39 are untouched by the diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F256): Carried, not re-checked (former L01-F250, originally L01-F239): The citation loc for TM p. 4-55 says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Strike or amend the chain-step (3) wording in the note to match the citation loc.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F263",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (Gate A note on ledger material the diff does not touch). | Carried, not re-checked: claim C55 untouched by the diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (Gate A note on ledger material the diff does not touch). | Carried, not re-checked: claim C55 untouched by the diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F257): Carried, not re-checked (former L01-F251, originally L01-F240): The Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Confirm the two ranges on the page image and record that in the note.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F264",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (Gate A note on ledger material the diff does not touch). | Carried, not re-checked: claim C37 untouched by the diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (Gate A note on ledger material the diff does not touch). | Carried, not re-checked: claim C37 untouched by the diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:106 (Shop connection, wet-liner bullet)",
+              "description": "The added sentence calls the part 'a lip around its top' but never gives the standard term, liner flange, which the glossary uses, L04 teaches, and the mechanic and manual will use. The bullet exists to prepare a conversation with the mechanic, so the standard word would serve the learner better.",
+              "evidence": "glossary 'liner-flange': 'A lip around the top of a cylinder liner'; L04.md:36; claim L01-C67 text itself says 'a flange (a lip)'.",
+              "correction": "Recommended: 'Where a liner has a lip (the liner flange) around its top, ...'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L01-F265",
+              "round_found": 1,
+              "resolution": "Line 106 now reads 'a lip around its top (a flange), the bolted-down cylinder head clamps that flange'. The standard word is given; matches glossary liner-flange and L04 line 36. Light check only (Gate B; teaching reviewer owns it). | Line 106 now reads 'a lip around its top (a flange), the bolted-down cylinder head clamps that flange'. The standard word is given; it matches the glossary's liner-flange entry and L04's definition (L04.md line 36), which the pointer leads to.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Line 106 now reads 'a lip around its top (a flange), the bolted-down cylinder head clamps that flange'. The standard word is given; matches glossary liner-flange and L04 line 36. Light check only (Gate B; teaching reviewer owns it). | Line 106 now reads 'a lip around its top (a flange), the bolted-down cylinder head clamps that flange'. The standard word is given; it matches the glossary's liner-flange entry and L04's definition (L04.md line 36), which the pointer leads to."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:54 (Two things are timed, second bullet, common rail sentence)",
+              "description": "The new sentence says each injector receives fuel already at high pressure, but not from where, so the name 'common rail' is still unexplained for a newcomer. The claim note says this was deliberate because the glossary entry 'common-rail' is needs-source, yet the claim's own citation (MIT 2.61 lec 16, p. 15 figure labels, as recorded) says the fuel comes 'from the rail'.",
+              "evidence": "L01-C65 citation loc: 'fuel inlet, high pressure, from the rail'; glossary common-rail status needs-source.",
+              "correction": "Optional: once the glossary entry is sourced, add 'from a high-pressure fuel pipe, the rail, that feeds the injectors'. Not needed for approval.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L01-F266",
+              "round_found": 1,
+              "resolution": "Line 54 now says the fuel comes 'from a supply called the rail', so the name is explained. Light check only (Gate B). | Line 54 now says the fuel comes 'from a supply called the rail', which gives the name a referent for a newcomer. It does not say the rail is shared by all injectors, but the glossary entry that would support that is still needs-source, and the round-1 request was optional.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Line 54 now says the fuel comes 'from a supply called the rail', so the name is explained. Light check only (Gate B). | Line 54 now says the fuel comes 'from a supply called the rail', which gives the name a referent for a newcomer. It does not say the rail is shared by all injectors, but the glossary entry that would support that is still needs-source, and the round-1 request was optional."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md:54 (HEUI parenthetical)",
+              "description": "Inserting the gloss as a second appositive makes the sentence hard to parse: 'by oil acting through an intensifier, a part that raises the fuel to a much higher pressure than the oil's, rather than by a cam lobe'. The contrast 'rather than by a cam lobe' is now far from 'pressurized hydraulically', and a newcomer may attach it to the intensifier.",
+              "evidence": "Line 54, final parenthetical.",
+              "correction": "Recommended: split it, e.g. '... are pressurized by oil rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's (MIT 2.61 lecture 16, slide p. 16).'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L01-F267",
+              "round_found": 1,
+              "resolution": "HEUI parenthetical split into two sentences: 'pressurized hydraulically, by oil, rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's'. The contrast now attaches to the oil. Technically correct per MIT lec 16 p. 16 (23 MPa x 7:1 = 161 MPa >= 150 MPa). | The parenthetical is now two sentences: 'pressurized hydraulically, by oil, rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's'. The contrast attaches to the oil, and the gloss stands alone. Matches L01-C66.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "HEUI parenthetical split into two sentences: 'pressurized hydraulically, by oil, rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's'. The contrast now attaches to the oil. Technically correct per MIT lec 16 p. 16 (23 MPa x 7:1 = 161 MPa >= 150 MPa). | The parenthetical is now two sentences: 'pressurized hydraulically, by oil, rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's'. The contrast attaches to the oil, and the gloss stands alone. Matches L01-C66."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head)",
+              "description": "Re-checked (former L01-F255, earlier L01-F249 and L01-F238), because this diff changed the line: the unchanged sentence 'To open, the whole valve moves straight down into the cylinder' is still stated for every engine, while claim L01-C58 limits it to valves in the cylinder head and its note says 'straight down' assumes upright valves. Still present; safe as a simplification and consistent with the drawing. The added port gloss on this line does not affect it.",
+              "evidence": "L01.md:32; L01-C58 note.",
+              "correction": "Optional: 'moves straight along its stem into the cylinder' (as L07 line 25 already says 'slides along its stem').",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F268",
+              "round_found": 1,
+              "resolution": "Re-checked against the current line 32 (the diff since b4805ad changed this line): still present, still safe as a simplification. Merged with L01-F261 into one finding below. | Re-checked against line 32 (the diff changed this line): 'To open, the whole valve moves straight down into the cylinder' is unchanged and still unqualified. Merged with L01-F261 into one note below.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Re-checked against the current line 32 (the diff since b4805ad changed this line): still present, still safe as a simplification. Merged with L01-F261 into one finding below. | Re-checked against line 32 (the diff changed this line): 'To open, the whole valve moves straight down into the cylinder' is unchanged and still unqualified. Merged with L01-F261 into one note below."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head); claims/L01.json L01-C58",
+              "description": "Merges former L01-F261 and L01-F268 (same defect; originally L01-F255, F249, F238). Re-checked because the diff changed this line (port gloss): 'To open, the whole valve moves straight down into the cylinder' is stated for every engine, while L01-C58 limits it to valves in the cylinder head and its note says 'straight down' assumes upright valves. Still present; safe as a simplification and consistent with the drawing. The port gloss does not affect it.",
+              "evidence": "L01-C58 note; L07 line 25 already says the valve 'slides along its stem'.",
+              "correction": "Optional: 'moves straight along its stem into the cylinder'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F269",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C31 and L01-C45 ('where' and 'text'); L01-C39 'where'",
+              "description": "Carried, not re-checked (former L01-F262): Carried, not re-checked (former L01-F254): Carried, not re-checked (former L01-F248): Re-check of the ledger part of former L01-F246 (material changed by this diff). The C31 and C45 locators no longer use 'claim 1'/'claim 2' and resolve correctly to the worked example's title and steps. Some old labels are still in the ledger: (1) the 'where' parts 'assumption' and 'plausibility check' are not labels on the page; the matching steps are headed 'When can the pump be half a turn off?' and 'How would a mistimed pump show up?'; (2) the claim texts of C31 and C45 still open 'Worked example 4, claim 2' / 'claim 1'; (3) C39's 'where' still says 'Worked example 3 (which TDC)'. Everything still resolves (the page numbers the list items, and the mechanics' claims are in the example's opening), so this is record-keeping only; nothing taught is wrong.",
+              "evidence": "Carried; not re-read.",
+              "correction": "Update the locators and claim-text openings to the current step headings.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F270",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F263): Carried, not re-checked (former L01-F256): Carried, not re-checked (former L01-F250, originally L01-F239): The citation loc for TM p. 4-55 says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried; not re-read.",
+              "correction": "Strike or amend the chain-step (3) wording in the note to match the citation loc.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F271",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F264): Carried, not re-checked (former L01-F257): Carried, not re-checked (former L01-F251, originally L01-F240): The Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried; not re-read.",
+              "correction": "Confirm the two ranges on the page image and record that in the note.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F272",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C65 (text, second sentence; citations)",
+              "description": "New in the round-1 fix. The claim text now adds 'What opens the injector differs: solenoid valves and piezoelectric elements are both used' (in common rail injectors). The cited pages do not state the piezo half for common rail: p. 2 lists 'Piezoelectric injectors (1800 bar)' as its own bullet among typical systems, separate from 'Common rail system', and the piezo slide (p. 16, not cited) says only that they are used in diesel and GDI applications. The statement is true in practice, and the lesson does not assert it (it names no opening device), so nothing taught is wrong; the ledger states more than its citation shows.",
+              "evidence": "MIT 2.61 lec 16 p. 2 lists common rail and piezoelectric injectors as separate bullets; p. 16 piezo slide does not mention common rail.",
+              "correction": "Either drop the second sentence from L01-C65 (the lesson does not need it) or reword it to what the pages show (e.g. 'the lecture's common rail injector figure uses a solenoid valve; the same lecture also shows piezoelectric injectors') and add p. 16 to the citation.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F273",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md:32 (Valve head); claims/L01.json L01-C58",
+              "description": "Merges L01-F261 and L01-F268 (the same defect). Re-checked because the diff changed this line (port gloss): the unchanged sentence 'To open, the whole valve moves straight down into the cylinder' is stated for every engine, while claim L01-C58 limits it to valves in the cylinder head and its note says 'straight down' assumes upright valves. Still present; safe as a simplification and consistent with the drawing. The added port gloss does not affect it.",
+              "evidence": "L01.md line 32; L07.md line 25 already says 'slides along its stem'.",
+              "correction": "Optional: 'moves along its stem, straight down into the cylinder on an engine with upright valves', or as L07 words it.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F274",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C31 and L01-C45 ('where' and 'text'); L01-C39 'where'",
+              "description": "Carried, not re-checked (former L01-F262): Carried, not re-checked (former L01-F254): Carried, not re-checked (former L01-F248): Re-check of the ledger part of former L01-F246 (material changed by this diff). The C31 and C45 locators no longer use 'claim 1'/'claim 2' and resolve correctly to the worked example's title and steps. Some old labels are still in the ledger: (1) the 'where' parts 'assumption' and 'plausibility check' are not labels on the page; the matching steps are headed 'When can the pump be half a turn off?' and 'How would a mistimed pump show up?'; (2) the claim texts of C31 and C45 still open 'Worked example 4, claim 2' / 'claim 1'; (3) C39's 'where' still says 'Worked example 3 (which TDC)'. Everything still resolves (the page numbers the list items, and the mechanics' claims are in the example's opening), so this is record-keeping only; nothing taught is wrong.",
+              "evidence": "Carried from round 1; not re-read.",
+              "correction": "Update the locators and claim-text openings to the current step headings.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F275",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C55 note, chain step (3)",
+              "description": "Carried, not re-checked (former L01-F263): Carried, not re-checked (former L01-F256): Carried, not re-checked (former L01-F250, originally L01-F239): The citation loc for TM p. 4-55 says the preignition sentence is not used because TM attributes preignition to a hot spot, but the original chain text in the same note still says TM p. 4-55 states that ignition during compression before the spark is preignition, as support for compression-heat self-ignition. The ledger contradicts itself on what the TM page supports. The appended generator entry explains the change, so this is a record-keeping inconsistency, not a teaching error.",
+              "evidence": "Carried from round 1; not re-read.",
+              "correction": "Strike or amend the chain-step (3) wording in the note to match the citation loc.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F276",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C37 heywood-1e citation",
+              "description": "Carried, not re-checked (former L01-F264): Carried, not re-checked (former L01-F257): Carried, not re-checked (former L01-F251, originally L01-F240): The Heywood p. 206 citation gives numbers (15-30 deg, 10-20 deg) that the generator confirmed only in the OCR text, where they read '300' and 'IO'. The packet requires Heywood numbers to be confirmed on the page image. The rocker-motion conclusion does not depend on the exact values, and the numbers do not appear on the learner page.",
+              "evidence": "Carried from round 1; not re-read.",
+              "correction": "Confirm the two ranges on the page image and record that in the note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L01-F277",
+              "round_found": 2
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-16T14:14:56+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "beba03f023eedab0a37958f026dd3f036ee958d5b73d67da1f0beec0d1c3be55",
+        "notes": "",
+        "open_findings": [
+          "L01-F261",
+          "L01-F262",
+          "L01-F263",
+          "L01-F264",
+          "L01-F268",
+          "L01-F269",
+          "L01-F270",
+          "L01-F271",
+          "L01-F272",
+          "L01-F273",
+          "L01-F274",
+          "L01-F275",
+          "L01-F276",
+          "L01-F277"
+        ]
+      }
     }
   ]
 }
