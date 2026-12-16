@@ -12,12 +12,19 @@
    stroke-chart: TM 9-8000's six (firing order 1-5-3-6-2-4): six 720 degree bars of four 180 degree strokes, each shifted 120
      degrees per place in the firing order. The scale counts crank angle from now (cylinder 1 at TDC on the compression
      stroke, in the middle), 360 degrees before to 360 after; a mark in every bar shows the pointer. Three rows start
-     covered. After all are uncovered: a pointer control and the 145 degree push on each row. */
+     covered. After all are uncovered: a pointer control and the 145 degree push on each row, and the one-press move
+     "Line them up": each bar slides left by its firing delay after cylinder 1 (120 degrees per place in the firing order) until
+     every bar is cylinder 1's; the window stays 720 degrees wide, so a stroke leaving the left end comes back in at the right.
+   fold-turns: the six firings of TM 9-8000's six (1-5-3-6-2-4) as numbered marks on a straight 720 degree strip, at 0, 120,
+     ..., 600 degrees counted from cylinder 1's TDC on the compression stroke. One press ("Fold the second turn onto the
+     first") moves the second turn (360 to 720) down and then 360 degrees to the left, so it lies under the first turn: the
+     marks land in three columns, 1 over 6, 5 over 2, 3 over 4, colored as the pairs of the six-cylinder crankshaft. */
 (function () {
   "use strict";
   const K = window.FigureKit;
   if (!K) return;
-  const { el, h, part, attachLabels, partsKey, sliderCrank } = K;
+  const { el, h, part, attachLabels, partsKey, sliderCrank, oneMove } = K;
+  const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * p);
   const rad = d => d * Math.PI / 180;
   const MONO = { "font-family": "var(--mono)", fill: "var(--ink)" };
   // the four stroke colors of the lesson's first figure of the four strokes, and the useful push
@@ -81,6 +88,14 @@
 .l5-covered span { position: relative; z-index: 4; background: var(--panel); padding: 0 4px; }
 .l5-slide { margin-top: 12px; }
 .l5-note-push { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.l5-line { margin-top: 12px; }
+.l5-line[hidden] { display: none; }
+.l5-rows > .fig-move { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.l5-ov { position: absolute; }
+.l5-ov .l5-bar { height: 100%; box-sizing: border-box; }
+.l5-ovread { position: absolute; font-size: 14px; color: var(--ink); white-space: nowrap; background: var(--panel); }
+.fig.fig-fold5 { display: block; }
+.fig-fold5 .fig-engine svg { width: 100%; height: auto; max-width: 560px; display: block; }
 `;
     (document.head || document.documentElement).appendChild(s);
   })();
@@ -554,6 +569,7 @@
       <div class="l5-swatchline" style="margin-top:6px"></div>
       <div class="l5-slide" hidden><label class="fig-speed">Move the pointer <input type="range" min="0" max="720" step="1" value="360" aria-label="Move the pointer: crank angle from 360 degrees before now to 360 degrees after now"></label>
         <p class="l5-note-push" data-r="push"></p></div>
+      <div class="fig-controls l5-line" hidden><button type="button" data-m="line">Line them up</button></div>
       <p class="fig-state" aria-live="polite" data-r="state"></p>`;
     const axis = root.querySelector(".l5-axis"), rowsBox = root.querySelector(".l5-rows");
     // the scale counts from now (cylinder 1 at TDC on the compression stroke), so no stroke name sits above all six bars
@@ -584,10 +600,12 @@
     const fromNow = x => x === 360 ? "now" : `${Math.abs(x - 360)}° ${x < 360 ? "before" : "after"} now`;
     const slide = root.querySelector(".l5-slide"), slider = slide.querySelector("input");
     const stateP = root.querySelector('[data-r="state"]');
+    const lineBox = root.querySelector(".l5-line");
     const bounds = k => [...new Set([0, 720, ...[0, 180, 360, 540].map(b => mod(b + SHIFT * k, 720))])].sort((a, b) => a - b);
     function redraw() {
       const all = state.open.size === 6;
       slide.hidden = !all;
+      lineBox.hidden = !all;
       root.querySelector('[data-r="pushkey"]').hidden = !all;
       nowLab.textContent = fromNow(state.x);
       nowLab.style.left = `${state.x / 7.2}%`;
@@ -634,12 +652,124 @@
       root.querySelectorAll(".l5-seg").forEach(s => { s.style.visibility = ""; if (s.scrollWidth > s.clientWidth + 1) s.style.color = "transparent"; else s.style.color = ""; });
     }
     if (window.ResizeObserver) new ResizeObserver(fitLabels).observe(rowsBox);
-    slider.addEventListener("input", () => { state.x = +slider.value; redraw(); });
+
+    /* Line them up (one press, only once every row is uncovered): a copy of each bar slides to the left by its firing
+       delay after cylinder 1, k x 120 degrees for place k in the firing order, until all six bars are cylinder 1's. A copy
+       always shows the same 720 degree window: at a slide of s degrees, the point d of the window shows the cylinder's own
+       cycle at d + s, so a stroke that leaves the left end comes back in at the right, with its own name. Each row's reading
+       line says how far its bar has moved; the readings come back when the copies fade. */
+    const layer = h("div", { class: "fig-move", "aria-hidden": "true" });
+    layer.style.display = "none";
+    rowsBox.appendChild(layer);
+    let ov = [];
+    const slid = (k, p) => SHIFT * k * ease(p);
+    function paintCopy(o, s) {
+      o.bar.replaceChildren();
+      const cuts = [...new Set([0, 720, ...[0, 180, 360, 540].map(b => mod(b + SHIFT * o.k - s, 720))].map(v => Math.round(v * 1000) / 1000))].sort((a, b) => a - b);
+      for (let i = 0; i < cuts.length - 1; i++) {
+        const a = cuts[i], b = cuts[i + 1];
+        if (b - a < 1e-6) continue;
+        const st = STROKES[Math.floor(own(o.k, (a + b) / 2 + s) / 180)];
+        const seg = h("div", { class: "l5-seg" }, STROKE[st][0]);
+        seg.style.left = `${a / 7.2}%`; seg.style.width = `${(b - a) / 7.2}%`; seg.style.background = STROKE[st][1];
+        Object.assign(seg.dataset, { s: String(a), e: String(b), stroke: st });
+        o.bar.appendChild(seg);
+      }
+      const ps = mod(360 + SHIFT * o.k - s, 720), pe = ps + PUSH;
+      (pe > 720 ? [[ps, 720], [0, pe - 720]] : [[ps, pe]]).forEach(([a, b]) => {
+        const q = h("div", { class: "l5-push" }); q.style.left = `${a / 7.2}%`; q.style.width = `${(b - a) / 7.2}%`;
+        Object.assign(q.dataset, { s: String(a), e: String(b) }); o.bar.appendChild(q);
+      });
+      [180, 360, 540].forEach(d => { const tk = h("div", { class: "l5-tick" }); tk.style.left = `${d / 7.2}%`; o.bar.appendChild(tk); });
+      const m = h("div", { class: "l5-mark" }); m.style.left = `${state.x / 7.2}%`; o.bar.appendChild(m);
+      o.bar.querySelectorAll(".l5-seg").forEach(g => { g.style.color = g.scrollWidth > g.clientWidth + 1 ? "transparent" : ""; });
+      const n = Math.round(s);
+      o.read.textContent = o.k ? `moved ${n}° to the left` : "not moved";
+      o.bar.dataset.slid = String(s);
+    }
+    const lineMove = oneMove(host, lineBox.querySelector("button"), stateP, layer, {
+      T: 2600, hold: 2500,
+      start: () => {
+        layer.replaceChildren();
+        const top = rowsBox.getBoundingClientRect();
+        ov = rows.map(r => {
+          const b = r.bar.getBoundingClientRect(), q = r.read.getBoundingClientRect();
+          const box = h("div", { class: "l5-ov" });
+          Object.assign(box.style, { left: `${b.left - top.left}px`, top: `${b.top - top.top}px`, width: `${b.width}px`, height: `${b.height}px` });
+          const bar = h("div", { class: "l5-bar" });
+          bar.dataset.k = String(r.k);
+          box.appendChild(bar);
+          const read = h("div", { class: "l5-ovread" });
+          Object.assign(read.style, { left: `${q.left - top.left}px`, top: `${q.top - top.top}px` });
+          read.dataset.k = String(r.k);
+          layer.append(box, read);
+          r.read.style.visibility = "hidden";
+          return { k: r.k, bar, read };
+        });
+      },
+      frame: p => ov.forEach(o => paintCopy(o, slid(o.k, p))),
+      clear: () => { rows.forEach(r => { r.read.style.visibility = ""; }); layer.replaceChildren(); ov = []; },
+      done: "Each bar moved left by its firing delay, 120° for each place after cylinder 1, and now matches cylinder 1's: every cylinder runs the same cycle, only later. A bar that had to move X degrees left had its own TDC on the compression stroke X degrees after now, so at now that cylinder was X degrees before it.",
+    });
+    slider.addEventListener("input", () => { lineMove.stop(); state.x = +slider.value; redraw(); });
     redraw();
+  }
+
+  /* ------------------------------------------------------------------------------------------- fold the turns */
+  const FOLD_W = 360, FX = d => 24 + 312 * d / 720, FY = 74, FDY = 132, FR = 13;
+  function foldTurns(host) {
+    host.classList.add("fig", "fig-fold5");
+    const box = h("div", { class: "fig-engine" });
+    host.appendChild(box);
+    box.appendChild(h("p", { class: "fig-hint", style: "margin:0 0 8px" }, "The army manual's six, firing order 1-5-3-6-2-4. One cycle, two turns, laid out on one line and counted from cylinder 1's TDC on the compression stroke. Each number is a cylinder at TDC on its compression stroke: 120° after the one before it."));
+    const svg = el("svg", { viewBox: `0 0 ${FOLD_W} 262`, role: "img", "aria-label": "A strip for the 720 degree cycle with the six cylinders' compression TDCs marked every 120 degrees: 1 at 0, 5 at 120, 3 at 240, 6 at 360, 2 at 480, 4 at 600" }, box);
+    const PAIR_OF = { 1: 0, 6: 0, 2: 1, 5: 1, 3: 2, 4: 2 };
+    const half = (g, from, dy) => {
+      el("rect", { x: FX(from), y: FY + dy, width: FX(from + 360) - FX(from), height: 12, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1 }, g);
+      [0, 120, 240].forEach(d => {
+        const k = (from + d) / 120, cyl = ORDER[k], x = FX(from + d);
+        const m = el("g", { "data-cyl": String(cyl), "data-deg": String(from + d) }, g);
+        el("line", { x1: x, x2: x, y1: FY + dy - 32 + FR, y2: FY + dy, stroke: "var(--ink)", "stroke-width": 1.5 }, m);
+        el("circle", { cx: x, cy: FY + dy - 32, r: FR, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.5 }, m);
+        T(m, x, FY + dy - 32 + 6, String(cyl), 16, { "text-anchor": "middle", "font-weight": 700 });
+        T(m, x, FY + dy - 52, `${from + d}°`, 13, { "text-anchor": "middle", fill: "var(--muted)" });
+      });
+      const c = (FX(from) + FX(from + 360)) / 2;
+      T(g, c, FY + dy + 32, from ? "second turn" : "first turn", 15, { "text-anchor": "middle" });
+      T(g, c, FY + dy + 50, from ? "360° to 720°" : "0° to 360°", 14, { "text-anchor": "middle", fill: "var(--muted)" });
+    };
+    const first = el("g", { "data-half": "first" }, svg), second = el("g", { "data-half": "second" }, svg);
+    half(first, 0, 0); half(second, 360, 0);
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const copy = el("g", { "data-half": "copy" }, layer);
+    half(copy, 360, 0);
+    const side = h("div", { class: "fig-side" });
+    host.appendChild(side);
+    side.innerHTML = `<div class="fig-controls"><button type="button" data-m="fold">Fold the second turn onto the first</button></div>
+      <p class="fig-state" aria-live="polite" data-r="state"></p>`;
+    const color = on => [first, copy].forEach(g => g.querySelectorAll("[data-cyl] circle").forEach(c => {
+      c.style.stroke = on ? PAIR[PAIR_OF[c.parentNode.dataset.cyl]] : "var(--ink)";   // as the six-crankshaft figure's pair badges
+      c.style.strokeWidth = on ? "4" : "1.5";
+    }));
+    oneMove(host, side.querySelector('[data-m="fold"]'), side.querySelector('[data-r="state"]'), layer, {
+      T: 2600, hold: 2500,
+      start: () => { second.style.visibility = "hidden"; color(false); },
+      frame: p => {
+        // first down (0 to 0.4), then left by one turn, 360 degrees (0.4 to 1); the pairs are colored when it has landed
+        const down = ease(Math.min(1, p / 0.4)), left = ease(Math.max(0, (p - 0.4) / 0.6));
+        copy.setAttribute("transform", `translate(${(-(FX(360) - FX(0)) * left).toFixed(3)} ${(FDY * down).toFixed(3)})`);
+        copy.dataset.dx = String(-(FX(360) - FX(0)) * left); copy.dataset.dy = String(FDY * down);
+        color(p >= 1);
+      },
+      clear: () => { second.style.visibility = ""; color(false); copy.removeAttribute("transform"); },
+      done: "The second turn lies under the first: 1 and 6, 5 and 2, 3 and 4 reach TDC at the same crankshaft position, one turn (360°) apart. So when one of a pair is at TDC on its compression stroke, the other is at TDC on its exhaust stroke, and an in-line six needs its throws to point only three ways, two throws each way.",
+    });
   }
 
   K.register("cylinder-layouts", layouts);
   K.register("six-crankshaft", sixCrankshaft);
   K.register("power-ring", powerRing);
   K.register("stroke-chart", strokeChart);
+  K.register("fold-turns", foldTurns);
 })();
