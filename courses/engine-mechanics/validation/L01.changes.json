@@ -1,17 +1,78 @@
 {
   "artifact": "L01",
-  "since": "5774cf8",
-  "note": "Small wording and record fixes left as notes by the last review round. 'since' is the commit holding the current approvals. No fact, number, unit, condition, result or step order changed; no term was added. Lesson lines reword what was already said so that, with every step closed, the premises stay visible and no visible line gives away what a closed step works out. Claim-record entries only correct a 'where' locator (or, for L09, a bank-item letter in the plan note) to the current heading, title or item; the claims' text, status and citations are unchanged.",
+  "since": "1a0bd80",
+  "note": "English review (templates/english-review): ten passages reworded after passing an independent fact check, a blind comparison with the original and a cold reader. 'since' is the commit holding the current approval. Added sentences restate facts the lesson already gave elsewhere; no new fact, number or term.",
   "changes": [
     {
-      "text": "L01-C31 where: Worked example: which \"half a turn\" errors are real? (the second mechanic's claim, assumption, plausibility check)",
-      "framing": true,
-      "why": "Claim record: the locator named 'Worked example 4' and 'claim 2', labels the page no longer shows; it now names the example's title and the second mechanic's claim."
+      "text": "- **Stroke:** one piston travel between TDC and BDC, equal to 180° of crank rotation, because one crank revolution moves the piston down once and up once.",
+      "claims": [
+        "L01-C01"
+      ],
+      "why": "English review: added the reason a stroke is 180 degrees, restated from the prerequisites (one crank revolution moves the piston down once and up once)."
     },
     {
-      "text": "L01-C45 where: Worked example: which \"half a turn\" errors are real? (the first mechanic's claim, assumption); Counterexamples (off by one tooth, opening clause)",
+      "text": "That matches the one camshaft revolution per two crank revolutions that the cycle requires.",
+      "claims": [
+        "L01-C08",
+        "L01-C50"
+      ],
+      "why": "English review: added one sentence tying the 2:1 gear ratio to the cycle's one cam turn per two crank turns, restated from 'Why the camshaft turns at half speed'."
+    },
+    {
+      "text": "- **When does the mistimed pump send fuel?** The mistimed pump is the fault that matters, whichever gear was m",
       "framing": true,
-      "why": "Claim record: the locator named 'Worked example 4' and 'claim 1'; it now names the example's title and the first mechanic's claim."
+      "why": "English review: gave 'This' a clear subject, moved 'no fuel at TDC on compression' before the no-start conclusion and merged two sentences; same facts."
+    },
+    {
+      "text": "If the timing is wrong, they can occupy the same space; that is what makes an engine an interference engine.",
+      "claims": [
+        "L01-C28",
+        "L01-C52"
+      ],
+      "why": "English review: cut repeated words and added why the engine is called an interference engine, restated from the core definition; the manual instruction and the two safety sentences are word for word."
+    },
+    {
+      "text": "- Crank revolutions are confused with strokes (\"four strokes = four revolutions\"). Each stroke is 180° of crank rotation, so the four strokes take 720°, two revolutions.",
+      "claims": [
+        "L01-C01"
+      ],
+      "why": "English review: misconception now carries its correction, restated from the core definitions and mechanism."
+    },
+    {
+      "text": "- The camshaft is thought to move the pistons. The connecting rod links each piston to the crankshaft; the camshaft's lobes open the valves.",
+      "claims": [
+        "L01-C07"
+      ],
+      "why": "English review: misconception now carries its correction, restated from the prerequisites."
+    },
+    {
+      "text": "- Fuel is thought to enter with the intake air in a diesel, like a carbureted gasoline engine. A diesel takes in air only; fuel is injected near the end of compression.",
+      "claims": [
+        "L01-C03",
+        "L01-C19"
+      ],
+      "why": "English review: misconception now carries its correction, restated from core mechanism steps 1 and 3."
+    },
+    {
+      "text": "- Glow plugs are called spark plugs. Glow plugs heat; they do not fire a timed spark for each combustion event.",
+      "claims": [
+        "L01-C33"
+      ],
+      "why": "English review: misconception now carries its correction, restated from 'Cold-start aids'."
+    },
+    {
+      "text": "- A rising piston is assumed to mean compression. The piston also rises on the exhaust stroke, with the exhaust valve open.",
+      "claims": [
+        "L01-C02"
+      ],
+      "why": "English review: misconception now carries its correction, restated from core mechanism step 4."
+    },
+    {
+      "text": "- On an engine with a separate pump, correct valve timing is assumed to guarantee correct injection timing. The valve and pump alignments are separate, and each can be right while the other is wrong.",
+      "claims": [
+        "L01-C27"
+      ],
+      "why": "English review: misconception now carries its correction, restated from 'Two things are timed'."
     }
   ]
 }
