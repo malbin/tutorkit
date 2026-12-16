@@ -1,17 +1,20 @@
 # The pages around the lessons
 
-The course index, the About page and the names practice pages. They are built by `tools/build_site.py` (`index_page`, `about_page`, `practice_page`) and use the same foundations as the lesson pages: `tools/page/lesson.css` for the tokens and the frame, and `tools/page/site.css` for the few rules of their own. Nothing in `site.css` holds a raw colour, size, space or radius (the check fails on one).
+The course index, the About page and the names practice pages. They are built by `tools/build_site.py` (`index_page`, `about_page`, `practice_page`). All share the colours, the typeface and the light and dark button of `tools/page/lesson.css`. About and the practice pages also share the lesson frame, with a few rules of their own in `tools/page/site.css`. The index does not: it has its own layout in `tools/page/index.css`.
 
-## What they are for
-- **Index:** two readers. Someone new needs to know what this is and how to start; someone coming back wants the next lesson. So: what the course is, then how to start, then the lessons. The second way to study (Claude Code, six steps) is a closed box, so the lessons stay near the top. On a wide screen the contents beside the page jump to Getting started, the lessons and each module.
+## The index
+An index is not a lesson. It is looked at, not read through, so the lesson frame (one narrow column, contents beside it, a large title for each part) works against it: tried once, it hid the lessons a screen down. Judge the index by eye and by its job; the lesson rules do not bind it.
+
+Its job: say what this is, start you off, show the whole course at a glance.
+- **The opening:** the title large, what the course is, one button to Lesson 1 and a link to how to study. Beside it one of the course's own drawings, `courses/<domain>/visuals/cover.svg`, saved from a lesson figure by `tools/export_cover.py` with its labels left out and nothing else changed. A course without one gets the text alone.
+- **The lessons:** straight after the opening and across the full width. Modules on the left, their lessons on the right, times lined up at the edge. Material not written yet is grey, "Not written yet", with no number and no link.
+- **Two ways to study:** side by side after the lessons, both open.
+- Sizes and spaces are set in `index.css` for this page; they need not come from the lesson scale.
+
+## About and the names practice
 - **About:** said once for the whole course. One text, an amber heading for each subject, contents beside it.
 - **Names practice:** a lesson's practice sets without the lesson text. The figures sit where a lesson page has them (`#lesson`) and look the same; the practice itself is unchanged.
-
-## Rules settled
-- The same frame as a lesson page: contents column on the left, one reading column, one left edge. The title is where a lesson's title is, so moving between pages nothing jumps.
-- Course name and place ("Lesson 2 of 9") at the top of the left column, as on a lesson page; no other line above the title.
-- Large ink titles for the index's two sections, each over a grey line. Amber headings for modules and for the subjects of About and the practice sections, as for ideas in a lesson.
-- A lesson in the list: its number in amber, its title as a link (blue, a light underline), then its time and the practice link in grey. Material not written yet is grey text with "Not written yet", no number and no link.
+- The same frame as a lesson page, so moving between them nothing jumps. Course name and place ("Lesson 2 of 9") at the top of the left column; no other line above the title.
 - No labels in capitals or in the code font; the code font only for commands and file names.
 - Below 1180px the contents beside the page are left out; the light and dark button stays above the title.
 

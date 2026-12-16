@@ -54,3 +54,13 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 /* The exploded view needs the full block width for its label column. */
 .fig.fig-exploded { grid-template-columns: 1fr; }
 .fig-exploded .fig-engine svg { max-height: 760px; }
+/* Follow the push, under the exploded view: every step's line is laid in one cell (all but the spoken one unseen), so the
+   line is as tall as its longest step and the page does not move between steps. */
+.fig-push { display: grid; gap: 10px; margin-top: 10px; }
+.fig-push-line { display: grid; }
+.fig-push-line > * { grid-area: 1 / 1; }
+.fig-push-line > [aria-hidden="true"] { visibility: hidden; }
+svg.push-on > .fig-part { transition: opacity .25s; }
+svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }
+@media (prefers-reduced-motion: reduce) { svg.push-on > .fig-part { transition: none; } }
+.fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }

@@ -77,6 +77,28 @@ def theme_script():
     return "<script>" + (PAGE_KIT / "theme.js").read_text(encoding="utf-8").strip() + "</script>"
 
 
+def index_css():
+    """The index has a design of its own: the shared tokens, theme button and links, then index.css."""
+    return (PAGE_KIT / "lesson.css").read_text(encoding="utf-8") + (PAGE_KIT / "index.css").read_text(encoding="utf-8")
+
+
+def cover(folder):
+    """The index's picture: one of the course's own drawings (tools/export_cover.py), with the colours its figure uses."""
+    f, sheet = Path(folder) / "visuals" / "cover.svg", Path(folder) / "visuals" / "figures.css"
+    if not f.exists():
+        return "", ""
+    svg, css = f.read_text(encoding="utf-8").strip(), sheet.read_text(encoding="utf-8") if sheet.exists() else ""
+    used = set(re.findall(r"var\((--x-[\w-]+)\)", svg))
+    def colours(text):
+        return " ".join(f"{k}: {v};" for k, v in dict(re.findall(r"(--x-[\w-]+):\s*([^;]+);", text)).items() if k in used)
+    dark = css.find("prefers-color-scheme: dark")
+    light, night = colours(css[:dark]), colours(css[dark:css.find("}", dark)])
+    return f'<div class="cover">{svg}</div>', f""".cover {{ {light} --brass: #b8863b; }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) .cover {{ {night} --brass: #d39a45; }} }}
+:root[data-theme="dark"] .cover {{ {night} --brass: #d39a45; }}
+"""
+
+
 def site_css():
     return (PAGE_KIT / "lesson.css").read_text(encoding="utf-8") + (PAGE_KIT / "site.css").read_text(encoding="utf-8")
 
@@ -2372,7 +2394,7 @@ def module_order(course):
 
 def index_page(domain, folder, course, built, practice=()):
     """The course's front page, for two readers: a newcomer (what this is, then how to start) and a returning reader (the
-    lessons, one jump away in the contents beside the page). Every module in order, with a row for each lesson that has a page
+    course at a glance). Every module in order, with a row for each lesson that has a page
     and a plain "Not written yet" entry for each lesson without one and each planned topic (from the module's planned_topics),
     and one for a module with neither. practice: ids of the lessons that have a practice page. Design: design/site-pages.md."""
     numbers, modules = ReaderNumbers(course), module_order(course)
@@ -2385,10 +2407,10 @@ def index_page(domain, folder, course, built, practice=()):
 
     def row(l):
         title = html.escape(numbers.text(l["title"]))
-        info = [f"About {l['time_minutes']} minutes"] if l.get("time_minutes") else []
-        if l["id"] in practice:
-            info.append(f'<a href="{practice_file(l["id"])}">Practice the names</a>')
-        info = f'<p class="info">{" · ".join(info)}</p>' if info else ""
+        info = [f'<a href="{practice_file(l["id"])}">Practice the names</a>'] if l["id"] in practice else []
+        if l.get("time_minutes"):
+            info.append(f'<span class="time">About {l["time_minutes"]} minutes</span>')
+        info = f'<p class="info">{" ".join(info)}</p>' if info else ""
         return (f'<li class="lesson"><span class="num"><span class="sr">Lesson </span>{study.lesson_number(course, l["id"])}</span>'
                 f'<h4 class="lesson-title"><a href="{l["id"]}.html">{title}</a></h4>{info}</li>')
 
@@ -2396,7 +2418,7 @@ def index_page(domain, folder, course, built, practice=()):
         what = f'<span class="what">{html.escape(what)}</span> ' if what else ""
         return f'<li>{what}<span class="label">Not written yet</span></li>'
 
-    rows, toc = [], []
+    rows = []
     for m in [*modules, None]:                     # None: lessons that belong to no module, after the modules
         lessons = [l for l in course["lessons"] if module_of(l) == (m["id"] if m else None)]
         if m is None and not lessons:
@@ -2412,13 +2434,13 @@ def index_page(domain, folder, course, built, practice=()):
         if m:
             mid, mtitle = "module-" + heading_slug(m["id"]), html.escape(numbers.text(m["title"]))
             head = f'<h3 class="module">{mtitle}</h3>'
-            if lines:                              # the contents beside the page: the modules that have a lesson to read
-                toc.append(f'<li><a href="#{mid}">{mtitle}</a></li>')
         rows.append(f'<div class="mod"{f" id={chr(34)}{mid}{chr(34)}" if mid else ""}>' + head
                     + (f'<ol class="lesson-list" start="{first}">{"".join(lines)}</ol>' if lines else "")
                     + (f'<ul class="planned">{"".join(planned(t) for t in todo)}</ul>' if todo else "") + "</div>")
     first = next((l["id"] for l in course["lessons"] if l["id"] in built), None)
     lesson1 = f'<a href="{first}.html">Lesson 1</a>' if first else "Lesson 1"
+    picture, cover_css = cover(folder)
+    go = f'<a class="go" href="{first}.html">Start with Lesson 1</a>' if first else ""
     title, repo = html.escape(course["title"]), html.escape(REPO_URL)
     return f"""{CHARSET}
 <title>{title}</title>
@@ -2426,24 +2448,34 @@ def index_page(domain, folder, course, built, practice=()):
 <meta name="description" content="{html.escape(numbers.text(course["goal"]))}">
 {FONTS}
 {theme_script()}
-<style>{site_css()}</style>
-<div class="page shell site index">
-<nav class="rail" aria-label="On this page">
-  {THEME_BUTTON}
-  <ol class="site-toc"><li><a href="#start-h">Getting started</a></li><li><a href="#lessons-h">Lessons</a><ul>{''.join(toc)}</ul></li></ol>
-</nav>
-<main>
-  <header class="intro">
+<style>{index_css()}{cover_css}</style>
+<div class="page index">
+<header class="mast{'' if picture else ' plain'}">
+  <div class="mast-text">
     <h1>{title}</h1>
-    <p class="lead goal">{html.escape(numbers.text(course["goal"]))}</p>
+    <p class="goal">{html.escape(numbers.text(course["goal"]))}</p>
     <p class="about">{title} is a course built with <a href="{repo}">{TOOL_NAME}</a>, an open tool that pairs you with an AI tutor. You read one part of a lesson here, then the tutor asks you questions about it.</p>
+    <p class="ways">{go}<a href="#start-h">How to study with a tutor</a></p>
     <p class="made">{html.escape(made_with_ai(course))} <a href="{ABOUT_FILE}">About this course</a></p>
-  </header>
+  </div>
+  {picture}
+  {THEME_BUTTON}
+</header>
+<main>
+  <section class="lessons" aria-labelledby="lessons-h">
+    <h2 id="lessons-h">Lessons</h2>
+    <p class="order">Take them in order: each one builds on the ones before.</p>
+    {''.join(rows)}
+  </section>
   <section class="start" aria-labelledby="start-h">
-    <h2 id="start-h">Getting started</h2>
+    <h2 id="start-h">Study with a tutor</h2>
+    <div class="two">
+    <div class="way">
     <h3>Try it now in a chat app</h3>
     <p>Nothing to install. Open {lesson1} and read part 1. In the box at the end of it, press "Copy a message for your tutor", choose "ChatGPT or another chat app", and paste the message into ChatGPT, Claude or another chat app. The chat does not keep a record between conversations: at the end it gives you a short summary of your progress to paste in next time.</p>
-    <details class="way"><summary><h3>For a tutor that remembers your progress</h3></summary>
+    </div>
+    <div class="way">
+    <h3>For a tutor that remembers your progress</h3>
     <p>Use Claude Code with a copy of the course. It keeps a record of what you have shown you know, on your own computer, from one session to the next.</p>
     <ol class="steps">
       <li><span>Sign up for Claude at <a href="https://claude.ai/">claude.ai</a>. Claude Code comes with the paid plans (<a href="https://claude.com/pricing">plans and prices</a>).</span></li>
@@ -2453,12 +2485,8 @@ def index_page(domain, folder, course, built, practice=()):
       <li><span>Open that folder in Claude Code and type <code>/teach {html.escape(domain)}</code>.</span></li>
       <li><span>Read part 1 of {lesson1} here, then tell the tutor you have read it.</span></li>
     </ol>
-    </details>
-  </section>
-  <section class="lessons" aria-labelledby="lessons-h">
-    <h2 id="lessons-h">Lessons</h2>
-    <p class="order">Take them in order: each one builds on the ones before.</p>
-    {''.join(rows)}
+    </div>
+    </div>
   </section>
   <footer><p>These pages save nothing you do. <a href="{ABOUT_FILE}">About this course</a></p></footer>
 </main>
