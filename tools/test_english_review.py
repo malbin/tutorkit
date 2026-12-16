@@ -6,7 +6,9 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
+import build_site
 import english_review as er
 
 LESSON = """# Lesson
@@ -91,6 +93,62 @@ class ColdTest(unittest.TestCase):
         q = {"passages": [{"line": 4, "first_words": "Widget: a small part", "questions": [{"q": "?"}]}]}
         with self.assertRaises(ValueError):
             er.cold(q, LESSON)
+
+
+class LearnerScopeTest(unittest.TestCase):
+    """Only text the learner page shows is questioned or rewritten; which text that is comes from build_site.py."""
+    LESSON = """# Lesson
+## Core definitions
+- **Widget:** a small part that turns.
+
+## **Common misconceptions** to probe
+- The widget is thought to slide.
+
+## Worked examples
+The widget turns once per cycle.
+"""
+    SHOWN = "- **Widget:** a small part that turns."
+    HIDDEN = "- The widget is thought to slide."
+    Q = {"passages": [
+        {"line": 3, "first_words": "Widget: a small part", "questions": [{"q": "What does the widget do?"}]},
+        {"line": 6, "first_words": "The widget is thought", "questions": [{"q": "What do people think?"}]}]}
+
+    def test_rewrite_of_a_hidden_section_fails_check(self):
+        p = er.check(self.LESSON, report(entry(6, self.HIDDEN, "- People think the widget slides.")))
+        self.assertTrue(any("learner page does not show" in x for x in p[6]))
+
+    def test_rewrite_of_a_visible_section_passes_check(self):
+        self.assertEqual(er.check(self.LESSON, report(entry(3, self.SHOWN, "- **Widget:** the small part that turns."))), {})
+
+    def test_cold_leaves_out_hidden_passages(self):
+        left_out = []
+        items = er.cold(self.Q, self.LESSON, left_out=left_out)
+        self.assertEqual([i["line"] for i in items], [3])
+        self.assertEqual(left_out, [6])
+        left_out = []
+        items = er.cold(self.Q, self.LESSON, report(entry(3, self.SHOWN, "- **Widget:** the small part that turns."),
+                                                   entry(6, self.HIDDEN, "- People think it slides.")), left_out)
+        self.assertEqual([i["line"] for i in items], [3])
+        self.assertEqual(left_out, [6])
+
+    def test_scope_gives_the_visible_line_ranges(self):
+        self.assertEqual(er.visible_ranges(self.LESSON), [(2, 3), (8, 9)])
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as d:
+            lesson = Path(d) / "X1.md"
+            lesson.write_text(self.LESSON, encoding="utf-8")
+            with redirect_stdout(out):
+                self.assertEqual(er.main(["scope", str(lesson)]), 0)
+        self.assertIn("2-3, 8-9", out.getvalue())
+
+    def test_rule_follows_build_site_list(self):
+        rewrite = report(entry(6, self.HIDDEN, "- People think the widget slides."))
+        with mock.patch.object(build_site, "REMOVED", [p for p in build_site.REMOVED if p != "Common misconceptions"]):
+            self.assertEqual(er.check(self.LESSON, rewrite), {})
+            self.assertEqual(er.visible_ranges(self.LESSON), [(2, 9)])
+        with mock.patch.object(build_site, "REMOVED", build_site.REMOVED + ["worked EXAMPLES"]):
+            self.assertEqual(er.visible_ranges(self.LESSON), [(2, 3)])
+            self.assertEqual([i["line"] for i in er.cold(self.Q, self.LESSON)], [3])
 
 
 class FactsTest(unittest.TestCase):

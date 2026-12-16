@@ -9,13 +9,14 @@ You are an editor reviewing one lesson for clear, concise English. You are not c
 
 ## What you are given
 - The lesson file.
+- The learner-visible line ranges: the lines the learner page shows.
 - Leads from an independent reader: passages where it could find no point, and questions about a passage that a reader could only partly answer from it.
 - The course's examples file, if one exists (`courses/<domain>/plans/english-review-examples.md`). Read it before you start: it shows the standard on this course's own text.
 - The course glossary, for the spelling and meaning of technical terms.
 
 ## Order of work
 1. Read the whole lesson first, so you know what has already been said where.
-2. Go through the learner-visible text paragraph by paragraph (a list item counts as a paragraph). Tutor notes, headings, figure captions and quoted questions put to the learner are not yours to change. For each paragraph, ask first: **what is this paragraph for, and does the reader get it?** Clarity comes before concision. Only then ask whether it uses more words than it needs.
+2. Go through the learner-visible text paragraph by paragraph (a list item counts as a paragraph). The learner-visible text is the line ranges you are given. Flag and rewrite only passages inside those ranges; sections and notes outside them are left off the learner page, so read them for context only (a rewrite there is refused). Tutor notes, headings, figure captions and quoted questions put to the learner are not yours to change. For each paragraph, ask first: **what is this paragraph for, and does the reader get it?** Clarity comes before concision. Only then ask whether it uses more words than it needs.
 
 ## Flag a passage only if it has one of these faults
 1. Repeats something this paragraph or a nearby one already said.

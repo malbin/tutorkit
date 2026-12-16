@@ -1840,24 +1840,25 @@ def _indent(line):
     return len(s) - len(s.lstrip())
 
 
-def learner_markdown(md):
-    """md without what the learner page hides (see TUTOR_ONLY above). md: lesson Markdown with "\\n" line ends."""
-    md = re.sub(r"\A# .*\n", "", md)
-    md = TUTOR_LINE.sub("", md)
-    lines, kept, fenced, gone = md.split("\n"), [], False, False
-    for line in lines:                                  # the REMOVED sections, each up to the next second-level heading
+def _removed_sections(lines):
+    """One bool per line: True for the lines of a REMOVED section, each from its heading up to the next second-level heading."""
+    out, fenced, gone = [], False, False
+    for line in lines:
         m = None if fenced else H2.match(line)
         if m:
             gone = any(_norm(m.group(1) or "").startswith(_norm(p)) for p in REMOVED)
         fenced ^= line.lstrip().startswith("```")
-        if not gone:
-            kept.append(line)
-    lines, out, fenced, fresh, i = kept, [], False, True, 0     # fresh: the line before ends a block
+        out.append(gone)
+    return out
+
+
+def _tutor_only_blocks(lines):
+    """The tutor notes and Explore questions in lines (see TUTOR_ONLY): (first, end, is a list item) per block."""
+    blocks, fenced, fresh, i = [], False, True, 0       # fresh: the line before ends a block
     while i < len(lines):
         line = lines[i]
         if fenced or line.lstrip().startswith("```"):
             fenced ^= line.lstrip().startswith("```")
-            out.append(line)
             fresh, i = not fenced, i + 1
             continue
         item = LIST_ITEM.match(line)
@@ -1880,13 +1881,55 @@ def learner_markdown(md):
             else:                                       # the paragraph, up to a blank line or a line that ends it
                 while j < len(lines) and lines[j].strip() and not INTERRUPTS.match(lines[j]):
                     j += 1
-                out.append(line[:len(line) - len(line.lstrip())] + GAP)
+            blocks.append((i, j, bool(item)))
             fresh, i = False, j
             continue
-        out.append(line)
         fresh = not line.strip() or bool(re.match(r" {0,3}#{1,6}(?:[ \t]|$)", line))
         i += 1
+    return blocks
+
+
+def learner_markdown(md):
+    """md without what the learner page hides (see TUTOR_ONLY above). md: lesson Markdown with "\\n" line ends."""
+    md = re.sub(r"\A# .*\n", "", md)
+    md = TUTOR_LINE.sub("", md)
+    lines = md.split("\n")
+    lines = [line for line, gone in zip(lines, _removed_sections(lines)) if not gone]
+    blocks = {first: (end, item) for first, end, item in _tutor_only_blocks(lines)}
+    out, i = [], 0
+    while i < len(lines):
+        if i in blocks:
+            end, item = blocks[i]
+            if not item:                                # a paragraph leaves a GAP where it was
+                out.append(lines[i][:len(lines[i]) - len(lines[i].lstrip())] + GAP)
+            i = end
+            continue
+        out.append(lines[i])
+        i += 1
     return hide_author_notes(hide_objective_codes("\n".join(out)))
+
+
+def learner_lines(md):
+    """Which lines of the lesson file md the learner page shows, by the rules of learner_markdown: one bool per line of md
+    (split on line ends). A line hidden in part (an aside, an objective code) counts as shown; a line that hide_author_notes
+    drops whole counts as hidden."""
+    lines = md.replace("\r\n", "\n").split("\n")
+    shown = [True] * len(lines)
+    if len(lines) > 1 and lines[0].startswith("# "):    # the title line, as "\A# .*\n" in learner_markdown
+        shown[0] = False
+    left = [i for i in range(len(lines)) if shown[i] and not TUTOR_LINE.match(lines[i])]
+    left = [i for i, gone in zip(left, _removed_sections([lines[i] for i in left])) if not gone]
+    for first, end, _ in _tutor_only_blocks([lines[i] for i in left]):
+        for k in range(first, end):
+            left[k] = None
+    kept = set(i for i in left if i is not None)
+    fenced = False
+    for i, line in enumerate(lines):
+        fence = line.lstrip().startswith(("```", "~~~"))
+        if not fenced and not fence and i in kept and line.strip() and not hide_author_notes(line).strip():
+            kept.discard(i)
+        fenced ^= fence
+    return [i in kept for i in range(len(lines))]
 
 
 # Objective codes ("O5", "L09-O2") are labels for the tutor and the records; on a learner page "(O5)" reads like a stray number.

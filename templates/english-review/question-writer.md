@@ -6,7 +6,7 @@ You see the lesson as it is now. You do not see, and must not ask for, any propo
 
 ## Order of work
 1. Read the whole lesson, so you know what each passage is there to do.
-2. Go through the learner-visible text paragraph by paragraph (a list item counts as a paragraph). Skip headings, figure captions, tutor notes and questions put to the learner.
+2. Go through the learner-visible text paragraph by paragraph (a list item counts as a paragraph). The learner-visible text is the line ranges you are given: the lines the learner page shows. Write questions only for passages inside those ranges; sections and notes outside them are left off the learner page, so read them for context only. Skip headings, figure captions, tutor notes and questions put to the learner.
 3. For each paragraph, ask: what is this paragraph for? Write the one or two questions whose answers are that point. Prefer "why" and "how" questions over "what is it called": the test is whether the reader gets the point, not whether they can repeat a word.
 4. Each question must be answerable from that passage alone, without the rest of the lesson. Write the answer the passage gives, in a sentence, in your own words.
 5. If you cannot find what a paragraph is for, or the passage names something without saying what it is for, do not invent a question for it. List it under `no_point` and say what you looked for. These are leads: a later step decides whether the lesson gives the missing reason elsewhere or has a gap.

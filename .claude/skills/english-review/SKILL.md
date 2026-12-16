@@ -12,6 +12,8 @@ Roles: **coordinator** (you: runs the tools, starts the agents, passes each agen
 
 It runs without stopping to ask. The person is told only of failures: rewrites dropped after their repair attempt, and gaps.
 
+**Scope: learner-visible text only.** The review exists to improve what the learner reads. Agents read the whole lesson for context, but write questions and rewrites only for lines the learner page shows. Sections and notes that the page leaves out (for the tutor, the reviewers or the authors) are not reviewed. Which lines those are is decided by the page builder's own rule: `python3 tools/english_review.py scope <lesson>` prints the visible line ranges, and the coordinator gives them to the question writer and the editor. `check` fails a rewrite of a passage the page does not show, and `cold` leaves such passages out and says how many.
+
 ## Inputs
 - the lesson file `courses/<d>/lessons/<id>.md`, read-only for every agent;
 - the course glossary;
@@ -24,9 +26,9 @@ Working files go in a scratch folder outside the repository, one per run, with t
 
 | Step | Agent | Prompt | Sees | Must not see | Model, effort |
 |---|---|---|---|---|---|
-| 1 | Question writer | `question-writer.md` | the lesson | anything from the editor | Sonnet, medium |
+| 1 | Question writer | `question-writer.md` | the lesson and the learner-visible line ranges from `english_review.py scope` | anything from the editor | Sonnet, medium |
 | 2 | Cold reader, originals | `cold-reader.md` | the file from `english_review.py cold` (original passages and questions) | the answers the question writer wrote; any rewrite | Sonnet, low |
-| 3 | Editor | `editor.md` | the lesson, glossary, examples file, and leads: the question writer's `no_point` list and the questions the cold reader answered only `partly` or `could not` | the questions' expected answers | Opus, medium |
+| 3 | Editor | `editor.md` | the lesson, the learner-visible line ranges from `english_review.py scope`, glossary, examples file, and leads: the question writer's `no_point` list and the questions the cold reader answered only `partly` or `could not` | the questions' expected answers | Opus, medium |
 | 4a | Fact checker | `fact-check.md` | the lesson; per rewrite: line, original, rewrite, role, and the pointers `restated_from`, `repeated_at`, `loosened` | the editor's `problem`, `role_note`, faults and job | Sonnet, medium |
 | 4b | Blind judge | `blind-judge.md` | the file from `english_review.py blind` (two unlabelled versions per passage) | the key, the lesson's other passages, any report | Opus, medium |
 | 4c | Cold reader, rewrites | `cold-reader.md` | the file from `english_review.py cold --report` (rewrites only, with the same questions) | the originals, the other cold reader's answers | Sonnet, low |
@@ -34,8 +36,8 @@ Working files go in a scratch folder outside the repository, one per run, with t
 These were the sizes used in the pilot (Sonnet was run at medium or low effort for the question writer, fact check and cold readers; which of those three gets low is a choice made here, not a measured result). Steps 4a, 4b and 4c run in parallel.
 
 ## Order of work
-1. **Questions.** Start the question writer on the lesson. Then build the cold reader's file: `python3 tools/english_review.py cold <questions.json> <lesson> --out <cold-original.json>` (it refuses if a line number does not match the passage the question writer named), and start the cold reader on it.
-2. **Edit.** Start the editor with the leads from step 1. Then: `python3 tools/english_review.py check <lesson> <editor.json> --out <check.json>`. It flags rewrites whose original is not found exactly once, that carry a line citation, or that break the word budget. These count as failures in step 4; do not drop them silently.
+1. **Questions.** Run `python3 tools/english_review.py scope <lesson>` and keep its line ranges; they go to the question writer here and to the editor in step 2. Start the question writer on the lesson with those ranges. Then build the cold reader's file: `python3 tools/english_review.py cold <questions.json> <lesson> --out <cold-original.json>` (it refuses if a line number does not match the passage the question writer named, and leaves out, with a count, any passage the learner page does not show), and start the cold reader on it.
+2. **Edit.** Start the editor with the leads from step 1 and the line ranges from `scope`. Then: `python3 tools/english_review.py check <lesson> <editor.json> --out <check.json>`. It flags rewrites whose original is not found exactly once, that carry a line citation, that break the word budget, or whose passage the learner page does not show. These count as failures in step 4; do not drop them silently.
 3. **Checks.** For the rewrites in the editor's report:
    - fact check: `python3 tools/english_review.py facts <editor.json> --out <facts.json>` (the fields in the table only); give the checker the lesson and `facts.json`;
    - blind judge: `python3 tools/english_review.py blind <editor.json> --out <blind.json> --key <keydir>/key.json`; give the judge `blind.json` only;

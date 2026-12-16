@@ -1,14 +1,18 @@
 """English review of lesson text: the mechanical steps around the agents (see .claude/skills/english-review).
 
-  check   LESSON EDITOR_REPORT                 refuse rewrites that cannot be applied or break the brief's hard limits
-  cold    QUESTIONS LESSON [--report R] --out F  the cold reader's file: originals, or with R the rewrites only
+  scope   LESSON                               the line ranges the learner page shows: the only lines to question or rewrite
+  check   LESSON EDITOR_REPORT                 refuse rewrites that cannot be applied, break the brief's hard limits or
+                                               change text the learner page does not show
+  cold    QUESTIONS LESSON [--report R] --out F  the cold reader's file: originals, or with R the rewrites only; passages the
+                                               learner page does not show are left out
   facts   EDITOR_REPORT --out F                the fact checker's file: no editor reasoning
   blind   EDITOR_REPORT --out F --key K        shuffled, unlabelled versions for the blind judge; the key goes to K only
   decide  --report R --check C --factcheck F --blind B --key K --cold-original O --cold-rewrite W --out D
                                                the acceptance rule, one result per rewrite
   apply   LESSON DECISIONS... [--dry-run]      replace each accepted original by its rewrite (exact text, found once)
 
-Judgement stays with the agents; this file only moves their outputs and applies the rule.
+Judgement stays with the agents; this file only moves their outputs and applies the rule. Which lines the learner page
+shows is build_site.py's rule (learner_lines), not a copy of it.
 """
 import argparse
 import json
@@ -16,6 +20,8 @@ import random
 import re
 import sys
 from pathlib import Path
+
+import build_site
 
 PASS_CLASSES = {"same_passage_repeat", "kept_elsewhere", "restated"}
 FAIL_CLASSES = {"lost", "invented", "false_or_misleading", "editor_note_in_text"}
@@ -27,6 +33,28 @@ LINE_CITE = re.compile(r"\(\s*(?:see\s+)?lines?\s+\d+", re.I)
 
 def words(text):
     return len(text.split())
+
+
+def visible_ranges(lesson_text):
+    """The learner-visible lines of the lesson as (first, last) line numbers, counted from 1, blank lines at either end of a
+    range left out."""
+    lines, shown = lesson_text.splitlines(), build_site.learner_lines(lesson_text)
+    ranges, start = [], None
+    for n, line in enumerate(lines + [""], 1):
+        if n <= len(lines) and shown[n - 1] and (start is not None or line.strip()):
+            start = start or n
+            if line.strip():
+                end = n
+        elif start is not None:
+            ranges.append((start, end))
+            start = None
+    return ranges
+
+
+def _hidden(lesson_text, first, last):
+    """True if any of the lines first..last (counted from 1) is one the learner page does not show."""
+    shown = build_site.learner_lines(lesson_text)
+    return not all(shown[n - 1] for n in range(first, last + 1) if 1 <= n <= len(shown))
 
 
 def check(lesson_text, report):
@@ -44,6 +72,11 @@ def check(lesson_text, report):
             n = lesson_text.count(original)
             if n != 1:
                 out.append(f"original text found {n} times in the lesson (must be exactly once)")
+            else:
+                first = lesson_text[:lesson_text.index(original)].count("\n") + 1
+                if _hidden(lesson_text, first, first + original.count("\n")):
+                    out.append("the learner page does not show this passage (a section or note left off the page); "
+                               "rewrite only learner-visible text")
             if original == rewrite:
                 out.append("rewrite is identical to the original")
         if LINE_CITE.search(rewrite):
@@ -70,9 +103,10 @@ def _plain(text):
     return " ".join(re.sub(r"[*_`#>]|^\s*(?:[-+]|\d+\.)\s+", "", text).lower().split())
 
 
-def cold(questions, lesson_text, report=None):
+def cold(questions, lesson_text, report=None, left_out=None):
     """Passages with the question writer's questions, one version only: the lesson's own lines, or, given the
-    editor's report, the rewrites of the flagged lines (and nothing else)."""
+    editor's report, the rewrites of the flagged lines (and nothing else). A passage on a line the learner page does not
+    show is left out; its line number is added to left_out, if given."""
     lines = lesson_text.splitlines()
     rewrites = {str(e["line"]): e["rewrite"] for e in (report or {}).get("flagged", [])}
     items = []
@@ -81,6 +115,10 @@ def cold(questions, lesson_text, report=None):
         if not qs:
             continue
         line = str(p["line"])
+        if _hidden(lesson_text, int(p["line"]), int(p["line"])):
+            if left_out is not None:
+                left_out.append(p["line"])
+            continue
         if report is not None:
             if line not in rewrites:
                 continue
@@ -207,6 +245,8 @@ def _dump(obj, path):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sc = sub.add_parser("scope")
+    sc.add_argument("lesson")
     c = sub.add_parser("check")
     c.add_argument("lesson")
     c.add_argument("report")
@@ -232,6 +272,11 @@ def main(argv=None):
     a.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
+    if args.cmd == "scope":
+        ranges = visible_ranges(Path(args.lesson).read_text(encoding="utf-8"))
+        print("Learner-visible lines (write questions and rewrites only for these; read the whole lesson for context): "
+              + ", ".join(f"{a}-{b}" if a != b else str(a) for a, b in ranges))
+        return 0
     if args.cmd == "check":
         text = Path(args.lesson).read_text(encoding="utf-8")
         problems = check(text, _load(args.report))
@@ -244,9 +289,13 @@ def main(argv=None):
         return 1 if problems else 0
     if args.cmd == "cold":
         text = Path(args.lesson).read_text(encoding="utf-8")
-        items = cold(_load(args.questions), text, _load(args.report) if args.report else None)
+        left_out = []
+        items = cold(_load(args.questions), text, _load(args.report) if args.report else None, left_out)
         _dump(items, args.out)
         print(f"{len(items)} passage(s) with questions ({'rewrites' if args.report else 'originals'}).")
+        if left_out:
+            print(f"{len(left_out)} passage(s) left out: the learner page does not show them (lines "
+                  + ", ".join(map(str, left_out)) + ").")
         return 0
     if args.cmd == "facts":
         items = facts(_load(args.report))
