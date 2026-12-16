@@ -109,6 +109,7 @@ For fix agents (stages 6 and 8):
 - Round 2 found no serious problems in any lesson. It found side effects of round 1 fixes. A careful fix brief matters more than a heavy round 2.
 - A fresh teaching reviewer found question-bank design problems every time, even after the author and the pre-review pass applied a written rule against them. Do not skip that reviewer.
 - A drawing of a mechanism with no test of its physical facts can be wrong in the most basic way while every test passes.
+- For each main idea, ask whether a movement could prove it to the reader (see "Look for a move that proves the point" in `design/lesson-pages.md`), and put the good ones in the figure specification.
 - An animation whose physical model no source gives is the most expensive thing a lesson can contain. Have the text author specify the model, or leave the animation out.
 - One fix agent for text and figures is simpler than two in parallel plus a pass to reconcile them. Split only when the figure redraw is large.
 - Facts the learner states in conversation must be written into the repository before a brief relies on them.

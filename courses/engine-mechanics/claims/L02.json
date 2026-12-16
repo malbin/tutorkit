@@ -5,8 +5,8 @@
   "claims": [
     {
       "id": "L02-C01",
-      "text": "Slider-crank force path: piston -> piston (wrist, gudgeon) pin -> connecting rod (upper end to big end) -> crankpin (rod journal, offset from the shaft centre) -> the side pieces of the crank throw (the offset part of the crankshaft that carries the crankpin) -> main journal turning in the main bearings, which are carried by the block.",
-      "where": "Core definitions (Slider-crank) and the In the shop box under Crank throw; Q07",
+      "text": "Force path: piston -> piston (wrist, gudgeon) pin -> connecting rod (upper end to big end) -> crankpin (rod journal, offset from the shaft centre) -> the side pieces of the crank throw (the offset part of the crankshaft that carries the crankpin) -> main journal turning in the main bearings, which are carried by the block.",
+      "where": "Core definitions (first entry, the other names and the crank throw); figure FIG-L02 exploded-view, its parts and the steps of the push; the In the shop box under it; Q07",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -110,7 +110,7 @@
     {
       "id": "L02-C05",
       "text": "Warm-up physics: torque = force x perpendicular distance from the axis; force = pressure x area; work in rotation = torque x angle in radians (2 pi per revolution).",
-      "where": "Prerequisites and warm-up (torque; pressure x area = force); Core mechanism, optional symbols note (work = torque x angle, radians)",
+      "where": "Prerequisites and warm-up (torque; pressure x area = force); Core mechanism, optional symbols note (work = torque x angle, radians; the lesson gives two turns as 4 pi)",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "physics",
@@ -239,7 +239,7 @@
     {
       "id": "L02-C11",
       "text": "A four-stroke crank turns twice per cycle, 4 pi rad (about 12.57; one turn is 2 pi, about 6.28), so average torque = work per cycle / 4 pi: the same work per cycle gives the same average torque, more work gives more.",
-      "where": "Core mechanism ('When does ... hold?'), fifth bullet; optional symbols note, last two bullets",
+      "where": "Core mechanism ('When does ... hold?'), fifth bullet; optional symbols note, last bullet",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -414,7 +414,7 @@
     {
       "id": "L02-C19",
       "text": "Engine-specific values (piston protrusion, gasket thickness choice, bearing clearances, dimensions) are not given and must come from the engine's service manual.",
-      "where": "Counterexamples 3 and its In the shop box; the In the shop box under Crank throw (bearing clearances); References; Q10(c)",
+      "where": "Counterexamples 3 and its In the shop box; the In the shop box under the first entry of Core definitions (bearing clearances); References; Q10(c)",
       "status": "defers-to-manual",
       "kind": "safety",
       "category": "engine-specific",
@@ -553,7 +553,7 @@
     {
       "id": "L02-C27",
       "text": "Gas work = push x distance = pressure x area x distance = pressure x volume swept, so it depends only on the pressures and the volume swept, not on the cylinder's shape; with a changing pressure the small steps p x dV are added up, and over a cycle that sum is the closed integral of p dV, in which the steps count as minus while the volume shrinks.",
-      "where": "Core mechanism ('When does ... hold?'), first four bullets; optional symbols note, first three bullets",
+      "where": "Core mechanism ('When does ... hold?'), first four bullets; optional symbols note, first two bullets",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "physics",
@@ -743,8 +743,8 @@
     },
     {
       "id": "L02-C36",
-      "text": "How the slider-crank parts join: the piston pin passes through the piston and through the upper end of the connecting rod; the rod's big end and its removable rod cap wrap round (are clamped onto) the crankpin; the crankpin is held out to one side of the crankshaft's center line (the line it turns about) by the side pieces of the crank throw; the main journals lie on that center line and turn in the main bearings.",
-      "where": "Core definitions (Slider-crank, sub-bullet 'What goes through what')",
+      "text": "How the parts join: the piston pin passes through the piston and through the upper end of the connecting rod; the rod's big end and its removable rod cap wrap round (are clamped onto) the crankpin; the crankpin is held out to one side of the crankshaft's center line (the line it turns about) by the side pieces of the crank throw; the main journals lie on that center line and turn in the main bearings.",
+      "where": "FIG-L02 exploded-view (its parts and the steps of the push); the lesson text now leaves this to the figure",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -774,7 +774,7 @@
     {
       "id": "L02-C37",
       "text": "Crank radius, picture first: each journal (main journal, crankpin) is a short cylinder whose center line runs lengthwise down its middle; all the main journals share one center line, the line the crankshaft turns about; the crankpin's center line is parallel to it and offset from it; r is the straight-across distance between those two lines, so the journals' own diameters do not enter into r; seen end-on (looking along the crankshaft) each center line is a point and the crankpin's center moves round a circle of radius r about the main-journal center, so its top and bottom positions are 2r apart, which is the stroke; the piston, joined to the crankpin by the rod, travels that same 2r between TDC and BDC.",
-      "where": "Core definitions (Crank radius, numbered breakdown); FIG-L02 crank-end-on",
+      "where": "Core definitions (Crank radius); FIG-L02 crank-end-on",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -925,7 +925,7 @@
     {
       "id": "L02-C44",
       "text": "The area of a circle is pi x radius x radius; the bore is the circle's diameter, so the radius is half the bore, half x half is a quarter, and the area is also (pi/4) x bore x bore. For a 10 cm bore both forms give 78.54 cm^2. Reading the symbols in V_s = (pi/4) B^2 S: pi is a fixed number, about 3.1416; B^2 means B x B; the raised dot means times; the wavy equals sign means 'about' (a rounded answer).",
-      "where": "Core definitions (Swept volume, 'Where pi/4 comes from'); Worked example: how big is the engine?, step 1",
+      "where": "Core definitions (Swept volume, where the formula's pi/4 comes from); Worked example: how big is the engine?, step 1",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",

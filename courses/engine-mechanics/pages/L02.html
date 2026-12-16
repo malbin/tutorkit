@@ -1,4 +1,4 @@
-<p class="lead">The parts inside the cylinder that turn gas pressure into rotation (the slider-crank), and the two numbers that size a cylinder (bore and stroke) plus the compression ratio. You will handle these parts (pistons, pins, rods, crankpins, main journals) and hear their dimensions discussed; knowing what each dimension controls tells you why the manual measures it.</p>
+<p class="lead">The parts inside the cylinder that turn gas pressure into rotation, and the two numbers that size a cylinder (bore and stroke) plus the compression ratio. You will handle these parts (pistons, pins, rods, crankpins, main journals) and hear their dimensions discussed; knowing what each dimension controls tells you why the manual measures it.</p>
 
 <section id="start" data-part="1" data-covers="Orientation|Objectives|Prerequisites and warm-up">
 <h2>Before you begin</h2>
@@ -20,21 +20,14 @@
 <section id="parts" data-part="2" data-covers="Core definitions">
 <h2>The parts and the sizes</h2>
 <h3 id="chain" data-toc="From piston to crankshaft">The parts from the piston to the crankshaft</h3>
-<p><dfn>Slider-crank:</dfn> the chain piston (slides) → <dfn>piston pin</dfn> (wrist or gudgeon pin) → <dfn>connecting rod</dfn> (upper end → big end) → <dfn>crankpin</dfn> (rod journal) → the side pieces of the <strong>crank throw</strong> → <dfn>main journal</dfn>, which turns in the <dfn>main bearings</dfn>.</p>
-<p><em>What goes through what:</em> the piston pin passes through the piston and through the rod's upper end, joining them. At the other end, the rod's big end and its cap wrap around the crankpin. The side pieces of the throw hold the crankpin out to one side of the crankshaft's center line (the line it turns about). The main journals sit on that center line and turn in the main bearings.</p>
-<p><dfn>Crank throw:</dfn> the offset part of the crankshaft that carries the crankpin: the crankpin and the two side pieces that hold it out from the main journals.</p>
+<p>Gas pressure pushes the piston down, and the parts below it turn that push into rotation. Follow the push from part to part in the drawing below.</p>
 <figure-slot id="exploded-view"></figure-slot>
+<p>Two of these parts have other names that you will hear: the <dfn>piston pin</dfn> is also called the wrist pin or gudgeon pin, and the <dfn>crankpin</dfn> is also called the rod journal. The crankpin and the two side pieces that hold it out from the main journals are together called a <dfn>crank throw</dfn>.</p>
 
 <h3 id="radius">Crank radius and stroke</h3>
-<p><dfn>Crank radius (r):</dfn> the distance from the main-journal center to the crankpin center.</p>
-<ol class="seq">
-  <li>Each journal is a short cylinder. Its <em>center line</em> is the line down the middle of it, lengthwise.</li>
-  <li>All the main journals share one center line: the line the crankshaft turns about.</li>
-  <li>The crankpin's center line runs parallel to that one, but off to the side.</li>
-  <li>r is the straight-across distance between those two lines. The journals' own diameters do not enter into it.</li>
-  <li><p>Look along the crankshaft from one end (see the figure "The crankshaft seen from its end", which comes just after the exploded view). Each center line is now just a point, and the crankpin's center goes round a circle of radius r about the main-journal center. Its top and its bottom are 2r apart.</p>
-    <p>The piston is joined to the crankpin by the rod, so (with the cylinder's center line passing through the crankshaft's center line, as drawn) it travels that same 2r between TDC and BDC: that is the stroke.</p></li>
-</ol>
+<p><dfn>Crank radius (r):</dfn> the distance from the main-journal center to the crankpin center. It is measured between center lines, so the journals' own diameters do not enter into it.</p>
+<p>Look along the crankshaft from one end (see the figure "The crankshaft seen from its end"). The crankpin's center goes round a circle of radius r about the main-journal center, so its top and its bottom are 2r apart.</p>
+<p>The piston is joined to the crankpin by the rod, so (with the cylinder's center line passing through the crankshaft's center line, as drawn) it travels that same 2r between TDC and BDC: that is the stroke.</p>
 <p class="formula">Stroke S = 2r.</p>
 <figure-slot id="crank-end-on"></figure-slot>
 <h3 id="photos" data-toc="On real engines">The same parts on real engines</h3>
@@ -50,11 +43,9 @@
 <p><dfn>Bore (B):</dfn> the cylinder diameter.</p>
 <p><dfn>Swept volume per cylinder (V<sub>s</sub>):</dfn> the area of the bore's circle times the stroke.</p>
 <p class="formula">In symbols, V<sub>s</sub> = (π/4)·B²·S.</p>
+<p>The radius is half the bore, so the circle's area is π·(B/2)², which is (π/4)·B².</p>
 <p><dfn>Engine displacement:</dfn> V<sub>D</sub> = V<sub>s</sub> × number of cylinders.</p>
-<p><em>How to read the symbols:</em> π (said "pi") is a fixed number, about 3.1416. B² means B × B. The dot · means times. The sign ≈ means "about": it shows that an answer has been rounded.</p>
-<p><em>Where π/4 comes from:</em> the area of a circle is π × radius × radius. The bore is the whole width of the circle, so the radius is half the bore. Half × half is a quarter, so the area is also (π/4) × bore × bore. Both ways give the same number, so use the one you like.</p>
 <p><em>Picture it as a floor times a height.</em> The floor is the bore's circle, with area (π/4)·B². The height is the stroke. A wider bore grows the floor in both directions across it, while a longer stroke adds height in one direction only, so the bore counts twice and the stroke once.</p>
-<p>The figure below draws a wider floor as the original plus two edge strips and a small corner square. A second drawing beside it, or under it on a narrow screen, puts the circle inside the square before and after.</p>
 <figure-slot id="swept-floor"></figure-slot>
 
 <h3 id="ratio" data-toc="Clearance and compression ratio">The space at the top and the compression ratio</h3>
@@ -99,24 +90,16 @@
 <details class="optional"><summary>Optional: the same in symbols.</summary>
   <p>You do not need this to follow the rest of the lesson.</p>
   <ul>
-    <li>p is the gas pressure, A is the piston's area, and x is how far the piston has moved. dx ("a little bit of x") is one small step of the piston, and dV is the small volume swept in that step, so dV = A × dx.</li>
-    <li>The work in one small step is push × distance = (p × A) × dx = p × dV.</li>
-    <li>The work over one cycle is written ∮p dV. The sign ∮ is an integral sign. It means "add up all the small steps", and its circle means "once round the whole cycle, back to the start". When the piston moves up, the volume shrinks, so those steps count as minus: the piston is pushing on the gas.</li>
-    <li>A <dfn>radian</dfn> is a unit of angle, like the degree. One full turn is 2π radians, about 6.28, so the two turns of a four-stroke cycle are 4π radians, about 12.57.</li>
-    <li>Work = torque × angle, with the angle in radians. So average torque = work per cycle ÷ 4π. L03 uses this line again.</li>
+    <li>p is the gas pressure, A the piston's area and x how far the piston has moved. In one small step dx the piston sweeps the volume dV = A·dx, and the gas does the work p·A·dx = p·dV.</li>
+    <li>The work over one cycle is written ∮p dV. The integral sign adds up all the small steps, and its circle means "once round the whole cycle, back to the start". When the piston moves up, the volume shrinks, so those steps count as minus: the piston is pushing on the gas.</li>
+    <li>Work = torque × angle, with the angle in radians. The two turns of a four-stroke cycle are 4π radians, so average torque = work per cycle ÷ 4π. L03 uses this line again.</li>
   </ul>
 </details>
 
 <h3 id="speed">Mean piston speed</h3>
-<p><dfn>Mean piston speed</dfn> is the piston's average speed. In one turn of the crankshaft the piston goes down one stroke and up one stroke, so it travels twice the stroke. Multiply that by the turns per second:</p>
+<p><dfn>Mean piston speed</dfn> is the piston's average speed. In one turn of the crankshaft the piston goes down one stroke and up one stroke, so it travels twice the stroke.</p>
 <p class="formula">mean piston speed = 2 × stroke × turns per second</p>
-<p>So at a given RPM it grows with the stroke. For example, take a stroke of 0.12 m at 2000 rpm:</p>
-<ol class="seq">
-  <li>Turns per second: 2000 ÷ 60 ≈ 33.3.</li>
-  <li>Distance in one turn: 2 × 0.12 m = 0.24 m.</li>
-  <li>Distance in one second: 0.24 m × 33.3 ≈ 8 m, so the mean piston speed is about 8 m/s.</li>
-</ol>
-<p>In symbols this is Ū = 2·S·N: Ū ("U bar") is the mean piston speed, S the stroke in meters, and N the turns per second.</p>
+<p>In symbols this is Ū = 2·S·N, where Ū is the mean piston speed, S the stroke and N the turns per second. So at a given RPM it grows with the stroke. For example, a stroke of 0.12 m at 2000 rpm gives 2 × 0.12 × (2000 ÷ 60) ≈ 8 m/s.</p>
 <p>Higher piston speed raises friction, breathing (gas-flow) resistance and inertia loads, and tends to cap the usable RPM; the usual maximum is about 8–15 m/s.<a class="fn" href="#note-1"></a> The 8 m/s example sits at the low end of that range. This is one reason long-stroke diesels are run slower.</p>
 </section>
 
@@ -135,22 +118,19 @@
 <article class="ex worked">
   <h3>How big is the engine?</h3>
   <p class="ask">Start with one cylinder of the engine above. How much does its piston sweep, and what is the displacement of the whole engine?</p>
-  <details class="step"><summary>How big is the bore's circle?</summary><p>The radius is half the bore: 10 ÷ 2 = 5 cm. The area of a circle is π × radius × radius. So the area is 3.1416 × 5 × 5 ≈ 78.54 cm².</p></details>
-  <details class="step"><summary>How much does one piston sweep?</summary><p>The piston sweeps that circle through the whole stroke. So multiply the area by the stroke: 78.54 × 12 ≈ 942.5 cm³. That is the swept volume of one cylinder.</p></details>
-  <details class="step"><summary>How big is the whole engine?</summary><p>The displacement counts every cylinder. So multiply by the number of cylinders: 942.5 × 4 = 3770 cm³, or 3.77 liters.</p></details>
+  <details class="step"><summary>How big is the bore's circle?</summary><p>The radius is half the bore, 5 cm, so the area is π × 5² ≈ 78.54 cm².</p></details>
+  <details class="step"><summary>How much does one piston sweep?</summary><p>Multiply the area by the stroke: 78.54 × 12 ≈ 942.5 cm³. That is the swept volume of one cylinder.</p></details>
+  <details class="step"><summary>How big is the whole engine?</summary><p>There are four cylinders: 942.5 × 4 = 3770 cm³, or 3.77 liters.</p></details>
   <details class="keep"><summary>The idea to keep</summary><p>one cylinder's swept volume is a floor (the bore's circle) times a height (the stroke), and the displacement is that times the number of cylinders.</p></details>
 </article>
 
 <article class="ex worked">
   <h3>How much space is left at the top?</h3>
   <p class="ask">Say this engine's compression ratio is 17. How big is the clearance volume of each cylinder, the space left above the piston at the top?</p>
-  <details class="step"><summary>What does a ratio of 17 mean?</summary><p>The total space with the piston at the bottom is 17 times the space left with it at the top.</p></details>
-  <details class="step"><summary>How can you count the two spaces?</summary><p>Count in equal parts. Call the space left at the top, the clearance volume, 1 part. The total space is then 17 parts.</p></details>
-  <details class="step"><summary>How much does the piston sweep?</summary><p>The total space is the clearance volume plus the swept volume. Take away the 1 part at the top, and the swept volume is 17 − 1 = 16 parts.</p></details>
-  <details class="step"><summary>How big is the clearance volume?</summary><p>The worked example above found the swept volume: 942.5 cm³. Those 16 parts make 942.5 cm³, so 1 part is 942.5 ÷ 16 ≈ 59 cm³. That is the clearance volume.</p></details>
+  <details class="step"><summary>What does a ratio of 17 mean?</summary><p>The total space is 17 times the clearance volume: V<sub>s</sub> + V<sub>c</sub> = 17·V<sub>c</sub>.</p></details>
+  <details class="step"><summary>How big is the clearance volume?</summary><p>Take V<sub>c</sub> from both sides: V<sub>s</sub> = 16·V<sub>c</sub>. The worked example above found V<sub>s</sub> = 942.5 cm³, so V<sub>c</sub> = 942.5 ÷ 16 ≈ 59 cm³. In general, V<sub>c</sub> = V<sub>s</sub> / (CR − 1).</p></details>
   <details class="step"><summary>Does the clearance volume check out?</summary><p>The total space is 942.5 + 59 = 1001.5 cm³, and 1001.5 ÷ 59 ≈ 17. That is the ratio we started from.</p></details>
-  <details class="step"><summary>What are steps 2 to 4 in symbols?</summary><p>V<sub>c</sub> = V<sub>s</sub> ÷ (CR − 1). Here V<sub>c</sub> is the clearance volume, V<sub>s</sub> the swept volume and CR the compression ratio.</p></details>
-  <details class="keep"><summary>The idea to keep</summary><p>a compression ratio counts equal parts. Find how many parts the piston sweeps, and then how big one part is.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>take the clearance volume as the unit. The swept volume is then always CR − 1 of them.</p></details>
 </article>
 
 <article class="ex worked">
@@ -159,8 +139,7 @@
   <details class="step"><summary>Stage 1: what is the new stroke?</summary>
     <ol class="seq">
       <li><em>Which part has to be made new?</em> The crankshaft. The new one has a crank radius 10% larger. The stroke is twice the crank radius, so the stroke is 10% longer too.</li>
-      <li><em>What is 10% more than 12 cm?</em> 10% of a number is one tenth of it. One tenth of 12 cm is 12 ÷ 10 = 1.2 cm, so the new stroke is 12 + 1.2 = 13.2 cm.</li>
-      <li><em>Is there a shortcut for 10% more?</em> The whole number plus one tenth of it is 1.1 times the number. So "10% more" is the same as "× 1.1": 12 × 1.1 = 13.2 cm. Stage 3 uses this.</li>
+      <li><em>How long is the new stroke?</em> 10% more is × 1.1, so it is 12 × 1.1 = 13.2 cm.</li>
     </ol>
     <p>What stays the same: the bore, and the clearance volume found in the worked example above.</p>
   </details>
@@ -196,7 +175,7 @@
 <section id="limits" data-part="5" data-covers="Counterexamples and boundary conditions">
 <h2>Where this does not hold</h2>
 <h3 id="limits-torque">What the torque argument does not say</h3>
-<p>Zero torque at TDC and BDC holds for any slider-crank. It is why a single-cylinder engine needs flywheel inertia to carry it through.</p>
+<p>Zero torque at TDC and BDC holds for any piston, rod and crank. It is why a single-cylinder engine needs flywheel inertia to carry it through.</p>
 <p>The work argument gives <em>average</em> torque only; it says nothing about the variation within a revolution.</p>
 <h3 id="limits-clearance" data-toc="Clearance on a real engine">The clearance volume on a real engine</h3>
 <p>Clearance volume depends on several parts: piston height at TDC relative to the deck, gasket thickness, and the head and piston-bowl shapes (the gasket part follows from the geometry; it is not separately sourced).</p>

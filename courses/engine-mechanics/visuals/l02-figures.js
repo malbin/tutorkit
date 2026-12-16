@@ -569,24 +569,32 @@
       <p class="fig-state" aria-live="polite" data-r="state">Same displacement, same gas pressure. The small piston gets a smaller push, on a longer lever arm; the large piston gets a bigger push, on a shorter one. Gas force × lever arm comes out the same, so the turning effect is the same.</p>
       <div class="fig-controls"><button type="button" data-a="lay">Lay one rectangle on the other</button></div>
       <p class="fig-hint">Hover or tap a part, or use the list under the drawing.</p>`;
-    const state = side.querySelector('[data-r="state"]'), btn = side.querySelector('[data-a="lay"]'), said = state.textContent;
-    let on = false, run = 0;
+    const state = side.querySelector('[data-r="state"]'), btn = side.querySelector('[data-a="lay"]');
+    // One press plays it through: the rectangle moves over, stays long enough to compare, and fades out; then the button
+    // comes back. The button keeps its place and the keyboard focus while it is out of sight.
+    const HOLD = 2200, FADE = 700;
+    let busy = false;
+    const show = v => { busy = !v; btn.style.opacity = v ? "" : "0"; btn.style.pointerEvents = v ? "" : "none"; btn.setAttribute("aria-disabled", String(!v)); };
     btn.addEventListener("click", () => {
-      on = !on;
-      const me = ++run;                                  // a later click stops this animation
-      btn.textContent = on ? "Take it off" : "Lay one rectangle on the other";
-      if (!on) { ghost.style.display = "none"; state.textContent = said; return; }
-      ghost.style.display = "";
+      if (busy) return;
+      show(false);
       const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const t0 = performance.now(), T = still ? 0 : 1200;
-      const step = now => {
-        if (me !== run) return;
-        const t = T ? Math.min(1, (now - t0) / T) : 1;
-        place(t < 1 ? 0.5 - 0.5 * Math.cos(Math.PI * t) : 1);
-        if (t < 1) requestAnimationFrame(step);
-        else state.textContent = "Turned a quarter turn, the long-stroke rectangle covers the short-stroke one exactly: the same area, so the same gas force × lever arm.";
-      };
+      const t0 = performance.now(), T = still ? 0 : 1200, F = still ? 0 : FADE;
+      let said = false;
+      ghost.style.opacity = "1"; ghost.style.display = "";
       place(0);
+      const step = now => {
+        const dt = Math.max(0, now - t0), t = T ? Math.min(1, dt / T) : 1;
+        place(t < 1 ? 0.5 - 0.5 * Math.cos(Math.PI * t) : 1);
+        if (t === 1 && !said) {
+          said = true;
+          state.textContent = "Turned a quarter turn, the long-stroke rectangle covers the short-stroke one exactly: the same area, so the same gas force × lever arm.";
+        }
+        const out = dt - T - HOLD;
+        if (out < F) { if (out > 0) ghost.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); return; }
+        ghost.style.display = "none";
+        show(true);
+      };
       requestAnimationFrame(step);
     });
   }
