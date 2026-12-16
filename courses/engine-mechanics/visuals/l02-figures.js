@@ -479,7 +479,7 @@
       [["pin"], "Piston pin", "It passes through the piston and the upper end of the rod, so the push goes into the rod."],
       [["rod", "rodUpper", "bigEnd"], "Connecting rod", "It carries the push down along its length."],
       [["bigEnd", "rodShellU", "rodCap"], "Big end, rod bearing and rod cap", "The top half of the big end pushes on the crankpin through the upper bearing shell; the cap holds the big end together round the pin."],
-      [["crankpin"], "Crankpin", "It is held off the line the crankshaft turns about: the push can turn the crankshaft only when the crankpin is off to one side."],
+      [["crankpin"], "Crankpin", "It is held away from the crankshaft's center line: the push can turn the crankshaft only while the crankpin is to one side of that line."],
       [["throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals, and any turning effect passes through them to the journals."],
       [["mainJ", "mainShell"], "Main journals", "They sit on the line the crankshaft turns about, and turn in the main bearings."],
     ];
