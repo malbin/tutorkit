@@ -158,7 +158,8 @@ details.optional > :not(summary) { font-size: var(--t-note); line-height: var(--
 .ex details[open] > summary::before { transform: rotate(45deg); }
 .ex summary:hover { background: var(--surface); }
 .ex details > p { margin: 0; padding: 0 var(--s5) var(--s5) var(--s7); }
-.ex details > ul { margin: 0; padding: 0 var(--s5) var(--s5) calc(var(--s7) + 1.1em); }
+.ex details > p:has(+ ul) { padding-bottom: var(--s2); }
+.ex details > ul { margin: 0 0 var(--s4); padding: 0 var(--s5) 0 calc(var(--s7) + var(--s5)); }
 .keep { margin-top: var(--s3); border-radius: var(--r1); background: color-mix(in srgb, var(--amber) var(--tint), var(--ground)); }
 .keep summary { color: var(--amber); }
 .keep > p { color: var(--ink); }
@@ -236,7 +237,7 @@ details.optional > :not(summary) { font-size: var(--t-note); line-height: var(--
   #lesson .fig-block { margin-inline: calc(-1 * var(--s2)); padding: var(--s4) var(--s3); }
   .stop button { width: 100%; }
   .ex details > p { padding: 0 var(--s4) var(--s4) var(--s5); }
-  .ex details > ul { padding: 0 var(--s4) var(--s4) calc(var(--s5) + 1.1em); }
+  .ex details > ul { padding-left: calc(var(--s5) + var(--s5)); padding-right: var(--s4); }
   .ex summary { padding-left: var(--s7); }
   .kinds > div { padding-left: var(--s4); }
   .seq > li { padding-left: var(--s6); }
