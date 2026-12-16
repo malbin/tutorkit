@@ -1776,8 +1776,428 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T23:19:34+00:00",
+          "content_hash": "bb6a5b6e7971d7ee979fe68e4249daf9b387194b2787687cbebec5121f00af2d",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "technical+teaching",
+            "scope": "delta",
+            "since": "de5ce97",
+            "notes": "One reviewer covering both focuses for round 2 (changes 158e0a9..8d1fe9b). Gate A in depth on every changed sentence; gates B, C and D in depth on the changed material and every leftover note. Each changed condition sentence was tested at firing TDC, TDC on the exhaust stroke, both BDCs (end of intake, end of power) and between, for an unthrottled diesel, a turbocharged diesel and a throttled gasoline engine at idle, part load and full load (illustrative numbers: e.g. 86-90 mm bore, gauge -0.7 bar at idle intake BDC gives about -0.45 kN against about 0.11 kN of BDC inertia at 800 rpm, so the rod is pulled there, as the claim note says; at 6000 rpm part load about 6-8 kN gas against about 11 kN inertia at firing TDC, so 'inertia can dominate at firing TDC' holds). Q13 was solved from its prompt before reading the criteria: r = 0.065 m, omega = 209.4 rad/s, r omega^2 = 2851 m/s^2, a_TDC = 3601 m/s^2 (367 g), F = 11.5 kN, a_BDC = 2101 m/s^2 (gentler, tilt adds to the crankpin's motion near TDC and opposes it near BDC), x1.69 = 19.5 kN; all match the criteria. The rendered page (http://localhost:8765/l03-page/L03.html) carries every new sentence, with subscripts, and the twice-rpm figure now stands after the rpm bullet. Heywood eq. 13.15 (p. 732) was not re-opened: no citation changed this round and the throttled-BDC point is labelled reasoning. Light pass only on material the diff does not touch."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "de5ce97"
+          },
+          "sources_used": [
+            "heywood-1e: sec. 2.2 pp. 43-45 (text layer), p. 43 page image; eq. 13.15 p. 732 as recorded in L03-C11 (not re-read)",
+            "rendered page http://localhost:8765/l03-page/L03.html (Core definitions, Core mechanism 2-4, Speed and load) at 390 px and 1280 px",
+            "courses/engine-mechanics: lessons/L03.md, pages/L03.html, assessments/L03.json (Q13 v5), claims/L03.json (C11, C16, C23, C25), glossary.json entries listed in the packet"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Every round-1 finding the diff set out to fix is fixed on the rendered page: the BDC statements are limited to a cylinder at or above atmospheric with 'inertia adds compression' first, the firing-TDC conclusion now holds near the boundary, where inertia dominates is back in the running text, Core mechanism 3 names the piston pin and the crankshaft's axis, the lowered label is explained, and Q13 v5 asks for the inertia force as the page defines it (arithmetic re-derived and unchanged). Each changed condition sentence was tested at both TDCs, both BDCs and between, for diesel and throttled gasoline engines across speed and load, and holds. Two new notes only; the untouched leftover notes are carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L03.md Core mechanism 4, case 'Firing TDC (TDC on the compression stroke)'",
+              "description": "The case now opens 'Where it is larger than the inertia force', which makes what follows read as a condition: whenever the gas force exceeds the inertia force, 'inertia subtracts a little, so the rod is strongly in compression'. That is not true near the boundary (a gas force only a little above the inertia force leaves the rod lightly loaded, and the 'Gasoline vs diesel' box says inertia can dominate at firing TDC of a throttled gasoline engine). The conclusion rests on 'The gas force is large', not on the 'Where' clause.",
+              "evidence": "F_rod = pA - ma (eq. 13.15, phi = 0, p. 732): with pA = 12 and ma = 10 units the rod carries 2, not 'strongly' in compression.",
+              "correction": "Recommended: tie 'a little' and 'strongly' to the large gas force, e.g. 'The gas force is large, usually far larger than the inertia force. Then the gas supplies the reversal ... inertia subtracts a little, so the rod is strongly in compression.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L03-F161",
+              "round_found": 1,
+              "resolution": "Firing-TDC case now ends 'inertia subtracts from the push, so the rod is squeezed by less than the gas force alone'; true for any gas force above the inertia force and any speed above zero, including near the boundary. Checked in lessons/L03.md and the rendered page.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Firing-TDC case now ends 'inertia subtracts from the push, so the rod is squeezed by less than the gas force alone'; true for any gas force above the inertia force and any speed above zero, including near the boundary. Checked in lessons/L03.md and the rendered page."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L03.md Core mechanism 3, first paragraph after 'Use the \"Turn the crank\" control'",
+              "description": "With the three bullets cut, 'directly above or below the axis' has no named axis, and the reason a leaning rod reaches less far (its top end is held on the cylinder's center line) is now only in the figure and in the simplification sentence placed after the numbers. The physics is unchanged and the figure draws it; a reader who skips the figure meets 'the axis' and 'the two ends' without the constraint.",
+              "evidence": "L03.md Core mechanism 3; ledger L03-C25 'where' now relies on the figure for the constraint.",
+              "correction": "Optional: write 'the crankshaft axis' and add a few words: 'the piston pin stays on the cylinder's center line, so with the crankpin off to one side the rod has to lean'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L03-F162",
+              "round_found": 1,
+              "resolution": "Core mechanism 3 now opens with the piston pin held on the cylinder's center line because the piston is held in the bore, and says 'the crankshaft's axis'. Rendered page checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Core mechanism 3 now opens with the piston pin held on the cylinder's center line because the piston is held in the bore, and says 'the crankshaft's axis'. Rendered page checked."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "assessments/L03.json Q13 (a) prompt and criterion 5; lessons/L03.md Core definitions, Inertia force",
+              "description": "The diff corrected the definition: the inertia force is now supplied by 'the gas force and the rod between them', and the rod cases add that at firing TDC the gas supplies the reversal. The bank did not change, and Q13(a) still asks for 'the force the rod must supply to reverse those parts', with criterion 5's '(the rod must decelerate and reverse the reciprocating mass)'. Q13 gives no cylinder pressure or crank position, so a learner who has read the corrected page can reasonably ask which TDC is meant, or say the rod supplies only what the gas does not. The intended answer (m × a, about 11.5 kN) is still reachable, but the prompt now contradicts the page it tests.",
+              "evidence": "Q13(a) prompt vs L03.md definition 'The gas force and the rod between them supply it'.",
+              "correction": "Reword Q13(a) to ask for 'the inertia force: the force needed to reverse those parts' (or set it at TDC on the exhaust stroke, where the rod does supply all of it), bump Q13 to version 5, and change criterion 5 to the same wording.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L03-F163",
+              "round_found": 1,
+              "resolution": "Q13 v5 (a) asks for 'the inertia force: the force needed to stop those parts and send them back down'; criterion 5 matches; no crank-position ambiguity remains, since m x a is the same at either TDC. Solved from the prompt first; numbers match the criteria. Ledger C11/C23 record it.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q13 v5 (a) asks for 'the inertia force: the force needed to stop those parts and send them back down'; criterion 5 matches; no crank-position ambiguity remains, since m x a is the same at either TDC. Solved from the prompt first; numbers match the criteria. Ledger C11/C23 record it."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L03.md Core mechanism 4, the 'Gasoline vs diesel' box (rendered: Part 3, after 'Speed and load (simplified)')",
+              "description": "The sentence moved unchanged into a box, but its second half is the general conclusion of the rod section, not a fuel comparison: 'the situations where inertia dominates are mainly TDC on the exhaust stroke and BDC at high rpm'. In a box headed 'Gasoline vs diesel' it reads as an aside a reader may skip, while it is the summary that Q14 and Q17(d) draw on.",
+              "evidence": "Rendered page, Part 3: the box holds both the diesel point and the 'where inertia dominates' conclusion.",
+              "correction": "Keep the diesel point in the box and move 'So the situations where inertia dominates are mainly TDC on the exhaust stroke and BDC at high rpm' back into the running text under 'Speed and load'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L03-F164",
+              "round_found": 1,
+              "resolution": "'At high rpm, inertia dominates mainly at TDC on the exhaust stroke and at BDC, where the gas force is small.' is now in the Speed and load paragraph; the box keeps only the diesel and throttled-gasoline points. Rendered page checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "'At high rpm, inertia dominates mainly at TDC on the exhaust stroke and at BDC, where the gas force is small.' is now in the Speed and load paragraph; the box keeps only the diesel and throttled-gasoline points. Rendered page checked."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L03.md 'Worked example: wide and short, or narrow and tall?', stage 2, step 2",
+              "description": "The step now links to L02's 'Torque and power' for the turn from 1000 J a cycle into torque. The same division (work per cycle ÷ 12.57) is written twice on this page: in Core definitions and in 'Torque follows displacement', directly above the example. Sending the reader to another page for one division breaks the worked example's flow, and the step now shows no working for its answer.",
+              "evidence": "Rendered stage 2: 'Lesson 2 turned the same 1000 joules a cycle into torque: about 80 newton-meters.'",
+              "correction": "Write the one line inline ('average torque = work per cycle ÷ 12.57: 1000 ÷ 12.57 ≈ 80 N m, as in Torque follows displacement'), and keep the link to Lesson 2 only as a 'see also'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F165",
+              "round_found": 1,
+              "resolution": "Unchanged: stage 2 step 2 of 'wide and short, or narrow and tall?' still links to L02 for 1000 J to about 80 N m with no working shown. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged: stage 2 step 2 of 'wide and short, or narrow and tall?' still links to L02 for 1000 J to about 80 N m with no working shown. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "pages/L03.html, worked examples 1-3 ('Try each one yourself first...' and the collapsed steps)",
+              "description": "Each 'The idea to keep' sits inside its own collapsed item among the steps. A learner who solves the example unaided, as the new reading instruction invites, has no reason to open the steps and may never see the takeaway, which is the one line meant to be kept.",
+              "evidence": "Rendered collapsibles include 'The idea to keep' three times, after the stage items.",
+              "correction": "Show 'The idea to keep' open, below the collapsed steps.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F166",
+              "round_found": 1,
+              "resolution": "Unchanged and, per the course notes, outside this round (shared page kit): 'The idea to keep' stays folded. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged and, per the course notes, outside this round (shared page kit): 'The idea to keep' stays folded. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L03.md Core definitions, symbol lines (F_gas, a_TDC, a_BDC, F_inertia; later N_max, Ū_max, V_D)",
+              "description": "The trim removed L03's only explanation of the small lowered labels ('The small, lowered word gas after the F says which force this is...'). Lesson 2 uses them without explaining them (leftover L03-F156), so the course now explains them nowhere. Assuming basic algebra probably covers this, so it is a note; it is the only notation the trim left unexplained that an algebra course does not always teach.",
+              "evidence": "Diff lines removed from Core definitions; L02.md uses V_s and V_D without saying what the lowered label means.",
+              "correction": "Optional: one short clause at the first F_gas ('the small lowered word names which force').",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L03-F167",
+              "round_found": 1,
+              "resolution": "First symbol line now adds 'The small lowered word after the F says which force it is.'; F_gas, F_rod render as subscripts on the page.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "First symbol line now adds 'The small lowered word after the F says which force it is.'; F_gas, F_rod render as subscripts on the page."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L03.md Core mechanism 4, 'At BDC' ('Only the rod can push it up, and the rod is also holding up the gas force')",
+              "description": "Light pass only, for the technical reviewer: in a throttled gasoline engine the cylinder is below atmospheric at BDC at the end of the intake stroke, so the gauge pressure, and the gas force, is slightly negative and pulls the piston up a little. 'Only the rod' and 'holding up the gas force' are then not exact at every BDC. The amount is small and the page names throttled gasoline engines elsewhere, so this does not change any answer.",
+              "evidence": "Glossary 'Throttle': partly closed, it holds the pressure after it below atmospheric.",
+              "correction": "If wanted: 'Almost all of that push comes from the rod; it also holds up whatever gas force there is.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L03-F168",
+              "round_found": 1,
+              "resolution": "Both BDC statements now carry 'With the cylinder at or above atmospheric'; 'inertia adds compression: the rod carries the gas force plus the inertia force' stands first and is true at every BDC (F_rod = pA + m a_BDC with signed p). Checked a throttled idle BDC numerically (rod pulled, consistent with C11's note). See the new B note on the wording at exactly atmospheric.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Both BDC statements now carry 'With the cylinder at or above atmospheric'; 'inertia adds compression: the rod carries the gas force plus the inertia force' stands first and is true at every BDC (F_rod = pA + m a_BDC with signed p). Checked a throttled idle BDC numerically (rod pulled, consistent with C11's note). See the new B note on the wording at exactly atmospheric."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l02-figures.js:257-259 (built L02.html, swept-volume figure panel)",
+              "description": "Carried, not re-checked (former L03-F156, which carried L03-F154 and L03-F143): The builder change sets V_s and V_c as subscripts in L02's lesson text, but the figure panel next to that text still shows the raw 'V_s + V_c', 'V_c alone' and 'V_s = (π/4) × B² × S'. So the same page now writes the same symbol two ways, and only one of them has the underscore. Unlike L03, L02 also never tells the reader what the lowered label means.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Render the figure panel's symbols as subscripts too, and explain the lowered label once.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F169",
+              "round_found": 1,
+              "resolution": "Carried, unchanged, not re-checked (L02 figure panel symbols).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, unchanged, not re-checked (L02 figure panel symbols)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L03.md 'Practice questions the tutor asks', 'On your own: working backwards from a requirement'; L03-O4",
+              "description": "Re-checked because the diff moved this exercise into the new tutor-only section (former L03-F157, which carried L03-F152, L03-F140 and L03-F141): still present. The only independent O4 practice is a compute step on the speed limit and the displacement geometry. Torque proportional to displacement, power per piston area and judging 'long stroke = more torque' are seen only in the fully worked example before Q15(b)-(d) and Q16(c)-(d). Acceptable while advancement lets O4 stay 'developing'.",
+              "evidence": "Exercise text unchanged; now under the 'Practice questions the tutor asks' heading.",
+              "correction": "Optional: add one tutor question that has the learner judge a 'long stroke = torque' claim with different numbers from Q15 and Q16.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F170",
+              "round_found": 1,
+              "resolution": "Carried, unchanged, not re-checked (the tutor-only O4 practice is untouched by this diff).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, unchanged, not re-checked (the tutor-only O4 practice is untouched by this diff)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L03.md Check for understanding; assessments/L03.json Q15, Q17",
+              "description": "Re-checked because the diff touched worked example 3 (former L03-F158, which carried L03-F151 and L03-F139): still present. The Check note still says every bank item uses different numbers and a different case from the worked examples, while Q15 reuses the 115 mm bore and 127 mm stroke of 'wide and short, or narrow and tall?' and Q17 its 100 mm bore, and Q15 is the same kind of case (two equal-displacement bore/stroke designs). The operations differ (Q15 fixes the rpm; the example fixes the mean piston speed), so nothing leaks.",
+              "evidence": "Worked example 3 table (100/127, 115/96) vs Q15 (105/127, 115/106) and Q17 (100 mm bore).",
+              "correction": "Soften the Check note ('different numbers or a different operation') or change Q15's dimensions at its next version.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F171",
+              "round_found": 1,
+              "resolution": "Carried, unchanged, not re-checked; the Check note still reads 'different numbers and a different case' (lessons/L03.md line 311).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, unchanged, not re-checked; the Check note still reads 'different numbers and a different case' (lessons/L03.md line 311)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q15 criterion 1, Q16 criteria (a) and (e)",
+              "description": "Carried, not re-checked (former L03-F159, which carried L03-F153 and L03-F142): Q15's criterion 1 still writes '2 x L x N', and Q16's criteria still use '/(2L)' and 'proportional to 1/L', while the lesson writes the stroke as S. Learners never see the criteria and ledger C33 records the difference, but a tutor reading a criterion aloud would use a letter the page no longer uses for the stroke.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Write S for the stroke in the criteria at the items' next version.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F172",
+              "round_found": 1,
+              "resolution": "Carried, unchanged, not re-checked (Q15/Q16 criteria untouched).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, unchanged, not re-checked (Q15/Q16 criteria untouched)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q12(b) criterion 3; lessons/L03.md Prerequisite 2, 'Going back from an area to a bore'",
+              "description": "Re-checked because the diff shortened that line (former L03-F160, which carried L03-F155 and L03-F144): still present. The page still teaches the step from an area back to a bore, so a learner can answer Q12(b) by doubling the area and converting back (2 × 0.0095 m², ÷ 0.7854, square root, about 156 mm) without naming the √2 factor. Criterion 3 is written for the √2 route ('doubling force needs bore x sqrt(2)'), so a tutor could mark a correct, independent answer as partial. Not a leak: the learner still has to see that twice the force needs twice the area, not twice the bore.",
+              "evidence": "Rendered Prerequisite 2: 'divide the area by π ÷ 4, which is about 0.7854, and take the square root.'",
+              "correction": "Let criterion 3 accept either route: twice the area, then back to a bore, or bore × √2.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F173",
+              "round_found": 1,
+              "resolution": "Carried, unchanged, not re-checked (Q12 criterion 3 untouched).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, unchanged, not re-checked (Q12 criterion 3 untouched)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L03.md Core mechanism 4, 'At BDC' paragraph (pages/L03.html line 137)",
+              "description": "The new condition reads 'With the cylinder at or above atmospheric, the gas force pushes the other way'. At exactly atmospheric the gauge gas force is zero, so it does not push either way, and the page never says when the cylinder is below atmospheric, so a novice meets a condition with no example of the other case. Nothing taught is wrong: the BDC case states the rule that holds at every BDC.",
+              "evidence": "Gauge p = 0 at atmospheric gives F_gas = 0; the throttled-intake case appears only in claim L03-C11's note.",
+              "correction": "Optional: 'With the cylinder at or above atmospheric, any gas force pushes toward the crank, so only the rod can push it up ... (in a throttled gasoline engine the cylinder can be a little below atmospheric at the end of the intake stroke)'.",
+              "status": "open",
+              "id": "L03-F174",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q13 criterion 5",
+              "description": "Criterion 5 now ends with a parenthesis, '(at TDC the gas force and the rod between them supply it)'. It reads as context for the tutor, but a tutor reading criteria literally could expect the learner to state it and mark an answer that uses m x a correctly as partial. Q13 is about the inertia force, not the rod's share.",
+              "evidence": "Criterion 5: 'States or uses that the inertia force = mass x acceleration: ... (at TDC the gas force and the rod between them supply it)'.",
+              "correction": "At the next version, mark the parenthesis as not required, e.g. '(context, not required: at TDC ...)', or move it to the item's notes.",
+              "status": "open",
+              "id": "L03-F175",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L03.md 'Worked example: wide and short, or narrow and tall?', stage 2, step 2",
+              "description": "Carried, unchanged (L03-F165): the step links to L02 for the turn from 1000 J a cycle into about 80 N m and shows no working, though the same division is on this page twice.",
+              "evidence": "Step 2 text unchanged since 158e0a9.",
+              "correction": "Write 'average torque = work per cycle / 12.57: 1000 / 12.57 = about 80 N m', keeping the L02 link as see-also.",
+              "status": "open",
+              "id": "L03-F176",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "pages/L03.html worked examples 1-3, 'The idea to keep'",
+              "description": "Carried, unchanged (L03-F166): the takeaway sits in a folded item that a learner who solved the example unaided may never open. Deferred by the course owner to the shared page kit.",
+              "evidence": "details class 'keep', unchanged.",
+              "correction": "When the page kit is next changed, show 'The idea to keep' open below the collapsed steps.",
+              "status": "open",
+              "id": "L03-F177",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l02-figures.js:257-259 (built L02.html)",
+              "description": "Carried, unchanged, not re-checked (L03-F169): the L02 figure panel writes V_s and V_c raw while L02's text sets them as subscripts.",
+              "evidence": "Outside this diff.",
+              "correction": "Render the panel's symbols as subscripts too.",
+              "status": "open",
+              "id": "L03-F178",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L03.md 'On your own: working backwards from a requirement'; L03-O4",
+              "description": "Carried, unchanged, not re-checked (L03-F170): the only independent O4 practice is a compute step; judging 'long stroke = more torque' is seen only in the worked example before Q15(b)-(d) and Q16(c)-(d).",
+              "evidence": "Outside this diff.",
+              "correction": "Optional: one tutor question judging a 'long stroke = torque' claim with new numbers.",
+              "status": "open",
+              "id": "L03-F179",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L03.md Check for understanding; assessments/L03.json Q15, Q17",
+              "description": "Carried, unchanged, not re-checked (L03-F171): the Check note says every bank item uses different numbers and a different case, while Q15 reuses the worked example's 115 mm and 127 mm and Q17 its 100 mm bore; operations differ, nothing leaks.",
+              "evidence": "lessons/L03.md line 311, unchanged.",
+              "correction": "Soften to 'different numbers or a different operation', or change Q15's dimensions at its next version.",
+              "status": "open",
+              "id": "L03-F180",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q15 criterion 1, Q16 criteria (a) and (e)",
+              "description": "Carried, unchanged, not re-checked (L03-F172): criteria write L for the stroke; the lesson writes S.",
+              "evidence": "Outside this diff.",
+              "correction": "Write S at the items' next version.",
+              "status": "open",
+              "id": "L03-F181",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q12(b) criterion 3",
+              "description": "Carried, unchanged, not re-checked (L03-F173): criterion 3 is written for the sqrt(2) route; the page also teaches area-back-to-bore, a correct independent route a tutor could mark partial.",
+              "evidence": "Outside this diff.",
+              "correction": "Accept either route in criterion 3.",
+              "status": "open",
+              "id": "L03-F182",
+              "round_found": 2
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-16T23:19:34+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "bb6a5b6e7971d7ee979fe68e4249daf9b387194b2787687cbebec5121f00af2d",
+        "notes": "",
+        "open_findings": [
+          "L03-F165",
+          "L03-F166",
+          "L03-F169",
+          "L03-F170",
+          "L03-F171",
+          "L03-F172",
+          "L03-F173",
+          "L03-F174",
+          "L03-F175",
+          "L03-F176",
+          "L03-F177",
+          "L03-F178",
+          "L03-F179",
+          "L03-F180",
+          "L03-F181",
+          "L03-F182"
+        ]
+      }
     }
   ]
 }
