@@ -475,8 +475,391 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T08:25:58+00:00",
+          "content_hash": "b2482c9191972e83c14f1c8a1efdf4604c774b74b1f27332ecd1b0c801a9308a",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "c406933",
+            "notes": "Delta review, round 2, sole reviewer of L06 this round (all gates). Read in worktree C:/src/tutorkit/.claude/worktrees/worked-text (branch worked-text). git diff c406933 for L06.md, claims/L06.json and assessments/L06.json matches the packet's diff exactly; the bank is unchanged. Re-did all worked-example arithmetic. Checked how tools/build_site.py revealWorked closes steps (list items with an italic lead, and paragraphs whose lead ends in '?', are closed; 'Units:' and 'The idea to keep:' stay open). Checked L03 for the referenced guided practice and its 1 + 1/R formula. No source pages re-read: no number, formula or source-backed fact changed; newly mapped lines were checked against the claim texts and the approved glossary. Carried notes were not re-checked, per the packet."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "courses/engine-mechanics/lessons/L06.md: lines 120-175 (worked examples and practice, current)",
+            "courses/engine-mechanics/claims/L06.json: L06-C10, C11, C12, C13, C14, C15 (text and note)",
+            "courses/engine-mechanics/assessments/L06.json: Q31-Q36 prompts (unchanged since c406933)",
+            "courses/engine-mechanics/lessons/L03.md: lines 60-65, 185-191, 208-217 (the 1 + 1/R formula; 'Guided practice, with your tutor: a tractor-type diesel', 2200 rpm, about 4 000 m/s^2 and about 10 kN)",
+            "courses/engine-mechanics/glossary.json (as given in the packet): Angular speed, Crank radius, Rod ratio",
+            "tools/build_site.py: revealWorked, lines 1001-1133 (which lines are closed steps)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The reworded one-cylinder worked example keeps every given value, number, unit, direction and step order; the arithmetic re-done line by line holds (209.44 rad/s, 2 630.9 m/s^2, 6 575 N, 1 643.75 N, 8 219 N, 4 931 N, 3 287.5 m/s^2, 8 220 N, 1.21 x 8.2 = 9.92 kN). All three round-1 findings on this example (F062, F063, F069) are fixed, and the newly mapped lines (step 5 to C11, step 6 to C10/C12, the speed-squared check to C14, the closing line to C10/C11/C13) are supported. One new note: the closing 'The idea to keep' line stays open and states the answer to the first closed step and the rule of step 6. Eight earlier notes are carried unchanged.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md:133 (step 2) and change manifest",
+              "description": "The manifest maps the new phrase '6.2832, the radians in one turn' to L06-C15, but C15's text only lists the result (209.4 radians per second); it does not state that one turn is 2 pi radians. The fact is correct and is backed by the approved glossary entry 'Angular speed' (omega = 2 pi x turns per second), so the wording is supported, just not by the claim named.",
+              "evidence": "glossary Angular speed: 'One turn is 2π radians'; C15 text gives only '209.4 radians per second'",
+              "correction": "Optional: map the line to the glossary entry (or add 'one turn is 2 pi radians' to C15's note).",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F062",
+              "round_found": 1,
+              "resolution": "The manifest now marks step 2 ('Multiply by 6.2832, the radians in one turn') as framing and names the approved glossary entry 'Angular speed' (one turn is 2 pi radians) as its support. 2 pi = 6.28319, so the wording is right and the mapping now names its real support.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The manifest now marks step 2 ('Multiply by 6.2832, the radians in one turn') as framing and names the approved glossary entry 'Angular speed' (one turn is 2 pi radians) as its support. 2 pi = 6.28319, so the wording is right and the mapping now names its real support."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md:145 ('The idea to keep') and change manifest",
+              "description": "The closing line's first sentence ('only the parts that move up and down count here') is mapped to C10 and C11, which give the sizes of the up-and-down force but not why the other forces drop out; that reason comes from C13 (gas force cancels inside the engine) and the counterweight claim behind Core mechanism 1, as the 'Which forces count here?' step says. The statement is correct and limited by 'here'; the mapping is incomplete only. Likewise step 6 is mapped to C12 as well as C10; C11 alone carries 'peak divided by the rod ratio', and the C12 mapping is harmless.",
+              "evidence": "C11: twice-per-turn wave peaks at m r omega^2 / R; C13 where now names this worked example's 'Which forces count here?' step",
+              "correction": "Optional: add C13 to the closing line's mapping.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F063",
+              "round_found": 1,
+              "resolution": "The closing line is now mapped to C10, C11 and C13, and C13's 'where' names 'Which forces count here?' and The idea to keep. Step 6 is still mapped to C10 and C12 (C11 states m r omega^2 / R most directly); C10's cos 2theta / R term supports it as well, and round 1 already judged this harmless. The reason the rotating parts drop out comes from Core mechanism 1's counterweight claims, not from C10/C11/C13; the closing line says 'here' and the step above it gives that reason, so no new finding.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The closing line is now mapped to C10, C11 and C13, and C13's 'where' names 'Which forces count here?' and The idea to keep. Step 6 is still mapped to C10 and C12 (C11 states m r omega^2 / R most directly); C10's cos 2theta / R term supports it as well, and round 1 already judged this harmless. The reason the rotating parts drop out comes from Core mechanism 1's counterweight claims, not from C10/C11/C13; the closing line says 'here' and the step above it gives that reason, so no new finding."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 status and kind)",
+              "description": "Carried, not re-checked (former L06-F057): C46 is 'reasoning' / 'simplified-model', but its first sentence (mechanics often call the part a harmonic balancer) does not follow from any cited principle: it is the tutor's general knowledge, as the note itself says. sources/README.md defines 'reasoning' as following from cited principles with the chain written out. Only the last sentence ('can mislead ... not to balance') is reasoning, from C30. The honesty is all in the note and on the page, and L08-C05 set the same pattern, so this is a labelling point only.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: relabel or split C46 if the ledger convention is tightened.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F064",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: C46 is untouched by this diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: C46 is untouched by this diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 text); lessons/L06.md:183",
+              "description": "Carried, not re-checked (former L06-F058): C46 says 'none of the catalogued sources uses it', but the catalog includes three sources that are not acquired (engine-manual, navedtra-14264c, openstax-university-physics) and so were never searched; the grep in the note covers the acquired texts only. The page's 'none of our sources uses it' has the same reach. The lesson's own advice to check the engine manual's name makes the gap harmless for the learner.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: say 'none of the acquired sources'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F065",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: C46 and line 183 are untouched by this diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: C46 and line 183 are untouched by this diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md:183 (last sentence of 'A name you will hear')",
+              "description": "Carried, not re-checked (former L06-F059): 'The damper's job is to absorb twisting, not to balance the crankshaft' is stated without qualification, while C30 and C46's note record that some engines are said to carry a balance weight on the damper; on such an engine the part does both. The very next paragraph ('normally', balance weight from the manual) supplies the hedge, so a reader of the whole chunk is not misled.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: optional hedge in that sentence.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F066",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: line 183 is untouched by this diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: line 183 is untouched by this diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C45 note)",
+              "description": "Carried, not re-checked (former L06-F060): Still present (former L06-F036; C45 is unchanged since cca6930): the note defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. Correct for a free body, but neither cited section (OpenStax 9.1, 9.2) defines center of mass.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: cite a section that defines center of mass, or mark that sentence as reasoning.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F067",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: C45 is untouched by this diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: C45 is untouched by this diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C41 where)",
+              "description": "Carried, not re-checked (former L06-F061): Still present (former L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4. The numbers C41 checks are unchanged and correct.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "As before: update the 'where' to Q32 version 4 or drop the version.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F068",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: C41 is untouched by this diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: C41 is untouched by this diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:141 and :143 (worked example 'one cylinder', the two check steps)",
+              "description": "Shown closed, the lead 'Does L03's way agree?' does not say what is being compared (L03's TDC formula, crank radius x angular speed squared x (1 + 1/R), against the sum of the two parts), and 'Does the TDC force fit L03's figure?' uses 'figure' for a number while L03 also has a drawn figure of the inertia force ('Piston acceleration over one turn'), so a novice may go looking for a drawing. The body of each step makes the meaning clear once opened; nothing is wrong, the leads are just weaker than the others at standing alone.",
+              "evidence": "Closed leads read alone: 'Does L03's way agree?'; 'Does the TDC force fit L03's figure?'. L03.md line 90 names the figure 'Piston acceleration over one turn'.",
+              "correction": "Optional: e.g. 'Does L03's formula for the TDC force give the same answer?' and 'Does it fit the 10 kN L03 found at 2200 rpm?' (or 'L03's result').",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F069",
+              "round_found": 1,
+              "resolution": "The leads are now 'Does L03's formula give the same at TDC?' and 'Does the TDC force fit L03's result?'. Each says what is compared and no longer uses 'figure'. L03 has the formula (L03.md:63, 1 + 1 / R at TDC) and the result (guided practice, about 10 kN at 2200 rpm). Neither lead gives away its outcome ('The same', 'It agrees').",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The leads are now 'Does L03's formula give the same at TDC?' and 'Does the TDC force fit L03's result?'. Each says what is compared and no longer uses 'figure'. L03 has the formula (L03.md:63, 1 + 1 / R at TDC) and the result (guided practice, about 10 kN at 2200 rpm). Neither lead gives away its outcome ('The same', 'It agrees')."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:195 (Shop connection, first bullet)",
+              "description": "Carried, not re-checked (former L06-F054): The reworded sentence now opens 'whether the engine you are working on has a vibration damper' but still ends 'the manual shows where it is on this engine'. It reads correctly ('this engine' refers back to the engine being worked on), so nothing is wrong, but it is the one job-specific phrasing left in a line this delta generalised, and the manifest records only the first half.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "Optional, as before.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F070",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the Shop connection is untouched by this diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the Shop connection is untouched by this diff."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json (Q32 v4, criterion (d), last sentence)",
+              "description": "Carried, not re-checked (former L06-F055): Carried, not re-checked (former L06-F047): Still present (former L06-F038; the bank is unchanged since cca6930): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes, but does not say whether that question is METHOD section 3's uncounted clarifying question or a counted hint, so tutors could record the same answer differently.",
+              "evidence": "Carried from the previous cycle; the bank is unchanged since c406933.",
+              "correction": "Optional, as before: say whether the follow-up counts as a hint.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F071",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the bank is unchanged since c406933 (git diff is empty).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the bank is unchanged since c406933 (git diff is empty)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md (Core mechanism chunk)",
+              "description": "Carried, not re-checked (former L06-F056): Carried, not re-checked (former L06-F048): Still present (former L06-F046): Still present (former L06-F039/F030; this chunk is unchanged): the Core mechanism chunk is about 810 learner words plus the optional symbols block and two figures, the longest and densest chunk, though still within the plan's 'not much over 800 words'. The changed twisting chunk is about 650 words, so the change does not add to this.",
+              "evidence": "Carried from the previous cycle; the Core mechanism chunk is not touched by this diff.",
+              "correction": "Optional, as before.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F072",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the Core mechanism chunk is untouched by this diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the Core mechanism chunk is untouched by this diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:145 ('The idea to keep', worked example 'one cylinder')",
+              "description": "The closing line is plain text, so revealWorked leaves it open while every step above it is closed. Its first sentence answers the first closed step ('Which forces count here?' is answered by 'only the parts that move up and down count here'), and its second gives step 6's rule (the twice-per-turn part is the once-per-turn size divided by the rod ratio). This goes against the manifest's statement that text left open does not give away what a closed step works out. The harm is small: both facts are taught in Core mechanism 1-3 before the example, no number is given away, the line comes after the steps, and no assessment item is affected.",
+              "evidence": "tools/build_site.py:1007 keeps the text after the steps as it is. Line 145: 'only the parts that move up and down count here'. Line 131 lead: 'Which forces count here?'",
+              "correction": "Optional: phrase the takeaway as a method that does not state the step results (for example, 'decide first which forces count, then work out the once-per-turn size; the twice-per-turn part follows from it'), or accept that the takeaway is designed to restate the result and narrow the manifest's general statement to match.",
+              "status": "open",
+              "id": "L06-F073",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 status and kind)",
+              "description": "Carried, not re-checked (former L06-F064): Carried, not re-checked (former L06-F057): C46 is 'reasoning' / 'simplified-model', but its first sentence (mechanics often call the part a harmonic balancer) does not follow from any cited principle: it is the tutor's general knowledge, as the note itself says. sources/README.md defines 'reasoning' as following from cited principles with the chain written out. Only the last sentence ('can mislead ... not to balance') is reasoning, from C30. The honesty is all in the note and on the page, and L08-C05 set the same pattern, so this is a labelling point only.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "As before: relabel or split C46 if the ledger convention is tightened.",
+              "status": "open",
+              "id": "L06-F074",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C46 text); lessons/L06.md:183",
+              "description": "Carried, not re-checked (former L06-F065): Carried, not re-checked (former L06-F058): C46 says 'none of the catalogued sources uses it', but the catalog includes three sources that are not acquired (engine-manual, navedtra-14264c, openstax-university-physics) and so were never searched; the grep in the note covers the acquired texts only. The page's 'none of our sources uses it' has the same reach. The lesson's own advice to check the engine manual's name makes the gap harmless for the learner.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "As before: say 'none of the acquired sources'.",
+              "status": "open",
+              "id": "L06-F075",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md:183 (last sentence of 'A name you will hear')",
+              "description": "Carried, not re-checked (former L06-F066): Carried, not re-checked (former L06-F059): 'The damper's job is to absorb twisting, not to balance the crankshaft' is stated without qualification, while C30 and C46's note record that some engines are said to carry a balance weight on the damper; on such an engine the part does both. The very next paragraph ('normally', balance weight from the manual) supplies the hedge, so a reader of the whole chunk is not misled.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "As before: optional hedge in that sentence.",
+              "status": "open",
+              "id": "L06-F076",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C45 note)",
+              "description": "Carried, not re-checked (former L06-F067): Carried, not re-checked (former L06-F060): Still present (former L06-F036; C45 is unchanged since cca6930): the note defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. Correct for a free body, but neither cited section (OpenStax 9.1, 9.2) defines center of mass.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "As before: cite a section that defines center of mass, or mark that sentence as reasoning.",
+              "status": "open",
+              "id": "L06-F077",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L06.json (L06-C41 where)",
+              "description": "Carried, not re-checked (former L06-F068): Carried, not re-checked (former L06-F061): Still present (former L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4. The numbers C41 checks are unchanged and correct.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "As before: update the 'where' to Q32 version 4 or drop the version.",
+              "status": "open",
+              "id": "L06-F078",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md:195 (Shop connection, first bullet)",
+              "description": "Carried, not re-checked (former L06-F070): Carried, not re-checked (former L06-F054): The reworded sentence now opens 'whether the engine you are working on has a vibration damper' but still ends 'the manual shows where it is on this engine'. It reads correctly ('this engine' refers back to the engine being worked on), so nothing is wrong, but it is the one job-specific phrasing left in a line this delta generalised, and the manifest records only the first half.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "Optional, as before.",
+              "status": "open",
+              "id": "L06-F079",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/assessments/L06.json (Q32 v4, criterion (d), last sentence)",
+              "description": "Carried, not re-checked (former L06-F071): Carried, not re-checked (former L06-F055): Carried, not re-checked (former L06-F047): Still present (former L06-F038; the bank is unchanged since cca6930): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes, but does not say whether that question is METHOD section 3's uncounted clarifying question or a counted hint, so tutors could record the same answer differently.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "Optional, as before: say whether the follow-up counts as a hint.",
+              "status": "open",
+              "id": "L06-F080",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L06.md (Core mechanism chunk)",
+              "description": "Carried, not re-checked (former L06-F072): Carried, not re-checked (former L06-F056): Carried, not re-checked (former L06-F048): Still present (former L06-F046): Still present (former L06-F039/F030; this chunk is unchanged): the Core mechanism chunk is about 810 learner words plus the optional symbols block and two figures, the longest and densest chunk, though still within the plan's 'not much over 800 words'. The changed twisting chunk is about 650 words, so the change does not add to this.",
+              "evidence": "Carried from round 1; not re-checked.",
+              "correction": "Optional, as before.",
+              "status": "open",
+              "id": "L06-F081",
+              "round_found": 2
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-16T08:26:05+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "b2482c9191972e83c14f1c8a1efdf4604c774b74b1f27332ecd1b0c801a9308a",
+        "notes": "",
+        "open_findings": [
+          "L06-F064",
+          "L06-F065",
+          "L06-F066",
+          "L06-F067",
+          "L06-F068",
+          "L06-F070",
+          "L06-F071",
+          "L06-F072",
+          "L06-F073",
+          "L06-F074",
+          "L06-F075",
+          "L06-F076",
+          "L06-F077",
+          "L06-F078",
+          "L06-F079",
+          "L06-F080",
+          "L06-F081"
+        ]
+      }
     }
   ]
 }

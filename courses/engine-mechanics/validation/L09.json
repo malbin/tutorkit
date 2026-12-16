@@ -1501,8 +1501,409 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T08:26:03+00:00",
+          "content_hash": "61f1de34eb90be030d2153b0d94ffd3bdf11d07dccd3f753f537967704076f47",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "13bbd45",
+                "notes": "Delta review of the worked-example rewording since 13bbd45, read in the worked-text worktree (HEAD 030097a); the diff of the three artifact files against 13bbd45 matches the packet. Gate A examined in depth: every changed line compared with the 13bbd45 text (git show), the two moved given values compared word for word, every manifest mapping checked against its claim text, all arithmetic re-done by hand (12 deg/ms, 30 deg, 14 deg BTDC; 32.5 J and 5 J; 1 - r^-0.3 = 0.4641, 0.4988, 0.5647, gains 3.47 and 6.59 points), and every renamed cross-reference resolved to an existing title (including L02's 'how much space is left at the top?'). No source pages were re-read: no claim text or citation changed in substance, only 'where' fields and example names. Gates B-D given a light pass only; a teaching reviewer covers them this round, so their leftover notes are not carried here. study.py validate runs with warnings only, none on L09."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "13bbd45",
+                "notes": "Delta review of the diff since 13bbd45, read in the worktree C:/src/tutorkit/.claude/worktrees/worked-text (branch worked-text, HEAD 030097a). Gates B, C and D examined in depth: every changed line of lessons/L09.md (worked examples 'one cylinder, two engines', 'pumping work at light load', 'from time to crank degrees', 'what a higher compression ratio buys', the renamed practices, and the tutor-note and Core-mechanism cross-references), Q54 v4 criteria (d)-(e), and the bank items the worked examples sit next to (Q51, Q52, Q55). Checked how the page closes steps (tools/build_site.py revealWorked, lines 1001-1116): a numbered-list item with an italic lead, or a paragraph whose lead ends in '?', becomes a closed step, so the new '*How big are the two gains?*' paragraph is closed and 'What the model leaves out', the simplification line and 'The idea to keep' lines stay open. Re-did all arithmetic in the changed lines (12 deg/ms, 30 deg, 14 deg BTDC; 32.5 J and 5 J; 1 - r^-0.3 = 0.4641, 0.4988, 0.5647, gains 3.5 and 6.6 points). Every moved given value (0.95 bar absolute, 2.5 ms, about 16 deg ATDC) is stated exactly as before, and the step that uses it still carries it. Every step lead stands alone as a question and gives away no result. No worked example now performs a bank item's operation beyond what round 1 recorded (F033, F034). Every cross-reference by title points at an existing example or practice. Gate A: noticed only, not examined in depth; a technical reviewer covers it this round, so Gate A leftover notes are not carried here (their status is listed in verified_previous from a light check).",
+                "gates_in_depth": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "13bbd45"
+          },
+          "sources_used": [
+            "git 13bbd45: courses/engine-mechanics/lessons/L09.md (old wording of the changed lines, for the given values 0.95 bar and 2.5 ms / 16 deg ATDC)",
+            "courses/engine-mechanics/lessons/L09.md (current), L02.md worked-example titles",
+            "courses/engine-mechanics/claims/L09.json (C23, C26, C27, C30, C50, C55, C57 current text and where)",
+            "courses/engine-mechanics/assessments/L09.json (Q52 prompt and criteria, Q54 v4)",
+            "courses/engine-mechanics/curriculum.json (L09 plan_note)",
+            "none for the changed material: the diff is rewording and cross-reference changes with no new sourced claim in the teaching focus; arithmetic re-done by hand",
+            "repository: courses/engine-mechanics/lessons/L09.md lines 75-200; assessments/L09.json Q51, Q52, Q54, Q55; claims/L09.json (C27, C57 light check); curriculum.json L08 and L09 plan_notes (light check); tools/build_site.py lines 1001-1120 (how worked-example steps are closed)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The two moved given values are stated exactly as before: 0.95 bar absolute (illustrative), with the 'a little below atmospheric while the air flows in' gloss kept in step 4, and the 2.5 ms burn (illustrative) from spark to peak with the peak wanted about 16 deg ATDC, with 'Heywood's rule' kept in step 3. No open text gives away a closed step's result. The newly mapped lines are supported: step 1 by L09-C27 (which fixes L09-F029), step 3 of the pumping example by L09-C26, and the openings by L09-C30, C55 and C50. All arithmetic re-done and correct. The only Gate A leftover is the bookkeeping note L09-F030 (C57 wording, C23 'where', Q52 letters in the plan_note), which is not learner-facing. | The reworded worked examples keep every number, unit, condition and step order; the moved given values are exact; each step lead is a stand-alone question that hands over nothing; and the gains in the compression-ratio example are now a closed step, so no open text gives away a closed step's result. No new defect was found in Gates B-D. The one open minor finding is the unchanged Q52(e) rubric, whose full credit asks for more than the prompt asks (former F031/F032); the remaining items are notes.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L09.md, 'Worked example: pumping work at light load' step 1; change manifest entry mapping it to L09-C30",
+              "description": "The step's new reason ('so that the answer comes out in joules') is backed by L09-C27 and Prerequisites taught here 3 (pressure in pascals times volume in cubic meters gives joules), not by L09-C30, which records only this example's numbers. The statement is correct; only the mapping is imprecise.",
+              "evidence": "L09-C27 text: steady pressure through one stroke does work = pressure x swept volume; Prerequisites 3 states the joules/pascals/cubic-meters rule. L09-C30 states the illustrative arithmetic only.",
+              "correction": "Map the line to L09-C27 (optionally also C30), or add 'Worked example: pumping work at light load' to L09-C27's 'where'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L09-F029",
+              "round_found": 1,
+              "resolution": "The manifest now maps step 1 ('Which units should you use?') to L09-C27, and C27's 'where' now lists 'Worked example: pumping work at light load (step 1)'. C27 (pressure x swept volume in Pa and m3 gives work) supports 'so that the answer comes out in joules'. | Gate A, light check only. The manifest now maps the step 'Which units should you use?' to L09-C27, and C27's 'where' lists 'Worked example: pumping work at light load (step 1)'. Final word is the technical reviewer's.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The manifest now maps step 1 ('Which units should you use?') to L09-C27, and C27's 'where' now lists 'Worked example: pumping work at light load (step 1)'. C27 (pressure x swept volume in Pa and m3 gives work) supports 'so that the answer comes out in joules'. | Gate A, light check only. The manifest now maps the step 'Which units should you use?' to L09-C27, and C27's 'where' lists 'Worked example: pumping work at light load (step 1)'. Final word is the technical reviewer's."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L09.json L09-C57 text and L09-C23 'where'; curriculum.json L09 plan_note",
+              "description": "Re-checked (former L09-F025; the diff touched C57 and C23). Still present: C57's text still says the advance grows 'about 1.6 times for twice the speed', which invites confusion with C56's 1.6 times at four times the speed (the arithmetic 22/14 = 1.57 is right); C23's 'where' still omits Q52(e); the plan_note still uses old letters ('Q52(c) runs the pumping work backwards' is now Q52(d); 'Q52(b) accepts the page's reason for the diesel' is now Q52(c)) and old running numbers ('practice step 4', 'partly guided 6'), which the page no longer uses. Not learner-facing.",
+              "evidence": "Current claims/L09.json C57 and C23; curriculum.json line 1771.",
+              "correction": "Reword C57 to 'from 14 to 22 degrees, less than the 28 that proportion would give'; add Q52(e) to C23's 'where'; update the plan_note's letters and replace running numbers with titles.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F030",
+              "round_found": 1,
+              "resolution": "Re-checked against the current files. C57's text still says 'about 1.6 times for twice the speed' (22/14 = 1.57, arithmetic right but easy to confuse with C56's 1.6 at four times the speed). C23's 'where' still omits Q52(e). The plan_note still says 'Q52(c) runs the pumping work backwards' (now Q52(d)) and 'Q52(b) accepts the page's reason for the diesel' (now Q52(c)). Its running numbers are now titles (see F039). Reported again as a finding. | Gate A, light check only; not carried here because the technical reviewer covers Gate A. C57's text still reads 'about 1.6 times for twice the speed' (claims/L09.json:1122); L09's plan_note still says 'Q52(c) runs the pumping work backwards' and 'Q52(b) accepts the page's reason for the diesel' (old letters).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Re-checked against the current files. C57's text still says 'about 1.6 times for twice the speed' (22/14 = 1.57, arithmetic right but easy to confuse with C56's 1.6 at four times the speed). C23's 'where' still omits Q52(e). The plan_note still says 'Q52(c) runs the pumping work backwards' (now Q52(d)) and 'Q52(b) accepts the page's reason for the diesel' (now Q52(c)). Its running numbers are now titles (see F039). Reported again as a finding. | Gate A, light check only; not carried here because the technical reviewer covers Gate A. C57's text still reads 'about 1.6 times for twice the speed' (claims/L09.json:1122); L09's plan_note still says 'Q52(c) runs the pumping work backwards' and 'Q52(b) accepts the page's reason for the diesel' (old letters)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "assessments/L09.json Q52(e) (version 3)",
+              "description": "Re-checked (former L09-F024 and L09-F026, same defect), not touched by the diff and still present. The prompt asks only which load is heavier and why, but full credit also requires 'which way the pumping work goes as the throttle closes', and 'the higher pressure means more air' is scored partial. A correct answer to the question as asked (the 12 J / 0.83 bar load, because the throttle is further open, the pressure after it is higher and more mixture gets in) would be recorded as partial. The direction the criterion requires is also given in the stem's helper quote and in the partly guided practice on opening the throttle, step 2. Technically the criterion's physics is correct (39 J / 0.0006 m3 = 0.65 bar, so 0.38 bar; 12 J / 0.0006 m3 = 0.20 bar, so 0.83 bar). Left in full to the teaching reviewer.",
+              "evidence": "Q52(e) criterion: 'including which way the pumping work goes as the throttle closes'; prompt: 'Which of the two loads is the heavier one? Explain.'",
+              "correction": "Either ask for the direction in the prompt, or accept throttle opening, pressure, more mixture as full credit and move the pumping-work direction to credit, not required.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F031",
+              "round_found": 1,
+              "resolution": "Gate D, teaching reviewer's focus. Checked only that the diff does not touch Q52: Q52 is still version 3 with the same prompt, which asks only 'Which of the two loads is the heavier one? Explain.' The criterion physics is still right (39 J / 0.0006 m3 = 0.65 bar, so 0.38 bar; 12 J / 0.0006 m3 = 0.20 bar, so 0.83 bar). Left to the teaching reviewer, not repeated as a finding here. | Q52 is still version 3 and (e)'s prompt and criterion are unchanged: the prompt asks only which load is heavier and why, full credit still requires the direction of the pumping work as the throttle closes, and 'the higher pressure means more air' is still partial. Reported again below together with F032 (same defect).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D, teaching reviewer's focus. Checked only that the diff does not touch Q52: Q52 is still version 3 with the same prompt, which asks only 'Which of the two loads is the heavier one? Explain.' The criterion physics is still right (39 J / 0.0006 m3 = 0.65 bar, so 0.38 bar; 12 J / 0.0006 m3 = 0.20 bar, so 0.83 bar). Left to the teaching reviewer, not repeated as a finding here. | Q52 is still version 3 and (e)'s prompt and criterion are unchanged: the prompt asks only which load is heavier and why, full credit still requires the direction of the pumping work as the throttle closes, and 'the higher pressure means more air' is still partial. Reported again below together with F032 (same defect)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "assessments/L09.json Q52(e) (version 3)",
+              "description": "Still present after re-check (this is former L09-F024 and L09-F026, which describe the same defect). The prompt asks only which load is heavier, and why. The full-credit criterion also requires which way the pumping work goes as the throttle closes, and scores 'higher pressure means more air' as partial. So an answer that fully meets the prompt as asked (the 12 J / 0.83 bar load, because the throttle is further open, the pressure after it is higher and more mixture gets in) would be recorded as partial. The direction it requires is also handed over by the stem's helper quote and by the partly guided practice 'opening the throttle', item 2. As evidence, (e) is a D1 use of taught relations, not separate D2 evidence for L09-O1's 'predict how the pumping work changes with load'.",
+              "evidence": "Q52 is unchanged in the diff. The prompt reads 'Which of the two loads is the heavier one? Explain.' The criterion adds 'including which way the pumping work goes as the throttle closes'. Partly guided 'opening the throttle' item 2 asks 'which way does the pumping work go, and why?'",
+              "correction": "Either make the prompt ask for the change in pumping work as well, or accept 'the throttle is further open, the pressure after it is higher, more mixture' as full credit and drop the direction requirement. Re-label (e)'s evidence honestly in the coverage line.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F032",
+              "round_found": 1,
+              "resolution": "Same defect as F031 (Q52(e)'s criterion asks more than the prompt). Q52 untouched by the diff. Left to the teaching reviewer. | Same defect as F031, re-checked against the current bank; still present. Merged into one finding below.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Same defect as F031 (Q52(e)'s criterion asks more than the prompt). Q52 untouched by the diff. Left to the teaching reviewer. | Same defect as F031, re-checked against the current bank; still present. Merged into one finding below."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L09.json Q55(a)-(b); lessons/L09.md prerequisite check 1 and 'Worked example: what a higher compression ratio buys'",
+              "description": "Re-checked, because the diff reworded the worked example (former L09-F014). Still present. Q55(a) repeats the prerequisite check's operation (compression ratio from swept and clearance volume), and Q55(b) repeats the worked example's calculation (1 − 1 ÷ r^0.3) at new ratios, 9 and 11. So Q55's D2 evidence rests on (c) and (d). The worked example's new opening question asks how much more of the fuel's heat becomes work, and it is answered in percentage points. It does not hand over Q55(c)'s fuel-percentage step, which marks the points answer as partial.",
+              "evidence": "L09.md:163-172 (r = 8, 10, 16 worked step by step); Q55(b) criteria (r = 9, 11); prerequisite check at L09.md:29 against Q55(a).",
+              "correction": "None required. The labels 'integration' and D2 apply mainly to (c)-(d); consider saying so in the coverage line.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F033",
+              "round_found": 1,
+              "resolution": "Gate D note, teaching focus: not carried here. Light check: the compression-ratio example's new opening asks for the gain in the fuel's heat turned to work and answers it in points; it does not do Q55(c)'s fuel-percentage step. | Re-checked because the diff reworded the compression-ratio example. Q55(b) still repeats the worked example's calculation at r = 9 and 11, and Q55(a) the prerequisite check's operation. The new opening question and the now-closed 'How big are the two gains?' step answer in percentage points only, so Q55(c)'s fuel-percentage step is still not handed over. Still a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note, teaching focus: not carried here. Light check: the compression-ratio example's new opening asks for the gain in the fuel's heat turned to work and answers it in points; it does not do Q55(c)'s fuel-percentage step. | Re-checked because the diff reworded the compression-ratio example. Q55(b) still repeats the worked example's calculation at r = 9 and 11, and Q55(a) the prerequisite check's operation. The new opening question and the now-closed 'How big are the two gains?' step answer in percentage points only, so Q55(c)'s fuel-percentage step is still not handed over. Still a note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L09.json Q54(d)-(e) (version 4); lessons/L09.md:157-161 ('Partly guided: the same engine at 4000 rpm')",
+              "description": "Re-checked, because the diff touched both (former L09-F022). Still present, and unchanged by the rewording. The partly guided practice gives the longer burn in crank degrees at twice the speed (38 against 30) and counts back to the new spark. Q54(d) holds the spark fixed and asks for the later peak and its cost. The two operations differ (computing the setting, against predicting the consequence), but the premise is handed over, so Q54(d)'s evidence rests on reasoning to 'later' and the lost push. The v4 change only names the practice by title ('the partly guided practice at 4000 rpm' in place of 'partly guided 6'). The prompt and the scoring are unchanged, so the item tests the same thing and the version bump is appropriate.",
+              "evidence": "Diff of Q54 answer_criteria (d), (e): only the parenthetical reference changed. Practice tutor note still says 'do not hold the spark at one angle while the speed rises (bank item Q54(d) and (e))'.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F034",
+              "round_found": 1,
+              "resolution": "Gate D note, teaching focus: not carried here. Light check: Q54 v4 changes only the practice's name in (d) and (e); 'the partly guided practice at 4000 rpm' resolves to the existing title. The bump to v4 is appropriate. | Re-checked: the partly guided 'The same engine at 4000 rpm' still gives the longer burn in crank degrees at twice the speed (38 against 30), and Q54(d) still rests on reasoning to 'later' and the lost push. The v4 change only renames the practice in (d) and (e); the version bump is appropriate. Still a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note, teaching focus: not carried here. Light check: Q54 v4 changes only the practice's name in (d) and (e); 'the partly guided practice at 4000 rpm' resolves to the existing title. The bump to v4 is appropriate. | Re-checked: the partly guided 'The same engine at 4000 rpm' still gives the longer burn in crank degrees at twice the speed (38 against 30), and Q54(d) still rests on reasoning to 'later' and the lost push. The v4 change only renames the practice in (d) and (e); the version bump is appropriate. Still a note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L09.md spark-timing tutor check; figure 'How much has burned'",
+              "description": "Carried, not re-checked (former L09-F015). The check's first half ('does more or less burn while the piston is still rising' from 20 to 30° BTDC) is read straight off the figure's readout (16.9 % to 46.5 % burned before TDC); only the second half requires reasoning.",
+              "evidence": "Carried from the previous cycle; the material is not in the diff.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F035",
+              "round_found": 1,
+              "resolution": "Gate D note, teaching focus: not carried here (material not touched). | Carried, not re-checked (diff did not touch the spark-timing tutor check or its figure).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note, teaching focus: not carried here (material not touched). | Carried, not re-checked (diff did not touch the spark-timing tutor check or its figure)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Throttle figure ('Less power: close the throttle, or cut the fuel') at phone width",
+              "description": "Carried, not re-checked (former L09-F016). At 375 px the gasoline and diesel panels stack, so the side-by-side comparison the figure exists for needs scrolling between them; the readout lines under each panel keep it usable.",
+              "evidence": "Carried from the previous cycle; the material is not in the diff.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F036",
+              "round_found": 1,
+              "resolution": "Gate B note, teaching focus: not carried here (figure not touched). | Carried, not re-checked (throttle figure not touched).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate B note, teaching focus: not carried here (figure not touched). | Carried, not re-checked (throttle figure not touched)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L09.json Q56(c) (version 4); lessons/L09.md spark timing item 3, tutor check; figure 'Spark too early, best, too late' caption",
+              "description": "Carried, not re-checked (former L09-F027). The early-side reason Q56(c) now requires appears in three places on the page and in practice. Spark timing item 3 states it, the figure caption gives it in nearly the bank's words, and the spark-timing tutor check asks the learner to produce it for 20 to 30 degrees BTDC. The evidence is that the learner brings the reason up on their own while judging the helper's claim. That is fair evidence for an 'explain why there is a best timing' part, but it is close to recall.",
+              "evidence": "Carried from the previous cycle; the material is not in the diff.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F037",
+              "round_found": 1,
+              "resolution": "Gate D note, teaching focus: not carried here (material not touched). | Carried, not re-checked (Q56(c), spark timing item 3 and the figure caption not touched).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note, teaching focus: not carried here (material not touched). | Carried, not re-checked (Q56(c), spark timing item 3 and the figure caption not touched)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L09.md coverage line, L09-O1 'power by a throttle that cuts air and fuel together'",
+              "description": "Carried, not re-checked (former L09-F028). The new coverage line cites Q52(a) for 'the throttle sets the air, the injectors the fuel'. But Q52(a)'s prompt states that split, and its criterion is the multiplication 3 x 15 = 45. The learner shows the reason the throttle must cut both only through (a) and (b) together (cutting the fuel alone leaves a mixture too lean to burn) and through Q54(a). The coverage is adequate, but the citation for this part is generous.",
+              "evidence": "Carried from the previous cycle; the material is not in the diff.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F038",
+              "round_found": 1,
+              "resolution": "Gate C note, teaching focus: not carried here (material not touched). | Carried, not re-checked (coverage line not touched).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate C note, teaching focus: not carried here (material not touched). | Carried, not re-checked (coverage line not touched)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "curriculum.json L09 plan_note",
+              "description": "Noticed only, not examined in depth. The diff updated the plan_note's reference to 'worked example 5 and partly guided 6', which now names both by title. Two old running numbers in the same note were not updated: 'practice step 4' (now 'On your own: the overlap at idle') and 'partly guided 6 now counts back' (now 'the same engine at 4000 rpm'). The claim L09-C32 note was updated for the same 'practice step 4' wording. Not learner-facing.",
+              "evidence": "curriculum.json plan_note in the worktree: '...during the overlap (practice step 4)'; '...and partly guided 6 now counts back from a burn...'.",
+              "correction": "Name the two practices by title in the plan_note, so that it reads the same way as the claims ledger.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L09-F039",
+              "round_found": 1,
+              "resolution": "The plan_note now names both practices by title: 'the practice 'On your own: the overlap at idle'' and 'the partly guided 'The same engine at 4000 rpm' now counts back'. No old running numbers remain in it. Its old Q52 letters are still open under F030. | Gate A, light check only. L09's plan_note now names 'the practice On your own: the overlap at idle' and 'the partly guided The same engine at 4000 rpm'; no 'practice step 4' or 'partly guided 6' remains in it. (A 'partly guided 3' remains in L08's entry, outside this artifact.) Final word is the technical reviewer's.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The plan_note now names both practices by title: 'the practice 'On your own: the overlap at idle'' and 'the partly guided 'The same engine at 4000 rpm' now counts back'. No old running numbers remain in it. Its old Q52 letters are still open under F030. | Gate A, light check only. L09's plan_note now names 'the practice On your own: the overlap at idle' and 'the partly guided The same engine at 4000 rpm'; no 'practice step 4' or 'partly guided 6' remains in it. (A 'partly guided 3' remains in L08's entry, outside this artifact.) Final word is the technical reviewer's."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L09.json L09-C57 text and L09-C23 'where'; curriculum.json L09 plan_note",
+              "description": "Re-checked (former L09-F030; the diff touched C57 and C23). Still present. C57's text says the advance grows 'about 1.6 times for twice the speed', which can be confused with C56's 1.6 times the crank degrees at four times the speed (22/14 = 1.57 is right). C23's 'where' omits Q52(e). The plan_note still uses old Q52 letters: 'Q52(c) runs the pumping work backwards' is now Q52(d), and 'Q52(b) accepts the page's reason for the diesel' is now Q52(c). Not learner-facing.",
+              "evidence": "Current C57 text; current C23 where; Q52 prompt parts (d) back-calculate pressures, (c) asks about the diesel",
+              "correction": "Reword C57 to 'from 14 to 22 degrees, less than the 28 that proportion would give'; add Q52(e) to C23's 'where'; change the plan_note's 'Q52(c)' to 'Q52(d)' and 'Q52(b)' to 'Q52(c)'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F040",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "assessments/L09.json Q52(e) (version 3)",
+              "description": "Re-checked (former L09-F031 and L09-F032, same defect), not touched by the diff, still present. The prompt asks only 'Which of the two loads is the heavier one? Explain.' Full credit also needs which way the pumping work goes as the throttle closes, and 'the higher pressure means more air' is scored partial. So an answer that fully meets the prompt as asked (the 12 J / 0.83 bar load, because the throttle is further open, the pressure after it is higher and more mixture gets in) would be recorded as partial. The direction the criterion requires is also handed over by the helper quote in the stem and by step 2 of the partly guided practice 'opening the throttle'. As evidence for L09-O1's 'predict how the pumping work changes with load', (e) is a D1 use of a taught relation. The rewording of the pumping-work worked example does not change this.",
+              "evidence": "Q52(e) criterion: 'including which way the pumping work goes as the throttle closes'; prompt (e) asks only which load is heavier. Physics checked: 39/0.0006 = 65 000 Pa, so 0.38 bar; 12/0.0006 = 20 000 Pa, so 0.83 bar.",
+              "correction": "Either make (e)'s prompt also ask how the pumping work changes as the throttle closes, or give full credit for 'throttle further open, pressure after it higher, more mixture' and move the direction of the pumping work to credit, not required. Bump Q52's version, and label (e)'s evidence honestly in the coverage line.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F041",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L09.json Q55(a)-(b); lessons/L09.md prerequisite check 1 and 'Worked example: what a higher compression ratio buys'",
+              "description": "Re-checked (former L09-F033), because the diff reworded the worked example. Still present. Q55(a) repeats the prerequisite check's operation (compression ratio from swept and clearance volume), and Q55(b) repeats the worked example's calculation (1 - 1 / r^0.3) at new ratios, 9 and 11. So Q55's D2 evidence rests on (c) and (d). The worked example's new opening question and the now-closed step 'How big are the two gains?' answer in percentage points only, so they do not hand over Q55(c)'s fuel-percentage step.",
+              "evidence": "lessons/L09.md:163-171; Q55(b) criterion '1 - 1 / r^0.3 ... r = 9 ... r = 11'.",
+              "correction": "None required. The labels 'integration' and D2 apply mainly to (c)-(d); consider saying so in the coverage line.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F042",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L09.json Q54(d)-(e) (version 4); lessons/L09.md:157-161 ('Partly guided: the same engine at 4000 rpm')",
+              "description": "Re-checked (former L09-F034), because the diff touched both. Still present and unchanged by the rewording. The partly guided practice gives the longer burn in crank degrees at twice the speed (38 against 30) and counts back to the new spark; Q54(d) holds the spark fixed and asks for the later peak and its cost. The operations differ (computing the setting, against predicting the consequence), but the premise is handed over, so Q54(d)'s evidence rests on reasoning to 'later' and the lost push. The v4 change only names the practice by title; prompt and scoring are unchanged, so the version bump is appropriate.",
+              "evidence": "lessons/L09.md:157 'the burn covers about 38 crank degrees instead of 30'; Q54(d) criterion 'the burn covers more crank degrees at the higher speed'.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F043",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L09.md spark-timing tutor check; figure 'How much has burned'",
+              "description": "Carried, not re-checked (former L09-F035). The check's first half ('does more or less burn while the piston is still rising' from 20 to 30 deg BTDC) is read straight off the figure's readout (16.9 % to 46.5 % burned before TDC); only the second half requires reasoning.",
+              "evidence": "Carried from the previous round.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F044",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Throttle figure ('Less power: close the throttle, or cut the fuel') at phone width",
+              "description": "Carried, not re-checked (former L09-F036). At 375 px the gasoline and diesel panels stack, so the side-by-side comparison the figure exists for needs scrolling between them; the readout lines under each panel keep it usable.",
+              "evidence": "Carried from the previous round.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F045",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L09.json Q56(c) (version 4); lessons/L09.md spark timing item 3, tutor check; figure 'Spark too early, best, too late' caption",
+              "description": "Carried, not re-checked (former L09-F037). The early-side reason Q56(c) now requires appears in three places on the page and in practice. Spark timing item 3 states it, the figure caption gives it in nearly the bank's words, and the spark-timing tutor check asks the learner to produce it for 20 to 30 degrees BTDC. The evidence is that the learner brings the reason up on their own while judging the helper's claim. That is fair evidence for an 'explain why there is a best timing' part, but it is close to recall.",
+              "evidence": "Carried from the previous round.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F046",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "lessons/L09.md coverage line, L09-O1 'power by a throttle that cuts air and fuel together'",
+              "description": "Carried, not re-checked (former L09-F038). The new coverage line cites Q52(a) for 'the throttle sets the air, the injectors the fuel'. But Q52(a)'s prompt states that split, and its criterion is the multiplication 3 x 15 = 45. The learner shows the reason the throttle must cut both only through (a) and (b) together (cutting the fuel alone leaves a mixture too lean to burn) and through Q54(a). The coverage is adequate, but the citation for this part is generous.",
+              "evidence": "Carried from the previous round.",
+              "correction": "As before: optional.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F047",
+              "round_found": 2
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-16T08:26:06+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "61f1de34eb90be030d2153b0d94ffd3bdf11d07dccd3f753f537967704076f47",
+        "notes": "",
+        "open_findings": [
+          "L09-F030",
+          "L09-F031",
+          "L09-F032",
+          "L09-F033",
+          "L09-F034",
+          "L09-F035",
+          "L09-F036",
+          "L09-F037",
+          "L09-F038",
+          "L09-F040",
+          "L09-F041",
+          "L09-F042",
+          "L09-F043",
+          "L09-F044",
+          "L09-F045",
+          "L09-F046",
+          "L09-F047"
+        ]
+      }
     }
   ]
 }

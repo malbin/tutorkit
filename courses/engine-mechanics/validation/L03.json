@@ -934,8 +934,521 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T08:26:01+00:00",
+          "content_hash": "d3f5a2b92e37e70552cb2128f945c643fa2d288e19150b15ade008faa036c435",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Delta review, round 2 of the reworded worked examples, technical focus. Read in the worktree C:/src/tutorkit/.claude/worktrees/worked-text (branch worked-text, HEAD 030097a): lessons/L03.md lines 145-285 (all worked examples and practice), claims/L03.json, the author's change manifest, spine/U03-inside-the-cylinder.md and plans/gasoline-notes.md; also the round-1-to-round-2 diff (824c76f..030097a) for L03 files. Gate A examined in depth: every changed line was checked against its mapped claim, and the arithmetic of every worked-example step was re-done in Python, including the four 'in symbols' lines that are now closed steps (F = p (pi/4) B^2; a_TDC/a_BDC = r omega^2 (1 +/- r/l); P = bmep A Ubar / 4; r omega^2 = pi^2 Ubar^2 / (2S), re-derived from r = S/2 and omega = 2 pi Ubar/(2S)). All results match the page: 0.00503 m^2, 50 300 N, 5 127 kg; 1.3125 (shown 1.31), 1.716 (shown 1.72), 2.58, 129.8 kN (direct 129.9 kN); 628.3 rad/s, 15 396, 0.2857, 19 804, 10 996, 2 018 g, 1 121 g, 15.6 m/s; 9 900 N, 1 009 kg, 40.1 kN; diesel 3 981 m/s^2 (406 g), 9.95 kN; 47.244 turns/s, 2 835 rpm, 3 750 rpm; 4 pi = 12.566, 79.6 N m; 23 620 and 31 250 W, ratio 1.323; 1.15^2 = 1.3225; 296.8 and 392.7 rad/s; 5 594 and 7 402 m/s^2, ratio 1.324; 127/96 = 1.323; 127/1.32 = 96.2; displacements 0.9975 and 0.9971 L. Every newly claim-mapped line (C02 unit reason and 6.2832 per turn, C01/C27 multiplying the two ratios, C03 add/take 1/R, C19 two reversals per turn, C11 gas minus inertia at TDC, C06 two strokes per turn, C31 work per cycle, C08 two turns = 12.57 rad) is supported by its claim. Removing 'Heywood p. 50' from the bmep caveat leaves it supported by C34 and the References entry for p. 50 (L03.md:317). No closed step's result is stated in text that is visible before it; moved givens (Part 3's 80 mm / 100 bar, Part 3 and Part 4 method lines) are worded as before. Cross-references (first worked example, Core mechanism 4, L02, guided practice) resolve; no running numbers remain in the lesson, the bank, the ledger's text/where fields, or other course files outside dated validation records. Gates B-D given a light pass only: the round-1 lead findings F137 and F138 are fixed. Leftover notes of Gates B, C and D (F139-F144) are not carried here because a teaching reviewer covers this artifact in this round; their gate results below reflect that those notes remain open in that reviewer's record. Sources: no new or changed sourced fact needed a page check (the delta adds no new citations; per the carried-notes rule, carried notes were not re-read)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c406933",
+                "notes": "Teaching reviewer, round 2. Examined in depth Gates B, C and D over the changed material: the three reworded worked examples, the guided practice and both 'On your own' practices (titles and references), the Duration note, the Core definitions reference, and the Check for understanding note, read in worktree worked-text (HEAD 030097a). Read tools/build_site.py revealWorked to establish which lines show as closed steps (list items with an italic/bold lead and text after it; paragraphs whose italic lead ends in '?' and has text after it); everything else, including part headings with nothing after the lead, 'The idea to keep' lines and plain setup paragraphs, stays visible. Checked every visible line of each example against the closed steps it precedes. Re-did all worked-example arithmetic (WE gas force 50 300 N, 5 127 kg, shortcut 2.58 x 50.3 = 129.8 kN; WE reversal 15 396, 19 804, 10 996 m/s^2, 2 018 g and 1 121 g, 9 900 N, 40 kN; WE wide/narrow 47.24 and 62.5 turns/s, 2 834 and 3 750 rpm, 79.6 N m, 23 620 and 31 250 W ratio 1.323, 1.15^2 = 1.3225, 5 594 and 7 402 m/s^2 ratio 1.324, 127/96 = 1.323, 127/1.32 = 96.2): all follow line by line. Compared the bank (assessments/L03.json, unchanged) with the reworded examples: no example newly performs an item's operation and no visible text hands over a practice answer. Gate A only as noticed (arithmetic and step facts unchanged); the prior Gate A findings L03-F130 to F136 belong to the technical reviewer this round and are not repeated here. Did not read source files."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c406933"
+          },
+          "sources_used": [
+            "heywood-1e: not re-read; no changed line cites a new location, and the removed in-sentence 'p. 50' is still carried by the References entry and claim L03-C34 (verified in round 1)",
+            "claims ledger courses/engine-mechanics/claims/L03.json: C01, C02, C03, C04, C06, C08, C11, C16, C18, C19, C23, C27, C28, C31, C34 read against the changed lines",
+            "none of the catalogued sources: the changes in my focus are wording, structure and references; tools/build_site.py (revealWorked) read to determine what the page shows closed"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The round-2 changes to L03's worked examples change no fact, number, unit or condition; every step's arithmetic and every 'in symbols' line re-derives correctly, and each newly mapped line is supported by its claim. Round-1 findings F130 and F131 (manifest mapping, stale pointers in the spine and gasoline notes) and the lead issues F137 and F138 are fixed. Five Gate A ledger-housekeeping notes remain (two re-checked and still present, three carried); none affects what the learner is taught. | The round-1 teaching findings are fixed: the 'two ratios' lead no longer states 1.32, the long-way check is now an open task with its result closed under a neutral lead, the area cross-check lead is neutral, and the gas-force opener no longer repeats the title. Visible text before each closed step gives premises and method only, all arithmetic follows, references to renamed examples resolve, and the bank is untouched with no new overlap. One new note: the closed step on the long-stroke design quotes 'torquey' without saying whose claim it is, and the open text never states that claim. Leftover C and D notes remain open or carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "change manifest, line 'What is the angular speed? One turn is about 6.2832 radians' (L03.md:180) -> L03-C32",
+              "description": "The manifest maps the newly added reason 'One turn is about 6.2832 radians' to L03-C32. C32 is about the crankpin's speed (2 pi r N = r omega) and r omega^2 as the long-rod limit; it does not state that a full turn is 2 pi radians, and its where field does not list the worked example. The claim that states it is L03-C02 ('a radian is a unit of angle with 2 pi (about 6.2832) radians in a full turn'), whose where already covers 'the worked examples' unit steps'. The lesson line itself is correct.",
+              "evidence": "claims/L03.json C32 text and where (line 573-575); C02 text: 2 pi (about 6.2832) radians in a full turn.",
+              "correction": "Map this line to L03-C02 in the manifest (C32 can stay as a secondary reference if wanted). No lesson change needed.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L03-F130",
+              "round_found": 1,
+              "resolution": "The manifest now maps 'What is the angular speed? One turn is about 6.2832 radians' to L03-C02, which states 2 pi (about 6.2832) radians in a full turn and whose where covers the worked examples' unit steps.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The manifest now maps 'What is the angular speed? One turn is about 6.2832 radians' to L03-C02, which states 2 pi (about 6.2832) radians in a full turn and whose where covers the worked examples' unit steps."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "spine/U03-inside-the-cylinder.md:30 (claim S4 row); plans/gasoline-notes.md:11",
+              "description": "Outside the artifact files, two live pointers still use L03's removed running numbers: the spine claim audit row S4 sends the reader to 'L03 worked example 2' (ledger C19's note points to this spine file for the full claim audit), and the gasoline notes' standing rule cites 'L03 guided practice 3 (4)'. The lesson no longer has these numbers, so the pointers no longer resolve by name. (spine line 109 is a dated validation record and can keep its wording.)",
+              "evidence": "grep: U03-inside-the-cylinder.md:30 '| L03 worked example 2 |'; gasoline-notes.md:11 'L03 guided practice 3 (4)'. Lesson titles now 'how hard does a piston reverse, and is a website's claim right?' and 'Guided practice, with your tutor: a tractor-type diesel'.",
+              "correction": "Replace the two pointers with the titles (e.g. 'L03 worked example \"how hard does a piston reverse...\"' and 'L03 guided practice \"a tractor-type diesel\", step 4').",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L03-F131",
+              "round_found": 1,
+              "resolution": "spine/U03-inside-the-cylinder.md:30 (S4) now points to 'L03 worked example \"how hard does a piston reverse, and is a website's claim right?\"'; plans/gasoline-notes.md:11 now cites 'L03 guided practice \"a tractor-type diesel\", step 4'. Both titles exist on the page. A course-wide search found no other numbered pointer into L03 outside dated validation records.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "spine/U03-inside-the-cylinder.md:30 (S4) now points to 'L03 worked example \"how hard does a piston reverse, and is a website's claim right?\"'; plans/gasoline-notes.md:11 now cites 'L03 guided practice \"a tractor-type diesel\", step 4'. Both titles exist on the page. A course-wide search found no other numbered pointer into L03 outside dated validation records."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:350 (L03-C20 text)",
+              "description": "Carried, not re-checked (former L03-F118): The claims ledger still says the manual-only values are 'for the backhoe engine'. The lesson and Q15 no longer name a backhoe, so this tutor-facing claim text is now out of step with the generalised page. The claim's substance (these values come only from the engine's service manual) is right.",
+              "evidence": "Carried from the previous cycle; C20 not changed in this delta.",
+              "correction": "Replace 'for the backhoe engine' with 'for a particular engine'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F132",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (C20 is untouched by this delta); re-reported as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (C20 is untouched by this delta); re-reported as a note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:508 (L03-C28 text)",
+              "description": "Re-checked against the current files (former L03-F119 and L03-F121, which recorded the same defect), still present: the delta rewrote C28's text (the practice is now named 'On your own: a longer rod') but kept 'offset part of the roughly 3% drop in tension'. The size of the heavier rod's effect is not established; C28's own note estimates that about a third of a ~1.2 kg rod counted as reciprocating, 20% heavier, adds about 0.08 kg (+3%), which could cancel the whole 3.3% drop. The lesson's wording ('raise the inertia force a little', L03.md:268) is fine; only the ledger text overstates what is known.",
+              "evidence": "C28 text (current): 'offset part of the roughly 3% drop'; C28 note: 'may offset all of the drop, not only part of it'. 9.95 -> 9.62 kN is -3.3%.",
+              "correction": "Change 'offset part of' to 'offset some or all of'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F133",
+              "round_found": 1,
+              "resolution": "Re-checked (C28's text was rewritten in this delta): claims/L03.json:508 still says 'offset part of the roughly 3% drop in tension'. Re-reported.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Re-checked (C28's text was rewritten in this delta): claims/L03.json:508 still says 'offset part of the roughly 3% drop in tension'. Re-reported."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:9 (L03-C01 where)",
+              "description": "Re-checked against the current files (former L03-F120), still present: the delta rewrote C01's where field (titles in place of numbers) and it lists 'On your own: a longer rod' but still not 'On your own: working backwards from a requirement', whose bore step uses A = (pi/4) B^2 (C01). C29 does cover that practice's chain, so the trace is not lost.",
+              "evidence": "C01 where (current): '...Q12; On your own: a longer rod; Prerequisite 2...'; L03.md tutor note for the working-backwards practice: bore = sqrt(4 x area / pi).",
+              "correction": "Add 'On your own: working backwards from a requirement' to C01's where.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F134",
+              "round_found": 1,
+              "resolution": "Re-checked (C01's where was rewritten in this delta): claims/L03.json:9 still omits 'On your own: working backwards from a requirement'. Re-reported.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Re-checked (C01's where was rewritten in this delta): claims/L03.json:9 still omits 'On your own: working backwards from a requirement'. Re-reported."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json L03-C34 (citations and note)",
+              "description": "Carried, not re-checked (former L03-F122): C34's note says lower bmep at maximum rated power is 'also given for the other engine classes', but the citation is p. 50 only. The turbocharged SI value is on p. 50; the naturally aspirated and turbocharged diesel values at rated power are on p. 51 (scan 0040 R). The lesson itself cites only 'Heywood p. 50' for 'somewhat lower', which p. 50 supports.",
+              "evidence": "Carried from the previous cycle; this delta changed C34's text and where only, not its citations or note.",
+              "correction": "Add p. 51 (scan 0040 R) to C34's citations, or limit the note to what p. 50 gives.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F135",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (the finding concerns C34's citations and note, which this delta did not change; only C34's text and where were renamed). Re-reported.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (the finding concerns C34's citations and note, which this delta did not change; only C34's text and where were renamed). Re-reported."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json L03-C02 (note)",
+              "description": "Carried, not re-checked (former L03-F123): Housekeeping. C02's note still quotes the superseded lesson wording 'about 10 newtons (9.81, to be exact)' as if current; only the later 'Review fixes' sentence says it changed. A reader of the ledger could take the old phrase as the lesson's text.",
+              "evidence": "Carried from the previous cycle; this delta changed C02's where only.",
+              "correction": "Mark the old phrase as superseded in the note.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F136",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (C02's note is untouched; only its where changed). Re-reported.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (C02's note is untouched; only its where changed). Re-reported."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:257 (Worked example: wide and short, or narrow and tall?, paragraph after Part 4)",
+              "description": "This paragraph opens with an italic lead, so the page shows it as a closed step with only its lead visible: 'Why do both ratios come out at 1.32?'. That visible lead states the results of the closed steps just above it: Part 3 step 3 ('How do the two powers compare?', answer 1.32) and Part 4 step 3 ('How do the two accelerations compare?', answer 1.32). A reader following the page's own instruction (think what you would do, then open the step) sees the answer before attempting either comparison. This is the example's central result (power and inertia load rise in the same proportion), so the leak falls on the step that matters most.",
+              "evidence": "L03.md:245, 255 (closed steps whose answer is 1.32); L03.md:257 lead; build_site.py revealWorked: a paragraph opening with <em> becomes a closed step with its lead shown",
+              "correction": "Word the lead so it does not state the result, e.g. 'Why does the acceleration ratio come out the same as the power ratio?' or 'Why do the two comparisons give the same number?'; or make the paragraph plain text that follows the steps.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L03-F137",
+              "round_found": 1,
+              "resolution": "L03.md:260: the lead is now 'Where do the two ratios come from?', which no longer states the 1.32 result of the closed steps above it. | L03.md:260 lead is now 'Where do the two ratios come from?'; it does not state 1.32 or that the ratios are equal. Closed body unchanged in substance.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "L03.md:260: the lead is now 'Where do the two ratios come from?', which no longer states the 1.32 result of the closed steps above it. | L03.md:260 lead is now 'Where do the two ratios come from?'; it does not state 1.32 or that the ratios are equal. Closed body unchanged in substance."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:167, 246, 148",
+              "description": "Three smaller lead issues on the page. (1) Line 167, 'Does working it out in full agree?', is a closed step whose body is an instruction to the reader (repeat steps 1 to 5 with 105 mm and 150 bar); closed, the instruction to do the check is hidden and the lead implies the answer is yes. (2) Line 246, 'Do the piston areas give the same ratio?', likewise signals yes before the step is opened (mild; it is a cross-check, not a result). (3) Line 148: the opener repeats the title's question word for word ('How hard does the gas push on its piston?' right after the bold title of the same question).",
+              "evidence": "L03.md:148, 167, 246",
+              "correction": "Optional: make the full-calculation check plain text that stays open (it is a task, not a step), phrase cross-check leads neutrally ('What ratio do the piston areas give?'), and drop or vary the repeated opener question.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L03-F138",
+              "round_found": 1,
+              "resolution": "(1) L03.md:166-168: the full-calculation check is now open text ('Check it the long way: repeat steps 1 to 5...') and its result sits under a neutral closed lead 'What force does the long way give?'. (2) L03.md:249: lead is now 'What ratio do the piston areas give?'. (3) L03.md:148: opener now 'What force, in newtons, does the gas put on its piston?', no longer a word-for-word repeat of the title. | (1) L03.md:167 'Check it the long way: repeat steps 1 to 5...' is now plain open text (no lead), result closed under 'What force does the long way give?' (169). (2) L03.md:249 lead is now 'What ratio do the piston areas give?'. (3) L03.md:148 opener now 'Here is one cylinder at one moment. What force, in newtons, does the gas put on its piston?', not a repeat of the title.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "(1) L03.md:166-168: the full-calculation check is now open text ('Check it the long way: repeat steps 1 to 5...') and its result sits under a neutral closed lead 'What force does the long way give?'. (2) L03.md:249: lead is now 'What ratio do the piston areas give?'. (3) L03.md:148: opener now 'What force, in newtons, does the gas put on its piston?', no longer a word-for-word repeat of the title. | (1) L03.md:167 'Check it the long way: repeat steps 1 to 5...' is now plain open text (no lead), result closed under 'What force does the long way give?' (169). (2) L03.md:249 lead is now 'What ratio do the piston areas give?'. (3) L03.md:148 opener now 'Here is one cylinder at one moment. What force, in newtons, does the gas put on its piston?', not a repeat of the title."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:307 (Check for understanding)",
+              "description": "Re-checked against the current files (former L03-F124; the worked example it names was renamed in this delta), still present: the Check note still says every bank item uses different numbers and a different case from the worked examples, while Q15 reuses the 127 mm stroke and 115 mm bore of 'Worked example: wide and short, or narrow and tall?' (L03.md:221-222) and Q17 its 100 mm bore, and Q15 is the same kind of case (two equal-displacement bore/stroke designs). The items still differ in operation (Q15 fixes rpm; the worked example fixes mean piston speed), so there is no leakage.",
+              "evidence": "L03.md:307; L03.md:221-222; assessments/L03.json Q15, Q17 prompts",
+              "correction": "Reword the Check note to 'different operations' or change Q15's/Q17's dimensions.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F139",
+              "round_found": 1,
+              "resolution": "Gate D note; the teaching reviewer carries it this round. Light look: L03.md:310 still says every bank item uses different numbers and a different case. Not re-reported here to avoid double recording. | Re-checked: L03.md:310 still says every bank item uses different numbers and a different case from the worked examples; Q15 still uses 115 mm bore and 127 mm stroke and Q17 a 100 mm bore, as in 'Worked example: wide and short, or narrow and tall?' (L03.md:224-225). Operations still differ; no leakage.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note; the teaching reviewer carries it this round. Light look: L03.md:310 still says every bank item uses different numbers and a different case. Not re-reported here to avoid double recording. | Re-checked: L03.md:310 still says every bank item uses different numbers and a different case from the worked examples; Q15 still uses 115 mm bore and 127 mm stroke and Q17 a 100 mm bore, as in 'Worked example: wide and short, or narrow and tall?' (L03.md:224-225). Operations still differ; no leakage."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:275-278 (On your own: working backwards from a requirement); L03-O4",
+              "description": "Re-checked against the current files (former L03-F125; titles of this practice and of the worked example it relies on changed in this delta), still present: the practice exercises only the speed-limit relation and the displacement geometry, a compute step. O4's torque-follows-displacement and power-per-piston-area relations, and judging the long-stroke claim, are still seen only in 'Worked example: wide and short, or narrow and tall?' before Q15 and Q16. The rewording added reasons to those worked steps but no guided or independent step. Acceptable, because advancement lets O4 stay 'developing'.",
+              "evidence": "L03.md:233-261, 275-278, 304",
+              "correction": "Optional: add one guided step on torque or power per piston area for a new pair of designs.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F140",
+              "round_found": 1,
+              "resolution": "Gate C note; the teaching reviewer carries it this round. Material unchanged by the round-2 fixes. Not re-reported here. | Re-checked: 'On your own: working backwards from a requirement' (L03.md:278-281) is unchanged and still exercises only the speed-limit and displacement relations; O4's torque and power-per-piston-area parts still have no guided or independent step before Q15/Q16.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate C note; the teaching reviewer carries it this round. Material unchanged by the round-2 fixes. Not re-reported here. | Re-checked: 'On your own: working backwards from a requirement' (L03.md:278-281) is unchanged and still exercises only the speed-limit and displacement relations; O4's torque and power-per-piston-area parts still have no guided or independent step before Q15/Q16."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:275-278 (On your own: working backwards from a requirement); L03-O4",
+              "description": "Re-checked against the current files (former L03-F127, which duplicates former L03-F125), still present: the only independent O4 practice is a compute step at about D1; for the D2 parts of O4 (torque proportional to displacement, power per piston area, judging 'long stroke = more torque') the learner goes from the fully worked example straight to Q15(b)-(d) and Q16(c)-(d). Acceptable while advancement lets O4 stay 'developing'. Same defect as the finding above; recorded separately only because it was a separate leftover.",
+              "evidence": "L03.md:275-278; assessments/L03.json Q15, Q16",
+              "correction": "As above; the two leftovers can be closed together.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F141",
+              "round_found": 1,
+              "resolution": "Gate C note (duplicate of F140); the teaching reviewer carries it this round. Not re-reported here. | Re-checked together with L03-F140 (same defect): unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate C note (duplicate of F140); the teaching reviewer carries it this round. Not re-reported here. | Re-checked together with L03-F140 (same defect): unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q15 criterion 1, Q16 criteria (a) and (e)",
+              "description": "Carried, not re-checked (former L03-F126): Q15's criterion 1 still writes '2 x L x N', and Q16's criteria still use '/(2L)' and 'proportional to 1/L', while the lesson writes the stroke as S. Learners never see the criteria and ledger C33 records the difference, but a tutor reading a criterion aloud would use a letter the page no longer uses for the stroke.",
+              "evidence": "carried from the previous cycle",
+              "correction": "Write S for the stroke in the criteria.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F142",
+              "round_found": 1,
+              "resolution": "Gate D note; the teaching reviewer carries it this round. assessments/L03.json is unchanged by this delta. Not re-reported here. | Carried, not re-checked (note on untouched bank criteria).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note; the teaching reviewer carries it this round. assessments/L03.json is unchanged by this delta. Not re-reported here. | Carried, not re-checked (note on untouched bank criteria)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l02-figures.js:257-259 (built L02.html, swept-volume figure panel)",
+              "description": "Carried, not re-checked (former L03-F128): The builder change sets V_s and V_c as subscripts in L02's lesson text, but the figure panel next to that text still shows the raw 'V_s + V_c', 'V_c alone' and 'V_s = (π/4) × B² × S'. So the same page now writes the same symbol two ways, and only one of them has the underscore. Unlike L03, L02 also never tells the reader what the lowered label means.",
+              "evidence": "carried from the previous cycle",
+              "correction": "Render the figure labels with the same subscript treatment, or explain the lowered label in L02.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F143",
+              "round_found": 1,
+              "resolution": "Gate B note on L02's figure labels; the teaching reviewer carries it this round. Not re-reported here. | Carried, not re-checked (note on L02 figure file, untouched by this diff).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate B note on L02's figure labels; the teaching reviewer carries it this round. Not re-reported here. | Carried, not re-checked (note on L02 figure file, untouched by this diff)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q12(b) criterion 3; L03.md:31 (Prerequisite 2, area to bore)",
+              "description": "Carried, not re-checked (former L03-F129): Now that the page teaches the step from area back to bore, a learner can answer Q12(b) by doubling the area and converting it back (2 × 0.0095 m², then ÷ 0.7854 and √, giving about 156 mm), without naming the √2 factor. Criterion 3 is written for the √2 route ('doubling force needs bore x sqrt(2)'), so a tutor could mark a correct, independent answer as partial. This is not a leak: the learner still has to see that twice the force needs twice the area, not twice the bore.",
+              "evidence": "carried from the previous cycle",
+              "correction": "Accept either route in criterion 3.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F144",
+              "round_found": 1,
+              "resolution": "Gate D note; the teaching reviewer carries it this round. Not re-reported here. | Carried, not re-checked (note on untouched Q12(b) criterion).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Gate D note; the teaching reviewer carries it this round. Not re-reported here. | Carried, not re-checked (note on untouched Q12(b) criterion)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:350 (L03-C20 text)",
+              "description": "Carried, not re-checked (former L03-F132, originally L03-F118): The claims ledger still says the manual-only values are 'for the backhoe engine'. The lesson and Q15 no longer name a backhoe, so this tutor-facing claim text is now out of step with the generalised page. The claim's substance (these values come only from the engine's service manual) is right.",
+              "evidence": "Carried from the previous round; not re-read.",
+              "correction": "Replace 'for the backhoe engine' with 'for a particular engine'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F145",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:508 (L03-C28 text)",
+              "description": "Re-checked against the current files (former L03-F133, originally L03-F119/F121), still present: C28's text keeps 'offset part of the roughly 3% drop in tension'. C28's own note estimates that a 20% heavier rod adds about 0.08 kg (+3%) of reciprocating mass, which could cancel all of the 3.3% drop. The lesson's wording ('raise the inertia force a little', L03.md:268) is fine; only the ledger text overstates what is known.",
+              "evidence": "C28 note: 'the extra mass may offset all of the drop, not only part of it'; tension 9.95 to 9.62 kN = -3.3%.",
+              "correction": "Change 'offset part of' to 'offset some or all of'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F146",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json:9 (L03-C01 where)",
+              "description": "Re-checked against the current files (former L03-F134, originally L03-F120), still present: C01's where lists 'On your own: a longer rod' but not 'On your own: working backwards from a requirement', whose bore step (L03.md:278) uses A = (pi/4) B^2. C29 covers that practice's chain, so the trace is not lost.",
+              "evidence": "L03.md:278 'The bore is sqrt(4 x area / pi)'; C01 where field as in the current file.",
+              "correction": "Add 'On your own: working backwards from a requirement' to C01's where.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F147",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json L03-C34 (citations and note)",
+              "description": "Carried, not re-checked (former L03-F135, originally L03-F122): C34's note says lower bmep at maximum rated power is 'also given for the other engine classes', but the citation is p. 50 only. The turbocharged SI value is on p. 50; the naturally aspirated and turbocharged diesel values at rated power are on p. 51 (scan 0040 R). The lesson itself relies only on 'somewhat lower', which p. 50 supports.",
+              "evidence": "Carried from the previous round; not re-read.",
+              "correction": "Add p. 51 (scan 0040 R) to C34's citations, or limit the note to what p. 50 gives.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F148",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L03.json L03-C02 (note)",
+              "description": "Carried, not re-checked (former L03-F136, originally L03-F123): Housekeeping. C02's note still quotes the superseded lesson wording 'about 10 newtons (9.81, to be exact)' as if current; only the later 'Review fixes' sentence says it changed. A reader of the ledger could take the old phrase as the lesson's text.",
+              "evidence": "Carried from the previous round; not re-read.",
+              "correction": "Mark the old phrase as superseded in the note.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L03-F149",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:264 (Worked example: wide and short, or narrow and tall?, step 'Is the long-stroke design \"torquey\"?')",
+              "description": "The changed lead quotes 'torquey' but no longer says whose word it is (the approved lead said it was the site's claim). The open text of this example never states the claim, and the closed body answers 'What the site calls...', pointing back to the website of the reversal example, which a novice meets in the first session while this example is in the second. Closed, the step reads as a reply to a claim the reader has not been shown.",
+              "evidence": "Approved lead: 'Reading the site's \"character\" claim.' New lead: 'Is the long-stroke design \"torquey\"?' Example opening (L03.md:220) asks only about top speed, torque, power and reversal load.",
+              "correction": "State the claim in open text before the step (e.g. 'Car websites often call a long-stroke engine \"torquey\".') or name the source in the lead; keep the answer closed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F150",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:310 (Check for understanding)",
+              "description": "Carried leftover, re-checked (former L03-F139): the Check note still says every bank item uses different numbers and a different case from the worked examples, while Q15 reuses the 115 mm bore and 127 mm stroke of 'Worked example: wide and short, or narrow and tall?' and Q17 its 100 mm bore, and Q15 is the same kind of case (two equal-displacement bore/stroke designs). Operations differ (Q15 fixes rpm; the example fixes mean piston speed), so no leakage.",
+              "evidence": "L03.md:224-225 bores 100/115 mm, stroke 127 mm; assessments/L03.json Q15: 115 mm bore, 127 mm stroke; Q17: 100 mm bore.",
+              "correction": "Reword the note to 'different operations', or change Q15's/Q17's dimensions.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F151",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L03.md:278-281 (On your own: working backwards from a requirement); L03-O4",
+              "description": "Carried leftover, re-checked (former L03-F140 and L03-F141, the same defect): the only independent O4 practice is a compute step on the speed limit and displacement geometry; torque proportional to displacement, power per piston area and judging 'long stroke = more torque' are seen only in the fully worked example before Q15(b)-(d) and Q16(c)-(d). Acceptable while advancement lets O4 stay 'developing'.",
+              "evidence": "L03.md:278-281 unchanged by this diff; L03.md:307 allows O4 'developing'.",
+              "correction": "Optional: add one guided step on torque or power per piston area for a new pair of designs.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F152",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q15 criterion 1, Q16 criteria (a) and (e)",
+              "description": "Carried, not re-checked (former L03-F142): Q15's criterion 1 still writes '2 x L x N', and Q16's criteria still use '/(2L)' and 'proportional to 1/L', while the lesson writes the stroke as S. Learners never see the criteria and ledger C33 records the difference, but a tutor reading a criterion aloud would use a letter the page no longer uses for the stroke.",
+              "evidence": "Carried from the previous round.",
+              "correction": "Write S for the stroke in the criteria.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F153",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/l02-figures.js:257-259 (built L02.html, swept-volume figure panel)",
+              "description": "Carried, not re-checked (former L03-F143): The builder change sets V_s and V_c as subscripts in L02's lesson text, but the figure panel next to that text still shows the raw 'V_s + V_c', 'V_c alone' and 'V_s = (π/4) × B² × S'. So the same page now writes the same symbol two ways, and only one of them has the underscore. Unlike L03, L02 also never tells the reader what the lowered label means.",
+              "evidence": "Carried from the previous round.",
+              "correction": "Render the figure labels with the same subscript treatment, or explain the lowered label in L02.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F154",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L03.json Q12(b) criterion 3; L03.md:31 (Prerequisite 2, area to bore)",
+              "description": "Carried, not re-checked (former L03-F144): Now that the page teaches the step from area back to bore, a learner can answer Q12(b) by doubling the area and converting it back (2 × 0.0095 m², then ÷ 0.7854 and √, giving about 156 mm), without naming the √2 factor. Criterion 3 is written for the √2 route ('doubling force needs bore x sqrt(2)'), so a tutor could mark a correct, independent answer as partial. This is not a leak: the learner still has to see that twice the force needs twice the area, not twice the bore.",
+              "evidence": "Carried from the previous round.",
+              "correction": "Accept either route in criterion 3.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L03-F155",
+              "round_found": 2
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-16T08:26:04+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "d3f5a2b92e37e70552cb2128f945c643fa2d288e19150b15ade008faa036c435",
+        "notes": "",
+        "open_findings": [
+          "L03-F132",
+          "L03-F133",
+          "L03-F134",
+          "L03-F135",
+          "L03-F136",
+          "L03-F139",
+          "L03-F140",
+          "L03-F141",
+          "L03-F142",
+          "L03-F143",
+          "L03-F144",
+          "L03-F145",
+          "L03-F146",
+          "L03-F147",
+          "L03-F148",
+          "L03-F149",
+          "L03-F150",
+          "L03-F151",
+          "L03-F152",
+          "L03-F153",
+          "L03-F154",
+          "L03-F155"
+        ]
+      }
     }
   ]
 }
