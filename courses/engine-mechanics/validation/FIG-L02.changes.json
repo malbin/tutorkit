@@ -1,6 +1,880 @@
 {
   "artifact": "FIG-L02",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+  "since": "106bf9c",
+  "note": "Delta since 106bf9c, the commit holding the current approval (checked by content hash with study.py packet --delta). What changed in FIG-L02: three one-press moves share one piece of code: 'Count the compression ratio' on the volumes drawing (BDC moved 2 units so the drawn ratio is exactly 5:1; new claim FIG-L02-C25), 'Lay the radius on the stroke' on the crank end-on figure (new claim FIG-L02-C26) and the existing 'Lay one rectangle on the other' (no change to what it shows); 'Follow the push' steps under the exploded view, one sentence per part (new claim FIG-L02-C24; styles in figures.css); the equal-displacement figure moved into Core mechanism, after the sentence that introduces it; every FIG-L02 figure gets the short 'look' and 'about' lines the page shows beside it; the swept volume tooltip and side panel typeset the formula. Claim ledger: C08 area ratio 1.4994 (F434), C15 corner-square wording (F431/F433), C16 TM locator para 3-9 c (F429/F432), C23 where (F430). visuals/figures.json is shared: its lines for FIG-L01 are mapped in FIG-L01's manifest, and its lines for FIG-L09 belong to FIG-L09, which was approved with them; both are listed here as framing with a reason, as earlier manifests did, and none is claimed by FIG-L02.",
+  "changes": [
+    {
+      "text": "const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * p);",
+      "framing": true,
+      "why": "Animation easing (shared by the moves)."
+    },
+    {
+      "text": "/* A move that proves a point, on one press:",
+      "framing": true,
+      "why": "Comment for the shared move code."
+    },
+    {
+      "text": "when the move is complete and stays there. With reduced motion",
+      "framing": true,
+      "why": "Comment, continued."
+    },
+    {
+      "text": "const HOLD = 2200, FADE = 700;",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "const show = v => { btn.style.opacity",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "if (!run) return;",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "if (o.clear) o.clear();",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "if (run) return;",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "if (o.start) o.start();",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "o.frame(still ? 1 : 0);",
+      "framing": true,
+      "why": "Animation."
+    },
+    {
+      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "framing": true,
+      "why": "Animation."
+    },
+    {
+      "text": "if (run !== me) return;",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "if (p === 1 && !said) { said = true; state.textContent = o.done; }",
+      "framing": true,
+      "why": "Shows the move's ending sentence."
+    },
+    {
+      "text": "if (out < F) { if (out > 0) layer.style.opacity",
+      "framing": true,
+      "why": "Fade-out."
+    },
+    {
+      "text": "vs: [\"Swept volume\", \"The volume the piston sweeps between TDC and BDC: (π/4) × bore² × stroke.\"]",
+      "claims": [
+        "FIG-L02-C03"
+      ],
+      "why": "Tooltip formula typeset with × and ²; same fact."
+    },
+    {
+      "text": "const L = 92, Rt = 232, HEADY = 34, TDC = 74, BDC = 234;",
+      "claims": [
+        "FIG-L02-C25",
+        "FIG-L02-C03"
+      ],
+      "why": "BDC moved from 236 to 234 so the drawn ratio is exactly 5:1."
+    },
+    {
+      "text": "if (!m) return;",
+      "framing": true,
+      "why": "Label typesetting."
+    },
+    {
+      "text": "t.textContent = m[1];",
+      "framing": true,
+      "why": "Label typesetting."
+    },
+    {
+      "text": "el(\"tspan\", { dy: 4, \"font-size\": 10 }, t).textContent = m[2];",
+      "framing": true,
+      "why": "Label typesetting (subscripts)."
+    },
+    {
+      "text": "<div><dt>Swept volume</dt><dd class=\"small\">V<sub>s</sub> = (π/4) × B² × S</dd></div>",
+      "claims": [
+        "FIG-L02-C03"
+      ],
+      "why": "Side panel formula typeset; same fact."
+    },
+    {
+      "text": "// Count the compression ratio: the clearance volume (copy 1) is copied down the cylinder",
+      "claims": [
+        "FIG-L02-C25"
+      ],
+      "why": "New move."
+    },
+    {
+      "text": "const VC = TDC - HEADY, N = Math.round((BDC - HEADY) / VC)",
+      "claims": [
+        "FIG-L02-C25"
+      ],
+      "why": "200 / 40 = 5 copies."
+    },
+    {
+      "text": "el(\"rect\", { x: L, y: 0, width: Rt - L, height: VC, fill: \"var(--brass)\"",
+      "framing": true,
+      "why": "Drawing of one copy."
+    },
+    {
+      "text": "const n = el(\"text\", { x: 72, y: VC / 2 + 5",
+      "framing": true,
+      "why": "Copy number label."
+    },
+    {
+      "text": "n.textContent = k + 1;",
+      "framing": true,
+      "why": "Copy number."
+    },
+    {
+      "text": "T: FIRST + (N - 1) * EACH,",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "const t = p * (FIRST + (N - 1) * EACH);",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "const s = k ? Math.min(1, (t - FIRST - (k - 1) * EACH) / SLIDE) : 1;",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "g.style.display = s > 0 ? \"\" : \"none\";",
+      "framing": true,
+      "why": "Animation."
+    },
+    {
+      "text": "n.style.display = s >= 1 ? \"\" : \"none\";",
+      "framing": true,
+      "why": "Animation."
+    },
+    {
+      "text": "g.setAttribute(\"transform\", `translate(0 ${(HEADY + VC * (k ? k - 1 + ease(",
+      "claims": [
+        "FIG-L02-C25"
+      ],
+      "why": "Copy k lands at HEADY + k x VC: no gap, no overlap."
+    },
+    {
+      "text": "done: \"The clearance volume fits five times into the whole space, so this drawing's compression ratio is 5:1.",
+      "claims": [
+        "FIG-L02-C25"
+      ],
+      "why": "Ending sentence; the 12 to 24 range is L02-C35's (Heywood p. 43)."
+    },
+    {
+      "text": "// is, with one sentence. Only a press starts it.",
+      "framing": true,
+      "why": "Comment for the push steps."
+    },
+    {
+      "text": "// when nothing is hovered or tapped, the step's mark comes back.",
+      "framing": true,
+      "why": "Comment."
+    },
+    {
+      "text": "[[\"pin\"], \"Piston pin\", \"It passes through the piston and the upper end of the rod",
+      "claims": [
+        "FIG-L02-C24"
+      ],
+      "why": "Step 2 of 'Follow the push'."
+    },
+    {
+      "text": "[[\"crankpin\"], \"Crankpin\", \"It sits off to one side of the line the crankshaft turns about",
+      "claims": [
+        "FIG-L02-C24"
+      ],
+      "why": "Step 5 of 'Follow the push'."
+    },
+    {
+      "text": "const said = (p, k) => { p.innerHTML = '<span class=\"fig-push-n\"></span>",
+      "framing": true,
+      "why": "Step line rendering ('k of 7')."
+    },
+    {
+      "text": "STEPS.forEach((_, k) => { const p = h(\"p\", { class: \"fig-state\", \"aria-hidden\": \"true\" });",
+      "framing": true,
+      "why": "Step line layout."
+    },
+    {
+      "text": "let step = -1, run = 0;",
+      "framing": true,
+      "why": "Control state."
+    },
+    {
+      "text": "svg.querySelectorAll(\"[data-part]\").forEach(n => n.classList.toggle(\"fig-hot\"",
+      "framing": true,
+      "why": "Marks the step's part."
+    },
+    {
+      "text": "svg.classList.toggle(\"push-on\", step >= 0);",
+      "framing": true,
+      "why": "Fades the other parts."
+    },
+    {
+      "text": "for (const ev of [\"pointermove\", \"pointerleave\", \"click\"])",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "back.disabled = k === 0;",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "if (back.disabled && document.activeElement === back) next.focus();",
+      "framing": true,
+      "why": "Focus handling."
+    },
+    {
+      "text": "if (first) { live.textContent = \"\"; setTimeout(",
+      "framing": true,
+      "why": "Screen-reader timing."
+    },
+    {
+      "text": "show(0, true);",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "if (step < 0) return;",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "step = -1; run++;",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "if (refocus) go.focus();",
+      "framing": true,
+      "why": "Focus handling."
+    },
+    {
+      "text": "back.addEventListener(\"click\", () => { if (step > 0) show(step - 1); });",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "next.addEventListener(\"click\", () => { if (step < STEPS.length - 1)",
+      "framing": true,
+      "why": "Control logic."
+    },
+    {
+      "text": "push.addEventListener(\"keydown\", e => { if (e.key === \"Escape\"",
+      "framing": true,
+      "why": "Keyboard handling."
+    },
+    {
+      "text": "Proportions: crank radius 67.5 and 45 units (ratio 1.5), bores 98 and 120 units (area ratio 1.4994)",
+      "claims": [
+        "FIG-L02-C08"
+      ],
+      "why": "F434: area ratio (120/98)^2 = 1.4994, was written 1.4996."
+    },
+    {
+      "text": "const ghost = el(\"rect\", { class: \"fig-move\"",
+      "framing": true,
+      "why": "Drawing of the moving rectangle, now through the shared move code."
+    },
+    {
+      "text": "T: 1200, frame: p => place(p < 1 ? ease(p) : 1),",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "done: \"Turned a quarter turn, the long-stroke rectangle covers the short-stroke one exactly",
+      "claims": [
+        "FIG-L02-C08",
+        "FIG-L02-C07"
+      ],
+      "why": "Ending sentence of the existing move, now through the shared code."
+    },
+    {
+      "text": "let cur = 60;",
+      "framing": true,
+      "why": "Starting crank angle of the drawing."
+    },
+    {
+      "text": "// Lay the radius on the stroke: a copy of r leaves the crank",
+      "claims": [
+        "FIG-L02-C26"
+      ],
+      "why": "New move."
+    },
+    {
+      "text": "// dimension; a second copy covers the upper half.",
+      "claims": [
+        "FIG-L02-C26"
+      ],
+      "why": "New move, comment."
+    },
+    {
+      "text": "const SX = 356, ONE = 1000, NEXT = 1200;",
+      "framing": true,
+      "why": "Animation timing and position."
+    },
+    {
+      "text": "const copies = [O.y + R / 2, O.y - R / 2].map(ty =>",
+      "claims": [
+        "FIG-L02-C26"
+      ],
+      "why": "Copy centres at r/2 below and above the crank centre: together they cover 2r."
+    },
+    {
+      "text": "return { ty, line: el(\"line\", { stroke: \"var(--brass)\"",
+      "framing": true,
+      "why": "Copy drawing."
+    },
+    {
+      "text": "ends: [0, 1].map(() => el(\"circle\", { r: 2.5",
+      "framing": true,
+      "why": "Copy drawing."
+    },
+    {
+      "text": "const t = deg(cur), u = { x: Math.sin(t), y: -Math.cos(t) }",
+      "framing": true,
+      "why": "Start of a copy at the crank's radius line."
+    },
+    {
+      "text": "from = { x: O.x + u.x * R / 2, y: O.y + u.y * R / 2, a,",
+      "framing": true,
+      "why": "Start of a copy, continued."
+    },
+    {
+      "text": "const s = ease(Math.max(0, Math.min(1, (t - k * NEXT) / ONE)));",
+      "framing": true,
+      "why": "Animation timing."
+    },
+    {
+      "text": "const dx = Math.cos(a) * R / 2, dy = Math.sin(a) * R / 2",
+      "claims": [
+        "FIG-L02-C26"
+      ],
+      "why": "A copy keeps its length r while it moves and turns."
+    },
+    {
+      "text": "const f = v => v.toFixed(2);",
+      "framing": true,
+      "why": "Number formatting."
+    },
+    {
+      "text": "c.line.setAttribute(\"x1\", f(e[0][0]));",
+      "framing": true,
+      "why": "Copy drawing."
+    },
+    {
+      "text": "c.ends.forEach((d, i) => { d.setAttribute(\"cx\"",
+      "framing": true,
+      "why": "Copy drawing."
+    },
+    {
+      "text": "done: \"The crank radius fits exactly twice between the top and the bottom: stroke = 2r.\"",
+      "claims": [
+        "FIG-L02-C26"
+      ],
+      "why": "Ending sentence."
+    },
+    {
+      "text": "/* Follow the push, under the exploded view:",
+      "framing": true,
+      "why": "Styles for the 'Follow the push' steps (layout and fading); states no engine fact."
+    },
+    {
+      "text": ".fig-push { display: grid; gap: 10px; margin-top: 10px; }",
+      "framing": true,
+      "why": "Styles for the 'Follow the push' steps (layout and fading); states no engine fact."
+    },
+    {
+      "text": ".fig-push-line > * { grid-area: 1 / 1; }",
+      "framing": true,
+      "why": "Styles for the 'Follow the push' steps (layout and fading); states no engine fact."
+    },
+    {
+      "text": "svg.push-on > .fig-part { transition: opacity .25s; }",
+      "framing": true,
+      "why": "Styles for the 'Follow the push' steps (layout and fading); states no engine fact."
+    },
+    {
+      "text": "svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }",
+      "framing": true,
+      "why": "Styles for the 'Follow the push' steps (layout and fading); states no engine fact."
+    },
+    {
+      "text": ".fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }",
+      "framing": true,
+      "why": "Styles for the 'Follow the push' steps (layout and fading); states no engine fact."
+    },
+    {
+      "text": "\"caption\": \"Looking along the crankshaft from one end:",
+      "claims": [
+        "FIG-L02-C14"
+      ],
+      "why": "Caption: the 'Lay the radius' sentence."
+    },
+    {
+      "text": "\"look\": \"Turn the crank and watch the crankpin's center go round its circle: top to bottom is 2r.",
+      "claims": [
+        "FIG-L02-C14",
+        "FIG-L02-C26"
+      ],
+      "why": "New 'look' line."
+    },
+    {
+      "text": "\"about\": \"A car diesel, a Mercedes-Benz OM601.",
+      "claims": [
+        "FIG-L02-C10"
+      ],
+      "why": "New 'about' line: same facts as the caption."
+    },
+    {
+      "text": "\"about\": \"The block of a Valmet D-310 engine, upside down and empty.\"",
+      "claims": [
+        "FIG-L02-C23"
+      ],
+      "why": "New 'about' line: same facts as the caption."
+    },
+    {
+      "text": "\"caption\": \"The swept volume is a floor times a height.",
+      "claims": [
+        "FIG-L02-C15"
+      ],
+      "why": "Caption reworded: 'edge strip along each of two sides' (F431/F433)."
+    },
+    {
+      "text": "\"look\": \"Make the floor wider by 1%, 5% or 10%",
+      "claims": [
+        "FIG-L02-C15"
+      ],
+      "why": "New 'look' line."
+    },
+    {
+      "text": "\"about\": \"The swept volume is a floor times a height. The real floor is the bore's circle",
+      "claims": [
+        "FIG-L02-C15"
+      ],
+      "why": "New 'about' line: the circle is a fixed share of its square."
+    },
+    {
+      "text": "\"caption\": \"The lever arm is the perpendicular distance from the crankshaft axis",
+      "claims": [
+        "FIG-L02-C02",
+        "FIG-L02-C01"
+      ],
+      "why": "Caption: 'slider-crank' replaced by plain words."
+    },
+    {
+      "text": "\"caption\": \"Two cylinders with the same displacement and the same gas pressure, each cut in half",
+      "claims": [
+        "FIG-L02-C07",
+        "FIG-L02-C08"
+      ],
+      "why": "'Back to the core mechanism:' removed: the figure now sits in Core mechanism."
+    },
+    {
+      "text": "\"about\": \"Two cylinders with the same displacement and the same gas pressure, each drawn where its rod is square",
+      "claims": [
+        "FIG-L02-C07",
+        "FIG-L02-C08"
+      ],
+      "why": "New 'about' line: same facts as the caption."
+    },
+    {
+      "text": "\"look\": \"Turn the camshaft and follow the push from the cam lobe up to the valve. The valve lash, a small gap, closes first; only then does the valve move.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"about\": \"One common layout, with the camshaft in the block. The lash gap is drawn much larger than real. Only the intake valve's parts move here; the exhaust valve has its own lobe, lifter, pushrod and rocker arm.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"about\": \"A 1970s car engine, a Simca 1300. The camshaft, the lifters and the lower ends of the pushrods are inside the block, out of sight. The big coil springs lying along the row sit on the rocker shaft between the rocker arms; they are not valve springs.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"about\": \"Simplified: the valves are drawn opening and closing exactly at TDC and BDC. Real valves open before and close after the dead centers, so both are briefly open around TDC at the end of the exhaust stroke (valve overlap). The 720° cycle figure further down shows this.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"One layout, not this engine and not to scale: a gear train on the front of the block (as in TM 9-8000), with the injection pump bolted to the side of the block and driven from it. Engines differ in where the gears and the pump sit and how the pump is driven; the engine in Heywood's p. 34 example drives its pump with a toothed belt. The block is drawn see-through so the shafts inside show.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"about\": \"One layout of many: here the gears are on the front of the block.[^6] Engines differ in where the gears and the pump sit and how the pump is driven; some drive the pump with a toothed belt.[^7]\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"One gear-driven layout: crankshaft gear, idler gear, camshaft gear and injection pump gear. Tooth counts (24, 30, 48, 48) are illustrative; real engines vary, and the manual shows this engine's gears and marks. All mark pairs start lined up; turn the crankshaft and see when each pair lines up again.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lines up again. Then put the camshaft gear on one tooth off and turn it again: every valve opens and closes early, by the same amount every time.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"about\": \"One gear-driven layout. The tooth counts (24, 30, 48, 48) are made up for this drawing; the manual shows a particular engine's gears and marks. The valve timing under the gears is the cycle figure's example, not any one engine's.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361, with its timing cover off. The photo does not show which top gear turns the camshaft and which turns the injection pump, so those two are not labelled.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"Piston motion is computed from the geometry of the crank and connecting rod (rod 3.5 × the crank radius, the crankpin's offset from the crank axis). Valve events are representative values inside Heywood's typical ranges (p. 206); injection starts about 20° before TDC on the compression stroke (p. 27). The lift shape, spray and flame durations are illustrative, and the cams are drawn acting straight on the valves for simplicity (many engines use lifters, pushrods and rockers, with the same timing). Hover or tap any part or its number, or use the key under the drawing, to see what it is. Not this engine's timing: that comes from its manual.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"about\": \"The valve timing is typical,[^4] and so is the injection, which starts about 20° before TDC on the compression stroke.[^5] The timing for a particular engine comes from its manual. Many engines have lifters, pushrods and rocker arms between the cams and the valves; they are left out here.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"Practice for the worked example above: the engine is turned by hand, so there is no combustion to see, and the cams are under a cover. Decide from the valves before the piston reaches the top. Nothing here is recorded as evidence.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"look\": \"Practice for the worked example above. The engine is turned by hand, so there is no combustion to see, and the cams are under a cover. Decide from the valves before the piston reaches the top.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L01, whose own manifest maps it; nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"id\": \"FIG-L09\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"lesson\": \"L09\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"visuals/l09-figures.js\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"Where the fuel joins the air. In a gasoline engine the cylinder takes in fuel and air already mixed, whether the fuel is added at a carburetor or sprayed into the intake port. A diesel takes in air only and sprays its fuel into the cylinder near the end of the compression stroke. General drawings, not any one engine.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"TM 9-8000's drawing of the intake stroke of a gasoline engine (fuel and air mixed before the cylinder) and of a diesel (air only). The manual's label at the diesel's injector says fuel is injected; in a real diesel the injection comes near the end of the compression stroke, as the drawn figure above and the lesson say. The manual's words are small on a phone: turn the phone sideways, or open the picture larger.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"file\": \"tm-9-8000/TM_9-8000_CHG-1.pdf\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"page\": 43",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"image\": 1",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"sha256\": \"5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "272",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "330",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "1572",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Figure 2-17, Comparison of Gasoline and Diesel Engine Intake Strokes (TM 9-8000, p. 2-12)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 43\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"source_url\": \"https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"Normal burning in a gasoline engine: the spark starts a flame at the plug, and the flame front sweeps across the chamber through the mixture. From the spark to the end of burning the crankshaft turns some 30 to 90 degrees (Heywood, 1988). Drawing illustrative.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"TM 9-8000's drawing of power control: a throttle valve in the gasoline engine's intake, and the fuel control of a diesel injection system. The manual's words are small on a phone: turn the phone sideways, or open the picture larger.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"image\": 2",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "178",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "244",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "640",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "905",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Figure 2-18, Comparison of Gasoline and Diesel Engine Regulation of Power (TM 9-8000, p. 2-12)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"The ideal-cycle picture of pumping work: on the intake stroke the piston pulls against the low pressure after the throttle, on the exhaust stroke it pushes against about atmospheric. The area between the two lines, drawn with lines across, is work taken from the crankshaft every cycle. All its numbers are illustrative; real pressures vary through each stroke (Heywood, 1988).\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Normal combustion (TM 9-8000)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"TM 9-8000's drawings of normal combustion, detonation (knock) and preignition: first, normal combustion, the flame spreading from the spark plug.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"page\": 163",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "470",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "210",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Figure 4-76, Normal Combustion (TM 9-8000, p. 4-53)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 163\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Detonation (TM 9-8000)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"page\": 164",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "500",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "195",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "318",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Figure 4-77, Detonation (TM 9-8000, p. 4-54)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 164\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Preignition (TM 9-8000)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"page\": 165",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "520",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "275",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "305",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "395",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Figure 4-78, Preignition (TM 9-8000, p. 4-55)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 165\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"after_text\": \"The folded \\\"Spark timing, as the manual draws it\\\" shows TM 9-8000's drawing\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"TM 9-8000's drawing of how spark timing is stated: the crank angle before or after TDC on the compression stroke at which the spark fires. The manual's words are small on a phone: turn the phone sideways, or open the picture larger.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"page\": 64",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"alt\": \"Line drawing of a piston, connecting rod and crank in three positions: view A, 10 degrees before TDC, with the piston rising; view B, at TDC; view C, 10 degrees after TDC, with the piston going down. Arrows show the direction of motion.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "260",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "200",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"text\": \"The connecting rod in view A, leaning as the crank is 10 degrees before TDC.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "312",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "420",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"title\": \"Figure 2-51, Ignition Timing (TM 9-8000, p. 2-33)\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 64\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"How much of the mixture has burned at each crank angle, for a spark at the angle you choose. The S-shaped curve is a formula fitted to measured engines (Heywood, 1988), with the burn drawn as 60 crankshaft degrees. Illustrative; the spark timing for any engine comes from its manual.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"Why there is a best spark timing. Too early, the piston pushes up against gas that is already burning; too late, the peak pressure comes late and lower. At the best timing the pressure peaks some degrees after TDC, about 16 in Heywood's rule (1988), and the torque changes little near it. Curve shapes illustrative.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    },
+    {
+      "text": "\"caption\": \"The ideal-cycle efficiency rises with compression ratio, fast at first and then more slowly (gamma = 1.3, Heywood, 1988). Real engines reach less. Knock holds a gasoline engine's compression ratio down; a diesel has no such limit.\"",
+      "framing": true,
+      "why": "figures.json is shared: this line belongs to FIG-L09, whose own manifest maps it (already approved under FIG-L09); nothing in FIG-L02 changed with it."
+    }
+  ]
 }

@@ -1,72 +1,334 @@
 {
   "artifact": "L01",
-  "since": "b4805ad",
-  "note": "Plain explanations at the first use of terms and facts the lesson used without explaining, each with a pointer to the later lesson that covers it where one does. 'since' is the commit holding the current approval. Each added phrase is mapped to the claim that supports it; nothing else in the lesson was reworded.",
+  "since": "a8b6aca",
+  "note": "Delta since a8b6aca, the commit holding the current approval (checked by content hash with study.py packet --delta). The lesson was laid out for the hand-built page: the gasoline notes became two 'Gasoline vs diesel' boxes, the shop bullets moved into 'In the shop' boxes beside the text they belong to, the practice items became 'Practice questions the tutor asks' (a tutor-only section), sources moved into numbered notes, and the worked examples were renumbered. Factual content that moved is mapped to the claims it already had; the new or reworded facts are the gasoline mixture sentence (new claim L01-C68), the valve now 'slides along its stem' (L01-C58, finding F274), the off-by-one-tooth text pointing to the timing gears figure (L01-C29, C30, C53) and Q19 v5 (60 teeth, L01-C56). Claim-ledger changes without a lesson line: L01-C65 no longer ties piezoelectric injectors to common rail (F273); locators and openings of C31, C45 (F275), C55 note step 3 (F276), C37 numbers confirmed on the page image (F277).",
   "changes": [
     {
-      "text": "a port (the passage that leads air in or burned gas out; more in L07)",
-      "claims": [
-        "L01-C63"
-      ],
-      "why": "Port was used without explanation in the valve-head definition; short gloss from TM para 2-3, pointer to L07, which treats the port as one of the spaces the valve separates."
+      "text": "**Leads to:** L02 (piston, rod and crank; displacement, compression ratio)",
+      "framing": true,
+      "why": "Lesson navigation line; 'slider-crank', no longer a glossary term, replaced by plain words."
     },
     {
-      "text": "It lets the fresh air coming in help sweep the burned gas out of the cylinder (how long it lasts is in L08).",
+      "text": "1. **Intake.** The piston descends with the intake valve open and fills the cylinder with air.",
       "claims": [
-        "L01-C64"
+        "L01-C02",
+        "L01-C04"
       ],
-      "why": "Overlap was defined but not explained; reason from DOE p. 23 and TM para 2-26 d(1). L08 gives only its length, so the pointer says that."
+      "why": "'air only in a diesel' moved to the first Gasoline vs diesel box; the rest unchanged."
     },
     {
-      "text": "It leaves room for the parts to grow as they heat up, so that the valve still closes (more in L08).",
+      "text": "2. **Compression.** Both valves are closed and the piston rises. The trapped air is squeezed into a small volume and gets very hot.",
       "claims": [
-        "L01-C62"
+        "L01-C13"
       ],
-      "why": "Lash was defined without its purpose; DOE p. 11 plus the step L08 teaches."
+      "why": "The compression ratios moved to the first Gasoline vs diesel box."
     },
     {
-      "text": "because that angle sets when injection starts.",
+      "text": "> **Gasoline vs diesel.** A diesel draws in air only, and its fuel is injected near the end of compression.",
+      "claims": [
+        "L01-C03",
+        "L01-C19",
+        "L01-C68",
+        "L01-C14",
+        "L01-C15"
+      ],
+      "why": "New box gathering the diesel's air-only intake (moved from stroke 1), late injection (stroke 3), the gasoline engine's mixture made before the cylinder (new claim L01-C68, TM para 2-13a(3) p. 2-10) and the two compression-ratio ranges (moved from stroke 2, note [^1])."
+    },
+    {
+      "text": "So the half speed is not a design choice: the four-stroke cycle requires it.",
+      "claims": [
+        "L01-C08"
+      ],
+      "why": "Reworded ending of the same reasoning."
+    },
+    {
+      "text": "*Fuel injection* must also be timed, and how that is done depends on the engine:",
+      "claims": [
+        "L01-C23",
+        "L01-C24",
+        "L01-C25"
+      ],
+      "why": "Lead-in split into a list; the facts are unchanged."
+    },
+    {
+      "text": "- **Mechanical injection pump:** the pump is driven from the timing gears at camshaft speed",
       "claims": [
         "L01-C24"
       ],
-      "why": "The bullet said the pump must be installed at the correct angle without saying why; the reason was already in claim L01-C24."
+      "why": "Same sentence as a labelled bullet."
     },
     {
-      "text": "On a common rail engine, the injectors receive fuel already at high pressure, from a supply called the rail, and the controller sets when each one opens.",
+      "text": "There are several kinds:",
+      "claims": [
+        "L01-C25"
+      ],
+      "why": "Same sentence, now leading a list."
+    },
+    {
+      "text": "- **Common rail:** the injectors receive fuel already at high pressure, from a supply called the rail",
       "claims": [
         "L01-C65",
         "L01-C25"
       ],
-      "why": "Common rail was named without explanation and no later lesson covers it; short definition in place from MIT 2.61 lecture 16."
+      "why": "Same sentence as a labelled bullet."
     },
     {
-      "text": "are pressurized hydraulically, by oil, rather than by a cam lobe. The oil acts through an intensifier, a part that raises the fuel to a much higher pressure than the oil's",
+      "text": "- **Cam-actuated electronic unit injectors:** these are still pressurized by the engine camshaft",
       "claims": [
-        "L01-C66",
-        "L01-C46"
+        "L01-C41"
       ],
-      "why": "Intensifier was named without explanation and no later lesson covers it; what it does, from the MIT 2.61 lecture 16 HEUI slide."
+      "why": "Same sentence as a labelled bullet."
     },
     {
-      "text": "(the tube fitted into the block that forms the cylinder wall; more in L04)",
+      "text": "- **Hydraulically actuated unit injectors,** such as Caterpillar's HEUI",
       "claims": [
+        "L01-C46",
+        "L01-C66"
+      ],
+      "why": "Same sentences as a labelled bullet; source moved to note [^2]."
+    },
+    {
+      "text": "**Picturing the alignment.** On a gear-driven engine, one gear is fixed on the crankshaft and another on the camshaft.",
+      "claims": [
+        "L01-C50"
+      ],
+      "why": "Paragraph split; sentences unchanged."
+    },
+    {
+      "text": "Each of these gears carries a mark, and at assembly the marks are brought to one position",
+      "claims": [
+        "L01-C50"
+      ],
+      "why": "Split from the paragraph above; unchanged."
+    },
+    {
+      "text": "> **In the shop.** Timing marks on the gears exist so that reassembly restores the cam timing",
+      "claims": [
+        "L01-C23",
+        "L01-C47",
+        "L01-C54",
+        "L01-C38"
+      ],
+      "why": "Moved from the old Shop connection list into a box under the text it belongs to; unchanged."
+    },
+    {
+      "text": "A separate injection pump, if gear-driven, has its own gear in the same train.",
+      "claims": [
+        "L01-C54"
+      ],
+      "why": "Split from the paragraph above; unchanged."
+    },
+    {
+      "text": "> **Gasoline vs diesel.** On a gasoline engine, the spark is also timed to the crank.",
+      "claims": [
+        "L01-C59",
+        "L01-C60",
+        "L01-C61"
+      ],
+      "why": "The former 'On a gasoline engine.' note, now in a box; wording unchanged."
+    },
+    {
+      "text": "Try each one yourself first. The steps are under the question",
+      "framing": true,
+      "why": "How to use the worked examples on the page; states no engine fact."
+    },
+    {
+      "text": "2. **Worked example (O5): which TDC is this?**",
+      "framing": true,
+      "why": "Renumbered from 3 to 2 (the guided practice moved out); the text is unchanged (L01-C39)."
+    },
+    {
+      "text": "- **The idea to keep:** ask of each part how often it comes back to the same place",
+      "framing": true,
+      "why": "Lead set in bold like the other examples; text unchanged (L01-C39)."
+    },
+    {
+      "text": "- *Tutor note:* the general method for telling the two TDCs apart is worked here.",
+      "framing": true,
+      "why": "Tutor note moved unchanged from the old Shop connection section to the worked example it refers to; withholds Q05's head-off step."
+    },
+    {
+      "text": "3. **Worked example (O4): which \"half a turn\" errors are real?**",
+      "framing": true,
+      "why": "Renumbered from 4 to 3; text unchanged (L01-C31, C45)."
+    },
+    {
+      "text": "*Tutor note:* this section is not on the learner's page.",
+      "framing": true,
+      "why": "New tutor-only section heading for the practice questions; states no engine fact."
+    },
+    {
+      "text": "1. **Guided practice (O1): name the stroke.**",
+      "framing": true,
+      "why": "Moved into the tutor-only practice section and renumbered; the question reads as a full sentence. No fact or answer changed."
+    },
+    {
+      "text": "- *Tutor note:* give the cycle order only if the learner is stuck.",
+      "framing": true,
+      "why": "Indent changed with the move; unchanged."
+    },
+    {
+      "text": "2. **Guided practice (O3): a very cold morning.**",
+      "framing": true,
+      "why": "Moved and renumbered; unchanged (L01-C42)."
+    },
+    {
+      "text": "3. **On your own: two full turns.**",
+      "framing": true,
+      "why": "Moved and renumbered; unchanged (L01-C10)."
+    },
+    {
+      "text": "- **Valve head:** the wide, round end of a valve",
+      "claims": [
+        "L01-C57",
+        "L01-C58",
+        "L01-C63"
+      ],
+      "why": "F274: 'moves straight down into the cylinder' (true only for upright valves) became 'slides along its stem into the cylinder', as L07 says."
+    },
+    {
+      "text": "Engines with hydraulic lifters run at zero lash and are not adjusted this way.",
+      "claims": [
+        "L01-C06"
+      ],
+      "why": "Brackets removed; unchanged."
+    },
+    {
+      "text": "- **Two-stroke diesels** complete a cycle every crank revolution. Detroit Diesel Series 53 engines, for example,[^3]",
+      "claims": [
+        "L01-C10",
+        "L01-C11",
         "L01-C67"
       ],
-      "why": "First use of 'liner' (two-stroke counterexample) had no explanation; TM para 3-1d, pointer to L04."
+      "why": "Source moved to note [^3]; unchanged."
     },
     {
-      "text": "Their job is to help a diesel start in cold weather.",
+      "text": "- **Interference.** A high compression ratio requires a very small volume above the piston at TDC",
       "claims": [
-        "L01-C32"
+        "L01-C28",
+        "L01-C52"
       ],
-      "why": "Cold-start aids were listed without their purpose; TM para 5-31. Says nothing about why cold hurts starting (guided practice 5)."
+      "why": "The definition of an interference engine moved here from Core definitions; 'can occupy the same space and collide'."
     },
     {
-      "text": "A wet liner is one the coolant touches directly. Where a liner has a lip around its top (a flange), the bolted-down cylinder head clamps that flange and locks the liner in place (more in L04).",
+      "text": "> **Caution.** *Treat any diesel as an interference engine unless its manual says otherwise.*",
       "claims": [
+        "L01-C28"
+      ],
+      "why": "Same warning, now in a Caution box."
+    },
+    {
+      "text": "> **In the shop.** Before rotating a headless wet-liner engine",
+      "claims": [
+        "L01-C38",
         "L01-C67"
       ],
-      "why": "The wet-liner shop bullet used 'wet liner' and the hold-down question without saying what normally holds a liner; TM para 3-1d, pointer to L04. Added after the bullet's sentences, which are unchanged; whether clamps are needed stays engine-specific (L01-C38)."
+      "why": "Moved from the old Shop connection list into a box under the counterexample it belongs to; unchanged."
+    },
+    {
+      "text": "- **Off by one tooth.** Suppose the cam gear goes in one tooth away from where its mark meets its partner's mark.",
+      "claims": [
+        "L01-C29",
+        "L01-C30",
+        "L01-C53"
+      ],
+      "why": "Plainer wording; no longer contrasts with the half-turn example; points to the timing gears figure's new one-tooth move (FIG-L01-C48)."
+    },
+    {
+      "text": "A valve that is open at the wrong moment may be in the piston's way.",
+      "claims": [
+        "L01-C28",
+        "L01-C29"
+      ],
+      "why": "Same risk statement, its own paragraph."
+    },
+    {
+      "text": "*Tutor note (Explore; don't show the answer first):* the timing gears figure works out one tooth of its own 48-tooth gear (15°).",
+      "claims": [
+        "L01-C30"
+      ],
+      "why": "The figure now shows one tooth of a 48-tooth gear (15°); the tutor note says so and keeps the general rule 720/N for the learner to reason out."
+    },
+    {
+      "text": "[^1]: Heywood 1988, p. 10.",
+      "claims": [
+        "L01-C14",
+        "L01-C15"
+      ],
+      "why": "Numbered note for the compression ratios (was an inline citation)."
+    },
+    {
+      "text": "[^2]: MIT 2.61 (2017), lecture 16, slide p. 16.",
+      "claims": [
+        "L01-C46",
+        "L01-C66"
+      ],
+      "why": "Numbered note for the HEUI sentence (was inline)."
+    },
+    {
+      "text": "[^3]: Heywood 1988, Fig. 12-22.",
+      "claims": [
+        "L01-C11"
+      ],
+      "why": "Numbered note for the Series 53 example (was inline)."
+    },
+    {
+      "text": "[^4]: Heywood 1988, p. 206.",
+      "claims": [
+        "L01-C02"
+      ],
+      "why": "Note used by the cycle figure's 'about' text (valve timing typical); FIG-L01-C03 carries the figure's claim."
+    },
+    {
+      "text": "[^5]: Heywood 1988, p. 27.",
+      "claims": [
+        "L01-C19"
+      ],
+      "why": "Note used by the cycle figure's 'about' text (injection about 20 degrees before TDC)."
+    },
+    {
+      "text": "[^6]: Layout as in US Army TM 9-8000 (1985).",
+      "claims": [
+        "L01-C50"
+      ],
+      "why": "Note used by the gear-train figure's 'about' text (gears on the front of the block)."
+    },
+    {
+      "text": "[^7]: Heywood 1988, p. 34.",
+      "claims": [
+        "L01-C24"
+      ],
+      "why": "Note used by the gear-train figure's 'about' text (some engines drive the pump with a toothed belt)."
+    },
+    {
+      "text": "\"version\": 5,",
+      "claims": [
+        "L01-C56"
+      ],
+      "why": "Q19 version bump: 60-tooth gear."
+    },
+    {
+      "text": "Two diesels, each with a 60-tooth camshaft gear",
+      "claims": [
+        "L01-C56",
+        "L01-C44"
+      ],
+      "why": "Q19 v5: the 48-tooth gear of v4 is now worked out by the timing gears figure, so the item uses 60 teeth."
+    },
+    {
+      "text": "one tooth of 60 = 720/60 = 12 crank degrees and two teeth = 24 crank degrees",
+      "claims": [
+        "L01-C56",
+        "L01-C30"
+      ],
+      "why": "Q19 v5 criterion (a), re-solved."
+    },
+    {
+      "text": "(On A, injection is now about 24 degrees earlier relative to the valve events",
+      "claims": [
+        "L01-C56"
+      ],
+      "why": "Q19 v5 criterion (c), re-solved."
     }
   ]
 }
