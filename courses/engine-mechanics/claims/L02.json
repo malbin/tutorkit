@@ -532,10 +532,10 @@
       "citations": [
         {
           "source": "heywood-1e",
-          "loc": "sec. 2.7, p. 50 (scan 0040 L)"
+          "loc": "sec. 2.7, p. 50 (scan 0040 R): work per cycle divided by the volume displaced per cycle is the mean effective pressure, eq. 2.19a"
         }
       ],
-      "note": "Confirmed on the page image."
+      "note": "Confirmed on the page image. | Generator, 2026-12-16: scan corrected to 0040 R (the section opening and eq. 2.19a; eq. 2.20a is at the foot of the page, scan 0040 L), re-read on the page image. Heywood gives the definition and the units of pressure; 'the steady pressure that would do the same work in one stroke' is reasoning from it: a steady pressure p_m acting over one stroke does work p_m x V_s, which is W."
     },
     {
       "id": "L02-C26",
@@ -953,14 +953,32 @@
       "citations": [
         {
           "source": "heywood-1e",
-          "loc": "sec. 2.3, eq. 2.13a, p. 46 (scan 0038 L)"
+          "loc": "sec. 2.3, eq. 2.13a, p. 46 (scan 0038 R): P = 2 pi N T, N the crankshaft speed in turns per second"
         },
         {
           "source": "heywood-1e",
-          "loc": "sec. 2.7, eqs. 2.19a and 2.20a, p. 50 (scan 0040 L)"
+          "loc": "sec. 2.7, eq. 2.19a, p. 50 (scan 0040 R) and eq. 2.20a, mep = 6.28 n_R T / V_d with n_R = 2 for a four-stroke, at the foot of p. 50 (scan 0040 L)"
         }
       ],
-      "note": "Generator (2026-12-16): the pages cited were read for L02-C05, L02-C11 and L03-C31 and were not reopened for this claim. The proportions and the numbers are computed from the cited relations; the engine is made up."
+      "note": "Generator (2026-12-16): the pages cited were read for L02-C05, L02-C11 and L03-C31 and were not reopened for this claim. The proportions and the numbers are computed from the cited relations; the engine is made up. | Generator, 2026-12-16 (self-check): both pages reopened on the page images; the scans were wrong (eq. 2.13a is on scan 0038 R, eq. 2.19a on 0040 R) and are corrected. Eq. 2.20a rearranged: T = mep x V_d / (2 pi n_R) = mep x V_d / (4 pi) for a four-stroke, as the lesson writes it. Numbers re-done: 1000 / (4 pi) = 79.6; 2 pi x (2000 / 60) x 79.6 = 16 667 W; the lesson's rounded 2 pi x 33.3 x 80 = 16 740, given as about 16 700 W, about 17 kW. 1.1 x 1.1 = 1.21. Heywood's equations are for the power and torque at the crankshaft; the lesson applies the same relations to the gas work and says so ('before friction')."
+    },
+    {
+      "id": "L02-C46",
+      "text": "Q57 v1 (illustrative engine): 60 kW at 3000 rpm before; mean effective pressure 25% higher, the same at every speed before and after (stated simplification); top speed lowered to 2400 rpm; bore, stroke and cylinder count unchanged; gas work before friction. Average torque goes with p_m x V_s, so it is 25% more at any one speed. Power goes with p_m x N: 1.25 x (2400 / 3000) = 1.25 x 0.8 = 1, so the top power is unchanged, about 60 kW. Torque at the new top speed: 60 000 / (2 pi x 40) = about 239 N m (before, 60 000 / (2 pi x 50) = about 191 N m; 191 x 1.25 = 239). More torque gives more power only at the same speed.",
+      "where": "Q57 v1 criteria (a) to (d)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.3, eq. 2.13a, p. 46 (scan 0038 R); sec. 2.7, eqs. 2.19a and 2.20a, p. 50 (scans 0040 R and L), as for L02-C45"
+        }
+      ],
+      "note": "Generator, 2026-12-16 (authoring context, not independent). Solved by script: T0 = 60 000 / (2 pi x 50) = 190.99; T1 = 1.25 x T0 = 238.73; P1 = 2 pi x 40 x 238.73 = 60 000.0; factor 1.25 x 0.8 = 1.000. Common wrong answers: adding percentages gives +5%; leaving N in rpm gives 60 000 / (2 pi x 2400) = 3.98. The simplification that p_m does not change with speed is stated in the prompt, because the lesson says it does not hold on a real engine; without it, the before-and-after powers at different speeds could not be compared. Independence: the lesson's table changes one thing at a time by 10% and its number example goes from work to torque to power (1000 N m per cycle, 2000 rpm); Q57 combines a pressure change with a speed change, uses 25%, 3000 and 2400 rpm and 60 kW, and goes from power back to torque. No other L02 item, worked example or figure uses these numbers."
     }
   ]
 }
