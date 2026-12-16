@@ -4223,6 +4223,244 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T19:51:20+00:00",
+          "content_hash": "e0129a87a950dafdf65b1451317bc48bdd3a3821d34aa0042d06ecb7e52fbdb4",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "notes": "Delta round 2 since 82f96f7 (validator.since a8b6aca). Gate A in depth: solved Q04 v3 and Q19 v6 from their prompts before reading criteria (40-tooth one tooth retarded: 720/40 = 18 crank deg later; exhaust valve further open at the exhaust-intake TDC; injection unchanged relative to the piston, 18 deg early relative to the valves; early injection: pressure rises while the piston still rises. 60-tooth two teeth advanced: 24 crank deg earlier; engine A injection unchanged vs piston, 24 deg late vs valves; engine B 24 deg early vs piston, unchanged vs valves; mechanic right only for A relative to the piston). My answers match the criteria. Directions re-derived against the code of the timing gears figure (camshaft gear rotation r = r0 + 0.5 th + off, off = +7.5 cam deg, i.e. turned the way it turns; strip shift -15 crank deg, i.e. early) and in the rendered page (button pressed: words, strip label and bars all say early, no degrees). Heywood p. 206 (scan 0118 L) read on the page image: exhaust closes 15-30 deg after TC, inlet opens 10-20 deg before TC. Gates B-D light pass. Claims ledger not written: the brief says edit nothing in the repository.",
+                "since": "a8b6aca"
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "scope": "delta",
+                "since": "a8b6aca",
+                "notes": "Teaching reviewer, round 2 delta since 82f96f7 (approved base a8b6aca). Gates B, C and D examined in depth; Gate A light pass only (the technical reviewer owns it). Read the diff, the current lessons/L01.md, assessments/L01.json Q04 v3 and Q19 v6, engine-figures.js timingGears(), and the rendered page http://localhost:8765/staging/L01.html (part 3 read in order; the timing-gears control pressed and the strip and texts read after the move). Solved Q04 v3 and Q19 v6 from the prompts before reading criteria: Q04 18 deg later, exhaust further open at overlap TDC, injection 18 deg early relative to the valves; Q19 24 deg earlier, A: injection unchanged to the piston and 24 deg late to the valves, B: 24 deg early to the piston, unchanged to the valves; both match the criteria. No source PDFs opened (no new sourced claim in my gates). Not checked: phone layout, screen reader, dark theme."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "a8b6aca"
+          },
+          "sources_used": [
+            "heywood-1e: p. 206 (scan 0118 L page image, valve timing ranges)",
+            "rendered page http://localhost:8765/staging/L01.html (timing gears figure pressed; one-tooth paragraph, Off by one tooth, interference paragraph)",
+            "repo: lessons/L01.md, assessments/L01.json, claims/L01.json, pages/L01.html, visuals/engine-figures.js (git diff 82f96f7..HEAD)",
+            "none opened: delta touches no sourced fact in Gates B-D; claims L01-C29, C30, C43, C44, C53, C56 read as reasoning chains only"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Q04 v3 (one tooth retarded) and Q19 v6 (two teeth advanced) are technically correct in every direction: amount 720/N, advanced/retarded relative to the piston, which valve is further open at overlap TDC, and injection relative to the piston and to the valve events. The new one-tooth paragraph states both directions correctly and agrees with what the figure does. Previous-round findings F278-F284 are resolved. One ledger note: the C43 note misstates the shifted Heywood intake-opening range. | The round-1 major (Q04 rehearsed by the timing-gears figure) is fixed: the figure now gives the direction only, with no degrees or tooth arithmetic, Q04 v3 is retarded and Q19 v6 advanced, and the one-tooth paragraph with both directions sits beside the figure. Q04 and Q19 now differ in their distinctive parts (Q04: valve at the overlap TDC and a mistimed pump; Q19: unit injectors and a claim to evaluate) but still share two operations (720/N with direction, and a separately timed pump against the valve events), recorded as a note. Earlier notes on the warm-up pointer, the doubled schematic remark and 'pushed along its stem' are fixed.",
+          "findings": [
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04 (a)-(b); lessons/L01.md Off by one tooth ('go back to the figure ... put the camshaft gear on one tooth off'); claims L01-C56 note",
+              "description": "Q19 was moved to 60 teeth so it would not repeat the timing-gears figure's 48-tooth worked case, but Q04 is the closer match and was not checked. The figure, which the lesson now sends the learner to, shows the cam gear one tooth advanced, works out one tooth as 7.5 cam deg = 15 crank deg, says every valve event is early, and draws the intake opening further before the overlap TDC and the exhaust closing sooner. Q04(a) (40 teeth, one tooth advanced: how many degrees, which direction) then differs only in the number, and the first half of Q04(b) is visible in the figure's strip. The arithmetic and the facts are correct; this is about whether Q04(a)-(b) remain independent evidence.",
+              "evidence": "Q04 prompt: cam gear 'one tooth *advanced* ... (the cam gear has 40 teeth)'; figure state text: 'One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft'. Same finding raised for FIG-L01 (Gate D).",
+              "correction": "Teaching reviewer to weigh. Options: give Q04 a retarded error, or ask for the direction from the gear's movement, so it is not the figure's case with a new number; or accept it as worked-then-independent practice and record that choice in the L01-C56/Q04 notes.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L01-F278",
+              "round_found": 1,
+              "resolution": "Q04 is now one tooth retarded (40 teeth); the figure shows only an advanced gear and no degrees, so Q04(a)-(b) are not the figure's case with a new number. | The figure's state text, look line, move text and strip label no longer give degrees or the tooth arithmetic (read on the rendered page after pressing the control). Q04 v3 is one tooth retarded, so it is no longer the figure's case with a new number.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Q04 is now one tooth retarded (40 teeth); the figure shows only an advanced gear and no degrees, so Q04(a)-(b) are not the figure's case with a new number. | The figure's state text, look line, move text and strip label no longer give degrees or the tooth arithmetic (read on the rendered page after pressing the control). Q04 v3 is one tooth retarded, so it is no longer the figure's case with a new number."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "major",
+              "artifact": "lessons/L01.md Counterexamples, 'Off by one tooth' (now sends the learner to the figure); assessments/L01.json Q04 (unchanged, v2)",
+              "description": "The changed text tells the learner to put the camshaft gear one tooth off in 'Timing gears and their marks' and turn the crankshaft. That figure is Q04's own setup: a gear-driven diesel with a separately driven pump, the pump gear correct, and the cam gear one tooth ahead (advanced). It prints the full working, 'One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft. Every valve now opens and closes 15° early', and its strip shows the intake opening 30° before TDC instead of 15° and the exhaust closing 5° after TDC instead of 20°. Q04(a) asks for the shift and its direction for a 40-tooth gear one tooth advanced; only N differs. Q04(b) asks which valve is open further at the TDC between the exhaust and intake strokes, which the strip shows. The misconception Q04 lists, using 360/N, is ruled out on the page. So Q04(a) and the first half of (b) are a worked example with a new number, and Q04 no longer gives independent evidence for L01-O4 on those parts. The author changed Q19 from 48 to 60 teeth for this reason, but left Q04 as it was.",
+              "evidence": "Page, timing-gears figure after the one-tooth button: 'Every valve now opens and closes 15° early'. Q04 criteria (a) 720/40 = 18 degrees earlier; (b) the intake opens earlier, so it is further open at that TDC.",
+              "correction": "Restore Q04's independence. Either (1) revise Q04 to a case the figure does not work: for example the pump gear one tooth off with the cam right, a retarded cam on a unit-injector engine, or a one-tooth error at the crankshaft gear asked as a comparison; or (2) remove the degree arithmetic and the 'early' conclusion from the figure's text and look line, keep the strip for the learner to read, and have the tutor elicit 720/N as the tutor note intends. Bump Q04's version if its prompt or criteria change.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "L01-F279",
+              "round_found": 1,
+              "resolution": "Figure text no longer gives the arithmetic or cycle positions (checked in code and on the page after pressing the button); Q04 changed to retarded and v3. Q04(b)'s answer (exhaust further open) is the opposite of what the figure's strip shows, so it needs reasoning. | Q04(a): the amount is not shown anywhere on the page; the tutor note elicits 15 deg for 48 teeth and the rule 720/N, which Q04 applies to 40 teeth and the other direction. Q04(b): the figure shows the advanced case; for retarded the learner must reason that the exhaust closes later. That is one step from the lesson's 'too late' sentence and the strip, so (b)'s first half carries little weight on its own; its 'why it matters on a diesel' half carries the evidence. Acceptable as taught-then-applied.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Figure text no longer gives the arithmetic or cycle positions (checked in code and on the page after pressing the button); Q04 changed to retarded and v3. Q04(b)'s answer (exhaust further open) is the opposite of what the figure's strip shows, so it needs reasoning. | Q04(a): the amount is not shown anywhere on the page; the tutor note elicits 15 deg for 48 teeth and the rule 720/N, which Q04 applies to 40 teeth and the other direction. Q04(b): the figure shows the advanced case; for retarded the learner must reason that the exhaust closes later. That is one step from the lesson's 'too late' sentence and the strip, so (b)'s first half carries little weight on its own; its 'why it matters on a diesel' half carries the evidence. Acceptable as taught-then-applied."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "assessments/L01.json Q19 v5 criterion (a)",
+              "description": "The figure's worked one-tooth case (one tooth of N is 360/N of camshaft, so 720/N of crankshaft) is the operation Q19(a) asks for, with N = 60 and two teeth instead of one. The figure shows only an advanced gear and Q19 is retarded, and Q19's main demand (b, c: which drive layout carries the cam error into injection) is untouched. So the item still gives evidence, but its arithmetic part is now rehearsed. The new numbers are correct (720/60 = 12, x2 = 24; 24 degrees early relative to the valve events on engine A).",
+              "evidence": "Figure text 'One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft'; Q19 v5 criterion (a) 720/60 = 12, two teeth = 24.",
+              "correction": "If the figure keeps its worked number, weight Q19's evidence on (b) and (c), or let (a) ask for something the figure does not do (for example compare the two-teeth error with a half-turn re-mesh). If the figure's arithmetic is removed (finding above), no change is needed.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "L01-F280",
+              "round_found": 1,
+              "resolution": "Figure arithmetic removed; Q19(a) 720/60 x 2 = 24 earlier is the learner's own work; the tutor note rehearses 720/N with 48, 36, 72 teeth, not 60. | Figure arithmetic removed; Q19 v6 asks for the amount (two teeth of 60) and both injection layouts; the direction for advanced is given by the lesson text and the figure, and criterion (a) says so.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Figure arithmetic removed; Q19(a) 720/60 x 2 = 24 earlier is the learner's own work; the tutor note rehearses 720/N with 48, 36, 72 teeth, not 60. | Figure arithmetic removed; Q19 v6 asks for the amount (two teeth of 60) and both injection layouts; the direction for advanced is given by the lesson text and the figure, and criterion (a) says so."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "lessons/L01.md Counterexamples, 'Off by one tooth' tutor note; page order (figure in part 3, one-tooth text in part 5)",
+              "description": "Order and tutor-note conflict. The one-tooth control and its answer are in part 3, inside 'Timing gears and their marks', whose look line already states the result: 'every valve opens and closes early, by the same amount every time'. The idea of a one-tooth error, and the words advanced and retarded, are first explained in part 5. The tutor note in part 5 still says 'Explore; don't show the answer first' and 'Ask for the rule for any gear before showing it'. But by then the learner has met the 15° answer two parts earlier, and may already have pressed the button in part 3 without the text that explains it.",
+              "evidence": "Page part 3, figure look line: 'every valve opens and closes early, by the same amount every time'; part 5 'Off by one tooth'; tutor note '(Explore; don't show the answer first)'.",
+              "correction": "Teach the one-tooth idea where the control is (part 3), or have the part-3 look line describe only the first exercise (marks lining up) and leave the one-tooth step for the part-5 pointer. Reword the tutor note to match what the page actually shows.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "L01-F281",
+              "round_found": 1,
+              "resolution": "One-tooth paragraph now sits immediately before the timing-gears slot (pages/L01.html 'Lining up the gears'), introduces advanced/retarded there, and the tutor note now says the figure shows the direction but no degrees, which matches the rendered figure. | The one-tooth paragraph, with advanced and retarded explained, now sits directly above the timing-gears figure in part 3 (page checked); the Counterexamples bullet is reduced to the risk; the tutor note moved with it and matches what the page shows (direction in words, no degrees).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "One-tooth paragraph now sits immediately before the timing-gears slot (pages/L01.html 'Lining up the gears'), introduces advanced/retarded there, and the tutor note now says the figure shows the direction but no degrees, which matches the rendered figure. | The one-tooth paragraph, with advanced and retarded explained, now sits directly above the timing-gears figure in part 3 (page checked); the Counterexamples bullet is reduced to the risk; the tutor note moved with it and matches what the page shows (direction in words, no degrees)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md Core definitions, 'Picturing the lash' ('see the warm-up'); page part 1 heading",
+              "description": "The sentence points to 'the warm-up', but the page heading for that material is 'Before you begin' / 'What you need already'. The word warm-up appears nowhere on the page, so a learner cannot find what it refers to. The lesson file's heading is 'Prerequisites and warm-up', so the reference works only in the file.",
+              "evidence": "Page part 2: 'the base circle (see the warm-up)'; part 1 headings 'Before you begin', 'What you need already'.",
+              "correction": "Say 'see What you need already' or 'see part 1'; the matching page sentence must change with it.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "L01-F282",
+              "round_found": 1,
+              "resolution": "Now '(described at the start of the lesson)' in lesson and page. | '(described at the start of the lesson)' on page and in the file; the base circle is in part 1, 'What you need already'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Now '(described at the start of the lesson)' in lesson and page. | '(described at the start of the lesson)' on page and in the file; the base circle is in part 1, 'What you need already'."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L01.md Core mechanism, italic note 'The four-strokes figure is schematic...' and the strokes figure's about line",
+              "description": "Text and figure say the same thing twice. The strokes figure's about line (new in this revision) already says the valves are drawn opening exactly at the dead centres, that real valves open before and close after them, and that the 720° cycle figure shows this. The italic note in the lesson repeats it a few paragraphs later. The first 'Gasoline vs diesel' box also repeats 'air only' and 'injected near the end of compression', which stroke 3 and the spark-versus-compression section state again. Harmless, but it adds reading for a novice.",
+              "evidence": "Page part 3: strokes figure 'Simplified: the valves are drawn opening and closing exactly at TDC and BDC'; later 'The four-strokes figure is schematic: real valves open before and close after the dead centers.'",
+              "correction": "Keep one of the two schematic notes, the figure's about line or the lesson sentence.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "L01-F283",
+              "round_found": 1,
+              "resolution": "Italic schematic note removed from lesson and page; the strokes figure's about line still carries it (figures.json strokes about). | The italic schematic note is gone from lesson and page; the strokes figure's about line still carries the remark.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Italic schematic note removed from lesson and page; the strokes figure's about line still carries it (figures.json strokes about). | The italic schematic note is gone from lesson and page; the strokes figure's about line still carries the remark."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L01.md Counterexamples, 'Interference' bullet",
+              "description": "Noticed only, not checked against sources: the F274 fix changed the valve-head definition to 'slides along its stem into the cylinder', but the interference bullet still says a valve opens 'by being pushed down into the cylinder'. This is the same simplification the fix removed. It is safe as written for the upright valves drawn in this lesson.",
+              "evidence": "Page part 5: 'A valve opens by being pushed down into the cylinder, from its seat'.",
+              "correction": "Optional: 'pushed along its stem into the cylinder', for consistency with the definition.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "L01-F284",
+              "round_found": 1,
+              "resolution": "Interference paragraph now 'pushed along its stem into the cylinder' in lesson and page; consistent with the valve-head definition. | Gate A light look: 'pushed along its stem into the cylinder' on page and in the file, matching the valve-head definition.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Interference paragraph now 'pushed along its stem into the cylinder' in lesson and page; consistent with the valve-head definition. | Gate A light look: 'pushed along its stem into the cylinder' on page and in the file, matching the valve-head definition."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L01.json L01-C43 note (round-1 fix entry)",
+              "description": "The note says Heywood's inlet-opening range of 10-20 deg before TC, retarded 18 deg, 'gives 8 deg before to 2 deg after'. It gives 2 deg before to 8 deg after TDC (-10+18 = +8, -20+18 = -2). The conclusion (little or no intake lift at that TDC) and Q04(b)'s criterion are unaffected.",
+              "evidence": "Heywood p. 206 (scan 0118 L): inlet valve opens 10 to 20 deg before TC; -10 + 18 = 8 after, -20 + 18 = 2 before.",
+              "correction": "Correct the range in the note to '2 deg before to 8 deg after'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F285",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L01.md tutor note under the one-tooth paragraph vs assessments/L01.json Q04(a), Q19(a)",
+              "description": "The tutor Explore step works 720/N (48 teeth -> 15 deg, then any N) before Q04(a) (40 teeth) and Q19(a) (60 teeth) ask the same operation with other numbers. This is ordinary practice-then-test and the directions differ from the figure's, so not a leak; recorded so the arithmetic part of (a) is not read as fully independent evidence. Light pass; the teaching reviewer owns Gate D.",
+              "evidence": "Tutor note: '48 teeth give 15 deg; a 36-tooth gear gives 20 deg; a 72-tooth gear gives 10 deg'.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L01-F286",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L01.json Q04 v3 (a), (c) and Q19 v6 (a), (b) engine A; lessons/L01.md coverage list",
+              "description": "Q04 and Q19 now test different things in their distinctive parts (Q04 (b) valve-to-piston at the overlap TDC and (d) early injection; Q19 engine B with unit injectors and (c) the claim), but two operations are shared with only the direction flipped: the shift 720/N x teeth with its direction (Q04(a), Q19(a)), and a separately timed pump staying with the crank so injection moves the other way relative to the valves (Q04(c), Q19(b) engine A). The coverage list maps both items to these parts on purpose. If both are asked in one session, the second item's shared parts are practice, not independent evidence.",
+              "evidence": "Q04(c) '18 degrees early' relative to the valves vs Q19(b) engine A '24 degrees late'",
+              "correction": "Optional: a tutor note in 'Check for understanding' that Q04 and Q19 are not asked in the same session, or that the shared parts count once toward O4; or drop the amount from Q19(a) and let Q19 rest on the two drive layouts.",
+              "status": "open",
+              "reviewer": "claude-opus-5-5",
+              "id": "L01-F287",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "pages/L01.html part 3 'Lining up the gears'; figures.json timing-gears after_text (see FIG-L01 report)",
+              "description": "Moving the timing-gears figure up to the new one-tooth paragraph puts it before the text its first exercise relies on: 'A separate injection pump, if gear-driven, has its own gear', 'two separate alignments', and the pointer 'In the drawn figures, find the crankshaft gear, the camshaft gear and the pump gear, and the mark on each', which now reads after both drawn figures. The learner meets the pump-gear mark pair in the figure before the text says what it is for. The earlier 'Where the timing gears are' figure and the pump bullet name the pump gear, so it is not confusing, only out of order.",
+              "evidence": "Page order: one-tooth paragraph, figure, In the shop, pump paragraph, two alignments, pointer",
+              "correction": "Optional: move the pointer sentence ('The gear-train figures in this section...') above the timing-gears figure, or place the one-tooth paragraph and the figure after the 'two separate alignments' paragraph.",
+              "status": "open",
+              "reviewer": "claude-opus-5-5",
+              "id": "L01-F288",
+              "round_found": 2
+            }
+          ]
         }
       ]
     }

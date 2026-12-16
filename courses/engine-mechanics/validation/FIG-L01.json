@@ -843,6 +843,820 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T19:51:22+00:00",
+          "content_hash": "941685602957c9f98ac971a0c5f3d1cae19c86b183b9257a515bbe806e11b469",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "106bf9c",
+                "notes": "Delta round 2 since 82f96f7 (since 106bf9c). Gate A in depth on timingGears(): read the code (camshaft gear angle r0 + 0.5 th + off with off = +360/48 = 7.5 cam deg, the same sign as its rotation, so the gear is turned the way it turns; bars shifted by -off/7.5 x 15 = -15 crank deg, i.e. early; idler ratio -24/30 so the camshaft gear turns the same way as the crankshaft). In the rendered L01 page I pressed 'Put the camshaft gear in one tooth ahead': move text, result text, strip aria-label and button text all name the direction and give no degrees; the screenshot shows every solid bar ending before its dashed outline (intake and exhaust) and the real mark ahead of the dashed 'should be' mark; mark list reads 'idler-camshaft marks: one tooth apart'. The words agree with the lesson's new one-tooth paragraph (ahead = early = advanced). FIG-L01-C48's degrees (IVO 30 BTDC, IVC 40 ABDC, EVO 65 BBDC, EVC 5 ATDC) re-derived from the cycle figure's 15/55/50/20. Changed 'about' lines checked against the drawings' captions. Gates B-D light pass. Ledger not written (brief: edit nothing in the repository)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "scope": "delta",
+                "since": "106bf9c",
+                "notes": "Teaching reviewer, round 2 delta since 82f96f7 (approved base 106bf9c). Gates B, C, D in depth; Gate A light only. Read the diff, engine-figures.js timingGears() as it is now, figures.json FIG-L01 entries, assessments/L01.json Q04 v3 and Q19 v6, lessons/L01.md, and the rendered L01 page in the browser pane (narrow pane width): the timing-gears figure before and after pressing 'Put the camshaft gear in one tooth ahead', its state text, mark list and the strip's aria-label. Not checked: phone width, dark theme, screen reader, reduced motion."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "106bf9c"
+          },
+          "sources_used": [
+            "heywood-1e: p. 206 (scan 0118 L page image) for the valve-timing ranges behind the strip",
+            "rendered page http://localhost:8765/staging/L01.html (timing-gears figure exercised)",
+            "repo: visuals/engine-figures.js timingGears(), visuals/figures.json, claims/FIG-L01.json",
+            "none opened: no new sourced claim in Gates B-D; FIG-L01-C48 read as a computed chain"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The timing-gears figure now turns the camshaft gear one tooth in its own direction of rotation, shows every valve event early on the strip, and says so in words without degrees; code, drawing and text agree with each other and with the lesson's advanced/retarded paragraph. It no longer works Q04 or Q19. The F303 caveats are mostly carried into the about lines; the equal-armed rocker is still unlabelled on the page. Older minor findings on unchanged code stay open. | The timing-gears figure no longer gives away bank items: its words name the direction (one tooth ahead, the way it turns, so every event comes early) and give no degrees, arithmetic or cycle positions, and the strip shows the shift only against TDC/BDC ticks. With Q04 now retarded and Q19 asking for the amount and the injection layouts, neither item is the figure's case. The figure now sits under the paragraph that explains one-tooth errors, which fixes the order problem; it has moved ahead of the pump-gear text, a small ordering note. Earlier B and A notes on untouched code are carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "figures.json FIG-L01 'about' lines (valve-train, timing-gears-place, cycle720, timing-gears-photo) as shown on the hand-laid page",
+              "description": "On the rendered page each figure shows its new 'look' and 'about' lines; the longer captions appear only in the page's embedded JSON and are not shown. Several simplification labels from the captions are not carried into the 'about' lines, so the learner no longer sees them: valve-train: the rocker arm drawn with equal arms (a real rocker usually has unequal arms) and 'not to scale' (only the oversized lash is kept); timing-gears-place: 'not to scale' and 'the block is drawn see-through'; cycle720: 'the lift shape, spray and flame durations are illustrative' and the rod-to-crank ratio the piston motion uses; timing-gears-photo: 'not this engine' and 'any timing marks are too small to make out here'. Nothing on the page is wrong, but Gate A asks that anything illustrative be labelled as such on the page, and 'not to scale' no longer appears anywhere on the L01 page.",
+              "evidence": "Staging L01.html: document.body.innerText contains none of 'not to scale', 'see-through', 'equal arms', 'lift shape', 'too small to make out'; each appears only inside the figures JSON in the page source.",
+              "correction": "Add the missing caveats to the 'about' lines, briefly (for example valve-train: 'not to scale; the rocker arm is drawn with equal arms'; timing-gears-place: 'not to scale; the block is drawn see-through'; cycle720: 'the lift shape and the spray and flame times are illustrative'), or show the caption under the figure.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F303",
+              "round_found": 1,
+              "resolution": "About lines now say not to scale (valve-train, timing-gears-place), block see-through, lift shape and spray/flame times illustrative (cycle720), marks too small to see (timing-gears-photo). Residual: the equal-armed rocker caveat is still only in the unshown caption; see new note. | Gate A, technical reviewer's call; light look: 'not to scale' is back for valve-train and timing-gears-place, the see-through block, the illustrative lift shape and spray and flame times, and the photo's too-small marks are now on the page. Still not on the page: the equal-arm rocker (valve-train) and the rod/crank ratio the piston motion uses (cycle720). Mostly fixed.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "About lines now say not to scale (valve-train, timing-gears-place), block see-through, lift shape and spray/flame times illustrative (cycle720), marks too small to see (timing-gears-photo). Residual: the equal-armed rocker caveat is still only in the unshown caption; see new note. | Gate A, technical reviewer's call; light look: 'not to scale' is back for valve-train and timing-gears-place, the see-through block, the illustrative lift shape and spray and flame times, and the photo's too-small marks are now on the page. Still not on the page: the equal-arm rocker (valve-train) and the rod/crank ratio the piston motion uses (cycle720). Mostly fixed."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "engine-figures.js timingGears(): toothText(), button 'Put the camshaft gear on one tooth off', state text during the move; figures.json timing-gears look",
+              "description": "The figure only ever moves the camshaft gear one tooth ahead, in the direction it turns, which is why the events come early. The words never connect the two: the button and the move text are direction-neutral ('moved out of mesh, turned one tooth and put back'), and the result text and the 'look' line say flatly that every valve opens and closes early. 'One tooth ahead' appears only in the note at whole camshaft turns. A learner can carry away 'one tooth off means early', while the lesson (advanced or retarded) and Q04/Q19 depend on which way the gear was moved. Technically correct as drawn; the cause of the direction is not stated.",
+              "evidence": "Browser run: after the move the state reads 'Every valve now opens and closes 15° early'; the cam gear's rotation is +7.5 deg (same sense as the crankshaft, ratio +0.5), the dashed due mark 7.5 deg behind it.",
+              "correction": "Say the direction where the result is given, for example 'turned one tooth ahead, the way it turns, so every valve now opens and closes 15° early (turned the other way, they would be 15° late)'; the 'look' line can say 'one tooth ahead'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L01-F304",
+              "round_found": 1,
+              "resolution": "Button, move text, result text, look line and tooltip all say 'one tooth ahead, the way it turns'; checked on the rendered page. | Button 'Put the camshaft gear in one tooth ahead', move text 'turned one tooth ahead, the way it turns', state text and look line all name the direction; the lesson paragraph just above gives the other direction (late, retarded).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Button, move text, result text, look line and tooltip all say 'one tooth ahead, the way it turns'; checked on the rendered page. | Button 'Put the camshaft gear in one tooth ahead', move text 'turned one tooth ahead, the way it turns', state text and look line all name the direction; the lesson paragraph just above gives the other direction (late, retarded)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "engine-figures.js timingGears() one-tooth move and strip vs assessments/L01.json Q04 (a)-(b)",
+              "description": "The new move works the case Q04 asks about with a different number. Q04: cam gear one tooth advanced, 40 teeth, (a) how many crank degrees and which way, (b) which valve is open further at the exhaust-intake TDC. The figure: cam gear one tooth ahead, 48 teeth, text 'One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft. Every valve now opens and closes 15° early', and the strip shows the intake opening 30 deg before that TDC instead of 15 and the exhaust closing 5 deg after instead of 20 (aria-label gives the eight angles). Q04(a) becomes the figure's calculation with 40 in place of 48, and Q04(b)'s first half is drawn. The generator moved Q19 from 48 to 60 teeth to avoid this overlap (L01-C56 note) but did not check Q04. The lesson's tutor note asks for the 720/N rule before showing it, while the figure shows the tooth-to-crank chain on the learner page. All numbers are correct.",
+              "evidence": "Q04 prompt 'one tooth *advanced* ... (the cam gear has 40 teeth)'; criterion (a) 720/40 = 18, earlier; figure state text quoted above; strip bars read from the page: intake 690-720 and 0-220, exhaust 475-720 and 0-5 crank deg.",
+              "correction": "Teaching reviewer to weigh: change Q04 so it is not the figure's case (a retarded error, or ask for the direction from how the gear was moved), or keep the figure's text to the result and leave the tooth-to-crank chain for the learner; or record that the overlap is intended (worked case, then independent practice).",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L01-F305",
+              "round_found": 1,
+              "resolution": "No arithmetic or degrees in any shown or accessible text (page checked after pressing); Q04 is now retarded, so the strip does not show Q04(b)'s answer. | Rendered after pressing: the state text is 'The camshaft gear went in one tooth ahead... Every valve event now comes early, all by the same amount'; no degrees anywhere in the figure text or the strip label; the strip has only TDC/BDC ticks, so the amount cannot be read off exactly. Q04 v3 is retarded.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "No arithmetic or degrees in any shown or accessible text (page checked after pressing); Q04 is now retarded, so the strip does not show Q04(b)'s answer. | Rendered after pressing: the state text is 'The camshaft gear went in one tooth ahead... Every valve event now comes early, all by the same amount'; no degrees anywhere in the figure text or the strip label; the strip has only TDC/BDC ticks, so the amount cannot be read off exactly. Q04 v3 is retarded."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "engine-figures.js timingGears() update() during the move (pose)",
+              "description": "While the gear is out of mesh and turning, the mark list still shows the old state: going off, 'idler–camshaft marks: lined up' while the gear is visibly lifted out; going back, 'one tooth apart' until the move ends. It lasts 1.6 s and settles correctly.",
+              "evidence": "Mid-move screenshot after pressing the button: gear slid out, list item 'idler–camshaft marks: lined up'; aligned() reads teeth, which changes only in finish().",
+              "correction": "Optional: show 'out of mesh' for the idler–camshaft pair while busy.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F306",
+              "round_found": 1,
+              "resolution": "update() during the move unchanged; note stands. | update() during the move is unchanged (pairText still uses the old 'teeth' until finish()); note stands.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "update() during the move unchanged; note stands. | update() during the move is unchanged (pairText still uses the old 'teeth' until finish()); note stands."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L01.json FIG-L01-C40 note (chain)",
+              "description": "The citation locator is now para 3-14d, pp. 3-33 to 3-34 (former F297 fixed), but the claim's original chain text still says the pushrod adjustment is 'where TM para 3-14c puts the adjustment'. The c5 validator entry in the same note gives the right paragraph, so this is record-keeping only.",
+              "evidence": "TM 9-8000 text layer, p. 3-33: para 'd. Adjusting Clearance (Fig. 3-60)' begins in the left column, and its continuation in the right column has the 'screw-type adjustment where the push rod actuates it' sentence, so that sentence is in para 3-14d on p. 3-33.",
+              "correction": "Change '3-14c' to '3-14d' in the chain, or add a dated line saying the chain's paragraph number is superseded.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L01-F307",
+              "round_found": 1,
+              "resolution": "C40 chain now says 3-14d. | Gate A, seen in the diff: the C40 chain now says 3-14d.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "C40 chain now says 3-14d. | Gate A, seen in the diff: the C40 chain now says 3-14d."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "l01-3d.js timingGearsPlace()",
+              "description": "Re-checked (former FIG-L01-F279): l01-3d.js is unchanged since the approved version (git diff 106bf9c touches only engine-figures.js among the figure code files), so the defect stands: in the where-the-gears-are figure the crankshaft runs behind the idler gear, the pump gear and the pump body; only its front stub and a rear end just beyond the pump box show, and the rear end reads as the injection pump's own shaft.",
+              "evidence": "git diff --stat 106bf9c: no change to l01-3d.js.",
+              "correction": "As before: move or shorten the drawn crankshaft, or let it show below the pump, so it reads as running along the bottom of the block.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F308",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. l01-3d.js not changed since 82f96f7 (Gate A).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. l01-3d.js not changed since 82f96f7 (Gate A)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "engine-figures.js whichTdc() START = 150, STOP = 20",
+              "description": "Re-checked (former FIG-L01-F280): the code it concerns is unchanged since the approved version (only timingGears() changed in engine-figures.js; l01-3d.js and photo-figures.js unchanged), so it is still present: every puzzle opens 150 deg before the top and only the stroke is random, so the two opening pictures can be told apart without watching the valves. Light pass only; the teaching reviewer owns this gate.",
+              "evidence": "git diff 106bf9c: hunks only at lines 632-640, 693-707 and 707-890 of engine-figures.js (timingGears and PARTS); START = 150 at line 479 and the rod anchor at line 215 unchanged.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F309",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. whichTdc START = 150 still at engine-figures.js line 479.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. whichTdc START = 150 still at engine-figures.js line 479."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "engine-figures.js CALLOUTS rod anchor",
+              "description": "Re-checked (former FIG-L01-F281): the code it concerns is unchanged since the approved version (only timingGears() changed in engine-figures.js; l01-3d.js and photo-figures.js unchanged), so it is still present: the 'connecting rod' label's dot sits on the piston skirt, not on the visible rod. Light pass only; the teaching reviewer owns this gate.",
+              "evidence": "git diff 106bf9c: hunks only at lines 632-640, 693-707 and 707-890 of engine-figures.js (timingGears and PARTS); START = 150 at line 479 and the rod anchor at line 215 unchanged.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F310",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l01-3d.js valveTrain3d() gLash",
+              "description": "Re-checked (former FIG-L01-F282): the code it concerns is unchanged since the approved version (only timingGears() changed in engine-figures.js; l01-3d.js and photo-figures.js unchanged), so it is still present: the valve lash gap is drawn as a solid shaded block that can be read as a part. Light pass only; the teaching reviewer owns this gate.",
+              "evidence": "git diff 106bf9c: hunks only at lines 632-640, 693-707 and 707-890 of engine-figures.js (timingGears and PARTS); START = 150 at line 479 and the rod anchor at line 215 unchanged.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F311",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l01-3d.js valveTrain3d() left-column labels",
+              "description": "Re-checked (former FIG-L01-F283): the code it concerns is unchanged since the approved version (only timingGears() changed in engine-figures.js; l01-3d.js and photo-figures.js unchanged), so it is still present: in the light theme the left-hand leaders across the block's dark face are hard to follow. Light pass only; the teaching reviewer owns this gate.",
+              "evidence": "git diff 106bf9c: hunks only at lines 632-640, 693-707 and 707-890 of engine-figures.js (timingGears and PARTS); START = 150 at line 479 and the rod anchor at line 215 unchanged.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F312",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "photo-figures.js W = 680, FONT = 13",
+              "description": "Re-checked (former FIG-L01-F284): the code it concerns is unchanged since the approved version (only timingGears() changed in engine-figures.js; l01-3d.js and photo-figures.js unchanged), so it is still present: photo labels render near 6.5 px on a phone column. Light pass only; the teaching reviewer owns this gate.",
+              "evidence": "git diff 106bf9c: hunks only at lines 632-640, 693-707 and 707-890 of engine-figures.js (timingGears and PARTS); START = 150 at line 479 and the rod anchor at line 215 unchanged.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F313",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "figures.json FIG-L01 timing-gears-photo label 'idler'; claims FIG-L01-C42, C43",
+              "description": "Carried, not re-checked (former FIG-L01-F298): The idler identification, which the generator flagged, holds up (middle gear centred above the crankshaft, meshing with the crankshaft gear and both upper gears; the upper gears do not mesh with each other and are about the same size). It is still an inference from the photo; the caption's hedging is right.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F314",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l01-3d.js valveTrain3d()",
+              "description": "Carried, not re-checked (former FIG-L01-F299): (FIG-L01-F098) The exhaust valve is drawn outside the bore of the cut cylinder.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F315",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l01-3d.js valveTrain3d() draw()",
+              "description": "Carried, not re-checked (former FIG-L01-F300): (FIG-L01-F099) Valve lift is taken at a fixed rocker point, so the valve opens up to 3 units less than the rocker would push it.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F316",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "figures.json FIG-L01 timing-gears-photo label 'crank' (at [328, 800]); claim FIG-L01-C42",
+              "description": "Carried, not re-checked (former FIG-L01-F302): Two gears sit on the shaft end the 'Crankshaft' dot marks; the text 'The gear on it drives the whole gear train' does not say which, and a beginner will take the small front gear the dot is on for the driver. The crankshaft identification is the least direct in the set.",
+              "evidence": "Carried from the previous cycle; material not touched by this diff.",
+              "correction": "As in the former finding.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F317",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Gate A note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "major",
+              "artifact": "engine-figures.js timingGears(): toothText(), valve strip (bars, VALVES shift); figures.json FIG-L01 timing-gears 'look'",
+              "description": "The figure rehearses bank item Q04 so closely that Q04 stops being independent evidence. Q04: a gear-driven diesel with a separately driven pump, the pump gear correct, and the cam gear one tooth advanced. The figure: the same layout, the pump marks still lined up, and the camshaft gear one tooth ahead. After the press it prints the working and result, 'One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft. Every valve now opens and closes 15° early'. Q04(a) is that computation with N = 40, and the 360/N misconception it lists is ruled out by the printed chain. The strip shows the intake bar starting before the TDC at the end of the exhaust stroke, 30° instead of 15°, while the exhaust bar ends earlier, 5° instead of 20°. That is Q04(b)'s answer about which valve is open further at that TDC. The look line states the conclusion before the learner presses anything.",
+              "evidence": "Rendered figure after the button: 'Every valve now opens and closes 15° early'; claim FIG-L01-C48 'intake opens 30 deg before TDC instead of 15'; Q04 criteria (a) and (b).",
+              "correction": "Show the effect without doing the item. For example, keep the strip and the moving bars, but drop the degree arithmetic from the state text and the outcome from the look line, so the learner reads the shift off the strip and the tutor elicits 720/N. Or change the figure's case (for example retarded) and have the lesson owner revise Q04 to a case the figure does not show. Coordinate with the L01 finding on Q04; one fix in either place can clear both.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "FIG-L01-F318",
+              "round_found": 1,
+              "resolution": "State text, look line and strip label give only the direction; the learner reads the shift off the strip; the tutor elicits 720/N (L01 tutor note). Verified in code and on the page. | Same check as F305: the figure shows the effect (bars against dashed outlines) without doing the item; the look line now asks the learner to compare the bars instead of stating the result; Q04 v3 is the other direction and its amount, valve at the overlap TDC and injection parts are not shown.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "State text, look line and strip label give only the direction; the learner reads the shift off the strip; the tutor elicits 720/N (L01 tutor note). Verified in code and on the page. | Same check as F305: the figure shows the effect (bars against dashed outlines) without doing the item; the look line now asks the learner to compare the bars instead of stating the result; Q04 v3 is the other direction and its amount, valve at the overlap TDC and injection parts are not shown."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "figures.json FIG-L01 timing-gears (placed in Core mechanism, page part 3) vs lessons/L01.md 'Off by one tooth' and its tutor note (part 5)",
+              "description": "The figure teaches, in part 3, what the lesson introduces only in part 5, and what the tutor note there asks the tutor to elicit first ('Explore; don't show the answer first'; 'Ask for the rule for any gear before showing it'). The part-3 text around the figure says nothing about one-tooth errors, and the words advanced and retarded are not yet explained. A learner who follows the look line presses the button in part 3 and meets the result with no explanation, and by part 5 the tutor's Explore step has been spent.",
+              "evidence": "Page part 3, timing-gears look line: 'Then put the camshaft gear on one tooth off and turn it again: every valve opens and closes early'; part 5: 'To see it, go back to the figure'.",
+              "correction": "Make the one-tooth step a part-5 activity: drop it from the part-3 look line and let the part-5 pointer introduce it. Or move the explanation forward to the figure, and align the tutor note with what the page shows.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "FIG-L01-F319",
+              "round_found": 1,
+              "resolution": "The one-tooth paragraph (with advanced/retarded) now immediately precedes the figure in page part 3 (pages/L01.html 'Lining up the gears'); the tutor note matches what the page shows. | The one-tooth explanation, including advanced and retarded, is now the paragraph directly above the figure in part 3; the part-5 bullet only refers back for the risk.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The one-tooth paragraph (with advanced/retarded) now immediately precedes the figure in page part 3 (pages/L01.html 'Lining up the gears'); the tutor note matches what the page shows. | The one-tooth explanation, including advanced and retarded, is now the paragraph directly above the figure in part 3; the part-5 bullet only refers back for the risk."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "engine-figures.js timingGears() toothText(); assessments/L01.json Q19 v5 (a)",
+              "description": "The figure's printed chain (one tooth of N = 360/N of camshaft = 720/N of crankshaft) is also Q19(a)'s operation; Q19 was moved from 48 to 60 teeth so the number differs. Q19's direction is retarded, which the figure does not show, and its main demand (which injection layout follows the cam) is untouched. The item stays usable; its arithmetic part is rehearsed.",
+              "evidence": "Q19 v5 criterion (a) 720/60 = 12, two teeth = 24; figure text 'One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft'.",
+              "correction": "Resolved together with the major finding if the arithmetic leaves the figure text.",
+              "reviewer": "teaching",
+              "status": "resolved",
+              "id": "FIG-L01-F320",
+              "round_found": 1,
+              "resolution": "Arithmetic left the figure text. | The printed tooth-to-crank chain is gone; Q19(a)'s arithmetic is no longer rehearsed by the figure.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Arithmetic left the figure text. | The printed tooth-to-crank chain is gone; Q19(a)'s arithmetic is no longer rehearsed by the figure."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "engine-figures.js timingGears() valve strip",
+              "description": "The strip's TDC and BDC ticks do not say which TDC the strip starts at: the start of intake, as the code comment and FIG-L01-C48 say. The figure's about line says only that the valve timing is the cycle figure's example. A novice can infer it from the intake bar starting there, but the middle TDC, at the end of compression, and the end TDC, at the end of the exhaust stroke, look alike. Telling these two TDCs apart is the lesson's central difficulty. The control also shows only one direction (early), while the lesson text speaks of early or late.",
+              "evidence": "Page: strip ticks 'TDC BDC TDC BDC TDC' with no stroke names.",
+              "correction": "Optional: name the strokes under the strip, or say in the about line that it starts at TDC at the start of the intake stroke.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F321",
+              "round_found": 1,
+              "resolution": "The visible strip still does not say it starts at TDC at the start of the intake stroke; the new aria-label says it, but sighted readers do not see it. The figure still shows only the early direction (the lesson text now gives the late one). | The strip's accessible label now names TDC at the start of the intake stroke, but the visible strip and the about line still do not say which TDC it starts at. The 'other direction' half is now in the lesson text. Note stands for sighted readers.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "The visible strip still does not say it starts at TDC at the start of the intake stroke; the new aria-label says it, but sighted readers do not see it. The figure still shows only the early direction (the lesson text now gives the late one). | The strip's accessible label now names TDC at the start of the intake stroke, but the visible strip and the about line still do not say which TDC it starts at. The 'other direction' half is now in the lesson text. Note stands for sighted readers."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "l01-3d.js timingGearsPlace()",
+              "description": "Re-checked (former FIG-L01-F279): l01-3d.js is not in the diff, so the defect is still present. In the where-the-gears-are figure the crankshaft runs behind the idler gear, the pump gear and the pump body. Only its front stub and its rear end show, and the rear end reads as the injection pump's own shaft. A novice is misled about the arrangement the figure exists to show.",
+              "evidence": "git diff 106bf9c..438d76b: l01-3d.js unchanged.",
+              "correction": "As before: move the crankshaft or the pump so that the crankshaft can be followed along the bottom of the block.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F322",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F308.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F308."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "engine-figures.js whichTdc() START = 150, STOP = 20",
+              "description": "Re-checked (former FIG-L01-F280): the code is unchanged, and the page still opens every puzzle at '150° before the top'. Every puzzle opens 150° before the top and only the stroke is random, so a learner can tell the two opening pictures apart instead of watching the valves.",
+              "evidence": "engine-figures.js line 479 'const START = 150, STOP = 20'; page readout 'CRANK 150° before the top'.",
+              "correction": "Randomize the start angle within a range.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F323",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F309.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F309."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "engine-figures.js CALLOUTS rod anchor (cycle720, which-tdc)",
+              "description": "Re-checked (former FIG-L01-F281): the code is unchanged (line 215). The 'connecting rod' label's dot and leader end on the piston skirt, not on the visible rod, so a beginner can read the piston as the connecting rod.",
+              "evidence": "engine-figures.js line 215 anchor 0.1 of rod length + 8 below the pin.",
+              "correction": "Anchor the label on the rod below the piston skirt.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F324",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F310.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F310."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l01-3d.js valveTrain3d() gLash",
+              "description": "Re-checked (former FIG-L01-F282): the code is unchanged. The lash gap is drawn as a solid, shaded brass block at opacity 0.9, in the same style as the real parts, so a beginner can take it for a shim or pad rather than empty space.",
+              "evidence": "l01-3d.js lines 245-246: extrudeX(..., 'brg', true); opacity 0.9.",
+              "correction": "Draw the gap as a dashed or translucent outline.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F325",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F311.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F311."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l01-3d.js valveTrain3d() left-column leaders (pushrod, lifter, cam lobe, block)",
+              "description": "Re-checked (former FIG-L01-F283): l01-3d.js is unchanged. In the light theme the thin grey leaders cross the block's dark side face and are very hard to follow.",
+              "evidence": "l01-3d.js not in the diff.",
+              "correction": "Raise leader contrast in the light theme, or route the leaders off the dark face.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F326",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F312.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F312."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "photo-figures.js W = 680, FONT = 13; valve-train-photo, timing-gears-photo",
+              "description": "Re-checked (former FIG-L01-F284): the code is unchanged (line 12). The photo labels render at about 6.5 px on a phone column, and the photo shrinks to about half the column. The parts list and the tap tooltips still give every name.",
+              "evidence": "photo-figures.js line 12.",
+              "correction": "Scale the label font with the rendered width, as the new timing strip does.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F327",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F313.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F313."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l01-3d.js rockerShaft group in the practice",
+              "description": "Carried, not re-checked (former FIG-L01-F285): The upright support belongs to the rocker shaft group, so a tap on it counts as the rocker shaft and it lights up with the shaft, while the line says only \"The shaft that the rocker arms pivot on\".",
+              "evidence": "Former finding FIG-L01-F285.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F328",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "valve-train practice, group 3, on a phone",
+              "description": "Carried, not re-checked (former FIG-L01-F286): The dots for valve stem, valve seat and valve head lie about 10 px apart, and the seat is drawn only a few pixels wide, so tapping the part itself is hard. On a phone the larger dots (9.8 px) for valve seat and valve head are 8.7 px apart, so they touch, and the seat's dot covers the right-hand seat piece. The numbers and number buttons stay clear and large. At desktop width the dots are apart.",
+              "evidence": "Former finding FIG-L01-F286.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F329",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "valve-train practice with the names first, on a phone",
+              "description": "Carried, not re-checked (former FIG-L01-F287): With the names shown first, the list comes above the drawing, and in group 3 most of the drawing starts below the screen. Tapping a name scrolls to the part, so it works.",
+              "evidence": "Former finding FIG-L01-F287.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F330",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "figures.json FIG-L01 valve-train-photo caption and new 'about' vs assessments/L01.json Q05",
+              "description": "Re-checked (former FIG-L01-F288), because the diff added a look and an about line to this photo. The about line, which is what the page shows, says the camshaft, the lifters and the lower ends of the pushrods are inside the block. That is an ingredient of Q05 criteria 3 and 4. Nothing says to take the head off or to use the lifters to tell which TDC it is, so the transfer step stays with the learner. Not a leak.",
+              "evidence": "Page part 2 about line: 'The camshaft, the lifters and the lower ends of the pushrods are inside the block, out of sight.'",
+              "correction": "None needed.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F331",
+              "round_found": 1,
+              "resolution": "Note, no action needed; the valve-train-photo about line is unchanged this round. | Unchanged; not a leak, none needed.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Note, no action needed; the valve-train-photo about line is unchanged this round. | Unchanged; not a leak, none needed."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "engine-figures.js attachLabels()",
+              "description": "Carried, not re-checked (former FIG-L01-F289): With a label pinned, hovering another part and leaving it keeps the last hovered tooltip.",
+              "evidence": "Former finding FIG-L01-F289.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F332",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "strokes, timingGears, cycle720, valveTrain3d",
+              "description": "Re-checked (former FIG-L01-F290), because timingGears changed. Timing-gears still has no key list ('What each part does'), and the strokes figure has none either. The cycle figure carries many labels and badges, the flank texts assume forward rotation, and the lash label stays when the gap is closed (those parts not re-checked).",
+              "evidence": "Page part 3: no parts key under 'Timing gears and their marks'.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F333",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "engine-figures.js PARTS web",
+              "description": "Carried, not re-checked (former FIG-L01-F291): The title 'Crank throw and counterweight' names the whole throw while the highlight is one side piece.",
+              "evidence": "Former finding FIG-L01-F291.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F334",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l01-3d.js lashGap and lobe labels at full lift",
+              "description": "Carried, not re-checked (former FIG-L01-F292): The label points where no gap is drawn.",
+              "evidence": "Former finding FIG-L01-F292.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F335",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l01-3d.js timingGearsPlace() block3b, pump3",
+              "description": "Carried, not re-checked (former FIG-L01-F293): The see-through block is faint in the dark theme, and nothing shows the pump bolted to the side.",
+              "evidence": "Former finding FIG-L01-F293.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F336",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l01-3d.js partsKey()",
+              "description": "Carried, not re-checked (former FIG-L01-F294): The parts lists do not highlight the part in the drawing.",
+              "evidence": "Former finding FIG-L01-F294.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F337",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "engine-figures.js ONPART badges",
+              "description": "Carried, not re-checked (former FIG-L01-F295): Badges crowd at some angles.",
+              "evidence": "Former finding FIG-L01-F295.",
+              "correction": "As before.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F338",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: l01-3d.js, photo-figures.js and the parts of engine-figures.js it concerns are unchanged since 82f96f7 (git diff --stat). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "figures.json which-tdc (after_heading 'Worked examples'); lesson worked example 3 (half a turn)",
+              "description": "Re-checked (former FIG-L01-F296), because the diff changed which-tdc's placement and caption. The practice now sits directly under worked example 2 ('Which TDC is this?'), and its look line says 'Practice for the worked example above', which is right: this part is resolved. Still present: the half-a-turn worked example, now number 3, has no visual.",
+              "evidence": "Page part 4: 'Practice: which TDC is coming?' follows worked example 2; worked example 3 has no figure.",
+              "correction": "Optional: a small visual for worked example 3, for example the timing-gears figure with the pump gear half a turn off.",
+              "reviewer": "teaching",
+              "status": "open",
+              "id": "FIG-L01-F339",
+              "round_found": 1,
+              "resolution": "Worked example 3 still has no visual; optional. | which-tdc placement unchanged; worked example 3 still has no visual (optional).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Worked example 3 still has no visual; optional. | which-tdc placement unchanged; worked example 3 still has no visual (optional)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "figures.json FIG-L01 valve-train 'about'",
+              "description": "F303's suggested caveat that the rocker arm is drawn with equal arms (a real one usually is not) is still only in the caption, which the hand-laid page does not show. Harmless for L01, which asks nothing about rocker ratio.",
+              "evidence": "Caption: 'the rocker arm is drawn with equal arms for simplicity'; about line lacks it.",
+              "correction": "Optional: add 'the rocker arm is drawn with equal arms' to the about line.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L01-F340",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json FIG-L01 timing-gears after_text 'How many degrees depends on how many teeth the camshaft gear has'",
+              "description": "The new placement puts the figure before the pump-gear paragraph, 'two separate alignments' and the pointer that asks the learner to find each gear's mark in the drawn figures. The figure's first exercise (all mark pairs, including idler-pump) is met before the text says what the pump pair is for, and the pointer now reads after the figures it points to.",
+              "evidence": "Rendered part 3 order: one-tooth paragraph, figure, In the shop box, pump paragraph, two alignments, pointer",
+              "correction": "Optional: move the pointer sentence above the figure, or move the one-tooth paragraph and the figure below 'two separate alignments'.",
+              "status": "open",
+              "reviewer": "claude-opus-5-5",
+              "id": "FIG-L01-F341",
+              "round_found": 2
+            }
+          ]
         }
       ]
     }
