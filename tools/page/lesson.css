@@ -40,7 +40,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .rail { position: sticky; top: var(--s6); align-self: start; font-size: var(--t-small); line-height: var(--lh-small); max-height: calc(100vh - 2 * var(--s6)); overflow: auto; }
 .rail p { margin: 0; }
 .rail-course { color: var(--muted); }
-.rail-course a { color: inherit; }
+.rail .rail-course a { display: inline; padding: 0; border: 0; color: inherit; }
 .rail-lesson { color: var(--ink); font-weight: 600; margin-bottom: var(--s5) !important; }
 .rail ol, .rail ul { list-style: none; margin: 0; padding: 0; }
 .rail a { display: block; padding: var(--s2) 0 var(--s2) var(--s3); border-left: 2px solid var(--hair); color: var(--muted); text-decoration: none; }
@@ -60,7 +60,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 /* one reading column */
 #lesson { min-width: 0; }
 #lesson > header, #lesson > section > *, .foot > * { max-width: var(--col); }
-#lesson > section > .fig-block { max-width: none; }
+#lesson > section > :is(.fig-block, .fig-fold) { max-width: none; }
 h1 { font: 700 var(--t-title)/var(--lh-title) var(--sans); letter-spacing: -.015em; color: var(--ink); margin: 0 0 var(--s5); max-width: 15em; }
 .lead { font-size: var(--t-lead); line-height: var(--lh-lead); color: var(--ink); margin: 0 0 var(--s5); }
 .meta { color: var(--muted); font-size: var(--t-note); line-height: var(--lh-note); margin: 0; }
@@ -108,6 +108,7 @@ dd { margin: 0; }
 .seq > li::before { content: counter(q); position: absolute; left: 0; top: 0; width: var(--s6); text-align: center; font-weight: 600; color: var(--amber); border-right: 2px solid var(--hair); }
 .seq > li > :first-child { margin-top: 0; }
 .seq > li > :last-child { margin-bottom: 0; }
+.steps .seq > li { padding-right: var(--s5); }
 
 /* tables: their own box scrolls sideways, never the page */
 .table { overflow-x: auto; margin: var(--s5) 0; border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); }
