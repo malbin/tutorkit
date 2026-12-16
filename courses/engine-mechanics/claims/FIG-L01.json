@@ -1003,7 +1003,7 @@
     {
       "id": "FIG-L01-C48",
       "text": "Timing gears with the camshaft gear put on one tooth off: with this drawing's 48-tooth camshaft gear, one tooth is 360/48 = 7.5 deg of camshaft, so 15 deg of crankshaft (the camshaft turns at half crankshaft speed). Turned one tooth ahead, in the direction it turns, the gear still meshes; the pistons still follow the crankshaft; every valve event comes 15 deg early, by the same amount in every cycle (intake opens 30 deg before TDC instead of 15 and closes 40 deg after BDC instead of 55; exhaust opens 65 deg before BDC instead of 50 and closes 5 deg after TDC instead of 20). Only the idler-camshaft mark pair is out: it never lines up, and comes round one tooth apart where it would have lined up; the crankshaft-idler and idler-pump pairs line up as before.",
-      "where": "engine-figures.js timingGears(): button 'Put the camshaft gear on one tooth off', CAM_TOOTH and CRANK_PER_TOOTH, camshaft-gear shift, mark readouts and notes, valve strip (VALVES), state text; PARTS camMarkDue; figures.json timing-gears look",
+      "where": "engine-figures.js timingGears(): button 'Put the camshaft gear on one tooth off', CAM_TOOTH and CRANK_PER_TOOTH, camshaft-gear shift and its move (pose), mark readouts and note, valve strip under the gears (VALVES; bar names; accessible label with the eight angles), state text; PARTS camMarkDue; figures.json timing-gears look and about",
       "status": "reasoning",
       "kind": "illustrative-assumption",
       "category": "principle",
@@ -1021,7 +1021,7 @@
           "loc": "sec. 6.1, p. 206 (typical valve timing ranges), as cited for FIG-L01-C03; not re-opened for this claim"
         }
       ],
-      "note": "Generator 2026-12-16 (authoring context, not independent). Computed, not cited: the tooth counts are this drawing's (FIG-L01-C33) and the valve events the cycle figure's (FIG-L01-C03); the shift 720/N crank deg is L01-C30's formula with N = 48. Direction: the camshaft gear turns the same way as the crankshaft (idler between, FIG-L01-C33); turned one tooth forward, its lobes reach each point 15 crank deg sooner, so the events are early. Re-derived in tools/test_fig_l01_tooth.py on the slider grid (0-3600 crank deg, step 15): the camshaft gear's angle differs from the correct setting by 7.5 deg at every step and no other gear moves; tooth phases at all three meshes still add to half a pitch; idler-camshaft marks never line up, and are one tooth apart at 0 and 3600; the other pairs line up as in the correct setting; the strip's open periods are 15 crank deg earlier at every step; changing back restores every readout. The strip counts crank degrees from where the marks start lined up, taken in this drawing as TDC at the start of the intake stroke; on a real engine the manual says where the marks line up. The figure says nothing about valve-to-piston contact (lesson: engine-specific, treat as a risk)."
+      "note": "Generator 2026-12-16 (authoring context, not independent). Computed, not cited: the tooth counts are this drawing's (FIG-L01-C33) and the valve events the cycle figure's (FIG-L01-C03); the shift 720/N crank deg is L01-C30's formula with N = 48. Direction: the camshaft gear turns the same way as the crankshaft (idler between, FIG-L01-C33); turned one tooth forward, its lobes reach each point 15 crank deg sooner, so the events are early. Re-derived in tools/test_fig_l01_tooth.py on the slider grid (0-3600 crank deg, step 15): the camshaft gear's angle differs from the correct setting by 7.5 deg at every step and no other gear moves; tooth phases at all three meshes still add to half a pitch; idler-camshaft marks never line up, and are one tooth apart at 0 and 3600; the other pairs line up as in the correct setting; the strip's open periods are 15 crank deg earlier at every step; during the move the bars shift by 2 crank deg per camshaft degree the gear has turned, so they move with it; changing back restores every readout. The strip counts crank degrees from where the marks start lined up, taken in this drawing as TDC at the start of the intake stroke; on a real engine the manual says where the marks line up. The figure says nothing about valve-to-piston contact (lesson: engine-specific, treat as a risk). | Generator 2026-12-16, revision: the shown text now gives only the tooth arithmetic and the 15 deg shift; the eight valve angles are in the strip's accessible label; the valve timing's origin (the cycle figure's example) is in the figures.json about line. Not yet independently checked."
     }
   ],
   "revisions": [
@@ -1128,7 +1128,7 @@
     {
       "date": "2026-12-16",
       "by": "generator (authoring context, not independent)",
-      "change": "timing-gears: control to put the camshaft gear on one tooth off, a valve strip and a mark where the camshaft gear's mark should be; new claim FIG-L01-C48. Not yet independently checked."
+      "change": "timing-gears: control to put the camshaft gear on one tooth off, a valve strip and a mark where the camshaft gear's mark should be; new claim FIG-L01-C48. Not yet independently checked. Revised the same day: strip moved under the gears with bar names, shorter text, bars move with the gear during the change."
     }
   ]
 }

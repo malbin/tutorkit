@@ -232,7 +232,7 @@
       "id": "Q19",
       "type": "integration",
       "difficulty": 3,
-      "version": 4,
+      "version": 5,
       "depth": "D2",
       "demands": [
         "predict-change",
@@ -245,11 +245,11 @@
       "objective_ids": [
         "L01-O4"
       ],
-      "prompt": "Two diesels, each with a 48-tooth camshaft gear, have that gear installed two teeth retarded. Engine A has a separately driven injection pump that was timed correctly. Engine B has mechanical unit injectors pushed by lobes on the engine camshaft. For each engine, predict what happens to (a) valve timing relative to the piston and (b) injection timing relative to the piston. (c) A mechanic says 'the cam is only two teeth out, so the injection is fine on both.' Evaluate.",
+      "prompt": "Two diesels, each with a 60-tooth camshaft gear, have that gear installed two teeth retarded. Engine A has a separately driven injection pump that was timed correctly. Engine B has mechanical unit injectors pushed by lobes on the engine camshaft. For each engine, predict what happens to (a) valve timing relative to the piston and (b) injection timing relative to the piston. (c) A mechanic says 'the cam is only two teeth out, so the injection is fine on both.' Evaluate.",
       "answer_criteria": [
-        "(a) Both engines: one cam turn = 720 crank degrees, so one tooth of 48 = 720/48 = 15 crank degrees and two teeth = 30 crank degrees; every valve event is about 30 degrees later relative to the piston",
+        "(a) Both engines: one cam turn = 720 crank degrees, so one tooth of 60 = 720/60 = 12 crank degrees and two teeth = 24 crank degrees; every valve event is about 24 degrees later relative to the piston",
         "(b) Engine A: injection relative to the piston unchanged (separately timed pump); Engine B: injection is also retarded, because the same camshaft drives the injectors",
-        "(c) True for A only; on B one cam timing sets both, so injection is retarded too. (On A, injection is now about 30 degrees earlier relative to the valve events, though still correct relative to the piston.)"
+        "(c) True for A only; on B one cam timing sets both, so injection is retarded too. (On A, injection is now about 24 degrees earlier relative to the valve events, though still correct relative to the piston.)"
       ],
       "common_misconceptions": [
         "Assumes cam timing never affects injection",

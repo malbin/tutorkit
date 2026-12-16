@@ -70,7 +70,8 @@ addEventListener("load", () => setTimeout(async () => {
   const cursor = () => +[...fig.querySelectorAll(".fig-tooth-strip line")].pop().getAttribute("x1");
   const due = () => { const d = fig.querySelector('[data-part="camMarkDue"]').parentElement; return d.style.display !== "none"; };
   function run(name) {
-    const r = out.runs[name] = { button: btn.textContent.trim(), state: fig.querySelector('[data-r="tooth"]').textContent.trim(), steps: {} };
+    const r = out.runs[name] = { button: btn.textContent.trim(), state: fig.querySelector('[data-r="tooth"]').textContent.trim(),
+      label: fig.querySelector(".fig-tooth-strip svg").getAttribute("aria-label"), steps: {} };
     for (let th = 0; th <= 3600; th += 15) {
       set(th);
       r.steps[th] = { gears: gears(), marks: [...fig.querySelectorAll('[data-r="marks"] li')].map(l => [l.className, l.textContent.trim()]),
@@ -85,6 +86,14 @@ addEventListener("load", () => setTimeout(async () => {
     for (let i = 0; i < 100 && btn.textContent === before; i++) await new Promise(r => setTimeout(r, 100));
   };
   run("right");
+  // frames of the move in between, called at set times (the figure's own frames only draw these)
+  out.frames = {};
+  for (const t of [0, 0.1, 0.15, 0.3, 0.5, 0.7, 0.85, 0.95, 1]) {
+    fig.toothPose(t, 1);
+    out.frames[t] = { gears: gears(), strip: strip(), due: due() };
+  }
+  fig.toothPose(0, 1);
+  out.afterFrames = { gears: gears(), strip: strip(), due: due() };
   set(1000 - 1000 % 15);
   await press();
   out.afterPressCrank = slider.value;
@@ -193,8 +202,10 @@ class OneToothOff(unittest.TestCase):
             self.assertNotIn("idler–camshaft marks: lined up", marks, th)
             if th % 3600 == 0:
                 self.assertEqual(marks[1:4], ["crankshaft–idler marks: lined up", "idler–camshaft marks: one tooth apart", "idler–pump marks: lined up"])
-            if th % 720 == 0:
-                self.assertIn("15°", marks[-1])             # the note: still 15 degrees early, at every return
+            if th % 720 == 0 and th % 3600:
+                self.assertIn("still one tooth ahead", marks[-1])   # the note at every other return of crankshaft and camshaft
+            if th % 3600 == 0:
+                self.assertEqual(len(marks), 4, th)             # no note that repeats the list
         self.assertEqual(sum(1 for th in STEPS if "one tooth apart" in " ".join(m[1] for m in self.runs["off"]["steps"][str(th)]["marks"])), 2)
 
     def test_the_correct_setting_reads_as_before(self):
@@ -216,14 +227,48 @@ class OneToothOff(unittest.TestCase):
                     self.assertEqual(got, want, (name, th, due))
                 self.assertAlmostEqual(st["cursor"], sx(th % 720), places=2)
 
-    def test_the_words_give_the_moved_events(self):
-        state = self.runs["off"]["state"]
-        for words in ("7.5° of camshaft", "15° of crankshaft", "15° early", "opens 30° before TDC", "closes 40° after BDC",
-                      "opens 65° before BDC", "closes 5° after TDC", "this drawing's"):
-            self.assertIn(words, state)
-        for words in ("opens 15° before TDC", "closes 55° after BDC", "opens 50° before BDC", "closes 20° after TDC"):
-            self.assertIn(words, self.runs["right"]["state"])
+    def test_the_words_give_the_tooth_and_the_shift(self):
+        self.assertEqual(self.runs["off"]["state"], "One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft. Every valve now opens "
+                         "and closes 15° early, and it stays 15° early however far you turn. The pistons still follow the crankshaft as before.")
+        self.assertEqual(self.runs["right"]["state"], "The camshaft gear is on its mark: each bar fills its dashed outline.")
         self.assertEqual(self.runs["right"]["state"], self.runs["back"]["state"])
+
+    def test_the_strip_label_gives_the_eight_angles(self):
+        off = self.runs["off"]["label"]
+        for words in ("opens 30° before TDC (should be 15° before TDC)", "closes 40° after BDC (should be 55° after BDC)",
+                      "opens 65° before BDC (should be 50° before BDC)", "closes 5° after TDC (should be 20° after TDC)"):
+            self.assertIn(words, off)
+        right = self.runs["right"]["label"]
+        for words in ("opens 15° before TDC", "closes 55° after BDC", "opens 50° before BDC", "closes 20° after TDC"):
+            self.assertIn(words, right)
+        self.assertNotIn("should be", right)
+        self.assertEqual(self.runs["back"]["label"], right)
+
+    def test_the_bars_move_with_the_gear_while_it_turns(self):
+        """In between, the camshaft gear is out of mesh and part-way round, and the bars are shifted by twice its turn."""
+        base = self.runs["right"]["steps"]["0"]
+        def turn(f):
+            return f["gears"]["camGear"][2] - base["gears"]["camGear"][2]
+        def bar_shift(f):
+            # the intake's main bar starts at TDC (0) only in the correct setting; measure its end instead (closing)
+            r = [r for r in f["strip"] if not r["due"] and r["c"] == "var(--intake)" and abs(r["x"] - 10) < 0.01]
+            return (r[0]["x"] + r[0]["w"] - 10) * 720 / 700 - 235
+        turns, shifts = [], []
+        for t in ("0", "0.1", "0.15", "0.3", "0.5", "0.7", "0.85", "0.95", "1"):
+            f = self.out["frames"][t]
+            turns.append(turn(f)); shifts.append(bar_shift(f))
+            self.assertAlmostEqual(shifts[-1], -turns[-1] * 2, places=1, msg=t)      # bars move with the gear: 2 crank deg per cam deg
+        self.assertAlmostEqual(turns[0], 0, places=2)
+        self.assertAlmostEqual(turns[-1], CAM_TOOTH, places=2)
+        self.assertTrue(all(a <= b + 1e-9 for a, b in zip(turns, turns[1:])), turns)
+        self.assertTrue(0.5 < turns[4] < CAM_TOOTH - 0.5, turns)                     # half-way: part-way round, not a jump
+        mid = self.out["frames"]["0.5"]["gears"]["camGear"]
+        self.assertGreater(math.hypot(mid[0] - base["gears"]["camGear"][0], mid[1] - base["gears"]["camGear"][1]), 8)   # out of mesh
+        self.assertTrue(self.out["frames"]["0.5"]["due"])
+        for g in ("crankGear", "idlerGear", "pumpGear"):
+            self.assertEqual(self.out["frames"]["0.5"]["gears"][g], base["gears"][g])
+        self.assertEqual(self.out["afterFrames"]["gears"], base["gears"])
+        self.assertEqual(self.out["afterFrames"]["strip"], base["strip"])
 
     def test_the_mark_where_it_should_be_shows_only_when_off(self):
         for th in STEPS:

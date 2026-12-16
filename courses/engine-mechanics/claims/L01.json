@@ -1223,8 +1223,8 @@
     },
     {
       "id": "L01-C56",
-      "text": "Q19 v4: a 48-tooth cam gear turns once per 720 crank degrees, so one tooth = 720/48 = 15 crank degrees and two teeth = 30 crank degrees; with the gear two teeth retarded every valve event is about 30 degrees later relative to the piston; with a separately timed pump, injection is then about 30 degrees early relative to the valve events but unchanged relative to the piston; with injectors driven by the engine camshaft, injection is also about 30 degrees late relative to the piston.",
-      "where": "Q19 v4 criteria (a) and (c)",
+      "text": "Q19 v5: a 60-tooth cam gear turns once per 720 crank degrees, so one tooth = 720/60 = 12 crank degrees and two teeth = 24 crank degrees; with the gear two teeth retarded every valve event is about 24 degrees later relative to the piston; with a separately timed pump, injection is then about 24 degrees early relative to the valve events but unchanged relative to the piston; with injectors driven by the engine camshaft, injection is also about 24 degrees late relative to the piston.",
+      "where": "Q19 v5 criteria (a) and (c)",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "principle",
@@ -1241,7 +1241,7 @@
           "loc": "sec. 1.4, p. 15 (scan 0022 R); sec. 10.3, pp. 519-520"
         }
       ],
-      "note": "Re-derived from scratch: the cam turns at half crank speed (C08), so one cam revolution = 720 crank degrees; one cam revolution is 48 teeth of the cam gear, so one tooth = 720/48 = 15 crank degrees; two teeth = 2 x 15 = 30. Retarded means the cam is behind where it should be, so each valve event happens later relative to the piston (C29, C30). A separately phased pump keeps its phase to the crank (C27, C44), so its injection is unchanged relative to the piston; valve events are 30 degrees later, so injection is 30 degrees earlier relative to them. Injectors pushed by cam lobes are timed with the cam (C44), so they are retarded by the same 30 degrees as the valves. A cam gear with 48 teeth (crank gear 24) is an illustrative size, not a claim about any engine; 36 and 72 appear only in the lesson's tutor note and 40 only in Q04, so no part repeats another item's computation. The common wrong answer 360/N would give 7.5 degrees per tooth (15 degrees for two). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Re-computed independently: 720/48 = 15, x2 = 30; 360/48 = 7.5, x2 = 15. TM p. 2-7 confirmed (camshaft at half crank speed; crankshaft gear exactly half the teeth of the camshaft gear). Direction logic (retard = later relative to the piston; separately phased pump fixed to the crank, so about 30 deg early relative to the valve events; cam-driven injectors retarded with the valves) sound. 48 appears in no other L01 item."
+      "note": "Re-derived from scratch: the cam turns at half crank speed (C08), so one cam revolution = 720 crank degrees; one cam revolution is 48 teeth of the cam gear, so one tooth = 720/48 = 15 crank degrees; two teeth = 2 x 15 = 30. Retarded means the cam is behind where it should be, so each valve event happens later relative to the piston (C29, C30). A separately phased pump keeps its phase to the crank (C27, C44), so its injection is unchanged relative to the piston; valve events are 30 degrees later, so injection is 30 degrees earlier relative to them. Injectors pushed by cam lobes are timed with the cam (C44), so they are retarded by the same 30 degrees as the valves. A cam gear with 48 teeth (crank gear 24) is an illustrative size, not a claim about any engine; 36 and 72 appear only in the lesson's tutor note and 40 only in Q04, so no part repeats another item's computation. The common wrong answer 360/N would give 7.5 degrees per tooth (15 degrees for two). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Re-computed independently: 720/48 = 15, x2 = 30; 360/48 = 7.5, x2 = 15. TM p. 2-7 confirmed (camshaft at half crank speed; crankshaft gear exactly half the teeth of the camshaft gear). Direction logic (retard = later relative to the piston; separately phased pump fixed to the crank, so about 30 deg early relative to the valve events; cam-driven injectors retarded with the valves) sound. 48 appears in no other L01 item. | Generator 2026-12-16 (authoring context, not independent): Q19 v5 uses a 60-tooth gear, because the L01 timing-gears figure now shows a 48-tooth camshaft gear put one tooth off (15 crank degrees, FIG-L01-C48), which was the first step of v4. Re-computed: 720/60 = 12 crank degrees per tooth, x2 = 24; the wrong answer 360/60 gives 6 per tooth (12 for two). Direction logic unchanged. The numbers 48, 15 and 30 in the notes above belong to v4. 60 appears in no other L01 item, the lesson's tutor note (36, 72) or the figures (24, 30, 48)."
     },
     {
       "id": "L01-C57",
@@ -1559,6 +1559,11 @@
       "date": "2026-12-16",
       "by": "generator (authoring context, not independent)",
       "change": "Plain explanations and later-lesson pointers at first use (valve lash, valve overlap, port, liner and wet liner, cold-start aids, common rail, intensifier, why the pump angle matters): new claims L01-C62 to L01-C67; L01-C24 and L01-C32 extended. Not yet independently checked."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "generator (authoring context, not independent)",
+      "change": "Q19 v5: 60-tooth camshaft gear (12 crank degrees a tooth, 24 for two) instead of 48, which the timing-gears figure now works out; L01-C56 updated. Not yet independently re-checked."
     }
   ]
 }
