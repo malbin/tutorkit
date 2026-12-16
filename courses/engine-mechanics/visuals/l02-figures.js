@@ -26,6 +26,48 @@
     wall: ["Cylinder wall", "The bore the piston slides in."],
   };
   const deg = x => x * Math.PI / 180;
+  const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * p);
+
+  /* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays long enough
+     to compare, fades out, and the button comes back. No undo. The ending sentence o.done goes into the figure's live line
+     when the move is complete and stays there. With reduced motion the end state shows at once, holds, then clears. The
+     button keeps its place and the keyboard focus while out of sight. The drawn copies live in `layer`, which is cleared
+     afterwards; a names practice on the figure, or stop() from the figure, ends the move cleanly at once. */
+  const HOLD = 2200, FADE = 700;
+  function oneMove(host, btn, state, layer, o) {
+    let run = null;
+    const show = v => { btn.style.opacity = v ? "" : "0"; btn.style.pointerEvents = v ? "" : "none"; btn.setAttribute("aria-disabled", String(!v)); };
+    const stop = () => {
+      if (!run) return;
+      run = null;
+      layer.style.display = "none"; layer.style.opacity = "";
+      if (o.clear) o.clear();
+      show(true);
+    };
+    btn.addEventListener("click", () => {
+      if (run) return;
+      const me = run = {};
+      show(false);
+      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;
+      let said = false;
+      if (o.start) o.start();
+      o.frame(still ? 1 : 0);
+      layer.style.opacity = "1"; layer.style.display = "";
+      const step = now => {
+        if (run !== me) return;
+        const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;
+        o.frame(p);
+        if (p === 1 && !said) { said = true; state.textContent = o.done; }
+        const out = dt - T - HOLD;
+        if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); return; }
+        stop();
+      };
+      requestAnimationFrame(step);
+    });
+    host.addEventListener("np-start", stop);
+    return { stop };
+  }
 
   function leverArm(host) {
     host.classList.add("fig", "fig-lever");
@@ -217,7 +259,7 @@
     const box = h("div", { class: "fig-engine" });
     host.appendChild(box);
     const svg = el("svg", { viewBox: "0 0 360 330", role: "group", "aria-label": "Cylinder with bore, stroke, clearance volume and swept volume" }, box);
-    const L = 92, Rt = 232, HEADY = 34, TDC = 74, BDC = 236;
+    const L = 92, Rt = 232, HEADY = 34, TDC = 74, BDC = 234;   // head to BDC is exactly 5 × head to TDC: compression ratio 5:1
     const vc = part(VPARTS, "vc", svg);
     el("rect", { x: L, y: HEADY, width: Rt - L, height: TDC - HEADY, fill: "var(--gas-hot)" }, vc);
     const vs = part(VPARTS, "vs", svg);
@@ -254,13 +296,40 @@
     const side = h("div", { class: "fig-side" });
     host.appendChild(side);
     side.innerHTML = `
-      <p class="fig-state">The space in the cylinder is largest with the piston at BDC (V_s + V_c) and smallest at TDC (V_c alone).</p>
+      <p class="fig-state" aria-live="polite" data-r="state">The space in the cylinder is largest with the piston at BDC (V_s + V_c) and smallest at TDC (V_c alone).</p>
       <dl class="fig-readout">
         <div><dt>Swept volume</dt><dd class="small">V_s = (π/4) × B² × S</dd></div>
         <div><dt>Engine displacement</dt><dd class="small">V_s × number of cylinders</dd></div>
         <div><dt>Compression ratio</dt><dd class="small">(V_s + V_c) ÷ V_c</dd></div>
       </dl>
+      <div class="fig-controls"><button type="button" data-a="count">Count the compression ratio</button></div>
       <p class="fig-hint">Hover or tap a region or dimension, or use the list under the drawing.</p>`;
+    // Count the compression ratio: the clearance volume (copy 1) is copied down the cylinder, one copy after another,
+    // until the space from the head to the piston's BDC position is full. Each copy is numbered as it lands, just outside the
+    // left wall (clear of the labels inside the cylinder and of TDC and BDC).
+    const VC = TDC - HEADY, N = Math.round((BDC - HEADY) / VC), FIRST = 400, EACH = 700, SLIDE = 550;
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const copies = Array.from({ length: N }, (_, k) => {
+      const g = el("g", {}, layer);
+      el("rect", { x: L, y: 0, width: Rt - L, height: VC, fill: "var(--brass)", "fill-opacity": 0.35, stroke: "var(--brass)", "stroke-width": 2, "stroke-dasharray": "5 3" }, g);
+      const n = el("text", { x: 72, y: VC / 2 + 5, "text-anchor": "end", "font-family": "var(--mono)", "font-size": 15, "font-weight": 600, fill: "var(--ink)" }, g);
+      n.textContent = k + 1;
+      return { g, n };
+    });
+    oneMove(host, side.querySelector('[data-a="count"]'), side.querySelector('[data-r="state"]'), layer, {
+      T: FIRST + (N - 1) * EACH,
+      frame: p => {
+        const t = p * (FIRST + (N - 1) * EACH);
+        copies.forEach(({ g, n }, k) => {
+          const s = k ? Math.min(1, (t - FIRST - (k - 1) * EACH) / SLIDE) : 1;   // copy k slides down off copy k - 1
+          g.style.display = s > 0 ? "" : "none";
+          n.style.display = s >= 1 ? "" : "none";
+          g.setAttribute("transform", `translate(0 ${(HEADY + VC * (k ? k - 1 + ease(Math.max(0, s)) : 0)).toFixed(2)})`);
+        });
+      },
+      done: "The clearance volume fits five times into the whole space, so this drawing's compression ratio is 5:1. A real diesel's is usually between 12 and 24.",
+    });
   }
 
   /* exploded-view: the piston-to-crankshaft parts pulled apart along their assembly paths, drawn in isometric
@@ -554,7 +623,7 @@
     });
     // Lay the long-stroke rectangle on the short-stroke one, turned a quarter turn.
     const [L0, S0] = engines.map(e => e.rect);
-    const ghost = el("rect", { x: 0, y: 0, width: L0[2], height: L0[3], fill: "var(--brass)", "fill-opacity": 0.35, stroke: "var(--brass)", "stroke-width": 2, "stroke-dasharray": "5 3", "pointer-events": "none" }, svg);
+    const ghost = el("rect", { class: "fig-move", x: 0, y: 0, width: L0[2], height: L0[3], fill: "var(--brass)", "fill-opacity": 0.35, stroke: "var(--brass)", "stroke-width": 2, "stroke-dasharray": "5 3", "pointer-events": "none" }, svg);
     ghost.style.display = "none";
     const place = t => {                                 // t = 0: on the long-stroke rectangle; t = 1: turned and on the short-stroke one
       const cx = L0[0] + L0[2] / 2 + t * (S0[0] + S0[2] / 2 - L0[0] - L0[2] / 2), cyy = L0[1] + L0[3] / 2 + t * (S0[1] + S0[3] / 2 - L0[1] - L0[3] / 2);
@@ -569,33 +638,10 @@
       <p class="fig-state" aria-live="polite" data-r="state">Same displacement, same gas pressure. The small piston gets a smaller push, on a longer lever arm; the large piston gets a bigger push, on a shorter one. Gas force × lever arm comes out the same, so the turning effect is the same.</p>
       <div class="fig-controls"><button type="button" data-a="lay">Lay one rectangle on the other</button></div>
       <p class="fig-hint">Hover or tap a part, or use the list under the drawing.</p>`;
-    const state = side.querySelector('[data-r="state"]'), btn = side.querySelector('[data-a="lay"]');
-    // One press plays it through: the rectangle moves over, stays long enough to compare, and fades out; then the button
-    // comes back. The button keeps its place and the keyboard focus while it is out of sight.
-    const HOLD = 2200, FADE = 700;
-    let busy = false;
-    const show = v => { busy = !v; btn.style.opacity = v ? "" : "0"; btn.style.pointerEvents = v ? "" : "none"; btn.setAttribute("aria-disabled", String(!v)); };
-    btn.addEventListener("click", () => {
-      if (busy) return;
-      show(false);
-      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const t0 = performance.now(), T = still ? 0 : 1200, F = still ? 0 : FADE;
-      let said = false;
-      ghost.style.opacity = "1"; ghost.style.display = "";
-      place(0);
-      const step = now => {
-        const dt = Math.max(0, now - t0), t = T ? Math.min(1, dt / T) : 1;
-        place(t < 1 ? 0.5 - 0.5 * Math.cos(Math.PI * t) : 1);
-        if (t === 1 && !said) {
-          said = true;
-          state.textContent = "Turned a quarter turn, the long-stroke rectangle covers the short-stroke one exactly: the same area, so the same gas force × lever arm.";
-        }
-        const out = dt - T - HOLD;
-        if (out < F) { if (out > 0) ghost.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); return; }
-        ghost.style.display = "none";
-        show(true);
-      };
-      requestAnimationFrame(step);
+    // One press: the rectangle moves over, turning, and covers the other (oneMove holds it, fades it and brings the button back).
+    oneMove(host, side.querySelector('[data-a="lay"]'), side.querySelector('[data-r="state"]'), ghost, {
+      T: 1200, frame: p => place(p < 1 ? ease(p) : 1),
+      done: "Turned a quarter turn, the long-stroke rectangle covers the short-stroke one exactly: the same area, so the same gas force × lever arm.",
     });
   }
 
@@ -655,16 +701,19 @@
         <div><dt>Crank angle after TDC</dt><dd data-r="th" aria-live="polite"></dd></div>
         <div><dt>Crankpin center, top to bottom</dt><dd class="small">2r (the stroke)</dd></div>
       </dl>
-      <p class="fig-state">Seen end-on, the main-journal center line and the crankpin's center line are two points, r apart. As the crankshaft turns, the crankpin's center goes round a circle of radius r.</p>
+      <p class="fig-state" aria-live="polite" data-r="state">Seen end-on, the main-journal center line and the crankpin's center line are two points, r apart. As the crankshaft turns, the crankpin's center goes round a circle of radius r.</p>
       <div class="fig-controls">
         <button type="button" data-a="0">TDC</button>
         <button type="button" data-a="90">90°</button>
         <button type="button" data-a="180">BDC</button>
       </div>
       <label class="fig-speed">Turn the crank <input type="range" min="0" max="180" value="60" data-a="th"></label>
+      <div class="fig-controls"><button type="button" data-m="lay">Lay the radius on the stroke</button></div>
       <p class="fig-hint">The journals' sizes are drawn arbitrarily. r is measured from center to center, so the journals' diameters do not change it.</p>`;
     const slider = side.querySelector('[data-a="th"]'), thOut = side.querySelector('[data-r="th"]');
+    let cur = 60;
     function update(th) {
+      cur = th;
       const t = deg(th), u = { x: Math.sin(t), y: -Math.cos(t) }, C = { x: O.x + R * u.x, y: O.y + R * u.y };
       throwLine.setAttribute("x2", C.x); throwLine.setAttribute("y2", C.y);
       pinC.setAttribute("cx", C.x); pinC.setAttribute("cy", C.y);
@@ -675,8 +724,39 @@
       thOut.textContent = `${Math.round(th)}°`;
       slider.value = Math.round(th);
     }
-    slider.addEventListener("input", () => update(+slider.value));
-    side.querySelectorAll("button[data-a]").forEach(b => b.addEventListener("click", () => update(+b.dataset.a)));
+    // Lay the radius on the stroke: a copy of r leaves the crank, turns upright and covers the lower half of the 2r
+    // dimension; a second copy covers the upper half. The copies start from wherever the crank is when the button is
+    // pressed; turning the crank during the move ends it cleanly.
+    const SX = 356, ONE = 1000, NEXT = 1200;
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const copies = [O.y + R / 2, O.y - R / 2].map(ty => {   // lower half first, then upper half
+      const g = el("g", {}, layer);
+      return { ty, line: el("line", { stroke: "var(--brass)", "stroke-width": 3.5, "stroke-linecap": "round", "stroke-opacity": 0.85 }, g),
+        ends: [0, 1].map(() => el("circle", { r: 2.5, fill: "var(--brass)" }, g)) };
+    });
+    let from = null;
+    const move = oneMove(host, side.querySelector('[data-m="lay"]'), side.querySelector('[data-r="state"]'), layer, {
+      T: NEXT + ONE,
+      start: () => {                                     // the crank's own r: its middle and its direction, in degrees
+        const t = deg(cur), u = { x: Math.sin(t), y: -Math.cos(t) }, a = Math.atan2(u.y, u.x) * 180 / Math.PI;
+        from = { x: O.x + u.x * R / 2, y: O.y + u.y * R / 2, a, up: 90 + 180 * Math.round((a - 90) / 180) };   // the nearer way to upright
+      },
+      frame: p => {
+        const t = p * (NEXT + ONE);
+        copies.forEach((c, k) => {
+          const s = ease(Math.max(0, Math.min(1, (t - k * NEXT) / ONE)));
+          const cx = from.x + s * (SX - from.x), cy = from.y + s * (c.ty - from.y), a = deg(from.a + s * (from.up - from.a));
+          const dx = Math.cos(a) * R / 2, dy = Math.sin(a) * R / 2, e = [[cx - dx, cy - dy], [cx + dx, cy + dy]];
+          const f = v => v.toFixed(2);
+          c.line.setAttribute("x1", f(e[0][0])); c.line.setAttribute("y1", f(e[0][1])); c.line.setAttribute("x2", f(e[1][0])); c.line.setAttribute("y2", f(e[1][1]));
+          c.ends.forEach((d, i) => { d.setAttribute("cx", f(e[i][0])); d.setAttribute("cy", f(e[i][1])); });
+        });
+      },
+      done: "The crank radius fits exactly twice between the top and the bottom: stroke = 2r.",
+    });
+    slider.addEventListener("input", () => { move.stop(); update(+slider.value); });
+    side.querySelectorAll("button[data-a]").forEach(b => b.addEventListener("click", () => { move.stop(); update(+b.dataset.a); }));
     update(60);
   }
 

@@ -61,7 +61,7 @@
           "loc": "sec. 2.7, p. 51 (scan 0040R, text layer): V_d = 4 (pi/4) B^2 L for a four-cylinder engine"
         }
       ],
-      "note": "Same content as L02's Core definitions (claims/L02.json). The drawing is not to scale; the caption says so. | c1 (technical validator): the citation had said 'eqs. 2.3-2.6'; the compression ratio is eq. 2.1 and the swept volume follows from eq. 2.4 (s goes from l + a to l - a) and is written out on p. 51, so the locations were corrected. Drawn proportions: V_c 40 px over V_s 162 px gives a drawn ratio of about 5, well below the 12-24 CI range (p. 43), consistent with the caption's 'not to scale'. Wording note raised: 'holds the most gas' can be read as amount of gas rather than volume."
+      "note": "Same content as L02's Core definitions (claims/L02.json). The drawing is not to scale; the caption says so. | c1 (technical validator): the citation had said 'eqs. 2.3-2.6'; the compression ratio is eq. 2.1 and the swept volume follows from eq. 2.4 (s goes from l + a to l - a) and is written out on p. 51, so the locations were corrected. Drawn proportions: V_c 40 px over V_s 162 px gives a drawn ratio of about 5, well below the 12-24 CI range (p. 43), consistent with the caption's 'not to scale'. Wording note raised: 'holds the most gas' can be read as amount of gas rather than volume. | Generator (2026-12-16, 'Count the compression ratio'): BDC moved from y 236 to 234, so the drawn V_s is now 160 px and the drawn ratio exactly 5 (see FIG-L02-C24)."
     },
     {
       "id": "FIG-L02-C04",
@@ -683,6 +683,54 @@
         }
       ],
       "note": "Generator 2026-12-13: four half-round shells in four cross walls, at about (950, 1700), (1000, 1190), (1000, 890) and (1000, 660). The photo has only two parts that can be named for certain with terms from the glossary, and a names practice needs at least three, so it has labels only. | Generator (2026-12-13, fixes after review round 1 of the lesson's Part 4 rewrite): the crankcase photo's practice ends with a line that points here. It now reads 'The next photo, after this one, shows the main bearings with the crankshaft out.' The old wording ('the last photo, just below this one') pointed at the crankcase photo itself, because the practice panel sits above its own photo. In figures.json this photo is the entry straight after crankcase-photo, under the same heading and fold, and its title is 'The main bearings with the crankshaft out'."
+    },
+    {
+      "id": "FIG-L02-C24",
+      "text": "Volumes drawing, 'Count the compression ratio': the clearance volume (the space from the head to the piston's top at TDC) is laid down the cylinder again and again until the space from the head to the piston's top at BDC is full; it fits five times, so the drawing's compression ratio, (V_s + V_c) / V_c, is 5:1. The ending sentence adds that a real diesel's is usually between 12 and 24.",
+      "where": "l02-figures.js cylinder-volumes (HEADY, TDC, BDC; the 'count' button and its ending sentence); figures.json cylinder-volumes look",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, eq. 2.1, p. 43 (scan 0036 R)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Compression Ratio and Clearance Volume, p. 18"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036 R), paragraph after L = 2a (CI range 12 to 24, as cited for L02-C35)"
+        }
+      ],
+      "note": "Computed from the drawing, not read from a source: the cylinder's width is the same all the way down, so volume goes with height. Head at y 34, TDC at 74, BDC at 234 (moved from 236 so the count comes out whole): V_c is 40 units high, V_c + V_s is 200, and 200 / 40 = 5. The copies are drawn at y 34, 74, 114, 154 and 194, each 40 high, so together they run from 34 to 234 with no gap and no overlap; the browser test tools/test_fig_l02_moves.py checks this and the count. The definition is the one in L02-C04 and the 12 to 24 range the one in L02-C35; the citations are the ones those claims give, copied here: the sources were not opened for this claim. The drawn ratio is well below a real diesel's, which the ending sentence says, and the caption already says the clearance volume is drawn much larger than real."
+    },
+    {
+      "id": "FIG-L02-C25",
+      "text": "Crank end-on figure, 'Lay the radius on the stroke': a copy of the crank radius r, taken from wherever the crank is, is turned upright and laid on the lower half of the 2r dimension, and a second copy on the upper half; together they cover it exactly, so the stroke is 2r.",
+      "where": "l02-figures.js crank-end-on (the 'lay' button, its copies and ending sentence); figures.json crank-end-on look",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.2, p. 43 (scan 0036 R): L = 2a; Fig. 2-1, p. 44 (scan 0037 L): a = crank radius"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01 Crankshaft, p. 8 (amount of offset determines the stroke)"
+        }
+      ],
+      "note": "Computed from the drawing, not read from a source: the crankpin's center is r = 62 units from the main-journal center at every crank angle, and the 2r dimension runs from y 62 to 186 (O.y - r to O.y + r, O.y = 124), so two lengths of r, one from 124 to 186 and one from 62 to 124, cover it with no gap and no overlap. Each copy keeps its length r while it moves and turns (its ends are its middle plus and minus r/2 along its direction). Turning the crank during the move ends it at once, so a copy never starts from a crank position the reader has left. The browser test tools/test_fig_l02_moves.py checks the end positions from two crank positions. The relation stroke = 2r is the one in L02-C02; the citations are the ones that claim gives, copied here: the sources were not opened for this claim."
     }
   ],
   "revisions": [
@@ -760,6 +808,11 @@
       "date": "2026-12-13",
       "by": "generator (authoring context, not independent)",
       "change": "Fix after review round 1 of the lesson's Part 4 rewrite: the closing line of the crankcase photo's practice no longer depends on where the practice panel sits (note on C23). No status changed."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "generator (authoring context, not independent)",
+      "change": "Two one-press moves: 'Count the compression ratio' on the volumes drawing (BDC moved 2 units so the drawn ratio is exactly 5; new C24, note on C03) and 'Lay the radius on the stroke' on the crank end-on figure (new C25). The equal-displacement move now uses the same shared code; no change to what it shows."
     }
   ]
 }
