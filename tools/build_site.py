@@ -2602,8 +2602,8 @@ def build(domain, out, only=None, bare=False, sources=None, written=None, failed
     """Writes the pages into the folder out and returns the paths of the lesson pages. sources: folder holding the course's source files
     (default courses/<d>/sources/files), for photo figures that have no tracked image in visuals/photos. written: a list
     that gets the path of every file written (lesson pages, practice pages, index, About page).
-    A one-lesson build (only) writes no index or About page; its pages link to them only if both are already in out, so that a
-    page built on its own has no link that leads nowhere.
+    A one-lesson build (only) writes no index or About page; its pages link to them, and to another lesson, only if those pages
+    are already in out, so that a page built on its own has no link that leads nowhere.
     A lesson with a hand-laid page (courses/<d>/pages/<id>.html) is built by lesson_page.py. A lesson whose page fails its check
     or cannot be built keeps the files it already has in out; the reason goes to stderr and into failed (a list), and the other
     pages are still built. Every file is written under a temporary name in out and then put in place."""
@@ -2614,10 +2614,14 @@ def build(domain, out, only=None, bare=False, sources=None, written=None, failed
     target.mkdir(parents=True, exist_ok=True)
     links = not only or all((target / f).is_file() for f in (INDEX_FILE, ABOUT_FILE))
     built, practice = [], []
+    other_lesson = {f"{l['id']}.html" for l in course["lessons"] if l["id"] != only}.__contains__
 
     def write(name, body, whole=False):
         if whole and bare:                                      # a whole document (a hand-laid page) as a fragment
             body = CHARSET + "\n" + re.sub(r"(?s)^.*?<head>\s*|</head>\s*<body>\s*|\s*</body>\s*</html>\s*$", "", body).replace(CHARSET, "", 1).lstrip()
+        if only:                                                # a link to another lesson that is not in out: its words stay, the link goes
+            body = re.sub(r'(?s)<a href="(\w+\.html)(?:#[^"]*)?"[^>]*>(.*?)</a>',
+                          lambda m: m[2] if other_lesson(m[1]) and not (target / m[1]).is_file() else m[0], body)
         (target / name).parent.mkdir(parents=True, exist_ok=True)
         write_atomic(target / name, body if whole else wrap(body))
         if written is not None:
