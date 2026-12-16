@@ -264,9 +264,9 @@
     peakMark: ["Peak pressure", "Where the best timing's pressure peaks: about 16 degrees after TDC in Heywood's rule."],
     // efficiency
     effCurve: ["Ideal efficiency", "The share of the fuel's heat that becomes work in the ideal cycle: 1 − 1 ÷ r^0.3, with gamma = 1.3."],
-    pt8: ["Compression ratio 8", "Worked example 7: 0.464."],
-    pt10: ["Compression ratio 10", "Worked example 7: 0.499."],
-    pt16: ["Compression ratio 16", "Worked example 7: 0.565."],
+    pt8: ["Compression ratio 8", "Worked example 'What a higher compression ratio buys': 0.464."],
+    pt10: ["Compression ratio 10", "Worked example 'What a higher compression ratio buys': 0.499."],
+    pt16: ["Compression ratio 16", "Worked example 'What a higher compression ratio buys': 0.565."],
     gasBand: ["Gasoline engines", "Compression ratios of about 8 to 12 (Heywood, 1988)."],
     dieselBand: ["Diesels", "Compression ratios of about 12 to 24 (Heywood, 1988)."],
     realNote: ["Real engines", "In the engine data Heywood shows, the efficiency gains little more above a ratio of about 14."],
@@ -1029,7 +1029,7 @@
   function compressionEfficiency(host) {
     host.classList.add("fig", "fig-l9");
     host.innerHTML = `<div class="l9-panels"><div class="l9-panel"><h4>Ideal-cycle efficiency against compression ratio</h4><div class="fig-engine" data-r="svg"></div></div></div>
-      <p class="l9-note">Efficiency = 1 − 1 ÷ r^0.3 (gamma = 1.3, Heywood, 1988): the share of the fuel's heat that becomes work in the ideal cycle. The three points are worked example 7's. Real engines reach less.</p>`;
+      <p class="l9-note">Efficiency = 1 − 1 ÷ r^0.3 (gamma = 1.3, Heywood, 1988): the share of the fuel's heat that becomes work in the ideal cycle. The three points are those of the worked example 'What a higher compression ratio buys'. Real engines reach less.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     const svg = el("svg", { viewBox: "0 0 330 316", role: "group", "aria-label": "A chart of ideal-cycle efficiency, 0 to 0.7, against compression ratio, 4 to 24. The curve rises steeply at low ratios and flattens at high ones. Marked points: ratio 8, 0.464; ratio 10, 0.499; ratio 16, 0.565. Under the axis, bands show gasoline engines at about 8 to 12 and diesels at about 12 to 24. A note at 14: real engines gain little more above about 14." }, R("svg"));
     const pat = patterns(svg);
