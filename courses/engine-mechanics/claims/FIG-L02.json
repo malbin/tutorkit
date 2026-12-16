@@ -683,6 +683,44 @@
         }
       ],
       "note": "Generator 2026-12-13: four half-round shells in four cross walls, at about (950, 1700), (1000, 1190), (1000, 890) and (1000, 660). The photo has only two parts that can be named for certain with terms from the glossary, and a names practice needs at least three, so it has labels only. | Generator (2026-12-13, fixes after review round 1 of the lesson's Part 4 rewrite): the crankcase photo's practice ends with a line that points here. It now reads 'The next photo, after this one, shows the main bearings with the crankshaft out.' The old wording ('the last photo, just below this one') pointed at the crankcase photo itself, because the practice panel sits above its own photo. In figures.json this photo is the entry straight after crankcase-photo, under the same heading and fold, and its title is 'The main bearings with the crankshaft out'."
+    },
+    {
+      "id": "FIG-L02-C24",
+      "text": "Exploded view, 'Follow the push' steps (one sentence per part, the part marked on the drawing): 1 Piston: gas pressure pushes down on its top. 2 Piston pin: it passes through the piston and the upper end of the rod, so the push goes into the rod. 3 Connecting rod: it carries the push down along its length. 4 Big end and rod cap: they wrap around the crankpin and push on it. 5 Crankpin: it sits off to one side of the line the crankshaft turns about, so the push turns the crankshaft. 6 Crank throw: its two side pieces hold the crankpin out from the main journals and carry the turn to them. 7 Main journals: they sit on the line the crankshaft turns about, and turn in the main bearings.",
+      "where": "l02-figures.js exploded-view (STEPS, the 'Follow the push' control under the drawing); figures.json exploded-view look",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "hardware-practice",
+      "objective_ids": [
+        "L02-O1"
+      ],
+      "citations": [
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, Connecting Rod and Crankshaft, pp. 7-8 (smaller top bore on the piston pin; large bore split and bolted to the crankshaft; rod bearings offset from the center of the crankshaft, the offset converting the piston's up and down motion into rotation; the crankshaft rides on bearing material in the block supports)"
+        },
+        {
+          "source": "doe-hdbk-1018-v1",
+          "loc": "ME-01, four-stroke diesel, power stroke (rise in cylinder pressure forces the piston downward and increases the force on the crankshaft)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "ch. 2, pp. 2-1 to 2-2 (the resulting force pushes the piston downward; crank with a crankpin offset from the shaft's center, joined to the piston by the rod)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-8 b, p. 3-17 (upper end attaches to the piston pin, lower bearing hole split so it may be clamped to the crankshaft)"
+        },
+        {
+          "source": "tm-9-8000",
+          "loc": "para 3-10 f, p. 3-22 (main bearings: upper halves in the crankcase, lower halves in the caps that hold the crankshaft)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 1.4, pp. 12-13 (scans 0021 L and 0021 R): crank throws, big-end bearings on the crank pin of each throw (p. 12); piston pin through the rod upper end (p. 13)"
+        }
+      ],
+      "note": "Generator (2026-12-16, authoring context, not independent): the steps restate L02-C01 (force path) and L02-C36 (how the parts join) in order, one part at a time; the wording was given by the course owner. Re-read by the generator in the text layers of the local copies: DOE ME-01 pp. 7-8 (top bore on the piston pin; large bore split and bolted to the crankshaft; rod bearings 'eccentric, or offset' from the crankshaft's center, which converts the up and down motion into rotation; bearing material in the block supports) and the DOE power-stroke paragraph (cylinder pressure forces the piston downward); TM 9-8000 p. 2-1 (the force pushes the piston downward; crankpin offset from the shaft's center) and para 3-8 b (p. 3-17) and para 3-10 f (p. 3-22). Heywood pp. 12-13 was not opened by the generator; that locator relies on the earlier validator checks on page images (L02-C01, L02-C36). Sentence by sentence: 1 (pressure on the piston top, pushing down) supported by TM p. 2-1 and DOE. 2 (pin through the piston and the rod's upper end) supported by TM para 3-8 b, DOE and Heywood p. 13; 'so the push goes into the rod' is the force path of L02-C01. 3 ('along its length') is mechanics reasoning, not stated in the text read: a rod joined by a pin at each end pushes along the line between them; the lever-arm figure (FIG-L02-C02) rests on the same line. 4 ('wrap around' for the split big end clamped or bolted round the crankpin) supported by TM para 3-8 b and DOE; 'push on it' is the force path. 5 supported by TM p. 2-1 and DOE p. 8 (the offset converts the motion into rotation). 6 'side pieces' is a plain description (as in L02-C01), not a source term; 'carry the turn to them' is reasoning from the shape (the throw is the only path from the crankpin to the main journals). 7 'on the line the crankshaft turns about' is the drawing's center line (L02-C36, FIG-L02-C05); 'turn in the main bearings' supported by TM para 3-10 f and DOE. Status reasoning because sentences 3 and 6 add reasoning to the sourced path. Marks: step 4 marks the big end and the rod cap; step 6 marks the crank throw, and the crankpin with it, as hovering the throw already does (the throw is the crankpin and its side pieces); step 7 marks both main journals and the lower main bearing shell. The drawing is at TDC, where the rod's push passes through the crankshaft's center line and gives no turn; the steps describe the path of the push, not the turn at this crank angle. Not yet independently checked."
     }
   ],
   "revisions": [
@@ -760,6 +798,11 @@
       "date": "2026-12-13",
       "by": "generator (authoring context, not independent)",
       "change": "Fix after review round 1 of the lesson's Part 4 rewrite: the closing line of the crankcase photo's practice no longer depends on where the practice panel sits (note on C23). No status changed."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "generator (authoring context, not independent)",
+      "change": "'Follow the push' steps added under the exploded view (seven parts, one sentence each, the part marked on the drawing), replacing the arrow chain the lesson text used to carry: new claim C24. The figure's 'look' line in figures.json changed to point to the steps. No existing claim changed."
     }
   ]
 }

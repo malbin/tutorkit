@@ -3,7 +3,8 @@
      to the rod's line, d = s * a * sin(theta) / l (s = piston-pin height above the axis). Zero at TDC and BDC; its
      largest value equals the crank radius, where the rod is square to the crank.
    cylinder-volumes: bore, stroke, swept and clearance volume, and the compression ratio (labelled diagram, no inputs).
-   exploded-view: the piston-to-crankshaft parts pulled apart along their assembly paths (isometric, labelled, no inputs).
+   exploded-view: the piston-to-crankshaft parts pulled apart along their assembly paths (isometric, labelled); "Follow the
+     push" steps through the parts from the piston to the main journals, one sentence each.
    crank-end-on: the crankshaft seen from its end: center lines as points, crank radius r, the crankpin's circle, top to bottom 2r.
    swept-floor: swept volume as floor x height: a square floor made 1%, 5% or 10% wider (two strips and a corner square), then a circle in its square.
    equal-displacement: same displacement, longer stroke: the smaller piston area cancels the longer crank radius (cut-away
@@ -395,6 +396,67 @@
     svg.setAttribute("viewBox", `0 0 680 ${Math.ceil(Math.max(last, 690) + 24)}`);
     attachLabels(svg, box, XPARTS);
     for (const ev of ["pointermove", "pointerleave", "click"]) svg.addEventListener(ev, pinHot);
+    // Follow the push: the parts one at a time from the piston to the main journals, each marked the way a hovered part
+    // is, with one sentence. Only a press starts it. Hovering or tapping a part during the steps marks that part alone;
+    // when nothing is hovered or tapped, the step's mark comes back. Names practice ends it and hides it (np-start).
+    const STEPS = [
+      [["piston"], "Piston", "Gas pressure pushes down on its top."],
+      [["pin"], "Piston pin", "It passes through the piston and the upper end of the rod, so the push goes into the rod."],
+      [["rod"], "Connecting rod", "It carries the push down along its length."],
+      [["bigEnd", "rodCap"], "Big end and rod cap", "They wrap around the crankpin and push on it."],
+      [["crankpin"], "Crankpin", "It sits off to one side of the line the crankshaft turns about, so the push turns the crankshaft."],
+      [["throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals and carry the turn to them."],
+      [["mainJ", "mainShell"], "Main journals", "They sit on the line the crankshaft turns about, and turn in the main bearings."],
+    ];
+    const push = h("div", { class: "fig-push" });
+    const line = h("div", { class: "fig-push-line" });
+    const said = (p, k) => { p.innerHTML = '<span class="fig-push-n"></span><strong></strong> '; p.firstChild.textContent = `${k + 1} of ${STEPS.length}`; p.children[1].textContent = STEPS[k][1] + "."; p.appendChild(document.createTextNode(STEPS[k][2])); };
+    STEPS.forEach((_, k) => { const p = h("p", { class: "fig-state", "aria-hidden": "true" }); said(p, k); line.appendChild(p); });   // every step's line, unseen, so the line keeps the height of the longest
+    const live = h("p", { class: "fig-state", "aria-live": "polite", "data-r": "push" });
+    line.appendChild(live);
+    const ctl = h("div", { class: "fig-controls" });
+    const btn = (key, text) => { const b = h("button", { type: "button", "data-push": key }); b.textContent = text; ctl.appendChild(b); return b; };
+    const go = btn("go", "Follow the push"), back = btn("back", "Back"), next = btn("next", "Next"), done = btn("done", "Done");
+    push.append(line, ctl);
+    box.appendChild(push);
+    const seen = (n, on) => { n.style.display = on ? "" : "none"; };
+    let step = -1, run = 0;
+    const markStep = () => {
+      svg.querySelectorAll("[data-part]").forEach(n => n.classList.toggle("fig-hot", step >= 0 && STEPS[step][0].includes(n.dataset.part)));
+      pinHot();
+    };
+    const unpin = () => svg.dispatchEvent(new MouseEvent("click"));      // a tap on no part: the kit forgets a tapped part and clears its mark
+    for (const ev of ["pointermove", "pointerleave", "click"]) svg.addEventListener(ev, () => { if (step >= 0 && !svg.querySelector(".fig-hot")) markStep(); });
+    function show(k, first) {
+      step = k;
+      unpin(); markStep();
+      back.disabled = k === 0;
+      if (back.disabled && document.activeElement === back) next.focus();
+      const me = ++run;
+      if (first) { live.textContent = ""; setTimeout(() => { if (me === run && step >= 0) said(live, k); }, 60); }   // the line is in place before it speaks
+      else said(live, k);
+    }
+    function start() {
+      seen(go, false); [line, back, next, done].forEach(n => seen(n, true));
+      show(0, true);
+      next.focus();
+    }
+    function stop(refocus) {
+      if (step < 0) return;
+      step = -1; run++;
+      live.textContent = "";
+      unpin();
+      [line, back, next, done].forEach(n => seen(n, false)); seen(go, true);
+      if (refocus) go.focus();
+    }
+    [line, back, next, done].forEach(n => seen(n, false));
+    go.addEventListener("click", start);
+    back.addEventListener("click", () => { if (step > 0) show(step - 1); });
+    next.addEventListener("click", () => { if (step < STEPS.length - 1) show(step + 1); else stop(true); });
+    done.addEventListener("click", () => stop(true));
+    push.addEventListener("keydown", e => { if (e.key === "Escape" && step >= 0) { e.preventDefault(); stop(true); } });
+    host.addEventListener("np-start", () => { stop(false); seen(push, false); });
+    host.addEventListener("np-stop", () => seen(push, true));
     partsKey(box, XPARTS, ["piston", "pin", "rodUpper", "rod", "bigEnd", "rodShellU", "crankpin", "throw", "mainJ", "rodShellL", "rodCap", "mainShell", "mainCap", "radius", "centerLine"]);
     const side = h("div", { class: "fig-side" });
     host.appendChild(side);
