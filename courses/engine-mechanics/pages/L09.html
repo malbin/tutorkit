@@ -1,0 +1,261 @@
+<p class="lead">How a gasoline engine does the same four strokes as a diesel in a different way: what lights the fuel, how the power is turned down, what holds the compression ratio down, and when the spark fires. Mechanics work on both kinds of engine, and manuals for gasoline engines use this lesson's words: spark timing, advance, octane, ping. It also explains, from the other side, why a diesel can use its high compression ratio and run without a throttle.</p>
+
+<section id="start" data-part="1" data-covers="Orientation|Objectives|Prerequisites taught here">
+<h2>Before you begin</h2>
+<h3 id="two-ways">Two ways to light the fuel</h3>
+<p>A diesel squeezes air alone until it is hot enough to light fuel sprayed into it. A gasoline engine squeezes fuel and air that are already mixed, and lights them with a spark at a moment it chooses.</p>
+<p>An engine textbook of 1988, called here the textbook, treats the way the fuel is lit as the main feature that sorts engines into kinds, because so much else follows from it.<a class="fn" href="#note-1"></a> This lesson follows three of those consequences.</p>
+<ul>
+  <li>The mixture is made before the cylinder, so it has to stay within a narrow range of fuel to air. To make less power, the engine lets in less mixture, through a <strong>throttle</strong>, instead of cutting the fuel alone as a diesel does. That costs it some work on every cycle.</li>
+  <li>A mixture that is already squeezed can light itself before the flame reaches it. That limits how far a gasoline engine can squeeze it, and so how efficient it can be.</li>
+  <li>The spark starts a flame that takes time to cross the chamber. So the spark must fire before TDC, by an amount that changes with speed and load, and its limit is again the mixture lighting itself.</li>
+</ul>
+<p>The first half of the lesson is the spark, the mixture and the throttle. The second half is knock, the compression ratio and spark timing.</p>
+<h3 id="sources" data-toc="The sources">Where the facts come from</h3>
+<p>Most of what this lesson says comes from the textbook and from a US army training manual of 1985, with a 1988 change, called here the army manual.<a class="fn" href="#note-2"></a> Both describe the gasoline engines of the 1980s, with carburetors, distributors and early fuel injection.</p>
+<p>The principles here still hold, but the hardware has moved on, and this lesson says nothing about engines on sale now. The figures with "as the manual draws" in their titles are the army manual's own drawings.</p>
+<h3 id="objectives">What you will be able to do</h3>
+<ul>
+  <li>Explain why a gasoline engine mixes its fuel and air before the cylinder and must keep the mixture within a narrow range, so that it controls its power with a throttle that cuts air and fuel together, while a diesel cuts only the fuel. Predict how the pressure after the throttle and the pumping work change with load, and work out the pumping work per cycle from two pressures and the displacement.</li>
+  <li>Explain knock as the unburned mixture ahead of the flame lighting itself. Predict how the compression ratio, spark advance, cooling and octane rating change the risk. Tell knock apart from preignition and from diesel knock. Explain why knock caps a gasoline engine's compression ratio, and so its efficiency, and compare ideal efficiencies at two compression ratios.</li>
+  <li>State spark timing in crank degrees before TDC on the compression stroke. Explain why the spark comes before TDC, why there is a best timing, why the spark is advanced at higher speed and at part throttle, and what too much or too little advance does. Convert between time and crank degrees at a given speed.</li>
+</ul>
+<h3 id="need-ratio" data-toc="From Lesson 2: compression ratio">What you need from Lesson 2: the compression ratio</h3>
+<p>It compares the whole space above the piston at BDC, the swept volume plus the clearance volume, with the clearance volume left at TDC.</p>
+<h3 id="need-degrees" data-toc="From Lesson 8: crank degrees">What you need from Lesson 8: crank degrees and the overlap</h3>
+<p>Positions in the cycle are counted in crank degrees from TDC, 720 to a four-stroke cycle. Around TDC on the exhaust stroke, the exhaust valve has not finished closing when the intake valve starts to open: the valve overlap.</p>
+<h3 id="need-work" data-toc="From Lesson 3: pressure and work">What you need from Lesson 3: pressure times volume is work</h3>
+<p>A steady pressure on a piston gives a force, pressure × piston area (L03). Over one stroke, the work is that force × the stroke, and piston area × stroke is the swept volume.</p>
+<p>So a steady pressure through one stroke does work equal to pressure × swept volume: joules, with the pressure in pascals and the volume in cubic meters. This is the rule behind L03's work per cycle = bmep × displacement.</p>
+</section>
+
+<section id="fuel" data-part="2" data-covers="Core definitions">
+<h2>Where the fuel meets the air</h2>
+<p>In a diesel the fuel meets the air inside the cylinder: it is sprayed in near the end of compression (L01). In the gasoline engines our sources describe, it meets the air on the way in, and it reaches the cylinder already a mixture.</p>
+<p>"Where the fuel meets the air" lets you switch between the three cases, and the army manual's drawing of two of them is folded below it, as "Gasoline and diesel intake strokes, as the manual draws them".</p>
+<figure-slot id="fuel-meets-air"></figure-slot>
+<figure-slot id="intake-strokes-tm"></figure-slot>
+<dl class="defs">
+  <div><dt>Intake manifold</dt><dd>The passages that carry the air, or the mixture, from the carburetor or throttle to each cylinder.<a class="fn" href="#note-3"></a></dd></div>
+  <div><dt>Carburetor</dt><dd>A device in the intake that mixes fuel into the air flowing through it and delivers the mixture to the intake manifold.<a class="fn" href="#note-4"></a> How it measures the fuel is for a later lesson.</dd></div>
+  <div><dt>Port fuel injection</dt><dd>An injector for each cylinder sprays fuel into the air in that cylinder's intake port, near the intake valve.<a class="fn" href="#note-5"></a> This is not the same as spraying fuel straight into the cylinder, which comes up at the end of the lesson.</dd></div>
+</dl>
+<h3 id="lights">What lights the mixture</h3>
+<p>Two more words are needed for how the mixture burns.</p>
+<dl class="defs">
+  <div><dt>Spark plug</dt><dd>A part screwed into the cylinder head with two electrodes inside the combustion chamber and a small gap between them. A high voltage makes a spark jump the gap, and the spark lights the mixture.<a class="fn" href="#note-6"></a></dd></div>
+  <div><dt>Flame front</dt><dd>The thin edge of a flame where the burning is taking place, with burned gas behind it and unburned mixture ahead of it.<a class="fn" href="#note-7"></a></dd></div>
+</dl>
+</section>
+
+<section id="flame" data-part="3" data-covers="Core mechanism">
+<h2>One flame, started at one point</h2>
+<p>The spark lights a small flame between the electrodes of the spark plug. The flame grows and then sweeps across the chamber as a front, burning the mixture in its path, until it reaches the far walls.<a class="fn" href="#note-8"></a> "The spark lights a flame that travels" shows four moments in one burn.</p>
+<p>In a diesel, by contrast, the fuel comes in as a spray into hot air and lights by itself in that air (L01).<a class="fn" href="#note-9"></a></p>
+<figure-slot id="flame-travels"></figure-slot>
+
+<h3 id="stages">The burn has a slow start and a fast middle</h3>
+<p>The army manual describes the stages.<a class="fn" href="#note-10"></a></p>
+<ol class="seq">
+  <li>First a tiny ball of flame forms at the gap and grows, too small yet to raise the pressure much.</li>
+  <li>Then it breaks up into fingers of flame reaching into the mixture.</li>
+  <li>Then the flame front sweeps across the chamber, and most of the burning, with most of the rise in pressure, happens in that last stage.</li>
+</ol>
+<p>The last of the mixture to burn is the part farthest from the plug. That part matters in the second half of the lesson.</p>
+
+<h3 id="takes-time" data-toc="The burn takes time">The burn takes time, counted in crank degrees</h3>
+<p>From the spark to the end of burning, the crank turns some 30 to 90 degrees in the textbook's figures for the engines of its time.<a class="fn" href="#note-11"></a> So, for the pressure to come at the right point of the stroke, burning has to start before TDC, and it ends well after it.</p>
+<p>So normal burning is not a sudden blast, although older books sometimes describe it that way: it is a flame that travels, fast but not all at once.</p>
+
+<h3 id="starts">What decides when burning starts</h3>
+<p>In a diesel the fuel arrives only when it is injected, so the injection timing decides when burning starts (L01). In a gasoline engine the mixture is already in the cylinder, so the spark decides it.</p>
+<p>When the spark fires, given as a crank position, is the <dfn>ignition timing</dfn>, also called the <strong>spark timing</strong>.<a class="fn" href="#note-12"></a> It has a part of its own in the second half of the lesson.</p>
+
+<h3 id="premixed" data-toc="Why mix before the cylinder">Why the mixture is made before the cylinder</h3>
+<p>A flame started at one point can only travel through fuel that is already spread through the air. So by the time the spark fires, the fuel must be in the air and well mixed with it.</p>
+<p>The army manual says that the fuel should be turned to vapor and mixed with the air on its way through the manifold, so that every cylinder gets an even share.<a class="fn" href="#note-13"></a> That is the job of the carburetor or the port injectors, two of the ways the textbook describes of putting the fuel into the air on its way in.<a class="fn" href="#note-14"></a></p>
+</section>
+
+<section id="throttle" data-part="4" data-covers="Core mechanism, continued: the throttle and part load">
+<h2>The throttle and what it costs</h2>
+<h3 id="range">The mixture must stay in a narrow range</h3>
+<p>How much fuel there is for the air is given as the <dfn>air-fuel ratio</dfn>: how many parts of air, by weight, there are for one part of fuel. 15:1 means 15 kilograms of air for each kilogram of fuel.<a class="fn" href="#note-15"></a></p>
+<p>A <dfn>rich mixture</dfn> has a high proportion of fuel to air: a lower ratio. A <dfn>lean mixture</dfn> has a high proportion of air to fuel: a higher ratio.<a class="fn" href="#note-16"></a></p>
+<p>Too little fuel for the air, and a flame started at one point does not carry reliably through the mixture. Too much, and the fuel does not all burn.</p>
+<p>The textbook says the air-to-fuel ratio of the gasoline engines it describes was held at about 15 so that the mixture burns reliably.<a class="fn" href="#note-17"></a> In the army manual's average gasoline engine of the 1980s it ran from about 9:1 at the rich end to about 17:1 at the lean end, and about 15:1 at a steady speed.<a class="fn" href="#note-18"></a></p>
+<p>A diesel is different. At full load it burns fuel of only about 5 percent of the air's weight, about 20 parts of air to one of fuel, and at part load far less fuel than that for the same air, and it still burns it.<a class="fn" href="#note-19"></a></p>
+
+<h3 id="less-mixture" data-toc="Less mixture, not a weaker one">So less power means less mixture, not a weaker one</h3>
+<p>To make less power, a gasoline engine lets in less air and has the fuel measured to match, so the ratio stays in its range. The <dfn>throttle</dfn> does this: a valve in the intake, in our sources a round plate that tilts on a shaft (L07). Partly closed, it narrows the way in.<a class="fn" href="#note-20"></a></p>
+<p>The less power is wanted, the more the throttle is closed, and the pressure after it falls below atmospheric. That lower pressure is the <dfn>manifold vacuum</dfn>. Mechanics speak of it as "vacuum" even though it is only a lower pressure, not an empty space. At idle the throttle is almost closed and the vacuum is high, which means the pressure after the throttle is far below atmospheric.<a class="fn" href="#note-21"></a></p>
+<p>A diesel at a given speed takes in about the same air whatever the load, and changes only how much fuel it injects.<a class="fn" href="#note-22"></a></p>
+<p>"Less power: close the throttle, or cut the fuel" shows the two engines at idle, part load and full load, and the army manual's drawing of the same comparison is folded below it, as "Power control, as the manual draws it".</p>
+<figure-slot id="throttle-or-fuel"></figure-slot>
+<figure-slot id="power-control-tm"></figure-slot>
+
+<h3 id="pumping">The price: pumping work</h3>
+<p>On the intake stroke the piston has to pull the charge in against the low pressure after the throttle. On the exhaust stroke it has to push the burned gas out against about atmospheric pressure. On those two strokes the crankshaft does work on the gas, instead of the gas doing work on the crankshaft. The textbook calls this the <dfn>pumping work</dfn>.</p>
+<p>In the simple model the textbook uses, the ideal cycle, each pressure stays steady through its stroke, and the L03 rule gives the work on each stroke.<a class="fn" href="#note-23"></a> The exhaust stroke costs exhaust pressure × displacement, and the intake stroke gives back intake pressure × displacement. So:</p>
+<p class="formula">pumping work per cycle = (exhaust pressure − pressure after the throttle) × displacement.</p>
+<p>The diesel, with no throttle, has little of it. The textbook counts that as one reason why a diesel uses less fuel than a gasoline engine at part load.<a class="fn" href="#note-24"></a></p>
+<p>"The work of pulling against the throttle" draws this as pressure against cylinder volume for the two strokes: the area between the two lines is the pumping work.</p>
+<figure-slot id="pumping-work"></figure-slot>
+</section>
+
+<section id="throttle-examples" data-part="5" data-covers="Worked examples and practice">
+<h2>Worked examples: the throttle</h2>
+<p>These are cases for reasoning with illustrative numbers, not any engine's specifications.</p>
+
+<article class="ex worked">
+  <h3>One cylinder, two engines, at light load</h3>
+  <p class="ask">A cylinder of a gasoline engine and a cylinder of a diesel are both running at light load. How do they differ? Go through the strokes and, for each one, ask what is in the cylinder.</p>
+  <details class="step"><summary>The two cylinders, row by row</summary>
+    <div class="table"><table><thead><tr><th></th><th>Gasoline, part throttle</th><th>Diesel, light load</th></tr></thead><tbody><tr><td>Comes in</td><td>air and fuel, about 15:1</td><td>air only</td></tr><tr><td>Intake pressure</td><td>below atmospheric (manifold vacuum)</td><td>about atmospheric</td></tr><tr><td>Squeezed</td><td>the mixture</td><td>air only</td></tr><tr><td>Lit by</td><td>a spark at a set crank angle</td><td>the hot air, once fuel is injected near the end of compression</td></tr><tr><td>Less power by</td><td>less mixture, through the throttle</td><td>less fuel, about the same air</td></tr></tbody></table></div>
+  </details>
+  <details class="keep"><summary>The idea to keep</summary><p>For each stroke, ask what is in the cylinder. The other rows follow from that.</p></details>
+</article>
+
+<article class="ex worked">
+  <h3>Pumping work at light load</h3>
+  <p class="ask">One cylinder displaces 0.5 L (illustrative). At light load the pressure after the throttle is 0.40 bar absolute and the exhaust pressure is 1.05 bar absolute (both illustrative). How much pumping work does it take from the crankshaft each cycle, and how much would it take with no throttle, with the intake at 0.95 bar absolute (illustrative)?</p>
+  <details class="step"><summary>Which units should you use?</summary><p>Work in pascals and cubic meters, so that the answer comes out in joules. 0.5 L = 0.0005 m³, and 1 bar = 100&nbsp;000 Pa.</p></details>
+  <details class="step"><summary>What is the difference in pressure?</summary><p>1.05 − 0.40 = 0.65 bar = 65&nbsp;000 Pa.</p></details>
+  <details class="step"><summary>How much work does pumping take?</summary><p>Multiply the difference in pressure by the volume: 65&nbsp;000 × 0.0005 = 32.5 J. That much is taken from the crankshaft every cycle, in this one cylinder.</p></details>
+  <details class="step"><summary>What if there were no throttle?</summary><p>Take the same cylinder with its intake at 0.95 bar absolute (illustrative: a little below atmospheric while the air flows in). Then 1.05 − 0.95 = 0.10 bar = 10&nbsp;000 Pa, and 10&nbsp;000 × 0.0005 = 5 J.</p></details>
+  <p>What the model leaves out: the pressures are not steady through each stroke, and the valves do not open and close exactly at the dead centers (L08). It gives the size and the direction of the effect, not an exact figure.</p>
+  <details class="keep"><summary>The idea to keep</summary><p>Convert to pascals and cubic meters first, and see that it is the difference between the two pressures that does the work.</p></details>
+</article>
+</section>
+
+<section id="knock" data-part="6" data-covers="Core mechanism, continued: knock and the compression-ratio limit">
+<h2>Knock: a race inside the cylinder</h2>
+<p>First the picture. As the flame crosses the chamber, the gas it leaves behind is burned and very hot, and it swells. It squeezes the unburned mixture still ahead of the flame into the space that is left, against the far walls, and that squeezing heats the unburned mixture further, on top of the heating from compression.</p>
+<p>If that last part of the mixture gets hot enough for long enough, it lights by itself, all at once, before the flame reaches it. That is <dfn>knock</dfn>, which manuals also call <strong>detonation</strong>. The sudden burning sends a sharp pressure wave across the chamber, and it is heard as a metallic ping or knock.<a class="fn" href="#note-25"></a></p>
+<p>The textbook describes it as a race: the flame is on its way to the last of the mixture, while that mixture is on its way to lighting itself. If the flame gets there first, there is no knock.<a class="fn" href="#note-26"></a></p>
+<p>"Normal burning, knock and preignition" shows the three ways the mixture can burn, and the army manual's drawings of the same three are folded below it, as "Normal combustion, detonation and preignition, as the manual draws them".</p>
+<figure-slot id="knock-preignition"></figure-slot>
+<figure-slot id="normal-combustion-tm"></figure-slot>
+<figure-slot id="detonation-tm"></figure-slot>
+<figure-slot id="preignition-tm"></figure-slot>
+
+<h3 id="harm">What knock does</h3>
+<p>The army manual says that knock can harm an engine and its running: it can cause overheating, wear on the bearings, loss of power and high fuel use, and in extreme cases it has shattered pistons, broken rings and cracked heads.<a class="fn" href="#note-27"></a></p>
+<aside class="box caution"><p>A ping under load is a reason to find the cause before the engine is worked hard again. This lesson gives no procedure.</p></aside>
+
+<h3 id="likely">What makes it more or less likely</h3>
+<p>Reason from the race. Anything that makes the unburned mixture hotter or more squeezed, or gives it longer before the flame arrives, helps it light itself. Anything that keeps it cooler, or brings the flame to it sooner, helps the flame.<a class="fn" href="#note-28"></a></p>
+<p>The army manual lists several causes.<a class="fn" href="#note-29"></a> This lesson works one of them, the compression ratio, below; you can reason out several of the others from the race.</p>
+
+<h3 id="octane">Octane rating</h3>
+<p>Fuels differ in how well they resist knock. A fuel's <dfn>octane rating</dfn> gives that resistance on a scale set by two pure test fuels: one that knocks very easily, rated 0, and one that resists knock very well, rated 100.</p>
+<p>The fuel being rated is run in a test engine, and compared with blends of the two test fuels until a blend knocks to the same degree. The share of the knock-resisting fuel in that blend is the rating.<a class="fn" href="#note-30"></a></p>
+
+<h3 id="cap">Why knock caps the compression ratio</h3>
+<p>A higher compression ratio squeezes the mixture into a smaller space, so it ends compression hotter and at a higher pressure. Once the flame starts, the unburned mixture ahead of it is squeezed further still, from that higher start. Raise the ratio far enough and the engine knocks.</p>
+<p>So a gasoline engine's compression ratio has an upper limit, set by knock with the fuel it is meant to use.<a class="fn" href="#note-31"></a> The textbook gave about 8 to 12 for gasoline engines and about 12 to 24 for diesels in 1988, as in L01.<a class="fn" href="#note-32"></a></p>
+<p>The diesel has no limit of this kind, because its cylinder holds only air while it is squeezed, and the fuel arrives only when it is to burn.<a class="fn" href="#note-33"></a></p>
+
+<h3 id="cost">What the cap costs</h3>
+<p>A higher compression ratio gets more work out of the same fuel; the worked example "What a higher compression ratio buys" shows how much. So the knock limit costs a gasoline engine efficiency that a diesel can have.<a class="fn" href="#note-34"></a></p>
+
+<h3 id="preignition">Preignition is a different fault</h3>
+<p>In <dfn>preignition</dfn> something other than the spark lights the mixture, during compression and before the spark fires: a hot spot in the chamber, such as an exhaust valve head or a spark plug that has overheated, or a piece of carbon left glowing.<a class="fn" href="#note-35"></a> Recall from L07 that the exhaust valve head is the hottest of the chamber's walls; that is why it is on the list.</p>
+<p>The army manual says preignition can lead to knock, but the two are separate events. They can sound alike, but they start differently: knock after a normal spark, in the unburned mixture ahead of the flame; preignition before the spark, from a hot spot.</p>
+<aside class="box shop"><p>Knock is also called ping or pinging.</p></aside>
+</section>
+
+<section id="timing" data-part="7" data-covers="Core mechanism, continued: spark timing">
+<h2>Spark timing</h2>
+<h3 id="stated">How it is stated</h3>
+<p>Spark timing is the crank position at which the spark fires, in crank degrees before or after TDC on the compression stroke. Manuals write <dfn>BTDC</dfn> for before TDC and <dfn>ATDC</dfn> for after.<a class="fn" href="#note-36"></a> In the engines of the textbook's time, the spark fired between about 10 and 40 crank degrees before TDC.<a class="fn" href="#note-37"></a></p>
+<p>The army manual's drawing of 10° BTDC, TDC and 10° ATDC is folded below, as "Spark timing, as the manual draws it".</p>
+<figure-slot id="spark-timing-tm"></figure-slot>
+
+<h3 id="before">Why before TDC</h3>
+<p>The burn takes tens of crank degrees, as the first half of the lesson showed. If the spark fired at TDC, most of the burning would happen while the piston was already going down, and the pressure would be pushing on a piston that is moving away from it.</p>
+<p>The army manual says a spark that comes too late wastes part of the push.<a class="fn" href="#note-38"></a> So the spark fires before TDC, while the piston is still rising, and the pressure builds as the piston comes over the top.</p>
+<p>"How much has burned, crank degree by crank degree" lets you move the spark and see how much of the mixture has burned before TDC and how much after.</p>
+<figure-slot id="burn-fraction"></figure-slot>
+
+<h3 id="best">Why there is a best timing</h3>
+<p>Fire too early, and much of the mixture burns while the piston is still coming up. The piston then has to push against gas whose pressure is already rising, and that work comes out of the crankshaft.</p>
+<p>Fire too late, and the pressure peaks late and lower, with the piston well on its way down: push is lost. The best timing balances the two, and near it the torque changes only a little.<a class="fn" href="#note-39"></a></p>
+<p>At the best timing the pressure peaks some degrees after TDC: about 16 in the textbook's rule, with about half the mixture burned by about 10 degrees after TDC.<a class="fn" href="#note-40"></a> A university's engine lecture notes give 14 to 17 degrees after TDC.<a class="fn" href="#note-41"></a></p>
+<p>The army manual says the pressure should peak as the piston reaches TDC.<a class="fn" href="#note-42"></a> That is a simplification, and this lesson follows the textbook.</p>
+<p>"Spark too early, best, too late" draws the pressure for three timings, and the torque against spark timing.</p>
+<figure-slot id="spark-best"></figure-slot>
+
+<h3 id="advance">Too much advance brings knock</h3>
+<p>Moving the spark earlier is called advancing it, and the amount it fires before TDC is the <dfn>spark advance</dfn>. Moving it later is retarding it.</p>
+<p>The earlier the spark, the higher the pressure and temperature while the piston is still coming up. The unburned mixture ahead of the flame is then hotter and more squeezed for longer, so advancing the spark makes knock more likely, and retarding it makes knock less likely.<a class="fn" href="#note-43"></a> The army manual puts the limit this way: the spark can be moved earlier only until the engine starts to knock.<a class="fn" href="#note-44"></a></p>
+
+<h3 id="speed">More advance at higher speed</h3>
+<p>The army manual says the spark must come earlier as the engine speeds up; in its 1980s examples, as much as 30 degrees BTDC at high speed.<a class="fn" href="#note-45"></a> The worked example "From time to crank degrees" is the first step in working out why; your tutor takes it further with you.</p>
+
+<h3 id="part-throttle">More advance at part throttle</h3>
+<p>With the throttle partly closed, less mixture gets into the cylinder. It is squeezed to a lower pressure and it burns more slowly, so it needs an earlier spark.</p>
+<p>In the engines our sources describe, one mechanism moved the spark earlier with speed, and another, worked by the manifold vacuum, moved it earlier at part throttle; later engines did both by computer.<a class="fn" href="#note-46"></a> How these work is for a later lesson on ignition systems.</p>
+<aside class="box shop"><p>The spark timing, how it is to change with speed and load, and the octane rating for an engine all come from its manual. This lesson gives none of them.</p></aside>
+</section>
+
+<section id="timing-examples" data-part="8" data-covers="Worked examples, continued: knock and spark timing">
+<h2>Worked examples: timing and compression</h2>
+<p>These are cases for reasoning with illustrative numbers, not any engine's specifications.</p>
+
+<article class="ex worked">
+  <h3>From time to crank degrees</h3>
+  <p class="ask">At 2000 rpm, how far does the crank turn while the flame burns, and where must the spark fire? Suppose the flame takes 2.5 ms (illustrative) from the spark to the peak pressure, and the peak is wanted about 16° ATDC.</p>
+  <details class="step"><summary>How fast is the crank turning?</summary><p>Turn the speed into degrees per millisecond.</p>
+    <ol class="seq">
+      <li>2000 turns a minute × 360 degrees = 720&nbsp;000 degrees a minute.</li>
+      <li>Divide by 60: 12&nbsp;000 degrees a second.</li>
+      <li>Divide by 1000: 12 degrees per millisecond.</li>
+    </ol></details>
+  <details class="step"><summary>How far does the crank turn in the burn?</summary><p>The flame takes 2.5 ms from the spark to the peak pressure. The crank turns 2.5 × 12 = 30 crank degrees in that time.</p></details>
+  <details class="step"><summary>Where must the spark fire?</summary><p>Count back from the peak. The peak is wanted about 16° ATDC, the textbook's rule. So the spark must fire 30 − 16 = 14° BTDC.</p></details>
+  <p>This takes one burning time for this engine at this speed and load, which is a simplification.</p>
+  <details class="keep"><summary>The idea to keep</summary><p>Turn the speed into degrees per millisecond first, then count back from where the peak is wanted.</p></details>
+</article>
+
+<article class="ex worked">
+  <h3>What a higher compression ratio buys</h3>
+  <p class="ask">How much more of the fuel's heat can become work when the compression ratio goes up from 8 to 10, and then to 16?</p>
+  <p>In words first: the more the mixture is squeezed before it burns, the further the burned gas can expand afterwards while it pushes the piston, and so the more of the fuel's heat ends up as work.</p>
+  <p>The textbook's ideal cycle puts a number on this. It is a simplified model: the burning happens all at once at TDC, no heat is lost to the walls, and the gas does not change. Its efficiency, the share of the fuel's heat that becomes work, is efficiency = 1 − 1 ÷ r^(γ − 1). Here r is the compression ratio and γ (gamma) is a number that depends on the gas.</p>
+  <p>The textbook finds that values of 1.25 to 1.3 bring this simple model close to its more detailed model of the gas in a real engine; this example uses 1.3, so γ − 1 = 0.3.<a class="fn" href="#note-47"></a> A power such as 8^0.3 is worked out with the calculator's power key, marked x^y, y^x or ^: enter 8, press the key, enter 0.3, then press =.</p>
+  <details class="step"><summary>What is the efficiency at r = 8?</summary>
+    <ol class="seq">
+      <li>First the power: 8^0.3 ≈ 1.866.</li>
+      <li>Then the division: 1 ÷ 1.866 ≈ 0.536.</li>
+      <li>Then the subtraction: 1 − 0.536 = 0.464.</li>
+    </ol></details>
+  <details class="step"><summary>What is the efficiency at r = 10?</summary>
+    <ol class="seq">
+      <li>10^0.3 ≈ 1.995.</li>
+      <li>1 ÷ 1.995 ≈ 0.501.</li>
+      <li>1 − 0.501 = 0.499.</li>
+    </ol></details>
+  <details class="step"><summary>What is the efficiency at r = 16?</summary>
+    <ol class="seq">
+      <li>16^0.3 ≈ 2.297.</li>
+      <li>1 ÷ 2.297 ≈ 0.435.</li>
+      <li>1 − 0.435 = 0.565.</li>
+    </ol></details>
+  <details class="step"><summary>How big are the two gains?</summary><p>Going from 8 to 10 raises the ideal efficiency by about 3.5 points, and going on to 16 adds about 6.6 more. "Squeeze more, get more work: compression ratio and ideal efficiency" draws the whole curve: it rises steeply at first and then flattens.</p></details>
+  <p>Real engines reach less than the ideal cycle, and in the engine data the textbook shows, the efficiency gains little more above a ratio of about 14.<a class="fn" href="#note-48"></a></p>
+  <details class="keep"><summary>The idea to keep</summary><p>Work the power first, then the division, then the subtraction, and read the result as a share of the fuel's heat.</p></details>
+</article>
+<figure-slot id="compression-efficiency"></figure-slot>
+</section>
+
+<section id="limits" data-part="9" data-covers="Counterexamples and boundary conditions">
+<h2>Where this does not hold</h2>
+<h3 id="diesel-knock">Diesel knock is a different event</h3>
+<p>A diesel can knock too, but no flame crosses a squeezed mixture in a diesel. Its knock comes from fuel that is injected and gathers during the ignition delay (L01), and then burns all at once.<a class="fn" href="#note-49"></a> Diesel combustion is for a later lesson.</p>
+<h3 id="direct" data-toc="Fuel straight into the cylinder">Not every gasoline engine mixes its fuel before the cylinder</h3>
+<p>The army manual also defines fuel injection straight into the cylinders. The textbook describes stratified-charge engines that inject the fuel into the cylinder, avoid knock that way, and aim at compression ratios of about 12 to 15; it says only a few were in use at the time.<a class="fn" href="#note-50"></a> Our sources stop there.</p>
+<h3 id="eighties">Numbers from the 1980s</h3>
+<p>The ranges here (compression ratios, air-fuel ratios, spark timing) describe the engines of the army manual and the textbook. They show the size of things, not the values for any engine.</p>
+<h3 id="runaway">What stops the engine running away</h3>
+<p>A gasoline engine's throttle limits how much mixture it can take in; a diesel, which always takes in its air, needs a governor to hold its speed.<a class="fn" href="#note-51"></a> Governors are for a later lesson.</p>
+</section>
