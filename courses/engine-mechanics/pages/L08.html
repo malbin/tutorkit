@@ -1,0 +1,262 @@
+<style data-why="the worked example on the six lists the cylinders directly inside a step; the shared styles indent a step's paragraphs but not a list there, so its bullets stood at the box edge, left of the sentence they belong to">
+#lesson .ex details > p:has(+ ul) { padding-bottom: var(--s2); }
+#lesson .ex details > ul { margin: 0 0 var(--s4); padding: 0 var(--s5) 0 calc(var(--s7) + var(--s5)); }
+@media (max-width: 740px) { #lesson .ex details > ul { padding-left: calc(var(--s5) + var(--s5)); padding-right: var(--s4); } }
+</style>
+<p class="lead">How the bump on the camshaft moves the valve, when it does it, and why there is a small gap in between.</p>
+
+<section id="start" data-part="1" data-covers="Orientation|Objectives|Prerequisites taught here">
+<h2>Before you begin</h2>
+<h3 id="picture">The big picture</h3>
+<p>The cam lobe is a bump that pushes. Everything between it and the valve (the lifter, and on many engines a pushrod and a rocker arm) passes the push along. The valve spring pushes it all back.</p>
+<p>So the bump's shape decides how far the valve opens and how gently. Where the bump sits on the camshaft decides when the valve opens, and for how long, measured against the turning crankshaft.</p>
+<p>There is one more piece: the valve lash, the small gap of L01. It exists so that the valve still closes when the parts grow with heat. It also takes up part of the bump's push, so it changes exactly when, and how far, the valve opens.</p>
+<p>The lesson has two halves. The first follows one push from the lobe to the valve and turns valve timing numbers into durations. The second finds where each lobe must point on the camshaft, what the lash changes, how a hydraulic lifter does without it, and which valves can be checked with the crank in one position.</p>
+<h3 id="why">Why it matters</h3>
+<p>On an engine with mechanical lifters the lash is set during a rebuild, and the crank's position decides which valves can be checked at a time. This lesson explains why. Every value and step comes from the engine's own manual.</p>
+<h3 id="goals">What you will be able to do</h3>
+<ul>
+  <li>Trace one valve opening, from the round part of the cam to the top of the lobe and back, through each part of the valve train. Work out the valve lift from the lifter's rise and the rocker arm's two lengths. Explain why the valve spring has to keep the lifter on the lobe, and why it needs more force as engine speed rises.</li>
+  <li>Convert opening and closing points between crank degrees and cam degrees. Work out duration and overlap. Find the angle between one cylinder's intake and exhaust lobes from its valve timing, and between the same lobes of cylinders that fire one after the other.</li>
+  <li>Explain why valve lash exists and how it makes a valve open later and close earlier. Predict what too little or too much lash, or a hydraulic lifter that does not fill, does to the timing, the lift, the seal and the valve's temperature. Reason out which valves can be checked with one cylinder at TDC on the compression stroke, taking the values and the procedure from the manual.</li>
+</ul>
+<h3 id="need">What you need already</h3>
+<dl class="kinds">
+  <div><dt>From Lesson 1 and Lesson 5: counting the cycle in crank degrees</dt><dd><p>A four-stroke cycle is two crank turns, 720 crank degrees (L01). The camshaft turns at half crank speed, so it turns once per cycle. With one cylinder at a known point, L05 found the stroke of every other cylinder from the firing order: an engine with n evenly firing cylinders fires every 720 ÷ n crank degrees, so a six fires every 120.</p></dd></div>
+  <div><dt>From Lesson 1: the gap comes first</dt><dd><p>While the lifter rides the round part of the cam, the valve is closed and the lash gap is fully open. As the lobe starts to lift the lifter, it first takes up the gap; only then does the valve start to open.<a class="fn" href="#note-1"></a></p></dd></div>
+  <div><dt>From Lesson 2: a lever</dt><dd><p>A bar turning about a pivot turns through one angle along its whole length. A point twice as far from the pivot moves twice as far for the same turn.<a class="fn" href="#note-2"></a></p></dd></div>
+  <div><dt>From Lesson 3: a force to change speed</dt><dd><p>A mass needs a force to speed it up or slow it down: force = mass × acceleration. L03 found that the piston's acceleration, and so the force needed, grows with the square of engine speed: at twice the rpm, four times as much.</p></dd></div>
+</dl>
+</section>
+
+<section id="words" data-part="2" data-covers="Core definitions">
+<h2>One turn of the cam, one lift of the valve</h2>
+<h3 id="cam" data-toc="What the cam does">What the cam does</h3>
+<p>A cam is a round part with a bump on one side, the cam lobe (L01). The lifter rests on it. While the round part passes under the lifter, nothing moves and the valve stays shut.</p>
+<p>When the bump comes round, it pushes the lifter away from the camshaft, and through the rest of the valve train the valve opens. As the bump passes, the spring closes the valve again. Each turn of the camshaft opens each of its valves once.</p>
+<p>The figure "One turn of the cam, one lift of the valve" turns a cam under its lifter and draws, beside it, how far the valve is open at each moment. Turn it, and find where each name below sits on the drawing.</p>
+<figure-slot id="cam-lift"></figure-slot>
+<dl class="defs">
+  <div><dt>Valve lift</dt><dd>How far the valve has moved off its seat at a given moment. The most it opens, at the top of the lobe, is the maximum valve lift.</dd></div>
+  <div><dt>Opening point</dt><dd>The crankshaft position, in degrees, at which the valve just begins to open.<a class="fn" href="#note-3"></a> It is given as degrees before or after TDC or BDC, such as "28° before TDC".</dd></div>
+  <div><dt>Closing point</dt><dd>The crankshaft position at which the valve just finishes closing.<a class="fn" href="#note-3"></a></dd></div>
+  <div><dt>Duration</dt><dd>How many crankshaft degrees the valve stays open, from its opening point to its closing point.<a class="fn" href="#note-4"></a></dd></div>
+</dl>
+<p>How large is the maximum valve lift? An engine textbook says it is normally about 12 percent of the cylinder bore; its example engine there is a spark-ignition engine.<a class="fn" href="#note-5"></a></p>
+<p>A US Department of Energy training handbook, called here the DOE handbook, uses an example engine with a bore of 3.5 inches (88.9 mm).<a class="fn" href="#note-6"></a> For that bore, 12 percent would be about 11 mm.</p>
+
+<h3 id="degrees">Crank degrees and cam degrees</h3>
+<p>The camshaft turns once while the crank turns twice. So one degree of camshaft turn is two crank degrees.</p>
+<ul>
+  <li>Valve timing is given in crank degrees, because what matters is where the piston is.<a class="fn" href="#note-7"></a></li>
+  <li>To turn crank degrees into cam degrees, halve them. To go back, double them.</li>
+  <li>This is a four-stroke rule. On a two-stroke engine the camshaft turns at crank speed, so the two are the same.<a class="fn" href="#note-8"></a></li>
+</ul>
+</section>
+
+<section id="push" data-part="3" data-covers="Core mechanism">
+<h2>From the lobe to the valve</h2>
+<h3 id="links">Link by link</h3>
+<p><em>The big picture:</em> the lobe's shape is the recipe for the valve's movement, and every link passes it on. The figure "The rocker arm as a lever" draws a pushrod engine's rocker arm, the layout of L07 with the camshaft in the block.</p>
+<figure-slot id="rocker-lever"></figure-slot>
+<p>Follow one opening on a pushrod engine. An overhead camshaft engine has fewer links, with the same idea.</p>
+<ol class="seq">
+  <li><em>The round part is under the lifter.</em> The valve is closed, and the spring holds it shut. The lash gap is open.</li>
+  <li><em>The lobe's rising side reaches the lifter.</em> The lifter rises and pushes the pushrod up, and the pushrod tips the rocker arm. First the gap is taken up; nothing reaches the valve yet.<a class="fn" href="#note-1"></a></li>
+  <li><em>The gap is gone.</em> The rocker arm pushes the valve stem down, and the valve leaves its seat: its opening point. The spring is squeezed further.</li>
+  <li><em>The top of the lobe.</em> The lifter is at its highest and the valve at its maximum lift.</li>
+  <li><em>The falling side.</em> The lobe drops away. The spring pushes the valve, rocker arm, pushrod and lifter back, and keeps the lifter against the lobe.<a class="fn" href="#note-9"></a></li>
+  <li><em>The valve reaches its seat:</em> its closing point. The gap opens again, and the lifter rides the round part until the next turn.</li>
+</ol>
+<p>Each valve is eased open and eased shut, not snapped, so that the valve gear runs quietly and the cam does not wear too fast.<a class="fn" href="#note-10"></a> The lobe's shape sets how gently.</p>
+
+<h3 id="lever">The rocker arm is a lever</h3>
+<p>Both ends of the arm turn through the same angle about the rocker shaft. So each end moves in proportion to its distance from the shaft (the lever of L02). Measured from the rocker shaft:</p>
+<p class="formula">valve lift = lifter rise × (valve-side length ÷ pushrod-side length)</p>
+<p>Two assumptions sit in this: the pushrod moves exactly as the lifter does, and the arm turns through a small angle, so each end moves nearly straight.</p>
+
+<article class="ex worked">
+  <h3>The valve lift from the rocker arm</h3>
+  <p class="ask">The lengths are made up, for the arithmetic only. Measured from the rocker shaft, the pushrod side is 30 mm long and the valve side 45 mm. The lifter rises 8 mm. How far does the valve open?</p>
+  <details class="step"><summary>What is the ratio?</summary><p>45 ÷ 30 = 1.5.</p></details>
+  <details class="step"><summary>What is the valve lift?</summary><p>8 × 1.5 = 12 mm.</p></details>
+  <details class="step"><summary>Check it.</summary><p>The valve side is the longer one, so the valve should move more than the lifter: it does.</p></details>
+  <details class="step"><summary>Check the size.</summary><p>By the textbook's 12 percent, 12 mm would suit a bore of about 100 mm.</p></details>
+</article>
+<p>The lengths of a real rocker arm come from its maker. On an overhead camshaft engine whose cam acts directly on the valve (L07), there is no lever: the valve lift is the lobe's own lift.</p>
+</section>
+
+<section id="spring" data-part="4" data-covers="Core mechanism, continued: the spring and engine speed">
+<h2>The spring and engine speed</h2>
+<h3 id="only-push">The cam can only push</h3>
+<p><em>The big picture:</em> the cam can only push. On the falling side, nothing pulls the lifter down except the spring. Once the lobe has passed the middle of the lifter, the spring pulls the valve closed as the lobe turns away.<a class="fn" href="#note-11"></a> It also forces the rocker arm and the lifter back against the lobe.<a class="fn" href="#note-9"></a></p>
+<h3 id="force">Why a force is needed at all</h3>
+<p>This is reasoned out from L03's rule: the sources give the result for the valve train, not these steps.</p>
+<ol class="seq">
+  <li>The valve, spring, rocker arm, pushrod and lifter have mass. On the rising side the lobe speeds them up. Near the top of the lobe they are still moving away from the cam, and they must be slowed, stopped and sent back. A mass needs a force to change its speed.</li>
+  <li>The lobe can only push, so it cannot slow them or pull them back. The spring has to supply that force while the parts go over the top of the lobe and start back down.</li>
+</ol>
+<h3 id="speed">What changes with speed</h3>
+<p>The reasoning is the same as L03's for the piston.</p>
+<ul>
+  <li>At twice the engine speed, the same lobe shape goes past in half the time. Every speed of the parts is twice as large, and each change of speed happens in half the time. So the accelerations are four times as large, and so is the force needed: the square of speed again.</li>
+  <li>A spring's force depends on how far it is squeezed (Hooke's law).<a class="fn" href="#note-12"></a> Taken that simply, it does not depend on how fast the engine runs. This leaves out the spring's own mass and any shaking of its coils at speed, which our sources do not cover.</li>
+</ul>
+<p>The figure "What the spring must do, slow and fast" draws the force the spring gives and the force needed to keep the parts following the lobe, at two engine speeds.</p>
+<figure-slot id="spring-speed"></figure-slot>
+<p>So the spring must be strong enough for the fastest the engine is meant to run. At lower speeds the loads on the valve train come mainly from the spring forces, while at higher speeds the inertia forces of the parts dominate.<a class="fn" href="#note-13"></a> An engine built to run faster generally has larger spring and inertia loads.<a class="fn" href="#note-13"></a></p>
+<p>If the spring cannot give enough force, the lifter leaves the lobe near its top, and the valve no longer moves as the lobe shape says. Which spring is right, and how fast the engine may run, come from its manual.</p>
+</section>
+
+<section id="timing" data-part="5" data-covers="Worked examples and practice">
+<h2>Valve timing in numbers</h2>
+<p>These are cases for reasoning from books' example numbers, not any engine's specifications. Two words from L01 come back here:</p>
+<dl class="defs">
+  <div><dt>Valve timing</dt><dd>An engine's set of opening and closing points. Each engine's manual gives its own.<a class="fn" href="#note-14"></a></dd></div>
+  <div><dt>Valve overlap</dt><dd>The crank degrees around the TDC between the exhaust and intake strokes when both valves are open. It runs from the intake's opening point to the exhaust's closing point.<a class="fn" href="#note-15"></a></dd></div>
+</dl>
+
+<article class="ex worked">
+  <h3>The DOE handbook's diesel</h3>
+  <p class="ask">How long is each valve of this engine open, and for how long are both open together? The DOE handbook describes a four-stroke diesel and says its timing marks are generic and vary from engine to engine.<a class="fn" href="#note-16"></a> The intake valve opens at 28° before TDC and is fully closed at 43° after BDC. The exhaust valve opens at 48° before BDC and is fully closed at 23° after TDC.</p>
+  <p class="aside">The handbook gives 28° as the point where the lobe starts to lift the lifter, with the valve opening as the lash is taken up. It counts its overlap from there, so this example does too. It describes the exhaust's 48° the same way. Its two closing points are where the valves are fully closed.</p>
+  <details class="step"><summary>How long is the intake open?</summary><p>Split the open period at the dead centers. From 28 before TDC to TDC is 28. TDC to BDC is the 180 of the stroke. BDC to the closing is 43. Total: 28 + 180 + 43 = 251 crank degrees.</p></details>
+  <details class="step"><summary>How long is the exhaust open?</summary><p>Split it the same way: 48 before BDC, then 180 to TDC, then 23 after: 48 + 180 + 23 = 251 crank degrees.</p></details>
+  <details class="step"><summary>How long is the overlap?</summary><p>The intake opens 28 before TDC, and the exhaust closes 23 after it. Both are open between those two points: 28 + 23 = 51 crank degrees. The handbook gives 51, so the check works.</p></details>
+  <details class="step"><summary>What is each period in cam degrees?</summary><p>Halve each: 125.5 for each valve's duration and 25.5 for the overlap.</p></details>
+  <details class="step"><summary>What if the intake opens 10° earlier?</summary><p>It now opens at 38° before TDC. The intake duration grows by 10, to 261. The overlap grows by 10 too, to 61, because overlap starts when the intake opens. The exhaust valve has not changed, so its duration stays 251.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Split each open period at the dead centers, add the pieces, and check the overlap against what the source states. When one point moves, ask which totals contain it.</p></details>
+</article>
+<p>"Valve timing on a circle" draws the crankshaft's position as a circle, TDC at the top and BDC at the bottom. It uses the DOE handbook's example above.</p>
+<figure-slot id="timing-circle"></figure-slot>
+</section>
+
+<section id="lobes" data-part="6" data-covers="Core mechanism, continued: where each lobe points">
+<h2>Where each lobe points</h2>
+<h3 id="quarter">A quarter turn, and a little more</h3>
+<p><em>The big picture:</em> a first answer to where one cylinder's intake and exhaust lobes sit is a quarter of a cam turn apart. That is exactly right if each valve opens at one dead center and closes at the next.</p>
+<p>Real valves open early and close late, and by uneven amounts: in every example on this page the intake closes further after BDC than it opens before TDC, and the exhaust opens further before BDC than it closes after TDC. That moves the lobes a little further apart.</p>
+<p>"Lobes on real camshafts" is a photograph of a cylinder head with its cam cover off, showing two camshafts and their lobes.</p>
+<figure-slot id="camshafts-photo"></figure-slot>
+
+<h3 id="method">The method</h3>
+<p>Count crank degrees after the cylinder's own TDC on the compression stroke: 0 at that TDC, 180 at the next BDC, 360 at the TDC between the exhaust and intake strokes, 540 at the following BDC.</p>
+<ol class="seq">
+  <li>Write each valve's open period in those crank degrees. The intake opens a little before 360 and closes a little after 540. The exhaust opens a little before 180 and closes a little after 360.</li>
+  <li><em>Assume the lobe is symmetric,</em> so that its top meets the lifter at the middle of the open period. The middle is the average of the two ends.</li>
+  <li>The distance between the two middles, in crank degrees, halved, is the angle between the lobe tops in cam degrees.</li>
+</ol>
+<h3 id="dead-centers" data-toc="Valves at the dead centers">Valves that open and close at the dead centers</h3>
+<p>The intake is open from 360 to 540, middle 450. The exhaust is open from 180 to 360, middle 270. The middles are 180 crank degrees apart, so 90 cam degrees: a quarter turn.</p>
+
+<article class="ex worked">
+  <h3>Where the DOE diesel's lobes point</h3>
+  <p class="ask">Use the method above on the DOE handbook's timing: the intake opens at 28° before TDC and closes at 43° after BDC; the exhaust opens at 48° before BDC and closes at 23° after TDC. How far apart are the tops of one cylinder's intake and exhaust lobes?</p>
+  <details class="step"><summary>Where is the intake's middle?</summary><p>It opens 28 before 360, at 332, and closes 43 after 540, at 583. Its middle is (332 + 583) ÷ 2 = 457.5.</p></details>
+  <details class="step"><summary>Where is the exhaust's middle?</summary><p>It opens 48 before 180, at 132, and closes 23 after 360, at 383. Its middle is (132 + 383) ÷ 2 = 257.5.</p></details>
+  <details class="step"><summary>How far apart are the lobe tops?</summary><p>The middles are 457.5 − 257.5 = 200 crank degrees apart, so the lobe tops are 100 cam degrees apart: a little more than a quarter turn.</p>
+    <p>The reason is that the intake closes 43 after BDC but opens only 28 before TDC, so its middle sits later than 450. The exhaust opens 48 before BDC but closes only 23 after TDC, so its middle sits earlier than 270. The two middles spread apart.</p>
+    <p>DOE's opening points are where the lobe starts to lift, so these middles are approximate.</p></details>
+  <details class="step"><summary>What if the intake opens 10° earlier?</summary><p>It now opens at 322, so its middle moves 5 earlier, to 452.5. The middles are now 195 crank degrees apart, which is 97.5 cam degrees. Moving one end of a period moves its middle by half as much.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Put both open periods in one count of crank degrees, find the middle of each, and, assuming each lobe is symmetric, halve the distance between the middles to get the angle between the lobe tops in cam degrees.</p></details>
+</article>
+<p>The figure "Two lobes for one cylinder" draws a camshaft end-on, with one cylinder's two lobes and the angle between their tops, for valves that open and close at the dead centers and for the DOE example.</p>
+<figure-slot id="two-lobes"></figure-slot>
+
+<h3 id="across">Across the cylinders</h3>
+<p>In an evenly firing engine, each cylinder does the same thing 720 ÷ n crank degrees after the one before it in the firing order (L05). So its lobes sit 720 ÷ n crank degrees, or 360 ÷ n cam degrees, further round. On a six that is 60 cam degrees, whatever the valve timing.</p>
+</section>
+
+<section id="lash" data-part="7" data-covers="Core mechanism, continued: what lash changes">
+<h2>What the lash changes</h2>
+<h3 id="why-gap">Why there is a gap</h3>
+<p><em>The big picture:</em> metal grows when it gets hot. An engine goes from the outside temperature to its running temperature, about 190 °F in the DOE handbook's example, so the valves, pushrods and rocker arms need a way to allow for their growth: the valve lash.<a class="fn" href="#note-17"></a></p>
+<p>It follows that with no gap, a valve train that grew longer could hold the valve off its seat. How much the gap changes when hot, our sources do not say; the manual says whether the lash is set hot or cold.</p>
+<h3 id="gap-changes">What the gap changes</h3>
+<p>The figure "What lash does to the valve's lift" draws the lifter's rise and the valve's lift against crank angle, with no gap and with a gap.</p>
+<figure-slot id="lash-lift"></figure-slot>
+<p>The lobe must lift the lifter far enough to take up the gap before the valve moves.<a class="fn" href="#note-1"></a> Reasoning on from that:</p>
+<ul>
+  <li><em>Opening point:</em> later than the lobe's start. In a two-stroke example in the DOE handbook, the valve leaves its seat 9 crank degrees after the lobe starts to lift the lifter.<a class="fn" href="#note-18"></a></li>
+  <li><em>Closing point:</em> on the falling side, the valve reaches its seat while the lifter is still on the lobe, and the gap opens again before the lobe is done. So the valve finishes closing earlier than the lobe does.</li>
+  <li><em>Lift:</em> the part of the lobe's lift spent taking up the gap never reaches the valve.</li>
+</ul>
+<p>So where exactly a valve "opens" is a matter of definition. The textbook says there is no rule for the timing points that everyone accepts. One standard it describes takes them at a small valve lift, 0.15 mm (0.006 in), and for mechanical lifters adds the specified lash.<a class="fn" href="#note-19"></a> That is one reason two books can give different numbers for the same valve.</p>
+<h3 id="gap-set">Where the gap is set</h3>
+<p>On a pushrod engine with mechanical lifters the gap is usually set with an adjusting screw where the pushrod works the rocker arm (L07).<a class="fn" href="#note-20"></a> Where it is set on a given engine, its value, and whether it is set with the engine hot or cold all come from the manual.</p>
+</section>
+
+<section id="hydraulic" data-part="8" data-covers="Core mechanism, continued: the hydraulic lifter">
+<h2>The hydraulic lifter</h2>
+<p><em>The big picture:</em> a hydraulic lifter keeps the clearance at zero, so there is usually no lash to set (L07).<a class="fn" href="#note-21"></a> It does this with engine oil: oil trapped inside the lifter carries the push.</p>
+<p>The figure "Inside a hydraulic lifter" draws it cut open, filling and then lifting. "The hydraulic lifter, as the manual draws it" is the drawing in a US Army training manual, called here the army manual.</p>
+<figure-slot id="hydraulic-lifter"></figure-slot>
+<p>Three new names, each shown on the figure:</p>
+<dl class="defs">
+  <div><dt>Lifter body</dt><dd>The hollow outer part, which rides on the lobe.</dd></div>
+  <div><dt>Plunger</dt><dd>A piece that slides up and down inside the body. The pushrod rests in a seat at its top.</dd></div>
+  <div><dt>Check valve</dt><dd>A small valve that lets oil into the space under the plunger and stops it coming back out. The army manual's text calls it a check ball.</dd></div>
+</dl>
+<h3 id="how">How it works</h3>
+<p>How it works, as the army manual describes it:<a class="fn" href="#note-21"></a></p>
+<ol class="seq">
+  <li>Oil from the engine's lubrication system enters the body, passes through the plunger and pushes the check valve off its seat, filling the space under the plunger.</li>
+  <li>The oil pushes the plunger up until it meets the rest of the valve train: no gap.</li>
+  <li>When the lobe pushes the body up, the check valve closes and the oil is trapped. The trapped oil becomes a solid link between body and plunger, so the valve opens.</li>
+  <li>The steady supply of oil under pressure keeps the clearance at zero. The army manual's definition says this is done so that valve noise is reduced.</li>
+</ol>
+<figure-slot id="hydraulic-lifter-tm"></figure-slot>
+<h3 id="mechanical" data-toc="Compared with a mechanical lifter">Compared with a mechanical lifter</h3>
+<p>Compare a mechanical lifter: one solid piece with nothing inside to take up clearance, so the lash has to be set, usually elsewhere in the valve train (see "Where the gap is set" above), by the manual's method.</p>
+<p>In a hydraulic lifter the plunger can slide inside the body, and the oil under it decides where it stops, so it comes to rest against the rest of the valve train each time the lifter fills.</p>
+<p>Whether anything is set on a hydraulic lifter at assembly comes from the engine's manual.</p>
+<aside class="box shop"><p>Ask the mechanic, or look in the manual, whether the engine has mechanical or hydraulic lifters, and where the lash is set.</p></aside>
+</section>
+
+<section id="check" data-part="9" data-covers="Worked examples, continued: which valves can be checked">
+<h2>Which valves can be checked</h2>
+<p>A valve's lash can be checked only while its lifter is on the round part of the cam, with the gap fully open (L01). So, with the crank in one position, which valves qualify?</p>
+<p>Use the figure "Which valves are closed? Cylinder 1 at TDC on the compression stroke". It draws the six cylinders of the army manual's example, firing order 1-5-3-6-2-4, with each valve's open period from the DOE timing.</p>
+
+<article class="ex worked">
+  <h3>The DOE timing on the six</h3>
+  <p class="ask">Cylinder 1 is at TDC on its compression stroke. Which valves are closed and well clear of opening or closing, so that their lash can be checked?</p>
+  <details class="step"><summary>Where is each cylinder?</summary><p>Count in crank degrees after each cylinder's own TDC on the compression stroke. The cylinders are 120 apart (L05): 1 at 0, 5 at 600, 3 at 480, 6 at 360, 2 at 240, 4 at 120.</p></details>
+  <details class="step"><summary>When is each valve open?</summary><p>In the same crank degrees, from "where each lobe points": the intake is open from 332 to 583, and the exhaust from 132 to 383.</p></details>
+  <details class="step"><summary>Which valves are open now?</summary><p>Compare each cylinder's position with those two periods:</p>
+    <ul>
+      <li>cylinder 1: both closed, far from either event;</li>
+      <li>cylinder 5 (600): both closed, but its intake finished closing only 17° ago;</li>
+      <li>cylinder 3 (480): intake open, exhaust closed;</li>
+      <li>cylinder 6 (360): both open, in the overlap;</li>
+      <li>cylinder 2 (240): exhaust open, intake closed;</li>
+      <li>cylinder 4 (120): both closed, but its exhaust opens in 12°.</li>
+    </ul>
+    <p>The figure draws every row against one scale instead: crankshaft degrees from cylinder 1's TDC on the compression stroke (the "now" line at 0).</p>
+    <p>Cylinder 5 is at 600 after its own TDC on the compression stroke, 120 short of its next one (720), so it does everything 120 crankshaft degrees after cylinder 1 does; its row is drawn 120 to the right of cylinder 1's. The figure's table gives the same comparison: cylinder 5's intake closed at 583, 17° before 600, so the table says "closed 17° ago".</p></details>
+  <details class="step"><summary>Which valves are too near to be sure?</summary><p>This step is reasoning; the sources give no margin. The lifter starts rising before the valve opens and is still coming down after it closes, as "what lash changes" showed. So a valve that has just closed, or is about to open, may have its lifter on the lobe.</p>
+    <p>The valves well clear of opening or closing are the intakes of 1, 2 and 4 and the exhausts of 1, 3 and 5. The intake of 5 and the exhaust of 4 are too near an opening or closing to be sure their lifters are off the lobe: the manual decides.</p></details>
+  <details class="step"><summary>What if the crank goes 20° too far?</summary><p>Every cylinder's position grows by 20. Cylinder 4 is now at 140, past its exhaust opening at 132, so that valve is now open. The six valves that were well clear are still well clear.</p></details>
+  <details class="keep"><summary>The idea to keep</summary><p>Place every cylinder in one set of crank degrees, lay the open periods on it, check only the valves that are closed, and treat any valve near an opening or closing as unsafe.</p></details>
+</article>
+<figure-slot id="valves-closed"></figure-slot>
+<aside class="box shop"><p>Set or check lash only by the manual's method, values and crank positions, at the engine temperature the manual states. When the manual lists which valves to set with a given cylinder at TDC on the compression stroke, see whether this lesson's reasoning gives the same list; where they differ, follow the manual.</p></aside>
+<figure-slot id="timing-circle-tm"></figure-slot>
+</section>
+
+<section id="limits" data-part="10" data-covers="Counterexamples and boundary conditions|Shop connection">
+<h2>Where this does not hold</h2>
+<h3 id="limits-lobes">Limits of this lesson's reasoning</h3>
+<p><strong>The quarter turn holds only for valves that open and close exactly at the dead centers.</strong> In every example here, and in the textbook's typical figures, the intake closes further after BDC than it opens before TDC and the exhaust opens further before BDC than it closes after TDC, so the middles move apart: 100 cam degrees in the DOE example. With equal early and late angles they would stay a quarter turn apart.</p>
+<p><strong>Symmetric lobes are an assumption.</strong> If a lobe is not symmetric, its top is not at the middle of the open period. Our sources do not say how common that is.</p>
+<p><strong>Two-stroke engines.</strong> The camshaft turns at crank speed, so cam degrees equal crank degrees and nothing is halved.<a class="fn" href="#note-8"></a></p>
+<p><strong>Hydraulic lifters usually have no lash to set</strong>, so the question of which valves can be checked does not arise in the same way. The manual says whether anything is set at assembly.</p>
+<h3 id="limits-numbers" data-toc="Timing numbers from books">Timing numbers from books</h3>
+<p><strong>Timing numbers vary a lot between engines.</strong> The textbook gives typical figures, in passages describing spark-ignition engines: the exhaust opens 40 to 60° before BDC and closes 15 to 30° after TDC; the intake opens 10 to 20° before TDC and closes 50 to 70° after BDC.<a class="fn" href="#note-22"></a> It gives slightly different ranges in another section of the same chapter.<a class="fn" href="#note-22"></a></p>
+<p>All four of the army manual's example points lie outside both sets. The DOE example opens the intake at 28° before TDC, outside both sets too. Never carry a book's timing to a real engine.</p>
+<p><strong>Two sources can quote different points for the same valve,</strong> depending on the lift at which they define the opening and closing.<a class="fn" href="#note-19"></a> Compare like with like.</p>
+<h3 id="injectors" data-toc="Lobes for the injectors">The camshaft can also work the injectors</h3>
+<p>On diesels whose injectors are worked by the camshaft, as in the DOE handbook's examples, the camshaft has a lobe for each valve and injector, so the same reasoning about where lobes point applies to injection, in a later lesson.<a class="fn" href="#note-23"></a> Whether an engine does this comes from its manual.</p>
+<h3 id="before-chat">What would you want to know?</h3>
+<p>Before your chat, decide what you would want to know before using valve timing numbers from a book, or from another engine, on the engine in front of you.</p>
+</section>
