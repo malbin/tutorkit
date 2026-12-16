@@ -1060,8 +1060,2391 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-16T19:51:24+00:00",
+          "content_hash": "1c85553d50ab1176b64bc2abf8d19dbd3e09860e92caade10036f2d4f0b2d0f9",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "106bf9c",
+                "notes": "Delta round 2 since 82f96f7 (since 106bf9c). Gate A in depth on the changed STEPS 4-6 of 'Follow the push' and the equal-displacement state text and 'area' tooltip. In the rendered L02 page I stepped through 'Follow the push': step 4 highlights the big end top half, the upper rod bearing shell (rodShellU exists in XPARTS and the drawing) and the rod cap; steps 5 and 6 read as in the diff. Mechanics checked: on the power stroke the rod is in compression and bears on the crankpin through its own half of the big end and the upper shell; the cap carries the tensile (inertia) load, so 'the cap holds the big end together round the pin' is right. Equal-displacement: torque = (F / cos phi) x a sin(theta + phi); with equal R, phi is equal, so F x a equal implies equal torque at the drawn angle (indeed at every angle); the narrowed wording ('in the position drawn ... before friction') is true. Gates B-D light pass. Ledger not written (brief: edit nothing in the repository)."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "scope": "delta",
+                "since": "106bf9c",
+                "notes": "Teaching reviewer, round 2 delta since 82f96f7 (approved base 106bf9c). Gates B, C, D in depth; Gate A light only. Read the l02-figures.js diff, the current STEPS and equal-displacement texts, assessments/L02.json Q07, Q08, Q11, and the rendered L02 page in the browser pane (step texts, the exploded view's side text 'drawn at TDC, with the crankpin straight above the center line', the equal-displacement state text). figures.json changes in this diff are FIG-L01's. Not checked: phone width, dark theme, screen reader."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "106bf9c"
+          },
+          "sources_used": [
+            "rendered page http://localhost:8765/staging/L02.html (exploded view 'Follow the push' steps 1-6; equal-displacement state text)",
+            "repo: visuals/l02-figures.js, claims/FIG-L02.json (C07, C24 notes), visuals/figures.json",
+            "none opened: step 4 wording rests on TM para 3-8 b and DOE ME-01 pp. 7-8 as cited; not re-opened"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Step 4 now gives the push to the rod's half of the big end through the upper shell and the cap its holding role, which is correct, and marks the right parts. Steps 5 and 6 no longer say the drawn (TDC) position turns the crank. The equal-displacement text now claims only what the drawing shows. One wording note on step 5; carried notes on unchanged code stay open. | Step 4 of 'Follow the push' now names the rod bearing and gives the push to the rod's half of the big end; steps 5 and 6 no longer say the push turns the crankshaft in the TDC position drawn; and the equal-displacement text is limited to the position drawn, the same gas pressure and before friction, so it no longer reads as a verdict on Q11(e). None of the changes gives away a bank answer beyond what the lesson already states. Step 5's new wording ('held off the line... only when the crankpin is off to one side') is unclear to a novice and is recorded as minor.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js STEPS[3] ('Big end and rod cap. They wrap around the crankpin and push on it.')",
+              "description": "In the power stroke the gas push reaches the crankpin through the rod's own half of the big end and its bearing shell. The rod cap, on the far side of the pin, holds the big end round the pin and takes the pull, not the push. 'They ... push on it' gives the cap a share of the push. The step also skips the rod bearing, which Q07's criterion lists ('big end / rod bearing').",
+              "evidence": "DOE ME-01 p. 8: the large bore is split and bolted to attach the rod; TM para 3-8 b: split so it can be clamped to the crankshaft",
+              "correction": "For example: 'Big end and rod cap. They clamp the rod bearing round the crankpin; the big end pushes on the pin through the bearing.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L02-F436",
+              "round_found": 1,
+              "resolution": "Step 4 text and marks checked on the page: big end top half, upper shell, rod cap; cap no longer pushes. | Step 4 is now 'Big end, rod bearing and rod cap': the top half of the big end pushes through the upper bearing shell, the cap holds the big end round the pin; rodShellU is marked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Step 4 text and marks checked on the page: big end top half, upper shell, rod cap; cap no longer pushes. | Step 4 is now 'Big end, rod bearing and rod cap': the top half of the big end pushes through the upper bearing shell, the cap holds the big end round the pin; rodShellU is marked."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js STEPS[4] with the exploded view drawn at TDC",
+              "description": "Step 5 says the offset crankpin means 'the push can turn the crankshaft', while the drawing is at TDC, where the push passes through the center line and gives no turn (the side text says it is drawn at TDC; claim C24's note admits it). A careful reader may take away that the drawn position turns. The lesson's TDC point comes later, so this is not a contradiction, only a weak spot.",
+              "evidence": "FIG-L02-C24 note: 'The drawing is at TDC, where the rod's push passes through the crankshaft's center line and gives no turn'",
+              "correction": "Add 'once the crank has turned past TDC' to step 5, or leave it as is.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L02-F437",
+              "round_found": 1,
+              "resolution": "Step 5 no longer says the push turns the crank in the drawn position; see new note on its wording. | Step 5 no longer says the push turns the crankshaft as drawn; see the new finding on its wording.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Step 5 no longer says the push turns the crank in the drawn position; see new note on its wording. | Step 5 no longer says the push turns the crankshaft as drawn; see the new finding on its wording."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json C25, C26 (citations)",
+              "description": "Both notes say the cited sources were not opened and the citations were copied from L02-C04/C35 and L02-C02. I opened the DOE passages (p. 8 offset determines the stroke; p. 18 compression ratio) and they support the claims; the Heywood p. 43/44 locators rest on earlier page-image checks. Recorded so the ledger is not read as fresh source checks.",
+              "evidence": "DOE ME-01 p. 8 and p. 18 text layer",
+              "correction": "Optional: add to the notes that the DOE passages were confirmed in this review.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F438",
+              "round_found": 1,
+              "resolution": "C25/C26 notes unchanged; record-keeping note stands. | Gate A optional note; not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "C25/C26 notes unchanged; record-keeping note stands. | Gate A optional note; not re-checked."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "figures.css .fig-engine svg; 680-unit viewBoxes; photo-figures.js",
+              "description": "Re-checked (former FIG-L02-F395), still present: the code is unchanged in this delta. On a phone the labels of the older drawn figures and the photo figures render near 6.5 px.",
+              "evidence": "git diff 106bf9c: figures.css only adds the .fig-push rules; viewBox and FONT lines untouched",
+              "correction": "As before: larger label font or a phone-specific layout for those figures.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F439",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (code unchanged). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (code unchanged). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l02-figures.js leverArm() leaders",
+              "description": "Re-checked (former FIG-L02-F396), still present: leverArm() is unchanged in this delta; at 30 deg the leaders cross the lever arm and the line of the rod's push.",
+              "evidence": "git diff 106bf9c shows no change to leverArm()",
+              "correction": "Move the leaders clear at that angle.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F440",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked (leverArm unchanged). | Carried, not re-checked: the code or text it concerns is outside this round's diff. leverArm() unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (leverArm unchanged). | Carried, not re-checked: the code or text it concerns is outside this round's diff. leverArm() unchanged."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "l02-figures.js equalDisplacement() state text",
+              "description": "Re-checked (former FIG-L02-F397), still present: 'Gas force x lever arm comes out the same, so the turning effect is the same.' is unchanged and reads as a general verdict, against Q11(e)'s expected 'partly right'.",
+              "evidence": "rendered state text, localhost:8765/staging/L02.html",
+              "correction": "Limit it: 'so, at this crank angle and the same gas pressure, the turning effect is the same'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L02-F441",
+              "round_found": 1,
+              "resolution": "State text now 'In the position drawn ... at the same gas pressure and before friction, the gas turns both cranks equally hard here' (page checked); no longer a general verdict against Q11(e). | State text now 'In the position drawn... at the same gas pressure and before friction, the gas turns both cranks equally hard here'; tooltip likewise. It no longer settles Q11(e). The limits it names (one position, friction) are ones the lesson text already states ('friction and heat loss change'; average torque only), so it hints no more than the lesson.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "State text now 'In the position drawn ... at the same gas pressure and before friction, the gas turns both cranks equally hard here' (page checked); no longer a general verdict against Q11(e). | State text now 'In the position drawn... at the same gas pressure and before friction, the gas turns both cranks equally hard here'; tooltip likewise. It no longer settles Q11(e). The limits it names (one position, friction) are ones the lesson text already states ('friction and heat loss change'; average torque only), so it hints no more than the lesson."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json C07 note",
+              "description": "Carried, not re-checked (former FIG-L02-F435): the C07 note still carries the appended correction that the figure does show the larger gas force on the large-bore piston.",
+              "evidence": "former FIG-L02-F435",
+              "correction": "Fold the correction into the note text.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F442",
+              "round_found": 1,
+              "resolution": "C07 note gained another appended entry instead of folding the earlier correction in; record-keeping only. | Gate A; the C07 note still carries appended corrections, now one more; not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "C07 note gained another appended entry instead of folding the earlier correction in; record-keeping only. | Gate A; the C07 note still carries appended corrections, now one more; not re-checked."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js exploded-view STEPS 5 and 6 ('Follow the push')",
+              "description": "The drawing is at TDC (its own side text says so), and step 5 says the crankpin's offset means 'the push can turn the crankshaft', step 6 that the throw will 'carry the turn'. At TDC, the position shown, the push goes straight through the crankshaft's center line and gives no turn: the lesson's Core mechanism point 2 says so, and Q08 asks exactly this ('piston exactly at TDC ... would the crankshaft start to turn?'). The claim note FIG-L02-C24 records that the steps describe the path, not the turn at this angle, but nothing on the page says it. A novice who meets the steps first can carry 'the push turns the crank' into Q08.",
+              "evidence": "Step 5: 'so the push can turn the crankshaft'; side text: 'The crank is drawn at TDC'.",
+              "correction": "Add a short clause to step 5, for example 'once the crank has turned past TDC (as drawn, at TDC, the push goes straight through the center line)', or end the steps with one line pointing to the lever-arm figure.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F443",
+              "round_found": 1,
+              "resolution": "Same fix as F437: steps 5-6 say 'only when the crankpin is off to one side' and 'any turning effect', no longer implying the TDC drawing turns. | Steps 5 and 6 no longer state that the push turns the crank at the position drawn; step 6 says 'any turning effect'. Q08's answer is not given beyond the lesson's own Core mechanism point.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same fix as F437: steps 5-6 say 'only when the crankpin is off to one side' and 'any turning effect', no longer implying the TDC drawing turns. | Steps 5 and 6 no longer state that the push turns the crank at the position drawn; step 6 says 'any turning effect'. Q08's answer is not given beyond the lesson's own Core mechanism point."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.css .fig-exploded .fig-engine svg (max-height 760px) with the 'Follow the push' line under it",
+              "description": "The step sentence sits under a drawing up to 760 px tall. At step 1 the marked piston is at the top of the drawing and the sentence at the bottom; on a 609 px high window they could not be seen together, so the reader scrolls between the mark and its sentence for the first steps.",
+              "evidence": "Screenshot at 800 x 609: the step line and buttons visible, the marked piston off the top.",
+              "correction": "Optional: scroll the marked part into view on each step, or show the step line beside the drawing on wide screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F444",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json new 'about' lines (crank-end-on, equal-displacement)",
+              "description": "Several new 'about' lines repeat text that is already on screen: for the end-on figure the same sentence about r being the straight-across distance appears in the lesson paragraph just above, in the figure's state text and again in 'about'; the equal-displacement 'about' repeats the lesson's comparison and the figure's state text. Harmless, but it lengthens an already long page.",
+              "evidence": "Rendered page text around 'The crankshaft seen from its end' and 'Same displacement, longer stroke'.",
+              "correction": "Optional: keep in 'about' only what the lesson does not say (scale, simplifications).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F445",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "exploded-view 'Follow the push' steps vs assessments/L02.json Q07 (second part)",
+              "description": "The seven steps give, in order, the parts Q07 asks the learner to list (piston to main journals and main bearings). This is the force path the lesson text carried before, now moved into the figure, so it is not a new leak; with METHOD section 3, Q07 asked in the same session counts as practice. Adds to the carried notes F398 and F415.",
+              "evidence": "STEPS list in l02-figures.js.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F446",
+              "round_found": 1,
+              "resolution": "Note; no action needed. | Still applies (step 4 now also names the rod bearing, which is in Q07's criterion); same reasoning, not a new leak; none required.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Note; no action needed. | Still applies (step 4 now also names the rod bearing, which is in Q07's criterion); same reasoning, not a new leak; none required."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "cylinder-volumes 'Count the compression ratio' vs assessments/L02.json Q10 (a), Q11 (b)",
+              "description": "The move shows the compression ratio as the number of clearance volumes that fit in the whole space, which is the idea of worked example 2 and the first move of Q11(b). It uses no bank numbers (drawn ratio 5:1), so it is reinforcement, not a leak.",
+              "evidence": "Ending sentence: 'The clearance volume fits five times into the whole space'.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F447",
+              "round_found": 1,
+              "resolution": "Note; no action needed. | Carried, not re-checked: the code or text it concerns is outside this round's diff. None required.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Note; no action needed. | Carried, not re-checked: the code or text it concerns is outside this round's diff. None required."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "figures.css .fig-engine svg; 680-unit viewBoxes (exploded-view, equal-displacement, lever-arm) and photo-figures.js",
+              "description": "Re-checked (former FIG-L02-F395), still present: the code it concerns is unchanged. On a phone the labels of the older drawn figures and the photo figures render near 6.5 px. The exploded view now also carries the 'Follow the push' steps, so on a phone the learner matches a step's name to a tiny label (the mark itself is large enough to see).",
+              "evidence": "Rendered at 375 px: exploded-view labels visibly tiny next to body text.",
+              "correction": "Larger label font, or a narrower viewBox, for the drawn figures on small screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F448",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F439.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F439."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l02-figures.js leverArm() leaders",
+              "description": "Re-checked (former FIG-L02-F396), still present: leverArm() is unchanged in this diff. At 30 deg the leaders cross the lever arm and the line of the rod's push.",
+              "evidence": "No hunk touches leverArm's drawing code.",
+              "correction": "Route the leaders clear of the lever arm and push line.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F449",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F440.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F440."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "equalDisplacement() state text",
+              "description": "Re-checked (former FIG-L02-F397), still present: the state text is unchanged ('Gas force x lever arm comes out the same, so the turning effect is the same'). It reads as a general verdict, against Q11(e)'s expected 'partly right'. The figure now sits right after the lesson's 'Here the shortcut fails ... friction and heat loss change', which softens it.",
+              "evidence": "State text in the diff context of equalDisplacement().",
+              "correction": "Add 'at this crank angle' or 'from the gas push alone'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F450",
+              "round_found": 1,
+              "resolution": "Same fix as F441. | Duplicate of F441; fixed by the same change.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same fix as F441. | Duplicate of F441; fixed by the same change."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "figures.json exploded-view practice, last pass and closing line vs Q07",
+              "description": "Carried, not re-checked (former FIG-L02-F398): The last pass and the closing line rehearse the parts in nearly the order of Q07's force path. It is not a leak beyond the lesson, and METHOD section 3 now says a bank item asking for the list in the same session counts as practice. Rod cap and main bearing cap sit in the list but not in the force path.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F451",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "crank-end-on readout '2r (the stroke)' and EPARTS.stroke vs Q07",
+              "description": "Carried, not re-checked (former FIG-L02-F399): The end-on figure states stroke = 2r, the step Q07's first part tests (60 mm crankpin offset -> 120 mm stroke). It goes no further than the lesson's own definition and gives no number, so Q07 stays independent evidence when asked with the page closed. (The new 'Lay the radius' move shows the same fact, also without numbers.)",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F452",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json crankcase-photo crop, flywheel label",
+              "description": "Carried, not re-checked (former FIG-L02-F400): The flywheel is only a pale strip at the crop's right edge.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F453",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equal-displacement state text",
+              "description": "Carried, not re-checked (former FIG-L02-F401): Gas force x lever arm without the step to rod force x lever arm.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F454",
+              "round_found": 1,
+              "resolution": "Carried: state text still says gas force x lever arm without the rod-force step (true as a ratio because both rods lean equally). | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried: state text still says gas force x lever arm without the rod-force step (true as a ratio because both rods lean equally). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view rodCap and bigEnd",
+              "description": "Carried, not re-checked (former FIG-L02-F402): No bolts drawn.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F455",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equalDisplacement() default state",
+              "description": "Re-checked (former FIG-L02-F403; the move now runs through the shared oneMove code), still present: the state text gives the verdict ('the turning effect is the same') before the learner presses 'Lay one rectangle on the other'.",
+              "evidence": "State text shown on load.",
+              "correction": "Optional: start with a question ('Which turns harder?') and let the move's ending sentence give the answer.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F456",
+              "round_found": 1,
+              "resolution": "Default state still gives the verdict before the press, now with limits; note stands. | The default state text still gives the result before the press, now with its limits; optional note stands.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Default state still gives the verdict before the press, now with limits; note stands. | The default state text still gives the result before the press, now with its limits; optional note stands."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equalDisplacement() leaders",
+              "description": "Carried, not re-checked (former FIG-L02-F404): Some long leaders cross parts.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F457",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "leverArm() line of push",
+              "description": "Carried, not re-checked (former FIG-L02-F405): From 90 deg the line of push is hidden under the rod.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F458",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view leaders",
+              "description": "Carried, not re-checked (former FIG-L02-F406): Two leaders cross part edges.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F459",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "photo labels, exploded view, lever-arm, equal-displacement vs Q07, Q08, Q11",
+              "description": "Carried, not re-checked (former FIG-L02-F408): Rehearsal with the page open, no leak beyond the lesson.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F460",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() on-drawing label 'Original floor / 100 x 100 = 10000 / 100%'",
+              "description": "Carried, not re-checked (former FIG-L02-F423; same as FIG-L02-F409): The drawing calls a square 'Original floor' and works out its area as side x side with no pi/4. Using bore x bore with no pi/4 is a misconception the lesson lists, and Q09's rubric looks for it. Only the caption and the tooltip say the square is a stand-in, and the circle panel is in the side column. A learner looking only at the drawing could take away 'floor = bore x bore'. (The new 'about' line now also says the square stands in for the circle.)",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F461",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() state text",
+              "description": "Carried, not re-checked (former FIG-L02-F424; same as FIG-L02-F410): 'pi/4 is that share. It is not the corner piece.' corrects a confusion the lesson never raises; its misconception list does not have it, and state/learner.md does not record it. A novice who never thought of it is given a new thing to keep apart.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F462",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "l02-figures.js crankEndOn() readout '2r (the stroke)' and EPARTS.stroke",
+              "description": "Carried, not re-checked (former FIG-L02-F425; same as FIG-L02-F411): The end-on figure draws no piston, so 'which is the stroke' rests on the lesson's statement S = 2r. The link from the crankpin's top-to-bottom travel to the piston's travel is shown later, in the lever-arm figure. That is fine for a definitions figure. The figure names the fact but does not show it.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F463",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "crank-end-on and swept-floor vs Q07, Q09, Q11",
+              "description": "Carried, not re-checked (former FIG-L02-F412): No leak. The end-on figure's '2r (the stroke)' is the same as the lesson definition behind Q07's first part, with no numbers. The swept-floor figure works only on the bore and uses no engine values. Q11(a) changes the stroke at a fixed bore, so the figure gives a contrast, not a rehearsal. Q09's arithmetic is not shown.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F464",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js crankEndOn() crankpin label at 0 and 180 deg",
+              "description": "Carried, not re-checked (former FIG-L02-F426; same as FIG-L02-F413): With the baseline clamped to y 80 (0 deg) and y 178 (180 deg), the dashed path circle crosses the label through 'Cr'. Cosmetic: the label stays readable.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F465",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js crankEndOn() dd[data-r=th] aria-live='polite'",
+              "description": "Re-checked (former FIG-L02-F427; same as FIG-L02-F414; crankEndOn() changed in this diff), still present: the angle readout is still a live region rewritten on every slider input event, which also announces its own value, so a screen reader may announce each angle twice or queue many announcements. Not exercised with a screen reader.",
+              "evidence": "Diff context: '<dd data-r=\"th\" aria-live=\"polite\">'.",
+              "correction": "Optional: drop aria-live from the readout, or update it only on change events.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F466",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "exploded-view practice ordered pass and closing line vs Q07 (second part)",
+              "description": "Carried, not re-checked (former FIG-L02-F415): The ordered pass followed by 'The main bearings are carried by the block and its main bearing caps' comes close to the list Q07 asks for, including the last step to the block. METHOD section 3 makes Q07 count as practice when asked in the same session, so this is not a leak.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F467",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view labels in Meet vs the practice names",
+              "description": "Carried, not re-checked (former FIG-L02-F416): In Meet the drawing says 'Rod bearing shell, upper/lower', 'Main bearing shell, lower' and 'Big end, top half', while the list says 'Connecting rod bearing', 'Main bearing' and 'Big end'. The learner is matching names and sees two wordings.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F468",
+              "round_found": 1,
+              "resolution": "Carried; step 4's title 'Big end, rod bearing and rod cap' adds a third wording beside 'Rod bearing shell, upper' and 'Connecting rod bearing'. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried; step 4's title 'Big end, rod bearing and rod cap' adds a third wording beside 'Rod bearing shell, upper' and 'Connecting rod bearing'. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view crank radius line during practice",
+              "description": "Carried, not re-checked (former FIG-L02-F417): The brass crank-radius line stays on the drawing in Find and Name, in the same colour as the mark, leader and '?' badge, and can look like a second marked thing.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F469",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view set as a whole; METHOD.md section 0",
+              "description": "Carried, not re-checked (former FIG-L02-F428; same as FIG-L02-F418): The names practice is long for one sitting (40 name questions on the drawing, 51 more in the photo sets); the learner may leave after any set. 'Follow the push' adds a short, optional pass.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F470",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json crankshaft-photo, Crank throw, in Meet",
+              "description": "Carried, not re-checked (former FIG-L02-F419): When the names are shown, the crank throw has one dot, on the right side piece; its other side piece is marked only in Find and Name.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F471",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js names() (o.first) with the one-line facts",
+              "description": "Carried, not re-checked (former FIG-L02-F420): The confirmation above the first Name question can contain the name of the part being asked (for example the piston-pin line mentions the piston). Nothing is recorded and the group asks the name again.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F472",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "crankshaft-photo on a phone",
+              "description": "Carried, not re-checked (former FIG-L02-F421): The wide crop comes out about 255 x 117 px in Find. Telling a crankpin from a main journal there is hard at that size; the dots help, and zooming the page works.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F473",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js STEPS[4] (step 5, Crankpin)",
+              "description": "'It is held off the line the crankshaft turns about: the push can turn the crankshaft only when the crankpin is off to one side.' The two 'off' phrases refer to different lines (the crank axis, which the pin is always off; and the line of the piston's push, which it is on at TDC and BDC), but the sentence does not name the second. A novice can read 'off to one side' as the same as the first clause and conclude the push always turns the crank. Not wrong; it no longer contradicts Q08.",
+              "evidence": "Step 5 text on the rendered page; lesson Core mechanism point 2 (zero torque at TDC and BDC).",
+              "correction": "Optional: 'only when the crankpin is off to one side of the line the piston pushes along'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F474",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js exploded-view STEPS[4] (step 5, Crankpin)",
+              "description": "Step 5 now reads that the crankpin is 'held off the line the crankshaft turns about' and that 'the push can turn the crankshaft only when the crankpin is off to one side'. To a novice the two halves seem to say the same thing (it is always off the line) and then contradict it (only sometimes off to one side). What is meant is off to the side of the line of the push, that is, not straight above or below the center line. Read beside the side text ('drawn at TDC, with the crankpin straight above the center line'), the learner has to work this out alone; it is the idea Q08 tests, so a muddled version matters more than usual. Not a leak: the lesson's Core mechanism states the TDC case.",
+              "evidence": "Step 5: 'held off the line... only when the crankpin is off to one side'",
+              "correction": "Say what it is to one side of, for example: 'It is held out from the line the crankshaft turns about, so once the crank has turned and the crankpin is no longer straight above or below that line, the push can turn the crankshaft.'",
+              "status": "open",
+              "reviewer": "claude-opus-5-5",
+              "id": "FIG-L02-F475",
+              "round_found": 2
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "date": "2026-12-16T19:54:54+00:00",
+          "content_hash": "98502413424d9c481c0db2f940e1b745e0f5571157371e156036affbabf00895",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "106bf9c",
+            "notes": "Round 3 delta (8456701 -> eda2bea): the one changed sentence, 'Follow the push' step 5 (l02-figures.js STEPS[4]) and claim FIG-L02-C24. Read it on the rendered staging page (http://localhost:8765/staging/L02.html), step 5 of 7, beside the exploded view, and checked what the drawing labels 'Crankshaft center line' and how L02.md uses the same term. Checked TM 9-8000 p. 2-1 and DOE ME-01 p. 8 text layers for the offset statement. Phone layout and screen readers not exercised. Earlier findings not touched by the delta carried by id, not re-checked."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "106bf9c"
+          },
+          "sources_used": [
+            "tm-9-8000: text layer line ~1695, p. 2-1 (crankpin offset from the shaft's center)",
+            "doe-hdbk-1018-v1: ME-01 p. 8 text layer (rod bearings eccentric, or offset, from the crankshaft center)",
+            "Rendered page: staging L02.html, exploded view, 'Follow the push' step 5; lessons/L02.md:31, 44; assessments/L02.json Q08"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "FAIL",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "FAIL",
+          "summary": "The fix names the wrong line. The drawing labels 'Crankshaft center line' as the crankshaft's own axis (the oblique dashed line), and L02.md:31 uses the term the same way; the crankpin is always to one side of that line, including at TDC as drawn, where the push gives no turn. So step 5 now says, beside a TDC drawing with the crankpin visibly off that line, that the push can turn the crank while the crankpin is off it: the reading Q08 tests against. The line that matters is the line the push acts along (through the piston pin and the crankshaft's center line), not the center line itself. Everything else in the set is unchanged.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js STEPS[3] ('Big end and rod cap. They wrap around the crankpin and push on it.')",
+              "description": "In the power stroke the gas push reaches the crankpin through the rod's own half of the big end and its bearing shell. The rod cap, on the far side of the pin, holds the big end round the pin and takes the pull, not the push. 'They ... push on it' gives the cap a share of the push. The step also skips the rod bearing, which Q07's criterion lists ('big end / rod bearing').",
+              "evidence": "DOE ME-01 p. 8: the large bore is split and bolted to attach the rod; TM para 3-8 b: split so it can be clamped to the crankshaft",
+              "correction": "For example: 'Big end and rod cap. They clamp the rod bearing round the crankpin; the big end pushes on the pin through the bearing.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L02-F436",
+              "round_found": 1,
+              "resolution": "Step 4 text and marks checked on the page: big end top half, upper shell, rod cap; cap no longer pushes. | Step 4 is now 'Big end, rod bearing and rod cap': the top half of the big end pushes through the upper bearing shell, the cap holds the big end round the pin; rodShellU is marked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Step 4 text and marks checked on the page: big end top half, upper shell, rod cap; cap no longer pushes. | Step 4 is now 'Big end, rod bearing and rod cap': the top half of the big end pushes through the upper bearing shell, the cap holds the big end round the pin; rodShellU is marked."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js STEPS[4] with the exploded view drawn at TDC",
+              "description": "Step 5 says the offset crankpin means 'the push can turn the crankshaft', while the drawing is at TDC, where the push passes through the center line and gives no turn (the side text says it is drawn at TDC; claim C24's note admits it). A careful reader may take away that the drawn position turns. The lesson's TDC point comes later, so this is not a contradiction, only a weak spot.",
+              "evidence": "FIG-L02-C24 note: 'The drawing is at TDC, where the rod's push passes through the crankshaft's center line and gives no turn'",
+              "correction": "Add 'once the crank has turned past TDC' to step 5, or leave it as is.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L02-F437",
+              "round_found": 1,
+              "resolution": "Step 5 no longer says the push turns the crank in the drawn position; see new note on its wording. | Step 5 no longer says the push turns the crankshaft as drawn; see the new finding on its wording.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Step 5 no longer says the push turns the crank in the drawn position; see new note on its wording. | Step 5 no longer says the push turns the crankshaft as drawn; see the new finding on its wording."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json C25, C26 (citations)",
+              "description": "Both notes say the cited sources were not opened and the citations were copied from L02-C04/C35 and L02-C02. I opened the DOE passages (p. 8 offset determines the stroke; p. 18 compression ratio) and they support the claims; the Heywood p. 43/44 locators rest on earlier page-image checks. Recorded so the ledger is not read as fresh source checks.",
+              "evidence": "DOE ME-01 p. 8 and p. 18 text layer",
+              "correction": "Optional: add to the notes that the DOE passages were confirmed in this review.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F438",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "C25/C26 notes unchanged; record-keeping note stands. | Gate A optional note; not re-checked."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "figures.css .fig-engine svg; 680-unit viewBoxes; photo-figures.js",
+              "description": "Re-checked (former FIG-L02-F395), still present: the code is unchanged in this delta. On a phone the labels of the older drawn figures and the photo figures render near 6.5 px.",
+              "evidence": "git diff 106bf9c: figures.css only adds the .fig-push rules; viewBox and FONT lines untouched",
+              "correction": "As before: larger label font or a phone-specific layout for those figures.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F439",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (code unchanged). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l02-figures.js leverArm() leaders",
+              "description": "Re-checked (former FIG-L02-F396), still present: leverArm() is unchanged in this delta; at 30 deg the leaders cross the lever arm and the line of the rod's push.",
+              "evidence": "git diff 106bf9c shows no change to leverArm()",
+              "correction": "Move the leaders clear at that angle.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F440",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked (leverArm unchanged). | Carried, not re-checked: the code or text it concerns is outside this round's diff. leverArm() unchanged."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "l02-figures.js equalDisplacement() state text",
+              "description": "Re-checked (former FIG-L02-F397), still present: 'Gas force x lever arm comes out the same, so the turning effect is the same.' is unchanged and reads as a general verdict, against Q11(e)'s expected 'partly right'.",
+              "evidence": "rendered state text, localhost:8765/staging/L02.html",
+              "correction": "Limit it: 'so, at this crank angle and the same gas pressure, the turning effect is the same'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L02-F441",
+              "round_found": 1,
+              "resolution": "State text now 'In the position drawn ... at the same gas pressure and before friction, the gas turns both cranks equally hard here' (page checked); no longer a general verdict against Q11(e). | State text now 'In the position drawn... at the same gas pressure and before friction, the gas turns both cranks equally hard here'; tooltip likewise. It no longer settles Q11(e). The limits it names (one position, friction) are ones the lesson text already states ('friction and heat loss change'; average torque only), so it hints no more than the lesson.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "State text now 'In the position drawn ... at the same gas pressure and before friction, the gas turns both cranks equally hard here' (page checked); no longer a general verdict against Q11(e). | State text now 'In the position drawn... at the same gas pressure and before friction, the gas turns both cranks equally hard here'; tooltip likewise. It no longer settles Q11(e). The limits it names (one position, friction) are ones the lesson text already states ('friction and heat loss change'; average torque only), so it hints no more than the lesson."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json C07 note",
+              "description": "Carried, not re-checked (former FIG-L02-F435): the C07 note still carries the appended correction that the figure does show the larger gas force on the large-bore piston.",
+              "evidence": "former FIG-L02-F435",
+              "correction": "Fold the correction into the note text.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F442",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "C07 note gained another appended entry instead of folding the earlier correction in; record-keeping only. | Gate A; the C07 note still carries appended corrections, now one more; not re-checked."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js exploded-view STEPS 5 and 6 ('Follow the push')",
+              "description": "The drawing is at TDC (its own side text says so), and step 5 says the crankpin's offset means 'the push can turn the crankshaft', step 6 that the throw will 'carry the turn'. At TDC, the position shown, the push goes straight through the crankshaft's center line and gives no turn: the lesson's Core mechanism point 2 says so, and Q08 asks exactly this ('piston exactly at TDC ... would the crankshaft start to turn?'). The claim note FIG-L02-C24 records that the steps describe the path, not the turn at this angle, but nothing on the page says it. A novice who meets the steps first can carry 'the push turns the crank' into Q08.",
+              "evidence": "Step 5: 'so the push can turn the crankshaft'; side text: 'The crank is drawn at TDC'.",
+              "correction": "Add a short clause to step 5, for example 'once the crank has turned past TDC (as drawn, at TDC, the push goes straight through the center line)', or end the steps with one line pointing to the lever-arm figure.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F443",
+              "round_found": 1,
+              "resolution": "Same fix as F437: steps 5-6 say 'only when the crankpin is off to one side' and 'any turning effect', no longer implying the TDC drawing turns. | Steps 5 and 6 no longer state that the push turns the crank at the position drawn; step 6 says 'any turning effect'. Q08's answer is not given beyond the lesson's own Core mechanism point.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same fix as F437: steps 5-6 say 'only when the crankpin is off to one side' and 'any turning effect', no longer implying the TDC drawing turns. | Steps 5 and 6 no longer state that the push turns the crank at the position drawn; step 6 says 'any turning effect'. Q08's answer is not given beyond the lesson's own Core mechanism point."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.css .fig-exploded .fig-engine svg (max-height 760px) with the 'Follow the push' line under it",
+              "description": "The step sentence sits under a drawing up to 760 px tall. At step 1 the marked piston is at the top of the drawing and the sentence at the bottom; on a 609 px high window they could not be seen together, so the reader scrolls between the mark and its sentence for the first steps.",
+              "evidence": "Screenshot at 800 x 609: the step line and buttons visible, the marked piston off the top.",
+              "correction": "Optional: scroll the marked part into view on each step, or show the step line beside the drawing on wide screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F444",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json new 'about' lines (crank-end-on, equal-displacement)",
+              "description": "Several new 'about' lines repeat text that is already on screen: for the end-on figure the same sentence about r being the straight-across distance appears in the lesson paragraph just above, in the figure's state text and again in 'about'; the equal-displacement 'about' repeats the lesson's comparison and the figure's state text. Harmless, but it lengthens an already long page.",
+              "evidence": "Rendered page text around 'The crankshaft seen from its end' and 'Same displacement, longer stroke'.",
+              "correction": "Optional: keep in 'about' only what the lesson does not say (scale, simplifications).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F445",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "exploded-view 'Follow the push' steps vs assessments/L02.json Q07 (second part)",
+              "description": "The seven steps give, in order, the parts Q07 asks the learner to list (piston to main journals and main bearings). This is the force path the lesson text carried before, now moved into the figure, so it is not a new leak; with METHOD section 3, Q07 asked in the same session counts as practice. Adds to the carried notes F398 and F415.",
+              "evidence": "STEPS list in l02-figures.js.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F446",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Note; no action needed. | Still applies (step 4 now also names the rod bearing, which is in Q07's criterion); same reasoning, not a new leak; none required."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "cylinder-volumes 'Count the compression ratio' vs assessments/L02.json Q10 (a), Q11 (b)",
+              "description": "The move shows the compression ratio as the number of clearance volumes that fit in the whole space, which is the idea of worked example 2 and the first move of Q11(b). It uses no bank numbers (drawn ratio 5:1), so it is reinforcement, not a leak.",
+              "evidence": "Ending sentence: 'The clearance volume fits five times into the whole space'.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F447",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Note; no action needed. | Carried, not re-checked: the code or text it concerns is outside this round's diff. None required."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "figures.css .fig-engine svg; 680-unit viewBoxes (exploded-view, equal-displacement, lever-arm) and photo-figures.js",
+              "description": "Re-checked (former FIG-L02-F395), still present: the code it concerns is unchanged. On a phone the labels of the older drawn figures and the photo figures render near 6.5 px. The exploded view now also carries the 'Follow the push' steps, so on a phone the learner matches a step's name to a tiny label (the mark itself is large enough to see).",
+              "evidence": "Rendered at 375 px: exploded-view labels visibly tiny next to body text.",
+              "correction": "Larger label font, or a narrower viewBox, for the drawn figures on small screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F448",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F439."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l02-figures.js leverArm() leaders",
+              "description": "Re-checked (former FIG-L02-F396), still present: leverArm() is unchanged in this diff. At 30 deg the leaders cross the lever arm and the line of the rod's push.",
+              "evidence": "No hunk touches leverArm's drawing code.",
+              "correction": "Route the leaders clear of the lever arm and push line.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F449",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff. Duplicate of F440."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "minor",
+              "artifact": "equalDisplacement() state text",
+              "description": "Re-checked (former FIG-L02-F397), still present: the state text is unchanged ('Gas force x lever arm comes out the same, so the turning effect is the same'). It reads as a general verdict, against Q11(e)'s expected 'partly right'. The figure now sits right after the lesson's 'Here the shortcut fails ... friction and heat loss change', which softens it.",
+              "evidence": "State text in the diff context of equalDisplacement().",
+              "correction": "Add 'at this crank angle' or 'from the gas push alone'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F450",
+              "round_found": 1,
+              "resolution": "Same fix as F441. | Duplicate of F441; fixed by the same change.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same fix as F441. | Duplicate of F441; fixed by the same change."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "figures.json exploded-view practice, last pass and closing line vs Q07",
+              "description": "Carried, not re-checked (former FIG-L02-F398): The last pass and the closing line rehearse the parts in nearly the order of Q07's force path. It is not a leak beyond the lesson, and METHOD section 3 now says a bank item asking for the list in the same session counts as practice. Rod cap and main bearing cap sit in the list but not in the force path.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F451",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "crank-end-on readout '2r (the stroke)' and EPARTS.stroke vs Q07",
+              "description": "Carried, not re-checked (former FIG-L02-F399): The end-on figure states stroke = 2r, the step Q07's first part tests (60 mm crankpin offset -> 120 mm stroke). It goes no further than the lesson's own definition and gives no number, so Q07 stays independent evidence when asked with the page closed. (The new 'Lay the radius' move shows the same fact, also without numbers.)",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F452",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json crankcase-photo crop, flywheel label",
+              "description": "Carried, not re-checked (former FIG-L02-F400): The flywheel is only a pale strip at the crop's right edge.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F453",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equal-displacement state text",
+              "description": "Carried, not re-checked (former FIG-L02-F401): Gas force x lever arm without the step to rod force x lever arm.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F454",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried: state text still says gas force x lever arm without the rod-force step (true as a ratio because both rods lean equally). | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view rodCap and bigEnd",
+              "description": "Carried, not re-checked (former FIG-L02-F402): No bolts drawn.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F455",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equalDisplacement() default state",
+              "description": "Re-checked (former FIG-L02-F403; the move now runs through the shared oneMove code), still present: the state text gives the verdict ('the turning effect is the same') before the learner presses 'Lay one rectangle on the other'.",
+              "evidence": "State text shown on load.",
+              "correction": "Optional: start with a question ('Which turns harder?') and let the move's ending sentence give the answer.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F456",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Default state still gives the verdict before the press, now with limits; note stands. | The default state text still gives the result before the press, now with its limits; optional note stands."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equalDisplacement() leaders",
+              "description": "Carried, not re-checked (former FIG-L02-F404): Some long leaders cross parts.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F457",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "leverArm() line of push",
+              "description": "Carried, not re-checked (former FIG-L02-F405): From 90 deg the line of push is hidden under the rod.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F458",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view leaders",
+              "description": "Carried, not re-checked (former FIG-L02-F406): Two leaders cross part edges.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F459",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "photo labels, exploded view, lever-arm, equal-displacement vs Q07, Q08, Q11",
+              "description": "Carried, not re-checked (former FIG-L02-F408): Rehearsal with the page open, no leak beyond the lesson.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F460",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() on-drawing label 'Original floor / 100 x 100 = 10000 / 100%'",
+              "description": "Carried, not re-checked (former FIG-L02-F423; same as FIG-L02-F409): The drawing calls a square 'Original floor' and works out its area as side x side with no pi/4. Using bore x bore with no pi/4 is a misconception the lesson lists, and Q09's rubric looks for it. Only the caption and the tooltip say the square is a stand-in, and the circle panel is in the side column. A learner looking only at the drawing could take away 'floor = bore x bore'. (The new 'about' line now also says the square stands in for the circle.)",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F461",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() state text",
+              "description": "Carried, not re-checked (former FIG-L02-F424; same as FIG-L02-F410): 'pi/4 is that share. It is not the corner piece.' corrects a confusion the lesson never raises; its misconception list does not have it, and state/learner.md does not record it. A novice who never thought of it is given a new thing to keep apart.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F462",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "l02-figures.js crankEndOn() readout '2r (the stroke)' and EPARTS.stroke",
+              "description": "Carried, not re-checked (former FIG-L02-F425; same as FIG-L02-F411): The end-on figure draws no piston, so 'which is the stroke' rests on the lesson's statement S = 2r. The link from the crankpin's top-to-bottom travel to the piston's travel is shown later, in the lever-arm figure. That is fine for a definitions figure. The figure names the fact but does not show it.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F463",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "crank-end-on and swept-floor vs Q07, Q09, Q11",
+              "description": "Carried, not re-checked (former FIG-L02-F412): No leak. The end-on figure's '2r (the stroke)' is the same as the lesson definition behind Q07's first part, with no numbers. The swept-floor figure works only on the bore and uses no engine values. Q11(a) changes the stroke at a fixed bore, so the figure gives a contrast, not a rehearsal. Q09's arithmetic is not shown.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F464",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js crankEndOn() crankpin label at 0 and 180 deg",
+              "description": "Carried, not re-checked (former FIG-L02-F426; same as FIG-L02-F413): With the baseline clamped to y 80 (0 deg) and y 178 (180 deg), the dashed path circle crosses the label through 'Cr'. Cosmetic: the label stays readable.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F465",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js crankEndOn() dd[data-r=th] aria-live='polite'",
+              "description": "Re-checked (former FIG-L02-F427; same as FIG-L02-F414; crankEndOn() changed in this diff), still present: the angle readout is still a live region rewritten on every slider input event, which also announces its own value, so a screen reader may announce each angle twice or queue many announcements. Not exercised with a screen reader.",
+              "evidence": "Diff context: '<dd data-r=\"th\" aria-live=\"polite\">'.",
+              "correction": "Optional: drop aria-live from the readout, or update it only on change events.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F466",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "exploded-view practice ordered pass and closing line vs Q07 (second part)",
+              "description": "Carried, not re-checked (former FIG-L02-F415): The ordered pass followed by 'The main bearings are carried by the block and its main bearing caps' comes close to the list Q07 asks for, including the last step to the block. METHOD section 3 makes Q07 count as practice when asked in the same session, so this is not a leak.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F467",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view labels in Meet vs the practice names",
+              "description": "Carried, not re-checked (former FIG-L02-F416): In Meet the drawing says 'Rod bearing shell, upper/lower', 'Main bearing shell, lower' and 'Big end, top half', while the list says 'Connecting rod bearing', 'Main bearing' and 'Big end'. The learner is matching names and sees two wordings.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F468",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried; step 4's title 'Big end, rod bearing and rod cap' adds a third wording beside 'Rod bearing shell, upper' and 'Connecting rod bearing'. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view crank radius line during practice",
+              "description": "Carried, not re-checked (former FIG-L02-F417): The brass crank-radius line stays on the drawing in Find and Name, in the same colour as the mark, leader and '?' badge, and can look like a second marked thing.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F469",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view set as a whole; METHOD.md section 0",
+              "description": "Carried, not re-checked (former FIG-L02-F428; same as FIG-L02-F418): The names practice is long for one sitting (40 name questions on the drawing, 51 more in the photo sets); the learner may leave after any set. 'Follow the push' adds a short, optional pass.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F470",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json crankshaft-photo, Crank throw, in Meet",
+              "description": "Carried, not re-checked (former FIG-L02-F419): When the names are shown, the crank throw has one dot, on the right side piece; its other side piece is marked only in Find and Name.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F471",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js names() (o.first) with the one-line facts",
+              "description": "Carried, not re-checked (former FIG-L02-F420): The confirmation above the first Name question can contain the name of the part being asked (for example the piston-pin line mentions the piston). Nothing is recorded and the group asks the name again.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F472",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "crankshaft-photo on a phone",
+              "description": "Carried, not re-checked (former FIG-L02-F421): The wide crop comes out about 255 x 117 px in Find. Telling a crankpin from a main journal there is hard at that size; the dots help, and zooming the page works.",
+              "evidence": "Not re-checked under the delta rule (note on material the diff does not touch).",
+              "correction": "None required beyond the original note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F473",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked. | Carried, not re-checked: the code or text it concerns is outside this round's diff."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked: the code or text it concerns is not touched by this delta (2 changed lines)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js STEPS[4] (step 5, Crankpin)",
+              "description": "'It is held off the line the crankshaft turns about: the push can turn the crankshaft only when the crankpin is off to one side.' The two 'off' phrases refer to different lines (the crank axis, which the pin is always off; and the line of the piston's push, which it is on at TDC and BDC), but the sentence does not name the second. A novice can read 'off to one side' as the same as the first clause and conclude the push always turns the crank. Not wrong; it no longer contradicts Q08.",
+              "evidence": "Step 5 text on the rendered page; lesson Core mechanism point 2 (zero torque at TDC and BDC).",
+              "correction": "Optional: 'only when the crankpin is off to one side of the line the piston pushes along'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F474",
+              "round_found": 2,
+              "resolution": "Not fixed: the new wording names one line, but the wrong one. The first clause and the condition now refer to the same line (the crank axis), which the crankpin is always off, so the condition is always met. See new major finding.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Not fixed: the new wording names one line, but the wrong one. The first clause and the condition now refer to the same line (the crank axis), which the crankpin is always off, so the condition is always met. See new major finding."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js exploded-view STEPS[4] (step 5, Crankpin)",
+              "description": "Step 5 now reads that the crankpin is 'held off the line the crankshaft turns about' and that 'the push can turn the crankshaft only when the crankpin is off to one side'. To a novice the two halves seem to say the same thing (it is always off the line) and then contradict it (only sometimes off to one side). What is meant is off to the side of the line of the push, that is, not straight above or below the center line. Read beside the side text ('drawn at TDC, with the crankpin straight above the center line'), the learner has to work this out alone; it is the idea Q08 tests, so a muddled version matters more than usual. Not a leak: the lesson's Core mechanism states the TDC case.",
+              "evidence": "Step 5: 'held off the line... only when the crankpin is off to one side'",
+              "correction": "Say what it is to one side of, for example: 'It is held out from the line the crankshaft turns about, so once the crank has turned and the crankpin is no longer straight above or below that line, the push can turn the crankshaft.'",
+              "status": "open",
+              "reviewer": "claude-opus-5-5",
+              "id": "FIG-L02-F475",
+              "round_found": 2,
+              "resolution": "Not fixed: the novice contradiction remains in sharper form ('held away from' the line, yet 'only while ... to one side of that line'). Superseded by the new major finding.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Not fixed: the novice contradiction remains in sharper form ('held away from' the line, yet 'only while ... to one side of that line'). Superseded by the new major finding."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "major",
+              "artifact": "visuals/l02-figures.js STEPS[4] (exploded view, 'Follow the push' step 5); claims/FIG-L02.json FIG-L02-C24",
+              "description": "Step 5 now reads that the crankpin is held away from the crankshaft's center line and that the push can turn the crankshaft only while the crankpin is to one side of that line. In this drawing 'Crankshaft center line' labels the crankshaft's axis (the oblique dashed line through the main journals), and L02.md:31 uses the term the same way. The crankpin is always to one side of the axis, by the crank radius, so the condition is always met; at TDC, as drawn (crankpin straight above the center line), it is visibly off that line, yet the push gives no turn (L02.md:44). Read beside the drawing, the step suggests the push turns the crank at TDC, the misconception Q08 tests. The sources cited support only the first clause (the offset makes rotation possible); the condition is not in them. The manifest's mapping ('same fact as before') is wrong: the line named is not the one the fact needs.",
+              "evidence": "Drawing labels 'Crankshaft center line' on the axis; side text 'crankpin straight above the center line'; L02.md:44 force 'points straight through the main journal'.",
+              "correction": "Name the line of the push, for example: 'It is held away from the crankshaft's center line. The push turns the crankshaft only when the crankpin is to one side of the line the rod pushes along; at TDC, as drawn, the crankpin is on that line, so the push gives no turn.' Or, closer to F475's request: 'only once the crank has turned, so that the crankpin is no longer straight above or below the center line'. Update C24 to match.",
+              "status": "open",
+              "id": "FIG-L02-F476",
+              "round_found": 3
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-16T19:54:55+00:00",
+        "outcome": "FAIL",
+        "round": 3,
+        "content_hash": "98502413424d9c481c0db2f940e1b745e0f5571157371e156036affbabf00895",
+        "notes": "Round 3 major finding open: 'Follow the push' step 5 named the crankshaft's center line as the line the crankpin must be to one side of; the crankpin is always one crank radius from that line, also at TDC, where the push gives no turn. To be reworded without a condition, then a full review in a new cycle.",
+        "open_findings": [
+          "FIG-L02-F438",
+          "FIG-L02-F439",
+          "FIG-L02-F440",
+          "FIG-L02-F442",
+          "FIG-L02-F444",
+          "FIG-L02-F445",
+          "FIG-L02-F446",
+          "FIG-L02-F447",
+          "FIG-L02-F448",
+          "FIG-L02-F449",
+          "FIG-L02-F451",
+          "FIG-L02-F452",
+          "FIG-L02-F453",
+          "FIG-L02-F454",
+          "FIG-L02-F455",
+          "FIG-L02-F456",
+          "FIG-L02-F457",
+          "FIG-L02-F458",
+          "FIG-L02-F459",
+          "FIG-L02-F460",
+          "FIG-L02-F461",
+          "FIG-L02-F462",
+          "FIG-L02-F463",
+          "FIG-L02-F464",
+          "FIG-L02-F465",
+          "FIG-L02-F466",
+          "FIG-L02-F467",
+          "FIG-L02-F468",
+          "FIG-L02-F469",
+          "FIG-L02-F470",
+          "FIG-L02-F471",
+          "FIG-L02-F472",
+          "FIG-L02-F473",
+          "FIG-L02-F474",
+          "FIG-L02-F475",
+          "FIG-L02-F476"
+        ]
+      }
+    },
+    {
+      "started": "2026-12-16T20:06:21+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-16T20:06:21+00:00",
+          "content_hash": "0c7f9b3cfd29ec30035d0e13def0f05485ba579d9a15b362393f4aa2e832024e",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "full",
+                "notes": "Technical-focus full review of the FIG-L02 set, new cycle, round 1. Gate A examined in depth; Gates B, C and D given a light pass. Bank items Q07-Q11 and Q57 solved from the prompts before the criteria were read; my answers agree with every criterion (Q07 120 mm and the path to the block; Q08 no turn at TDC, arm largest near 74 deg for R 3.5; Q09 251 in^3, about 4.1 L; Q10 16, about 16.5, cut about 0.25 mm; Q11 +2.6%, CR about 17.4, piston speed -12%; Q57 x1.25, same 60 kW, about 239 N m). Rendered page http://localhost:8765/staging/L02.html (its inline script carries the reviewed step-5 sentence) checked in a browser tab at 800 px and 1300 px wide, with figures enlarged in place to read the geometry. Checked over the whole range of every control: lever-arm figure at TDC, 1, 2, 30, 73, 75, peak, 90, 179 and BDC for rod lengths 3, 3.5 and 4 (readouts 0.62 at 30 deg, 0.94/0.96/0.97 at 90 deg, peaks 72/74/76 deg, all re-derived from d = s a sin(theta)/l and tan(theta) = R); end-on figure at 60 deg with the 'Lay the radius' move to its end (two copies of r cover the 2r dimension exactly); volumes figure with 'Count' to its end (five copies from the head to the BDC piston top: 5:1); swept-floor figure at 1, 5 and 10% (2.01, 10.25, 21%; corner 0.01, 0.25, 1%); equal-displacement figure with 'Lay one rectangle' to its end (67.5 x 45 against 45 x 67.47; B^2 S equal within 0.05%; right-angle condition checked: crank . rod = a^2 - s cz = 0 when tan(theta) = R). Exploded view stepped through all seven 'Follow the push' steps, each read against the drawing as it stands (crank at TDC, crankpin straight above the center line). All six photo figures checked against the labelled points; the crankshaft, rods-on-crankshaft and crank-in-block photos were also checked against the full source images (main journals on the axis line, crankpins off it). The earlier major FIG-L02-F476 and the related F474/F475 are resolved by the new step-5 wording: 'It takes the push, one crank radius away from the crankshaft's center line' is true at every crank angle and true at TDC as drawn, gives no condition for turning, and is supported by DOE ME-01 p. 8 ('eccentric, or offset'; offset determines the stroke), TM 9-8000 p. 2-1 (crankpin offset from the shaft's center) and Heywood p. 43 (L = 2a, page image); the manifest's mapping to FIG-L02-C24 is correct. The claims ledger was not edited: the brief for this review forbids editing the repository; the source checks made are listed under sources_used and in the findings. Carried Gate-A notes: F438 re-checked and still present (C25 and C26 notes still say the sources were not opened; I confirmed Heywood p. 43 page image: CR = (Vd + Vc)/Vc, 12 to 24 for CI, L = 2a, R = 3 to 4; and DOE ME-01 p. 8 text: offset determines the stroke); F442 re-checked, still present (C07 note keeps the appended correction). B minors F439/F448 (small labels on a phone) and F440/F449 (lever-arm leaders cross the arm and the rod's line at 30 deg; seen again in the render) are left to the teaching reviewer, as are the other B, C and D carried notes. Not checked: screen-reader behaviour, a real phone, reduced-motion behaviour, the photo pages' statements about which engine each photo shows (the Commons pages were not opened), and names-practice feedback beyond the registry data."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "full",
+                "notes": "Full review, round 1 of a new cycle, teaching focus. Gates B, C and D examined in depth; Gate A only as noticed (step 5 now true: the crankpin center is one crank radius from the crankshaft axis at every angle, and the manifest's mapping to FIG-L02-C24 fits). Used the rendered staging page (http://localhost:8765/staging/L02.html) in the browser pane at 439x557 css px: stepped all 7 'Follow the push' steps; ran the exploded-view names practice (group 2 and 3 Find and Name with a wrong tap, a wrong-but-related tap and correct taps, then the ordered pass and closing line), and every photo practice set through to its end (piston-rod, crankshaft with Meet shown, rods-on-crankshaft, crank-in-block, crankcase); turned the end-on crank and ran 'Lay the radius on the stroke'; ran 'Count the compression ratio'; the swept-floor 1/5/10% buttons; the lever-arm slider at 0, 30, 74, 90, 150, 180 deg; and 'Lay one rectangle on the other'. All practice feedback seen was correct. Former F472 (first Name question named in the confirmation above it) did not occur in any run; names-practice.js now skips such an item first. Not checked: a real phone, keyboard-only use, reduced-motion mode, screen readers, the rod-length buttons of the lever-arm figure, the 'Name all from memory' routes, and source pages (Gate A left to the technical reviewer)."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "full"
+          },
+          "sources_used": [
+            "heywood-1e: p. 43 page image (pages/p0036.tif, right half): eq. 2.1 compression ratio (Vd + Vc)/Vc, rc 12 to 24 for CI engines, R = l/a 3 to 4, L = 2a, eq. 2.4; p. 44 text layer: Fig. 2-1 caption and s = a cos(theta) + (l^2 - a^2 sin^2(theta))^1/2",
+            "doe-hdbk-1018-v1: ME-01 text layer, crankshaft paragraph (rod bearings 'eccentric, or offset' from the crankshaft center; the offset converts the motion and determines the stroke) and the summary ('Stroke ... determined by the eccentricity of the crankshaft')",
+            "tm-9-8000: p. 2-1 text layer (crankpin offset from the shaft's center); para 3-8 b, p. 3-17 text layer (upper end to the piston pin; lower bearing hole split to clamp to the crankshaft; the lower end has much greater movement, so its hole is much larger)",
+            "commons-photos: Marine_Motor_Crankshaft.jpg, J31_866_Kurbelwelle_mit_Kolben.jpg, Crankshaft_of_an_engine.jpg (full images, to place the labelled points against the shaft's axis); the other three photos checked as rendered on the page",
+            "repository (read-only): visuals/l02-figures.js, figure-kit.js, figures.css, figures.json (FIG-L02), lessons/L02.md, assessments/L02.json, claims/FIG-L02.json, git diff 50df131..de5ce97",
+            "rendered page: http://localhost:8765/staging/L02.html",
+            "Rendered page: staging L02.html, all FIG-L02 figures and practice sets",
+            "lessons/L02.md (Core definitions, Core mechanism, misconceptions, tutor practice)",
+            "assessments/L02.json prompts Q07-Q11, Q57",
+            "visuals/l02-figures.js STEPS, sweptFloor, crankEndOn aria-live; visuals/names-practice.js names(); visuals/figures.css",
+            "claims/FIG-L02.json C24 and the diff 50df131..de5ce97"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Every computed quantity in the set is right over the whole range of its controls: the slider-crank geometry and lever arm (zero at TDC and BDC, equal to the crank radius at 72/74/76 deg), the 2r stroke and its 'lay the radius' move, the 5:1 count, the floor strips and corner, and the equal-displacement rectangles. The new step 5 ('It takes the push, one crank radius away from the crankshaft's center line') is true at TDC as drawn and no longer implies that the push turns the crank there, so the earlier major is resolved; the cited sources support it. One minor remains on the force path: after step 5 the steps stop following the push (step 6 passes on only 'any turning effect', which is zero in the position drawn, and step 7 does not say the main bearings take the push), although the lesson hands the piston-to-main-bearings path to this figure. One minor on the drawing: the top half of the big end is never visibly marked, and in step 4, whose sentence starts with it, it is faded with the rest of the rod. The rest are notes. | The one change, 'Follow the push' step 5 ('It takes the push, one crank radius away from the crankshaft's center line'), is true, plain, matches the drawing's labels and the lesson, and no longer suggests that the push turns the crank at TDC; it gives nothing toward Q08. Used as a learner, every figure, move and practice set works and agrees with the lesson text beside it, and all practice feedback seen was correct. No figure gives away a bank answer beyond the lesson's own text; Q07 and Q08 are rehearsed by the lesson and figures as before, so they count as independent only with the page closed. Two minor carried readability defects remain (tiny labels on phones; a lever-arm leader crossing the arm at 30 deg) plus notes, none blocking.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js exploded-view STEPS[5] and STEPS[6] ('Follow the push' steps 6 and 7); claims/FIG-L02.json FIG-L02-C24",
+              "description": "Steps 1 to 5 follow the push to the crankpin. Step 6 then says only that 'any turning effect passes through' the side pieces to the journals, and step 7 says the journals 'turn in the main bearings'. The drawing stands at TDC, where the turning effect is zero, so read against the drawing the steps say nothing reaches the main journals at all, while in fact the whole push goes through the side pieces into the main journals and is taken by the main bearings (and so by the block and the main bearing caps): that is exactly why there is no turn at TDC. Not false, but the path the sequence is named for is dropped at the crankpin. It matters more than usual because the lesson's Core definitions now hands this path to the figure ('Follow the push from part to part in the drawing below'), objective L02-O1 is the force path to the main bearings, and Q07's second part asks for it to the block. Only the names-practice closing line carries the last step, and only in the practice.",
+              "evidence": "Rendered page, steps 6 and 7 read with the crank at TDC (crankpin straight above the center line, the side text says so). L02.md:23 and L02-O1; assessments/L02.json Q07 criterion 2 ('-> main journal -> main bearings -> block'). DOE ME-01 crankshaft paragraph: the crankshaft rides on bearing material in the block supports. L02.md:44: at TDC 'the force then points straight through the main journal'.",
+              "correction": "For example, step 6: 'Its two side pieces carry the push from the crankpin to the main journals, and with it any turning effect.' Step 7: 'They sit on the line the crankshaft turns about. The main bearings take the push, carried by the block and the main bearing caps, and the journals turn in them.' Update C24's text and note to match.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F477",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js explodedView(): bigEnd part (transparent polygon over the rod) with STEPS[3] (step 4); figures.css svg.push-on > .fig-part:not(.fig-hot) { opacity: .28 }",
+              "description": "The 'bigEnd' part is an invisible overlay (fill transparent) on top of the rod drawing, so marking it lights nothing: the highlight is a drop-shadow on a transparent shape. On hover only the label 'Big end, top half' lights. In step 4 ('The top half of the big end pushes on the crankpin through the upper bearing shell...') the rod group is not marked, so the big end itself is drawn at 28% opacity while the shell and the rod cap glow: the part the sentence names first, and the one that does the pushing, looks faded and the cap looks like the marked big end.",
+              "evidence": "Rendered page at step 4 (zoomed): upper shell and rod cap glow, big end dim; hover over the big end: tooltip and label only, no glow on the drawing. Computed style of [data-part=bigEnd]: class fig-hot, filter drop-shadow, polygon fill transparent.",
+              "correction": "Give the big end a visible mark, for example draw the big-end half ring as its own filled shape in the bigEnd group (the rod outline already has it), or add 'rod' to step 4's marks, or give the overlay a translucent fill when hot.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F478",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js exploded-view steps 5 and 7 with the push-on fading",
+              "description": "Step 5 measures the crankpin's place by 'one crank radius' from 'the crankshaft's center line', and step 7 names 'the line the crankshaft turns about', but while a step is on both the brass crank-radius line and the center line are faded to 28% with the other unmarked parts. They stay visible, so the sentences can still be checked against them; marking them with the step would tie the words to the drawing.",
+              "evidence": "Rendered page at steps 5 and 7.",
+              "correction": "Add 'radius' and 'centerLine' to step 5's marks, and 'centerLine' to step 7's.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F479",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json FIG-L02-C25, FIG-L02-C26 (citations)",
+              "description": "Re-checked (former FIG-L02-F438), still present: both notes say the cited sources were not opened and the citations were copied from L02 claims. This round I read Heywood p. 43 on the page image (compression ratio (Vd + Vc)/Vc, 12 to 24 for CI engines, L = 2a) and the DOE ME-01 text (offset determines the stroke): they support both claims. Recorded so the ledger is not read as fresh source checks; the ledger was not edited in this review.",
+              "evidence": "heywood-1e pages/p0036.tif (p. 43); DOE-HDBK-1018-93 Vol. 1, ME-01 crankshaft paragraph and summary",
+              "correction": "Append a validator note to C25 and C26 recording these checks.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F480",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L02.json FIG-L02-C07 note",
+              "description": "Re-checked (former FIG-L02-F442), still present: the C07 note still carries the appended correction that the figure does show the larger gas force on the large-bore piston, after the generator sentence it corrects. The figure itself is right (arrows scaled to bore squared: 45 and 67.5 units at half scale).",
+              "evidence": "claims/FIG-L02.json C07 note; rendered equal-displacement figure",
+              "correction": "Fold the correction into the generator sentence when the ledger is next edited.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F481",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js sweptFloor() at 1% (gp = max(g x S, 6)); the on-figure note 'At 1% the strips are drawn wider than scale; the numbers are true.'",
+              "description": "At 1% the corner square is drawn 6 x 6 px against a true 1.8 x 1.8, about 11 times its true area, but the figure's note names only the strips. The labels give the true numbers (1 x 1 = 1, 0.01%), so nothing false is stated; the illustrative enlargement of the corner is just not labelled as such.",
+              "evidence": "Rendered figure at 1%; code gp = Math.max(g * S, 6) used for the corner rect; FIG-L02-C15 note already records it.",
+              "correction": "'At 1% the strips and the corner are drawn larger than scale; the numbers are true.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F482",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js explodedView(): bearing shell and seat radii",
+              "description": "The shells do not quite fit the parts they sit in: the rod bearing shells have outer radius 24 but the big-end and rod-cap bore is 22; the lower main shell has outer radius 26 but the main bearing cap's seat is radius 30 (and the cap leaves 4 units of metal under it). The difference is small at page size and the caption says simplified shapes, not to scale, so it does not teach anything wrong; noted only because the figure claims to show parts 'pulled apart along the paths they fit together on'.",
+              "evidence": "ring(24, 21, ...) for rodShellU/rodShellL against ring(34, 22, ...) for the big end and rod cap; ring(26, 22, ...) for mainShell against circ(30, -60, 180, 360) for the cap's seat; enlarged render.",
+              "correction": "Optional: make the big-end and cap bore 24 and the main cap seat 26, or the shells' outer radii 22 and 30.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L02-F483",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "figures.css .fig-engine svg; 680-unit viewBoxes (exploded-view, equal-displacement) and photo-figures.js",
+              "description": "Re-checked (former FIG-L02-F448/F439), still present; the code is unchanged. Exploded-view labels are 13 viewBox units in a 680-unit viewBox: 7.3 px at the 382 px drawing width measured here, about 6 px on a 375 px phone. 'Follow the push' and the names practice ask the learner to match names to these labels.",
+              "evidence": "Rendered staging L02.html at 439x557: exploded-view svg 382 px wide, viewBox 0 0 680 714, label font-size 13 (getComputedStyle).",
+              "correction": "Scale the label text up for narrow widths (or move labels into an HTML key on phones).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F484",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l02-figures.js leverArm() leaders",
+              "description": "Re-checked (former FIG-L02-F449/F440), still present: at 30 deg the Crankpin leader crosses the lever arm and the dashed line of the rod's push, right where the learner is told to look.",
+              "evidence": "Screenshot of the lever-arm figure at 30 deg on the staging page.",
+              "correction": "Route the crankpin leader away from the crank-axis side, or move the label for angles where it crosses.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F485",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l02-figures.js STEPS[4] (step 5, Crankpin) and the step's marks",
+              "description": "The new step 5 ('It takes the push, one crank radius away from the crankshaft's center line') is clear and no longer gives a condition for turning, so the misreading recorded as F474/F475/F476 is gone. Small point: during step 5 only the crankpin is lit; the two things the sentence refers to, the brass 'Crank radius' line and the 'Crankshaft center line', are dimmed with the rest, and the lesson defines crank radius only in the bullet after the drawing. A novice can still find both labels.",
+              "evidence": "Staging page, Follow the push step 5: fig-hot only on data-part=crankpin; radius and centerLine dimmed (screenshot).",
+              "correction": "Optionally light 'radius' and 'centerLine' with the crankpin in step 5.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F486",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js names(): 'N left in this round'",
+              "description": "In each group's Name round the current group's names are asked twice, but the counter counts distinct names still queued, so it does not move after the first correct answer to each: in the exploded view group 3 it read '4 left' for four answers in a row, in the photo sets '3 left' or '4 left' three or four times. A learner may think the answer did not count.",
+              "evidence": "names-practice.js line ~453: queue.filter(x => !x.extra).length; observed on the staging page in exploded-view group 3 and every photo set.",
+              "correction": "Count remaining questions (sum of need) rather than remaining names, or word it 'names left'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F487",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.css .fig-exploded .fig-engine svg (max-height 760px) with the 'Follow the push' line under it",
+              "description": "Re-checked (former FIG-L02-F444): at 439x557 the marked piston and the step 1 sentence fit together (517 px apart), but on a wider, shorter window the drawing grows toward 760 px and the reader scrolls between mark and sentence for the first steps.",
+              "evidence": "Measured: piston top to step text bottom 517 px at 382 px drawing width.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F488",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "exploded-view practice in Find/Name on a narrow window",
+              "description": "The sticky practice panel (prompt, previous answer's line, buttons) takes about 40% of a 557 px high window and covers the top of the drawing (the piston) while lower parts are asked; the learner scrolls. Works, but tight on a short screen.",
+              "evidence": "Staging page screenshots during group 2 Find.",
+              "correction": "None required; consider a shorter confirmation line on narrow screens.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F489",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "equalDisplacement() default state text",
+              "description": "Re-checked (former FIG-L02-F456), still present: the state text gives the verdict ('gas force x lever arm comes out the same') before 'Lay one rectangle on the other' is pressed, and still says gas force x lever arm without the step to rod force (F454).",
+              "evidence": "Staging page state text before and after the move.",
+              "correction": "Let the move deliver the verdict.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F490",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() on-drawing label 'Original floor / 100 x 100 = 10000 / 100%'",
+              "description": "Re-checked (former FIG-L02-F461), still present: the drawing's own label works out the floor as side x side with no pi/4, the misconception Q09's rubric looks for; the stand-in explanation is in the caption, the state text and the second panel.",
+              "evidence": "Staging page svg text of swept-floor.",
+              "correction": "Label the square 'Square stand-in for the floor' on the drawing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F491",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "l02-figures.js sweptFloor() state text 'pi/4 is that share. It is not the corner piece.'",
+              "description": "Re-checked (former FIG-L02-F462), still present: corrects a confusion the lesson never raises.",
+              "evidence": "Staging page state text at 1%, 5%, 10%.",
+              "correction": "Drop the second sentence.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F492",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "swept-floor 1%/5%/10% moves vs assessments/L02.json Q11(a)",
+              "description": "Correction to carried FIG-L02-F464: Q11(a) does change the bore (8% wider) as well as the crank radius, so the swept-floor figure rehearses Q11(a)'s first step (square the bore factor) with other numbers (1, 5, 10% giving 2.01, 10.25, 21%). Not a leak: the lesson's own table already gives 'bore 10% wider, piston area 21% larger', and 8% and the combination with the shorter stroke are not shown.",
+              "evidence": "Q11 prompt (bore 8% wider, crank radius 12% shorter); swept-floor readouts on the staging page.",
+              "correction": "Update the carried note's reasoning; no change to the figure needed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F493",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lever-arm state text and exploded-view 'Follow the push' / ordered practice pass vs Q07, Q08",
+              "description": "Re-checked (F446, F451, F460, F467): lever-arm at 0/180 deg says 'no lever arm, so no torque, however hard the gas pushes' and at 74 deg 'square to the crank ... largest', the substance of Q08; Follow the push and the last ordered pass plus closing line give Q07's force path. All of it is the lesson's own Core definitions/Core mechanism text, so it is rehearsal with the page open, not a leak; Q07/Q08 stay independent evidence only when asked with the page closed or in a later session (METHOD section 3). Step 5's new wording gives nothing extra toward Q08.",
+              "evidence": "Staging page state texts; L02.md Core mechanism 2-3; Q07, Q08 prompts.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F494",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "crank-end-on readout '2r (the stroke)' and 'Lay the radius on the stroke' vs Q07 (first part)",
+              "description": "Re-checked (F452, F463): shows stroke = 2r with no numbers, the lesson's own definition. Not a leak.",
+              "evidence": "Staging page readout and the move's end text 'The crank radius fits exactly twice ... stroke = 2r'.",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F495",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Carried, unchanged, not re-checked by this reviewer in detail",
+              "description": "FIG-L02-F445 (repeated 'about' lines), F453 (flywheel a pale strip at crop edge), F455 (no rod bolts drawn), F457 (long leaders in equal-displacement), F458 (line of push hidden under the rod from 90 deg), F459 (two exploded-view leaders cross part edges), F465 (crankpin label crossed by the path circle; the 'Lay the radius' move's first r copy also crosses the label while moving), F466 (aria-live on the angle readout, still present at l02-figures.js:770, not tried with a screen reader), F468 (Meet labels 'Big end, top half', 'Rod bearing shell, upper/lower' vs practice names; still on the drawing), F469 (brass crank-radius line visible during Find/Name; seen), F470 (practice long for one sitting), F471 (crank throw one dot in Meet; seen), F473 (crankshaft photo about 255 px wide; seen).",
+              "evidence": "Carried by id per NOTES.md; items marked 'seen' were observed on the staging page.",
+              "correction": "As in the original findings.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L02-F496",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-16T20:06:21+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "0c7f9b3cfd29ec30035d0e13def0f05485ba579d9a15b362393f4aa2e832024e",
+        "notes": "",
+        "open_findings": [
+          "FIG-L02-F477",
+          "FIG-L02-F478",
+          "FIG-L02-F479",
+          "FIG-L02-F480",
+          "FIG-L02-F481",
+          "FIG-L02-F482",
+          "FIG-L02-F483",
+          "FIG-L02-F484",
+          "FIG-L02-F485",
+          "FIG-L02-F486",
+          "FIG-L02-F487",
+          "FIG-L02-F488",
+          "FIG-L02-F489",
+          "FIG-L02-F490",
+          "FIG-L02-F491",
+          "FIG-L02-F492",
+          "FIG-L02-F493",
+          "FIG-L02-F494",
+          "FIG-L02-F495",
+          "FIG-L02-F496"
+        ]
+      }
     }
   ]
 }

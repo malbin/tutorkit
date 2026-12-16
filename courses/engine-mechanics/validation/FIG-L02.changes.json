@@ -1,73 +1,14 @@
 {
   "artifact": "FIG-L02",
-  "since": "82f96f7",
-  "note": "Round-1 fixes since 82f96f7 (the commit recording review round 1); the approved base 106bf9c stays with the tool. FIG-L02-F436/F437/F443: 'Follow the push' step 4 marks and names the upper bearing shell and gives the push to the rod's half of the big end; steps 5 and 6 no longer say the push turns the crankshaft in the position drawn (TDC), without saying what happens there (Q08). Equal-displacement state text and tooltip claim only what the drawing shows (C07). figures.json is shared: its changed lines in this revision are FIG-L01's, listed here as framing and mapped in FIG-L01's manifest.",
+  "since": "50df131",
+  "note": "Correction after round 3 (FAIL). 'Follow the push' step 5 states only that the crankpin takes the push one crank radius away from the crankshaft's center line. A full review follows, because the latest decision was not an approval.",
   "changes": [
     {
-      "text": "[[\"bigEnd\", \"rodShellU\", \"rodCap\"], \"Big end, rod bearing and rod cap\"",
-      "claims": [
-        "FIG-L02-C24",
-        "FIG-L02-C04"
-      ],
-      "why": "Step 4 (F436)."
-    },
-    {
-      "text": "[[\"crankpin\"], \"Crankpin\", \"It is held off the line the crankshaft turns about: the push can turn the crankshaft only when the crankpin is off to one side.\"]",
+      "text": "It takes the push, one crank radius away from the crankshaft's center line.",
       "claims": [
         "FIG-L02-C24"
       ],
-      "why": "Step 5 (F437, F443)."
-    },
-    {
-      "text": "\"Its two side pieces hold the crankpin out from the main journals, and any turning effect passes through them to the journals.\"",
-      "claims": [
-        "FIG-L02-C24"
-      ],
-      "why": "Step 6 (F443)."
-    },
-    {
-      "text": "the gas turns both cranks equally hard.\"]",
-      "claims": [
-        "FIG-L02-C07"
-      ],
-      "why": "Tooltip: only in the position drawn, at the same pressure, before friction."
-    },
-    {
-      "text": "In the position drawn, gas force × lever arm comes out the same",
-      "claims": [
-        "FIG-L02-C07"
-      ],
-      "why": "State text, same limits."
-    },
-    {
-      "text": "\"about\": \"One common layout, with the camshaft in the block. Not to scale:",
-      "framing": true,
-      "why": "figures.json is shared: this line is FIG-L01's and is mapped in FIG-L01's manifest; nothing in FIG-L02 changed with it."
-    },
-    {
-      "text": "\"about\": \"One layout of many, not to scale: here the gears are on the front of the block,[^6]",
-      "framing": true,
-      "why": "figures.json is shared: this line is FIG-L01's and is mapped in FIG-L01's manifest; nothing in FIG-L02 changed with it."
-    },
-    {
-      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lines up again. Then put the camshaft gear in one tooth ahead",
-      "framing": true,
-      "why": "figures.json is shared: this line is FIG-L01's and is mapped in FIG-L01's manifest; nothing in FIG-L02 changed with it."
-    },
-    {
-      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361",
-      "framing": true,
-      "why": "figures.json is shared: this line is FIG-L01's and is mapped in FIG-L01's manifest; nothing in FIG-L02 changed with it."
-    },
-    {
-      "text": "\"about\": \"The valve timing is typical,[^4]",
-      "framing": true,
-      "why": "figures.json is shared: this line is FIG-L01's and is mapped in FIG-L01's manifest; nothing in FIG-L02 changed with it."
-    },
-    {
-      "text": "\"after_text\": \"How many degrees depends on how many teeth the camshaft gear has\"",
-      "framing": true,
-      "why": "figures.json is shared: this line is FIG-L01's and is mapped in FIG-L01's manifest; nothing in FIG-L02 changed with it."
+      "why": "The old sentence gave a wrong condition for when the push turns the crankshaft."
     }
   ]
 }

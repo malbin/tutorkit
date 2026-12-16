@@ -1,48 +1,21 @@
 {
   "artifact": "L02",
-  "since": "82f96f7",
-  "note": "Round-1 fixes since 82f96f7 (the commit recording review round 1); the approved base 1a0bd80 stays with the tool. L02-F249/F255: the page's objective line carries L02-O4 v2. L02-F256: a tutor practice question on torque and power (claim L02-C47), with other numbers, cue and case than Q57. L02-F252: half a sentence on the radian. Claim ledger (no page line): L02-F250 stale texts C06, C11, C14, C28, C44 updated; L02-F251 C45 split into the sourced relations (C45, verified) and the computed table and example (new C48, reasoning).",
+  "since": "8456701",
+  "note": "Round-2 fixes since 8456701 (the commit recording review round 2); the approved base stays with the tool. The tutor practice on torque and power no longer combines a change of speed with the wider bore (it ran through Q57's steps) and gives its torque at 2200 rpm only. No learner text on the page changed.",
   "changes": [
     {
-      "text": "- **L02-O4.** Predict and work out what a change in cylinder pressure, bore, stroke, speed or clearance volume does",
-      "framing": true,
-      "why": "Objective line in plain words for L02-O4 v2 (curriculum); states no engine fact."
-    },
-    {
-      "text": "- **Average torque.** Work = torque × angle, with the angle in radians, a unit of angle like the degree (L03 says more).",
-      "claims": [
-        "L02-C11",
-        "L02-C45"
-      ],
-      "why": "Half a sentence on the radian (F252)."
-    },
-    {
-      "text": "**Guided practice: torque and power.** A tractor engine's plate gives 45 kW at 2200 rpm (illustrative numbers).",
+      "text": "- *Then:* another engine is the same except that its bore is 5% wider.",
       "claims": [
         "L02-C47"
       ],
-      "why": "New tutor practice (F256)."
+      "why": "The speed change is dropped; the mean effective pressure is stated as the same at 2200 rpm."
     },
     {
-      "text": "- *Find:* the average torque at 2200 rpm, in newton-meters.",
+      "text": "have them turn the wider bore into a factor before multiplying",
       "claims": [
         "L02-C47"
       ],
-      "why": "Practice step."
-    },
-    {
-      "text": "- *Then:* the engine is rebuilt with a bore 5% wider and set to run 10% faster at full power, 2420 rpm.",
-      "claims": [
-        "L02-C47"
-      ],
-      "why": "Practice step."
-    },
-    {
-      "text": "Ask which formula runs from power back to torque before the learner calculates",
-      "claims": [
-        "L02-C47"
-      ],
-      "why": "Tutor cue and worked numbers: 195 N m; 215 N m; 54.6 kW."
+      "why": "Tutor's answer: 195 N m, 215 N m, 49.6 kW at 2200 rpm, re-solved by script."
     }
   ]
 }
