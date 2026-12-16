@@ -1,6 +1,6 @@
 // The lesson page's own behaviour. Before it, lesson_page.py puts FIGURE_JS, markTerms and autoplayFigures from build_site.py, and build_site's
 // wording of the tutor messages (chunkPrompts, tiePrompts, HINT), which read the object `data`. FIGS and TERMS are the figures and
-// glossary words of this page. Nothing is stored except the reader's light or dark choice.
+// glossary words of this page. Nothing is stored except the reader's light or dark choice (theme.js).
 (() => {
   const art = document.getElementById("lesson");
   markTerms(art, TERMS);
@@ -47,12 +47,7 @@
   });
   document.addEventListener("click", () => { if (pinned) hide(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !tip.hidden) hide(); });
-  // light or dark: starts as the system has it; the reader's choice is kept in this browser only
-  const root = document.documentElement, tb = document.querySelector(".theme"), sys = matchMedia("(prefers-color-scheme: dark)");
-  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : sys.matches;
-  const name = () => { tb.querySelector(".theme-t").textContent = dark() ? "Light mode" : "Dark mode"; };
-  tb.addEventListener("click", () => { root.dataset.theme = dark() ? "light" : "dark"; name(); try { localStorage.setItem("lesson-theme", root.dataset.theme); } catch (e) {} });
-  sys.addEventListener("change", name); new MutationObserver(name).observe(root, { attributes: true, attributeFilter: ["data-theme"] }); name();
+  // light or dark: theme.js, in the head of the page, the same on every page of the site
   // contents: the open rail beside the text, or a closed box above it on a narrow screen
   const toc = document.querySelector(".toc"), narrow = matchMedia("(max-width: 1180px)"), fit = () => { toc.open = !narrow.matches; };
   fit(); narrow.addEventListener("change", fit); toc.addEventListener("click", e => { if (narrow.matches && e.target.closest("a")) toc.open = false; });

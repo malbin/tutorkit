@@ -1,6 +1,7 @@
 """The page design (build_site SHEET_CSS, LESSON_CSS, FIGURE_TOKENS, tagBlocks): every page declares its character set, figures
 keep their own colours, the symbols are decoration beside words, "Caution" marks only the lines that say values come from
-the manual, the builder's rules name no subject, and pages load nothing new from outside.
+the manual, the builder's rules name no subject, pages load nothing new from outside, the index, About and practice pages use the
+design system of the hand-laid lesson pages, and one light or dark choice holds on every page.
 
 The tagging rules run in the browser; the fixture tests run them on small pages in a headless browser (skipped without one).
 """
@@ -374,6 +375,149 @@ class FiguresOnThePage(unittest.TestCase):
     def test_never_with_reduced_motion(self):
         before = self.reduced["steps"][:self.reduced["steps"].index(["plays in view again", "Play Play"]) + 1]   # up to the reader's own press
         self.assertEqual({s for _, s in before}, {"Play Play"}, self.reduced["steps"])
+
+
+class SitePages(unittest.TestCase):
+    """The index, About and practice pages in the design system of the hand-laid lesson pages (tools/page/lesson.css and
+    site.css), and one light or dark choice for every page (tools/page/theme.js)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.pages = {}
+        for d in study.domains():
+            build_site.build(d, Path(cls.tmp.name) / d)
+            for p in sorted((Path(cls.tmp.name) / d).rglob("*.html")):
+                cls.pages[f"{d}/{p.relative_to(Path(cls.tmp.name) / d).as_posix()}"] = p.read_text(encoding="utf-8")
+
+    def site(self):
+        return {n: p for n, p in self.pages.items() if n.endswith(("/index.html", "/about.html", "-practice.html"))}
+
+    def test_every_page_reads_the_choice_before_it_is_drawn(self):
+        """theme.js is in the head of every page, once, before any style, so no page shows the other theme first."""
+        script = build_site.theme_script()
+        self.assertIn('"lesson-theme"', script)
+        for name, page in self.pages.items():
+            with self.subTest(page=name):
+                head = page.split("</head>")[0]
+                self.assertEqual(page.count(script), 1)
+                self.assertIn(script, head)
+                self.assertLess(head.index(script), head.index("<style"))
+
+    def test_the_choice_is_kept_by_one_piece_of_code(self):
+        kit = build_site.PAGE_KIT
+        for f in ("shell.html", "lesson.js", "site.css", "lesson.css"):
+            self.assertNotIn("localStorage", (kit / f).read_text(encoding="utf-8"), f)
+        self.assertNotIn("localStorage", build_site.PAGE_JS + build_site.FIGURE_JS)
+
+    def test_a_forced_theme_has_colours_wherever_the_system_setting_has_them(self):
+        """Old-layout lesson pages and their figures as well: each dark rule for the system setting yields to a light choice,
+        and a dark choice has rules of its own."""
+        for name, page in self.pages.items():
+            css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", page, re.S)) + "\n".join(re.findall(r"<script>(.*?)</script>", page, re.S))
+            with self.subTest(page=name):
+                media = list(re.finditer(r"@media \(prefers-color-scheme: dark\)\s*\{\s*([^{]*)\{", css))
+                self.assertTrue(media)
+                for m in media:
+                    self.assertTrue(all(':not([data-theme="light"])' in s for s in re.split(r",(?![^()]*\))", m.group(1))), m.group(1))
+                self.assertGreaterEqual(css.count('[data-theme="dark"]'), len(media))
+
+    def test_site_pages_use_the_design_system_and_its_button(self):
+        site_css = (build_site.PAGE_KIT / "site.css").read_text(encoding="utf-8")
+        for name, page in self.site().items():
+            with self.subTest(page=name):
+                self.assertIn(site_css, page)
+                self.assertIn((build_site.PAGE_KIT / "lesson.css").read_text(encoding="utf-8"), page)
+                self.assertIn(build_site.THEME_BUTTON, page)
+                self.assertRegex(page, r'<div class="page shell site (?:index|about|practice)">')
+                for old in ('class="crumbs"', 'class="duration"', 'class="index-grid"'):          # the old frame is gone
+                    self.assertFalse(old in page, old)
+
+    def test_site_css_holds_no_raw_values(self):
+        """As below the tokens of lesson.css (lesson_page.sheet): colours, sizes, spaces and radii come from the tokens."""
+        for n, line in enumerate((build_site.PAGE_KIT / "site.css").read_text(encoding="utf-8").split("\n"), 1):
+            body = re.sub(r"var\([^)]*\)", "", line.split("{", 1)[-1] if "{" in line else line)
+            if body.lstrip().startswith(("/*", "*")) or "{" not in line and not body.strip().endswith(("}", ";")):
+                continue
+            bad = re.findall(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(|(?<![\w-])(?:white|black)(?![\w-])", body)
+            bad += re.findall(r"(?<![\w-])(?:font-size|line-height|font):\s*[^;]*?\b\d+(?:\.\d+)?(?:px|rem|em|pt)\b", body)
+            bad += re.findall(r"(?<![\w-])(?:margin|padding|gap|row-gap|column-gap|top|left|right|bottom|inset|scroll-margin)[\w-]*:\s*[^;]*?(?<![\w.(-])[1-9]\d*(?:\.\d+)?(?:px|rem|em)\b", body)
+            bad += re.findall(r"border-radius:\s*[^;]*?\b[1-9]\d*(?:px|rem|em)\b", body)
+            self.assertFalse(bad, f"site.css line {n}: {line.strip()[:100]}")
+
+
+# Run in the head of a built page before theme.js: sets up the case, then after load presses the button and reports.
+THEME_RUN = r"""<script>
+const CASE = %s;
+if (CASE.storage === "blocked") Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } });
+else if (CASE.storage === null) localStorage.removeItem("lesson-theme"); else localStorage.setItem("lesson-theme", CASE.storage);
+addEventListener("load", () => {
+  const r = document.documentElement, b = document.querySelector(".theme"), bg = () => getComputedStyle(document.body).backgroundColor;
+  const out = { first: r.dataset.theme || null, firstBg: bg() };
+  if (b) { out.label = b.querySelector(".theme-t").textContent; b.click(); }
+  setTimeout(() => {
+    out.after = r.dataset.theme || null; out.afterBg = bg(); out.afterLabel = b ? b.querySelector(".theme-t").textContent : null;
+    try { out.stored = localStorage.getItem("lesson-theme"); } catch (e) { out.stored = "unavailable"; }
+    const pre = document.createElement("pre"); pre.id = "theme-run"; pre.textContent = JSON.stringify(out); document.body.append(pre);
+  }, 50);
+});
+</script>"""
+LIGHT_GROUND, DARK_GROUND = "rgb(238, 240, 238)", "rgb(22, 27, 29)"
+
+
+def theme_run(folder, page, case, dark_system):
+    page = re.sub(r"<link [^>]*https?://[^>]*>", "", page).replace(f'<script src="{build_site.MARKED}"></script>', "")
+    page = page.replace("<head>\n", "<head>\n" + THEME_RUN % json.dumps(case), 1)
+    path = Path(folder) / "theme.html"
+    path.write_text(page, encoding="utf-8")
+    dom = subprocess.run([BROWSER, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions", "--host-resolver-rules=MAP * ~NOTFOUND",
+                          f"--blink-settings=preferredColorScheme={0 if dark_system else 1}", f"--user-data-dir={Path(folder) / 'profile-theme'}",
+                          "--virtual-time-budget=2000", "--dump-dom", path.as_uri()], capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
+    m = re.search(r'<pre id="theme-run">(.*?)</pre>', dom, re.S)
+    if not m:
+        raise AssertionError("the page did not finish: " + dom[-300:])
+    return json.loads(build_site.html.unescape(m.group(1)))
+
+
+@unittest.skipUnless(BROWSER, "no Edge, Chrome or Chromium found (set PRACTICE_BROWSER to its path)")
+class ThemeInABrowser(unittest.TestCase):
+    """One page of each kind: a stored choice wins over the system setting, nothing stored follows the system, the button
+    stores its choice, and without localStorage the button still works on the page."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        cls.addClassCleanup(cls.tmp.cleanup)
+        d = study.domains()[0]
+        out = Path(cls.tmp.name) / "site"
+        build_site.build(d, out)
+        hand = [p for p in sorted(out.glob("L*.html")) if 'class="shell"' in p.read_text(encoding="utf-8") and "practice" not in p.name]
+        old = [p for p in sorted(out.glob("L*.html")) if 'class="layout"' in p.read_text(encoding="utf-8")]
+        cls.pages = {p.name: p.read_text(encoding="utf-8") for p in [out / "index.html", out / "about.html", *sorted(out.glob("*-practice.html"))[:1], *hand[:1], *old[:1]]}
+
+    def test_cases(self):
+        for name, page in self.pages.items():
+            button = 'class="theme"' in page
+            with self.subTest(page=name, case="stored light, dark system"):
+                r = theme_run(self.tmp.name, page, {"storage": "light"}, True)
+                self.assertEqual((r["first"], r["firstBg"]), ("light", LIGHT_GROUND))
+                if button:
+                    self.assertEqual(r["label"], "Dark mode")
+                    self.assertEqual((r["after"], r["afterBg"], r["afterLabel"], r["stored"]), ("dark", DARK_GROUND, "Light mode", "dark"))
+            with self.subTest(page=name, case="nothing stored, dark system"):
+                r = theme_run(self.tmp.name, page, {"storage": None}, True)
+                self.assertEqual((r["first"], r["firstBg"]), (None, DARK_GROUND))
+                if button:
+                    self.assertEqual((r["label"], r["after"], r["afterBg"], r["stored"]), ("Light mode", "light", LIGHT_GROUND, "light"))
+            with self.subTest(page=name, case="stored dark, light system"):
+                r = theme_run(self.tmp.name, page, {"storage": "dark"}, False)
+                self.assertEqual((r["first"], r["firstBg"]), ("dark", DARK_GROUND))
+            with self.subTest(page=name, case="no localStorage"):
+                r = theme_run(self.tmp.name, page, {"storage": "blocked"}, False)
+                self.assertEqual((r["first"], r["firstBg"], r["stored"]), (None, LIGHT_GROUND, "unavailable"))
+                if button:
+                    self.assertEqual((r["after"], r["afterBg"], r["afterLabel"]), ("dark", DARK_GROUND, "Light mode"))
 
 
 def tip_colours(folder, css, theme):

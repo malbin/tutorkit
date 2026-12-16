@@ -67,6 +67,22 @@ TOOL_NAME = "tutorkit"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">')
 
+# The look shared with the hand-laid lesson pages (tools/page): the design system's sheet, the sheet of the pages around the
+# lessons (index, About, names practice), and the light or dark choice, which every page reads in its <head> so that a choice
+# made on one page shows on all of them without a flash of the other theme.
+PAGE_KIT = Path(__file__).resolve().parent / "page"
+
+
+def theme_script():
+    return "<script>" + (PAGE_KIT / "theme.js").read_text(encoding="utf-8").strip() + "</script>"
+
+
+def site_css():
+    return (PAGE_KIT / "lesson.css").read_text(encoding="utf-8") + (PAGE_KIT / "site.css").read_text(encoding="utf-8")
+
+
+THEME_BUTTON = '<button type="button" class="theme"><span aria-hidden="true">&#9680;</span> <span class="theme-t">Dark mode</span></button>'
+
 # Every page says its character set first, so that "0°" and the like show as written also when a page is opened from disk.
 CHARSET = '<meta charset="utf-8">'
 
@@ -99,7 +115,7 @@ NO_PROMPT = ["References"]
 TUTOR_LINES = ["Curriculum status", "Duration", "Prerequisite lessons", "Where it connects"]
 
 PAGE_CSS = """
-/* The page frame shared by every page (lesson, practice, index, About). SHEET_CSS (all pages) and LESSON_CSS (lesson pages)
+/* The page frame of the generated (old-layout) lesson pages. SHEET_CSS and LESSON_CSS
    follow it and set the type, grid and spacing; FIGURE_TOKENS gives the figures back their own colours.
    The figure scripts use --bg, --panel, --ink, --muted, --line, --brass and --display: inside a figure those keep the values in
    FIGURE_TOKENS. Rules for the page frame use child selectors (article > ...) where a figure inside the article could otherwise be touched.
@@ -2138,27 +2154,6 @@ def practice_anchors(figure):
             for i, p in enumerate(sets)]
 
 
-PRACTICE_CSS = """
-.page { max-width: calc(var(--vf-wide) + 2 * var(--vf-over)); padding-top: var(--s6); padding-bottom: var(--s7); }
-.lead { max-width: var(--vf-text); margin: 0 0 var(--s4); }
-.jump { max-width: var(--vf-text); margin: 0 0 var(--s3); padding: var(--s3) 0; border: 0; border-top: 1px solid var(--vf-edge); border-bottom: 1px solid var(--vf-edge); background: none; font-size: var(--t-small); }
-.jump .label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.jump ol { margin: 4px 0 0; padding-left: 26px; display: grid; gap: 2px; }
-.jump li { margin: 0; } .jump a { display: inline-block; padding: 4px 0; }
-#practice > h2 { font: 600 var(--t-lead)/1.3 var(--body); letter-spacing: -.01em; color: var(--ink); margin: var(--s5) 0 var(--s3); padding: 0; border: 0; max-width: none; }
-article h2 .in-lesson { font-family: var(--body); font-size: var(--t-small); font-weight: 400; }
-#practice > .fig-fold { border-color: var(--line); border-radius: 12px; box-shadow: none; }
-.fig-fold.set { scroll-margin-top: 8px; margin: 12px 0; }
-.fig-fold.set > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 28px; }
-.fig-fold.set > summary::before { content: "+"; font-family: var(--mono); color: var(--brass); width: 12px; }
-.fig-fold.set[open] > summary::before { content: "\\2212"; }
-.fig-fold.set .set-n { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.fig-fold.set[open]:has(.np-on) .set-title { display: none; }
-/* the box's own summary already names the figure: its title is not repeated inside */
-.fig-fold.set > .fig-block > header .fig-title { display: none; }
-@media (max-width: 560px) { .fig-fold.set { padding: 0 6px; } .fig-fold.set > .fig-block { padding: 10px; } }
-"""
-
 # The practice page: every set sits in a box of its own; one box is open at a time, with its practice already started.
 # Starting a set presses the same button as on the lesson page, so the practice itself is names-practice.js unchanged.
 PRACTICE_JS = r"""
@@ -2237,7 +2232,7 @@ def practice_page(domain, folder, course, lesson, cache=None, sources=None, link
                 for h, figs in practice_sections(folder, course, lesson)]
     figures = [f for _, figs in sections for f in figs]
     wanted = {f["id"] for f in figures}
-    _, js, css = figure_assets(folder, sets)
+    _, js, _ = figure_assets(folder, sets)
     photos = photo_data(sources or folder / "sources" / "files", [f for s in sets for f in s.get("figures", []) if f["id"] in wanted],
                         Path(cache or (study.ROOT / "site" / ".cache")) / "photos", tracked=folder / "visuals" / "photos")
     photos = numbers.data(photos, here)
@@ -2270,22 +2265,34 @@ def practice_page(domain, folder, course, lesson, cache=None, sources=None, link
                         f'<summary>{more}<span class="set-n">{count}</span> <span class="set-title">{html.escape(f["title"])}</span></summary></details>')
     data = {"figures": figures, "sets": page_sets}
     all_lessons = f' <a href="{INDEX_FILE}">All lessons</a>' if links else ""
+    course_title = html.escape(course["title"])
+    import lesson_page as hand                              # here, not at the top: lesson_page imports this module
+    # the figures as the hand-laid lesson pages show them: inside #lesson, with the figure styles as lesson_page.py scopes them
     return f"""{CHARSET}
 <title>{html.escape(f"{name}: Practice the names")}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {FONTS}
-<style>{PAGE_CSS}{FIGURE_TOKENS}{SHEET_CSS}
-{''.join(css)}{PRACTICE_CSS}</style>
-<div class="page">
-  <div class="crumbs">{html.escape(course["title"])} · {numbers.place(here)}</div>
-  <h1>Practice the names</h1>
-  <p class="lead">The names from <a href="{here}.html">{html.escape(f"{name}: {lesson_title}")}</a>, without the lesson text.{all_lessons}</p>
-  <nav class="jump" id="practice-sets" aria-label="Practice sets"><div class="label">On this page</div><ol>{''.join(jump)}</ol></nav>
+{theme_script()}
+<style>{hand.figure_css(folder)}</style>
+<style>{site_css()}</style>
+<div class="page shell site practice">
+<nav class="rail" aria-label="Where you are">
+  <p class="rail-course">{f'<a href="{INDEX_FILE}">{course_title}</a>' if links else course_title}</p>
+  <p class="rail-lesson">{numbers.place(here)}</p>
+  {THEME_BUTTON}
+</nav>
+<main id="lesson">
+  <header>
+    <h1>Practice the names</h1>
+    <p class="lead">The names from <a href="{here}.html">{html.escape(f"{name}: {lesson_title}")}</a>, without the lesson text.{all_lessons}</p>
+  </header>
+  <nav class="jump" id="practice-sets" aria-label="Practice sets"><p class="label">On this page</p><ol>{''.join(jump)}</ol></nav>
   <article id="practice">
 {chr(10).join(body)}
   </article>
   {page_footer(course, links)}
+</main>
 </div>
 <script type="application/json" id="lesson-data">{esc_json(data)}</script>
 {photo_script}<script>{numbers.script(chr(10).join(js), here)}</script>
@@ -2327,6 +2334,7 @@ def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {FONTS}
+{theme_script()}
 <style>{PAGE_CSS}{FIGURE_TOKENS}{SHEET_CSS}{LESSON_CSS}
 {''.join(css)}</style>
 <div class="page">
@@ -2355,101 +2363,6 @@ def lesson_page(domain, folder, course, lesson, cache=None, sources=None, links=
 """
 
 
-INDEX_CSS = """
-/* The course's front page on the same sheet: the intro on the reading edge, each module's name on the label edge with its
-   lessons beside it, and getting started in the column to the right. No cards or boxes: hairlines and the two edges. */
-.index-page { max-width: calc(var(--vf-wide) + 64px + 320px); padding-top: var(--s6); padding-bottom: var(--s7);
-  padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
-.index-grid { display: grid; grid-template-columns: var(--vf-wide) 320px; column-gap: 64px; align-items: start; }
-.index-grid > .intro { grid-column: 1; grid-row: 1; }
-.index-grid > .start { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 40px; }
-.index-grid > .lessons { grid-column: 1; grid-row: 2; }
-.intro > p { margin: 0 0 var(--s3) calc(var(--vf-label) + var(--vf-gap)); max-width: var(--vf-text); }
-.intro .goal { font-size: var(--t-lead); line-height: 1.42; color: var(--ink); letter-spacing: -.005em; margin-bottom: var(--s4); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.index-page h2 { font: 600 var(--t-h2)/1.15 var(--body); letter-spacing: -.015em; color: var(--ink); margin: var(--s6) 0 var(--s3); padding: 0; border: 0; }
-.lessons .order { margin: 0 0 var(--s4) calc(var(--vf-label) + var(--vf-gap)); color: var(--muted); font-size: var(--t-small); }
-.mod { display: grid; grid-template-columns: var(--vf-label) minmax(0, var(--vf-text)); column-gap: var(--vf-gap); align-items: start;
-  border-top: 1px solid var(--vf-edge); padding-top: var(--s3); margin-bottom: var(--s5); }
-.mod > * { grid-column: 2; }
-.module { grid-column: 1; grid-row: 1 / span 2; font: 500 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; padding-right: 32px; }
-.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.lesson { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 0; padding: 0 0 var(--s3); margin: 0 0 var(--s3) -40px; position: relative;
-  border-bottom: 1px solid var(--vf-hair); }
-.lesson:last-child { border-bottom: 0; margin-bottom: 0; }
-.lesson .num { grid-row: 1 / span 3; font: 500 13px/2.6 var(--mono); color: var(--brass-ink); font-variant-numeric: tabular-nums; }
-.lesson-title { margin: 0; font: 600 var(--t-lead)/1.3 var(--body); letter-spacing: -.01em; text-wrap: balance; }
-.lesson-title a { color: var(--ink); text-decoration: none; }
-.lesson-title a::after { content: ""; position: absolute; inset: 0; }
-.lesson-title a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
-.lesson-title a:focus-visible { outline: none; }
-.lesson:has(.lesson-title a:focus-visible) { outline: 2px solid var(--brass); outline-offset: 4px; border-radius: 3px; }
-.lesson .info { grid-column: 2; margin-top: 2px; }
-.lesson .sub { font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.lesson .sets { position: relative; z-index: 1; grid-column: 2; margin-top: var(--s1); font-size: var(--t-small); }
-.lesson .sets > a { font-weight: 500; }
-/* material not written yet: plain entries, no number and no link */
-.planned { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: var(--s2); }
-.planned li { color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
-.planned .label { font: 400 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-.planned .what + .label::before { content: "· "; }
-.start { border-top: 2px solid var(--brass); padding-top: var(--s3); font-size: var(--t-small); line-height: 1.55; }
-.start h2 { font: 600 var(--t-lead)/1.25 var(--body); margin: 0 0 var(--s3); }
-.start h3 { font: 600 var(--t-body)/1.35 var(--body); color: var(--ink); margin: var(--s4) 0 var(--s2); }
-.start h2 + h3 { margin-top: 0; }
-.start p { margin: 0 0 var(--s3); }
-.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; }
-.steps li::before { content: counter(step); font: 500 13px/1 var(--mono); color: var(--brass-ink); }
-.steps code, .start code { font-family: var(--mono); font-size: .9em; color: var(--ink); }
-footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
-@media (max-width: 1339px) {
-  .index-page { max-width: var(--vf-wide); }
-  .index-grid { grid-template-columns: minmax(0, 1fr); }
-  .index-grid > * { grid-column: 1 !important; grid-row: auto !important; position: static !important; }
-  .start { margin-top: var(--s5); max-width: var(--vf-text); margin-left: calc(var(--vf-label) + var(--vf-gap)); }
-}
-@media (max-width: 1039px) {
-  .index-page { max-width: var(--vf-text); padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-  .intro > p, .lessons .order, .start, footer { margin-left: 0; }
-  .mod { display: block; }
-  .module { margin: 0 0 var(--s3); }
-  .lesson { margin-left: 0; grid-template-columns: 32px minmax(0, 1fr); }
-}
-@media (max-width: 740px) {
-  .index-page { padding: var(--s5) max(var(--vf-pad), env(safe-area-inset-right, 0px)) var(--s6) max(var(--vf-pad), env(safe-area-inset-left, 0px)); }
-  .index-page h2 { margin-top: var(--s5); }
-}
-"""
-
-# The About page: headings on the label edge, the text on the reading edge.
-ABOUT_CSS = """
-.about-page { max-width: var(--vf-wide); padding-top: var(--s6); padding-bottom: var(--s7);
-  padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
-#about > * { max-width: var(--vf-text); margin-left: calc(var(--vf-label) + var(--vf-gap)); }
-#about > h2 { max-width: var(--vf-wide); margin: var(--s6) 0 var(--s3); padding: 0; border: 0; display: block; font: 600 var(--t-h2)/1.15 var(--body); letter-spacing: -.015em; color: var(--ink); }
-#about > h2:first-child { margin-top: 0; }
-#about p, #about li { margin-top: 0; margin-bottom: var(--s3); }
-#about ul { list-style: none; padding-left: 0; }
-#about li { position: relative; }
-#about li::before { content: ""; position: absolute; left: -19px; top: .74em; width: 5px; height: 5px; border-radius: 50%; background: var(--vf-edge); }
-#about code { font-family: var(--mono); font-size: .86em; background: none; border: 0; padding: 0; color: var(--ink); }
-.about-page footer { margin-left: calc(var(--vf-label) + var(--vf-gap)); }
-@media (max-width: 1039px) {
-  .about-page { max-width: var(--vf-text); padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-  #about > *, .about-page footer { margin-left: 0; }
-  #about ul { padding-left: 22px; }
-  #about li::before { left: -17px; }
-}
-@media (max-width: 740px) {
-  .about-page { padding: var(--s5) max(var(--vf-pad), env(safe-area-inset-right, 0px)) var(--s6) max(var(--vf-pad), env(safe-area-inset-left, 0px)); }
-  #about > h2 { margin-top: var(--s5); }
-}
-"""
-
-
-
-
 def module_order(course):
     """The course's modules in the decided order (module_order_decision), then any the decision leaves out, in file order."""
     modules = course.get("modules", [])
@@ -2459,9 +2372,10 @@ def module_order(course):
 
 
 def index_page(domain, folder, course, built, practice=()):
-    """The course's front page: what the course is and two ways to study it, then every module in order, with a card for each
-    lesson that has a page and a plain "Not written yet" entry for each lesson without one and each planned topic (from the
-    module's planned_topics), and one for a module with neither. practice: ids of the lessons that have a practice page."""
+    """The course's front page, for two readers: a newcomer (what this is, then how to start) and a returning reader (the
+    lessons, one jump away in the contents beside the page). Every module in order, with a row for each lesson that has a page
+    and a plain "Not written yet" entry for each lesson without one and each planned topic (from the module's planned_topics),
+    and one for a module with neither. practice: ids of the lessons that have a practice page. Design: design/site-pages.md."""
     numbers, modules = ReaderNumbers(course), module_order(course)
     by_id = {m["id"]: m for m in modules}
 
@@ -2470,31 +2384,39 @@ def index_page(domain, folder, course, built, practice=()):
             return l["module_id"]
         return next((m["id"] for m in modules if l["id"] in m.get("lesson_ids", [])), None)
 
-    def card(l):
+    def row(l):
         title = html.escape(numbers.text(l["title"]))
-        info = f'<div class="info"><span class="sub">About {l["time_minutes"]} minutes</span></div>' if l.get("time_minutes") else ""
-        sets = f'<div class="sets"><a href="{practice_file(l["id"])}">Practice the names</a></div>' if l["id"] in practice else ""
+        info = [f"About {l['time_minutes']} minutes"] if l.get("time_minutes") else []
+        if l["id"] in practice:
+            info.append(f'<a href="{practice_file(l["id"])}">Practice the names</a>')
+        info = f'<p class="info">{" · ".join(info)}</p>' if info else ""
         return (f'<li class="lesson"><span class="num"><span class="sr">Lesson </span>{study.lesson_number(course, l["id"])}</span>'
-                f'<h4 class="lesson-title"><a href="{l["id"]}.html">{title}</a></h4>{info}{sets}</li>')
+                f'<h4 class="lesson-title"><a href="{l["id"]}.html">{title}</a></h4>{info}</li>')
 
     def planned(what):
         what = f'<span class="what">{html.escape(what)}</span> ' if what else ""
         return f'<li>{what}<span class="label">Not written yet</span></li>'
 
-    rows = []
+    rows, toc = [], []
     for m in [*modules, None]:                     # None: lessons that belong to no module, after the modules
         lessons = [l for l in course["lessons"] if module_of(l) == (m["id"] if m else None)]
         if m is None and not lessons:
             continue
-        cards = [card(l) for l in lessons if l["id"] in built]
+        lines = [row(l) for l in lessons if l["id"] in built]
         todo = [numbers.text(l["title"]) for l in lessons if l["id"] not in built]
         todo += [numbers.text(PLANNING_NOTE.sub("", t["topic"] if isinstance(t, dict) else str(t)))
                  for t in (m or {}).get("planned_topics", [])]
         if m and not lessons and not todo:
             todo = [""]                            # a module with nothing recorded under it yet
         first = next((study.lesson_number(course, l["id"]) for l in lessons if l["id"] in built), 1)
-        rows.append('<div class="mod">' + (f'<h3 class="module">{html.escape(numbers.text(m["title"]))}</h3>' if m else "")
-                    + (f'<ol class="lesson-list" start="{first}">{"".join(cards)}</ol>' if cards else "")
+        head, mid = "", ""
+        if m:
+            mid, mtitle = "module-" + heading_slug(m["id"]), html.escape(numbers.text(m["title"]))
+            head = f'<h3 class="module">{mtitle}</h3>'
+            if lines:                              # the contents beside the page: the modules that have a lesson to read
+                toc.append(f'<li><a href="#{mid}">{mtitle}</a></li>')
+        rows.append(f'<div class="mod"{f" id={chr(34)}{mid}{chr(34)}" if mid else ""}>' + head
+                    + (f'<ol class="lesson-list" start="{first}">{"".join(lines)}</ol>' if lines else "")
                     + (f'<ul class="planned">{"".join(planned(t) for t in todo)}</ul>' if todo else "") + "</div>")
     first = next((l["id"] for l in course["lessons"] if l["id"] in built), None)
     lesson1 = f'<a href="{first}.html">Lesson 1</a>' if first else "Lesson 1"
@@ -2504,39 +2426,49 @@ def index_page(domain, folder, course, built, practice=()):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{html.escape(numbers.text(course["goal"]))}">
 {FONTS}
-<style>{PAGE_CSS}{SHEET_CSS}{INDEX_CSS}</style>
-<div class="page index-page">
-  <div class="index-grid">
+{theme_script()}
+<style>{site_css()}</style>
+<div class="page shell site index">
+<nav class="rail" aria-label="On this page">
+  {THEME_BUTTON}
+  <ol class="site-toc"><li><a href="#start-h">Getting started</a></li><li><a href="#lessons-h">Lessons</a><ul>{''.join(toc)}</ul></li></ol>
+</nav>
+<main>
   <header class="intro">
     <h1>{title}</h1>
-    <p class="goal">{html.escape(numbers.text(course["goal"]))}</p>
+    <p class="lead goal">{html.escape(numbers.text(course["goal"]))}</p>
     <p class="about">{title} is a course built with <a href="{repo}">{TOOL_NAME}</a>, an open tool that pairs you with an AI tutor. You read one part of a lesson here, then the tutor asks you questions about it.</p>
     <p class="made">{html.escape(made_with_ai(course))} <a href="{ABOUT_FILE}">About this course</a></p>
   </header>
-    <section class="start" aria-labelledby="start-h">
-      <h2 id="start-h">Getting started</h2>
-      <h3>Try it now in a chat app</h3>
-      <p>Nothing to install. Open {lesson1} and read part 1. In the box at the end of it, press "Copy a message for your tutor", choose "ChatGPT or another chat app", and paste the message into ChatGPT, Claude or another chat app. The chat does not keep a record between conversations: at the end it gives you a short summary of your progress to paste in next time.</p>
-      <h3>For a tutor that remembers your progress</h3>
-      <p>Use Claude Code with a copy of the course. It keeps a record of what you have shown you know, on your own computer, from one session to the next.</p>
-      <ol class="steps">
-        <li><span>Sign up for Claude at <a href="https://claude.ai/">claude.ai</a>. Claude Code comes with the paid plans (<a href="https://claude.com/pricing">plans and prices</a>).</span></li>
-        <li><span>Install <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> (its guide shows how to open a terminal if you have never used one), or the <a href="https://claude.com/download">Claude desktop app</a> and use its <a href="https://code.claude.com/docs/en/desktop">Code tab</a>.</span></li>
-        <li><span>Install <a href="https://www.python.org/downloads/">Python</a>. The tutor uses it to keep your records; you never run it yourself.</span></li>
-        <li><span>Get the course: clone <a href="{repo}">the repository</a> with git, or on that page choose Code, then Download ZIP, and unzip it.</span></li>
-        <li><span>Open that folder in Claude Code and type <code>/teach {html.escape(domain)}</code>.</span></li>
-        <li><span>Read part 1 of {lesson1} here, then tell the tutor you have read it.</span></li>
-      </ol>
-    </section>
-    <section class="lessons" aria-labelledby="lessons-h">
-      <h2 id="lessons-h">Lessons</h2>
-      <p class="order">Take them in order: each one builds on the ones before.</p>
-      {''.join(rows)}
-    </section>
-  </div>
+  <section class="start" aria-labelledby="start-h">
+    <h2 id="start-h">Getting started</h2>
+    <h3>Try it now in a chat app</h3>
+    <p>Nothing to install. Open {lesson1} and read part 1. In the box at the end of it, press "Copy a message for your tutor", choose "ChatGPT or another chat app", and paste the message into ChatGPT, Claude or another chat app. The chat does not keep a record between conversations: at the end it gives you a short summary of your progress to paste in next time.</p>
+    <details class="way"><summary><h3>For a tutor that remembers your progress</h3></summary>
+    <p>Use Claude Code with a copy of the course. It keeps a record of what you have shown you know, on your own computer, from one session to the next.</p>
+    <ol class="steps">
+      <li><span>Sign up for Claude at <a href="https://claude.ai/">claude.ai</a>. Claude Code comes with the paid plans (<a href="https://claude.com/pricing">plans and prices</a>).</span></li>
+      <li><span>Install <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> (its guide shows how to open a terminal if you have never used one), or the <a href="https://claude.com/download">Claude desktop app</a> and use its <a href="https://code.claude.com/docs/en/desktop">Code tab</a>.</span></li>
+      <li><span>Install <a href="https://www.python.org/downloads/">Python</a>. The tutor uses it to keep your records; you never run it yourself.</span></li>
+      <li><span>Get the course: clone <a href="{repo}">the repository</a> with git, or on that page choose Code, then Download ZIP, and unzip it.</span></li>
+      <li><span>Open that folder in Claude Code and type <code>/teach {html.escape(domain)}</code>.</span></li>
+      <li><span>Read part 1 of {lesson1} here, then tell the tutor you have read it.</span></li>
+    </ol>
+    </details>
+  </section>
+  <section class="lessons" aria-labelledby="lessons-h">
+    <h2 id="lessons-h">Lessons</h2>
+    <p class="order">Take them in order: each one builds on the ones before.</p>
+    {''.join(rows)}
+  </section>
   <footer><p>These pages save nothing you do. <a href="{ABOUT_FILE}">About this course</a></p></footer>
+</main>
 </div>
 """
+
+
+ABOUT_PARTS = [("what", "What this is"), ("made", "How the lessons are made"), ("values", "Values for a real engine"),
+               ("study", "How to study with a tutor"), ("licences", "Pictures and licences"), ("repository", "The repository")]
 
 
 def about_page(domain, folder, course, built):
@@ -2553,25 +2485,34 @@ def about_page(domain, folder, course, built):
     credits = (f"<p>Some pictures are photos or drawings by other people. Each one carries its credit and licence beside it, and "
                f"the full list is in the repository, in the file <code>courses/{html.escape(domain)}/visuals/photos/CREDITS.md</code>.</p>"
                if credits.exists() else "")
+    h = {k: f'<h2 id="{k}">{t}</h2>' for k, t in ABOUT_PARTS}
+    toc = "".join(f'<li><a href="#{k}">{t}</a></li>' for k, t in ABOUT_PARTS)
     return f"""{CHARSET}
 <title>About this course: {title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {FONTS}
-<style>{PAGE_CSS}{SHEET_CSS}{ABOUT_CSS}</style>
-<div class="page about-page">
-  <div class="crumbs"><a href="{INDEX_FILE}">{title}</a> · About</div>
-  <h1>About this course</h1>
+{theme_script()}
+<style>{site_css()}</style>
+<div class="page shell site about">
+<nav class="rail" aria-label="On this page">
+  <p class="rail-course"><a href="{INDEX_FILE}">{title}</a></p>
+  <p class="rail-lesson">About</p>
+  {THEME_BUTTON}
+  <ol class="site-toc">{toc}</ol>
+</nav>
+<main>
+  <header><h1>About this course</h1></header>
   <article id="about">
-    <h2>What this is</h2>
+    {h["what"]}
     <p>{html.escape(numbers.text(course["goal"]))}</p>
     <p>It is a set of lesson pages that you read with an AI tutor, built with <a href="{repo}">{TOOL_NAME}</a>, an open tool. You read one part of a lesson, then the tutor asks you questions about that part, one at a time, before you read on.</p>
-    <h2>How the lessons are made</h2>
+    {h["made"]}
     <p>Each lesson was written by AI from the sources listed at its end. Its factual claims are listed in the repository, each with the source that supports it; a claim that follows by reasoning from others is marked as such, and so is any not yet confirmed in a source.</p>
     <p>Before a lesson is used for teaching, a separate AI reviewer, one that did not write it, checks it for accuracy, for teaching and for its questions, in up to three rounds of review and correction. The record of each round is kept in the repository.</p>
     {human}
-    <h2>Values for a real engine</h2>
+    {h["values"]}
     <p>{html.escape(MANUAL)} The lessons explain what such values mean and why they matter.</p>
-    <h2>How to study with a tutor</h2>
+    {h["study"]}
     <ul>
       <li>Read one part of a lesson, with its pictures. Each part ends with a box: stop there.</li>
       <li>Press "Copy a message for your tutor" in the box, paste the message into your tutor and talk that part over. The tutor asks one question at a time, about that part only.</li>
@@ -2580,14 +2521,15 @@ def about_page(domain, folder, course, built):
       <li>Take the lessons in order: each one builds on the ones before.</li>
     </ul>
     <p>You can study in any chat app, such as ChatGPT or Claude, with nothing to install. The chat does not keep a record between conversations, so at the end it gives you a short summary of your progress to paste in next time. Or use Claude Code with a copy of the course: it keeps a record of what you have shown you know, on your own computer, from one session to the next. <a href="{INDEX_FILE}#start-h">Getting started</a> shows both ways.</p>
-    <h2>Pictures and licences</h2>
+    {h["licences"]}
     {credits}
     <p>The lessons, drawings and other course material are under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0), and the program code under the MIT licence. The files <code>LICENSE-CONTENT.md</code> and <code>LICENSE</code> in the repository give the details and the exceptions.</p>
     <p>The pages load their fonts from Google Fonts and the program that shows the lesson text (marked) from cdnjs.</p>
-    <h2>The repository</h2>
+    {h["repository"]}
     <p>Everything behind these pages is in the public repository <a href="{repo}">{html.escape(REPO_URL.split("://")[-1])}</a>: the lessons, the list of sources, the claim checks and the review records.</p>
   </article>
   <footer><p>These pages save nothing you do.</p></footer>
+</main>
 </div>
 """
 

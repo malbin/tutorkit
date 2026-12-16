@@ -890,7 +890,7 @@ def build_page(domain, lesson_id, links=False, cache=None, sources=None, src=Non
              if links else f"<p>{html.escape(B.made_with_ai(course))}</p>")
     words_n = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
     minutes = f"About {les.l['time_minutes']} minutes, in " if les.l.get("time_minutes") else "In "
-    fill = {"title": html.escape(f"{numbers.name(here)}: {title}"), "fonts": B.FONTS, "figure_css": figure_css(folder),
+    fill = {"title": html.escape(f"{numbers.name(here)}: {title}"), "fonts": B.FONTS, "theme": B.theme_script(), "figure_css": figure_css(folder),
             "css": (KIT / "lesson.css").read_text(encoding="utf-8"), "course": f'<a href="{B.INDEX_FILE}">{html.escape(course["title"])}</a>' if links else html.escape(course["title"]), "place": numbers.place(here),
             "toc": toc, "heading": html.escape(title), "lead": lead, "article": article,
             "meta": f"{minutes}{words_n[parts_n] if parts_n < len(words_n) else parts_n} parts. At the end of each part, stop and talk it over with your tutor.",
@@ -978,7 +978,7 @@ def guide_html():
     data = {"domain": "guide", "courseTitle": "Style guide", "lessonId": "L00", "lessonName": "Lesson 1", "lessonTitle": "Style guide",
             "repoUrl": B.REPO_URL, "lessonPath": "-", "bankPath": "-", "blockPhrases": B.BLOCK_PHRASES}
     notes = "".join(f'<li id="note-{k}">{md_inline(les.notes[k])} <a href="#ref-{k}" aria-label="Back to the text">↩</a></li>' for k in order)
-    fill = {"title": "Style guide for lesson pages", "fonts": B.FONTS, "figure_css": figure_css(les.folder) + ".g-sw{display:inline-block;width:var(--s7);height:var(--s6);border:1px solid var(--line);border-radius:var(--r1)}.g-bar{display:inline-block;height:var(--s3);background:var(--amber-mark);vertical-align:middle}",
+    fill = {"title": "Style guide for lesson pages", "fonts": B.FONTS, "theme": B.theme_script(), "figure_css": figure_css(les.folder) + ".g-sw{display:inline-block;width:var(--s7);height:var(--s6);border:1px solid var(--line);border-radius:var(--r1)}.g-bar{display:inline-block;height:var(--s3);background:var(--amber-mark);vertical-align:middle}",
             "css": (KIT / "lesson.css").read_text(encoding="utf-8"), "course": "Design system", "place": "Style guide",
             "toc": '<li><a href="#tokens">Colour, type, space, icons</a></li><li><a href="#guide-components">Components</a></li>' + toc,
             "heading": "Style guide for lesson pages", "lead": lead,
