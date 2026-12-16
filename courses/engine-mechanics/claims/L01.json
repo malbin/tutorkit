@@ -619,7 +619,7 @@
     {
       "id": "L01-C29",
       "text": "With the cam gear one tooth off, the pistons still follow the crank normally; only the valve events shift early or late relative to piston position.",
-      "where": "Counterexamples (off by one tooth); Q04(a)-(b) and Q19(a) criteria; misconception 'camshaft moves pistons'",
+      "where": "Core mechanism, 'Picturing the alignment' (the one-tooth paragraph beside the timing gears figure); Counterexamples (off by one tooth, the risk); Q04(a)-(b) and Q19(a) criteria; misconception 'camshaft moves pistons'",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "principle",
@@ -637,7 +637,7 @@
     {
       "id": "L01-C30",
       "text": "A one-tooth cam-gear error shifts valve events by 720/N crank degrees for an N-tooth cam gear (36 teeth -> 20 deg; 72 teeth -> 10 deg).",
-      "where": "Counterexamples (off by one tooth), tutor note; Q04(a)",
+      "where": "Core mechanism, tutor note under the one-tooth paragraph ('Picturing the alignment'); Q04(a) and Q19(a)",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "principle",
@@ -934,8 +934,8 @@
     },
     {
       "id": "L01-C43",
-      "text": "Q04 v2: a 40-tooth cam gear one tooth advanced shifts every valve event about 720/40 = 18 crank deg earlier; at the exhaust-intake TDC the intake is then further open (exhaust less open), raising contact risk; with a separately timed pump, injection is unchanged relative to the piston but about 18 deg late relative to the valve events.",
-      "where": "Q04 (a)-(c) criteria",
+      "text": "Q04 v3: a 40-tooth cam gear one tooth retarded shifts every valve event about 720/40 = 18 crank deg later; at the exhaust-intake TDC the exhaust is then further open (it closes later) and the intake less open or not yet open, raising contact risk; with a separately timed pump, injection is unchanged relative to the piston but about 18 deg early relative to the valve events.",
+      "where": "Q04 v3 (a)-(c) criteria",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "principle",
@@ -952,11 +952,11 @@
           "loc": "sec. 6.1, p. 206 (scan 0118 L)"
         }
       ],
-      "note": "Re-computed: one cam-gear tooth = 360/40 = 9 cam deg = 18 crank deg (cam at half speed, TM p. 2-7). Advance moves intake opening earlier (the intake is opening around overlap TDC; Heywood p. 206 has it opening 10-20 deg before TC), so it has more lift at that TDC; exhaust closing also moves earlier, so less lift. Injection stays fixed to the crank via the pump, so relative to the advanced valve events it is 18 deg later. Interference risk per C28. Sound."
+      "note": "Re-computed: one cam-gear tooth = 360/40 = 9 cam deg = 18 crank deg (cam at half speed, TM p. 2-7). Advance moves intake opening earlier (the intake is opening around overlap TDC; Heywood p. 206 has it opening 10-20 deg before TC), so it has more lift at that TDC; exhaust closing also moves earlier, so less lift. Injection stays fixed to the crank via the pump, so relative to the advanced valve events it is 18 deg later. Interference risk per C28. Sound. | Generator 2026-12-16, round-1 fix (authoring context, not independent): Q04 v3 turns the error round to retarded, because the L01 timing-gears figure shows a gear put in one tooth ahead (events early). Re-computed: 360/40 = 9 cam deg = 18 crank deg. Retard moves exhaust closing later: with the cycle figure's 20 deg after TDC it becomes 38 deg after, so the exhaust valve has more lift at that TDC; intake opening at 15 deg before TDC becomes 3 deg after, so the intake is not yet open there (Heywood's 10-20 deg before TC range gives 8 deg before to 2 deg after: little or no lift). The pump stays fixed to the crank, so relative to the later valve events injection is 18 deg earlier. The figure gives no degrees, so (a) is not rehearsed; the direction for a retarded gear is stated in the lesson's one-tooth paragraph, which is teaching, and (b)-(c) are not shown anywhere on the page. Interference risk per C28."
     },
     {
       "id": "L01-C44",
-      "text": "Q19: with the camshaft gear installed some teeth retarded, valve events are later relative to the piston on both engines; with a correctly timed separate pump, injection is unchanged relative to the piston (early relative to the valves); with mechanical unit injectors on the engine camshaft, injection is retarded along with the valves.",
+      "text": "Q19: with the camshaft gear installed some teeth off, valve events move the same way relative to the piston on both engines; with a correctly timed separate pump, injection is unchanged relative to the piston (so it moves the other way relative to the valves); with mechanical unit injectors on the engine camshaft, injection moves with the valves.",
       "where": "Q19 criteria",
       "status": "verified",
       "kind": "sourced-fact",
@@ -978,7 +978,7 @@
           "loc": "para 3-13g, p. 3-31"
         }
       ],
-      "note": "Same basis as C27 and C29: injectors actuated by the engine camshaft take their timing from it (DOE p. 30; Heywood p. 519, cam via rocker pushes the plunger); a separately phased pump keeps its phase to the crank. Criterion (c)'s 'which also matters' (injection early relative to the valve events) is not explained by the rubric or the lesson. | Validator r3 (claude-opus-5-5, 2026-11-12): Q19 v2: the prompt's gloss on 'retarded' is gone and 'which also matters' is removed; criterion (c)'s parenthetical (on A, injection now early relative to the valve events) follows from C29. New problem: criterion (a) says valve events are later 'by the same amount' on both engines, but the prompt gives no tooth counts and the shift is 720/N (C30), so equal amounts are not derivable. See r3 finding. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Q19 v3 prompt now gives a 40-tooth gear on both engines, so criterion (a) is derivable; previous-cycle finding F023 resolved. Re-computed 720/40 = 18. Same tooth count and arithmetic as Q04(a) (see c2r1 note finding). | Generator, 2026-11-22 (F058/F071/F083): Q19 v4 uses a 48-tooth gear two teeth retarded so it no longer repeats Q04(a)'s 40-tooth computation; the arithmetic moved to L01-C56 (reasoning); this claim now holds only the drive-layout facts, with the same citations."
+      "note": "Same basis as C27 and C29: injectors actuated by the engine camshaft take their timing from it (DOE p. 30; Heywood p. 519, cam via rocker pushes the plunger); a separately phased pump keeps its phase to the crank. Criterion (c)'s 'which also matters' (injection early relative to the valve events) is not explained by the rubric or the lesson. | Validator r3 (claude-opus-5-5, 2026-11-12): Q19 v2: the prompt's gloss on 'retarded' is gone and 'which also matters' is removed; criterion (c)'s parenthetical (on A, injection now early relative to the valve events) follows from C29. New problem: criterion (a) says valve events are later 'by the same amount' on both engines, but the prompt gives no tooth counts and the shift is 720/N (C30), so equal amounts are not derivable. See r3 finding. | Validator c2r1 (claude-opus-5-5, 2026-11-13): Q19 v3 prompt now gives a 40-tooth gear on both engines, so criterion (a) is derivable; previous-cycle finding F023 resolved. Re-computed 720/40 = 18. Same tooth count and arithmetic as Q04(a) (see c2r1 note finding). | Generator, 2026-11-22 (F058/F071/F083): Q19 v4 uses a 48-tooth gear two teeth retarded so it no longer repeats Q04(a)'s 40-tooth computation; the arithmetic moved to L01-C56 (reasoning); this claim now holds only the drive-layout facts, with the same citations. | Generator 2026-12-16, round-1 fix (authoring context, not independent): Q19 v6 is advanced instead of retarded (Q04 v3 is now the retarded item); the text is worded for either direction. Facts and citations unchanged."
     },
     {
       "id": "L01-C45",
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "L01-C52",
-      "text": "A poppet valve is opened by pushing it into the cylinder, so its head moves down from its seat in the cylinder head toward the piston. At TDC the top of the piston comes up close under the cylinder head, and valve overlap happens at TDC on the exhaust stroke, so then both valves are slightly open while the piston is at its highest. With correct timing the slightly open valves and the piston clear each other.",
+      "text": "A poppet valve is opened by pushing it along its stem into the cylinder, so its head moves from its seat in the cylinder head toward the piston. At TDC the top of the piston comes up close under the cylinder head, and valve overlap happens at TDC on the exhaust stroke, so then both valves are slightly open while the piston is at its highest. With correct timing the slightly open valves and the piston clear each other.",
       "where": "Counterexamples and boundary conditions (Interference)",
       "status": "reasoning",
       "kind": "simplified-model",
@@ -1153,12 +1153,12 @@
           "loc": "sec. 6.1, p. 206 (overlap near TC); sec. 6.3, p. 224 (valve lift about 12% of bore; see C28)"
         }
       ],
-      "note": "Chain: the rocker pushes the stem down (glossary: rocker arm; TM 3-14), and the valve head lies against its seat in the head, so opening moves it down into the cylinder; at TDC the piston top is within the clearance volume Vc of the head (C28); overlap is near the exhaust-to-intake TDC (C05); so both valves are a little open exactly when the piston is highest. Valve and piston pockets and the small valve lift near TDC are what keep them apart; this is engine-specific and the lesson gives no values. Applies to overhead-valve engines (valves in the head), as the lesson's counterexample section already assumes. The last sentence follows from the lesson's definition of an interference engine (open valve and piston can occupy the same space only if timing is wrong); what a timing error does is Q04 material and is not in the lesson text."
+      "note": "Chain: the rocker pushes the stem down (glossary: rocker arm; TM 3-14), and the valve head lies against its seat in the head, so opening moves it down into the cylinder; at TDC the piston top is within the clearance volume Vc of the head (C28); overlap is near the exhaust-to-intake TDC (C05); so both valves are a little open exactly when the piston is highest. Valve and piston pockets and the small valve lift near TDC are what keep them apart; this is engine-specific and the lesson gives no values. Applies to overhead-valve engines (valves in the head), as the lesson's counterexample section already assumes. The last sentence follows from the lesson's definition of an interference engine (open valve and piston can occupy the same space only if timing is wrong); what a timing error does is Q04 material and is not in the lesson text. | Generator 2026-12-16, round-1 fix (authoring context, not independent) (F284): the lesson's interference sentence now says 'pushed along its stem into the cylinder', matching the valve-head definition (L01-C58)."
     },
     {
       "id": "L01-C53",
       "text": "Being off by one tooth means the cam gear is meshed one tooth round from where its mark meets its partner's mark.",
-      "where": "Counterexamples and boundary conditions (Off by one tooth)",
+      "where": "Core mechanism, 'Picturing the alignment' (the one-tooth paragraph); Counterexamples (off by one tooth)",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -1171,7 +1171,7 @@
           "loc": "para 3-13f, pp. 3-30 to 3-31 (marks aligned at assembly)"
         }
       ],
-      "note": "Chain: aligned marks (C50) mean the marked teeth meet at the mesh; one tooth off means the gear has been meshed one tooth along, so the marks sit one tooth apart. No numbers or shift direction are given (those are C30, C43, C44 and Q04/Q19)."
+      "note": "Chain: aligned marks (C50) mean the marked teeth meet at the mesh; one tooth off means the gear has been meshed one tooth along, so the marks sit one tooth apart. No numbers or shift direction are given (those are C30, C43, C44 and Q04/Q19). | Generator 2026-12-16, round-1 fix (authoring context, not independent): the one-tooth paragraph moved to Core mechanism, beside the timing gears figure, and now gives both directions: a tooth ahead, the way the gear turns, makes every event early (advanced); a tooth back makes it late (retarded). Direction follows from C29 and the half-speed drive (C08): turning the camshaft gear ahead puts its lobes where they would be later in the cycle, so each one reaches its lifter sooner."
     },
     {
       "id": "L01-C54",
@@ -1223,8 +1223,8 @@
     },
     {
       "id": "L01-C56",
-      "text": "Q19 v5: a 60-tooth cam gear turns once per 720 crank degrees, so one tooth = 720/60 = 12 crank degrees and two teeth = 24 crank degrees; with the gear two teeth retarded every valve event is about 24 degrees later relative to the piston; with a separately timed pump, injection is then about 24 degrees early relative to the valve events but unchanged relative to the piston; with injectors driven by the engine camshaft, injection is also about 24 degrees late relative to the piston.",
-      "where": "Q19 v5 criteria (a) and (c)",
+      "text": "Q19 v6: a 60-tooth cam gear turns once per 720 crank degrees, so one tooth = 720/60 = 12 crank degrees and two teeth = 24 crank degrees; with the gear two teeth advanced every valve event is about 24 degrees earlier relative to the piston; with a separately timed pump, injection is then unchanged relative to the piston but about 24 degrees late relative to the valve events; with injectors driven by the engine camshaft, injection is also about 24 degrees early relative to the piston and unchanged relative to the valve events.",
+      "where": "Q19 v6 criteria (a) to (c)",
       "status": "reasoning",
       "kind": "instructor-example",
       "category": "principle",
@@ -1241,7 +1241,7 @@
           "loc": "sec. 1.4, p. 15 (scan 0022 R); sec. 10.3, pp. 519-520"
         }
       ],
-      "note": "Re-derived from scratch: the cam turns at half crank speed (C08), so one cam revolution = 720 crank degrees; one cam revolution is 48 teeth of the cam gear, so one tooth = 720/48 = 15 crank degrees; two teeth = 2 x 15 = 30. Retarded means the cam is behind where it should be, so each valve event happens later relative to the piston (C29, C30). A separately phased pump keeps its phase to the crank (C27, C44), so its injection is unchanged relative to the piston; valve events are 30 degrees later, so injection is 30 degrees earlier relative to them. Injectors pushed by cam lobes are timed with the cam (C44), so they are retarded by the same 30 degrees as the valves. A cam gear with 48 teeth (crank gear 24) is an illustrative size, not a claim about any engine; 36 and 72 appear only in the lesson's tutor note and 40 only in Q04, so no part repeats another item's computation. The common wrong answer 360/N would give 7.5 degrees per tooth (15 degrees for two). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Re-computed independently: 720/48 = 15, x2 = 30; 360/48 = 7.5, x2 = 15. TM p. 2-7 confirmed (camshaft at half crank speed; crankshaft gear exactly half the teeth of the camshaft gear). Direction logic (retard = later relative to the piston; separately phased pump fixed to the crank, so about 30 deg early relative to the valve events; cam-driven injectors retarded with the valves) sound. 48 appears in no other L01 item. | Generator 2026-12-16 (authoring context, not independent): Q19 v5 uses a 60-tooth gear, because the L01 timing-gears figure now shows a 48-tooth camshaft gear put one tooth off (15 crank degrees, FIG-L01-C48), which was the first step of v4. Re-computed: 720/60 = 12 crank degrees per tooth, x2 = 24; the wrong answer 360/60 gives 6 per tooth (12 for two). Direction logic unchanged. The numbers 48, 15 and 30 in the notes above belong to v4. 60 appears in no other L01 item, the lesson's tutor note (36, 72) or the figures (24, 30, 48)."
+      "note": "Re-derived from scratch: the cam turns at half crank speed (C08), so one cam revolution = 720 crank degrees; one cam revolution is 48 teeth of the cam gear, so one tooth = 720/48 = 15 crank degrees; two teeth = 2 x 15 = 30. Retarded means the cam is behind where it should be, so each valve event happens later relative to the piston (C29, C30). A separately phased pump keeps its phase to the crank (C27, C44), so its injection is unchanged relative to the piston; valve events are 30 degrees later, so injection is 30 degrees earlier relative to them. Injectors pushed by cam lobes are timed with the cam (C44), so they are retarded by the same 30 degrees as the valves. A cam gear with 48 teeth (crank gear 24) is an illustrative size, not a claim about any engine; 36 and 72 appear only in the lesson's tutor note and 40 only in Q04, so no part repeats another item's computation. The common wrong answer 360/N would give 7.5 degrees per tooth (15 degrees for two). | Technical validator (claude-opus-5-5, 2026-11-22, delta since 2a4b74f): Re-computed independently: 720/48 = 15, x2 = 30; 360/48 = 7.5, x2 = 15. TM p. 2-7 confirmed (camshaft at half crank speed; crankshaft gear exactly half the teeth of the camshaft gear). Direction logic (retard = later relative to the piston; separately phased pump fixed to the crank, so about 30 deg early relative to the valve events; cam-driven injectors retarded with the valves) sound. 48 appears in no other L01 item. | Generator 2026-12-16 (authoring context, not independent): Q19 v5 uses a 60-tooth gear, because the L01 timing-gears figure now shows a 48-tooth camshaft gear put one tooth off (15 crank degrees, FIG-L01-C48), which was the first step of v4. Re-computed: 720/60 = 12 crank degrees per tooth, x2 = 24; the wrong answer 360/60 gives 6 per tooth (12 for two). Direction logic unchanged. The numbers 48, 15 and 30 in the notes above belong to v4. 60 appears in no other L01 item, the lesson's tutor note (36, 72) or the figures (24, 30, 48). | Generator 2026-12-16, round-1 fix (authoring context, not independent): Q19 v6 is two teeth advanced, so it no longer repeats Q04 v3 (one tooth retarded, 40 teeth). The figure shows the direction of an advanced gear in words but gives no degrees; criterion (a) says so and credits the amount and its reasoning. Re-computed: 720/60 = 12, x2 = 24 earlier. Engine A: pump fixed to the crank, so injection relative to the piston unchanged and 24 deg late relative to the earlier valve events. Engine B: injectors on the same camshaft, so injection 24 deg early relative to the piston and unchanged relative to the valves. 360/60 = 6 per tooth (12 for two) is the half-shift error."
     },
     {
       "id": "L01-C57",
@@ -1590,6 +1590,11 @@
       "date": "2026-12-16",
       "by": "generator (authoring context, not independent)",
       "change": "Q19 v5: 60-tooth camshaft gear (12 crank degrees a tooth, 24 for two) instead of 48, which the timing-gears figure now works out; L01-C56 updated. Not yet independently re-checked."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "generator (authoring context, not independent)",
+      "change": "Round-1 fixes (L01-F278 to F284): Q04 v3 (one tooth retarded, 40 teeth) and Q19 v6 (two teeth advanced, 60 teeth), so neither repeats the other or the timing-gears figure's case; C43, C44, C56 updated. The one-tooth paragraph moved to Core mechanism beside the timing gears figure and now gives both directions; the risk stays in Counterexamples; C29, C30, C53 where updated. Interference sentence 'pushed along its stem' (C52, F284). Not yet independently re-checked."
     }
   ]
 }

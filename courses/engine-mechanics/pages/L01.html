@@ -25,7 +25,7 @@
   <div><dt>Valve lash, or clearance</dt><dd>A small designed gap in the valvetrain when the valve is fully closed and the lifter is on the cam's base circle. It leaves room for the parts to grow as they heat up, so that the valve still closes (more in L08). Engines with hydraulic lifters run at zero lash and are not adjusted this way.</dd></div>
 </dl>
 <h3>From cam to valve</h3>
-<p>A cam lobe is the raised bump on one side of a round cam; the round part away from the bump is the base circle (see the warm-up). On a pushrod engine with the camshaft in the block, the push goes up a chain: lobe, lifter, pushrod, rocker arm, valve stem. Lash is a small gap somewhere in that chain.</p>
+<p>A cam lobe is the raised bump on one side of a round cam; the round part away from the bump is the base circle (described at the start of the lesson). On a pushrod engine with the camshaft in the block, the push goes up a chain: lobe, lifter, pushrod, rocker arm, valve stem. Lash is a small gap somewhere in that chain.</p>
 <p>In the drawing below it sits between the rocker arm and the top of the valve stem; engines differ in where it is set, and the manual shows where.</p>
 <figure-slot id="valve-train"></figure-slot>
 <p>The valve spring holds the valve shut. While the lifter rides the base circle the gap is fully open. As the bump starts to lift the lifter, it first closes the gap, and only then does the valve start to open.</p>
@@ -47,7 +47,6 @@
 <p>Each valve must open exactly once per cycle. A cycle takes four strokes, which is 720° of crank rotation. A single cam lobe opens its valve once per cam revolution, so the cam must make one revolution per two crank revolutions. So the half speed is not a design choice: the four-stroke cycle requires it.</p>
 <h3 id="two-tdc">Two TDCs in one cycle</h3>
 <p>The piston reaches the top twice in each 720°: at the end of the compression stroke and at the end of the exhaust stroke. Those two moments are 360° of crank rotation apart, so the crankshaft and the piston are in the same position at both. What differs is the camshaft, which has turned half a turn between them, so its lobes are in different places.</p>
-<p class="aside"><em>The four-strokes figure is schematic: real valves open before and close after the dead centers. The figure below shows representative timing.</em></p>
 <figure-slot id="cycle720"></figure-slot>
 <h3 id="timed" data-toc="What is timed to the crank">Two things are timed to the crank on a diesel</h3>
 <p>The <em>valves</em> are timed by the cam drive, which on heavy diesels is commonly a gear train with timing marks (belts and chains also exist).</p>
@@ -61,6 +60,7 @@
 <h3 id="align">Lining up the gears</h3>
 <p>On a gear-driven engine, one gear is fixed on the crankshaft and another on the camshaft. They mesh, directly or through an idler gear, so that one turns the other. The crankshaft gear has half as many teeth as the camshaft gear. That matches the one camshaft revolution per two crank revolutions that the cycle requires.</p>
 <p>Each of these gears carries a mark, and at assembly the marks are brought to one position, the one the manual shows. The camshaft's angle relative to the crankshaft is fixed by where its gear's mark meets its partner's mark.</p>
+<p>If the camshaft gear goes in one tooth away from where its mark meets its partner's mark, the pistons still follow the crankshaft, but every valve event moves by the same number of crank degrees in every cycle. Put in one tooth ahead, the way the gear turns, every valve opens and closes too early (<em>advanced</em>). Put in one tooth back, every valve opens and closes too late (<em>retarded</em>). How many degrees depends on how many teeth the camshaft gear has. The figure below can put its camshaft gear in one tooth ahead.</p>
 <figure-slot id="timing-gears"></figure-slot>
 <aside class="box shop"><p>Timing marks on the gears exist so that reassembly restores the cam timing and, where the injection pump is gear-driven, the pump gear's mesh. The pump's own timing is set by the manual's method. Note what the marks look like on the engine you are working on and ask how they are aligned.</p></aside>
 <p>A separate injection pump, if gear-driven, has its own gear in the same train. The gear mesh is part of its timing, and the manual gives the pump's own timing method.</p>
@@ -113,12 +113,11 @@
 <p>Two-stroke diesels complete a cycle every crank revolution. Detroit Diesel Series 53 engines, for example,<a class="fn" href="#note-3"></a> have exhaust valves in the head and intake ports in the liner (the tube fitted into the block that forms the cylinder wall; more in L04). Their exhaust cam must therefore turn at <em>crank</em> speed. "Cams always turn at half speed" is a four-stroke fact, not a law.</p>
 <h3>Interference engines</h3>
 <p>A high compression ratio requires a very small volume above the piston at TDC, so many four-stroke diesels have little piston-to-valve room.</p>
-<p>A valve opens by being pushed down into the cylinder, from its seat in the cylinder head toward the piston. At TDC the piston comes up close under the cylinder head, and at TDC on the exhaust stroke both valves are slightly open (overlap), so an open valve head and the highest piston share that small space. With correct timing they clear each other. If the timing is wrong, they can occupy the same space and collide. An engine where that can happen is called an <dfn>interference engine</dfn>.</p>
+<p>A valve opens by being pushed along its stem into the cylinder, from its seat in the cylinder head toward the piston. At TDC the piston comes up close under the cylinder head, and at TDC on the exhaust stroke both valves are slightly open (overlap), so an open valve head and the highest piston share that small space. With correct timing they clear each other. If the timing is wrong, they can occupy the same space and collide. An engine where that can happen is called an <dfn>interference engine</dfn>.</p>
 <aside class="box caution"><p><em>Treat any diesel as an interference engine unless its manual says otherwise.</em> If hand rotation meets unexpected resistance, stop. Never force it.</p></aside>
 <aside class="box shop"><p>Before rotating a headless wet-liner engine, ask the mechanic whether the liners need hold-down clamps. <em>This is engine-specific and unverified here.</em></p><p>A wet liner is one the coolant touches directly. Where a liner has a lip around its top (a flange), the bolted-down cylinder head clamps that flange and locks the liner in place (more in L04).</p></aside>
 <h3>Off by one tooth</h3>
-<p>Suppose the cam gear goes in one tooth away from where its mark meets its partner's mark. The pistons still follow the crankshaft as they should. But every valve now opens and closes a little too early (<em>advanced</em>) or a little too late (<em>retarded</em>), by the same number of crank degrees each time. How many degrees depends on how many teeth the cam gear has. To see it, go back to the figure "Timing gears and their marks", put the camshaft gear on one tooth off, and turn the crankshaft.</p>
-<p>A valve that is open at the wrong moment may be in the piston's way. Whether the two actually touch depends on the engine, so treat it as a risk.</p>
+<p>A camshaft gear put in one tooth off, as in the timing gears figure, moves every valve event early or late. On an interference engine, a valve that is open at the wrong moment may then be in the piston's way. Whether the two actually touch depends on the engine, so treat it as a risk.</p>
 <h3>Cold-start aids</h3>
 <p>Their job is to help a diesel start in cold weather. These vary by design: glow plugs (common on indirect-injection and smaller engines), intake-air heaters, ether, or nothing. Glow plugs heat; they do not fire a timed spark for each combustion event.</p>
 </section>

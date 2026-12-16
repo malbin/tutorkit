@@ -1,386 +1,48 @@
 {
   "artifact": "L02",
-  "since": "1a0bd80",
-  "note": "Delta since 1a0bd80, the commit holding the current approval (checked by content hash with study.py packet --delta). Main changes: the force-path chain and 'what goes through what' moved from the text to the exploded-view figure's 'Follow the push' steps (FIG-L02-C24; lesson claims L02-C01, C36 keep the facts); the optional symbols note became a taught passage, 'Pressure, size and speed: torque and power', with mean effective pressure, average torque, power and a table of one change at a time (L02-C10, C11, C25, C45; Heywood eqs. 2.13a, 2.19a and 2.20a re-read on the page images); the second worked example works in symbols instead of counting parts; shop bullets moved into 'In the shop' boxes; practice became a tutor-only section; sources moved into numbered notes. Bank: new item Q57 (claim L02-C46) for objective L02-O4 v2, which now covers pressure and speed. Lines that only reword, move or relabel without a number are not listed (the check counts only lines with a digit or a factual word).",
+  "since": "82f96f7",
+  "note": "Round-1 fixes since 82f96f7 (the commit recording review round 1); the approved base 1a0bd80 stays with the tool. L02-F249/F255: the page's objective line carries L02-O4 v2. L02-F256: a tutor practice question on torque and power (claim L02-C47), with other numbers, cue and case than Q57. L02-F252: half a sentence on the radian. Claim ledger (no page line): L02-F250 stale texts C06, C11, C14, C28, C44 updated; L02-F251 C45 split into the sourced relations (C45, verified) and the computed table and example (new C48, reasoning).",
   "changes": [
     {
-      "text": "- **Crank radius (r):** the distance from the main-journal center to the crankpin center. It is measured between center lines",
-      "claims": [
-        "L02-C02",
-        "L02-C37"
-      ],
-      "why": "The numbered breakdown shortened to two sentences; same facts."
+      "text": "- **L02-O4.** Predict and work out what a change in cylinder pressure, bore, stroke, speed or clearance volume does",
+      "framing": true,
+      "why": "Objective line in plain words for L02-O4 v2 (curriculum); states no engine fact."
     },
     {
-      "text": "Look along the crankshaft from one end (see the figure \"The crankshaft seen from its end\").",
+      "text": "- **Average torque.** Work = torque × angle, with the angle in radians, a unit of angle like the degree (L03 says more).",
       "claims": [
-        "L02-C37",
-        "L02-C02"
-      ],
-      "why": "Same picture-first explanation, one paragraph; S = 2r unchanged."
-    },
-    {
-      "text": "- The radius is half the bore, so the circle's area is π·(B/2)², which is (π/4)·B².",
-      "claims": [
-        "L02-C44",
-        "L02-C03"
-      ],
-      "why": "Shorter form of 'where pi/4 comes from'; the symbol-reading line is gone."
-    },
-    {
-      "text": "- *Picture it as a floor times a height.* The floor is the bore's circle",
-      "claims": [
-        "L02-C38"
-      ],
-      "why": "Pointer to the figure removed (the page places it); same facts."
-    },
-    {
-      "text": "- **Work per cycle.** The pressure changes all the way round the cycle, so the exact work is W = ∮p dV",
-      "claims": [
-        "L02-C10",
-        "L02-C27"
-      ],
-      "why": "From the former optional symbols note, now taught."
-    },
-    {
-      "text": "- **Mean effective pressure (p_m):** that work divided by the swept volume.",
-      "claims": [
-        "L02-C25"
-      ],
-      "why": "Moved up from 'Go deeper' and taught: Heywood eq. 2.19a, p. 50 (scan 0040 R); 'the steady pressure that would do the same work in one stroke' is reasoning from the definition (L02-C25 note)."
-    },
-    {
-      "text": "These are for the work the gas does, before friction. On a real engine one change also moves others",
-      "claims": [
-        "L02-C45",
-        "L02-C15"
-      ],
-      "why": "Limits of the table: gas work only; a longer stroke raises piston speed; p_m changes with speed."
-    },
-    {
-      "text": "- **Average torque.** Work = torque × angle, with the angle in radians. One turn is 2π radians",
-      "claims": [
-        "L02-C05",
         "L02-C11",
         "L02-C45"
       ],
-      "why": "From the optional note; T = p_m V_s / (4 pi) per cylinder (Heywood eq. 2.20a rearranged)."
+      "why": "Half a sentence on the radian (F252)."
     },
     {
-      "text": "- **Power** is the work done each second: P = 2π·N·T, where N is the turns per second.",
+      "text": "**Guided practice: torque and power.** A tractor engine's plate gives 45 kW at 2200 rpm (illustrative numbers).",
       "claims": [
-        "L02-C45"
+        "L02-C47"
       ],
-      "why": "Heywood eq. 2.13a, p. 46, confirmed on the page image (scan 0038 R)."
+      "why": "New tutor practice (F256)."
     },
     {
-      "text": "V_s is (π/4)·B²·S, so torque goes with p_m·B²·S, and power with p_m·B²·S·N.",
+      "text": "- *Find:* the average torque at 2200 rpm, in newton-meters.",
       "claims": [
-        "L02-C45",
-        "L02-C03"
+        "L02-C47"
       ],
-      "why": "Proportions computed from the cited relations."
+      "why": "Practice step."
     },
     {
-      "text": "| Mean effective pressure 10% higher | 10% more | 10% more |",
+      "text": "- *Then:* the engine is rebuilt with a bore 5% wider and set to run 10% faster at full power, 2420 rpm.",
       "claims": [
-        "L02-C45"
+        "L02-C47"
       ],
-      "why": "Table row, computed."
+      "why": "Practice step."
     },
     {
-      "text": "| Bore 10% wider (piston area 21% larger) | 21% more | 21% more |",
+      "text": "Ask which formula runs from power back to torque before the learner calculates",
       "claims": [
-        "L02-C45",
-        "L02-C38"
+        "L02-C47"
       ],
-      "why": "1.1 x 1.1 = 1.21."
-    },
-    {
-      "text": "| Stroke 10% longer | 10% more | 10% more |",
-      "claims": [
-        "L02-C45"
-      ],
-      "why": "Table row, computed."
-    },
-    {
-      "text": "| Speed 10% higher | no change | 10% more |",
-      "claims": [
-        "L02-C45"
-      ],
-      "why": "Table row: speed does not enter the average torque; power goes with N."
-    },
-    {
-      "text": "*With numbers.* Take cylinder A from the table, and let its 100 000 newton-centimeters (1000 newton-meters) be the work of the whole cycle.",
-      "claims": [
-        "L02-C45",
-        "L02-C43"
-      ],
-      "why": "1000 / (4 pi) = 79.6; 2 pi x 33.3 x 80 = 16 740, about 16 700 W (exact 16 667)."
-    },
-    {
-      "text": "In symbols this is Ū = 2·S·N, where Ū is the mean piston speed",
-      "claims": [
-        "L02-C14"
-      ],
-      "why": "Moved before the example; the three-step example became one line; 2 x 0.12 x 33.3 = 8.0."
-    },
-    {
-      "text": "Higher piston speed raises friction, breathing (gas-flow) resistance and inertia loads, and tends to cap the usable RPM; the usual maximum is about 8–15 m/s.[^1]",
-      "claims": [
-        "L02-C15"
-      ],
-      "why": "Source moved to note [^1]."
-    },
-    {
-      "text": "Try each one yourself first. The steps are under the question",
-      "framing": true,
-      "why": "How to use the worked examples on the page; states no engine fact."
-    },
-    {
-      "text": "1. *How big is the bore's circle?* The radius is half the bore, 5 cm, so the area is π × 5² ≈ 78.54 cm².",
-      "claims": [
-        "L02-C16",
-        "L02-C44"
-      ],
-      "why": "Shortened; same numbers."
-    },
-    {
-      "text": "2. *How much does one piston sweep?* Multiply the area by the stroke: 78.54 × 12 ≈ 942.5 cm³.",
-      "claims": [
-        "L02-C16"
-      ],
-      "why": "Shortened; same numbers."
-    },
-    {
-      "text": "3. *How big is the whole engine?* There are four cylinders: 942.5 × 4 = 3770 cm³, or 3.77 liters.",
-      "claims": [
-        "L02-C16"
-      ],
-      "why": "Shortened; same numbers."
-    },
-    {
-      "text": "1. *What does a ratio of 17 mean?* The total space is 17 times the clearance volume: V_s + V_c = 17·V_c.",
-      "claims": [
-        "L02-C16",
-        "L02-C04"
-      ],
-      "why": "Worked in symbols instead of counting parts (L02-C16 updated)."
-    },
-    {
-      "text": "2. *How big is the clearance volume?* Take V_c from both sides: V_s = 16·V_c.",
-      "claims": [
-        "L02-C16",
-        "L02-C04"
-      ],
-      "why": "942.5 / 16 = 58.9, about 59; V_c = V_s / (CR - 1)."
-    },
-    {
-      "text": "3. *Does the clearance volume check out?* The total space is 942.5 + 59 = 1001.5 cm³",
-      "claims": [
-        "L02-C16"
-      ],
-      "why": "Renumbered; 1001.5 / 59 = 16.97, about 17."
-    },
-    {
-      "text": "**The idea to keep:** take the clearance volume as the unit. The swept volume is then always CR − 1 of them.",
-      "claims": [
-        "L02-C04",
-        "L02-C16"
-      ],
-      "why": "Follows from CR = (V_s + V_c)/V_c."
-    },
-    {
-      "text": "*Stage 1: what is the new stroke?*",
-      "framing": true,
-      "why": "Heading renamed from 'Part 1' (parts of a worked example are now called stages)."
-    },
-    {
-      "text": "2. *How long is the new stroke?* 10% more is × 1.1, so it is 12 × 1.1 = 13.2 cm.",
-      "claims": [
-        "L02-C28"
-      ],
-      "why": "The two steps (one tenth, then the x 1.1 shortcut) became one."
-    },
-    {
-      "text": "*Stage 2: what else has to change?*",
-      "framing": true,
-      "why": "Heading renamed from 'Part 2'."
-    },
-    {
-      "text": "The new stroke, 13.2 cm, is 132 mm, so it is now 132 ÷ 2 = 66 mm.",
-      "claims": [
-        "L02-C28",
-        "L02-C34"
-      ],
-      "why": "F241: the conversion 13.2 cm = 132 mm is shown before it is used."
-    },
-    {
-      "text": "*Stage 3: what does the new engine give?*",
-      "framing": true,
-      "why": "Heading renamed from 'Part 3'."
-    },
-    {
-      "text": "Diesels usually have a compression ratio between 12 and 24.[^2]",
-      "claims": [
-        "L02-C35"
-      ],
-      "why": "Source moved to note [^2]."
-    },
-    {
-      "text": "and small and medium engines are usually between 0.8 and 1.2.[^3]",
-      "claims": [
-        "L02-C35"
-      ],
-      "why": "Source moved to note [^3]."
-    },
-    {
-      "text": "*Tutor note:* this section is not on the learner's page.",
-      "framing": true,
-      "why": "New tutor-only section for the practice questions; states no engine fact."
-    },
-    {
-      "text": "> **In the shop.** Ask the mechanic whether the manual for the engine you are working on specifies measuring piston height at TDC",
-      "claims": [
-        "L02-C18",
-        "L02-C19"
-      ],
-      "why": "Moved into a box; unchanged."
-    },
-    {
-      "text": "Bank `assessments/L02.json` (Q07–Q11 and Q57).",
-      "framing": true,
-      "why": "Bank range updated for the new item."
-    },
-    {
-      "text": "- L02-O1: the parts from piston to block, Q07 (second part)",
-      "framing": true,
-      "why": "Coverage list (tutor-only): which bank criterion tests each objective part; states no engine fact."
-    },
-    {
-      "text": "- L02-O2: no torque at TDC because the push goes through the main journal",
-      "framing": true,
-      "why": "Coverage list (tutor-only)."
-    },
-    {
-      "text": "- L02-O3: displacement from bore and stroke, Q09 and Q11(a)",
-      "framing": true,
-      "why": "Coverage list (tutor-only)."
-    },
-    {
-      "text": "- L02-O4: a change in clearance volume, Q10(b) and (c)",
-      "framing": true,
-      "why": "Coverage list (tutor-only)."
-    },
-    {
-      "text": "p. 46: power = 2π × turns per second × torque (eq. 2.13a).",
-      "claims": [
-        "L02-C45",
-        "L02-C25"
-      ],
-      "why": "References list: pp. 46 and 50 added; 'slider-crank geometry' now in plain words."
-    },
-    {
-      "text": "- **Computed, not cited:** from the geometry of the piston, rod and crank, the lever arm peaks",
-      "framing": true,
-      "why": "'slider-crank' (no longer a glossary term) replaced by plain words; numbers unchanged (L02-C07)."
-    },
-    {
-      "text": "[^1]: Heywood 1988, p. 45.",
-      "claims": [
-        "L02-C15"
-      ],
-      "why": "Numbered note."
-    },
-    {
-      "text": "[^2]: Heywood 1988, p. 43.",
-      "claims": [
-        "L02-C35"
-      ],
-      "why": "Numbered note."
-    },
-    {
-      "text": "[^3]: Heywood 1988, p. 43.",
-      "claims": [
-        "L02-C35"
-      ],
-      "why": "Numbered note."
-    },
-    {
-      "text": "\"id\": \"Q57\",",
-      "framing": true,
-      "why": "New bank item Q57; its content is mapped below."
-    },
-    {
-      "text": "\"difficulty\": 3,",
-      "framing": true,
-      "why": "Q57 metadata."
-    },
-    {
-      "text": "\"version\": 1,",
-      "framing": true,
-      "why": "Q57 metadata."
-    },
-    {
-      "text": "\"depth\": \"D2\",",
-      "framing": true,
-      "why": "Q57 metadata."
-    },
-    {
-      "text": "\"L02-O4\"",
-      "framing": true,
-      "why": "Q57 objective."
-    },
-    {
-      "text": "An engine is retuned (illustrative numbers). Before, it made 60 kW at its top speed of 3000 rpm.",
-      "claims": [
-        "L02-C46"
-      ],
-      "why": "Q57 prompt; illustrative numbers; the simplification that p_m does not change with speed is stated."
-    },
-    {
-      "text": "(a) 25% more at any one speed (x 1.25)",
-      "claims": [
-        "L02-C46",
-        "L02-C45"
-      ],
-      "why": "Q57 criterion (a)."
-    },
-    {
-      "text": "(b) Power goes with p_m x N (P = 2 pi N T): 1.25 x (2400 / 3000 = 0.8) = 1.00",
-      "claims": [
-        "L02-C46",
-        "L02-C45"
-      ],
-      "why": "Q57 criterion (b), solved by script."
-    },
-    {
-      "text": "(c) N = 2400 / 60 = 40 turns per second; T = P / (2 pi N) = 60 000 / (2 pi x 40) = about 239 N m.",
-      "claims": [
-        "L02-C46"
-      ],
-      "why": "Q57 criterion (c), solved by script (238.7)."
-    },
-    {
-      "text": "(d) Not sound for the top power: power is torque times speed (P = 2 pi N T).",
-      "claims": [
-        "L02-C46"
-      ],
-      "why": "Q57 criterion (d)."
-    },
-    {
-      "text": "Adds the percentages (+25% and -20% gives +5%)",
-      "claims": [
-        "L02-C46"
-      ],
-      "why": "Q57 misconception."
-    },
-    {
-      "text": "Uses rpm in P = 2 pi N T without changing it to turns per second",
-      "claims": [
-        "L02-C46"
-      ],
-      "why": "Q57 misconception."
+      "why": "Tutor cue and worked numbers: 195 N m; 215 N m; 54.6 kW."
     }
   ]
 }

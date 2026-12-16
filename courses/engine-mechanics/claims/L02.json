@@ -131,7 +131,7 @@
     },
     {
       "id": "L02-C06",
-      "text": "Only the component of rod force perpendicular to the throw turns the crank. At TDC and BDC rod and throw are in line, the force passes through the main-journal axis, and the torque is zero however large the force. This holds for any slider-crank.",
+      "text": "Only the component of rod force perpendicular to the throw turns the crank. At TDC and BDC rod and throw are in line, the force passes through the main-journal axis, and the torque is zero however large the force. This holds for any piston, rod and crank.",
       "where": "Core mechanism 2; Counterexamples 1; Q08",
       "status": "reasoning",
       "kind": "sourced-fact",
@@ -150,7 +150,7 @@
           "loc": "eq. 2.11 and Fig. 2-2, p. 45 (scan 0037 R): piston velocity zero at TC and BC"
         }
       ],
-      "note": "Chain: by virtual work, torque = gas force x ds/d(theta) = p dV/d(theta) (MIT lec. 1). Heywood eq. 2.11 carries a sin(theta) factor, so ds/d(theta) = 0 at the dead centres and the torque is zero at any pressure. Geometrically, the rod line passes through the crank axis there. A dead centre is where ds/d(theta) = 0 by definition, so the statement also holds with an offset pin."
+      "note": "Chain: by virtual work, torque = gas force x ds/d(theta) = p dV/d(theta) (MIT lec. 1). Heywood eq. 2.11 carries a sin(theta) factor, so ds/d(theta) = 0 at the dead centres and the torque is zero at any pressure. Geometrically, the rod line passes through the crank axis there. A dead centre is where ds/d(theta) = 0 by definition, so the statement also holds with an offset pin. | Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F250): text now uses the lesson's words, 'any piston, rod and crank', for 'slider-crank'. Same fact."
     },
     {
       "id": "L02-C07",
@@ -238,8 +238,8 @@
     },
     {
       "id": "L02-C11",
-      "text": "A four-stroke crank turns twice per cycle, 4 pi rad (about 12.57; one turn is 2 pi, about 6.28), so average torque = work per cycle / 4 pi: the same work per cycle gives the same average torque, more work gives more.",
-      "where": "Core mechanism ('When does ... hold?'), last bullet before the number table; Core mechanism, 'Pressure, size and speed: torque and power', third bullet",
+      "text": "A four-stroke crank turns twice per cycle, 4 pi radians (one turn is 2 pi radians; the radian is a unit of angle like the degree), so average torque = work per cycle / 4 pi: the same work per cycle gives the same average torque, more work gives more.",
+      "where": "Core mechanism ('When does ... hold?'), last bullet before the number table; Core mechanism, 'Pressure, size and speed: torque and power', 'Average torque' bullet",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -256,7 +256,7 @@
           "loc": "eq. 2.40, p. 57 (scan 0043 R)"
         }
       ],
-      "note": "mep = work per cycle / V_d, and eq. 2.20a mep = 6.28 n_R T / V_d with n_R = 2, give T = W/(4 pi). Eq. 2.40 has 4 pi in the denominator. Confirmed on page images. Torque from indicated (gas) work is before friction; the lesson names friction as a second-order difference. | Generator (2026-12-13, plain-words rewrite): the main text now says it in words (work spread over two turns); the formula moved to the optional note. Same fact. 2 pi = 6.283, 4 pi = 12.566. | Generator (2026-12-13, after review round 1): the optional note now says that L03 uses the last line again (L03: T = bmep x V_D / 4 pi)."
+      "note": "mep = work per cycle / V_d, and eq. 2.20a mep = 6.28 n_R T / V_d with n_R = 2, give T = W/(4 pi). Eq. 2.40 has 4 pi in the denominator. Confirmed on page images. Torque from indicated (gas) work is before friction; the lesson names friction as a second-order difference. | Generator (2026-12-13, plain-words rewrite): the main text now says it in words (work spread over two turns); the formula moved to the optional note. Same fact. 2 pi = 6.283, 4 pi = 12.566. | Generator (2026-12-13, after review round 1): the optional note now says that L03 uses the last line again (L03: T = bmep x V_D / 4 pi). | Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F250): the page no longer gives 12.57 and 6.28; it now says what a radian is in half a sentence (L02-F252) and points to L03. Same fact."
     },
     {
       "id": "L02-C12",
@@ -312,7 +312,7 @@
     },
     {
       "id": "L02-C14",
-      "text": "Mean piston speed is 2 x stroke x turns per second (U = 2 S N with N in rev/s): the piston travels the stroke twice in one crankshaft turn. S = 0.12 m at 2000 rpm: 2000 / 60 = 33.3 turns per second; 2 x 0.12 = 0.24 m per turn; about 8 m/s.",
+      "text": "Mean piston speed is 2 x stroke x turns per second (U = 2 S N with N in rev/s): the piston travels the stroke twice in one crankshaft turn. S = 0.12 m at 2000 rpm: 2 x 0.12 x (2000 / 60), about 8 m/s.",
       "where": "Core mechanism (Mean piston speed); Q11(c)",
       "status": "verified",
       "kind": "sourced-fact",
@@ -326,7 +326,7 @@
           "loc": "sec. 2.2, eq. 2.9, p. 44 (scan 0037 L)"
         }
       ],
-      "note": "Eq. 2.9 S_p = 2LN confirmed on page image p. 44 (the lesson's References line puts mean piston speed on p. 45; the definition is on p. 44 and the limits on p. 45). Recomputed: 2 x 0.12 x 2000/60 = 8.0 m/s. | Round 2 (2026-11-12): References now read pp. 44-45 with eq. 2.9 on p. 44 and the limits on p. 45; matches the page images. | Generator (2026-12-13, plain-words rewrite): arithmetic shown in steps. Recomputed: 2000/60 = 33.33; 0.24 x 33.33 = 8.0."
+      "note": "Eq. 2.9 S_p = 2LN confirmed on page image p. 44 (the lesson's References line puts mean piston speed on p. 45; the definition is on p. 44 and the limits on p. 45). Recomputed: 2 x 0.12 x 2000/60 = 8.0 m/s. | Round 2 (2026-11-12): References now read pp. 44-45 with eq. 2.9 on p. 44 and the limits on p. 45; matches the page images. | Generator (2026-12-13, plain-words rewrite): arithmetic shown in steps. Recomputed: 2000/60 = 33.33; 0.24 x 33.33 = 8.0. | Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F250): the page now gives the example in one line; the text follows it. 2 x 0.12 x 33.33 = 8.0."
     },
     {
       "id": "L02-C15",
@@ -574,7 +574,7 @@
     },
     {
       "id": "L02-C28",
-      "text": "Worked propagation and plausibility (illustrative): 10% longer stroke (10% is one tenth: 12 + 1.2 = 13.2 cm, the same as 12 x 1.1), same bore and V_c: V_s about 1037 cm^3, displacement about 4.15 L, CR (1037 + 59)/59 about 18.6, mean piston speed +10% at the same rpm. Plausibility: CR 17 lies in the 12-24 diesel range, and so does the result 18.6; bore/stroke 100/120 = 0.83 lies in 0.8-1.2 for small and medium engines; the CR moved in the expected direction.",
+      "text": "Worked propagation and plausibility (illustrative): 10% longer stroke (10% more is x 1.1: 12 x 1.1 = 13.2 cm, which is 132 mm, so the crank radius goes from 60 to 66 mm), same bore and V_c: V_s about 1037 cm^3, displacement about 4.15 L, CR (1037 + 59)/59 about 18.6, mean piston speed +10% at the same rpm. Plausibility: CR 17 lies in the 12-24 diesel range, and so does the result 18.6; bore/stroke 100/120 = 0.83 lies in 0.8-1.2 for small and medium engines; the CR moved in the expected direction.",
       "where": "Worked example: what if the stroke were 10% longer? (Stage 3: what does the new engine give?); Checking the answers",
       "status": "reasoning",
       "kind": "instructor-example",
@@ -597,7 +597,7 @@
           "loc": "eq. 2.9, p. 44 (scan 0037 L)"
         }
       ],
-      "note": "Recomputed: 942.48 x 1.1 = 1036.7 cm^3; x 4 = 4147 cm^3; (1036.7 + 58.9)/58.9 = 18.60 (rounded inputs give 18.58); S_p proportional to S at fixed N. The ranges are recorded as C35 (verified on the page image). Round 3 (2026-11-12): the uncited 'ordinary 3.8 L size' sentence is gone; the check now uses B/L with p. 43, which the page image supports (0.833 is inside 0.8-1.2). The lengthened engine's B/L would be 100/132 = 0.76, just below that range; the check is of the base engine only, which is fine. The V_c assumption is now stated; see C34. | Generator (2026-12-13, Part 4 rewrite): same numbers, one result per step: 942.5 x 1.1 = 1036.75; 1037 x 4 = 4148, given as about 4150 cm^3 or 4.15 L; 1096/59 = 18.58. | Generator (2026-12-13, fixes after review round 1): the page now shows why 10% more is x 1.1 (12/10 = 1.2; 12 + 1.2 = 13.2; 12 x 1.1 = 13.2), and the first check also tests a result: 12 < 18.6 < 24, range from C35."
+      "note": "Recomputed: 942.48 x 1.1 = 1036.7 cm^3; x 4 = 4147 cm^3; (1036.7 + 58.9)/58.9 = 18.60 (rounded inputs give 18.58); S_p proportional to S at fixed N. The ranges are recorded as C35 (verified on the page image). Round 3 (2026-11-12): the uncited 'ordinary 3.8 L size' sentence is gone; the check now uses B/L with p. 43, which the page image supports (0.833 is inside 0.8-1.2). The lengthened engine's B/L would be 100/132 = 0.76, just below that range; the check is of the base engine only, which is fine. The V_c assumption is now stated; see C34. | Generator (2026-12-13, Part 4 rewrite): same numbers, one result per step: 942.5 x 1.1 = 1036.75; 1037 x 4 = 4148, given as about 4150 cm^3 or 4.15 L; 1096/59 = 18.58. | Generator (2026-12-13, fixes after review round 1): the page now shows why 10% more is x 1.1 (12/10 = 1.2; 12 + 1.2 = 13.2; 12 x 1.1 = 13.2), and the first check also tests a result: 12 < 18.6 < 24, range from C35. | Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F250): the page now goes straight to x 1.1 and shows 13.2 cm = 132 mm before halving it (F241); the 'one tenth' step is gone. 132 / 2 = 66; 66 - 60 = 6 mm."
     },
     {
       "id": "L02-C29",
@@ -924,7 +924,7 @@
     },
     {
       "id": "L02-C44",
-      "text": "The area of a circle is pi x radius x radius; the bore is the circle's diameter, so the radius is half the bore, half x half is a quarter, and the area is also (pi/4) x bore x bore. For a 10 cm bore both forms give 78.54 cm^2. Reading the symbols in V_s = (pi/4) B^2 S: pi is a fixed number, about 3.1416; B^2 means B x B; the raised dot means times; the wavy equals sign means 'about' (a rounded answer).",
+      "text": "The area of a circle is pi x radius x radius; the bore is the circle's diameter, so the radius is half the bore, half x half is a quarter, and the area is also (pi/4) x bore x bore. For a 10 cm bore both forms give 78.54 cm^2.",
       "where": "Core definitions (Swept volume, where the formula's pi/4 comes from); Worked example: how big is the engine?, step 1",
       "status": "reasoning",
       "kind": "simplified-model",
@@ -938,12 +938,12 @@
           "loc": "eq. 2.4, p. 43 (scan 0036 R): the bore's area as pi B^2/4"
         }
       ],
-      "note": "Generator (2026-12-13, Part 4 rewrite): pi (B/2)^2 = pi B^2/4. 3.1416 x 25 = 78.54 and 0.7854 x 100 = 78.54. Q09 asks for an area from a 4.0 in bore; the lesson states the relation, as it did before, and does not use that bore. | Generator (2026-12-13, fixes after review round 1): one line under the swept-volume formula says how to read pi, the raised 2, the dot and the 'about' sign. pi = 3.14159..., which rounds to 3.1416; the rest is notation."
+      "note": "Generator (2026-12-13, Part 4 rewrite): pi (B/2)^2 = pi B^2/4. 3.1416 x 25 = 78.54 and 0.7854 x 100 = 78.54. Q09 asks for an area from a 4.0 in bore; the lesson states the relation, as it did before, and does not use that bore. | Generator (2026-12-13, fixes after review round 1): one line under the swept-volume formula says how to read pi, the raised 2, the dot and the 'about' sign. pi = 3.14159..., which rounds to 3.1416; the rest is notation. | Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F250): the line reading the symbols (pi about 3.1416, B^2, the raised dot, the 'about' sign) is no longer on the page, so it is out of this claim; basic algebra is assumed for learners."
     },
     {
       "id": "L02-C45",
-      "text": "Power is the work done each second, P = 2 pi N T with N in turns per second. Average torque per cylinder of a four-stroke is p_m V_s / (4 pi), so torque goes with p_m B^2 S and power with p_m B^2 S N. One change at a time: p_m 10% higher gives 10% more torque and power; bore 10% wider (area 1.1^2 = 1.21) gives 21% more of each; stroke 10% longer gives 10% more of each; speed 10% higher gives the same torque and 10% more power. Gas work, before friction. Example: 1000 N m per cycle gives 1000 / (4 pi) = 79.6, about 80 N m; at 2000 rpm the power is 1000 x (2000 / 60) / 2 = 16 667 W, about 17 kW.",
-      "where": "Core mechanism, 'Pressure, size and speed: torque and power' (fourth bullet, formula line, table, the sentences after it, the numbers)",
+      "text": "Power is the work done each second, P = 2 pi N T with N in turns per second. Average torque per cylinder of a four-stroke is p_m V_s / (4 pi). Both relations are as Heywood gives them for the crankshaft; the lesson applies them to the gas work, before friction.",
+      "where": "Core mechanism, 'Pressure, size and speed: torque and power' ('Average torque' and 'Power' bullets)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "principle",
@@ -960,7 +960,7 @@
           "loc": "sec. 2.7, eq. 2.19a, p. 50 (scan 0040 R) and eq. 2.20a, mep = 6.28 n_R T / V_d with n_R = 2 for a four-stroke, at the foot of p. 50 (scan 0040 L)"
         }
       ],
-      "note": "Generator (2026-12-16): the pages cited were read for L02-C05, L02-C11 and L03-C31 and were not reopened for this claim. The proportions and the numbers are computed from the cited relations; the engine is made up. | Generator, 2026-12-16 (self-check): both pages reopened on the page images; the scans were wrong (eq. 2.13a is on scan 0038 R, eq. 2.19a on 0040 R) and are corrected. Eq. 2.20a rearranged: T = mep x V_d / (2 pi n_R) = mep x V_d / (4 pi) for a four-stroke, as the lesson writes it. Numbers re-done: 1000 / (4 pi) = 79.6; 2 pi x (2000 / 60) x 79.6 = 16 667 W; the lesson's rounded 2 pi x 33.3 x 80 = 16 740, given as about 16 700 W, about 17 kW. 1.1 x 1.1 = 1.21. Heywood's equations are for the power and torque at the crankshaft; the lesson applies the same relations to the gas work and says so ('before friction')."
+      "note": "Generator (2026-12-16): the pages cited were read for L02-C05, L02-C11 and L03-C31 and were not reopened for this claim. The proportions and the numbers are computed from the cited relations; the engine is made up. | Generator, 2026-12-16 (self-check): both pages reopened on the page images; the scans were wrong (eq. 2.13a is on scan 0038 R, eq. 2.19a on 0040 R) and are corrected. Eq. 2.20a rearranged: T = mep x V_d / (2 pi n_R) = mep x V_d / (4 pi) for a four-stroke, as the lesson writes it. Numbers re-done: 1000 / (4 pi) = 79.6; 2 pi x (2000 / 60) x 79.6 = 16 667 W; the lesson's rounded 2 pi x 33.3 x 80 = 16 740, given as about 16 700 W, about 17 kW. 1.1 x 1.1 = 1.21. Heywood's equations are for the power and torque at the crankshaft; the lesson applies the same relations to the gas work and says so ('before friction'). | Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F251): split. This claim now holds only the two relations on the cited pages; the proportions, the table and the number example are computed from them and are now L02-C48 (reasoning)."
     },
     {
       "id": "L02-C46",
@@ -978,7 +978,51 @@
           "loc": "sec. 2.3, eq. 2.13a, p. 46 (scan 0038 R); sec. 2.7, eqs. 2.19a and 2.20a, p. 50 (scans 0040 R and L), as for L02-C45"
         }
       ],
-      "note": "Generator, 2026-12-16 (authoring context, not independent). Solved by script: T0 = 60 000 / (2 pi x 50) = 190.99; T1 = 1.25 x T0 = 238.73; P1 = 2 pi x 40 x 238.73 = 60 000.0; factor 1.25 x 0.8 = 1.000. Common wrong answers: adding percentages gives +5%; leaving N in rpm gives 60 000 / (2 pi x 2400) = 3.98. The simplification that p_m does not change with speed is stated in the prompt, because the lesson says it does not hold on a real engine; without it, the before-and-after powers at different speeds could not be compared. Independence: the lesson's table changes one thing at a time by 10% and its number example goes from work to torque to power (1000 N m per cycle, 2000 rpm); Q57 combines a pressure change with a speed change, uses 25%, 3000 and 2400 rpm and 60 kW, and goes from power back to torque. No other L02 item, worked example or figure uses these numbers."
+      "note": "Generator, 2026-12-16 (authoring context, not independent). Solved by script: T0 = 60 000 / (2 pi x 50) = 190.99; T1 = 1.25 x T0 = 238.73; P1 = 2 pi x 40 x 238.73 = 60 000.0; factor 1.25 x 0.8 = 1.000. Common wrong answers: adding percentages gives +5%; leaving N in rpm gives 60 000 / (2 pi x 2400) = 3.98. The simplification that p_m does not change with speed is stated in the prompt, because the lesson says it does not hold on a real engine; without it, the before-and-after powers at different speeds could not be compared. Independence: the lesson's table changes one thing at a time by 10% and its number example goes from work to torque to power (1000 N m per cycle, 2000 rpm); Q57 combines a pressure change with a speed change, uses 25%, 3000 and 2400 rpm and 60 kW, and goes from power back to torque. No other L02 item, worked example or figure uses these numbers. | Generator 2026-12-16, round-1 fix: the new tutor practice on torque and power (L02-C47) uses 45 kW, 2200 rpm, a wider bore and a higher speed; it shares the principle with Q57 but not its case (pressure up, speed down, power unchanged)."
+    },
+    {
+      "id": "L02-C47",
+      "text": "Tutor practice, torque and power (illustrative): a plate rating of 45 kW at 2200 rpm, N = 2200 / 60 = 36.7 turns per second, gives an average torque T = P / (2 pi N) = 45 000 / (2 pi x 36.7), about 195 N m. With the bore 5% wider (piston area 1.05^2 = 1.1025 times) and the mean effective pressure unchanged, the torque is about 215 N m at any speed; set to run 10% faster at full power (2420 rpm), the power is 45 x 1.1025 x 1.1, about 54.6 kW.",
+      "where": "Practice questions the tutor asks (Guided practice: torque and power)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.3, eq. 2.13a, p. 46 (scan 0038 R): P = 2 pi N T, N the crankshaft speed in turns per second"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, eq. 2.19a, p. 50 (scan 0040 R) and eq. 2.20a, mep = 6.28 n_R T / V_d with n_R = 2 for a four-stroke, at the foot of p. 50 (scan 0040 L)"
+        }
+      ],
+      "note": "Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F256). Solved by script: N = 36.667; T = 195.33; x 1.1025 = 215.35; P = 45 x 1.1025 x 1.1 = 54.57 kW, and 2 pi x 40.333 x 215.35 = 54 574 W agrees. Citations copied from L02-C45, not reopened. Independence from Q57: Q57 raises the pressure and lowers the speed so that the power comes out unchanged, and asks for the torque at the new top speed and an evaluation of a claim; this practice widens the bore and raises the speed, both of which raise the power, uses other numbers (45 kW, 2200 rpm, 5%, 10%) and another cue (a plate rating, a rebuild). It shares the principle (power from torque and speed, changes as factors that multiply)."
+    },
+    {
+      "id": "L02-C48",
+      "text": "Computed from L02-C45 and V_s = (pi/4) B^2 S: torque goes with p_m B^2 S and power with p_m B^2 S N. One change at a time: p_m 10% higher gives 10% more torque and power; bore 10% wider (area 1.1^2 = 1.21) gives 21% more of each; stroke 10% longer gives 10% more of each; speed 10% higher gives the same torque and 10% more power. Gas work, before friction; on a real engine one change moves others. Example (illustrative): 1000 N m per cycle gives 1000 / (4 pi) = 79.6, about 80 N m; at 2000 rpm, 33.3 turns per second, the power is 2 pi x 33.3 x 80, about 16 700 W, about 17 kW (exact 16 667 W).",
+      "where": "Core mechanism, 'Pressure, size and speed: torque and power' (the formula line after the bullets, the table, the sentences after it, the numbers)",
+      "status": "reasoning",
+      "kind": "instructor-example",
+      "category": "principle",
+      "objective_ids": [
+        "L02-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.3, eq. 2.13a, p. 46 (scan 0038 R): P = 2 pi N T, N the crankshaft speed in turns per second"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 2.7, eq. 2.19a, p. 50 (scan 0040 R) and eq. 2.20a, mep = 6.28 n_R T / V_d with n_R = 2 for a four-stroke, at the foot of p. 50 (scan 0040 L)"
+        }
+      ],
+      "note": "Generator 2026-12-16, round-1 fix (authoring context, not independent; L02-F251): split from L02-C45, whose relations this applies. Computed, not read from a source: 1.1 x 1.1 = 1.21; speed does not enter p_m V_s / (4 pi); 1000 / 12.566 = 79.58; 2 pi x 33.33 x 79.58 = 16 667 W; the page's rounded 2 pi x 33.3 x 80 = 16 738, given as about 16 700 W. The engine and numbers are made up."
     }
   ]
 }

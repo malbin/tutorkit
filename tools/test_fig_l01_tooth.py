@@ -50,7 +50,8 @@ class Records(unittest.TestCase):
 
     def test_the_look_line_names_the_move(self):
         f = next(f for s in load("visuals/figures.json")["sets"] if s["id"] == "FIG-L01" for f in s["figures"] if f["id"] == "timing-gears")
-        self.assertIn("one tooth off", f["look"])
+        self.assertIn("one tooth ahead, the way it turns", f["look"])
+        self.assertIsNone(re.search(r"\d|°|early", f["look"]))     # the look line names the move, not its result
 
 
 COLLECT = r"""<script>
@@ -157,14 +158,16 @@ class OneToothOff(unittest.TestCase):
         self.assertEqual(self.out["errors"], [])
 
     def test_the_button_says_what_it_will_do(self):
-        self.assertEqual(self.runs["right"]["button"], "Put the camshaft gear on one tooth off")
+        self.assertEqual(self.runs["right"]["button"], "Put the camshaft gear in one tooth ahead")
         self.assertEqual(self.runs["off"]["button"], "Put the camshaft gear back on its mark")
-        self.assertEqual(self.runs["back"]["button"], "Put the camshaft gear on one tooth off")
+        self.assertEqual(self.runs["back"]["button"], "Put the camshaft gear in one tooth ahead")
         self.assertEqual(self.out["live"], "polite")
 
     def test_the_change_is_made_where_the_marks_line_up(self):
         self.assertEqual(self.out["afterPressCrank"], "0")
-        self.assertIn("one tooth", self.out["during"])
+        self.assertIn("one tooth", self.out["during"])          # read while the gear goes back onto its mark
+        js = (COURSE / "visuals" / "engine-figures.js").read_text(encoding="utf-8")
+        self.assertIn("turned one tooth ahead, the way it turns, and put back.", js)   # the words on the way out name the direction
 
     def test_the_shift_is_one_tooth_of_the_camshaft_gear_only(self):
         for th in STEPS:
@@ -227,21 +230,27 @@ class OneToothOff(unittest.TestCase):
                     self.assertEqual(got, want, (name, th, due))
                 self.assertAlmostEqual(st["cursor"], sx(th % 720), places=2)
 
-    def test_the_words_give_the_tooth_and_the_shift(self):
-        self.assertEqual(self.runs["off"]["state"], "One tooth of 48 is 7.5° of camshaft, which is 15° of crankshaft. Every valve now opens "
-                         "and closes 15° early, and it stays 15° early however far you turn. The pistons still follow the crankshaft as before.")
+    def test_the_words_give_the_direction_and_no_degrees(self):
+        """Working out the degrees is the learner's (bank items Q04, Q19), so the words name the direction and nothing more."""
+        self.assertEqual(self.runs["off"]["state"], "The camshaft gear went in one tooth ahead, the way it turns. Every valve event now comes "
+                         "early, all by the same amount, however far you turn the crankshaft. The pistons still follow the crankshaft as before.")
+        for name in ("right", "off", "back"):
+            self.assertIsNone(re.search(r"\d|°", self.runs[name]["state"]), name)
+        self.assertIsNone(re.search(r"\d|°", self.out["during"]))
         self.assertEqual(self.runs["right"]["state"], "The camshaft gear is on its mark: each bar fills its dashed outline.")
         self.assertEqual(self.runs["right"]["state"], self.runs["back"]["state"])
 
-    def test_the_strip_label_gives_the_eight_angles(self):
-        off = self.runs["off"]["label"]
-        for words in ("opens 30° before TDC (should be 15° before TDC)", "closes 40° after BDC (should be 55° after BDC)",
-                      "opens 65° before BDC (should be 50° before BDC)", "closes 5° after TDC (should be 20° after TDC)"):
+    def test_the_strip_label_says_in_words_what_the_bars_show(self):
+        off, right = self.runs["off"]["label"], self.runs["right"]["label"]
+        for label in (off, right):
+            self.assertIsNone(re.search(r"\d|°", label))                  # no numbers to copy into Q04 or Q19
+            self.assertIn("from TDC at the start of the intake stroke", label)
+        for words in ("one tooth ahead of its mark", "starts and ends before its dashed outline",
+                      "The intake valve opens and closes early, and so does the exhaust valve"):
             self.assertIn(words, off)
-        right = self.runs["right"]["label"]
-        for words in ("opens 15° before TDC", "closes 55° after BDC", "opens 50° before BDC", "closes 20° after TDC"):
-            self.assertIn(words, right)
-        self.assertNotIn("should be", right)
+        self.assertIn("on its mark", right)
+        self.assertIn("Each bar fills its dashed outline", right)
+        self.assertNotIn("early", right)
         self.assertEqual(self.runs["back"]["label"], right)
 
     def test_the_bars_move_with_the_gear_while_it_turns(self):
