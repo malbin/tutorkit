@@ -1,0 +1,327 @@
+<p class="lead">The two kinds of force that load a piston, rod and crank. <em>Gas force</em> is the push of cylinder pressure. <em>Inertia force</em> is the force needed to stop and reverse the piston twice every revolution. This lesson shows how big each is, how each grows, and why designers trade bore against stroke. These loads are the reason the manual cares about rod bolts, bearing clearances, and matched piston and rod weights, and the reason an engine must never be over-revved. You will not compute specs. You will know what each spec protects against.</p>
+
+<section id="start" data-part="1" data-covers="Orientation|Objectives|Prerequisites taught here">
+<h2>Before you begin</h2>
+<h3>What you will be able to do</h3>
+<ul>
+  <li>Convert a cylinder pressure into the force on the piston with consistent units, and scale that force with bore: force grows with the <em>square</em> of bore.</li>
+  <li>Estimate the peak piston acceleration and the resulting inertia force from stroke, rod ratio, rpm and reciprocating mass. Predict how both change with rpm (as the square) and with stroke.</li>
+  <li>Predict how gas force and inertia force combine on the connecting rod at TDC on the compression stroke (firing TDC), TDC on the exhaust stroke and BDC, and how that balance shifts with speed and load. This includes when the rod is pulled in tension.</li>
+  <li>Evaluate a bore/stroke choice for a stated duty using three relations: the mean-piston-speed limit, torque proportional to displacement, and power per piston area. Judge when "long stroke = more torque" is a sound or an unsound argument.</li>
+</ul>
+<h3 id="need">What you need first</h3>
+<p>Six small ideas that the rest of the page uses. Each comes in plain words first.</p>
+
+<h3 id="pressure">Pressure is a push spread over an area</h3>
+<p>Pressure says how hard a gas pushes on each bit of a surface. The whole push on the surface is the force. To get it, multiply the pressure by the area: <strong>force = pressure × area</strong> (L02 used this already).</p>
+<ul>
+  <li><em>The unit of force</em> is the <dfn>newton</dfn> (N). A 1 kg bag of sugar weighs about 9.81 newtons, so roughly 10. A thousand newtons is a <dfn>kilonewton</dfn> (kN).</li>
+  <li><em>The unit of pressure</em> is the <dfn>pascal</dfn> (Pa). One pascal is one newton spread over a whole square meter, which is a very small pressure. So engine pressures are usually given in <dfn>bar</dfn>: 1 bar is 100&nbsp;000 Pa, roughly the pressure of the air around us.</li>
+</ul>
+<p><em>Convert first, then multiply.</em> Force = pressure × area gives newtons when the pressure is in pascals and the area is in square meters. So change bar to pascals (multiply by 100&nbsp;000) and millimeters to meters (divide by 1000) before you multiply.</p>
+<p><em>The most common slip:</em> one meter is 1000 mm, so one square meter is 1000 × 1000 = 1&nbsp;000&nbsp;000 square millimeters. An area left in square millimeters makes the force come out a million times too big.</p>
+<p class="formula">In symbols: F = p × A. F is the force, p the pressure and A the area.</p>
+
+<h3 id="area">The piston's area</h3>
+<p>The top of the piston is a circle as wide as the bore, so its area is (π/4) × bore × bore (L02).</p>
+<p>Double the bore and the area is four times as large. At the same pressure, the force is four times as large too.</p>
+<p class="formula">In symbols: A = (π/4)·B², with B the bore.</p>
+<p><em>Going back from an area to a bore:</em> divide the area by π ÷ 4, which is about 0.7854, and take the square root.</p>
+
+<h3 id="gauge">Which pressure</h3>
+<p>What pushes the piston down is the <em>difference</em> between cylinder pressure and crankcase pressure. The crankcase is near atmospheric, so we use cylinder <em>gauge</em> pressure (pressure above atmospheric).</p>
+
+<h3 id="accel">Acceleration and force</h3>
+<p><dfn>Acceleration</dfn> is how quickly a speed changes. Speed is measured in meters per second (m/s). Acceleration is the speed gained or lost each second, so its unit is meters per second, per second, written m/s².</p>
+<p>Slowing down counts as well. A piston that is stopping on its way up is accelerating downward.</p>
+<p>A dropped object gains 9.81 m/s of speed each second. That acceleration is called one <dfn>g</dfn>. "2000 g" means 2000 times as much.</p>
+<p>A mass needs a force to change its speed: <strong>force = mass × acceleration</strong>. With the mass in kilograms and the acceleration in m/s², the force comes out in newtons.</p>
+<p class="formula">In symbols: F = m × a.</p>
+
+<h3 id="omega">Angular speed</h3>
+<p>The piston's acceleration depends on how fast the crank turns. The calculation needs that speed in a particular unit, reached in two steps from rpm.</p>
+<ol class="seq">
+  <li><em>Turns per second.</em> The rpm is turns per minute, so divide it by 60. This lesson calls the turns per second N, as L02 did.</li>
+  <li><em>Radians per second.</em> A <dfn>radian</dfn> is a unit of angle, like the degree. One full turn is 2π radians, about 6.2832. Multiply the turns per second by 6.2832 to get the radians turned each second. That is the crank's <dfn>angular speed</dfn>: its rate of rotation, in radians per second. Its symbol is the Greek letter ω, said "omega".</li>
+</ol>
+<p><em>Example:</em> 1500 rpm is 1500 ÷ 60 = 25 turns per second, and 25 × 6.2832 ≈ 157 radians per second.</p>
+<p class="formula">In symbols: ω = 2π × N.</p>
+<p><em>Why radians, and not just turns?</em> In one turn the crankpin goes once round its circle, a distance of 2π × the crank radius. So the crankpin's speed round the circle is the crank radius × 2π × the turns per second. That is just the crank radius × the angular speed, r × ω, with no extra numbers to carry.</p>
+
+<h3 id="letters">Letters for the lengths</h3>
+<p>From L02: <strong>B</strong> is the bore, <strong>S</strong> the stroke and <strong>r</strong> the crank radius, which is half the stroke. New here: <strong>l</strong>, a small letter L, is the rod length.<a class="fn" href="#note-1"></a></p>
+</section>
+
+<section id="quantities" data-part="2" data-covers="Core definitions">
+<h2>The quantities you will work with</h2>
+<p>Each definition is in words first, and then in symbols.</p>
+
+<h3 id="gas-mass" data-toc="Gas force and moving mass">Gas force and the mass that moves with the piston</h3>
+<p><dfn>Gas force:</dfn> the push of the cylinder pressure on the top of the piston (the crown), toward the crank. It is the cylinder gauge pressure times the piston's area.</p>
+<p class="formula">In symbols: F<sub>gas</sub> = p × (π/4)·B², with p the cylinder gauge pressure and B the bore. The small lowered word after the F says which force it is.</p>
+<p><dfn>Reciprocating mass (m):</dfn> the parts that slide up and down with the piston: piston, rings, wrist pin, and part of the connecting rod. <em>Simplified model:</em> how much of the rod's mass to count is a modeling choice; this lesson uses illustrative totals.</p>
+<aside class="box shop"><p>Ask the mechanic whether the manual requires pistons or rods in a set to be matched by weight, and why. The answer connects to inertia forces and to balance (L06). Record the method; take no numbers from this lesson.</p></aside>
+
+<h3 id="rod">The rod: its length and the rod ratio</h3>
+<p><dfn>Rod length (l):</dfn> measured center to center. The connecting rod has a round hole at each end: the upper end fits round the piston pin, the big end round the crankpin. The rod length runs from the middle of one hole to the middle of the other. Looking along the pins, as the figures do, it is the distance between their two centers. It is not the rod's overall length, which also includes the metal around the holes.</p>
+<p><dfn>Rod ratio (R):</dfn> the rod length divided by the crank radius. Typical values are 3–4 for small and medium engines and 5–9 for large slow-speed diesels.<a class="fn" href="#note-2"></a></p>
+<p class="formula">In symbols: R = l / r.</p>
+<p>The steps below use this ratio turned over: r / l, which is 1 ÷ R. For a rod ratio of 4 it is 0.25.</p>
+
+<h3 id="acceleration" data-toc="Piston acceleration and inertia">Piston acceleration and inertia force</h3>
+<p><dfn>Piston acceleration:</dfn> how quickly the piston's speed is changing. It is largest at TDC, where the piston stops and reverses, and large again, pointing the other way, near BDC. This lesson works it out at the two dead centers only, in two steps.</p>
+<ol class="seq">
+  <li><em>Crank radius × angular speed squared.</em> Multiply the crank radius by the angular speed, and by the angular speed again. This is written r·ω², said "r omega squared", and with r in meters it comes out in m/s². It is the acceleration the piston would have at both dead centers if the rod were very long, so that it hardly tilted.</li>
+  <li><em>Allow for the rod's tilt, using 1 ÷ R.</em> A real rod tilts, and that makes the reversal sharper at the top and gentler at the bottom (see "The top is harsher than the bottom", below). Work out 1 ÷ R first. At TDC, add it to 1, and multiply r·ω² by the result: 1 + 1 ÷ R. At BDC, take it from 1, and multiply r·ω² by 1 − 1 ÷ R.</li>
+</ol>
+<p class="formula">In symbols: a<sub>TDC</sub> = r·ω²·(1 + r/l) and a<sub>BDC</sub> = r·ω²·(1 − r/l). Here a is the acceleration.</p>
+<p>Both act toward the middle of the stroke: at TDC toward the crank, at BDC away from it.</p>
+<p><dfn>Inertia force:</dfn> the force needed to stop the reciprocating mass and send it back the other way. The gas force and the rod between them supply it. It is the reciprocating mass times the piston acceleration.</p>
+<p class="formula">In symbols: F<sub>inertia</sub> = m × a.</p>
+
+<h3 id="speed-bmep" data-toc="Mean piston speed and bmep">Mean piston speed and bmep</h3>
+<p><dfn>Mean piston speed:</dfn> the piston's average speed: 2 × stroke × turns per second (from L02).</p>
+<p class="formula">In symbols: Ū = 2·S·N. Ū is said "U bar", S is the stroke in meters, and N is the turns per second.</p>
+<p><dfn>bmep (brake mean effective pressure):</dfn> the work the engine delivers in one cycle, divided by its displacement. "Brake" means that the work is measured at the crankshaft, as the engine's usable output.</p>
+<p><em>What it tells you:</em> how hard each liter of displacement is working, whatever the engine's size. Two engines of different sizes with the same bmep are working equally hard for their size.</p>
+<p><em>Why it is called a pressure:</em> work divided by volume comes out in the units of pressure. With the work in joules and the displacement in cubic meters, bmep is in pascals. A <dfn>joule</dfn> (J) is the unit of work: a force of one newton pushing through one meter.</p>
+<p><em>From bmep to torque,</em> in three steps (this is L02's work-per-cycle argument again):</p>
+<ol class="seq">
+  <li>Work per cycle = bmep × displacement. This is the definition, turned round.</li>
+  <li>A four-stroke cycle takes two turns of the crank. Two turns are 4π radians, about 12.57.</li>
+  <li>Work = torque × angle, with the angle in radians (L02). So average torque = work per cycle ÷ 12.57.</li>
+</ol>
+<p class="formula">In symbols, for a four-stroke: T = bmep × V<sub>D</sub> / (4π).</p>
+<p>T is the average torque and V<sub>D</sub> the displacement. The worked example "wide and short, or narrow and tall?" puts numbers into it.</p>
+</section>
+
+<section id="loads" data-part="3" data-covers="Core mechanism">
+<h2>How the loads arise</h2>
+<h3 id="bore-squared">Gas force is large, and it grows with bore squared</h3>
+<p>At the same pressure, a 10% larger bore gives 21% more force on the piston. The reason is that force is pressure times area, and area grows with the square of the width. It goes on through the pin, rod, crankpin and bearings, changed by what the piston's reversal needs (see "Combining the two on the rod").</p>
+
+<h3 id="reversing">Inertia comes from reversing the piston</h3>
+<p>The piston stops at each dead center and goes back the other way, twice per revolution. Stopping a mass and sending it back takes force: force = mass × acceleration. So the question is how big the acceleration is, and what makes it grow.</p>
+<ul>
+  <li><strong>Twice the rpm gives four times the inertia force.</strong> At twice the rpm the piston moves twice as fast, so there is twice as much speed to take away at each dead center. And each stroke lasts half as long, so there is only half the time to do it in. Twice the change of speed in half the time is four times the acceleration.</li>
+</ul>
+<figure-slot id="twice-rpm"></figure-slot>
+<ul>
+  <li><strong>A 10% longer stroke, at the same rpm and rod ratio, gives 10% more.</strong> The piston has 10% further to go in the same time, so it moves 10% faster, and it has the same time to stop.</li>
+</ul>
+<p>This is what r·ω², the crank radius × the angular speed squared, says. The angular speed is in it twice, and the crank radius (half the stroke) once.</p>
+<aside class="box shop"><p>Ask what the engine's governed (maximum) speed is, where the manual gives it, and what the manual says to check on an engine that has been run above it. <strong>Take no speed or limit from this lesson.</strong></p></aside>
+
+<h3 id="harsher">The top is harsher than the bottom</h3>
+<p>Use the "Turn the crank" control of the figure "Piston acceleration over one turn" as you read.</p>
+<figure-slot id="piston-acceleration"></figure-slot>
+<p>The rod's top end, the piston pin, stays on the cylinder's center line, because the piston is held in the bore. With the crankpin directly above or below the crankshaft's axis, on the cylinder's center line, the rod stands upright and reaches its full length. With the crankpin off to one side, the rod has to lean to join the two ends, and a leaning rod of fixed length reaches less far up the cylinder's center line. The figure marks that vertical reach.</p>
+<p>The piston's height is the crankpin's height plus the rod's vertical reach. Whenever the rod tilts away from vertical, its vertical reach shortens, which lowers the piston. That happens around <em>both</em> dead centers.</p>
+<ul>
+  <li><strong>Near TDC</strong> the crankpin is moving down over the top of its circle, and the rod's tilt lowers the piston as well. The two effects add, so the piston's motion reverses more sharply.</li>
+  <li><strong>Near BDC</strong> the crankpin is rising from the bottom of its circle, while the rod's tilt still lowers the piston. The tilt now works against the crankpin, so the reversal is gentler.</li>
+</ul>
+<p><em>In numbers,</em> for a rod ratio of 3.5 (rod ratios are typically 3–4):</p>
+<ol class="seq">
+  <li>Work out 1 ÷ R: 1 ÷ 3.5 ≈ 0.286.</li>
+  <li>At TDC, add it to 1: 1 + 0.286 = 1.286 times r·ω².</li>
+  <li>At BDC, take it from 1: 1 − 0.286 = 0.714 times r·ω².</li>
+  <li>Compare the two: 1.286 ÷ 0.714 ≈ 1.8. The acceleration at TDC is about 1.8 times the acceleration at BDC.</li>
+</ol>
+<p>This matches L02's note that the piston moves faster through the top half of its stroke.</p>
+<p class="aside">This simple picture puts the crankshaft's axis on the cylinder's center line and ignores any small sideways offset of the piston pin.</p>
+
+<h3 id="rod-force" data-toc="The load on the rod">Combining the two on the rod</h3>
+<p>The rod is what joins the piston to the crank. So the rod carries whatever is left over between two things: the gas force pushing the piston toward the crank, and the force the piston needs for its reversal. Look only at the dead centers, where the rod is in line with the cylinder, and leave out friction.</p>
+<p><em>At either TDC</em> the piston is stopping its upward travel and starting down, so it has to be accelerated toward the crank. That takes a force toward the crank, equal to the inertia force. The gas force pushes that way. What the gas force cannot supply, the rod has to, by pulling the piston down.</p>
+<p><em>At BDC</em> the piston is stopping its downward travel and starting up, so it has to be accelerated away from the crank. With the cylinder at or above atmospheric, the gas force pushes the other way, so only the rod can push it up, and the rod is also holding up the gas force.</p>
+<p>The three cases that matter:</p>
+<dl class="kinds">
+  <div><dt>Firing TDC (TDC on the compression stroke)</dt><dd>The gas force is large. Where it is larger than the inertia force, the gas supplies the reversal, and what is left over presses down on the rod. The rod is squeezed, which is called <dfn>compression</dfn>. The amount is the gas force minus the inertia force: inertia <em>subtracts</em> from the push, so the rod is squeezed by less than the gas force alone.</dd></div>
+  <div><dt>TDC on the exhaust stroke (valve overlap)</dt><dd><p>The cylinder is near atmospheric, so the gas force is about zero. The gas cannot supply the reversal, so the crankpin must pull the piston back down through the rod. The rod is stretched, which is called <dfn>tension</dfn>. The amount is the inertia force minus the gas force, here the whole inertia force. The big-end cap and its bolts carry that pull. The real bolt load is somewhat larger, because they also stop the rod's own big end; this model counts only the reciprocating mass m.</p>
+    <p><em>Picture the cap:</em> the big end is a ring round the crankpin, cut across into two halves. The upper half is part of the rod. The lower half is the separate <dfn>rod cap</dfn>, on the side of the crankpin away from the piston, held on by the rod bolts.</p>
+    <p>To pull the piston back down, the crankpin presses on the cap's half of the ring, down and away from the piston, toward the crankshaft's center line. The cap can pass that pull to the rest of the rod only through its bolts, so the bolts are pulled on. The big-end drawing in the figure "Gas force, inertia and the load on the rod" shows this, with two bolts as an example.</p></dd></div>
+  <div><dt>BDC</dt><dd>Inertia <em>adds</em> compression: the rod carries the gas force plus the inertia force. With the cylinder at or above atmospheric, that is because the rod pushes the piston up for the reversal and also holds up the gas force. The inertia force at BDC is the smaller one, because the reversal there is gentler.</dd></div>
+</dl>
+<figure-slot id="rod-load"></figure-slot>
+<aside class="box shop"><p>Ask how the rod-cap bolts are tightened and whether they can be reused. Those bolts carry the tension at TDC on the exhaust stroke described above. <strong>The procedure and the values come only from the engine manual.</strong></p></aside>
+<p class="formula"><em>In symbols:</em> F<sub>rod</sub> ≈ p·A − m·a.</p>
+<ul>
+  <li>F<sub>rod</sub> is the force in the rod, counted as compression. A minus answer means tension.</li>
+  <li>p·A is the gas force, and m·a is the inertia force.</li>
+  <li>a is counted <em>toward the crank</em>. At TDC it is a<sub>TDC</sub>. At BDC the acceleration points away from the crank, so it goes in as a minus number: the rod force is p·A + m·a<sub>BDC</sub>.</li>
+  <li>The ≈ is there because this is a simplified model, not an exact result.</li>
+</ul>
+
+<h3 id="speed-load">Speed and load (simplified)</h3>
+<p>Inertia grows with the square of the rpm. The gas force at firing TDC depends on the compression pressure plus whatever combustion adds, and combustion adds more as the load rises. At low rpm and full load, gas force dominates everywhere near firing TDC. At high rpm, inertia dominates mainly at TDC on the exhaust stroke and at BDC, where the gas force is small.</p>
+<aside class="box compare"><p>In a diesel, compression pressure alone keeps the firing-TDC gas force large even at light load. In a throttled gasoline engine at part load, <em>inertia</em> can dominate at firing TDC as well.</p></aside>
+</section>
+
+<section id="examples" data-part="4" data-covers="Worked examples and practice">
+<h2>Worked examples</h2>
+<p>The numbers in these examples are made up for practice. They are not specs for any engine. A calculator is fine. Each step uses the rounded number from the step before, so you can repeat it and get the same figures.</p>
+<p>Try each one yourself first. The steps are under the question: open one when you are stuck, or to check your own reasoning.</p>
+
+<article class="ex worked">
+  <h3>How hard does the gas push on a piston?</h3>
+  <p class="ask">Here is one cylinder at one moment. What force, in newtons, does the gas put on its piston?</p>
+  <ul>
+    <li>Bore: 80 mm.</li>
+    <li>Cylinder gauge pressure: 100 bar.</li>
+  </ul>
+  <details class="step"><summary>What is the pressure in pascals?</summary><p>1 bar is 100&nbsp;000 Pa. So 100 bar is 100 × 100&nbsp;000 = 10&nbsp;000&nbsp;000 Pa.</p></details>
+  <details class="step"><summary>What is the bore in meters?</summary><p>Force = pressure × area gives newtons only with the area in square meters, so the bore goes into meters first: 80 ÷ 1000 = 0.080 m.</p></details>
+  <details class="step"><summary>How big is the piston's area?</summary><p>The radius is half the bore: 0.080 ÷ 2 = 0.040 m. The area is π × radius × radius: 3.1416 × 0.040 × 0.040 ≈ 0.00503 m².</p></details>
+  <details class="step"><summary>What force does the gas give?</summary><p>Force is pressure × area: 10&nbsp;000&nbsp;000 × 0.00503 = 50&nbsp;300 N.</p></details>
+  <details class="step"><summary>How many kilonewtons is the force?</summary><p>50&nbsp;300 ÷ 1000 = 50.3 kN, about 50 kN.</p></details>
+  <details class="step"><summary>Does the size of the force make sense?</summary><p>A 1 kg mass weighs about 9.81 N. So 50&nbsp;300 N is the weight of 50&nbsp;300 ÷ 9.81 ≈ 5&nbsp;100 kg. That is about 5 tonnes, on one piston, for a moment.</p></details>
+  <details class="step"><summary>What are steps 3 and 4 in symbols?</summary><p>F = p × (π/4)·B².</p></details>
+  <details class="step"><summary>A shortcut for another cylinder</summary>
+    <p>Take a 105 mm bore at 150 bar. Instead of starting again, scale the answer above.</p>
+    <ol class="seq">
+      <li><em>How much wider is the bore?</em> 105 ÷ 80 ≈ 1.31 times as wide. The area goes with the bore times itself: 1.31 × 1.31 ≈ 1.72 times the area.</li>
+      <li><em>How much higher is the pressure?</em> 150 ÷ 100 = 1.5 times the pressure.</li>
+      <li><em>What do both do to the force?</em> The force grows with both, so multiply them: 1.72 × 1.5 = 2.58 times the force, and 2.58 × 50.3 ≈ 130 kN.</li>
+    </ol>
+    <p>Check it the long way: repeat steps 1 to 5 above with 105 mm and 150 bar.</p>
+    <p><em>What force does the long way give?</em> You should get about 130 kN again.</p>
+  </details>
+  <details class="keep"><summary>The idea to keep</summary><p>Put every quantity into pascals and meters before you multiply, and then ask whether the size of the answer makes sense.</p></details>
+</article>
+
+<article class="ex worked">
+  <h3>How hard does a piston reverse?</h3>
+  <p class="ask">The How Engines Work website says a road-car piston at 6000 rpm sees "over 2000 g". Is that right? The site gives no stroke, so assume typical car-sized values and see whether the claim holds.</p>
+  <ul>
+    <li>Stroke: 78 mm.</li>
+    <li>Rod ratio: 3.5.</li>
+    <li>Engine speed: 6000 rpm.</li>
+    <li>Reciprocating mass: 0.5 kg.</li>
+  </ul>
+  <details class="step"><summary>Stage 1: how hard is each reversal?</summary>
+    <ol class="seq">
+      <li><em>How many turns a second?</em> 6000 ÷ 60 = 100.</li>
+      <li><em>What is the angular speed?</em> One turn is about 6.2832 radians, so 100 × 6.2832 ≈ 628.3 radians per second.</li>
+      <li><em>What is the crank radius in meters?</em> It is half the stroke: 78 ÷ 2 = 39 mm, and 39 ÷ 1000 = 0.039 m.</li>
+      <li><em>What is r·ω² here?</em> It is the crank radius times the angular speed squared: 0.039 × 628.3 × 628.3 ≈ 15&nbsp;400 m/s².</li>
+      <li><em>What is 1 ÷ R?</em> R is the rod ratio: 1 ÷ 3.5 ≈ 0.286.</li>
+      <li><em>How hard is the reversal at TDC?</em> At TDC, add 1 ÷ R to 1: 15&nbsp;400 × (1 + 0.286) = 15&nbsp;400 × 1.286 ≈ 19&nbsp;800 m/s².</li>
+      <li><em>How hard is the reversal at BDC?</em> At BDC, take it from 1: 15&nbsp;400 × (1 − 0.286) = 15&nbsp;400 × 0.714 ≈ 11&nbsp;000 m/s².</li>
+      <li><em>How many g at TDC and at BDC?</em> Divide by 9.81. At TDC: 19&nbsp;800 ÷ 9.81 ≈ 2&nbsp;020 g. At BDC: 11&nbsp;000 ÷ 9.81 ≈ 1&nbsp;120 g.</li>
+    </ol>
+    <p><em>What are steps 4 to 7 in symbols?</em> a<sub>TDC</sub> = r·ω²·(1 + r/l) and a<sub>BDC</sub> = r·ω²·(1 − r/l).</p>
+  </details>
+  <details class="step"><summary>Stage 2: is the claim right?</summary>
+    <ul>
+      <li><em>Is the site's "over 2000 g" right?</em> It is plausible <em>for these assumed dimensions</em>: we got about 2&nbsp;020 g at TDC. With a shorter stroke, or at a lower rpm, it would not hold.</li>
+      <li><em>Is "200 reversals per second" right?</em> The site says this too. The piston reverses twice in each turn, so 100 turns per second × 2 reversals = 200. That is correct.</li>
+      <li><em>Is the piston speed normal?</em> The mean piston speed is 2 × stroke × turns per second: 2 × 0.078 × 100 = 15.6 m/s. That is at or just above the top of the typical 8–15 m/s range.<a class="fn" href="#note-5"></a></li>
+    </ul>
+  </details>
+  <details class="step"><summary>Stage 3: what does the rod carry?</summary>
+    <p>Give this engine the cylinder of the first worked example: an 80 mm bore, with 100 bar at firing TDC.</p>
+    <ol class="seq">
+      <li><em>How big is the inertia force at TDC?</em> Force is mass × acceleration: 0.5 × 19&nbsp;800 = 9&nbsp;900 N, which is 9.9 kN. That is the weight of about one tonne, from half a kilogram of parts.</li>
+      <li><em>How big is the gas force at firing TDC?</em> The first worked example found it: about 50 kN.</li>
+      <li><em>What does the rod carry at firing TDC?</em> At TDC the rod carries the gas force minus the inertia force (see "Combining the two on the rod"): 50 − 9.9 ≈ 40 kN of compression.</li>
+      <li><em>Rod load at TDC on the exhaust stroke?</em> The gas force is about zero there, so the rod carries the whole inertia force: about 10 kN of <strong>tension</strong>.</li>
+    </ol>
+  </details>
+  <details class="keep"><summary>The idea to keep</summary><p>Write down the dimensions you have to assume, work the reversal out from them, and only then judge the claim, saying what it depends on.</p></details>
+</article>
+</section>
+
+<section id="shape" data-part="5" data-covers="Core mechanism, continued: why designers trade bore against stroke">
+<h2>Why designers trade bore against stroke</h2>
+<p>A designer can get the same displacement from a wide, short cylinder or from a narrow, tall one. Three facts decide what each shape is good for.</p>
+
+<h3 id="limit" data-toc="A speed limit">A speed limit: a longer stroke means a lower rpm ceiling</h3>
+<p>Inertia, gas-flow resistance and friction all limit mean piston speed. The typical <em>maximum</em> is about 8–15 m/s, and rated speed falls as engines get bigger so that the mean piston speed stays in that range.<a class="fn" href="#note-3"></a></p>
+<p>Mean piston speed is 2 × stroke × turns per second. So a longer stroke reaches a given limit at fewer turns per second. The most turns per second the limit allows is the limit ÷ (2 × stroke).</p>
+<p class="formula">In symbols: N<sub>max</sub> = Ū<sub>max</sub> / (2·S), where "max" marks the largest allowed value.</p>
+<figure-slot id="stroke-speed"></figure-slot>
+<p>Running below the range is not a fault. It means the engine is not using all the speed its stroke would allow. For example, a very large, slow marine diesel runs at about 6.5 m/s.<a class="fn" href="#note-4"></a></p>
+
+<h3 id="torque">Torque follows displacement</h3>
+<p>As in the definition of bmep, average torque = bmep × displacement ÷ 12.57 for a four-stroke. Bore and stroke are in it only through the displacement. So two cylinders with the same displacement and the same bmep give the same torque, whatever their shape. Stroke matters to torque only through the displacement it adds (L02).</p>
+
+<h3 id="power">Power follows piston area</h3>
+<p>Power is the work done each second. Its unit is the <dfn>watt</dfn> (W): one joule of work each second. A thousand watts is a kilowatt (kW). For a four-stroke:</p>
+<ol class="seq">
+  <li>Work per cycle = bmep × displacement. For one cylinder the displacement is piston area × stroke, so work per cycle = bmep × piston area × stroke.</li>
+  <li>Cycles per second = turns per second ÷ 2, because one cycle takes two turns.</li>
+  <li>Power = work per cycle × cycles per second = bmep × piston area × stroke × turns per second ÷ 2.</li>
+  <li>Now bring in the mean piston speed. It is 2 × stroke × turns per second, so stroke × turns per second is half of it. Put that in: power = bmep × piston area × mean piston speed ÷ 4.</li>
+</ol>
+<p class="formula">In symbols: P = bmep × A × Ū / 4. P is the power and A the piston area.</p>
+<p>The stroke has dropped out. At the speed limit and a given bmep, <strong>maximum power is proportional to total piston area</strong>: twice the piston area gives twice the power.</p>
+<p>Piston area goes with the square of the bore. For a fixed displacement, a bigger bore with a shorter stroke gives more piston area and a higher rpm ceiling, so more power, but no more torque.</p>
+</section>
+
+<section id="shape-example" data-part="6" data-covers="Worked examples, continued: wide and short, or narrow and tall">
+<h2>Worked example: the shape of the cylinder</h2>
+<article class="ex worked">
+  <h3>Wide and short, or narrow and tall?</h3>
+  <p class="ask">Two single-cylinder designs have the same displacement, about 1.0 liter. One is narrow and tall, the other wide and short. How do they compare in top speed, torque, power and the load from reversing the piston?</p>
+  <div class="table"><table><thead><tr><th></th><th>Design A (narrow and tall)</th><th>Design B (wide and short)</th></tr></thead><tbody><tr><td>Bore</td><td>100 mm</td><td>115 mm</td></tr><tr><td>Stroke</td><td>127 mm</td><td>96 mm</td></tr><tr><td>Bore ÷ stroke</td><td>about 0.79</td><td>about 1.2</td></tr></tbody></table></div>
+  <p>Both are four-strokes. Both reach the same bmep: 10 bar, which is 1&nbsp;000&nbsp;000 Pa. Both are limited to a mean piston speed of 12 m/s. Assume that each keeps its 10 bar right up to its speed limit.</p>
+  <p class="aside">In a real engine, bmep at maximum power is somewhat lower than at maximum torque. Both designs share the assumption, so the comparisons below are unaffected.</p>
+  <details class="step"><summary>Stage 1: how fast may each one turn?</summary>
+    <p>The piston travels two strokes in each turn. So the most turns per second is the speed limit ÷ (2 × stroke), with the stroke in meters.</p>
+    <ol class="seq">
+      <li><em>What is design A's limit?</em> 2 × 0.127 = 0.254 m in each turn. 12 ÷ 0.254 ≈ 47.24 turns per second. In rpm: 47.24 × 60 ≈ 2&nbsp;830.</li>
+      <li><em>What is design B's limit?</em> 2 × 0.096 = 0.192 m in each turn. 12 ÷ 0.192 = 62.5 turns per second. In rpm: 62.5 × 60 = 3&nbsp;750.</li>
+    </ol>
+  </details>
+  <details class="step"><summary>Stage 2: how much torque does each make?</summary>
+    <ol class="seq">
+      <li><em>How much work does one cycle give?</em> Work per cycle is bmep × displacement, and 1 liter is 0.001 m³: 1&nbsp;000&nbsp;000 × 0.001 = 1000 joules.</li>
+      <li><em>What is the average torque?</em> <a href="L02.html#power">L02 turned the same 1000 joules a cycle into torque</a>: about 80 newton-meters.</li>
+    </ol>
+    <p><em>Does the shape change the torque?</em> Nothing in these steps depends on the cylinder's shape, so both designs make the same torque. The "leverage" of A's larger crank radius is cancelled by its smaller piston area (L02).</p>
+  </details>
+  <details class="step"><summary>Stage 3: how much power can each make?</summary>
+    <p>Power is work per cycle × cycles per second, and a four-stroke has one cycle in every two turns.</p>
+    <ol class="seq">
+      <li><em>What is design A's power?</em> 47.24 ÷ 2 = 23.62 cycles per second. 1000 × 23.62 = 23&nbsp;620 W, about 23.6 kW.</li>
+      <li><em>What is design B's power?</em> 62.5 ÷ 2 = 31.25 cycles per second. 1000 × 31.25 = 31&nbsp;250 W, about 31 kW.</li>
+      <li><em>How do the two powers compare?</em> 31&nbsp;250 ÷ 23&nbsp;620 ≈ 1.32. Design B makes about 32% more power.</li>
+      <li><em>What ratio do the piston areas give?</em> B's bore is 115 ÷ 100 = 1.15 times A's, so its piston area is 1.15 × 1.15 ≈ 1.32 times A's. That is the same 1.32: at the same bmep and the same mean piston speed, power goes with piston area.</li>
+    </ol>
+    <p><em>What is stage 3 in symbols?</em> P = bmep × A × Ū / 4.</p>
+  </details>
+  <details class="step"><summary>Stage 4: what does the higher rpm cost?</summary>
+    <p>Work out r·ω² for each design at its own maximum rpm. Give both designs the same rod ratio, so that 1 + 1 ÷ R is the same for both and only r·ω² differs.</p>
+    <ol class="seq">
+      <li><em>What is r·ω² for design A?</em> The crank radius is 127 ÷ 2 = 63.5 mm, which is 0.0635 m. The angular speed is 47.24 × 6.2832 ≈ 296.8 radians per second. So r·ω² is 0.0635 × 296.8 × 296.8 ≈ 5&nbsp;590 m/s².</li>
+      <li><em>What is r·ω² for design B?</em> The crank radius is 96 ÷ 2 = 48 mm, which is 0.048 m. The angular speed is 62.5 × 6.2832 = 392.7 radians per second. So r·ω² is 0.048 × 392.7 × 392.7 ≈ 7&nbsp;400 m/s².</li>
+      <li><em>How do the two accelerations compare?</em> 7&nbsp;400 ÷ 5&nbsp;590 ≈ 1.32. B's acceleration at TDC is about 1.32 times A's. The higher rpm costs inertia load.</li>
+    </ol>
+    <p><em>Where do the two ratios come from?</em> Both pistons have the same average speed. But B's piston has to stop and turn round within a shorter stroke. The same speed lost over a shorter distance is a sharper reversal, in the proportion of the strokes: 127 ÷ 96 ≈ 1.32.</p>
+    <p>It is the same number as in stage 3 because the displacements are equal. The design with 1.32 times the piston area has to have a stroke 1.32 times shorter (127 ÷ 1.32 ≈ 96 mm).</p>
+    <p><em>What is r·ω² in symbols?</em> Put N = Ū / (2·S) into r·ω², with r = S / 2 and ω = 2π × N. It becomes r·ω² = π² × Ū² / (2·S). <strong>For one mean piston speed, the acceleration goes as 1 ÷ stroke.</strong></p>
+  </details>
+  <details class="step"><summary>Is the long-stroke design "torquey"?</summary>
+    <p>The How Engines Work website, from the worked example on how hard a piston reverses, also calls a long-stroke engine "torquey".</p>
+    <p>Design A is not stronger. It makes the same torque, but its speed limit comes sooner. What the site calls a "torquey" long-stroke engine is one whose useful output is concentrated at low rpm.</p>
+  </details>
+  <details class="keep"><summary>The idea to keep</summary><p>Hold fixed what the two designs share (displacement, bmep and the piston-speed limit), then let each quantity follow from those, one at a time.</p></details>
+</article>
+</section>
+
+<section id="limits" data-part="7" data-covers="Counterexamples and boundary conditions">
+<h2>Where this does not hold</h2>
+<h3 id="limits-rod" data-toc="Limits of the rod model">Where the rod model stops</h3>
+<ul>
+  <li><strong>The model is valid only at the dead centers.</strong> The rule for the rod (at TDC, rod force = gas force minus inertia force; at BDC, gas force plus inertia force) holds where the rod is in line with the cylinder. Between them, the rod's angle tilts the force and part of it pushes the piston sideways against the bore. That side thrust and its wear are covered in L04.</li>
+  <li><strong>Peak pressure and peak inertia do not line up exactly.</strong> In a diesel, cylinder pressure peaks some 5–10° <em>after</em> TDC, as the crank has moved on.<a class="fn" href="#note-6"></a> The firing-TDC subtraction above is a bound for comparison, not the instant of peak rod load.</li>
+  <li><strong>Counterexample to "inertia always adds to the load":</strong> at firing TDC it <em>reduces</em> rod compression. It is at TDC on the exhaust stroke, with no gas pressure to oppose it, that inertia alone pulls on the rod.</li>
+</ul>
+<h3 id="limits-ranges" data-toc="Ranges and assumptions">The ranges and the assumptions</h3>
+<ul>
+  <li><strong>The 8–15 m/s range is a typical design envelope from a 1988 text, not a law.</strong><a class="fn" href="#note-7"></a> Our library has no newer source on present-day ranges. The website's 6000 rpm example, with a car-sized stroke, sits at or just above the top of it. Treat the range as typical-range information, not as a limit for any particular engine.</li>
+  <li><strong>"Torque follows displacement" assumes equal bmep.</strong> Anything that changes bmep changes torque without any change of bore or stroke: breathing (volumetric efficiency), combustion and friction, or a turbocharger that raises the inlet air density. L02 notes that, at the same displacement, the differences that bore and stroke make through friction and heat loss are small.</li>
+  <li><strong>Reciprocating mass grows with bore.</strong> A bigger piston is heavier, which offsets part of the short stroke's lower acceleration. The masses here are illustrative.</li>
+</ul>
+</section>
