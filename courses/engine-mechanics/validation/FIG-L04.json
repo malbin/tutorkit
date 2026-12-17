@@ -2776,6 +2776,320 @@
           "FIG-L04-F303"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T00:30:27+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T00:30:27+00:00",
+          "content_hash": "2f456b42ebb9df029bdf494817f35d252bff801331a1e59e83b89f2543ffc5fc",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "technical and teaching (one reviewer covering both packets)",
+            "scope": "delta",
+            "since": "345e821",
+            "notes": "Delta review of FIG-L04 at abeee57 (diff since 345e821), one reviewer for both packets, so every leftover note is carried. All four gates examined on the changed material, which is small: the two-line change to the shared oneMove helper in figure-kit.js and changes to the FIG-L03 and FIG-L05 entries of the shared figures.json. Checked in git, not only in the packet: among the artifact files only figure-kit.js and figures.json differ; l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, claims/FIG-L04.json, L04.md and assessments/L04.json are unchanged. Lesson 4's one call to oneMove passes no hold, so it gets the same 2200 ms hold as before. Staging page http://localhost:8765/staging/L04.html checked to carry the merged helper; all nine figures mounted and drew; no console messages; every in-page link, including the link to the cylinder drawing, lands on an existing target. 'Crank it slowly' pressed for real once (move starts, button hides); because the browser pane runs in the background and throttles animation frames, the two full plays were run on the page's own code with a stepped clock. Reduced motion was not emulated; read from the code only. Repository tests and study.py validate were not run (tests were running in the worktree); the packet reports deterministic validation PASS."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "345e821"
+          },
+          "sources_used": [
+            "none of the catalogued sources (no figure, label, caption or claim of this set changed)",
+            "repository at abeee57: git diff 345e821 HEAD for the artifact files; visuals/figure-kit.js oneMove; visuals/l04-figures.js crankSlowly; visuals/l03-figures.js and l05-figures.js calls to oneMove; visuals/figures.json parsed set by set at both revisions",
+            "staging page L04.html, rendered"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The claim holds: no changed line reaches a Lesson 4 figure, its text or its claims. The helper's new optional hold falls back to the old 2.2 s, and Lesson 4's move passes none; played twice, it holds 2.2 s, fades in 0.7 s, keeps its closing sentence and restarts cleanly on the second press. The page draws all nine figures with no console messages. Two new notes (the '||' default for a zero hold; the manifest leaves out the FIG-L05 hunks). The three leftover minors are in unchanged files and still stand; all leftover notes are carried.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js label size; FIG-L04 piston-photo, ring-gap-photo, staggered-gaps-tm",
+              "description": "Re-checked (former FIG-L04-F285, from F251/F225): photo-figures.js is unchanged since 345e821 (git diff 345e821 HEAD lists only figure-kit.js and figures.json among the artifact files), so on a 375 px window the photo labels still render at about 6.4 px. The parts lists and tooltips still give every name. The course owner has made this a separate fix across lessons, outside this round.",
+              "evidence": "git diff --quiet 345e821 HEAD -- photo-figures.js l04-figures.js names-practice.js: no change; photo-figures.js line 12 still 'const W = 680, FONT = 13'.",
+              "correction": "Separate cross-lesson fix, per the owner's standing decision.",
+              "status": "open",
+              "id": "FIG-L04-F304",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js const W = 680, FONT = 13; piston-photo, ring-gap-photo, staggered-gaps-tm",
+              "description": "Re-checked (former FIG-L04-F286, same defect as F251/F261, from F225): file unchanged since 345e821, still present: on a phone column the photo labels render near 6.5 px; the parts list and tap tooltips give every name. Separate cross-lesson fix per the owner's standing decision.",
+              "evidence": "photo-figures.js line 12 unchanged; file not in the diff.",
+              "correction": "Separate cross-lesson fix, per the owner's standing decision.",
+              "status": "open",
+              "id": "FIG-L04-F305",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l04-figures.js drawMain labelColumn",
+              "description": "Re-checked (former FIG-L04-F287, from F262/F226): l04-figures.js is unchanged since 345e821, so on desktop the main view's labels still render near 11 px, not the 15-17 px the ledger says.",
+              "evidence": "l04-figures.js not in the diff; drawMain still calls labelColumn(..., 396, \"right\", 23, 16, 18) inside the same scaled drawing.",
+              "correction": "Enlarge the main view's labels or correct the ledger's stated size.",
+              "status": "open",
+              "id": "FIG-L04-F306",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/figure-kit.js oneMove: const out = dt - T - (o.hold || HOLD)",
+              "description": "The new setting is read with '||', so a figure that passes hold: 0 would get the 2.2 s default, not no hold; the comment ('o.hold ms, or 2.2 s') does not say so. No Lesson 4 figure passes hold (its one call, crankSlowly, passes T, start, frame, clear and done only), so Lesson 4 is unaffected; only Lesson 3's twice-rpm passes it (hold: 2500).",
+              "evidence": "figure-kit.js line 126; l04-figures.js line 988-998; l03-figures.js line 763. Played on the staging page with a stepped clock, twice: closing sentence at 4.5 s (end of the move), hold to 6.7 s (2.2 s), fade to 7.4 s (0.7 s), then the button returns; the second press first restores the opening line and repeats the same timeline.",
+              "correction": "None needed for this set; if a zero hold is ever wanted, use '??' instead of '||'.",
+              "status": "open",
+              "id": "FIG-L04-F307",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "FIG-L04 change manifest vs diff of visuals/figures.json",
+              "description": "The packet's diff of figures.json includes hunks in the FIG-L05 entries (crank-angle-tm, cylinder-layouts, six-crankshaft, crank-throws-tm, power-ring, power-strokes-tm, the new fold-turns, stroke-chart: 'the army manual's', look and about fields), but the manifest maps only the FIG-L03 lines. The hunks carry no set id, so in the packet they read as if they sat in FIG-L04. Parsed comparison shows the FIG-L04 entry is identical at 345e821 and HEAD; only FIG-L03 and FIG-L05 differ. No effect on this set; a gap in the manifest only.",
+              "evidence": "json comparison of figures.json at 345e821 and HEAD, set by set: FIG-L03 DIFF, FIG-L05 DIFF, all others (FIG-L04 included) same. FIG-L04 spans lines 822-1059 at HEAD; the second group of hunks starts at line 1070.",
+              "correction": "Map the FIG-L05 lines in the manifest as 'entry of FIG-L05, not part of this set', or have the packet print which set each hunk belongs to.",
+              "status": "open",
+              "id": "FIG-L04-F308",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js oilControl moveTo(), comment 'turning to go up, the oil the lower rail pushed ahead of it stays on the wall where it is'",
+              "description": "Carried, not re-checked (former FIG-L04-F284): The new ramp block (with its own comment) was inserted between this older comment and the code it describes (the 'if (dy < 0 && ahead > 0.3)' block), so the comment now sits above the ramp code. Code comment only; no learner text is affected.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Move the comment down to sit directly above 'if (dy < 0 && ahead > 0.3)'.",
+              "status": "open",
+              "id": "FIG-L04-F309",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js CPARTS.ledge",
+              "description": "Carried, not re-checked (former FIG-L04-F288): (FIG-L04-F033, via F242) 'Ledge in the block' is plain description; the standard name is unverified.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: replace 'Ledge in the block' with the standard name once a source gives one; otherwise no change needed (plain description).",
+              "status": "open",
+              "id": "FIG-L04-F310",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js drawCloseups close-up A",
+              "description": "Carried, not re-checked (former FIG-L04-F289): (FIG-L04-F034, F052, via F243) The lands touch the oil film, with no land-to-wall clearance shown.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: show a small land-to-wall clearance in close-up A.",
+              "status": "open",
+              "id": "FIG-L04-F311",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "figures.json cylinder-seals set 2 'Ring land' line vs lessons/L04.md and glossary.json ring-land",
+              "description": "Carried, not re-checked (former FIG-L04-F290): (via F244) the practice line and the figure's own text count the band above the top ring as a ring land; the lesson's definition and the glossary entry still say only 'between two ring grooves'. The practice is right (Heywood's top land); the lesson and glossary are narrower.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: widen the lesson's and glossary's ring-land definition to include the band above the top ring.",
+              "status": "open",
+              "id": "FIG-L04-F312",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js GPARTS.gap vs assessments/L04.json Q21(b)",
+              "description": "Carried, not re-checked (former FIG-L04-F291): The corrected ring-gap text ('gas gets through whenever the pressures on its two sides differ') hints that gas can also go back up through the gap, part of Q21(b)'s criterion (trapped gas flows back into the cylinder). The prompt already gives the reversed pressures and prerequisite 1 gives the direction, so the item keeps its demand; not a leak.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "No change needed: the item keeps its demand; not a leak.",
+              "status": "open",
+              "id": "FIG-L04-F313",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json piston-photo crop vs caption",
+              "description": "Carried, not re-checked (former FIG-L04-F292): (via F229) the crop cuts off both sides, so the learner cannot see the rings standing out beyond the piston as the caption says; the wide-open gaps carry the point.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: widen the crop so the rings standing out beyond the piston show, or trim the caption to what the crop shows.",
+              "status": "open",
+              "id": "FIG-L04-F314",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json ring-gap-photo 'gauge blade'",
+              "description": "Carried, not re-checked (former FIG-L04-F293): (via F230) the blade is a feeler gauge, the term the learner will meet in manuals and the shop; 'gauge blade' follows the glossary rule but leaves out the standard term.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: add 'feeler gauge' as the standard term (via the glossary) beside 'gauge blade'.",
+              "status": "open",
+              "id": "FIG-L04-F315",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "piston-photo labels vs Q20, Q22",
+              "description": "Carried, not re-checked (former FIG-L04-F294): (via F231) top-ring and oil-ring label texts repeat their glossary definitions, part of Q20(a)-(b); the items still ask what each keeps apart and which way it leaks. Not a leak.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "No change needed: the items still ask what each ring keeps apart and which way it leaks; not a leak.",
+              "status": "open",
+              "id": "FIG-L04-F316",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "sideThrust labels",
+              "description": "Carried, not re-checked (former FIG-L04-F295): (via F232) leaders are busy after the reveal.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: thin out or shorten the leaders after the reveal.",
+              "status": "open",
+              "id": "FIG-L04-F317",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "side-thrust figure vs L04.md:77 explore question",
+              "description": "Carried, not re-checked (former FIG-L04-F296): (via F234) the figure pre-empts half of the tutor's explore question.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: point the tutor's explore question at the half the figure does not show.",
+              "status": "open",
+              "id": "FIG-L04-F318",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "sideThrust vs L04.md:77",
+              "description": "Carried, not re-checked (former FIG-L04-F297): (via F235) the figure shows the rule the explore question is after; not a bank item.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "No change needed: it serves an explore question, not a bank item.",
+              "status": "open",
+              "id": "FIG-L04-F319",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "ringSealing worn-setting text vs Q22(b)",
+              "description": "Carried, not re-checked (former FIG-L04-F298): (via F236) states the all-rings half of Q22(b); the item keeps independent demand.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "No change needed: Q22(b) keeps independent demand.",
+              "status": "open",
+              "id": "FIG-L04-F320",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "piston-photo max_width 1400 with crop 2400 x 2760",
+              "description": "Carried, not re-checked (former FIG-L04-F299): (via F237) the piston photo is about 660 KB of a 1.1 MB page but drawn at most about 400 px wide; easy to halve.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: export the piston photo at about half the size.",
+              "status": "open",
+              "id": "FIG-L04-F321",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "cylinder-seals set 2 ('rings and piston'), what is on screen",
+              "description": "Carried, not re-checked (former FIG-L04-F300): (via F238) only the close-ups show; the main drawing that says where close-up A sits is hidden, and close-up B (liner seals), unrelated to this set, takes half the space.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: for this practice set, show the main drawing with close-up A and hide close-up B.",
+              "status": "open",
+              "id": "FIG-L04-F322",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "cylinder-seals set 2 and piston-photo",
+              "description": "Carried, not re-checked (former FIG-L04-F301): (via F239) five names in one group where METHOD section 14 sets three or four; four of the photo's five repeat the drawing's names, so the load is mild.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: split the five names into groups of three or four.",
+              "status": "open",
+              "id": "FIG-L04-F323",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "piston-photo Ring gap line vs Q22(a), (c)",
+              "description": "Carried, not re-checked (former FIG-L04-F302): (via F240) the line repeats the premise Q22(a) builds on ('room for the ring to grow'), but not what happens when the gap is too small. Not a leak.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "No change needed: the line does not say what happens when the gap is too small; not a leak.",
+              "status": "open",
+              "id": "FIG-L04-F324",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "names-practice.js drawNames(); piston-photo Meet on a phone",
+              "description": "Carried, not re-checked (former FIG-L04-F303): (via F241) with names on both sides the piston photo is 151 px wide in Meet; rings are a few pixels thick. Find, right after, shows it larger.",
+              "evidence": "Material outside the diff (l04-figures.js, photo-figures.js, names-practice.js, the FIG-L04 registry entry, L04.md and the bank are unchanged since 345e821); not re-read.",
+              "correction": "Optional: give the photo more width in Meet on a phone (names on one side, or below).",
+              "status": "open",
+              "id": "FIG-L04-F325",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-17T00:30:27+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "2f456b42ebb9df029bdf494817f35d252bff801331a1e59e83b89f2543ffc5fc",
+        "notes": "",
+        "open_findings": [
+          "FIG-L04-F304",
+          "FIG-L04-F305",
+          "FIG-L04-F306",
+          "FIG-L04-F307",
+          "FIG-L04-F308",
+          "FIG-L04-F309",
+          "FIG-L04-F310",
+          "FIG-L04-F311",
+          "FIG-L04-F312",
+          "FIG-L04-F313",
+          "FIG-L04-F314",
+          "FIG-L04-F315",
+          "FIG-L04-F316",
+          "FIG-L04-F317",
+          "FIG-L04-F318",
+          "FIG-L04-F319",
+          "FIG-L04-F320",
+          "FIG-L04-F321",
+          "FIG-L04-F322",
+          "FIG-L04-F323",
+          "FIG-L04-F324",
+          "FIG-L04-F325"
+        ]
+      }
     }
   ]
 }
