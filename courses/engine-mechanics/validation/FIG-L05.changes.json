@@ -1,181 +1,32 @@
 {
   "artifact": "FIG-L05",
-  "since": "ea5148b",
-  "note": "Round-1 fixes since ea5148b, the commit recording review round 1. Pairs are marked by outline style (solid, dashed, dotted) instead of the stroke colors, in the fold and in Show pairs; the Line them up button sits above the bars; both closing sentences are in the past tense, and Line them up's says why 600 degrees before is 120 after; figure texts say 'the army manual' (credit lines keep TM 9-8000); the Fig. 3-35 look line no longer asks for its printed numbers to be read.",
+  "since": "cf04e38",
+  "note": "Round-2 fixes since cf04e38, the commit recording review round 2. The dashed pair outline uses butt caps and wider gaps so its gaps stay open (badges, key and end-view hand); Fig. 2-24's look line points phone readers to the six-crankshaft drawing, which counts the crank angle from TDC.",
   "changes": [
     {
-      "text": "marks land in three columns, 1 over 6, 5 over 2, 3 over 4, outlined as the pairs of the six-cylinder crankshaft.",
-      "claims": [
-        "FIG-L05-C15"
-      ]
-    },
-    {
-      "text": "the three pairs are told apart by the style of their outline (solid, dashed, dotted), never by color",
+      "text": "const PAIR_DASH = [\"none\", \"6 4\", \"0.1 5.5\"], PAIR_CAP = [\"round\", \"butt\", \"round\"];",
       "framing": true,
-      "why": "code comment on how pairs are drawn (review note FIG-L05-F012)"
+      "why": "drawing style: outline dash patterns and line caps for the three pairs"
     },
     {
-      "text": "const PAIR_DASH = [\"none\", \"7 4\", \"0.1 5.5\"];",
+      "text": "hand[i].ln.style.strokeDasharray = pairs ? [\"none\", \"12 8\", \"0.1 12\"][i] : \"\"; hand[i].ln.style.strokeLinecap = pairs && i === 1 ? \"butt\" : \"\";",
       "framing": true,
-      "why": "drawing style: outline dash patterns for the three pairs"
+      "why": "drawing style: the end-view hand's pair outline"
     },
     {
-      "text": "const pairMark = (c, i, w) =>",
+      "text": "stroke-linecap=\"${PAIR_CAP[i]}\"",
       "framing": true,
-      "why": "drawing style: sets a pair mark's outline"
+      "why": "drawing style: key swatch matches the marks"
     },
     {
-      "text": "const pairKey = (i, label) =>",
+      "text": "c.style.strokeLinecap = i == null ? \"\" : PAIR_CAP[i];",
       "framing": true,
-      "why": "drawing style: key swatch with the pair's outline"
+      "why": "drawing style"
     },
     {
-      "text": ".l5-swatches span { display: inline-flex;",
-      "framing": true,
-      "why": "layout"
-    },
-    {
-      "text": ".l5-line { margin: 0 0 10px; }",
-      "framing": true,
-      "why": "layout: Line them up button now above the bars"
-    },
-    {
-      "text": "the angle the army manual usually gives for a V-type engine.",
-      "claims": [
-        "FIG-L05-C08"
-      ]
-    },
-    {
-      "text": "How the rods join the crankshaft is not drawn: the army manual says only that",
-      "claims": [
-        "FIG-L05-C08"
-      ]
-    },
-    {
-      "text": "\"the army manual's\", 12,",
-      "claims": [
-        "FIG-L05-C08"
-      ]
-    },
-    {
-      "text": "as the army manual numbers them in its example.",
-      "claims": [
-        "FIG-L05-C14"
-      ]
-    },
-    {
-      "text": "<div class=\"l5-swatches\" data-r=\"sw\">${pairKey(0, \"1 and 6\")}${pairKey(1, \"2 and 5\")}${pairKey(2, \"3 and 4\")}</div>",
-      "claims": [
-        "FIG-L05-C10",
-        "FIG-L05-C11"
-      ]
-    },
-    {
-      "text": "pairMark(badges[i], pairs ? PAIR_OF[i] : null, 3.5);",
-      "claims": [
-        "FIG-L05-C10"
-      ]
-    },
-    {
-      "text": "hand[i].ln.style.strokeDasharray = pairs ? [\"none\", \"12 7\", \"0.1 12\"][i] : \"\";",
+      "text": "On a phone the printed words are small; the drawing",
       "claims": [
         "FIG-L05-C11"
-      ]
-    },
-    {
-      "text": "about 145° of crank rotation in the army manual's example.",
-      "claims": [
-        "FIG-L05-C06"
-      ]
-    },
-    {
-      "text": "Each bar moved left by its firing delay, 120° for each place after cylinder 1, until it matched cylinder 1's",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "pairMark(c, on ? PAIR_OF[c.parentNode.dataset.cyl] : null, 3.5);",
-      "claims": [
-        "FIG-L05-C15"
-      ]
-    },
-    {
-      "text": "The second turn slid under the first, and 1 and 6, 5 and 2, 3 and 4 landed together",
-      "claims": [
-        "FIG-L05-C15"
-      ]
-    },
-    {
-      "text": "The army manual's own drawing of its in-line four and six, each with its end view.",
-      "claims": [
-        "FIG-L05-C02",
-        "FIG-L05-C03"
-      ]
-    },
-    {
-      "text": "This is the army manual's",
-      "claims": [
-        "FIG-L05-C01"
-      ]
-    },
-    {
-      "text": "The army manual's Fig. 3-35, cut down to its in-line four-cylinder and six-cylinder crankshafts",
-      "claims": [
-        "FIG-L05-C02"
-      ]
-    },
-    {
-      "text": "Each colored arc is one cylinder's useful push, about 145° in the army manual's example.",
-      "claims": [
-        "FIG-L05-C06",
-        "FIG-L05-C07"
-      ]
-    },
-    {
-      "text": "The army manual's drawing. Each circle stands for the whole 720° cycle, not one turn.",
-      "claims": [
-        "FIG-L05-C04"
-      ]
-    },
-    {
-      "text": "The army manual's six, firing order 1-5-3-6-2-4: each cylinder's TDC on the compression stroke, 120° apart",
-      "claims": [
-        "FIG-L05-C15",
-        "FIG-L05-C14"
-      ]
-    },
-    {
-      "text": "The army manual's six-cylinder example, firing order 1-5-3-6-2-4.",
-      "claims": [
-        "FIG-L05-C12",
-        "FIG-L05-C14"
-      ]
-    },
-    {
-      "text": "Cylinder numbers are the army manual's example",
-      "claims": [
-        "FIG-L05-C10",
-        "FIG-L05-C14"
-      ]
-    },
-    {
-      "text": "Turn on Show pairs to mark",
-      "claims": [
-        "FIG-L05-C10"
-      ]
-    },
-    {
-      "text": "<div class=\"fig-controls l5-line\" hidden><button type=\"button\" data-m=\"line\">Line them up</button></div>",
-      "claims": [
-        "FIG-L05-C16"
-      ]
-    },
-    {
-      "text": "const PAIR_OF = { 1: 0, 6: 0, 2: 1, 5: 1, 3: 2, 4: 2 };       // as the six-crankshaft figure: 1 and 6, 2 and 5, 3 and 4",
-      "claims": [
-        "FIG-L05-C15",
-        "FIG-L05-C10"
       ]
     }
   ]

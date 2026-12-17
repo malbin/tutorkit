@@ -35,9 +35,9 @@
   const PUSH = 145;                                   // TM 9-8000's example length of the useful push, in degrees
   // the three pairs are told apart by the style of their outline (solid, dashed, dotted), never by color: on this page the
   // colors mean strokes, and one of each pair is on a different stroke from the other
-  const PAIR_DASH = ["none", "7 4", "0.1 5.5"];
-  const pairMark = (c, i, w) => { c.style.stroke = "var(--ink)"; c.style.strokeWidth = String(i == null ? 1.5 : w); c.style.strokeDasharray = i == null ? "" : PAIR_DASH[i]; c.style.strokeLinecap = i == null ? "" : "round"; };
-  const pairKey = (i, label) => `<span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${PAIR_DASH[i]}"/></svg>${label}</span>`;
+  const PAIR_DASH = ["none", "6 4", "0.1 5.5"], PAIR_CAP = ["round", "butt", "round"];   // butt caps keep the dashes' gaps open
+  const pairMark = (c, i, w) => { c.style.stroke = "var(--ink)"; c.style.strokeWidth = String(i == null ? 1.5 : w); c.style.strokeDasharray = i == null ? "" : PAIR_DASH[i]; c.style.strokeLinecap = i == null ? "" : PAIR_CAP[i]; };
+  const pairKey = (i, label) => `<span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="${PAIR_CAP[i]}" stroke-dasharray="${PAIR_DASH[i]}"/></svg>${label}</span>`;
   (function addStyle() {
     if (document.getElementById("l05-figures-css")) return;
     const s = document.createElement("style");
@@ -373,7 +373,7 @@
       const pts = PAIRS.map(p => { const a = rad(p.base + phi); return { x: O.x + RH * Math.sin(a), y: O.y - RH * Math.cos(a), a }; });
       PAIRS.forEach((p, i) => {
         const c = "var(--metal)", q = pts[i];
-        hand[i].ln.setAttribute("x2", q.x); hand[i].ln.setAttribute("y2", q.y); hand[i].ln.style.stroke = c; hand[i].ln.style.strokeDasharray = pairs ? ["none", "12 7", "0.1 12"][i] : "";
+        hand[i].ln.setAttribute("x2", q.x); hand[i].ln.setAttribute("y2", q.y); hand[i].ln.style.stroke = c; hand[i].ln.style.strokeDasharray = pairs ? ["none", "12 8", "0.1 12"][i] : ""; hand[i].ln.style.strokeLinecap = pairs && i === 1 ? "butt" : "";
         hand[i].dot.setAttribute("cx", q.x); hand[i].dot.setAttribute("cy", q.y); hand[i].dot.style.fill = c;
         // labels beyond the end dot: hands pointing sideways get a label anchored away from the dot, so it never runs into it
         const sx = Math.sin(q.a), side = Math.abs(sx) > 0.7;
