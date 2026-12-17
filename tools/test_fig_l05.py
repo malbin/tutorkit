@@ -19,7 +19,7 @@ import test_practice
 
 DOMAIN = "engine-mechanics"
 COURSE = Path(study.__file__).resolve().parent.parent / "courses" / DOMAIN
-IDS = ["crank-angle-tm", "cylinder-layouts", "six-crankshaft", "crank-throws-tm", "power-ring", "power-strokes-tm", "stroke-chart"]
+IDS = ["crank-angle-tm", "cylinder-layouts", "six-crankshaft", "crank-throws-tm", "power-ring", "power-strokes-tm", "fold-turns", "stroke-chart"]
 STATUSES = {"verified", "reasoning", "defers-to-manual"}
 
 

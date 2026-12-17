@@ -1,6 +1,33 @@
 {
   "artifact": "FIG-L05",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+  "since": "cf04e38",
+  "note": "Round-2 fixes since cf04e38, the commit recording review round 2. The dashed pair outline uses butt caps and wider gaps so its gaps stay open (badges, key and end-view hand); Fig. 2-24's look line points phone readers to the six-crankshaft drawing, which counts the crank angle from TDC.",
+  "changes": [
+    {
+      "text": "const PAIR_DASH = [\"none\", \"6 4\", \"0.1 5.5\"], PAIR_CAP = [\"round\", \"butt\", \"round\"];",
+      "framing": true,
+      "why": "drawing style: outline dash patterns and line caps for the three pairs"
+    },
+    {
+      "text": "hand[i].ln.style.strokeDasharray = pairs ? [\"none\", \"12 8\", \"0.1 12\"][i] : \"\"; hand[i].ln.style.strokeLinecap = pairs && i === 1 ? \"butt\" : \"\";",
+      "framing": true,
+      "why": "drawing style: the end-view hand's pair outline"
+    },
+    {
+      "text": "stroke-linecap=\"${PAIR_CAP[i]}\"",
+      "framing": true,
+      "why": "drawing style: key swatch matches the marks"
+    },
+    {
+      "text": "c.style.strokeLinecap = i == null ? \"\" : PAIR_CAP[i];",
+      "framing": true,
+      "why": "drawing style"
+    },
+    {
+      "text": "On a phone the printed words are small; the drawing",
+      "claims": [
+        "FIG-L05-C11"
+      ]
+    }
+  ]
 }
