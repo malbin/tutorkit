@@ -22,7 +22,8 @@ class Picking(unittest.TestCase):
         self.assertEqual((set(run_tests.ALONE) | {f"test_{p}" for p in run_tests.PAGES}) - set(NAMES), set())
 
     def test_parts_of_names(self):
-        self.assertEqual(run_tests.pick(NAMES, ["fig_l05", "lesson_page"]), ["test_fig_l05", "test_lesson_page"])
+        names = ["test_fig_l05", "test_fig_l05_moves", "test_fig_l06", "test_lesson_page", "test_quality"]   # not the real files: they grow
+        self.assertEqual(run_tests.pick(names, ["fig_l05", "lesson_page"]), ["test_fig_l05", "test_fig_l05_moves", "test_lesson_page"])
 
     def test_a_mistyped_name_is_refused(self):
         with self.assertRaises(SystemExit):
