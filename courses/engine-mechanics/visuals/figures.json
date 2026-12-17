@@ -786,13 +786,35 @@
           "id": "piston-acceleration",
           "after_heading": "Core definitions",
           "title": "Piston acceleration over one turn",
-          "caption": "Computed from the exact motion of piston, rod and crank, in units of crank radius × rotation rate squared (r·ω²), which grows with the square of engine speed. The 'very long' rod shows the motion without rod tilt: TDC and BDC become equal. The second chart splits the piston's height into the crankpin's height and the rod's vertical reach, from the same geometry; the drop from rod tilt is drawn 4 × taller there so it can be seen. Piston and cylinder shapes are simplified."
+          "caption": "Computed from the exact motion of piston, rod and crank, in units of crank radius × rotation rate squared (r·ω²), which grows with the square of engine speed. The 'very long' rod shows the motion without rod tilt: TDC and BDC become equal. The second chart splits the piston's height into the crankpin's height and the rod's vertical reach, from the same geometry; the drop from rod tilt is drawn 4 × taller there so it can be seen. Piston and cylinder shapes are simplified.",
+          "look": "Turn the crank, or press TDC and BDC, and compare the arrow at the two dead centers. Then choose the very long rod: the two become equal.",
+          "about": "Piston and cylinder shapes are simplified."
         },
         {
           "id": "rod-load",
           "after_heading": "Core mechanism",
           "title": "Gas force, inertia and the load on the rod",
-          "caption": "The force balance on the piston at three crank positions, as in step 4 above: load on the rod = gas force minus the inertia part at TDC, plus it at BDC. Relative sizes for an illustrative diesel, not to scale and not this engine's numbers. Beside the bars, the rod's big end shows which way the rod is loaded at the chosen position, and which parts carry it: direction only, not size. It is one example (two bolts through the cap into the rod), with simplified shapes, not to scale."
+          "caption": "The force balance on the piston at three crank positions, as in step 4 above: load on the rod = gas force minus the inertia part at TDC, plus it at BDC. Relative sizes for an illustrative diesel, not to scale and not this engine's numbers. Beside the bars, the rod's big end shows which way the rod is loaded at the chosen position, and which parts carry it: direction only, not size. It is one example (two bolts through the cap into the rod), with simplified shapes, not to scale.",
+          "look": "Choose a crank position, then move the engine speed and load and watch which way the rod is loaded. Then press \"Lay the inertia force on the gas force\".",
+          "about": "The big end is one example, with two bolts through the cap into the rod, and simplified shapes."
+        },
+        {
+          "id": "twice-rpm",
+          "after_heading": "Core mechanism",
+          "after_text": "Twice the change of speed in half the time is four times the acceleration.",
+          "title": "Twice the rpm, counted",
+          "caption": "One reversal of the piston, from a quarter turn before TDC, going up, to a quarter turn after, going down, drawn as a block: its height is how much the piston's speed changes, its width the time that takes. The ramp is drawn straight: the average over the reversal. At twice the rpm every speed is twice as large and every time half as long, so the change is twice as large in half the time; carried on for the original time at that steepness (the dashed part, no longer one reversal), it reaches four of the original blocks. The same factor of four holds at every point of the turn. No numbers: only sizes are compared.",
+          "about": "The ramp is drawn straight: it is the average over the reversal.",
+          "look": "The block is one reversal: how much the piston's speed changes, and how long that takes. Press \"Double the rpm\" and count."
+        },
+        {
+          "id": "stroke-speed",
+          "after_heading": "Core mechanism, continued",
+          "after_text": "The most turns per second the limit allows is the limit ÷ (2 × stroke).",
+          "title": "Same displacement, same mean piston speed",
+          "caption": "Two cylinders with the same displacement: strokes 3 and 2 units, so the bores are in the ratio 1 to the square root of 1.5 (about 1 to 1.22). Both rods are 3.5 times their crank radius. Run at the same mean piston speed, the tall one makes 2 turns while the short one makes 3, both from TDC to TDC. At any one moment the two pistons' speeds differ, so the bars do not rise together; only their means are equal. Each bar is the distance its piston has travelled at that moment, from the exact motion of piston, rod and crank: 2 turns × 2 strokes × 3 units and 3 turns × 2 strokes × 2 units, 12 units each at the end. The proportions are an example, not any engine.",
+          "look": "Press \"Run both at the same mean piston speed\" and watch the turn counters and the two bars.",
+          "about": "The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22 for the same displacement. Not any engine."
         }
       ]
     },

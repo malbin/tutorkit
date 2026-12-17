@@ -1,6 +1,355 @@
 {
   "artifact": "FIG-L03",
-  "since": "7cc70c1",
-  "note": "Label change in the claims ledger only: the note of FIG-L03-C03 pointed at 'L03 guided example 3'; it now names that guided practice by its title, 'a tractor-type diesel', because the running numbers were removed from L03's titles. No figure file changed. 'since' is a commit that holds exactly the approved version (checked by content hash); the earlier baseline commit 53f17c0 also does, but the shared figure file has changed for other figure sets since then.",
-  "changes": []
+  "since": "158e0a9",
+  "note": "Round-2 delta since 158e0a9, the commit recording review round 1. rod-load: the ending sentences say what the inertia part does to the load on the rod, never which way the inertia force points, checked for every position, speed and load (C09); the sentence clears when the case changes, also during the move; the parts that carry the load are outlined and the shell filled in the arrow's colour (C06, carried F052). Labels (carried F051, F053): no leader runs through another label's dot, tested at every degree for every rod length and at each big-end position. piston-acceleration: the rod description no longer says the rod alone reverses the piston (C03). stroke-speed: 'mean piston speed' in title, button and caption (C11). twice-rpm: a quarter turn either side of TDC instead of mid-stroke, the ramp past the doubled block dashed, 'in half the time' gone before it goes on, 'twice the speed change' beside the doubled block's top (C12). Claim locators corrected in C10 and C12.",
+  "changes": [
+    {
+      "text": ".fig-rodload .l03-push * { stroke: var(--ink) !important; stroke-width: 3px !important; }",
+      "claims": [
+        "FIG-L03-C06"
+      ],
+      "why": "Round 1 (carried F052): the parts that carry the load are outlined 3 px in the arrow's colour, and the carrying shell filled, so they show at 390 px."
+    },
+    {
+      "text": ".fig-rodload .l03-pull * { stroke: var(--exhaust) !important; stroke-width: 3px !important; }",
+      "claims": [
+        "FIG-L03-C06"
+      ],
+      "why": "Round 1 (carried F052): the parts that carry the load are outlined 3 px in the arrow's colour, and the carrying shell filled, so they show at 390 px."
+    },
+    {
+      "text": ".fig-rodload .l03-push.l03-shell * { fill: var(--ink) !important; }",
+      "claims": [
+        "FIG-L03-C06"
+      ],
+      "why": "Round 1 (carried F052): the parts that carry the load are outlined 3 px in the arrow's colour, and the carrying shell filled, so they show at 390 px."
+    },
+    {
+      "text": ".fig-rodload .l03-pull.l03-shell * { fill: var(--exhaust) !important; }",
+      "claims": [
+        "FIG-L03-C06"
+      ],
+      "why": "Round 1 (carried F052): the parts that carry the load are outlined 3 px in the arrow's colour, and the carrying shell filled, so they show at 390 px."
+    },
+    {
+      "text": "const CLEAR = 6; // least distance from a leader to another label's dot",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "const t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0;",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "const lx = side === \"right\" ? colX - 4 : colX + 4;",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "const alts = items.map(it => Array.isArray(it[1][0]) ? it[1] : [it[1]]);",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "let picks = [items.map(() => 0)];",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "alts.forEach((a, i) => { if (a.length > 1) picks = picks.flatMap(pk => a.map((_, k) => pk.map((v, j) => j ===",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "picks.sort((x, y) => x.reduce((s, v) => s + v, 0) - y.reduce((s, v) => s + v, 0));",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "let its = null, best = -1;",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "const try_ = placeColumn(items.map((it, i) => [it[0], alts[i][pick[i]], it[2], i]), colX, side, gap, size, min",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "for (const p of try_) for (const q of try_) if (p !== q) near = Math.min(near, segDist(q.a, p.a, [lx, p.y]));",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "if (near > best) { best = near; its = try_; }",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "if (near >= CLEAR) break;",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "el(\"circle\", { cx: it.a[0], cy: it.a[1], r: 2.4, fill: \"var(--ink)\", stroke: \"var(--panel)\", \"stroke-width\": 1",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "el(\"line\", { x1: it.a[0], y1: it.a[1], x2: lx, y2: it.y, stroke: \"var(--ink)\", \"stroke-width\": 0.8, \"stroke-da",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "const t = el(\"text\", Object.assign({ x: colX, y: it.y + size * 0.35, \"font-size\": size, \"text-anchor\": side ==",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "const sp = el(\"tspan\", { x: colX, dy: i ? size * 1.2 : 0 }, t);",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "if (s.startsWith(\"(\")) sp.style.fill = \"var(--muted)\";",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "return { name, a, lines, i, extra: (lines.length - 1) * size * 1.2 };",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "rod: [\"Connecting rod\", \"Joins the piston to the crankpin. Together with the gas force, it supplies the force",
+      "claims": [
+        "FIG-L03-C03"
+      ],
+      "why": "The rod description said the rod supplies the force that reverses the piston, false at firing TDC; now together with the gas force."
+    },
+    {
+      "text": "[\"rod\", [0.4, 0.25, 0.55, 0.15, 0.7, 0.85].map(f => [P.x + f * (C.x - P.x), P.y + f * (C.y - P.y)]), \"Connecti",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "[\"crankpin\", [[C.x, C.y], [C.x, C.y - 5], [C.x, C.y + 5], [C.x - 5, C.y], [C.x + 5, C.y]], \"Crankpin\"],",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "[\"crank\", [0.55, 0.35, 0.75].flatMap(f => [0, 5, -5].map(o => { const L = Math.hypot(C.x - O.x, C.y - O.y) ||",
+      "framing": true,
+      "why": "Label layout (labelColumn): a leader may not run through another label's dot; it picks another anchor along the rod or crank, or on the crankpin. No engine fact."
+    },
+    {
+      "text": "out.shellU = G(\"shellU\"); out.shellU.classList.add(\"l03-shell\"); poly(out.shellU, ring(31, 26, 0, 180, 0).map(",
+      "claims": [
+        "FIG-L03-C06"
+      ],
+      "why": "Round 1 (carried F052): the parts that carry the load are outlined 3 px in the arrow's colour, and the carrying shell filled, so they show at 390 px."
+    },
+    {
+      "text": "out.shellL = G(\"shellL\"); out.shellL.classList.add(\"l03-shell\"); poly(out.shellL, ring(31, 26, 180, 360, 0).ma",
+      "claims": [
+        "FIG-L03-C06"
+      ],
+      "why": "Round 1 (carried F052): the parts that carry the load are outlined 3 px in the arrow's colour, and the carrying shell filled, so they show at 390 px."
+    },
+    {
+      "text": "// says what the inertia part does to the load on the rod (adds to the push, takes away from it, or pulls), ne",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the move's ending sentences say what the inertia part does to the load on the rod, with no direction for the inertia force."
+    },
+    {
+      "text": "// way the inertia force itself points: the lesson defines that force as the one the reversal needs",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the move's ending sentences say what the inertia part does to the load on the rod, with no direction for the inertia force."
+    },
+    {
+      "text": "if (Math.abs(m.i) < 0.5) return \"The engine is barely turning, so the inertia part is almost zero: the load on",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the move's ending sentences say what the inertia part does to the load on the rod, with no direction for the inertia force."
+    },
+    {
+      "text": "if (!tdc) return \"At BDC the inertia part adds to the push on the rod: the rod has to push the piston up for i",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the move's ending sentences say what the inertia part does to the load on the rod, with no direction for the inertia force."
+    },
+    {
+      "text": "if (m.g < 0.5) return \"At TDC on the exhaust stroke there is almost no gas force to take the inertia part away",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the move's ending sentences say what the inertia part does to the load on the rod, with no direction for the inertia force."
+    },
+    {
+      "text": "? \"At TDC the inertia part takes away from the push on the rod; here it is larger than the gas force, so the r",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the move's ending sentences say what the inertia part does to the load on the rod, with no direction for the inertia force."
+    },
+    {
+      "text": ": \"At TDC the inertia part takes away from the push on the rod: the gas force supplies the piston's reversal,",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the move's ending sentences say what the inertia part does to the load on the rod, with no direction for the inertia force."
+    },
+    {
+      "text": "const said = layBox.querySelector('[data-r=\"said\"]'), quiet = () => { move.stop(); said.textContent = \"\"; }; /",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the sentence clears when the position, a row or a slider changes, also during the move."
+    },
+    {
+      "text": "const choose = k => { quiet(); pos = k; showLoad(net[pos]); };",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the sentence clears when the position, a row or a slider changes, also during the move."
+    },
+    {
+      "text": "spd.addEventListener(\"input\", () => { quiet(); update(); }); ld.addEventListener(\"input\", () => { quiet(); upd",
+      "claims": [
+        "FIG-L03-C09"
+      ],
+      "why": "Round 1: the sentence clears when the position, a row or a slider changes, also during the move."
+    },
+    {
+      "text": "<div class=\"fig-controls\"><button type=\"button\" data-m=\"run\">Run both at the same mean piston speed</button></",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Round 1: the button says 'same mean piston speed'."
+    },
+    {
+      "text": "/* One reversal, from a quarter turn before TDC, going up, to a quarter turn after, going down (crank 90 degre",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: a quarter turn either side of TDC instead of 'mid-stroke', which is not exact there with a finite rod."
+    },
+    {
+      "text": "side of TDC; with a finite rod the piston is a little below mid-stroke there, which does not matter here): the",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: a quarter turn either side of TDC instead of 'mid-stroke', which is not exact there with a finite rod."
+    },
+    {
+      "text": "unit: [\"One reversal\", \"From a quarter turn before TDC, going up, to a quarter turn after, going down. Its hei",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: a quarter turn either side of TDC instead of 'mid-stroke', which is not exact there with a finite rod."
+    },
+    {
+      "text": "// past the doubled block the ramp is dashed: the same steepness carried on, no longer part of one reversal",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "const rampOn = el(\"line\", { stroke: \"var(--exhaust)\", \"stroke-width\": 2.5, \"stroke-dasharray\": \"7 5\", \"data-k\"",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "const sx = Math.min(rx, wid), sy = hgt * sx / wid; // the solid part ends with the block",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "ramp.setAttribute(\"x2\", f2(X0 + sx)); ramp.setAttribute(\"y2\", f2(Y0 - sy));",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "show(rampOn, rx > wid + 0.5);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "rampOn.setAttribute(\"x1\", f2(X0 + sx)); rampOn.setAttribute(\"y1\", f2(Y0 - sy)); rampOn.setAttribute(\"x2\", f2(X",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "twice.setAttribute(\"x\", f2(X0 + wid + 8)); twice.setAttribute(\"y\", f2(Y0 - hgt + 5)); // beside the doubled bl",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "show(twice, t >= GROW && t < P2); show(half, t >= SQ && t < C2); show(sc, t < P2);",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Round 1: past the doubled block the ramp is dashed, 'in half the time' goes before it goes on, and 'twice the speed change' stands beside the doubled block's top."
+    },
+    {
+      "text": "\"caption\": \"One reversal of the piston, from a quarter turn before TDC, going up, to a quarter turn after, goi",
+      "claims": [
+        "FIG-L03-C12"
+      ],
+      "why": "Caption: a quarter turn either side of TDC; the dashed part is no longer one reversal."
+    },
+    {
+      "text": "\"title\": \"Same displacement, same mean piston speed\",",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Title says 'same mean piston speed'."
+    },
+    {
+      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores are in the ratio 1 t",
+      "claims": [
+        "FIG-L03-C10",
+        "FIG-L03-C11"
+      ],
+      "why": "Caption: the pistons' speeds differ at any moment, so the bars do not rise together; only the means are equal."
+    },
+    {
+      "text": "\"look\": \"Press \\\"Run both at the same mean piston speed\\\" and watch the turn counters and the two bars.\",",
+      "claims": [
+        "FIG-L03-C11"
+      ],
+      "why": "Look line names the renamed button."
+    }
+  ]
 }

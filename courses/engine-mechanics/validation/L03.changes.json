@@ -1,12 +1,81 @@
 {
   "artifact": "L03",
-  "since": "5774cf8",
-  "note": "Small wording and record fixes left as notes by the last review round. 'since' is the commit holding the current approvals. No fact, number, unit, condition, result or step order changed; no term was added. Lesson lines reword what was already said so that, with every step closed, the premises stay visible and no visible line gives away what a closed step works out. Claim-record entries only correct a 'where' locator (or, for L09, a bank-item letter in the plan note) to the current heading, title or item; the claims' text, status and citations are unchanged.",
+  "since": "158e0a9",
+  "note": "Round-2 delta since 158e0a9, the commit recording review round 1. Lesson text (pages/L03.html identical in words): the BDC statements limited to a cylinder at or above atmospheric, with 'inertia adds compression' first, since it holds at every BDC; the firing-TDC conclusion softened so it holds near the boundary; where inertia dominates moved back from the 'Gasoline vs diesel' box to 'Speed and load'; Core mechanism 3 again says the piston pin stays on the cylinder's center line and names the crankshaft's axis; a half sentence on the small lowered labels; the figure 'Twice the rpm, counted' now stands right after the rpm bullet (page only). Bank: Q13 v5 asks for the inertia force as the lesson defines it. Claims L03-C11, C16, C23, C25 record the changes.",
   "changes": [
     {
-      "text": "The How Engines Work website, from the worked example on how hard a piston reverses, also calls a long-stroke engine \"torquey\".",
+      "text": "- In symbols: F_gas = p × (π/4)·B², with p the cylinder gauge pressure and B the bore. The small lowered word",
       "framing": true,
-      "why": "New visible line before the closed step 'Is the long-stroke design \"torquey\"?': it says whose word 'torquey' is, as the closed step's own body already did ('What the site calls a \"torquey\" long-stroke engine'). States no new fact."
+      "why": "Notation: says what the small lowered word after F means (no lesson explained it); no engine fact."
+    },
+    {
+      "text": "The rod's top end, the piston pin, stays on the cylinder's center line, because the piston is held in the bore",
+      "claims": [
+        "L03-C25"
+      ],
+      "why": "Round 1: the rod's top end stays on the cylinder's center line again, and 'the axis' is named, the crankshaft's axis."
+    },
+    {
+      "text": "- *At BDC* the piston is stopping its downward travel and starting up, so it has to be accelerated away from t",
+      "claims": [
+        "L03-C11"
+      ],
+      "why": "Round 1: 'only the rod can push it up' limited to a cylinder at or above atmospheric (in a throttled gasoline engine it can be below)."
+    },
+    {
+      "text": "- **Firing TDC (TDC on the compression stroke):** the gas force is large. Where it is larger than the inertia",
+      "claims": [
+        "L03-C11",
+        "L03-C16"
+      ],
+      "why": "Round 1: 'inertia subtracts a little, so the rod is strongly in compression' became 'subtracts from the push, so the rod is squeezed by less than the gas force alone', true near the boundary too."
+    },
+    {
+      "text": "- **BDC:** inertia *adds* compression: the rod carries the gas force plus the inertia force. With the cylinder",
+      "claims": [
+        "L03-C11",
+        "L03-C03",
+        "L03-C21"
+      ],
+      "why": "Round 1: 'inertia adds compression' (true at every BDC, p A + m a_BDC) now comes first; the reason is limited to a cylinder at or above atmospheric; the last sentence is unchanged."
+    },
+    {
+      "text": "At low rpm and full load, gas force dominates everywhere near firing TDC. At high rpm, inertia dominates mainl",
+      "claims": [
+        "L03-C16"
+      ],
+      "why": "Round 1: where inertia dominates moved back from the box to 'Speed and load'."
+    },
+    {
+      "text": "> **Gasoline vs diesel.** In a diesel, compression pressure alone keeps the firing-TDC gas force large even at",
+      "claims": [
+        "L03-C16"
+      ],
+      "why": "Round 1: the box keeps the diesel and gasoline points only."
+    },
+    {
+      "text": "\"version\": 5,",
+      "framing": true,
+      "why": "Bank: Q13 version 4 to 5, because its prompt and criterion 5 changed; version 4 stays in git history, as for every item."
+    },
+    {
+      "text": "\"prompt\": \"An engine has a 130 mm stroke and a connecting rod 3.8 times as long as its crank radius. It runs a",
+      "claims": [
+        "L03-C23",
+        "L03-C11",
+        "L03-C03",
+        "L03-C21",
+        "L03-C04"
+      ],
+      "why": "Q13(a) asks for the inertia force as the lesson defines it, the force needed to stop and reverse the parts, instead of 'the force the rod must supply'; numbers unchanged."
+    },
+    {
+      "text": "\"States or uses that the inertia force = mass x acceleration: the force needed to stop and reverse the recipro",
+      "claims": [
+        "L03-C11",
+        "L03-C23"
+      ],
+      "why": "Q13 criterion 5: the inertia force = m x a, the force needed to stop and reverse the reciprocating mass, supplied at TDC by the gas force and the rod between them."
     }
   ]
 }
