@@ -22,6 +22,11 @@
    "date": "2026-12-14",
    "by": "generator (claude-opus-5-5), revision after review round 2; not a validator review",
    "change": "Lash chart axis title shortened and centred on the drawing (layout finding); hydraulic lifter state words name the check valve. Claims C11 and C12 updated."
+  },
+  {
+   "date": "2026-12-16",
+   "by": "page agent (claude-opus-5-5); not a validator review",
+   "change": "Claim FIG-L08-C17 added for the one-press move 'Take up the gap' in lash-lift."
   }
  ],
  "claims": [
@@ -252,7 +257,7 @@
      "loc": "Fig. 6-14, p. 223 (the open periods on a crank-angle scale; see claim L08-C34)"
     }
    ],
-   "note": "The symmetric-lobe assumption is the lesson's (claim L08-C50) and is in the caption. The test checks, for each of the three timings and every camshaft degree, the readouts 'lifted' and 'not lifted' against each lobe's open period, that each lifter's face rests on its own lobe's turned outline, that the angle printed is half the crank-degree distance, and that the exhaust lobe lifts first. Each lobe's width comes from its own open period in that timing (half the period in camshaft degrees each side of its top). Seen along the camshaft the two lifters line up one behind the other; they are drawn as a solid wide outline (intake) and a dashed narrower one (exhaust), as the parts list says. No TM or Heywood timing is offered (Q47). The direction-of-turning arrow in the six-cylinder panel is described as the camshaft's (its own parts-list entry), not the crankshaft's. Round 1 revision (2026-12-14): the state label 'Textbook cycle' is replaced by 'Valves at the dead centres' (no invented label); the slider's label and the note say that it turns the left drawing only and that the six-cylinder drawing stays still."
+   "note": "The symmetric-lobe assumption is the lesson's (claim L08-C50) and is in the caption. The test checks, for each of the three timings and every camshaft degree, the readouts 'lifted' and 'not lifted' against each lobe's open period, that each lifter's face rests on its own lobe's turned outline, that the angle printed is half the crank-degree distance, and that the exhaust lobe lifts first. Each lobe's width comes from its own open period in that timing (half the period in camshaft degrees each side of its top). Seen along the camshaft the two lifters line up one behind the other; they are drawn as a solid wide outline (intake) and a dashed narrower one (exhaust), as the parts list says. No TM or Heywood timing is offered (Q47). The direction-of-turning arrow in the six-cylinder panel is described as the camshaft's (its own parts-list entry), not the crankshaft's. Round 1 revision (2026-12-14): the state label 'Textbook cycle' is replaced by 'Valves at the dead centres' (no invented label); the slider's label and the note say that it turns the left drawing only and that the six-cylinder drawing stays still. Round 2 delta (2026-12-17): the caption calls the lower drawing an in-line six on one camshaft, the case where the 60-degree spacing is an angle on the shaft (lesson claim L08-C37); the upper drawing puts both lobes on one camshaft with their lifters at the same angle (L08-C34, L08-C35)."
   },
   {
    "id": "FIG-L08-C11",
@@ -384,6 +389,24 @@
     }
    ],
    "note": "Deliberately left out, as in the lesson (claim L08-C27). The test searches the figure code, the set and the rendered text for real-speed time units and for lengths other than the made-up 30 mm, 45 mm and the 0 to 8 mm slider."
+  },
+  {
+   "id": "FIG-L08-C17",
+   "text": "'Take up the gap' button in 'What lash does to the valve's lift': the gap, drawn as it is measured at the valve, is laid as a band along the bottom of the passed-on rise (from zero to the gap's height, or to the rise where the rise is lower); then a copy of the passed-on rise slides down with the band until it lies on the valve lift. At every moment the copy is max(0, P - s) for the distance s it has come down, which is the valve lift this drawing gives for a gap s, and what has gone below the base line is cut off. The opening sentence names the shaded strip (the gap, measured at the valve) and the dotted copy of the curve the key calls 'lifter rise, passed on'. The ending sentence says the gap was taken out of the bottom of the lifter rise, passed on, that what slid below the line never reached the valve, and that so the valve opened later, closed earlier and lifted less. The gap at the valve means no rocker ratio enters the slide; the lobe's lift rule has no separate opening or closing ramps, and the three effects hold for any lift that rises from zero and returns to it. No number is shown, no second gap size is compared, and nothing is said about valve overlap.",
+   "where": "figures.json FIG-L08 lash-lift (look, about); l08-figures.js lashLift: 'Take up the gap' button, slide()",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "hardware-practice",
+   "objective_ids": [
+    "L08-O3"
+   ],
+   "citations": [
+    {
+     "source": "doe-hdbk-1018-v1",
+     "loc": "ME-01, p. 11; p. 22; p. 25 (the lash is taken up before the valve moves; see claims L08-C04 and L08-C40)"
+    }
+   ],
+   "note": "Reasoning: with the gap at the valve, the valve moves only once the passed-on rise exceeds the gap, by the excess, so V = max(0, P - g) (claim FIG-L08-C11). Lowering P by s and cutting at zero gives exactly that curve for a gap s, so every frame is a true valve lift for a smaller gap, ending at the drawn gap. Bank check: Q45(c) and (d) need the rocker ratio 1.6 and the 0.4 mm gap (and a division by the ratio for (d)); the move has no ratio and no number. Q49(a) is about overlap, which this one-valve drawing does not show. Q50(a) compares a valve set tighter than the manual's value with one set to it; the move goes from no gap to one gap and states no comparison between two gaps. Round 1 delta (2026-12-16): the frames run through every smaller gap from none to the drawn one (each frame is the valve lift for that smaller gap), all on one gap size at the valve; Q50(a) still needs the reversal, a gap smaller than the manual's, and its reason, which the move does not give. The look line and both sentences use the key's name 'lifter rise, passed on' and say the gap is measured at the valve, so they do not suggest taking a gap at the valve straight off the lifter's own rise when the rocker ratio is not 1 (Q45(d)). The dotted copy's line is a little heavier (2.6 drawing units) to be easier to follow."
   }
  ]
 }

@@ -1,12 +1,50 @@
 {
   "artifact": "L08",
-  "since": "5774cf8",
-  "note": "Small wording and record fixes left as notes by the last review round. 'since' is the commit holding the current approvals. No fact, number, unit, condition, result or step order changed; no term was added. Lesson lines reword what was already said so that, with every step closed, the premises stay visible and no visible line gives away what a closed step works out. Claim-record entries only correct a 'where' locator (or, for L09, a bank-item letter in the plan note) to the current heading, title or item; the claims' text, status and citations are unchanged.",
+  "since": "150ce2d",
+  "note": "Round 2 delta fixes, since 150ce2d (the commit recording round 2). Part 6 says when the one-cylinder lobe angle is an angle on the shaft, and what the number means with separate camshafts (C34, C35); the walk-through's opening sentence carries the mechanical-lifter condition once; Q47's prompt names the army manual (version 3). Q47(c) had no such condition; it now says both lifters meet the one camshaft at the same angle.",
   "changes": [
     {
-      "text": "L08-C44 where: Worked examples, continued: which valves can be checked (introduction; Worked example: the DOE timing on the six, its lead, step 4 and The idea to keep); On your own: the second position; Q48(a) and (b)",
-      "framing": true,
-      "why": "Claim record: the locator named the old heading 'Worked examples, continued' and did not name the two lines the claim supports (the example's lead and its 'The idea to keep' line); it now names the current heading, those lines and the practice's title."
+      "text": "This angle is an angle on the shaft only when both lobes are on one camshaft and both lifters meet it at the same angle.",
+      "why": "New sentence in part 6. L08-C34 and L08-C35 now state the condition: an angle on the shaft only with both lobes on one camshaft and both lifters meeting it at the same angle; with separate intake and exhaust camshafts the number is how many camshaft degrees later the intake lobe's top reaches its lifter.",
+      "claims": [
+        "L08-C34",
+        "L08-C35"
+      ]
+    },
+    {
+      "text": "Follow one opening on a pushrod engine with mechanical lifters.",
+      "why": "The mechanical-lifter condition is stated once for the whole walk-through (steps 1 to 6).",
+      "claims": [
+        "L08-C04",
+        "L08-C16"
+      ]
+    },
+    {
+      "text": "The valve is closed, and the spring holds it shut. The lash gap is open.",
+      "why": "Step 1: the repeat of the condition removed; the opening sentence carries it.",
+      "claims": [
+        "L08-C04"
+      ]
+    },
+    {
+      "text": "First the gap is taken up; nothing reaches the valve yet.",
+      "why": "Step 2: the repeat of the condition removed; the opening sentence carries it.",
+      "claims": [
+        "L08-C04",
+        "L08-C16"
+      ]
+    },
+    {
+      "text": "A four-stroke engine has the army manual's example valve timing",
+      "why": "Q47 prompt (version 3): 'the army manual' instead of 'TM 9-8000'; part (c) now says both lifters meet the one camshaft at the same angle, the case in which the lobe angle is an angle on the shaft (C34, C35); same numbers and criteria.",
+      "claims": [
+        "L08-C30"
+      ]
+    },
+    {
+      "text": "\"version\": 3",
+      "why": "Q47 version bump for the prompt wording.",
+      "framing": true
     }
   ]
 }
