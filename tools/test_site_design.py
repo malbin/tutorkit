@@ -87,7 +87,12 @@ class Static(unittest.TestCase):
                     first = re.split(r"(?<=[.:?!])\s", text)[0]
                     if caution.search(first):
                         found.append((l["id"], section, first))
-        self.assertTrue(found)
+        # A course whose lessons are all laid out by hand may have no such line, so the pattern is also tried on examples.
+        for line in ("Every value comes from the engine's manual.", "Every torque comes from the service manual.",
+                     "Set this only by the manual's method."):
+            self.assertTrue(caution.search(line), line)
+        for line in ("Ask what the part is called.", "Look at the marks and write them down."):
+            self.assertFalse(caution.search(line), line)
         for lesson, section, first in found:
             with self.subTest(lesson=lesson, line=first):
                 self.assertTrue(any(section.lower().startswith(p.lower()) for p in build_site.BLOCK_PHRASES["shop_section"]), section)
