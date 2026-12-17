@@ -1,6 +1,832 @@
 {
   "artifact": "FIG-L06",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+  "since": "c76b25e",
+  "note": "Since c76b25e, the latest commit whose FIG-L06 content hashes to the current approval (checked with packet --delta). Changes: (1) look and about texts of the eight figures for the hand-laid page (commit 538f6dd); (2) two one-press moves, 'Double the angles' (adding-arrows, claim FIG-L06-C20) and 'Lay the counterweight’s pull on the throw’s' (round-and-up-down, claim FIG-L06-C21), with their look and about texts; (3) two sentences corrected in the pre-review check (power strokes every 120° only in a four-stroke six; the heavier counterweight's sideways part: the piston's force acts only along the cylinder, so it cancels none of it, C07). The shared files figure-kit.js, figures.css and figures.json also carry changes from the hand-pages branch (the oneMove helper, styles, other lessons' figure texts) that were reviewed under their own sets; they are listed as framing with that reason.",
+  "changes": [
+    {
+      "text": "\"about\": \"One common layout, with the camshaft in the block. Not to scale: the lash gap is drawn much larger t",
+      "framing": true,
+      "why": "FIG-L01 (valve-train): another figure set's text in the shared figures.json, changed and reviewed under FIG-L01; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"about\": \"One layout of many, not to scale: here the gears are on the front of the block,[^6] which is drawn s",
+      "framing": true,
+      "why": "FIG-L01 (timing-gears-place): another figure set's text in the shared figures.json, changed and reviewed under FIG-L01; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lines up again. Then pu",
+      "framing": true,
+      "why": "FIG-L01 (timing-gears): another figure set's text in the shared figures.json, changed and reviewed under FIG-L01; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361, with its timing cover off. The photo does not show whic",
+      "framing": true,
+      "why": "FIG-L01 (timing-gears-photo): another figure set's text in the shared figures.json, changed and reviewed under FIG-L01; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"about\": \"The valve timing is typical,[^4] and so is the injection, which starts about 20° before TDC on the c",
+      "framing": true,
+      "why": "FIG-L01 (cycle720): another figure set's text in the shared figures.json, changed and reviewed under FIG-L01; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"look\": \"Turn the crank and watch the crankpin's center go round its circle: top to bottom is 2r. Then press L",
+      "framing": true,
+      "why": "FIG-L02 (crank-end-on): another figure set's text in the shared figures.json, changed and reviewed under FIG-L02; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"caption\": \"Computed from the exact motion of piston, rod and crank, in units of crank radius × rotation rate ",
+      "framing": true,
+      "why": "FIG-L03 (piston-acceleration): another figure set's text in the shared figures.json, changed and reviewed under FIG-L03; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"caption\": \"The force balance on the piston at three crank positions, as in step 4 above: load on the rod = ga",
+      "framing": true,
+      "why": "FIG-L03 (rod-load): another figure set's text in the shared figures.json, changed and reviewed under FIG-L03; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"caption\": \"One reversal of the piston, from a quarter turn before TDC, going up, to a quarter turn after, goi",
+      "framing": true,
+      "why": "FIG-L03 (twice-rpm): another figure set's text in the shared figures.json, changed and reviewed under FIG-L03; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"after_text\": \"The most turns per second the limit allows is the limit ÷ (2 × stroke).\",",
+      "framing": true,
+      "why": "FIG-L03 (stroke-speed): another figure set's text in the shared figures.json, changed and reviewed under FIG-L03; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores are in the ratio 1 t",
+      "framing": true,
+      "why": "FIG-L03 (stroke-speed): another figure set's text in the shared figures.json, changed and reviewed under FIG-L03; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"about\": \"The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22 for the same displa",
+      "framing": true,
+      "why": "FIG-L03 (stroke-speed): another figure set's text in the shared figures.json, changed and reviewed under FIG-L03; listed only because figures.json is one of this set's files. Nothing in FIG-L06 depends on it."
+    },
+    {
+      "text": "\"caption\": \"Arrows add tip to tail; equal arrows that close a loop add to zero. The height of a turning hand's",
+      "claims": [
+        "FIG-L06-C03",
+        "FIG-L06-C04"
+      ],
+      "why": "arrows-and-waves: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "\"about\": \"The second hand is drawn half as long only so that the two are easy to tell apart: in an engine the ",
+      "claims": [
+        "FIG-L06-C03",
+        "FIG-L06-C04"
+      ],
+      "why": "arrows-and-waves: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "\"caption\": \"The counterweight sits 180° from its throw, so its pull is always opposite the throw's. The piston",
+      "claims": [
+        "FIG-L06-C05",
+        "FIG-L06-C06",
+        "FIG-L06-C07",
+        "FIG-L06-C21"
+      ],
+      "why": "round-and-up-down: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "\"about\": \"Simplified shapes, not any particular engine. The rod's dashed outline says it belongs to both group",
+      "claims": [
+        "FIG-L06-C05",
+        "FIG-L06-C06",
+        "FIG-L06-C07",
+        "FIG-L06-C21"
+      ],
+      "why": "round-and-up-down: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "\"caption\": \"The inertia force over one turn (thick) is the sum of a once-per-turn wave and a smaller twice-per",
+      "claims": [
+        "FIG-L06-C08",
+        "FIG-L06-C10",
+        "FIG-L06-C19"
+      ],
+      "why": "two-waves: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "\"caption\": \"Each cylinder's force is the height of its arrow. For the in-line four the once-per-turn arrows ca",
+      "claims": [
+        "FIG-L06-C11",
+        "FIG-L06-C12",
+        "FIG-L06-C20"
+      ],
+      "why": "adding-arrows: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "\"about\": \"The cylinder numbers are the army manual's example, not your engine's. The twice-per-turn arrows are",
+      "claims": [
+        "FIG-L06-C11",
+        "FIG-L06-C12",
+        "FIG-L06-C20"
+      ],
+      "why": "adding-arrows: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "\"caption\": \"Two pieces, a hub on the crankshaft and an outer ring, joined by rubber or by a friction clutch, t",
+      "claims": [
+        "FIG-L06-C16",
+        "FIG-L06-C17"
+      ],
+      "why": "damper-inside: the look or about text for the hand-laid page, as the figure already draws it; the figure's own notices (simplified, not to scale, slowed, the manual's numbering, rod ratio 4) are kept."
+    },
+    {
+      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays l",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced motion the end state",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyboard focus while out",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "const HOLD = 2200, FADE = 700;",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"none\"; btn.setAttrib",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "if (!run) return;",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "if (o.clear) o.clear();",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "if (run) return;",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "if (o.start) o.start();",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "o.frame(still ? 1 : 0);",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "if (run !== me) return;",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.done() : o.done; }",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); retur",
+      "framing": true,
+      "why": "figure-kit.js oneMove, the shared one-press helper, brought in from the hand-pages branch (reviewed with FIG-L02 and FIG-L03); timing and fade only, no engine fact. Lesson 6's two moves use it unchanged."
+    },
+    {
+      "text": "/* Follow the push, under the exploded view: every step's line is laid in one cell (all but the spoken one uns",
+      "framing": true,
+      "why": "figures.css, shared styles from the hand-pages branch; layout only."
+    },
+    {
+      "text": ".fig-push { display: grid; gap: 10px; margin-top: 10px; }",
+      "framing": true,
+      "why": "figures.css, shared styles from the hand-pages branch; layout only."
+    },
+    {
+      "text": ".fig-push-line > * { grid-area: 1 / 1; }",
+      "framing": true,
+      "why": "figures.css, shared styles from the hand-pages branch; layout only."
+    },
+    {
+      "text": "svg.push-on > .fig-part { transition: opacity .25s; }",
+      "framing": true,
+      "why": "figures.css, shared styles from the hand-pages branch; layout only."
+    },
+    {
+      "text": "svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }",
+      "framing": true,
+      "why": "figures.css, shared styles from the hand-pages branch; layout only."
+    },
+    {
+      "text": ".fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }",
+      "framing": true,
+      "why": "figures.css, shared styles from the hand-pages branch; layout only."
+    },
+    {
+      "text": ".l6-dim [data-k=\"end\"], .l6-dim [data-k=\"num\"] { opacity: .18; }",
+      "framing": true,
+      "why": "Styles for the two moves (dimming, the button's margin) or a pointer to the move's layer. No engine fact."
+    },
+    {
+      "text": ".l6-mv [data-k=\"end\"], .l6-mv [data-k=\"num\"], .l6-mv-g { transition: opacity .6s; }",
+      "framing": true,
+      "why": "Styles for the two moves (dimming, the button's margin) or a pointer to the move's layer. No engine fact."
+    },
+    {
+      "text": ".l6-mv-g.l6-faint { opacity: .3; }",
+      "framing": true,
+      "why": "Styles for the two moves (dimming, the button's margin) or a pointer to the move's layer. No engine fact."
+    },
+    {
+      "text": ".l6-movebtn { margin: 0 0 8px; }",
+      "framing": true,
+      "why": "Styles for the two moves (dimming, the button's margin) or a pointer to the move's layer. No engine fact."
+    },
+    {
+      "text": "<ul class=\"l6-legend\"><li><i class=\"thick\"></i>up-and-down part: along the cylinder</li><li><i class=\"dot thic",
+      "claims": [
+        "FIG-L06-C07"
+      ],
+      "why": "Step 4: 'nothing to cancel it' was true only of the one throw drawn; in an engine with more cylinders other counterweights could cancel a sideways pull. It now says what is true everywhere: the piston's force acts only along the cylinder."
+    },
+    {
+      "text": "Rr(\"splitnote\").textContent = `Sizes are shares of the throw's pull. The up-and-down part works against the pi",
+      "claims": [
+        "FIG-L06-C07"
+      ],
+      "why": "Step 4: 'nothing to cancel it' was true only of the one throw drawn; in an engine with more cylinders other counterweights could cancel a sideways pull. It now says what is true everywhere: the piston's force acts only along the cylinder."
+    },
+    {
+      "text": "pulls\" draws them: the throw's 72 units long from 16 out, the counterweight's as long, or 1.5 times as long wh",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "copy slides, keeping its length and direction, until its tail sits on the tip of the throw's copy, drawn 8 uni",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "one: nothing for the equal counterweight; for the heavier one, 0.5 of the throw's pull pointing the counterwei",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "way, with its part along the cylinder and its sideways part drawn when it has both. */",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const LAY = { S0: 16, LT: 72, OFF: 8, BOX: [56, 126] };",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const btnBox = h(\"div\", { class: \"l6-btns l6-movebtn\" });",
+      "framing": true,
+      "why": "Lay move plumbing: button, layer, fading the drawing behind the move, timing. No engine fact."
+    },
+    {
+      "text": "btnBox.innerHTML = '<button type=\"button\" data-m=\"lay\">Lay the counterweight\\u2019s pull on the throw\\u2019s</",
+      "framing": true,
+      "why": "Lay move plumbing: button, layer, fading the drawing behind the move, timing. No engine fact."
+    },
+    {
+      "text": "const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));",
+      "framing": true,
+      "why": "Lay move plumbing: button, layer, fading the drawing behind the move, timing. No engine fact."
+    },
+    {
+      "text": "if (!m.heavy) return \"Laid tip to tail, the counterweight\\u2019s pull ended where the throw\\u2019s pull began:",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const first = \"Laid tip to tail, the heavier counterweight\\u2019s pull went past the start: half the throw\\u20",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const a = ((m.th % 180) + 180) % 180;",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "if (a === 0) return first + \" At this crank angle all of it was along the cylinder, against the piston\\u2019s ",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "if (a === 90) return first + \" At this crank angle, with the throw level, all of it was sideways; the piston\\u",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "return first + \" At this crank angle part of it was along the cylinder, against the piston\\u2019s once-per-tur",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "T: 3600, hold: 2600,",
+      "framing": true,
+      "why": "Lay move plumbing: button, layer, fading the drawing behind the move, timing. No engine fact."
+    },
+    {
+      "text": "start: () => { draw(); g.classList.add(\"l6-mv-g\", \"l6-faint\"); mv = { th, heavy, u: dirOf(th), v: dirOf(th + 1",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const { u, v, lc } = mv, n = [-u[1], u[0]], P0 = [O.x + u[0] * LAY.S0, O.y + u[1] * LAY.S0];",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const A = [LAY.BOX[0] - u[0] * (LAY.LT + Math.min(0, LAY.LT - lc)) / 2, LAY.BOX[1] - u[1] * (LAY.LT + Math.min",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const a = ease(p / 0.3), m = ease((p - 0.22) / 0.38);",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const t0 = [P0[0] + (A[0] - P0[0]) * a, P0[1] + (A[1] - P0[1]) * a];    // the throw's copy, carried out to th",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const from = [O.x + v[0] * LAY.S0, O.y + v[1] * LAY.S0];                // the counterweight's copy, moved fro",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const to = [A[0] + u[0] * LAY.LT + n[0] * LAY.OFF, A[1] + u[1] * LAY.LT + n[1] * LAY.OFF];",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const tail = [from[0] + (to[0] - from[0]) * m, from[1] + (to[1] - from[1]) * m];",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "arrow(ga, t0[0], t0[1], t0[0] + u[0] * LAY.LT, t0[1] + u[1] * LAY.LT, { width: 3.5, head: 14 });",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "arrow(gb, tail[0], tail[1], tail[0] + v[0] * lc, tail[1] + v[1] * lc, { width: 3.5, head: 14, dash: \"7 4\" });",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "if (p < 0.64) return;",
+      "framing": true,
+      "why": "Lay move plumbing: button, layer, fading the drawing behind the move, timing. No engine fact."
+    },
+    {
+      "text": "ga.setAttribute(\"opacity\", \".4\"); gb.setAttribute(\"opacity\", \".4\");",
+      "framing": true,
+      "why": "Lay move plumbing: button, layer, fading the drawing behind the move, timing. No engine fact."
+    },
+    {
+      "text": "if (!mv.heavy) {                                        // nothing left: the moved copy ends beside where the ",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "el(\"circle\", { cx: A[0], cy: A[1], r: 6, fill: \"none\", stroke: \"var(--ink)\", \"stroke-width\": 2.5, \"data-k\": \"n",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const rest = LAY.LT - lc, end = [A[0] + u[0] * rest, A[1] + u[1] * rest];      // rest < 0: it points the coun",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "// its part along the cylinder (solid) and its sideways part (dotted), drawn only when it has both",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "const both = Math.abs(end[1] - A[1]) > 0.5 && Math.abs(end[0] - A[0]) > 0.5;",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "if (p >= 0.8 && both) {",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "el(\"line\", { x1: A[0], y1: A[1], x2: A[0], y2: end[1], stroke: \"var(--ink)\", \"stroke-width\": 3, \"data-k\": \"alo",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "el(\"line\", { x1: A[0], y1: end[1], x2: end[0], y2: end[1], stroke: \"var(--ink)\", \"stroke-width\": 3, \"stroke-da",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "arrow(el(\"g\", { \"data-k\": \"leftover\" }, layer), A[0], A[1], end[0], end[1], { width: 3, head: 12 });",
+      "claims": [
+        "FIG-L06-C21",
+        "FIG-L06-C06",
+        "FIG-L06-C07"
+      ],
+      "why": "Lay move: the copies, the tip-to-tail laying, what is left and its two parts, or the ending sentence, as claim FIG-L06-C21 states; tested in tools/test_fig_l06_moves.py against the sum worked in Python."
+    },
+    {
+      "text": "clear: () => { layer.innerHTML = \"\"; g.classList.remove(\"l6-faint\"); },",
+      "framing": true,
+      "why": "Lay move plumbing: button, layer, fading the drawing behind the move, timing. No engine fact."
+    },
+    {
+      "text": "<div class=\"l6-btns\"><button type=\"button\" data-m=\"double\">Double the angles</button></div>",
+      "framing": true,
+      "why": "Double move plumbing: button, layer kept over the redrawn end view, dimming the end view's own arrows and numbers, timing. No engine fact."
+    },
+    {
+      "text": "halo(T(svg, CX + u[0] * R2, Math.max(16, CY + u[1] * R2 + (u[1] > 0.35 ? 10 : u[1] < -0.35 ? -2 : 5)), gr.cyl.",
+      "why": "Only a data-k mark on the end view's cylinder numbers, so the move can dim them while it plays. No engine fact.",
+      "framing": true
+    },
+    {
+      "text": "if (which === 0) svg.appendChild(dLayer);               // the move's arrows stay over the redrawn end view",
+      "framing": true,
+      "why": "Double move plumbing: button, layer kept over the redrawn end view, dimming the end view's own arrows and numbers, timing. No engine fact."
+    },
+    {
+      "text": "/* Double the angles, in the once-per-turn end view: every cylinder's arrow turns from its throw's angle a to ",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "at once (at each moment arrow i is at a_i(1 + s), s from 0 to 1, so each one turns twice as fast as the cranks",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "as the right-hand end view draws it (a quarter of the once-per-turn arrow, rod ratio 4), so that the chain can",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "the end view: the six make a closed triangle, two arrows to a side (cylinders 1 and 6, 3 and 4, 2 and 5 point ",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "four arrows. All the arrows keep one length, so the sums are the same as at the true size. */",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "const DORD = { four: [1, 4, 2, 3], six: [1, 6, 3, 4, 2, 5] }, DLEN = RING / 2;",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "angs.forEach((a, i) => { const gr = seen.find(q => Math.abs(((q.a - a + 540) % 360) - 180) < 1e-6); if (gr) gr",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "seen.forEach(gr => gr.i.forEach((i, k) => { out[i] = (k - (gr.i.length - 1) / 2) * 7; }));",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "? \"Turned to twice its crank angle, each arrow became its cylinder\\u2019s twice-per-turn arrow, whose height i",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": ": \"Turned to twice its crank angle, each arrow became its cylinder\\u2019s twice-per-turn arrow, whose height i",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "T: 5200, hold: 2600,",
+      "framing": true,
+      "why": "Double move plumbing: button, layer kept over the redrawn end view, dimming the end view's own arrows and numbers, timing. No engine fact."
+    },
+    {
+      "text": "const E = ENGINES[eng], a1 = E.base.map(b => norm360(phi + b)), a2 = a1.map(a => norm360(2 * a));",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "dm = { key: eng, E, a1, off1: offsets(a1), off2: offsets(a2) };",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "svgs[0].classList.add(\"l6-mv\", \"l6-dim\");",
+      "framing": true,
+      "why": "Double move plumbing: button, layer kept over the redrawn end view, dimming the end view's own arrows and numbers, timing. No engine fact."
+    },
+    {
+      "text": "const { E, a1, off1, off2 } = dm, s = ease(p / 0.45), m = ease((p - 0.5) / 0.38), Lend = DLEN;",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "const chain = {}, pts = [[0, 0]]; let at = [0, 0];",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "DORD[dm.key].forEach(c => { chain[c] = at; const u = dirOf(2 * a1[c - 1]); at = [at[0] + u[0] * Lend, at[1] + ",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), mid = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "Object.keys(chain).forEach(c => { chain[c] = [chain[c][0] - mid[0], chain[c][1] - mid[1]]; });",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "for (let i = 0; i < E.n; i++) {",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "const ang = a1[i] * (1 + s), L = RING + (DLEN - RING) * s, u = dirOf(ang), nrm = [-u[1], u[0]];",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "const off = off1[i] + (off2[i] - off1[i]) * s, c = chain[i + 1];",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "const x0 = CX + nrm[0] * off * (1 - m) + c[0] * m, y0 = CY + nrm[1] * off * (1 - m) + c[1] * m;",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "const g = el(\"g\", { \"data-k\": \"dbl\", \"data-c\": i + 1 }, dLayer);",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "arrow(g, x0, y0, x0 + u[0] * L, y0 + u[1] * L, { width: 3 });",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "if (p >= 0.92 && Math.hypot(at[0], at[1]) < 1e-6) el(\"circle\", { cx: CX - mid[0], cy: CY - mid[1], r: 7, fill:",
+      "claims": [
+        "FIG-L06-C20",
+        "FIG-L06-C11"
+      ],
+      "why": "Double move: the turning to twice the angle, the tip-to-tail laying, or the ending sentence, as claim FIG-L06-C20 states; tested in tools/test_fig_l06_moves.py against the sums worked in Python."
+    },
+    {
+      "text": "clear: () => { dLayer.innerHTML = \"\"; svgs[0].classList.remove(\"l6-dim\"); },",
+      "framing": true,
+      "why": "Double move plumbing: button, layer kept over the redrawn end view, dimming the end view's own arrows and numbers, timing. No engine fact."
+    },
+    {
+      "text": "const pl = player(host.querySelector('[data-a=\"play\"]'), dt => { if (ph >= 360 || Math.round(ph) !== phi) ph =",
+      "framing": true,
+      "why": "Styles for the two moves (dimming, the button's margin) or a pointer to the move's layer. No engine fact."
+    },
+    {
+      "text": "host.querySelector('[data-m=\"double\"]').addEventListener(\"click\", () => { if (pl.on) host.querySelector('[data",
+      "framing": true,
+      "why": "Double move plumbing: button, layer kept over the redrawn end view, dimming the end view's own arrows and numbers, timing. No engine fact."
+    },
+    {
+      "text": "<p class=\"l6-note\">Twist exaggerated many times. Only the twist is drawn, not the steady turning of the shaft.",
+      "claims": [
+        "FIG-L06-C14",
+        "FIG-L06-C15"
+      ],
+      "why": "Step 4 of the pre-review check: 'a power stroke comes every 120°' holds for a four-stroke six, the engine the figure draws; it now says so."
+    }
+  ]
 }

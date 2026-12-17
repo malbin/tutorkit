@@ -1,88 +1,457 @@
 {
   "artifact": "L06",
-  "since": "c406933",
-  "note": "Learner-friendly rewording of the worked examples only (owner request: they read like a solution key). Each example now opens with its situation and question, each step opens with a short question as its lead, the reasoning is in plain complete sentences, citations and cross-references were moved out of the sentences where References already carry them, and each example ends with one or two sentences on what to take from it. Running numbers were removed from worked-example and practice titles where the lesson's text numbered them, and references to those numbers now name the title; where the examples are items of one numbered list (L01, L04), the page still shows the list numbers, and references to an item's place in that list ('example 4') were kept. No number, unit, direction, condition, result or step order changed. 'since' is the commit holding the current approval. Lines marked framing reword what the line already said; lines mapped to claims now state a fact or reason the line did not state before (each is already stated elsewhere on the page and backed by the claim named). Each step's lead is written to make sense on its own, before the step is opened, and the closing line, 'The idea to keep', is plain text, not a step. Premises and given values a reader needs before thinking are in the text that stays open; text that stays open does not give away what a closed step works out.",
+  "since": "7f29841",
+  "note": "Since 7f29841, the latest commit whose L06 content hashes to the current approval (checked with packet --delta). The lesson was trimmed and reordered for the hand-laid page (commit 538f6dd): the drawing and the counterweight mechanism come first, the names (primary, secondary, rocking moment, primary balance, torsional vibration, vibration damper, bending) moved next to where they are used, sources moved from the sentences into twelve footnotes ('the army manual', 'the engine textbook', 'a US government handbook' in the text), the shop connection section became 'In the shop' boxes, the partly guided and on-your-own questions moved into a tutor-only section, and basic-math glosses and '(optional)' were cut. No number, direction, condition or result changed. One fact was narrowed in the pre-review check: power strokes every 120° in a four-stroke six (claim L06-C32 says the same). About 40% of the lines changed, so a full review may be the right scope.",
   "changes": [
     {
-      "text": "**Worked example: one cylinder.** The tractor-type cylinder from L03's guided pr",
+      "text": "**Duration:** about 70 minutes for a confident learner",
       "framing": true,
-      "why": "Opening: situation and question; 'guided practice 3' now names L03's practice, whose number was removed. Same numbers."
+      "why": "Lesson metadata: time, chat stops and prerequisites, rewritten for the shorter page. No engine fact."
     },
     {
-      "text": "Units: m/s² is meters per second, per second (L03). N is the newton, the unit of",
+      "text": "**From Lesson 3: the piston's reversal is harder at the top.**",
       "framing": true,
-      "why": "The units note, unchanged, is now open text instead of a closed step, since the reader needs it before the steps."
+      "why": "Lead of the recap list, now bold so the page sets it as a label ('From Lesson 3', not 'L03', for the page tool). Same recap."
     },
     {
-      "text": "*Which forces count here?* Only the reciprocating mass counts here. The parts th",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+      "text": "stops and reverses twice in every turn. The force that takes is the **inertia force**",
+      "claims": [
+        "L06-C37"
+      ],
+      "why": "Recap of L03, unchanged in content; the term moved into the list."
     },
     {
-      "text": "*How many turns a second?* 2000 ÷ 60 ≈ 33.33.",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+      "text": "Both grow with the square of the engine speed: twice the speed, four times the force.",
+      "claims": [
+        "L06-C37",
+        "L06-C14"
+      ],
+      "why": "Recap of L03; the basic-math gloss was cut."
     },
     {
-      "text": "*What is the angular speed?* Multiply by 6.2832, the radians in one turn: 33.33",
-      "framing": true,
-      "why": "The step now says where 6.2832 comes from: one turn is 2 pi radians, as the verified glossary entry 'Angular speed' states; no L06 claim states it."
+      "text": "**Adding forces as arrows.** Picture two people pulling a box with ropes.",
+      "claims": [
+        "L06-C07"
+      ],
+      "why": "Lead now bold; the same picture and definition."
     },
     {
-      "text": "*What is the crank radius?* It is half the stroke: 120 ÷ 2 = 60 mm, which is 0.0",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+      "text": "- Three equal arrows 120° apart: put tip to tail, they make a closed triangle",
+      "claims": [
+        "L06-C40"
+      ],
+      "why": "Same fact; the gloss on 120 degrees was cut (basic geometry is assumed)."
     },
     {
-      "text": "*What is radius × angular speed squared?* The crank radius times the angular spe",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
+      "text": "**A turning arrow and the wave it makes.** Picture a clock hand turning steadily",
+      "claims": [
+        "L06-C08"
+      ],
+      "why": "Lead now bold; same content."
     },
     {
-      "text": "*How big is the once-per-turn peak?* It is the reciprocating mass times that: 2.",
+      "text": "**Parts that go round with the crankshaft:** each crankpin, the two side pieces",
+      "claims": [
+        "L06-C03",
+        "L06-C02"
+      ],
+      "why": "Moved up from the core definitions into the drawing-first opening; the army manual is named in words and its page is a footnote."
+    },
+    {
+      "text": "**Parts that go up and down:** the reciprocating mass of L03.",
+      "claims": [
+        "L06-C03"
+      ],
+      "why": "Moved with the definition above; same content."
+    },
+    {
+      "text": "- **Counterweight:** a weight on the crankshaft placed 180° away from each throw",
+      "claims": [
+        "L06-C02"
+      ],
+      "why": "Same facts; sources moved to footnotes 1 and 2; 'Department of Energy handbook' now 'a US government handbook'."
+    },
+    {
+      "text": "draws one throw with its counterweight, rod and piston.",
+      "framing": true,
+      "why": "Pointer to the figure, kept for the figure's placement. No engine fact."
+    },
+    {
+      "text": "**Parts that go round, and the counterweight.** *The big picture:* tie a stone",
+      "claims": [
+        "L06-C04"
+      ],
+      "why": "The counterweight mechanism moved into Core definitions, next to the drawing; same wording."
+    },
+    {
+      "text": "**The limit.** The parts that go up and down push only along the cylinder.",
+      "claims": [
+        "L06-C06"
+      ],
+      "why": "Moved with the counterweight mechanism; same content."
+    },
+    {
+      "text": "To see this in the figure above, tick \"Show the pulls\", then \"Heavier counterweight\"",
+      "framing": true,
+      "why": "Instructions for the figure's controls; the figure now sits above this line. No engine fact."
+    },
+    {
+      "text": "So counterweights can cancel the parts that go round completely, but the up-and-down force only partly.",
+      "claims": [
+        "L06-C06",
+        "L06-C02"
+      ],
+      "why": "Same content; the drawing's page moved to footnote 3."
+    },
+    {
+      "text": "> **In the shop.** When the crankshaft is out, find its counterweights",
+      "claims": [
+        "L06-C38"
+      ],
+      "why": "The shop connection section's tip, now a box beside its topic; the manual decides."
+    },
+    {
+      "text": "*Tutor note:* our sources do not say why a crankshaft would carry a counterweight opposite every throw",
+      "framing": true,
+      "why": "Tutor note, moved with its topic. No new fact."
+    },
+    {
+      "text": "**The up-and-down force splits into two waves.** *The big picture:* L03's curve",
+      "claims": [
+        "L06-C10",
+        "L06-C11"
+      ],
+      "why": "Same content; lead now bold."
+    },
+    {
+      "text": "An engine textbook calls the two parts the **primary inertia force** and the **secondary inertia force**.",
+      "claims": [
+        "L06-C09"
+      ],
+      "why": "The names moved here from the definitions, next to the two waves; the textbook's page is footnote 4."
+    },
+    {
+      "text": "- The primary part repeats once per crankshaft turn. It is what the inertia force would be with a very long rod",
+      "claims": [
+        "L06-C10"
+      ],
+      "why": "Moved with the names; same content."
+    },
+    {
+      "text": "- The secondary part repeats twice per turn. It comes from the piston moving faster",
+      "claims": [
+        "L06-C09"
+      ],
+      "why": "Moved with the names; same content."
+    },
+    {
+      "text": "**Which way the engine is pushed.** At TDC the rod and crank must pull the piston",
       "claims": [
         "L06-C11"
       ],
-      "why": "The step now names the relation it uses."
+      "why": "Same content; lead now bold."
     },
     {
-      "text": "*How big is the twice-per-turn peak?* It is the once-per-turn peak divided by th",
+      "text": "The gas pressure's push along the cylinder is not in this",
       "claims": [
-        "L06-C10",
+        "L06-C13"
+      ],
+      "why": "Same content, split into two sentences."
+    },
+    {
+      "text": "Its turning effect is another matter. The push that turns the crankshaft",
+      "claims": [
+        "L06-C13"
+      ],
+      "why": "Same content, split from the line above."
+    },
+    {
+      "text": "- F is the force on the engine, counted positive away from the crankshaft",
+      "claims": [
+        "L06-C11"
+      ],
+      "why": "Same symbol list; 'optional' removed."
+    },
+    {
+      "text": "- θ (theta) is the crank angle from TDC. cos θ, said \"the cosine of theta\"",
+      "claims": [
+        "L06-C08",
+        "L06-C10"
+      ],
+      "why": "Same content."
+    },
+    {
+      "text": "- The two waves are a close approximation (see \"Where this does not hold\"",
+      "claims": [
+        "L06-C10"
+      ],
+      "why": "Same content; points to the renamed section."
+    },
+    {
+      "text": "Picture a long plank pushed up at one end and down at the other, equally hard.",
+      "claims": [
+        "L06-C22",
+        "L06-C45"
+      ],
+      "why": "The rocking moment moved from the definitions into the arrows section, where it is used; same facts."
+    },
+    {
+      "text": "*Tutor note:* after the walk-through, a question that changes something: \"Where along the crankshaft does the plank picture",
+      "claims": [
+        "L06-C22",
+        "L06-C45"
+      ],
+      "why": "Tutor note moved with the plank picture."
+    },
+    {
+      "text": "*The big picture:* in an in-line engine every cylinder pushes up and down along the same direction",
+      "claims": [
         "L06-C12"
       ],
-      "why": "The step now names the relation it uses."
+      "why": "Same content."
     },
     {
-      "text": "*What is the total force at TDC?* At TDC the two add: 6 575 + 1 644 = 8 219 N, a",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
-    },
-    {
-      "text": "*What is the total force at BDC?* At BDC they subtract: 6 575 − 1 644 = 4 931 N,",
-      "framing": true,
-      "why": "Worded for the learner: question lead, plain sentences; same facts, numbers and order as before."
-    },
-    {
-      "text": "*Does L03's formula give the same at TDC?* 2 630 × (1 + 1 ÷ 4) = 2 630 × 1.25 ≈",
-      "framing": true,
-      "why": "Lead names what is compared; the body is unchanged."
-    },
-    {
-      "text": "*Does the TDC force fit L03's result?* L03 found about 10 kN at 2200 rpm. The fo",
+      "text": "Cancelling the primary forces by the number and arrangement of the cylinders is called **primary balance**.",
       "claims": [
-        "L06-C14"
+        "L06-C09"
       ],
-      "why": "The check now says why 1.1 is squared."
+      "why": "Moved here from the definitions; footnote 4."
     },
     {
-      "text": "The idea to keep: only the parts that move up and down count here. Work out the",
+      "text": "**In-line four.** Throws 1 and 4 point one way, 2 and 3 the opposite way (L05).",
+      "claims": [
+        "L06-C16"
+      ],
+      "why": "Same content; footnote 5."
+    },
+    {
+      "text": "- *Twice per turn:* double each throw's angle. 0° stays 0°; 180° becomes 360°",
+      "claims": [
+        "L06-C17",
+        "L06-C09"
+      ],
+      "why": "Same content; footnote 4."
+    },
+    {
+      "text": "So in an in-line six neither wave shakes the engine and nothing rocks it.",
+      "claims": [
+        "L06-C20",
+        "L06-C21"
+      ],
+      "why": "Same content; footnote 4."
+    },
+    {
+      "text": "All numbers are made up for practice, not any engine's specifications. Try the example yourself first.",
+      "framing": true,
+      "why": "Instructions for the worked example. No engine fact."
+    },
+    {
+      "text": "*Which forces count here?* Only the reciprocating mass counts here.",
+      "claims": [
+        "L06-C05",
+        "L06-C11",
+        "L06-C13"
+      ],
+      "why": "Worked example step; same content as approved."
+    },
+    {
+      "text": "**The idea to keep:** Only the parts that move up and down count here.",
       "claims": [
         "L06-C10",
         "L06-C11",
         "L06-C13"
       ],
-      "why": "Closing sentence restating the choices and sizes already in the example."
+      "why": "Closing line, now bold as on the other lessons; same content."
+    },
+    {
+      "text": "*Tutor note:* this section is not on the learner's page. Ask these, one at a time",
+      "framing": true,
+      "why": "The partly guided and on-your-own questions moved into a tutor-only section, 'Practice questions the tutor asks'. Same questions and notes."
+    },
+    {
+      "text": "This is **torsional vibration**: vibration in the direction of turning.",
+      "claims": [
+        "L06-C24"
+      ],
+      "why": "Definition moved into the twisting section; footnote 6."
+    },
+    {
+      "text": "- Each power stroke pushes on its crankpin and twists the crankshaft.",
+      "claims": [
+        "L06-C24"
+      ],
+      "why": "Same content; footnote 6."
+    },
+    {
+      "text": "- It is most noticeable on long crankshafts, such as those of in-line engines.",
+      "claims": [
+        "L06-C24"
+      ],
+      "why": "Same content; footnote 4."
+    },
+    {
+      "text": "- The cylinders furthest from the output end twist it most.",
+      "claims": [
+        "L06-C25"
+      ],
+      "why": "Same content in two sentences."
+    },
+    {
+      "text": "- In a four-stroke six, a power stroke begins every 120° (L05)",
+      "claims": [
+        "L06-C32"
+      ],
+      "why": "Pre-review check: 'In a six' now 'In a four-stroke six'; a two-stroke six would differ. The claim says the same."
+    },
+    {
+      "text": "**Where the damper goes.** The **vibration damper** is a weighted device fixed to the crankshaft",
+      "claims": [
+        "L06-C28",
+        "L06-C29"
+      ],
+      "why": "Definition moved into the twisting section; footnotes 6 and 7."
+    },
+    {
+      "text": "The figures \"A crankshaft twisting and springing back\" and \"Inside a vibration damper\" draw",
+      "framing": true,
+      "why": "Pointer to the figures. No engine fact."
+    },
+    {
+      "text": "> **In the shop.** Ask the mechanic, or look in the manual, whether the engine you are working on has a vibration damper",
+      "claims": [
+        "L06-C38"
+      ],
+      "why": "Shop tip moved from the shop connection section; the manual decides."
+    },
+    {
+      "text": "**How it works.** The army manual says there are a few variations, all built in two pieces",
+      "claims": [
+        "L06-C26"
+      ],
+      "why": "Same content; footnote 8."
+    },
+    {
+      "text": "- **Friction type:** an adjustable friction clutch links them.",
+      "claims": [
+        "L06-C26"
+      ],
+      "why": "Same content."
+    },
+    {
+      "text": "- **Rubber type:** rubber links them. As the crankshaft speeds up",
+      "claims": [
+        "L06-C26"
+      ],
+      "why": "Same content."
+    },
+    {
+      "text": "The army manual draws two rubber types (the figure \"Vibration dampers, as the manual draws them\")",
+      "claims": [
+        "L06-C27"
+      ],
+      "why": "Same content; footnote 9."
+    },
+    {
+      "text": "**A name you will hear.** Mechanics often call the vibration damper a harmonic balancer.",
+      "claims": [
+        "L06-C46"
+      ],
+      "why": "Same content; lead now bold."
+    },
+    {
+      "text": "**What it is not.** A damper is normally round and centered on the crankshaft",
+      "claims": [
+        "L06-C30"
+      ],
+      "why": "Same content; lead now bold."
+    },
+    {
+      "text": "A damper whose link no longer works no longer absorbs the twist",
+      "claims": [
+        "L06-C31"
+      ],
+      "why": "Same content."
+    },
+    {
+      "text": "- **Two sources seem to disagree.** The army manual says a V-type engine is smoother",
+      "claims": [
+        "L06-C34"
+      ],
+      "why": "Same content; footnotes 10 and 4."
+    },
+    {
+      "text": "- **The two waves are an approximation.** The textbook's exact formula",
+      "claims": [
+        "L06-C10"
+      ],
+      "why": "Same content; footnote 11."
+    },
+    {
+      "text": "- **A third concern: bending.** The crankshaft bending slightly under each push",
+      "claims": [
+        "L06-C01"
+      ],
+      "why": "Bending moved here from the definitions; footnote 12."
+    },
+    {
+      "text": "[^1]: TM 9-8000 (1985), pp. 3-18 to 3-19.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^2]: DOE-HDBK-1018 (1993), Module 1, p. 8.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^3]: TM 9-8000 (1985), Fig. 3-36, p. 3-22.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^4]: Heywood 1988, p. 20.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^5]: TM 9-8000 (1985), p. 3-18.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^6]: TM 9-8000 (1985), pp. 3-19 to 3-20, and its Definition of Terms.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^7]: DOE-HDBK-1018 (1993), Module 1, p. 9.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^8]: TM 9-8000 (1985), p. 3-20.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^9]: TM 9-8000 (1985), Fig. 3-37, p. 3-23.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^10]: TM 9-8000 (1985), p. 2-26.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^11]: Heywood 1988, p. 732, eq. 13.17.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
+    },
+    {
+      "text": "[^12]: TM 9-8000 (1985), pp. 3-18 to 3-20.",
+      "framing": true,
+      "why": "Footnote: the source and page that were in the sentence before, now under the text. The same locators as the claims cite."
     }
   ]
 }

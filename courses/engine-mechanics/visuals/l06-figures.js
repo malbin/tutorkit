@@ -23,7 +23,7 @@
   "use strict";
   const K = window.FigureKit;
   if (!K) return;
-  const { el, h, part, attachLabels, partsKey } = K;
+  const { el, h, part, attachLabels, partsKey, oneMove } = K;
   const rad = d => d * Math.PI / 180;
   const MONO = { "font-family": "var(--mono)", fill: "var(--ink)" };
   const STILL = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -77,6 +77,10 @@
 .l6-eq b { font-weight: 600; }
 .l6-strip svg { width: 100%; max-width: 420px; margin: 0 auto; }
 @media (min-width: 641px) { .l6-h2 { min-height: 2.7em; } }
+.l6-dim [data-k="end"], .l6-dim [data-k="num"] { opacity: .18; }
+.l6-mv [data-k="end"], .l6-mv [data-k="num"], .l6-mv-g { transition: opacity .6s; }
+.l6-mv-g.l6-faint { opacity: .3; }
+.l6-movebtn { margin: 0 0 8px; }
 `;
     (document.head || document.documentElement).appendChild(s);
   })();
@@ -374,7 +378,7 @@
           <div><dt>Up-and-down part</dt><dd data-r="ud"></dd></div>
           <div><dt>Sideways part</dt><dd data-r="sw"></dd></div>
         </dl>
-        <ul class="l6-legend"><li><i class="thick"></i>up-and-down part: along the cylinder</li><li><i class="dot thick"></i>sideways force: nothing to cancel it</li></ul>
+        <ul class="l6-legend"><li><i class="thick"></i>up-and-down part: along the cylinder</li><li><i class="dot thick"></i>sideways force: no piston force to cancel it</li></ul>
         <p class="l6-note" data-r="splitnote"></p>
       </div>
       <ul class="l6-legend">
@@ -489,13 +493,73 @@
       Rr("lo").textContent = fmt(LEFT);
       Rr("ud").textContent = fmt(pp.ud);
       Rr("sw").textContent = fmt(pp.sw);
-      Rr("splitnote").textContent = `Sizes are shares of the throw's pull. The up-and-down part works against the piston's once-per-turn force; the pistons give no sideways force, so the sideways part has nothing to cancel it. This drawing does not say how large a counterweight real engines use.`;
+      Rr("splitnote").textContent = `Sizes are shares of the throw's pull. The up-and-down part works against the piston's once-per-turn force; the piston's force acts only along the cylinder, so it cancels none of the sideways part. This drawing does not say how large a counterweight real engines use.`;
     }
     sl.addEventListener("input", () => { th = +sl.value; draw(); });
     chkP.addEventListener("change", () => { pulls = chkP.checked; if (!pulls) { heavy = false; chkH.checked = false; } draw(); });
     chkH.addEventListener("change", () => { heavy = chkH.checked; draw(); });
     attachLabels(svg, left, RP);
     partsKey(left, RP, ["crankshaft", "main", "throw", "crankpin", "bigend", "rod", "counterweight", "piston", "pin", "cylinder", "tdc", "bdc"]);
+    /* Lay the counterweight's pull on the throw's pull, at the crank angle that is set: copies of the two pulls (as "Show the
+       pulls" draws them: the throw's 72 units long from 16 out, the counterweight's as long, or 1.5 times as long when it is
+       heavier) appear; the throw's copy is carried, unturned, to the clear space left of the cylinder, and the counterweight's
+       copy slides, keeping its length and direction, until its tail sits on the tip of the throw's copy, drawn 8 units to one
+       side so that the two can be told apart. What is left runs from the tail of the throw's copy to the tip of the moved
+       one: nothing for the equal counterweight; for the heavier one, 0.5 of the throw's pull pointing the counterweight's
+       way, with its part along the cylinder and its sideways part drawn when it has both. */
+    const LAY = { S0: 16, LT: 72, OFF: 8, BOX: [56, 126] };
+    const btnBox = h("div", { class: "l6-btns l6-movebtn" });
+    btnBox.innerHTML = '<button type="button" data-m="lay">Lay the counterweight\u2019s pull on the throw\u2019s</button>';
+    left.insertBefore(btnBox, left.firstChild);
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
+    let mv = null;
+    function laySentence(m) {
+      if (!m.heavy) return "Laid tip to tail, the counterweight\u2019s pull ended where the throw\u2019s pull began: nothing was left over. The same happens at every crank angle.";
+      const first = "Laid tip to tail, the heavier counterweight\u2019s pull went past the start: half the throw\u2019s pull was left over, pointing the counterweight\u2019s way.";
+      const a = ((m.th % 180) + 180) % 180;
+      if (a === 0) return first + " At this crank angle all of it was along the cylinder, against the piston\u2019s once-per-turn force; with the throw level it would all be sideways.";
+      if (a === 90) return first + " At this crank angle, with the throw level, all of it was sideways; the piston\u2019s force acts only along the cylinder, so it cancels none of it.";
+      return first + " At this crank angle part of it was along the cylinder, against the piston\u2019s once-per-turn force, and part was sideways, which the piston\u2019s force, acting only along the cylinder, does not cancel.";
+    }
+    const move = oneMove(host, btnBox.querySelector("button"), Rr("cap"), layer, {
+      T: 3600, hold: 2600,
+      start: () => { draw(); g.classList.add("l6-mv-g", "l6-faint"); mv = { th, heavy, u: dirOf(th), v: dirOf(th + 180), lc: heavy ? LAY.LT * HEAVY : LAY.LT }; },
+      frame: p => {
+        layer.innerHTML = "";
+        const { u, v, lc } = mv, n = [-u[1], u[0]], P0 = [O.x + u[0] * LAY.S0, O.y + u[1] * LAY.S0];
+        // where the chain is laid: its start A, placed so that the chain's middle sits at BOX, clear of the moving parts
+        const A = [LAY.BOX[0] - u[0] * (LAY.LT + Math.min(0, LAY.LT - lc)) / 2, LAY.BOX[1] - u[1] * (LAY.LT + Math.min(0, LAY.LT - lc)) / 2];
+        const a = ease(p / 0.3), m = ease((p - 0.22) / 0.38);
+        const t0 = [P0[0] + (A[0] - P0[0]) * a, P0[1] + (A[1] - P0[1]) * a];    // the throw's copy, carried out to the clear space
+        const from = [O.x + v[0] * LAY.S0, O.y + v[1] * LAY.S0];                // the counterweight's copy, moved from where it is drawn
+        const to = [A[0] + u[0] * LAY.LT + n[0] * LAY.OFF, A[1] + u[1] * LAY.LT + n[1] * LAY.OFF];
+        const tail = [from[0] + (to[0] - from[0]) * m, from[1] + (to[1] - from[1]) * m];
+        const ga = el("g", { "data-k": "throwPull" }, layer), gb = el("g", { "data-k": "cwPull" }, layer);
+        arrow(ga, t0[0], t0[1], t0[0] + u[0] * LAY.LT, t0[1] + u[1] * LAY.LT, { width: 3.5, head: 14 });
+        arrow(gb, tail[0], tail[1], tail[0] + v[0] * lc, tail[1] + v[1] * lc, { width: 3.5, head: 14, dash: "7 4" });
+        if (p < 0.64) return;
+        ga.setAttribute("opacity", ".4"); gb.setAttribute("opacity", ".4");
+        if (!mv.heavy) {                                        // nothing left: the moved copy ends beside where the throw's copy starts
+          el("circle", { cx: A[0], cy: A[1], r: 6, fill: "none", stroke: "var(--ink)", "stroke-width": 2.5, "data-k": "nothing" }, layer);
+          return;
+        }
+        const rest = LAY.LT - lc, end = [A[0] + u[0] * rest, A[1] + u[1] * rest];      // rest < 0: it points the counterweight's way
+        // its part along the cylinder (solid) and its sideways part (dotted), drawn only when it has both
+        const both = Math.abs(end[1] - A[1]) > 0.5 && Math.abs(end[0] - A[0]) > 0.5;
+        if (p >= 0.8 && both) {
+          el("line", { x1: A[0], y1: A[1], x2: A[0], y2: end[1], stroke: "var(--ink)", "stroke-width": 3, "data-k": "along" }, layer);
+          el("line", { x1: A[0], y1: end[1], x2: end[0], y2: end[1], stroke: "var(--ink)", "stroke-width": 3, "stroke-dasharray": "2 4", "stroke-linecap": "round", "data-k": "sideways" }, layer);
+        }
+        arrow(el("g", { "data-k": "leftover" }, layer), A[0], A[1], end[0], end[1], { width: 3, head: 12 });
+      },
+      clear: () => { layer.innerHTML = ""; g.classList.remove("l6-faint"); },
+      done: () => laySentence(mv),
+    });
+    sl.addEventListener("input", () => move.stop(), true);
+    chkP.addEventListener("change", () => move.stop(), true);
+    chkH.addEventListener("change", () => move.stop(), true);
     draw();
   }
 
@@ -622,6 +686,7 @@
     host.classList.add("fig", "fig-l6");
     host.innerHTML = `
       <div class="l6-btns" role="group" aria-label="Engine"><button type="button" data-e="four">In-line four</button><button type="button" data-e="six">In-line six</button></div>
+      <div class="l6-btns"><button type="button" data-m="double">Double the angles</button></div>
       <div class="l6-cols" style="margin-top:12px">
         <div class="l6-box"><h4 class="l6-h2">Once per turn</h4><div class="fig-engine" data-r="c0"></div></div>
         <div class="l6-box"><h4 class="l6-h2">Twice per turn <span style="font-weight:400;font-size:14px">(a drawing aid: no part of these engines turns twice as fast)</span></h4><div class="fig-engine" data-r="c1"></div></div>
@@ -650,6 +715,8 @@
                   mkSvg("c1", "End view of the crankshaft with one twice-per-turn arrow for each cylinder, the arrows put tip to tail, and the force on the engine")];
     const strip = el("svg", { viewBox: "0 0 340 258", role: "group", "aria-label": "Side view: the cylinders in a row with each one's force as an arrow, and a plank under them" }, Rr("strip"));
     let eng = "four", phi = 0, shown = false, sideChoice = 0, playingF = false;
+    const dLayer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" });
+    dLayer.style.display = "none";
     function endView(svg, which, E, S) {
       svg.innerHTML = "";
       const pat = patterns(svg), len = which === 0 ? 1 : 1 / ROD;
@@ -667,10 +734,11 @@
         const u = dirOf(gr.ang), n = [-u[1], u[0]], L = RING * len;
         gr.cyl.forEach((c, k) => {
           const off = (k - (gr.cyl.length - 1) / 2) * 7, g = part(FP, which === 0 ? "arrow1" : "arrow2", face.parentNode);
+          g.setAttribute("data-k", "end");
           arrow(g, CX + n[0] * off, CY + n[1] * off, CX + n[0] * off + u[0] * L, CY + n[1] * off + u[1] * L, which === 0 ? { width: 3 } : { width: 2.5, dash: "5 3", head: 8 });
         });
         const R2 = L + 14, anchor = u[0] > 0.35 ? "start" : u[0] < -0.35 ? "end" : "middle";
-        halo(T(svg, CX + u[0] * R2, Math.max(16, CY + u[1] * R2 + (u[1] > 0.35 ? 10 : u[1] < -0.35 ? -2 : 5)), gr.cyl.join(", "), 14, { "text-anchor": anchor, "font-weight": 700 }));
+        halo(T(svg, CX + u[0] * R2, Math.max(16, CY + u[1] * R2 + (u[1] > 0.35 ? 10 : u[1] < -0.35 ? -2 : 5)), gr.cyl.join(", "), 14, { "text-anchor": anchor, "font-weight": 700, "data-k": "num" }));
       });
       el("circle", { cx: CX, cy: CY, r: 3.5, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.5 }, svg);
       // tip to tail, and the force on the engine, covered until asked for
@@ -715,6 +783,7 @@
         T(svg, W / 2, SY - 3, "Covered: add the arrows", 13, { "text-anchor": "middle" });
         T(svg, W / 2, SY + 13, "yourself first", 13, { "text-anchor": "middle" });
       }
+      if (which === 0) svg.appendChild(dLayer);               // the move's arrows stay over the redrawn end view
     }
     function drawStrip(E, S) {
       strip.innerHTML = ""; const pat = patterns(strip), vals = sideChoice === 0 ? S.once : S.twice, PITCH = 54, MID = 170, X0 = MID - PITCH * (E.n - 1) / 2, YB = 120, SCL = 46;
@@ -761,13 +830,62 @@
         : "The sums are covered. Work out where each cylinder's arrows point, add them tip to tail, and then show the sums to check."));
       sl.setAttribute("aria-valuetext", `${phi} degrees`);
     }
+    /* Double the angles, in the once-per-turn end view: every cylinder's arrow turns from its throw's angle a to 2a, all of them
+       at once (at each moment arrow i is at a_i(1 + s), s from 0 to 1, so each one turns twice as fast as the crankshaft would
+       turn it), and shrinks to half: it then points the way that cylinder's twice-per-turn arrow points, drawn twice as long
+       as the right-hand end view draws it (a quarter of the once-per-turn arrow, rod ratio 4), so that the chain can be seen;
+       the about text says so. Then the arrows are laid tip to tail in the order of "Show the sums", the chain centered on
+       the end view: the six make a closed triangle, two arrows to a side (cylinders 1 and 6, 3 and 4, 2 and 5 point the same way), and end where they began; the four all point the same way and stack to
+       four arrows. All the arrows keep one length, so the sums are the same as at the true size. */
+    const DORD = { four: [1, 4, 2, 3], six: [1, 6, 3, 4, 2, 5] }, DLEN = RING / 2;
+    const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
+    let dm = null;
+    const offsets = angs => {                                 // side-by-side offsets for arrows that point the same way, as the end view draws them
+      const out = [], seen = [];
+      angs.forEach((a, i) => { const gr = seen.find(q => Math.abs(((q.a - a + 540) % 360) - 180) < 1e-6); if (gr) gr.i.push(i); else seen.push({ a, i: [i] }); });
+      seen.forEach(gr => gr.i.forEach((i, k) => { out[i] = (k - (gr.i.length - 1) / 2) * 7; }));
+      return out;
+    };
+    const dSaid = k => k === "four"
+      ? "Turned to twice its crank angle, each arrow became its cylinder\u2019s twice-per-turn arrow, whose height is the twice-per-turn force; at twice the angle it comes round twice per crankshaft turn. Laid tip to tail, all four pointed the same way and stacked to four times one arrow: nothing cancelled, so the four shakes up and down twice per turn."
+      : "Turned to twice its crank angle, each arrow became its cylinder\u2019s twice-per-turn arrow, whose height is the twice-per-turn force; at twice the angle it comes round twice per crankshaft turn. Laid tip to tail, the six made a closed triangle, two arrows to a side, and ended where they began: nothing was left over.";
+    const dMove = oneMove(host, host.querySelector('[data-m="double"]'), Rr("cap"), dLayer, {
+      T: 5200, hold: 2600,
+      start: () => {
+        paint();
+        const E = ENGINES[eng], a1 = E.base.map(b => norm360(phi + b)), a2 = a1.map(a => norm360(2 * a));
+        dm = { key: eng, E, a1, off1: offsets(a1), off2: offsets(a2) };
+        svgs[0].classList.add("l6-mv", "l6-dim");
+      },
+      frame: p => {
+        dLayer.innerHTML = "";
+        const { E, a1, off1, off2 } = dm, s = ease(p / 0.45), m = ease((p - 0.5) / 0.38), Lend = DLEN;
+        const chain = {}, pts = [[0, 0]]; let at = [0, 0];
+        DORD[dm.key].forEach(c => { chain[c] = at; const u = dirOf(2 * a1[c - 1]); at = [at[0] + u[0] * Lend, at[1] + u[1] * Lend]; pts.push(at); });
+        const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), mid = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+        Object.keys(chain).forEach(c => { chain[c] = [chain[c][0] - mid[0], chain[c][1] - mid[1]]; });
+        for (let i = 0; i < E.n; i++) {
+          const ang = a1[i] * (1 + s), L = RING + (DLEN - RING) * s, u = dirOf(ang), nrm = [-u[1], u[0]];
+          const off = off1[i] + (off2[i] - off1[i]) * s, c = chain[i + 1];
+          const x0 = CX + nrm[0] * off * (1 - m) + c[0] * m, y0 = CY + nrm[1] * off * (1 - m) + c[1] * m;
+          const g = el("g", { "data-k": "dbl", "data-c": i + 1 }, dLayer);
+          arrow(g, x0, y0, x0 + u[0] * L, y0 + u[1] * L, { width: 3 });
+        }
+        if (p >= 0.92 && Math.hypot(at[0], at[1]) < 1e-6) el("circle", { cx: CX - mid[0], cy: CY - mid[1], r: 7, fill: "none", stroke: "var(--ink)", "stroke-width": 2.5, "data-k": "closed" }, dLayer);
+      },
+      clear: () => { dLayer.innerHTML = ""; svgs[0].classList.remove("l6-dim"); },
+      done: () => dSaid(dm.key),
+    });
+    host.querySelectorAll("[data-e], [data-s], [data-a]").forEach(c => c.addEventListener(c.tagName === "INPUT" ? "input" : "click", () => dMove.stop(), true));
     host.querySelectorAll("[data-e]").forEach(b => b.addEventListener("click", () => { eng = b.dataset.e; shown = false; paint(); }));
     host.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => { sideChoice = +b.dataset.s; paint(); }));
     host.querySelector('[data-a="show"]').addEventListener("click", () => { shown = !shown; paint(); });
     sl.addEventListener("input", () => { phi = +sl.value; paint(); });
     let ph = 0;
-    player(host.querySelector('[data-a="play"]'), dt => { if (ph >= 360 || Math.round(ph) !== phi) ph = phi >= 360 ? 0 : phi; playingF = true; ph = Math.min(360, ph + 40 * dt); phi = Math.round(ph); sl.value = phi; paint(); return phi < 360; },
+    const pl = player(host.querySelector('[data-a="play"]'), dt => { if (ph >= 360 || Math.round(ph) !== phi) ph = phi >= 360 ? 0 : phi; playingF = true; ph = Math.min(360, ph + 40 * dt); phi = Math.round(ph); sl.value = phi; paint(); return phi < 360; },
       () => { playingF = false; paint(); });
+    // pressing Double the angles while the crankshaft plays first stops it, by the reader's own press on Play
+    host.querySelector('[data-m="double"]').addEventListener("click", () => { if (pl.on) host.querySelector('[data-a="play"]').click(); }, true);
     svgs.forEach(s => attachLabels(s, s.parentNode, FP));
     attachLabels(strip, Rr("strip"), FP);
     paint();
@@ -816,7 +934,7 @@
           <ul class="l6-legend"><li><i class="thick"></i>painted line</li><li><i class="dot thin"></i>where it would be with no twist</li></ul>
         </div>
       </div>
-      <p class="l6-note">Twist exaggerated many times. Only the twist is drawn, not the steady turning of the shaft. On a dial, a needle to the right means ahead of steady turning and to the left behind. The movement is slowed right down: in a running engine a power stroke comes every 120° of crankshaft turn, many times a second. Its size and speed are illustrative, not any engine's.</p>`;
+      <p class="l6-note">Twist exaggerated many times. Only the twist is drawn, not the steady turning of the shaft. On a dial, a needle to the right means ahead of steady turning and to the left behind. The movement is slowed right down: in a running four-stroke six a power stroke comes every 120° of crankshaft turn, many times a second. Its size and speed are illustrative, not any engine's.</p>`;
     const Rr = k => host.querySelector(`[data-r="${k}"]`), box = Rr("box"), tsl = host.querySelector('[data-a="t"]');
     const svg = el("svg", { role: "group" }, box), pat = patterns(svg), g = el("g", {}, svg);
     let push = 0, t = 0, wide = true;
