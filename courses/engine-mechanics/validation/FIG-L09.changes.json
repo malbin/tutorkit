@@ -1,7 +1,7 @@
 {
   "artifact": "FIG-L09",
   "since": "c76b25e",
-  "note": "Two one-press moves, built on the shared helper, and look and about texts for the hand-laid page. 'since' is c76b25e, the last commit whose FIG-L09 content matches the current approval (recorded at 5774cf8; packet --delta accepts both). New: 'Run the race' in 'Normal burning, knock and preignition' (claim C17) and 'Sweep the spark' in 'Spark too early, best, too late' (claim C18); tools/test_fig_l09_moves.py samples both against the formulas recomputed in Python. The look and about texts of all fourteen figures were written for the hand-laid page in the previous commit of this branch; only lines the checker counts as factual are listed. Shared files (figure-kit.js, figures.css and other lessons' entries in figures.json) changed through the hand-pages merges and are framing here. One condition check: the diesel's 'No throttle' description now speaks of the drawn engine, without a turbocharger.",
+  "note": "Two one-press moves, built on the shared helper, and look and about texts for the hand-laid page. 'since' is c76b25e, the last commit whose FIG-L09 content matches the current approval (recorded at 5774cf8; packet --delta accepts both). New: 'Run the race' in 'Normal burning, knock and preignition' (claim C17) and 'Sweep the spark' in 'Spark too early, best, too late' (claim C18); tools/test_fig_l09_moves.py samples both against the formulas recomputed in Python. The look and about texts of all fourteen figures were written for the hand-laid page in the previous commit of this branch; only lines the checker counts as factual are listed. Shared files (figure-kit.js, figures.css and other lessons' entries in figures.json) changed through the hand-pages merges and are framing here. One condition check: the diesel's 'No throttle' description now speaks of the drawn engine, without a turbocharger. Round 2 (after review round 1): the throttle figure's note, caption, readout, state lines and screen-reader label carry the same condition; the race's about text no longer credits the flame's size to the textbook; a pinned label tip closes when a move starts; spark-best's look text no longer says 'beside'; visible text says 'the textbook' for Heywood.",
   "changes": [
     {
       "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 o",
@@ -89,6 +89,22 @@
       "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
     },
     {
+      "text": "// A move closes any label tip left pinned in its figure, so the tip does not cover what m",
+      "claims": [
+        "FIG-L09-C17",
+        "FIG-L09-C18"
+      ],
+      "why": "Round 2: a label tip left pinned closes when a move starts, so it does not cover what moves (review round 1 finding)."
+    },
+    {
+      "text": "const closeTips = host => host.querySelectorAll(\"svg\").forEach(s => { if (!s.closest(\".fig",
+      "claims": [
+        "FIG-L09-C17",
+        "FIG-L09-C18"
+      ],
+      "why": "Round 2: a label tip left pinned closes when a move starts, so it does not cover what moves (review round 1 finding)."
+    },
+    {
       "text": ".l9-said { display: grid; }",
       "framing": true,
       "why": "Layout of the moves' sentence box (it keeps the height of its longest sentence) and the import of the shared helper."
@@ -102,6 +118,76 @@
       "text": ".l9-said > p[aria-hidden=\"true\"] { visibility: hidden; }",
       "framing": true,
       "why": "Layout of the moves' sentence box (it keeps the height of its longest sentence) and the import of the shared helper."
+    },
+    {
+      "text": "peakMark: [\"Peak pressure\", \"Where the best timing's pressure peaks: about 16 degrees afte",
+      "claims": [
+        "FIG-L09-C09"
+      ],
+      "why": "Round 2: the lesson calls Heywood's book 'the textbook', so the figure's visible text does too; the credit lines keep the name."
+    },
+    {
+      "text": "gasBand: [\"Gasoline engines\", \"Compression ratios of about 8 to 12 (the textbook, 1988).\"]",
+      "claims": [
+        "FIG-L09-C10"
+      ],
+      "why": "Round 2: the lesson calls Heywood's book 'the textbook', so the figure's visible text does too; the credit lines keep the name."
+    },
+    {
+      "text": "dieselBand: [\"Diesels\", \"Compression ratios of about 12 to 24 (the textbook, 1988).\"],",
+      "claims": [
+        "FIG-L09-C10"
+      ],
+      "why": "Round 2: the lesson calls Heywood's book 'the textbook', so the figure's visible text does too; the credit lines keep the name."
+    },
+    {
+      "text": "realNote: [\"Real engines\", \"In the engine data the textbook shows, the efficiency gains li",
+      "claims": [
+        "FIG-L09-C10"
+      ],
+      "why": "Round 2: the lesson calls Heywood's book 'the textbook', so the figure's visible text does too; the credit lines keep the name."
+    },
+    {
+      "text": "<p class=\"l9-note\">Both cylinders at the end of the intake stroke, at the same speed. The ",
+      "claims": [
+        "FIG-L09-C05"
+      ],
+      "why": "Round 2 condition check: the throttle figure says once, in the note under the drawings, that the diesel drawn has no turbocharger and so takes in about the same air at a given speed; the readout, the state lines and the screen-reader label say 'about the same air'."
+    },
+    {
+      "text": "const dsvg = el(\"svg\", { viewBox: \"0 0 330 460\", role: \"group\", \"aria-label\": `Diesel at $",
+      "claims": [
+        "FIG-L09-C05"
+      ],
+      "why": "Round 2 condition check: the throttle figure says once, in the note under the drawings, that the diesel drawn has no turbocharger and so takes in about the same air at a given speed; the readout, the state lines and the screen-reader label say 'about the same air'."
+    },
+    {
+      "text": "R(\"dieRead\").children[0].textContent = \"Air: about the same at every load\";",
+      "claims": [
+        "FIG-L09-C05"
+      ],
+      "why": "Round 2 condition check: the throttle figure says once, in the note under the drawings, that the diesel drawn has no turbocharger and so takes in about the same air at a given speed; the readout, the state lines and the screen-reader label say 'about the same air'."
+    },
+    {
+      "text": "idle: \"Idle. Gasoline: the throttle is almost closed and the pressure after it is well bel",
+      "claims": [
+        "FIG-L09-C05"
+      ],
+      "why": "Round 2 condition check: the throttle figure says once, in the note under the drawings, that the diesel drawn has no turbocharger and so takes in about the same air at a given speed; the readout, the state lines and the screen-reader label say 'about the same air'."
+    },
+    {
+      "text": "part: \"Part load. Gasoline: the throttle is partly open, the pressure after it below atmos",
+      "claims": [
+        "FIG-L09-C05"
+      ],
+      "why": "Round 2 condition check: the throttle figure says once, in the note under the drawings, that the diesel drawn has no turbocharger and so takes in about the same air at a given speed; the readout, the state lines and the screen-reader label say 'about the same air'."
+    },
+    {
+      "text": "full: \"Full load. Gasoline: the throttle is wide open, the pressure after it near atmosphe",
+      "claims": [
+        "FIG-L09-C05"
+      ],
+      "why": "Round 2 condition check: the throttle figure says once, in the note under the drawings, that the diesel drawn has no turbocharger and so takes in about the same air at a given speed; the readout, the state lines and the screen-reader label say 'about the same air'."
     },
     {
       "text": "// The flame front's radius is the share burned (burned(), F6, spark at SPARK) times the d",
@@ -384,11 +470,12 @@
       "why": "The 'Run the race' move (code, constants or its sentences)."
     },
     {
-      "text": "start: () => { said1 = -1; tell(0); },",
+      "text": "start: () => { closeTips(host); said1 = -1; tell(0); },",
       "claims": [
-        "FIG-L09-C17"
+        "FIG-L09-C17",
+        "FIG-L09-C18"
       ],
-      "why": "The 'Run the race' move (code, constants or its sentences)."
+      "why": "Round 2: a label tip left pinned closes when a move starts, so it does not cover what moves (review round 1 finding)."
     },
     {
       "text": "const M = raceModel(), u = p * M.U, r1 = M.end1 - SPARK;",
@@ -438,6 +525,13 @@
         "FIG-L09-C17"
       ],
       "why": "Places the move's sentence box and button above the drawing."
+    },
+    {
+      "text": "<p class=\"l9-note\">The S-shaped curve is a formula fitted to measured engines (the textboo",
+      "claims": [
+        "FIG-L09-C08"
+      ],
+      "why": "Round 2: the lesson calls Heywood's book 'the textbook', so the figure's visible text does too; the credit lines keep the name."
     },
     {
       "text": "const SWEEP_STEP = 0.5;",
@@ -552,6 +646,20 @@
       "why": "Places the move's sentence box and button above the drawing."
     },
     {
+      "text": "<p class=\"l9-note\">Efficiency = 1 − 1 ÷ r^0.3 (gamma = 1.3, the textbook, 1988): the share",
+      "claims": [
+        "FIG-L09-C10"
+      ],
+      "why": "Round 2: the lesson calls Heywood's book 'the textbook', so the figure's visible text does too; the credit lines keep the name."
+    },
+    {
+      "text": "lab(svg, \"realNote\", [f8x(14), f8y(eff(14)) + 12], 172, 128, [\"real engines: little\", \"fur",
+      "claims": [
+        "FIG-L09-C10"
+      ],
+      "why": "Round 2: the lesson calls Heywood's book 'the textbook', so the figure's visible text does too; the credit lines keep the name. The drawn label now ends 'about 14 (the textbook)'."
+    },
+    {
       "text": "/* Follow the push, under the exploded view: every step's line is laid in one cell (all bu",
       "framing": true,
       "why": "Shared style for Lesson 2's exploded view (FIG-L02), merged from the hand-pages branch; FIG-L09 does not use it."
@@ -642,11 +750,18 @@
       "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
     },
     {
-      "text": "\"about\": \"The race is the drawing's own example. How fast the flame grows, and how fast th",
+      "text": "\"caption\": \"Normal burning in a gasoline engine: the spark starts a flame at the plug, and",
+      "claims": [
+        "FIG-L09-C04"
+      ],
+      "why": "flame-travels caption: written for the hand-laid page (look and about), or names the new button. Round 2: 'the textbook' for Heywood, as in the lesson; the throttle figure's caption says the diesel is drawn without a turbocharger."
+    },
+    {
+      "text": "\"about\": \"The race is the drawing's own example. How fast the last of the mixture nears li",
       "claims": [
         "FIG-L09-C17"
       ],
-      "why": "knock-preignition about: written for the hand-laid page (look and about), or names the new button."
+      "why": "knock-preignition about: written for the hand-laid page (look and about), or names the new button. Round 2 (knock-preignition): the flame's size is the drawing's choice; only the rule for the mixture is credited to the textbook."
     },
     {
       "text": "\"after_text\": \"The army manual's drawing of 10° BTDC, TDC and 10° ATDC is folded below\",",
@@ -660,7 +775,28 @@
       "claims": [
         "FIG-L09-C14"
       ],
-      "why": "spark-timing-tm look: written for the hand-laid page (look and about), or names the new button."
+      "why": "spark-timing-tm look: written for the hand-laid page (look and about), or names the new button. Round 2 (spark-best): 'the torque curve that goes with them', true whether the torque chart is beside or below."
+    },
+    {
+      "text": "\"caption\": \"How much of the mixture has burned at each crank angle, for a spark at the ang",
+      "claims": [
+        "FIG-L09-C08"
+      ],
+      "why": "burn-fraction caption: written for the hand-laid page (look and about), or names the new button. Round 2: 'the textbook' for Heywood, as in the lesson; the throttle figure's caption says the diesel is drawn without a turbocharger."
+    },
+    {
+      "text": "\"caption\": \"Why there is a best spark timing. Too early, the piston pushes up against gas ",
+      "claims": [
+        "FIG-L09-C09"
+      ],
+      "why": "spark-best caption: written for the hand-laid page (look and about), or names the new button. Round 2: 'the textbook' for Heywood, as in the lesson; the throttle figure's caption says the diesel is drawn without a turbocharger."
+    },
+    {
+      "text": "\"caption\": \"The ideal-cycle efficiency rises with compression ratio, fast at first and the",
+      "claims": [
+        "FIG-L09-C10"
+      ],
+      "why": "compression-efficiency caption: written for the hand-laid page (look and about), or names the new button. Round 2: 'the textbook' for Heywood, as in the lesson; the throttle figure's caption says the diesel is drawn without a turbocharger."
     }
   ]
 }

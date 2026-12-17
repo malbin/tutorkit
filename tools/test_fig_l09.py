@@ -828,7 +828,7 @@ class DrawnFigures(unittest.TestCase):
             self.assertTrue(d["noThrottle"])
             self.assertEqual({r["fill"] for r in d["regions"]}, {"air"}, st)
             self.assertEqual(d["dieselSpray"], spray, st)
-            self.assertEqual(f3[st]["dieRead"], ["Air: the same at every load", f"Fuel per cycle: {fuel}"])
+            self.assertEqual(f3[st]["dieRead"], ["Air: about the same at every load", f"Fuel per cycle: {fuel}"])
             self.assertIsNone(d["afr"])
             # gasoline left, diesel right; both at the end of the intake stroke, piston at BDC
             cols = dict(f3[st]["columns"])

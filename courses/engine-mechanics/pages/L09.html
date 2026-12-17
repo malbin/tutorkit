@@ -6,7 +6,7 @@
 <p>A diesel squeezes air alone until it is hot enough to light fuel sprayed into it. A gasoline engine squeezes fuel and air that are already mixed, and lights them with a spark at a moment it chooses.</p>
 <p>An engine textbook of 1988, called here the textbook, treats the way the fuel is lit as the main feature that sorts engines into kinds, because so much else follows from it.<a class="fn" href="#note-1"></a> This lesson follows three of those consequences.</p>
 <ul>
-  <li>The mixture is made before the cylinder, so it has to stay within a narrow range of fuel to air. To make less power, the engine lets in less mixture, through a <strong>throttle</strong>, instead of cutting the fuel alone as a diesel does. At part throttle that costs it some work on every cycle.</li>
+  <li>The mixture is made before the cylinder, so it has to stay within a narrow range of fuel to air. To make less power, the engine lets in less mixture, through a <strong>throttle</strong>, a valve in the intake that can be partly closed, instead of cutting the fuel alone as a diesel does. At part throttle that costs it some work on every cycle.</li>
   <li>A mixture that is already squeezed can light itself before the flame reaches it. That limits how far a gasoline engine can squeeze it, and so how efficient it can be.</li>
   <li>The spark starts a flame that takes time to cross the chamber. So the spark must fire before TDC, by an amount that changes with speed and load, and its limit is again the mixture lighting itself.</li>
 </ul>
@@ -110,7 +110,7 @@
   <h3>One cylinder, two engines, at light load</h3>
   <p class="ask">A cylinder of a gasoline engine and a cylinder of a diesel are both running at light load. How do they differ? Go through the strokes and, for each one, ask what is in the cylinder.</p>
   <details class="step"><summary>The two cylinders, row by row</summary>
-    <div class="table"><table><thead><tr><th></th><th>Gasoline, part throttle</th><th>Diesel, light load</th></tr></thead><tbody><tr><td>Comes in</td><td>air and fuel, about 15:1</td><td>air only</td></tr><tr><td>Intake pressure</td><td>below atmospheric (manifold vacuum)</td><td>about atmospheric</td></tr><tr><td>Squeezed</td><td>the mixture</td><td>air only</td></tr><tr><td>Lit by</td><td>a spark at a set crank angle</td><td>the hot air, once fuel is injected near the end of compression</td></tr><tr><td>Less power by</td><td>less mixture, through the throttle</td><td>less fuel, about the same air</td></tr></tbody></table></div>
+    <div class="table"><table><thead><tr><th></th><th>Gasoline, part throttle</th><th>Diesel, light load</th></tr></thead><tbody><tr><td>Comes in</td><td>air and fuel, about 15:1</td><td>air only</td></tr><tr><td>Intake pressure</td><td>below atmospheric (manifold vacuum)</td><td>about atmospheric</td></tr><tr><td>Squeezed</td><td>the mixture</td><td>air only</td></tr><tr><td>Lit by</td><td>a spark at a set crank angle</td><td>the hot air, once fuel is injected near the end of compression</td></tr><tr><td>Less power by</td><td>less mixture, through the throttle</td><td>less fuel; about the same air, without a turbocharger</td></tr></tbody></table></div>
   </details>
   <details class="keep"><summary>The idea to keep</summary><p>For each stroke, ask what is in the cylinder. The other rows follow from that.</p></details>
 </article>
@@ -132,6 +132,7 @@
 <p>First the picture. As the flame crosses the chamber, the gas it leaves behind is burned and very hot, and it swells. It squeezes the unburned mixture still ahead of the flame into the space that is left, against the far walls, and that squeezing heats the unburned mixture further, on top of the heating from compression.</p>
 <p>If that last part of the mixture gets hot enough for long enough, it lights by itself, all at once, before the flame reaches it. That is <dfn>knock</dfn>, which manuals also call <strong>detonation</strong>. The sudden burning sends a sharp pressure wave across the chamber, and it is heard as a metallic ping or knock.<a class="fn" href="#note-25"></a></p>
 <p>The textbook describes it as a race: the flame is on its way to the last of the mixture, while that mixture is on its way to lighting itself. If the flame gets there first, there is no knock.<a class="fn" href="#note-26"></a></p>
+<aside class="box shop"><p>Knock is also called ping or pinging.</p></aside>
 <p>"Normal burning, knock and preignition" shows the three ways the mixture can burn, and the army manual's drawings of the same three are folded below it, as "Normal combustion, detonation and preignition, as the manual draws them".</p>
 <figure-slot id="knock-preignition"></figure-slot>
 <figure-slot id="normal-combustion-tm"></figure-slot>
@@ -160,8 +161,7 @@
 
 <h3 id="preignition">Preignition is a different fault</h3>
 <p>In <dfn>preignition</dfn> something other than the spark lights the mixture, during compression and before the spark fires: a hot spot in the chamber, such as an exhaust valve head or a spark plug that has overheated, or a piece of carbon left glowing.<a class="fn" href="#note-35"></a> Recall from L07 that the exhaust valve head is the hottest of the chamber's walls; that is why it is on the list.</p>
-<p>The army manual says preignition can lead to knock, but the two are separate events. They can sound alike, but they start differently: knock after a normal spark, in the unburned mixture ahead of the flame; preignition before the spark, from a hot spot.</p>
-<aside class="box shop"><p>Knock is also called ping or pinging.</p></aside>
+<p>The army manual says preignition can lead to knock, but the two are separate events. They can sound alike, but they start differently: preignition is a hot spot lighting the mixture before the spark fires; knock is the unburned mixture ahead of a flame lighting by itself, usually after a normal spark.</p>
 </section>
 
 <section id="timing" data-part="7" data-covers="Core mechanism, continued: spark timing">

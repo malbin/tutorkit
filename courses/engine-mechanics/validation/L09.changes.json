@@ -1,7 +1,7 @@
 {
   "artifact": "L09",
   "since": "41e2d1d",
-  "note": "Hand-laid page and two one-press moves. 'since' is 41e2d1d, the last commit whose L09 content matches the current approval (recorded at 1a0bd80; packet --delta accepts both). The lesson was re-arranged for its hand-laid page (pages/L09.html, which must carry the same sentences): inline citations moved to numbered footnotes, the sources named in words ('the textbook', 'the army manual', 'a university's engine lecture notes'); definitions moved to where they are first needed (air-fuel ratio, rich and lean, throttle and manifold vacuum); the guided and on-your-own practice moved into two sections 'Practice questions the tutor asks' that the page leaves out; the counterexample points on the peak at TDC and on knock against preignition merged into the main text; the shop connection became a caution box and two shop boxes; prerequisite leads read 'From Lesson N'. No number, unit, condition or result changed except where a line is marked 'Condition check': three sentences with every/always/whatever were corrected after testing them against every engine layout the lesson covers. Footnote lines are marked framing: each carries the source and place the sentence cited inline before.",
+  "note": "Hand-laid page and two one-press moves. 'since' is 41e2d1d, the last commit whose L09 content matches the current approval (recorded at 1a0bd80; packet --delta accepts both). The lesson was re-arranged for its hand-laid page (pages/L09.html, which must carry the same sentences): inline citations moved to numbered footnotes, the sources named in words ('the textbook', 'the army manual', 'a university's engine lecture notes'); definitions moved to where they are first needed (air-fuel ratio, rich and lean, throttle and manifold vacuum); the guided and on-your-own practice moved into two sections 'Practice questions the tutor asks' that the page leaves out; the counterexample points on the peak at TDC and on knock against preignition merged into the main text; the shop connection became a caution box and two shop boxes; prerequisite leads read 'From Lesson N'. No number, unit, condition or result changed except where a line is marked 'Condition check': three sentences with every/always/whatever were corrected after testing them against every engine layout the lesson covers. Round 2 (after review round 1): the knock and preignition sentence, footnote 34, the table row on the diesel's air, the throttle's first use, the ping shop box's place, and Q52(e)'s prompt (version 4). Footnote lines are marked framing: each carries the source and place the sentence cited inline before.",
   "changes": [
     {
       "text": "**The big picture.** A diesel squeezes air alone until it is hot enough to light fuel spra",
@@ -238,9 +238,11 @@
       "text": "6. **Preignition is a different fault.** In **preignition** something other than the spark",
       "claims": [
         "L09-C44",
-        "L09-C45"
+        "L09-C45",
+        "L09-C72",
+        "L09-C33"
       ],
-      "why": "The counterexample on knock and preignition merged into the main text; citations moved to footnotes."
+      "why": "Counterexample on knock and preignition merged into the main text; citations moved to footnotes. Round 2: the closing sentence now reads 'preignition is a hot spot lighting the mixture before the spark fires; knock is the unburned mixture ahead of a flame lighting by itself, usually after a normal spark', so that it agrees with 'preignition can lead to knock' just before it (L09-C72: knocking can start from surface ignition)."
     },
     {
       "text": "1. **How it is stated.** Spark timing is the crank position at which the spark fires, in c",
@@ -392,6 +394,11 @@
         "L09-C66"
       ],
       "why": "Condition check: 'which always takes in its air' replaced by 'which does not limit its air that way' (the air still varies with speed and boost)."
+    },
+    {
+      "text": "Bank `assessments/L09.json` (Q51–Q56): Q51 unit (D1: which TDC the timing counts from, and",
+      "framing": true,
+      "why": "Summary of the bank for the tutor; round 2 adds that Q52(e) asks what closing the throttle does to the pumping work. States no fact about engines."
     },
     {
       "text": "[^1]: Heywood 1988, pp. 7-8.",
@@ -559,9 +566,12 @@
       "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
     },
     {
-      "text": "[^34]: Heywood 1988, pp. 169-170.",
-      "framing": true,
-      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+      "text": "[^34]: Heywood 1988, pp. 169-170, p. 453 and p. 492.",
+      "claims": [
+        "L09-C43",
+        "L09-C42"
+      ],
+      "why": "Round 2: the footnote now gives p. 453 (the knock limit costs efficiency) and p. 492 (the diesel has no such limit) besides pp. 169-170; page images checked."
     },
     {
       "text": "[^35]: TM 9-8000 (1985), para 4-40 e(2), p. 4-55, and Definition of Terms, \"Preignition\".",
@@ -649,12 +659,18 @@
       "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
     },
     {
-      "text": "At part throttle that costs it some work on every cycle.",
+      "text": "\"version\": 4,",
+      "framing": true,
+      "why": "Q52's version, bumped from 3 for the changed prompt; earlier answers stay recorded against version 3."
+    },
+    {
+      "text": "\"prompt\": \"A gasoline engine with port fuel injection is running at light load. At this sp",
       "claims": [
-        "L09-C25",
+        "L09-C26",
+        "L09-C12",
         "L09-C23"
       ],
-      "why": "Condition check: 'At part throttle' added; at full throttle the throttle costs almost nothing."
+      "why": "Q52 version 4 (round 2): part (e) now asks what closing the throttle does to the pumping work, which its criteria already required for full credit; criteria unchanged."
     }
   ]
 }

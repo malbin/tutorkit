@@ -19,6 +19,9 @@
   const K = window.FigureKit;
   if (!K) return;
   const { el, h, part, attachLabels, partsKey, oneMove } = K;
+  // A move closes any label tip left pinned in its figure, so the tip does not cover what moves: a click on the drawing
+  // itself, off every part, is how attachLabels unpins.
+  const closeTips = host => host.querySelectorAll("svg").forEach(s => { if (!s.closest(".fig-move")) s.dispatchEvent(new MouseEvent("click")); });
   const rad = d => d * Math.PI / 180;
   const MONO = { "font-family": "var(--mono)", fill: "var(--ink)" };
   let UID = 0;
@@ -250,7 +253,7 @@
     pumpArea: ["Pumping work", "The area between the two lines: pressure difference times swept volume. Work the crankshaft does on the gas every cycle."],
     swept: ["Swept volume", "The volume the piston sweeps between TDC and BDC: 0.5 L in the lesson's worked example."],
     // burn fraction
-    burnCurve: ["Share burned", "How much of the mixture has burned, from the spark on, at each crank angle (Heywood's S-shaped formula)."],
+    burnCurve: ["Share burned", "How much of the mixture has burned, from the spark on, at each crank angle (the textbook's S-shaped formula)."],
     risingBand: ["Piston still rising", "Before TDC the piston is still coming up on the compression stroke."],
     downBand: ["Piston going down", "After TDC the piston is going down on the power stroke."],
     sparkLine: ["Spark", "Where the spark fires, as set by the slider."],
@@ -264,15 +267,15 @@
     sparks: ["Spark", "Where each curve's spark fires: a circle on the curve."],
     torque: ["Torque", "The engine's torque against spark advance, at one speed and load: a broad, flat top at the best timing, falling on both sides."],
     bestMark: ["Best timing", "The spark advance that gives the most torque."],
-    peakMark: ["Peak pressure", "Where the best timing's pressure peaks: about 16 degrees after TDC in Heywood's rule."],
+    peakMark: ["Peak pressure", "Where the best timing's pressure peaks: about 16 degrees after TDC in the textbook's rule."],
     // efficiency
     effCurve: ["Ideal efficiency", "The share of the fuel's heat that becomes work in the ideal cycle: 1 − 1 ÷ r^0.3, with gamma = 1.3."],
     pt8: ["Compression ratio 8", "Worked example \"what a higher compression ratio buys\": 0.464."],
     pt10: ["Compression ratio 10", "Worked example \"what a higher compression ratio buys\": 0.499."],
     pt16: ["Compression ratio 16", "Worked example \"what a higher compression ratio buys\": 0.565."],
-    gasBand: ["Gasoline engines", "Compression ratios of about 8 to 12 (Heywood, 1988)."],
-    dieselBand: ["Diesels", "Compression ratios of about 12 to 24 (Heywood, 1988)."],
-    realNote: ["Real engines", "In the engine data Heywood shows, the efficiency gains little more above a ratio of about 14."],
+    gasBand: ["Gasoline engines", "Compression ratios of about 8 to 12 (the textbook, 1988)."],
+    dieselBand: ["Diesels", "Compression ratios of about 12 to 24 (the textbook, 1988)."],
+    realNote: ["Real engines", "In the engine data the textbook shows, the efficiency gains little more above a ratio of about 14."],
     axisBreak: ["Axis cut", "The torque axis is cut here: it does not start at zero, so the falls on each side of the best timing look larger than they are."],
   };
   // "Less power" draws both pistons at BDC, with no arrow: its own words for the piston.
@@ -715,7 +718,7 @@
       <div class="l9-panels">
         <div class="l9-panel" data-panel="gasoline"><h4>Gasoline engine</h4><div class="fig-engine" data-r="gas"></div><p class="l9-read" data-r="gasRead"></p></div>
         <div class="l9-panel" data-panel="diesel"><h4>Diesel</h4><div class="fig-engine" data-r="die"></div><p class="l9-read" data-r="dieRead"></p></div></div>
-      <p class="l9-note">Both cylinders at the end of the intake stroke, at the same speed. The closer the dots, the more mixture in the same space; the gasoline engine's mixture keeps about the same air-fuel ratio. The diesel's spray is dashed because it comes near the end of the compression stroke. General drawings; the densities and spray sizes are illustrative.</p>`;
+      <p class="l9-note">Both cylinders at the end of the intake stroke, at the same speed. The diesel drawn has no turbocharger: at a given speed it takes in about the same air at every load. The closer the dots, the more mixture in the same space; the gasoline engine's mixture keeps about the same air-fuel ratio. The diesel's spray is dashed because it comes near the end of the compression stroke. General drawings; the densities and spray sizes are illustrative.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     legend(host, [["mix", "fuel and air mixed"], ["air", "air only"], ["metal", "cut metal"]]);
     const cap = R("cap");
@@ -733,7 +736,7 @@
       const afr = T(gsvg, 196, 112, "air-fuel ratio", 12); afr.setAttribute("data-r", "afr");
       el("tspan", { x: 196, dy: 14 }, afr).textContent = "about 15:1";
       attachLabels(gsvg, R("gas"), VP3);
-      const dsvg = el("svg", { viewBox: "0 0 330 460", role: "group", "aria-label": `Diesel at ${s.label.toLowerCase()}: no throttle; the cylinder holds air only, the same at every load. The injector's spray, dashed because it comes near the end of the compression stroke, is ${s.fuel}.` }, R("die"));
+      const dsvg = el("svg", { viewBox: "0 0 330 460", role: "group", "aria-label": `Diesel at ${s.label.toLowerCase()}: no throttle and no turbocharger; the cylinder holds air only, about the same at every load. The injector's spray, dashed because it comes near the end of the compression stroke, is ${s.fuel}.` }, R("die"));
       const dp = patterns(dsvg);
       cylinder(dsvg, dp, { fuel: "diesel", crank: F3CRANK, lift: F3LIFT, spray: s.spray });
       const nt = T(dsvg, 92, 142, "no throttle"); nt.setAttribute("data-part", "noThrottle"); nt.classList.add("fig-part");
@@ -746,13 +749,13 @@
       R("gasRead").children[0].textContent = `Throttle: ${s.thrWords}`;
       R("gasRead").children[1].textContent = `After the throttle: ${s.press}`;
       R("dieRead").innerHTML = "<span></span><span></span>";
-      R("dieRead").children[0].textContent = "Air: the same at every load";
+      R("dieRead").children[0].textContent = "Air: about the same at every load";
       R("dieRead").children[1].textContent = `Fuel per cycle: ${s.fuel}`;
       host.dataset.state = state;
       put(cap, {
-        idle: "Idle. Gasoline: the throttle is almost closed and the pressure after it is well below atmospheric, so little mixture gets in, at about 15:1. Diesel: the same air as at full load, and a small amount of fuel.",
-        part: "Part load. Gasoline: the throttle is partly open, the pressure after it below atmospheric, a medium amount of mixture at about 15:1. Diesel: the same air, a medium amount of fuel.",
-        full: "Full load. Gasoline: the throttle is wide open, the pressure after it near atmospheric, the most mixture, still at about 15:1. Diesel: the same air, the most fuel.",
+        idle: "Idle. Gasoline: the throttle is almost closed and the pressure after it is well below atmospheric, so little mixture gets in, at about 15:1. Diesel: about the same air as at full load, and a small amount of fuel.",
+        part: "Part load. Gasoline: the throttle is partly open, the pressure after it below atmospheric, a medium amount of mixture at about 15:1. Diesel: about the same air, a medium amount of fuel.",
+        full: "Full load. Gasoline: the throttle is wide open, the pressure after it near atmospheric, the most mixture, still at about 15:1. Diesel: about the same air, the most fuel.",
       }[state]);
       keyBox(host, VP3, ["airIn", "carburetor", "fuelIn", "throttle", "noThrottle", "manifold", "port", "intakeValve", "cylinder", "piston", "exhaustValve", "exPort", "plug", "dieselInjector", "dieselSpray", "head", "wall", "mixture", "air"]);
     }
@@ -902,7 +905,7 @@
     }
     oneMove(host, btn, said, layer, {
       T: 7500,
-      start: () => { said1 = -1; tell(0); },
+      start: () => { closeTips(host); said1 = -1; tell(0); },
       frame: p => {
         const M = raceModel(), u = p * M.U, r1 = M.end1 - SPARK;
         if (u <= r1) { draw(1, SPARK + u); tell(0); }
@@ -953,7 +956,7 @@
         <input id="${id}" type="range" min="0" max="40" step="5" value="20" data-r="slider"></div>
       <p class="l9-read"><span data-r="spark"></span><span data-r="before"></span><span data-r="half"></span></p>
       <div class="l9-panels"><div class="l9-panel"><h4>Share of the mixture burned, against crank angle</h4><div class="fig-engine" data-r="svg"></div></div></div>
-      <p class="l9-note">The S-shaped curve is a formula fitted to measured engines (Heywood, 1988); here the burn is drawn as 60 crankshaft degrees from the spark. In a real engine burning starts a little after the spark. Illustrative; the spark timing for any engine comes from its manual.</p>`;
+      <p class="l9-note">The S-shaped curve is a formula fitted to measured engines (the textbook, 1988); here the burn is drawn as 60 crankshaft degrees from the spark. In a real engine burning starts a little after the spark. Illustrative; the spark timing for any engine comes from its manual.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     const svg = el("svg", { viewBox: "0 0 330 262", role: "group", "aria-label": "A chart of the share of the mixture burned, from 0 to 100 percent, against crank angle, before and after TDC on the compression stroke. Left of TDC the piston is still rising; right of it the piston is going down. The curve stays at zero until the spark, rises slowly, then steeply, then levels off near 100 percent about 60 crank degrees after the spark. Moving the spark earlier moves the whole curve to the left." }, R("svg"));
     const pat = patterns(svg);
@@ -1068,6 +1071,7 @@
     oneMove(host, btn, said, layer, {
       T: 6000,
       start: () => {
+        closeTips(host);
         put(said, SWEEP_REST);
         if (!SWEEP) { SWEEP = []; for (let N = F7N.late; N <= F7N.early + 1e-9; N += SWEEP_STEP) SWEEP.push([N, cycle(N).W]); }
       },
@@ -1157,7 +1161,7 @@
   function compressionEfficiency(host) {
     host.classList.add("fig", "fig-l9");
     host.innerHTML = `<div class="l9-panels"><div class="l9-panel"><h4>Ideal-cycle efficiency against compression ratio</h4><div class="fig-engine" data-r="svg"></div></div></div>
-      <p class="l9-note">Efficiency = 1 − 1 ÷ r^0.3 (gamma = 1.3, Heywood, 1988): the share of the fuel's heat that becomes work in the ideal cycle. The three points are those of the worked example "what a higher compression ratio buys". Real engines reach less.</p>`;
+      <p class="l9-note">Efficiency = 1 − 1 ÷ r^0.3 (gamma = 1.3, the textbook, 1988): the share of the fuel's heat that becomes work in the ideal cycle. The three points are those of the worked example "what a higher compression ratio buys". Real engines reach less.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     const svg = el("svg", { viewBox: "0 0 330 316", role: "group", "aria-label": "A chart of ideal-cycle efficiency, 0 to 0.7, against compression ratio, 4 to 24. The curve rises steeply at low ratios and flattens at high ones. Marked points: ratio 8, 0.464; ratio 10, 0.499; ratio 16, 0.565. Under the axis, bands show gasoline engines at about 8 to 12 and diesels at about 12 to 24. A note at 14: real engines gain little more above about 14." }, R("svg"));
     const pat = patterns(svg);
@@ -1190,7 +1194,7 @@
     const rn = part(VP, "realNote", svg);
     el("line", { x1: r2(f8x(14)), x2: r2(f8x(14)), y1: r2(f8y(eff(14)) - 12), y2: r2(f8y(eff(14)) + 12), stroke: "var(--ink)", "stroke-width": 1.6 }, rn);
     rn.dataset.at = "14";
-    lab(svg, "realNote", [f8x(14), f8y(eff(14)) + 12], 172, 128, ["real engines: little", "further gain above", "about 14 (Heywood", "pp. 196-197)"], "start");
+    lab(svg, "realNote", [f8x(14), f8y(eff(14)) + 12], 172, 128, ["real engines: little", "further gain above", "about 14 (the", "textbook)"], "start");
     attachLabels(svg, R("svg"), VP);
     keyBox(host, VP, ["effCurve", "pt8", "pt10", "pt16", "realNote", "gasBand", "dieselBand"]);
   }
