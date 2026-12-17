@@ -63,7 +63,7 @@
     },
     {
       "id": "L08-C04",
-      "text": "While the lifter rides the round part of the cam the valve is closed and the lash gap is open; as the lobe starts to lift the lifter it first takes up the gap, and only then does the valve start to open.",
+      "text": "With a mechanical lifter: while the lifter rides the round part of the cam the valve is closed and the lash gap is open; as the lobe starts to lift the lifter it first takes up the gap, and only then does the valve start to open. A hydraulic lifter keeps the clearance at zero (L08-C42), so it has no gap to take up.",
       "where": "Prerequisites taught here 2; Core mechanism steps 1-3; Core mechanism, continued: what lash changes (what the gap changes)",
       "status": "verified",
       "kind": "sourced-fact",
@@ -78,7 +78,7 @@
           "loc": "ME-01, p. 11 (valve lash is the slop or give in the valve train before the cam actually starts to open the valve); p. 22 (as the valve lash is taken up, the rocker arm pushes the intake valve downward and the valve starts to open)"
         }
       ],
-      "note": "Same chain as L01-C49. 'Round part of the cam' is the lesson's plain wording; see C05."
+      "note": "Same chain as L01-C49. 'Round part of the cam' is the lesson's plain wording; see C05. Round 1 delta (2026-12-16): limited to mechanical lifters, because the lesson's hydraulic lifter keeps the clearance at zero; the prerequisite line, walk-through steps 1 and 2 and the misconception line say so."
     },
     {
       "id": "L08-C05",
@@ -204,7 +204,8 @@
           "source": "tm-9-8000",
           "loc": "para 2-26 b, p. 2-34; Fig. 2-53 (page image PDF 65 checked)"
         }
-      ]
+      ],
+      "note": " Round 1 delta (2026-12-16): TM 9-8000 p. 2-34 is a Change 1 page (1988); its foot reads '2-34 Change 1' (page image, PDF page 65, checked). The lesson's footnotes citing p. 2-34 say so."
     },
     {
       "id": "L08-C12",
@@ -264,7 +265,8 @@
           "source": "doe-hdbk-1018-v1",
           "loc": "ME-01, p. 22 ('All the timing marks given are generic and will vary from engine to engine')"
         }
-      ]
+      ],
+      "note": " Round 1 delta (2026-12-16): TM 9-8000 p. 2-34 is a Change 1 page (1988); its foot reads '2-34 Change 1' (page image, PDF page 65, checked). The lesson's footnotes citing p. 2-34 say so."
     },
     {
       "id": "L08-C15",
@@ -657,7 +659,7 @@
     {
       "id": "L08-C35",
       "text": "If each valve opens at one dead center and closes at the next, the intake middle is at 450 and the exhaust middle at 270, 180 crank degrees apart, so the two lobes are 90 cam degrees, a quarter turn, apart. Real valves open early and close late; the lobes move further apart only because the angles are uneven: the intake middle is at 450 + (IC - IO)/2 and the exhaust middle at 270 - (EO - EC)/2 (IO, IC, EO, EC the four angles from the dead centers), so the middles are 180 + (IC - IO)/2 + (EO - EC)/2 crank degrees apart. In every example on the page (DOE, TM, Heywood's typical figures) IC > IO and EO > EC; with equal early and late angles the lobes would stay a quarter turn apart.",
-      "where": "Core mechanism, continued: where each lobe points (big picture; valves that open and close at the dead centers; worked example step 3); Counterexamples (the quarter turn)",
+      "where": "Core mechanism, continued: where each lobe points (big picture; the DOE example and the other books' timings; worked example step 3); Counterexamples (the quarter turn holds for balanced timing; exact condition)",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -670,7 +672,7 @@
           "loc": "paras 2-5 to 2-8, pp. 2-2 to 2-4 (the four strokes)"
         }
       ],
-      "note": "Chain: open periods from the method (C34). DOE: 180 + 7.5 + 12.5 = 200; TM: 180 + 21.5 + 16.5 = 218; Heywood p. 275: 180 + 17.5 + 22.5 = 220; Heywood's ranges (pp. 206, 224) have IC above IO and EO above EC throughout; equal angles of 30: 450 and 270, 180 (all by script). Round 1 (2026-12-14): the page no longer says that opening early and closing late is itself what spreads the lobes. A quarter turn is a sound first answer; the page starts from it. Condition check (2026-12-16): the Counterexamples lead no longer says the quarter turn holds only at dead-center timing; by the formula above it is exact whenever IC = IO and EO = EC (each valve opens early by as much as it closes late), dead-center timing being the case of all four zero."
+      "note": "Chain: open periods from the method (C34). DOE: 180 + 7.5 + 12.5 = 200; TM: 180 + 21.5 + 16.5 = 218; Heywood p. 275: 180 + 17.5 + 22.5 = 220; Heywood's ranges (pp. 206, 224) have IC above IO and EO above EC throughout; equal angles of 30: 450 and 270, 180 (all by script). Round 1 (2026-12-14): the page no longer says that opening early and closing late is itself what spreads the lobes. A quarter turn is a sound first answer; the page starts from it. Condition check (2026-12-16), corrected in the round 1 delta: by the formula above the middles are exactly 180 crank degrees apart, a quarter cam turn, whenever (IC - IO) + (EO - EC) = 0, that is IC - IO = EC - EO. Balanced timing (IC = IO and EO = EC, dead-center timing being all four zero) is one case, sufficient but not necessary: for example IO 20, IC 30, EO 30, EC 40 gives 455 and 275, 180 apart. The Counterexamples lead says 'holds for balanced timing' and then states the exact condition in words. Part 6 and the Counterexamples line no longer say 'every example on this page': they name the DOE example and the other books' timings the lesson uses (TM 9-8000: IC 71 > IO 28, EO 78 > EC 45; Heywood p. 275: 50 > 15, 55 > 10; Heywood's ranges pp. 206, 224: IC 50-70 > IO 10-20, EO 40-60 > EC 15-30)."
     },
     {
       "id": "L08-C36",
@@ -692,7 +694,7 @@
     },
     {
       "id": "L08-C37",
-      "text": "In an evenly firing four-stroke engine the same lobes of cylinders that fire one after the other are 720/n crank degrees, 360/n cam degrees, apart, whatever the valve timing: 60 cam degrees on a six, 90 on a four; on 1-5-3-6-2-4, cylinder 6 is three places after cylinder 1, 180 cam degrees round.",
+      "text": "In an evenly firing four-stroke engine each cylinder does the same thing 720/n crank degrees after the one before it in the firing order. On an in-line engine with one camshaft for those valves, where every lifter meets the camshaft at the same angle, the same lobes of cylinders that fire one after the other are therefore 720/n crank degrees, 360/n cam degrees, apart, whatever the valve timing: 60 cam degrees on an in-line six, 90 on an in-line four. On a V engine the banks' lifters meet the shaft at different angles, or each bank has its own camshaft, so the lobe spacing is not that simple. On 1-5-3-6-2-4, cylinder 6 is three places after cylinder 1, 180 cam degrees round.",
       "where": "Core mechanism, continued: where each lobe points (across the cylinders; Explore); Q44(d)",
       "status": "reasoning",
       "kind": "simplified-model",
@@ -706,7 +708,7 @@
           "loc": "para 2-15 b, p. 2-18; Fig. 2-26"
         }
       ],
-      "note": "Chain: each cylinder repeats the same events 720/n crank degrees after the one before it in the firing order (C03); its lobes must reach the lifters that much later, i.e. half that in cam degrees (C15). 720/6 = 120 -> 60; 720/4 = 180 -> 90; 3 x 60 = 180. Condition check (2026-12-16): the text now says four-stroke, for the same reason as C03."
+      "note": "Chain: each cylinder repeats the same events 720/n crank degrees after the one before it in the firing order (C03); its lobes must reach the lifters that much later, i.e. half that in cam degrees (C15). 720/6 = 120 -> 60; 720/4 = 180 -> 90; 3 x 60 = 180. Condition check (2026-12-16): the text now says four-stroke, for the same reason as C03. Round 1 delta (2026-12-16): the lobe angle is limited to in-line engines with one camshaft for those valves; on a 90-degree V8 with one camshaft, for example, the lifters of the two banks stand 90 degrees apart round the shaft, so the next cylinder's lobe is not 90 cam degrees round from the last (reviewer's worked case, rechecked)."
     },
     {
       "id": "L08-C38",

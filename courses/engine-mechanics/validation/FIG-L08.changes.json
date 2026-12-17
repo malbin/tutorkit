@@ -1,994 +1,105 @@
 {
   "artifact": "FIG-L08",
-  "since": "53f17c0",
-  "note": "Changes since 53f17c0, which holds the approved version (packet --delta accepts it). FIG-L08's own changes: a 'look' and an 'about' line for each figure (hand-laid page revision); the valves-closed after_text names the army manual; the camshaft's hover text now says four-stroke (condition check); and one new one-press move, 'Take up the gap' in 'What lash does to the valve's lift' (claim FIG-L08-C17), with its look and about. The other changed lines are in shared files (figure-kit.js's oneMove helper, figures.css, other sets' entries in figures.json) and are marked framing with the reason.",
+  "since": "f3a17d6",
+  "note": "Round 1 delta fixes, since f3a17d6. The move's look line and sentences use the key's name 'lifter rise, passed on' and say the gap is measured at the valve; the opening sentence names the shaded strip and the dotted copy; the copy's line is a little heavier; visible notes, captions and hover texts say 'the army manual'; the timing drawing's caption and after_text no longer point at tutor-only text; two-lobes caption spelling and its one-camshaft condition. C17's note records the smaller-gap frames and Q50(a).",
   "changes": [
     {
-      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 o",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced ",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyb",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "const HOLD = 2200, FADE = 700;",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "if (!run) return;",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "if (o.clear) o.clear();",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "if (run) return;",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "if (o.start) o.start();",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "o.frame(still ? 1 : 0);",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "if (run !== me) return;",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimati",
-      "framing": true,
-      "why": "figure-kit.js, shared: the one-press move helper (oneMove), reviewed with FIG-L02 and used unchanged by FIG-L03; not edited here. It states no fact about engines."
-    },
-    {
-      "text": "<div class=\"l8-btns\"><button type=\"button\" data-m=\"take\">Take up the gap</button></div>",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "// \"Take up the gap\", on one press (the gap drawn as above, so the valve lift is the passe",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "// is lower; then a copy of the hump slides down by s, from 0 to the gap, with the band; w",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "// cut off. At every moment the copy is max(0, P - s), the valve lift for a gap s, and the",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "const band = el(\"polygon\", { fill: \"var(--ink)\", \"fill-opacity\": 0.22, stroke: \"var(--ink)",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "const copy = el(\"polyline\", { fill: \"none\", stroke: \"var(--ink)\", \"stroke-width\": 2, \"stro",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "function slide(sh) {                                   // sh: how far the copy has come do",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "for (let th = F6.A0; th <= F6.A1; th += 1) {",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "const P = P6(th), hi = Math.min(P, F6.GAP) - sh, lo = -sh;",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "line.push([r2(f6x(th)), r2(f6y(Math.max(0, P - sh)))]);",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "if (hi > 0) { top.push([r2(f6x(th)), r2(f6y(hi))]); bot.push([r2(f6x(th)), r2(f6y(Math.max",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "layer.setAttribute(\"data-shift\", String(r2(sh)));",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "T: 4200,",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "clear: () => { if (prev !== \"gap\") { const said = cap.textContent; render(prev, true); put",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "frame: p => {                                        // the band shows (to 0.2), then the ",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "band.setAttribute(\"fill-opacity\", (0.22 * Math.min(1, p / 0.2)).toFixed(3));",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "slide(F6.GAP * ease((p - 0.25) / 0.6));",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "done: \"The gap was taken out of the bottom of the lifter's rise: what slid below the line ",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "if (!keep) move.stop();",
-      "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "The 'Take up the gap' move: its button, band, sliding copy, timing, sentences and return to the earlier state."
-    },
-    {
-      "text": "/* Follow the push, under the exploded view: every step's line is laid in one cell (all bu",
-      "framing": true,
-      "why": "figures.css, shared: the styles of FIG-L02's 'Follow the push' steps; layout only, not used by FIG-L08."
-    },
-    {
-      "text": ".fig-push { display: grid; gap: 10px; margin-top: 10px; }",
-      "framing": true,
-      "why": "figures.css, shared: the styles of FIG-L02's 'Follow the push' steps; layout only, not used by FIG-L08."
-    },
-    {
-      "text": ".fig-push-line > * { grid-area: 1 / 1; }",
-      "framing": true,
-      "why": "figures.css, shared: the styles of FIG-L02's 'Follow the push' steps; layout only, not used by FIG-L08."
-    },
-    {
-      "text": "svg.push-on > .fig-part { transition: opacity .25s; }",
-      "framing": true,
-      "why": "figures.css, shared: the styles of FIG-L02's 'Follow the push' steps; layout only, not used by FIG-L08."
-    },
-    {
-      "text": "svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }",
-      "framing": true,
-      "why": "figures.css, shared: the styles of FIG-L02's 'Follow the push' steps; layout only, not used by FIG-L08."
-    },
-    {
-      "text": ".fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--mute",
-      "framing": true,
-      "why": "figures.css, shared: the styles of FIG-L02's 'Follow the push' steps; layout only, not used by FIG-L08."
-    },
-    {
-      "text": "\"look\": \"Turn the camshaft and follow the push from the cam lobe up to the valve. The valv",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"One common layout, with the camshaft in the block. Not to scale: the lash gap is",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"A 1970s car engine, a Simca 1300. The camshaft, the lifters and the lower ends o",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"Simplified: the valves are drawn opening and closing exactly at TDC and BDC. Rea",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"One layout, not this engine and not to scale: a gear train on the front of the",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"One layout of many, not to scale: here the gears are on the front of the block,[",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"One gear-driven layout: crankshaft gear, idler gear, camshaft gear and injecti",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lin",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"One gear-driven layout. The tooth counts (24, 30, 48, 48) are made up for this d",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361, with its timing cover off. The phot",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Piston motion is computed from the geometry of the crank and connecting rod (r",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"The valve timing is typical,[^4] and so is the injection, which starts about 20°",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Practice for the worked example above: the engine is turned by hand, so there ",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"look\": \"Practice for the worked example above. The engine is turned by hand, so there is ",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Looking along the crankshaft from one end: each journal's center line shows as",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"look\": \"Turn the crank and watch the crankpin's center go round its circle: top to bottom",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"A car diesel, a Mercedes-Benz OM601. The other rods and the main bearing caps ar",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"The block of a Valmet D-310 engine, upside down and empty.\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"The swept volume is a floor times a height. Making the floor wider by 1%, 5% o",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"look\": \"Make the floor wider by 1%, 5% or 10%, and see the edge strip along each of two s",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"The swept volume is a floor times a height. The real floor is the bore's circle,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"The lever arm is the perpendicular distance from the crankshaft axis to the li",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Two cylinders with the same displacement and the same gas pressure, each cut i",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"Two cylinders with the same displacement and the same gas pressure, each drawn w",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Computed from the exact motion of piston, rod and crank, in units of crank rad",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"The force balance on the piston at three crank positions, as in step 4 above: ",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"One reversal of the piston, from a quarter turn before TDC, going up, to a qua",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"after_text\": \"The most turns per second the limit allows is the limit ÷ (2 × stroke).\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores ",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"about\": \"The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"One valve opened directly by an overhead camshaft. The valve's lift follows th",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
-    },
-    {
-      "text": "\"caption\": \"A rocker arm turns on its shaft, so both ends turn through the same angle and ",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
-    },
-    {
-      "text": "\"caption\": \"Near the top of the lobe the parts are still moving away from the cam, and onl",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
-    },
-    {
-      "text": "\"about\": \"Bar sizes are illustrative: only how they change with speed follows the rule.\"",
-      "claims": [
-        "FIG-L08-C08"
-      ],
-      "why": "spring-speed 'about' (new): the bars are illustrative, only their change with speed follows the rule."
-    },
-    {
-      "text": "\"caption\": \"The DOE handbook's generic four-stroke diesel example: when each valve opens a",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
-    },
-    {
-      "text": "\"look\": \"Each arc is one valve's open period, and the overlap is where the two arcs meet n",
-      "claims": [
-        "FIG-L08-C09"
-      ],
-      "why": "timing-circle 'look' (new)."
-    },
-    {
-      "text": "\"caption\": \"Where one cylinder's two lobes point, from its valve timing, assuming each lob",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
-    },
-    {
-      "text": "\"about\": \"The cylinder head of a Toyota 1KD-FTV engine, seen from above with its cam cover",
-      "claims": [
-        "FIG-L08-C01"
-      ],
-      "why": "camshafts-photo 'about' (new): the photo's engine, as in C01."
-    },
-    {
-      "text": "\"caption\": \"The lifter must take up the gap before the valve moves, so the valve opens lat",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
-    },
-    {
-      "text": "\"caption\": \"A hydraulic lifter, after TM 9-8000's description: oil from the engine fills t",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
-    },
-    {
-      "text": "\"about\": \"Oil enters through the passages numbered 1, 2 and 3. Some of the manual's labels",
-      "claims": [
-        "FIG-L08-C03"
-      ],
-      "why": "hydraulic-lifter-tm 'about' (new)."
-    },
-    {
-      "text": "\"after_text\": \"It draws the six cylinders of the army manual's example, firing order 1-5-3",
+      "text": "1-5-3-6-2-4, as in the army manual's example six.",
+      "why": "Name only: 'the army manual' instead of 'TM 9-8000' in visible figure text; same source. Firing-order hover text.",
       "claims": [
         "FIG-L08-C13"
-      ],
-      "why": "valves-closed after_text: TM 9-8000 is now called 'the army manual' in learner text; same figure."
+      ]
     },
     {
-      "text": "\"caption\": \"TM 9-8000's example six (firing order 1-5-3-6-2-4) with the DOE handbook's exa",
-      "framing": true,
-      "why": "Caption unchanged; only a comma was added after it because a 'look' or 'about' line now follows."
+      "text": "\"stroke-width\": 2.6, \"stroke-dasharray\": \"2 3\", \"data-move\": \"copy\"",
+      "why": "The dotted copy's line is a little heavier (2 to 2.6), same style and colour, to be easier to follow.",
+      "framing": true
     },
     {
-      "text": "\"look\": \"Each row is one cylinder, in firing order, against one scale of crankshaft degree",
+      "text": "The shaded strip is the gap, measured at the valve. Watch the dotted copy of the lifter rise, passed on",
+      "why": "Opening sentence names the shaded strip and the dotted copy, uses the key's name for the curve, and says the gap is measured at the valve.",
       "claims": [
-        "FIG-L08-C13"
-      ],
-      "why": "valves-closed 'look' (new)."
+        "FIG-L08-C17",
+        "FIG-L08-C11"
+      ]
     },
     {
-      "text": "\"id\": \"FIG-L09\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
+      "text": "The gap was taken out of the bottom of the lifter rise, passed on: what slid below the line never reached the valve.",
+      "why": "Ending sentence uses the key's name 'lifter rise, passed on' instead of 'lifter's rise'.",
+      "claims": [
+        "FIG-L08-C17",
+        "FIG-L08-C11"
+      ]
     },
     {
-      "text": "\"lesson\": \"L09\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"visuals/l09-figures.js\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Where the fuel joins the air. In a gasoline engine the cylinder takes in fuel ",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"TM 9-8000's drawing of the intake stroke of a gasoline engine (fuel and air mi",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"file\": \"tm-9-8000/TM_9-8000_CHG-1.pdf\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"page\": 43,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"image\": 1",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"sha256\": \"5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "272,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "330",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "1572,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "330",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Figure 2-17, Comparison of Gasoline and Diesel Engine Intake Strokes (TM 9-8000,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 43\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source_url\": \"https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Normal burning in a gasoline engine: the spark starts a flame at the plug, and",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"TM 9-8000's drawing of power control: a throttle valve in the gasoline engine'",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"file\": \"tm-9-8000/TM_9-8000_CHG-1.pdf\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"page\": 43,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"image\": 2",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"sha256\": \"5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "178,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "244",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "640,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "905",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Figure 2-18, Comparison of Gasoline and Diesel Engine Regulation of Power (TM 9-",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 43\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source_url\": \"https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"The ideal-cycle picture of pumping work: on the intake stroke the piston pulls",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Normal combustion (TM 9-8000)\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"TM 9-8000's drawings of normal combustion, detonation (knock) and preignition:",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"file\": \"tm-9-8000/TM_9-8000_CHG-1.pdf\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"page\": 163,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"image\": 1",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"sha256\": \"5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "470,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "210",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Figure 4-76, Normal Combustion (TM 9-8000, p. 4-53)\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 163\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source_url\": \"https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Detonation (TM 9-8000)\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"file\": \"tm-9-8000/TM_9-8000_CHG-1.pdf\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"page\": 164,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"image\": 1",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"sha256\": \"5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "500,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "195",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "272,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "318",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Figure 4-77, Detonation (TM 9-8000, p. 4-54)\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 164\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source_url\": \"https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Preignition (TM 9-8000)\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"file\": \"tm-9-8000/TM_9-8000_CHG-1.pdf\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"page\": 165,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"image\": 1",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"sha256\": \"5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "520,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "275",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "305,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "395",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Figure 4-78, Preignition (TM 9-8000, p. 4-55)\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 165\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source_url\": \"https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"after_text\": \"The folded \\\"Spark timing, as the manual draws it\\\" shows TM 9-8000's drawi",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"TM 9-8000's drawing of how spark timing is stated: the crank angle before or a",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"file\": \"tm-9-8000/TM_9-8000_CHG-1.pdf\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"page\": 64,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"image\": 1",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"sha256\": \"5ac3c4b054414f015a0733e450eff00b2a4f93dbc2b7b5ce256805b597794044\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"alt\": \"Line drawing of a piston, connecting rod and crank in three positions: view A, 10 ",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "260,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "200",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"text\": \"The connecting rod in view A, leaning as the crank is 10 degrees before TDC.\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "312,",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "420",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"title\": \"Figure 2-51, Ignition Timing (TM 9-8000, p. 2-33)\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source\": \"TM 9-8000 with Change 1, PDF page 64\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"source_url\": \"https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/\",",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"How much of the mixture has burned at each crank angle, for a spark at the ang",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"Why there is a best spark timing. Too early, the piston pushes up against gas ",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "\"caption\": \"The ideal-cycle efficiency rises with compression ratio, fast at first and the",
-      "framing": true,
-      "why": "figures.json is shared: this line belongs to another lesson's figure set, not to FIG-L08."
-    },
-    {
-      "text": "Then press Take up the gap and watch the lifter's rise slide down by the gap onto the valve lift.",
+      "text": "watch the lifter rise, passed on, slide down by the gap onto the valve lift.",
+      "why": "lash-lift look: the key's name for the curve.",
       "claims": [
         "FIG-L08-C17"
-      ],
-      "why": "lash-lift 'look' names the new button."
+      ]
     },
     {
-      "text": "its size, the shapes and the speed of the move are the drawing's own choice",
+      "text": "A general example, after the army manual's description. Not drawn: the check valve's retainer and the spring the army manual's drawing shows",
+      "why": "Name only: 'the army manual' instead of 'TM 9-8000' in visible figure text; same source.",
       "claims": [
-        "FIG-L08-C17",
-        "FIG-L08-C11"
-      ],
-      "why": "lash-lift 'about': what is the drawing's choice."
+        "FIG-L08-C12"
+      ]
     },
     {
-      "text": "In a four-stroke engine it turns once for every two turns of the crankshaft.",
+      "text": "<p class=\"l8-note\">The army manual's example six with the DOE handbook's example timing",
+      "why": "Name only: 'the army manual' instead of 'TM 9-8000' in visible figure text; same source.",
       "claims": [
-        "FIG-L08-C04"
-      ],
-      "why": "Condition check: the camshaft's hover text said it turns once for every two crank turns with no condition; the lesson covers two-strokes, where it turns at crank speed (lesson claims L08-C01, L08-C02). C04's readouts (crank degrees twice cam degrees) are the four-stroke case."
+        "FIG-L08-C13"
+      ]
     },
     {
-      "text": "Turn the camshaft, or press Play, and watch the graph trace the lobe's shape.",
+      "text": "the army manual's text calls it a check ball",
+      "why": "Name only: 'the army manual' instead of 'TM 9-8000' in visible figure text; same source. Check-valve hover text.",
       "claims": [
-        "FIG-L08-C04"
-      ],
-      "why": "cam-lift 'look' (new)."
+        "FIG-L08-C12"
+      ]
     },
     {
-      "text": "The open period is drawn as the DOE example's duration; the shape of the hump is illustrative.",
-      "claims": [
-        "FIG-L08-C04",
-        "FIG-L08-C05"
-      ],
-      "why": "cam-lift 'about' (new)."
-    },
-    {
-      "text": "The lengths are the made-up ones of the worked example, not any engine's.",
-      "claims": [
-        "FIG-L08-C06"
-      ],
-      "why": "rocker-lever 'about' (new)."
-    },
-    {
-      "text": "Each lobe is assumed symmetric, and the lobe shapes are illustrative.",
+      "text": "Below: the intake lobes of a six with the army manual's firing order, on one camshaft, 60 camshaft degrees apart",
+      "why": "two-lobes caption: 'centres' spelled 'centers'; the lower drawing is described as one camshaft with the army manual's firing order, the case where the 60-degree spacing holds (see lesson claim L08-C37).",
       "claims": [
         "FIG-L08-C10"
-      ],
-      "why": "two-lobes 'about' (new)."
+      ]
     },
     {
-      "text": "A general example, after the army manual's description. Some small parts are left out.",
+      "text": "A hydraulic lifter, after the army manual's description:",
+      "why": "Name only: 'the army manual' instead of 'TM 9-8000' in visible figure text; same source.",
       "claims": [
         "FIG-L08-C12"
-      ],
-      "why": "hydraulic-lifter 'about' (new)."
+      ]
     },
     {
-      "text": "In the lifting state the closed check valve holds the oil, and body, plunger and pushrod rise together.",
+      "text": "The army manual's drawing of a hydraulic lifter, open and closed.",
+      "why": "Name only: 'the army manual' instead of 'TM 9-8000' in visible figure text; same source.",
       "claims": [
-        "FIG-L08-C12"
-      ],
-      "why": "hydraulic-lifter 'look' (new)."
+        "FIG-L08-C03"
+      ]
+    },
+    {
+      "text": "The army manual's example six (firing order 1-5-3-6-2-4) with the DOE handbook's example timing",
+      "why": "Name only: 'the army manual' instead of 'TM 9-8000' in visible figure text; same source.",
+      "claims": [
+        "FIG-L08-C13"
+      ]
+    },
+    {
+      "text": "The army manual's drawing of its own example valve timing on a circle: intake 28°",
+      "why": "timing-circle-tm caption no longer points at tutor-only practice ('the example you worked in the first session'); same numbers.",
+      "claims": [
+        "FIG-L08-C02"
+      ]
+    },
+    {
+      "text": "The folded \\\"Valve timing, as the manual draws it\\\" shows the army manual's own example timing on a circle",
+      "why": "timing-circle-tm after_text now anchors to the new lead sentence on the page, not to tutor-only text.",
+      "claims": [
+        "FIG-L08-C02"
+      ]
     }
   ]
 }

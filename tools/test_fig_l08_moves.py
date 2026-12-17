@@ -9,10 +9,12 @@ would press it. What the drawing shows is compared with arithmetic done here, in
 - the band is the part of the gap not yet below the line: it sits on the base line, its top touches the copy wherever the rise
   is smaller than the gap and is never above it, and it is gone at the end;
 - no moving point touches a label;
+- the opening sentence names the shaded strip (the gap, measured at the valve) and the dotted copy;
 - the button hides while the move plays and comes back; the opening sentence is shown first on every press, and the ending
   sentence stays after the drawing resets to the state it was in; the No gap and With a gap buttons end a move cleanly; with
   reduced motion the end state shows at once, then clears;
-- in a 375 by 812 frame, the button sits above the drawing and the button and the whole drawing fit on the screen together.
+- in a 375 by 812 frame, the button sits above the drawing, and the button, the ending sentence and the whole drawing fit on
+  the screen together.
 
 No number of the bank's lash items is shown, and the sentences do not mention overlap. Without Edge, Chrome or Chromium the
 browser tests are skipped."""
@@ -35,10 +37,10 @@ COURSE = Path(study.__file__).resolve().parent.parent / "courses" / DOMAIN
 # F6 in l08-figures.js: open-period centre and half-width (crankshaft degrees), maximum rise, drawn gap, axes
 C6, HW6, PMAX, GAP = 360, 125.5, 10, 1
 X0, X1, A0, A1, BASE, TOP = 30, 310, 180, 540, 200, 76
-OPEN = ("With a gap: the lifter rises first and takes up the gap; the valve opens later, closes earlier and lifts less than "
-        "the lobe alone would make it.")
-DONE = ("The gap was taken out of the bottom of the lifter's rise: what slid below the line never reached the valve. So the "
-        "valve opened later, closed earlier and lifted less.")
+OPEN = ("The shaded strip is the gap, measured at the valve. Watch the dotted copy of the lifter rise, passed on, slide down "
+        "by the gap onto the valve lift.")
+DONE = ("The gap was taken out of the bottom of the lifter rise, passed on: what slid below the line never reached the valve. "
+        "So the valve opened later, closed earlier and lifted less.")
 NO_GAP = "No gap: the valve moves as soon as the lifter does, and lifts as far as the lobe pushes it."
 
 
@@ -113,13 +115,20 @@ addEventListener("load", () => setTimeout(async () => {
 </script>"""
 
 PHONE = r"""<script>
-addEventListener("load", () => setTimeout(() => {
+window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16);
+addEventListener("load", () => setTimeout(async () => {
   const f = document.querySelector('[data-figure="lash-lift"]'), b = f.querySelector('[data-m="take"]');
   b.scrollIntoView({ block: "start" });
-  b.click();                                     // the opening sentence in place, so the line above the drawing is as tall as it gets
+  const mm = window.matchMedia;                  // reduced motion: the end state and the ending sentence (the longer one) at once
+  window.matchMedia = q => /reduce/.test(q) ? { matches: true } : mm.call(window, q);
+  b.click();
+  await new Promise(r => setTimeout(r, 200));
+  window.matchMedia = mm;
   const svg = f.querySelector('[data-r="svg"] svg');   // drawn again by the press
   const r = e => { const x = e.getBoundingClientRect(); return { t: x.top, b: x.bottom, l: x.left, r: x.right }; };
-  const out = { errors: PRACTICE_ERRORS, width: document.documentElement.clientWidth, height: innerHeight, button: r(b), svg: r(svg) };
+  const cap = f.querySelector('[data-r="cap"]');
+  const out = { errors: PRACTICE_ERRORS, width: document.documentElement.clientWidth, height: innerHeight, button: r(b), svg: r(svg),
+                cap: r(cap), said: cap.textContent };
   parent.postMessage(JSON.stringify(out), "*");
 }, 800));
 </script>"""
@@ -285,6 +294,9 @@ class TakeUpTheGap(unittest.TestCase):
         self.assertGreaterEqual(p["button"]["t"], 0)
         self.assertLessEqual(p["svg"]["b"], p["height"])
         self.assertLessEqual(p["svg"]["r"], p["width"])
+        self.assertEqual(p["said"], DONE)                                                    # the ending sentence and the drawing
+        self.assertGreaterEqual(p["cap"]["t"], 0)                                            # can be read together
+        self.assertLessEqual(p["cap"]["b"], p["svg"]["t"])
 
 
 if __name__ == "__main__":

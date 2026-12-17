@@ -18,7 +18,7 @@
 <h3 id="need">What you need already</h3>
 <dl class="kinds">
   <div><dt>From Lesson 1 and Lesson 5: counting the cycle in crank degrees</dt><dd><p>A four-stroke cycle is two crank turns, 720 crank degrees (L01). The camshaft turns at half crank speed, so it turns once per cycle. With one cylinder at a known point, L05 found the stroke of every other cylinder from the firing order: a four-stroke engine with n evenly firing cylinders fires every 720 ÷ n crank degrees, so a six fires every 120.</p></dd></div>
-  <div><dt>From Lesson 1: the gap comes first</dt><dd><p>While the lifter rides the round part of the cam, the valve is closed and the lash gap is fully open. As the lobe starts to lift the lifter, it first takes up the gap; only then does the valve start to open.<a class="fn" href="#note-1"></a></p></dd></div>
+  <div><dt>From Lesson 1: the gap comes first</dt><dd><p>With a mechanical lifter, while the lifter rides the round part of the cam, the valve is closed and the lash gap is fully open. As the lobe starts to lift the lifter, it first takes up the gap; only then does the valve start to open.<a class="fn" href="#note-1"></a> A hydraulic lifter, later in this lesson, keeps the clearance at zero, so it has no gap to take up.</p></dd></div>
   <div><dt>From Lesson 2: a lever</dt><dd><p>A bar turning about a pivot turns through one angle along its whole length. A point twice as far from the pivot moves twice as far for the same turn.<a class="fn" href="#note-2"></a></p></dd></div>
   <div><dt>From Lesson 3: a force to change speed</dt><dd><p>A mass needs a force to speed it up or slow it down: force = mass × acceleration. L03 found that the piston's acceleration, and so the force needed, grows with the square of engine speed: at twice the rpm, four times as much.</p></dd></div>
 </dl>
@@ -56,8 +56,8 @@
 <figure-slot id="rocker-lever"></figure-slot>
 <p>Follow one opening on a pushrod engine. An overhead camshaft engine has fewer links, with the same idea.</p>
 <ol class="seq">
-  <li><em>The round part is under the lifter.</em> The valve is closed, and the spring holds it shut. The lash gap is open.</li>
-  <li><em>The lobe's rising side reaches the lifter.</em> The lifter rises and pushes the pushrod up, and the pushrod tips the rocker arm. First the gap is taken up; nothing reaches the valve yet.<a class="fn" href="#note-1"></a></li>
+  <li><em>The round part is under the lifter.</em> The valve is closed, and the spring holds it shut. With a mechanical lifter, the lash gap is open.</li>
+  <li><em>The lobe's rising side reaches the lifter.</em> The lifter rises and pushes the pushrod up, and the pushrod tips the rocker arm. With a mechanical lifter, the gap is taken up first; nothing reaches the valve yet.<a class="fn" href="#note-1"></a></li>
   <li><em>The gap is gone.</em> The rocker arm pushes the valve stem down, and the valve leaves its seat: its opening point. The spring is squeezed further.</li>
   <li><em>The top of the lobe.</em> The lifter is at its highest and the valve at its maximum lift.</li>
   <li><em>The falling side.</em> The lobe drops away. The spring pushes the valve, rocker arm, pushrod and lifter back, and keeps the lifter against the lobe.<a class="fn" href="#note-9"></a></li>
@@ -130,7 +130,7 @@
 <h2>Where each lobe points</h2>
 <h3 id="quarter">A quarter turn, and a little more</h3>
 <p><em>The big picture:</em> a first answer to where one cylinder's intake and exhaust lobes sit is a quarter of a cam turn apart. That is exactly right if each valve opens at one dead center and closes at the next.</p>
-<p>Real valves open early and close late, and by uneven amounts: in every example on this page the intake closes further after BDC than it opens before TDC, and the exhaust opens further before BDC than it closes after TDC. That moves the lobes a little further apart.</p>
+<p>Real valves open early and close late, and by uneven amounts: in the DOE example below, and in the other books' timings this lesson uses, the intake closes further after BDC than it opens before TDC, and the exhaust opens further before BDC than it closes after TDC. That moves the lobes a little further apart.</p>
 <p>"Lobes on real camshafts" is a photograph of a cylinder head with its cam cover off, showing two camshafts and their lobes.</p>
 <figure-slot id="camshafts-photo"></figure-slot>
 
@@ -159,7 +159,8 @@
 <figure-slot id="two-lobes"></figure-slot>
 
 <h3 id="across">Across the cylinders</h3>
-<p>In an evenly firing four-stroke engine, each cylinder does the same thing 720 ÷ n crank degrees after the one before it in the firing order (L05). So its lobes sit 720 ÷ n crank degrees, or 360 ÷ n cam degrees, further round. On a six that is 60 cam degrees, whatever the valve timing.</p>
+<p>In an evenly firing four-stroke engine, each cylinder does the same thing 720 ÷ n crank degrees after the one before it in the firing order (L05). On an in-line engine with one camshaft for those valves, where every lifter meets the camshaft at the same angle, its lobes therefore sit 720 ÷ n crank degrees, or 360 ÷ n cam degrees, further round. On an in-line six that is 60 cam degrees, whatever the valve timing.</p>
+<p>On a V engine the two banks' lifters meet the camshaft at different angles, or each bank has its own camshaft, so the lobes are not spaced that simply.</p>
 </section>
 
 <section id="lash" data-part="7" data-covers="Core mechanism, continued: what lash changes">
@@ -236,13 +237,15 @@
 </article>
 <figure-slot id="valves-closed"></figure-slot>
 <aside class="box shop"><p>Set or check lash only by the manual's method, values and crank positions, at the engine temperature the manual states. When the manual lists which valves to set with a given cylinder at TDC on the compression stroke, see whether this lesson's reasoning gives the same list; where they differ, follow the manual.</p></aside>
+<p>The folded "Valve timing, as the manual draws it" shows the army manual's own example timing on a circle, with different numbers from the DOE example.</p>
 <figure-slot id="timing-circle-tm"></figure-slot>
 </section>
 
 <section id="limits" data-part="10" data-covers="Counterexamples and boundary conditions|Shop connection">
 <h2>Where this does not hold</h2>
 <h3 id="limits-lobes">Limits of this lesson's reasoning</h3>
-<p><strong>The quarter turn needs balanced timing.</strong> It is exact when each valve opens and closes at the dead centers, or opens early by as much as it closes late. In every example here, and in the textbook's typical figures, the intake closes further after BDC than it opens before TDC and the exhaust opens further before BDC than it closes after TDC, so the middles move apart: 100 cam degrees in the DOE example. With equal early and late angles they would stay a quarter turn apart.</p>
+<p><strong>The quarter turn holds for balanced timing.</strong> It holds when each valve opens and closes at the dead centers, or opens early by as much as it closes late. More exactly, it holds whenever the intake's closing angle after BDC minus its opening angle before TDC equals the exhaust's closing angle after TDC minus its opening angle before BDC.</p>
+<p>In the DOE example, in the army manual's drawing and in the textbook's typical figures, the intake closes further after BDC than it opens before TDC and the exhaust opens further before BDC than it closes after TDC, so the middles move apart: 100 cam degrees in the DOE example.</p>
 <p><strong>Symmetric lobes are an assumption.</strong> If a lobe is not symmetric, its top is not at the middle of the open period. Our sources do not say how common that is.</p>
 <p><strong>Two-stroke engines.</strong> The camshaft turns at crank speed, so cam degrees equal crank degrees and nothing is halved.<a class="fn" href="#note-8"></a></p>
 <p><strong>Hydraulic lifters usually have no lash to set</strong>, so the question of which valves can be checked does not arise in the same way. The manual says whether anything is set at assembly.</p>

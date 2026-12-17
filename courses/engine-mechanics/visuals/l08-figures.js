@@ -289,13 +289,13 @@
     // hydraulic lifter
     body: ["Lifter body", "The outer part of a hydraulic lifter: a hollow cylinder that rides on the cam lobe."],
     plunger: ["Plunger", "A close-fitting piece that slides inside the lifter body. The pushrod rests in a seat that closes its top. Cut in half, like the body."],
-    check: ["Check valve", "A small valve at the bottom of the plunger, drawn as a ball over a hole (TM 9-8000's text calls it a check ball). It lets oil into the space under the plunger and does not let it back out."],
+    check: ["Check valve", "A small valve at the bottom of the plunger, drawn as a ball over a hole (the army manual's text calls it a check ball). It lets oil into the space under the plunger and does not let it back out."],
     oil: ["Oil from the engine", "Oil under pressure from the engine's lubrication system, through a passage in the block and a hole in the side of the lifter body."],
     space: ["Space under the plunger", "The space inside the body, below the plunger. Oil fills it through the check valve."],
     trapped: ["Trapped oil", "The oil in the space under the plunger, held there by the closed check valve. It makes the lifter one solid piece while the lobe lifts it."],
     // six cylinders
     now: ["Now", "Where the crankshaft is now. At 0°, cylinder 1 is at TDC on its compression stroke; with the crank turned 20° too far, the line is at +20°."],
-    firing: ["Firing order", "The order in which the cylinders fire: 1-5-3-6-2-4, as in TM 9-8000's example six."],
+    firing: ["Firing order", "The order in which the cylinders fire: 1-5-3-6-2-4, as in the army manual's example six."],
     inBar: ["Intake open", "A period over which a cylinder's intake valve is open: solid outline, horizontal lines."],
     exBar: ["Exhaust open", "A period over which a cylinder's exhaust valve is open: dashed outline, dots."],
   };
@@ -971,7 +971,7 @@
     const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" });
     layer.style.display = "none";
     const band = el("polygon", { fill: "var(--ink)", "fill-opacity": 0.22, stroke: "var(--ink)", "stroke-width": 0.8, "data-move": "band" }, layer);
-    const copy = el("polyline", { fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "2 3", "data-move": "copy" }, layer);
+    const copy = el("polyline", { fill: "none", stroke: "var(--ink)", "stroke-width": 2.6, "stroke-dasharray": "2 3", "data-move": "copy" }, layer);
     const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
     function slide(sh) {                                   // sh: how far the copy has come down, in lift units (0 to the gap)
       const top = [], bot = [], line = [];
@@ -986,7 +986,7 @@
       layer.setAttribute("data-shift", String(r2(sh)));
     }
     let prev = "none";
-    const OPEN = "With a gap: the lifter rises first and takes up the gap; the valve opens later, closes earlier and lifts less than the lobe alone would make it.";
+    const OPEN = "The shaded strip is the gap, measured at the valve. Watch the dotted copy of the lifter rise, passed on, slide down by the gap onto the valve lift.";
     const move = oneMove(host, host.querySelector('[data-m="take"]'), cap, layer, {
       T: 4200,
       start: () => { prev = host.dataset.gap || "none"; render("gap", true); put(cap, OPEN); },
@@ -995,7 +995,7 @@
         band.setAttribute("fill-opacity", (0.22 * Math.min(1, p / 0.2)).toFixed(3));
         slide(F6.GAP * ease((p - 0.25) / 0.6));
       },
-      done: "The gap was taken out of the bottom of the lifter's rise: what slid below the line never reached the valve. So the valve opened later, closed earlier and lifted less.",
+      done: "The gap was taken out of the bottom of the lifter rise, passed on: what slid below the line never reached the valve. So the valve opened later, closed earlier and lifted less.",
     });
     function render(which, keep) {
       if (!keep) move.stop();
@@ -1054,7 +1054,7 @@
       <p class="l8-cap" aria-live="polite" data-r="cap"></p>
       <div class="l8-panels"><div class="l8-panel"><div class="fig-engine" data-r="svg"></div></div>
       <div class="l8-panel"><ul class="l8-legend" data-r="legend" aria-label="Key"></ul></div></div>
-      <p class="l8-note">A general example, after TM 9-8000's description. Not drawn: the check valve's retainer and the spring TM's drawing shows under the plunger; the block is drawn on the oil passage's side only. Whether oil keeps coming in while the lifter is raised is not drawn.</p>`;
+      <p class="l8-note">A general example, after the army manual's description. Not drawn: the check valve's retainer and the spring the army manual's drawing shows under the plunger; the block is drawn on the oil passage's side only. Whether oil keeps coming in while the lifter is raised is not drawn.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`), cap = R("cap");
     const lg = R("legend");
     [["oil", "oil (from the engine's lubrication system)"], ["trapped", "trapped oil, with the check valve closed"], ["metal", "metal, cut"]].forEach(([k, t]) => { const l = h("li"); l.appendChild(swatch(k)); l.appendChild(h("span", {}, t)); lg.appendChild(l); });
@@ -1177,7 +1177,7 @@
       <p class="l8-cap" aria-live="polite" data-r="cap"></p>
       <div class="l8-panels"><div class="l8-panel"><div class="fig-engine" data-r="svg"></div></div>
       <div class="l8-panel"><ul class="l8-legend" data-r="legend" aria-label="Key"></ul><table class="l8-table" data-r="table"><caption class="l8-note" style="caption-side: top; text-align: left">At the "now" line, crankshaft degrees</caption><thead><tr><th scope="col">Cylinder</th><th scope="col">Intake</th><th scope="col">Exhaust</th></tr></thead><tbody></tbody></table></div></div>
-      <p class="l8-note">TM 9-8000's example six with the DOE handbook's example timing on every cylinder. A valve's lash can be checked only with its lifter on the round part of the cam; how close to an opening or closing is too close, and which valves to check at which position, come from the engine's manual.</p>`;
+      <p class="l8-note">The army manual's example six with the DOE handbook's example timing on every cylinder. A valve's lash can be checked only with its lifter on the round part of the cam; how close to an opening or closing is too close, and which valves to check at which position, come from the engine's manual.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`), cap = R("cap");
     const lg = R("legend");
     [["hlines", {}, "intake open (solid outline)"], ["dots", { dash: "5 3" }, "exhaust open (dashed outline)"], ["cross", {}, "valve overlap: both open, around that cylinder's TDC between its exhaust and intake strokes"], [null, { line: true, width: 2.2 }, "now: where the crankshaft is (0° is cylinder 1 at TDC on its compression stroke)"]].forEach(([k, o, t]) => { const l = h("li"); l.appendChild(swatch(k, o)); l.appendChild(h("span", {}, t)); lg.appendChild(l); });
