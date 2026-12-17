@@ -82,6 +82,189 @@
           "FIG-L06-F033"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T04:07:02+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T04:07:02+00:00",
+          "content_hash": "92a0544ecf264e8593358878aabb52adebc2bc12e82786e89e74f7bc3a076ebd",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c76b25e",
+                "notes": "Delta review, round 1, technical focus; Gate A in depth, B-D light. The rendered page was used at 440x900 and 375x812. The Browser pane was hidden, so requestAnimationFrame did not run at normal speed: both new moves were stepped by replacing requestAnimationFrame with a queue and feeding it chosen times, and were not watched at normal speed. 'Lay the counterweight's pull on the throw's': sampled at 0, 1.8, 3.0 and 3.6 s and through the fade, for every 15 degrees from 0 to 360 with the equal and the heavier counterweight; the drawn leftover's tip was compared with 36 units (half the throw's 72) along the counterweight's direction (error 0.000 at all 50 cases), the ring appears only for the equal counterweight, the along and sideways parts appear only when both are non-zero, and the ending sentence matches the angle class (0/180, 90/270, otherwise). 'Double the angles': four and six at 0, 17, 45, 90, 123, 180, 240, 300 and 359 degrees; every turned arrow ends at twice its starting angle (within 0.2 degrees, the rounding of the drawn head), all are 41 units (half of 82), each arrow's tail sits on the previous tip in the order 1-4-2-3 or 1-6-3-4-2-5, the six closes (gap 0.0, ring drawn), the four stacks to 164 units; Play is stopped by the press, the slider stops the move, the button fades and returns, the end view's own arrows and numbers dim and come back. The changed 'nothing to cancel it' wording (legend, split note, C07) and the twist note's 'four-stroke six' were checked; the twist figure draws a six-throw crankshaft. Reduced motion was not tested by hand (the notes say the test file covers it). Leftover F032 (minor) re-checked; F033 (Gate B note) is left to the teaching reviewer of this round."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c76b25e",
+                "notes": "Delta review, teaching focus. Gates B, C and D examined in depth; Gate A only as noticed (geometry re-derived only as far as checking what is drawn and that it stays in view; no source pages opened). Judged the FIG-L06 entries only; the other sets' lines in the shared files were not reviewed. The Browser pane was hidden for this session, so requestAnimationFrame did not run and no screenshot could be taken: the two new moves were NOT seen at normal speed or by eye. Instead they were run by script with requestAnimationFrame replaced by a 16 ms timer, sampling the move layer every 250 ms (its bounding box in drawing units, which parts it draws, the closing sentence, the fade, whether the figure came back). Lay the counterweight's pull: 0, 45, 90, 180, 270 degrees with the heavier counterweight; 180 and 30 degrees with the equal one, once with Show the pulls off. Double the angles: the four at 0, 45 and 120 degrees (the last pressed during Play), the six at 0 and 30. In every case the move stayed inside the drawing's viewBox (closest approach 2 units from the left edge at 90 and 270 degrees with the heavier counterweight), drew the expected pieces (nothing-ring, leftover, its along and sideways parts only when it has both, closed-ring for the six), gave a closing sentence that is true for what was drawn, faded and returned the figure to its earlier state with the button back. Pressing it during Play stopped Play first, and the crank angle stayed fixed during the move. Layout was measured at 440x900 and 375x812 by element position. Former FIG-L06-F032 was re-checked: photo-figures.js is unchanged and the problem is still there. FIG-L06-F033's code (the end view's arrows) changed only by data attributes, so it is carried.",
+                "examined_in_depth": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c76b25e"
+          },
+          "sources_used": [
+            "tm-9-8000: PDF pages 93-94 (para 3-9 d(1), one weight 180 degrees from each throw), page images",
+            "heywood-1e: p. 20 (scan 0025 page image: four in-line, primary balanced, secondary not)",
+            "figure packet: registry entries, changed claims FIG-L06-C07, C20, C21, change manifest and diff since c76b25e",
+            "visuals/l06-figures.js (round-and-up-down and adding-arrows, including the two moves), visuals/figure-kit.js oneMove",
+            "rendered page L06.html from the reviewed commit, run by script at 440x900 and 375x812",
+            "assessments/L06.json prompts, to check for give-aways"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Both new moves draw what their claims say at every sampled angle and in both engines: the counterweight move leaves nothing with the equal weight and half the throw's pull, pointing the counterweight's way, with the heavier one; the doubled arrows close for the six and stack for the four. The reworded sideways-part sentences are now true for any cylinder count. Remaining points are layout notes and one stale cross-reference. | Both new moves show their idea and stay in view: equal pulls laid tip to tail leave nothing, the heavier counterweight leaves half a throw's pull with its sideways part named, and doubling the angles stacks the four's arrows and closes the six's into a triangle. Each closing sentence matched what was drawn at every angle tried, and each figure came back to its earlier state. Neither move gives away a bank answer, because the page text already states the results and no bank case is drawn. On narrow screens, though, each move's closing sentence sits a screen or more below the drawing, and the counterweight move starts with unlabelled arrows. The older minor about the manual drawings being too small on a phone is still open.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l06-figures.js roundUpDown, LAY (BOX [56,126]); figure 'Parts that go round and parts that go up and down'",
+              "description": "With the heavier counterweight and the throw near level (about 60 to 120 and 240 to 300 degrees) the laid chain reaches x = 107 to 110 in the 280-wide drawing, where the cylinder's left wall is at about x = 107: the throw copy's arrowhead touches the wall. In the same cases the leftover's arrowhead lands on the counterweight copy's arrowhead (only 8 units apart), which crowds the one arrow the move is about, most at 375 px.",
+              "evidence": "Layer bounding box, heavier counterweight: 75 deg x 4-110, 90 deg x 2-110, 270 deg x 2-110; cylinder part bbox x 107-173.",
+              "correction": "Move BOX a few units left (or shorten the chain's offset) so the chain stays clear of the wall, and fade the counterweight copy's head, or offset it further, once the leftover is drawn.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L06-F034",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json, FIG-L06 arrows-and-waves 'caption'",
+              "description": "The caption (its line is in this diff) still says '(Core mechanism 2)', but the lesson no longer numbers its Core mechanism parts; the two waves are now in 'Core mechanism' (page part 3). The hand-laid page shows the 'about' text, which has no pointer, so the learner does not see it.",
+              "evidence": "figures.json line with 'divided by the rod ratio (Core mechanism 2)'; lessons/L06.md headings.",
+              "correction": "Drop the pointer or change it to '(Core mechanism)'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L06-F035",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/photo-figures.js (counterweights-tm, dampers-tm at 375 px)",
+              "description": "Re-checked (former FIG-L06-F032, minor; first raised as F012). The manual's damper drawing now renders about 252 px wide at 375x812 (it was 170 to 210 px), and our overlay labels (Outer ring, Hub, Rubber isolator, Friction clutch, Adjusting screw) are legible beside it, so the reader can do what the look text asks. The manual's own printed words in the drawing are still too small to read on a phone. Downgraded to a note because the task no longer depends on them.",
+              "evidence": "375x812: dampers-tm image 252 x 203 px; screenshot shows overlay labels readable, printed manual words not.",
+              "correction": "Optional: let the manual drawings open full-width or zoom on tap on narrow screens.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L06-F036",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l06-figures.js round-and-up-down and adding-arrows (the moves' closing sentences go to the caption line Rr('cap'))",
+              "description": "On narrow screens the closing sentence of each new move appears far below the drawing it explains, so a learner cannot watch the arrows and read the sentence together. The drawing fades 2.6 s after the sentence appears, so by the time the learner scrolls down to the sentence, what it describes has gone. The crank-angle slider is also far below the button, so trying another angle means scrolling down to set it and back up to press. The moves are meant to prove a point in one press, and on a phone that point arrives without its picture.",
+              "evidence": "Measured from the top of each move's button. At 375x812: Lay, drawing 47-592 px, sentence 845-904 px; Double the angles, once-per-turn view 76-678 px, sentence 1642-1799 px. At 440x900: Lay sentence at 943 px and slider at 845 px; Double sentence at 1861 px and slider at 1711 px.",
+              "correction": "On narrow layouts, show the move's closing sentence right under the drawing it acts on (for example a live line placed just below the svg, used only during the move), or keep the move's end state on screen until the reader dismisses it or scrolls, so the sentence and the picture can be seen together.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L06-F037",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l06-figures.js round-and-up-down ('Lay the counterweight's pull on the throw's'); figures.json round-and-up-down look text",
+              "description": "The look text asks the learner to press the button, but the figure opens with 'Show the pulls' off. Pressed then, two arrows, one solid and one dashed, appear from the crank with no key: the key lines 'pull of the parts that go round' and 'pull of the counterweight' stay hidden while 'Show the pulls' is off. Only the closing sentence says which arrow is which. 'Try it with the heavier counterweight too' cannot be followed until 'Show the pulls' is ticked, because that checkbox is disabled until then, and the look text does not say so.",
+              "evidence": "Run with Show the pulls off at 30 degrees: the layer draws throwPull and cwPull; lgA and lgB are hidden when pulls is false; chkH.disabled = !pulls.",
+              "correction": "Either have the move tick 'Show the pulls' (and show its two key lines) when it starts, or change the look text to 'Tick Show the pulls, then press Lay ...; tick Heavier counterweight and press it again'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L06-F038",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (counterweights-tm, dampers-tm at 375 px)",
+              "description": "Still present (former FIG-L06-F032; photo-figures.js is unchanged since c76b25e). On a phone both manual drawings render only about 200 to 250 px wide inside a 334 px frame, so the overlay labels and the manual's printed words are hard or impossible to read, while the lesson asks the reader to find features in them.",
+              "evidence": "At 375x812, opened folds: the counterweights image measures 199x227 px and the dampers image 252x203 px.",
+              "correction": "Let the manual drawings fill the column width on narrow screens, and offer a tap-to-enlarge view of the full-resolution crop.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L06-F039",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l06-figures.js adding-arrows, dSaid('four')",
+              "description": "When the four is doubled at a crank angle whose double is level (45, 135, 225 or 315 degrees), the four arrows stack pointing sideways, so at that moment the twice-per-turn force is zero. The closing sentence still ends 'so the four shakes up and down twice per turn' and says nothing about the sideways stack. That is true over the turn, but it does not describe the picture just shown. The ordinary caption handles this case ('the total arrow points sideways, so its height ... is zero at this moment'); the move's sentence does not.",
+              "evidence": "Run: four at 45 degrees, move layer bounding box 48-212 by 49-161 units (a level stack), closing sentence as for 0 degrees.",
+              "correction": "When the stacked arrow is level, add a clause to the sentence: 'right now the stack points sideways, so its height, the force, is zero; a quarter turn later it points straight up or down'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L06-F040",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l06-figures.js adding-arrows ('Double the angles' while the sums are covered)",
+              "description": "The figure asks the learner to add the arrows before pressing 'Show the sums', but 'Double the angles' sits before 'Show the sums' and works while the sums are covered. It lays the twice-per-turn arrows tip to tail and says what they come to, so it uncovers what the cover is there to hold back. No bank item is affected: the page text already states the four's and the six's results, and no bank case is drawn. It does reach the tutor's practice questions (the four at 45 and 90 degrees, the six at 30 degrees).",
+              "evidence": "Look text order: add yourself, then Show the sums, then Double the angles. The button is enabled with shown = false.",
+              "correction": "Either enable 'Double the angles' only once the sums have been shown, or accept the order and have the lesson's tutor note about the practice questions mention the move (see the lesson review).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L06-F041",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json arrows-and-waves caption (changed line)",
+              "description": "The caption still says '(Core mechanism 2)'. The reordered lesson has no numbered core mechanism parts any more. The hand-laid page shows the look and about texts, not this caption, but build_site.py's page does print captions, so readers of that build meet a reference to a section that no longer exists.",
+              "evidence": "figures.json line with 'divided by the rod ratio (Core mechanism 2)'; build_site.py writes f.caption into .fig-caption.",
+              "correction": "Replace '(Core mechanism 2)' with a reference that exists, such as '(see the two waves, part 3)', or drop it.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L06-F042",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l06-figures.js (adding-arrows, in-line four twice-per-turn panel)",
+              "description": "Carried, not re-checked (former FIG-L06-F033): at rod ratio 4, the in-line four's four short twice-per-turn arrows form a cluster about 30 px across at 375 px, which is hard to read; the readout gives the total.",
+              "evidence": "The end-view arrow code changed only by data attributes since c76b25e.",
+              "correction": "Draw the twice-per-turn panel's arrows larger on narrow screens (with the length ratio stated), or rely on the new Double the angles chain and say so in the note.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L06-F043",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
