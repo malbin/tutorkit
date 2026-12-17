@@ -962,6 +962,759 @@
           "L07-F110"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T04:06:28+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T04:06:28+00:00",
+          "content_hash": "961f940d21339e5443d9c074ea19af9c9a69a2a9c0b6936c537463847f39355c",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Delta review of commit ed16739 against 1a0bd80: every changed line of lessons/L07.md and claims/L07.json, the author's manifest, and the 32 new footnotes. Gate A examined in depth; gates B-D given a light pass only (a teaching reviewer covers them this round and carries their leftover notes, so no B-D leftover is carried here; the brief's leftover list has no Gate A item). Footnote locators for TM 9-8000 were mapped paragraph by paragraph to printed pages from the text layer, and PDF pages 79, 102, 103, 106 and 127 were rendered and read as page images; Heywood, DOE and OpenStax locators were compared with the ledger's page-image-checked citations, not re-rendered. The rendered page (local build of the reviewed commit) was checked to carry the same sentences as the lesson file for the changed lines quoted below. No bank item changed, so none was solved. Every condition sentence in the changed lines was tested against camshaft-in-block, overhead camshaft (rocker and direct), two-stroke exhaust-valve-only engines, and open/closed valve states."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Teaching focus, delta since 1a0bd80. Gates B, C and D examined in depth on the changed material: the lesson file at the reviewed commit read in full, the rendered page read top to bottom as a learner at about 440 px and at 375x812, the term-before-use order after the re-ordering, the new tutor-only practice section and its timing notes, and page text against the unchanged bank Q37-Q43 for leaks. Gate A had a light pass only (no source pages re-read; the technical reviewer covers it). No bank item changed, so none was solved afresh. Leftover notes of gates B, C and D are carried; gate A notes are left to the technical reviewer."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "1a0bd80"
+          },
+          "sources_used": [
+            "tm-9-8000: title page and Change 1 sheet; para 1-1; paras 3-12 a-f (pp. 3-27 to 3-28, page images); 3-13 c-h (pp. 3-29 to 3-31, text layer and page image p. 3-31); 3-14 d (pp. 3-33 to 3-34, text layer); 3-2 d-e (p. 3-4, page image); 4-13 (p. 4-15, text layer) and 4-16 b(1) (p. 4-17, page image)",
+            "heywood-1e, doe-hdbk-1018-v1, openstax-college-physics-2e: footnote locators compared with the ledger's checked citations (pp. 14, 15, 17, 220, 468-469, 737, 738; DOE pp. 10-11; OpenStax pp. 600-603)",
+            "none re-read: teaching delta review; the claims behind moved sentences were not re-checked against sources"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The hand-laying moves and re-attributions keep the facts, numbers and conditions of the approved version, with three exceptions worth fixing. Dropping 'the army manual describes' turned two of its statements into flat facts: the thrust plate sentence is now stated for every camshaft, which is not true of overhead camshafts and drops TM's 'usually', and the poppet etymology is now asserted by the lesson itself. Three of the new footnotes give the wrong printed page (TM 4-16 b(1) is on p. 4-17; the seat insert text and the guide fit are on p. 3-27). Nothing blocks approval. | The hand-laid re-ordering reads well for a novice: definitions now sit where each term is first used, the boundary point follows the worked example it qualifies, the practice questions moved to a tutor-only section with clear timing, and no page text gives away a bank answer. One new minor gap: the page body now says only 'the army manual', while two bank items and three tutor prompts still say 'TM 9-8000', linked only through footnote 1. The site-wide small-label issue on manual drawings and photos is still present; the rest are notes.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L07.md, Core mechanism, continued: driving and holding the camshaft, 'Holding it endwise' (pages/L07.html same sentence)",
+              "description": "'Its back-and-forth movement is taken by the thrust plate, a plate bolted to the front of the block' is now a flat statement about the camshaft. The approved text framed it as TM 9-8000's description; TM itself says 'usually'. The section also covers belt drives, which the lesson says are limited to overhead camshaft engines, and a plate bolted to the front of the block cannot hold a camshaft carried in the head. The lesson's own tutor note treats the thrust plate as a camshaft-in-block part, and the claim L07-C32 keeps 'usually'.",
+              "evidence": "TM 9-8000 para 3-13 c, p. 3-29: 'usually is taken up by the thrust plate'; claim L07-C32 text; lesson tutor note 'pushrod and thrust plate with the camshaft in the block'.",
+              "correction": "Restore the hedge and the scope, for example: 'On the army manual's engines, with the camshaft in the block, its back-and-forth movement is usually taken by the thrust plate, a plate bolted to the front of the block.' Keep the bearings sentence as it is.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L07-F111",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L07.md References footnotes [^3], [^6], [^7] (and [^5]); claims L07-C03, L07-C04, L07-C16, L07-C46 citations",
+              "description": "Three new learner-visible footnotes give the wrong printed page. [^3] says TM paras 4-13 and 4-16 b(1) are on pp. 4-15 to 4-16, but 4-16 b(1) (throttle almost closed at idle, high vacuum) is on p. 4-17. [^6] puts the seat insert, interference fit and oven/dry-ice method on p. 3-28; all of para 3-12 c is on p. 3-27. [^7] puts para 3-12 d on p. 3-28, but the guide's 'few thousandths of an inch' fit and reason (1) are on p. 3-27 (reasons 2-3 and press-fit guides on p. 3-28). [^5] says pp. 3-27 to 3-28 for para 3-12 c, which is wholly on p. 3-27 (harmless overstatement). The ledger carries the same page errors (C03, C04 p. 3-28; C16 and C46 p. 4-16 for 4-16 b(1)), so the manifest's 'the locator is the claim's checked citation' copied them.",
+              "evidence": "Rendered page images: PDF page 102 is printed p. 3-27 and holds paras 3-12 a-c and the start of d; PDF page 127 is printed p. 4-17 and holds 4-15 and 4-16 a-b(2). Text layer places 4-13 on PDF page 125, printed p. 4-15.",
+              "correction": "[^3]: 'TM 9-8000 (1985), para 4-13, p. 4-15; para 4-16 b(1), p. 4-17.' [^6]: 'para 3-12 c, p. 3-27'. [^7]: 'para 3-12 d, pp. 3-27 to 3-28'. [^5]: 'para 3-12 c, p. 3-27'. Correct the same locators in L07-C03, L07-C04, L07-C16 and L07-C46.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L07-F112",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L07.md, Core definitions, poppet valve sentence",
+              "description": "The approved text said 'TM 9-8000 says the word comes from that popping action'; the new text says 'The word comes from that popping action' as the lesson's own fact. Only TM gives this derivation among the catalogued sources (Heywood p. 15 names poppet valves but not the word's origin). General dictionaries, which are outside the catalogue and were not checked in this review, derive 'poppet' from the old word for a small doll or puppet, so the popping explanation may be a folk etymology. Either way, a word origin found in one practice manual should stay attributed.",
+              "evidence": "TM 9-8000 para 3-12 a, p. 3-27 (page image): 'derived from the popping action'. Approved text at 1a0bd80 attributed it to TM.",
+              "correction": "Restore the attribution: 'The army manual says the word comes from that popping action, and names three head shapes: mushroom, semitulip and tulip.' Keep footnote [^4].",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L07-F113",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L07.md, Core mechanism, continued: why exhaust valves are built differently, conductivity bullet",
+              "description": "The table's own label 'steel iron' is no longer quoted, so '80 for steel' now reads as plain steel. 80 is the table's 'steel iron' entry; the conclusion (steels conduct hundreds to thousands of times better than air) holds for any steel value in the table's range, so nothing taught is wrong.",
+              "evidence": "OpenStax College Physics 2e, Table 14.3 (per ledger L07-C14): steel iron 80, stainless steel 14, air 0.023; 14/0.023 is about 600 and 80/0.023 about 3500.",
+              "correction": "Optional: 'gives in one unit 80 for iron and steel and 14 for stainless steel', or keep the table's wording in quotation marks.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L07-F114",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L07.md, Overhead valve engine entry and exhaust valve big-picture paragraph (footnote placement)",
+              "description": "Two army-manual statements have no army-manual footnote in their own sentence. 'Overhead valve is also used ... in places by the army manual, for any valve in the head' ends with [^9] (Heywood only); TM's broad use (para 3-2 d and the Definition of Terms 'Overhead Valve', per L07-C18) is not in any footnote, and [^16] (para 2-18) is the narrow sense. 'The army manual gives its temperature as possibly over 1300 °F (704.4 °C); an engine textbook gives about 700 °C.[^9]' has only the Heywood note after it; the TM note [^11] is on the sentence before.",
+              "evidence": "Claim L07-C18 citations: para 3-2 d, p. 3-4 and Definition of Terms 'Overhead Valve' for the broad use; L07-C10: para 3-12 b, p. 3-27 for 1300 °F (page image: '13000F (704.40C)', the OCR's degree signs).",
+              "correction": "Add a footnote after 'in places by the army manual' citing TM 9-8000 para 3-2 d, p. 3-4, and Definition of Terms 'Overhead Valve'; put [^11] after '(704.4 °C)' as well.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L07-F115",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "lessons/L07.md:19 with assessments/L07.json Q39 (a), Q42 (a) and lessons/L07.md:109, 115, 218",
+              "description": "The running text no longer names TM 9-8000: it says 'the army manual', and only footnote 1 gives the manual's number. The unchanged bank items Q39 (a) and Q42 (a) open with 'TM 9-8000 says', and the tutor prompts in the two-stroke problem, the layout practice and the Part 8 check also say 'TM 9-8000'. A learner who has not opened the footnote may not know which source is meant.",
+              "evidence": "Page: 'called here the army manual' (footnote 1 only); Q42 (a): 'TM 9-8000 says a flat-faced mechanical lifter'",
+              "correction": "Name the manual once in the body, e.g. 'a US army training manual of 1985, TM 9-8000, called here the army manual', so the bank wording stays valid without a version bump; and change the three tutor prompts to 'the army manual'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F116",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "Figures 'Lifters, as the manual draws them', 'Camshaft drives, as the manual draws them', 'Timing gears on a real engine', 'On a truck diesel' (shared photo-figures.js)",
+              "description": "Re-checked (former L07-F105), still present: the labels on manual drawings and photos are 13 units in a 680-unit-wide drawing and render at about 6.4 px at 375 px width. The hand-laid page softens it: these figures now sit in fold-outs with an open 'What each part does' list and an about line telling the reader to turn the phone or open the picture larger.",
+              "evidence": "Measured at 375x812: drawing 334 px wide, viewBox 680, smallest label 13 units, about 6.4 px",
+              "correction": "In the shared photo-figure code, scale the labels up at phone widths or open the picture full-width on tap; reported once for the site.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F117",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Page part 3 (lessons/L07.md:57-62), figure 'Three spaces at a valve'",
+              "description": "The figure stands right after 'Three spaces meet at every valve.' and labels 'Space under the valve cover' before the list below it says what the valve cover is. This is better than the approved version, where the valve cover was defined only in the layouts list, but the term still appears one paragraph before its definition.",
+              "evidence": "Rendered order: one-line intro, then the figure with the valve-cover label, then the list that defines 'valve cover'",
+              "correction": "Optional: put the valve cover's definition into the one-line intro, or place the figure after the list of the three spaces.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F118",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Page part 8, figure 'Gears, chain and belt' (endwise panel) before 'Holding it endwise' (lessons/L07.md:214)",
+              "description": "Moving the figure after the tensioner paragraphs means sprocket, chain, belt and tensioner are defined first, as intended. The figure's endwise panel still labels 'Thrust plate' and says the plate takes the push about two paragraphs before the text defines the thrust plate. The panel explains itself well enough, so this is not a gap.",
+              "evidence": "Rendered order: tensioner paragraphs, figure (with 'Thrust plate'), timing marks, then 'Holding it endwise'",
+              "correction": "Optional: add a clause to the part's opening sentence, e.g. '...held endwise by a thrust plate bolted to the front of the block'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F119",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L07.md:147-171 (page part 6)",
+              "description": "Re-checked because the material moved (former L07-F108): part 6 is still the longest stop, but shorter than before, at about 670 words of text plus four figures (it was about 830), and it opens session 2.",
+              "evidence": "Word count of part 6's text on the rendered page, figures excluded: about 670",
+              "correction": "Optional: leave it as it is, or move the two photo figures into a fold-out so that the stop reads shorter.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F120",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' button 'Worked example: worn exhaust guide'; page pointer lessons/L07.md:88",
+              "description": "Re-checked because the pointer moved (former L07-F109): the button can still be pressed in part 3, a stop before the worked example. Its line says which way the gas goes on the exhaust stroke. The pointer, now just after the worked example, does not say the direction. No bank answer is given away.",
+              "evidence": "Figure line for the button: gas from the port goes up the guide on the exhaust stroke",
+              "correction": "Optional: hide the button until the learner reaches part 4, or keep it and ask the part-3 question before the learner explores the buttons.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F121",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json:35 (Q38 (a))",
+              "description": "Carried, not re-checked (former L07-F103): Q38 (a)'s 'Which engine would you expect to lose more' still presupposes a difference and supplies the method (leftover F049, first half). Its second half is resolved: the diesel-not-throttled reminder is on the page.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "Optional: reword to 'Would you expect either engine to lose more...?' at the next bank revision, with a version bump.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F122",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L07.md:243 (Check note) with assessments/L07.json:85 (Q40 (a))",
+              "description": "Carried, not re-checked (former L07-F104): the instruction splits Q40 (a) into 'each engine in turn', but each engine's message still asks three things (what leaves with the head, what stays, what has to be undone and put right). It reads as one sorting task, so this is acceptable.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required; optionally split the three asks at the next bank revision.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F123",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q43 (b)",
+              "description": "Carried, not re-checked (former L07-F106): hard facing is still tested only by Q43 (b), a D1 unit item that joins two page sentences; O2's D2 demand rests on Q38, Q39 and Q41. Not a defect.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required; optionally add hard facing to a D2 item at the next bank revision.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F124",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q42 (a), Q40 (c), Q39 (b)",
+              "description": "Carried, not re-checked (former L07-F107): some sub-parts stay close to page text; another part of each item carries the reasoning.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required; watch these parts for recognition-only answers when scoring.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F125",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "curriculum.json L07-O1, L07-O3 with assessments/L07.json",
+              "description": "Carried, not re-checked (former L07-F110): still not covered by any essential criterion: O1's 'locate' and the names valve head, stem and spring; O3's overhead camshaft through rocker arms.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "Optional: add these to an essential criterion at the next bank revision, with a version bump.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F126",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-17T04:28:20+00:00",
+          "content_hash": "358333d942410da4d4455149c397ae62a0e6654a7fe074d6e13df4f6df9cc211",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "1a0bd80",
+            "focus": "both",
+            "notes": "Round 2 delta review of L07 at ab8a4ef, both focuses in one report: Gate A in depth (every changed line, the manifest mappings, and each changed page number checked on TM 9-8000 page images: pp. 3-4, 3-27, 3-28, 3-29, 4-16/4-17 and A-15); Gates B, C and D in depth for the changed material (orientation sentence, poppet paragraph, part 3 order, part 8 big picture and thrust plate, new tutor what-if, tutor prompt wording) and checked on the rendered page. Untouched material is covered by the approval; carried notes on it are marked 'unchanged, not re-checked'. The glossary is a separate artifact and was not reviewed."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "1a0bd80"
+          },
+          "sources_used": [
+            "tm-9-8000: page images of pp. 3-4 (para 3-2 d), 3-27 (para 3-12 a-d(1)), 3-28 (para 3-12 d(1)-(3), e, f; Figs. 3-47, 3-48), 3-29 (para 3-13 c), 4-16 and 4-17 (para 4-16 b(1)), A-15 (Definition of Terms 'Overhead Valve'); text layer for locating them",
+            "rendered page L07.html (footnotes as numbered on the page; orientation, part 3 and part 8 text)",
+            "repository files at ab8a4ef: lessons/L07.md, claims/L07.json, assessments/L07.json"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All round-1 fixes are in and correct. The thrust plate is now hedged ('usually') and limited to an engine with its camshaft in the block, which is what TM para 3-13 c on p. 3-29 says. The corrected footnote pages (3, 5, 6, 7) and the new footnotes (TM's broad use of 'overhead valve', p. 3-4 and p. A-15; 1300 F, p. 3-27) match the page images. The poppet etymology is gone, TM 9-8000 is named once so the bank wording connects, and the new part-8 what-if asks for a prediction the page does not state. Only notes remain: two small ledger tidy-ups and carried notes.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L07.md, Core mechanism, continued: driving and holding the camshaft, 'Holding it endwise' (pages/L07.html same sentence)",
+              "description": "'Its back-and-forth movement is taken by the thrust plate, a plate bolted to the front of the block' is now a flat statement about the camshaft. The approved text framed it as TM 9-8000's description; TM itself says 'usually'. The section also covers belt drives, which the lesson says are limited to overhead camshaft engines, and a plate bolted to the front of the block cannot hold a camshaft carried in the head. The lesson's own tutor note treats the thrust plate as a camshaft-in-block part, and the claim L07-C32 keeps 'usually'.",
+              "evidence": "TM 9-8000 para 3-13 c, p. 3-29: 'usually is taken up by the thrust plate'; claim L07-C32 text; lesson tutor note 'pushrod and thrust plate with the camshaft in the block'.",
+              "correction": "Restore the hedge and the scope, for example: 'On the army manual's engines, with the camshaft in the block, its back-and-forth movement is usually taken by the thrust plate, a plate bolted to the front of the block.' Keep the bearings sentence as it is.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L07-F111",
+              "round_found": 1,
+              "resolution": "Big picture and 'Holding it endwise' now say 'usually' and 'on an engine with its camshaft in the block'; TM p. 3-29 page image: 'usually is taken up by the thrust plate', bolted to the front of the engine block. Nothing is claimed for overhead camshafts. The figure's endwise panel draws a block, so it agrees.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Big picture and 'Holding it endwise' now say 'usually' and 'on an engine with its camshaft in the block'; TM p. 3-29 page image: 'usually is taken up by the thrust plate', bolted to the front of the engine block. Nothing is claimed for overhead camshafts. The figure's endwise panel draws a block, so it agrees."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L07.md References footnotes [^3], [^6], [^7] (and [^5]); claims L07-C03, L07-C04, L07-C16, L07-C46 citations",
+              "description": "Three new learner-visible footnotes give the wrong printed page. [^3] says TM paras 4-13 and 4-16 b(1) are on pp. 4-15 to 4-16, but 4-16 b(1) (throttle almost closed at idle, high vacuum) is on p. 4-17. [^6] puts the seat insert, interference fit and oven/dry-ice method on p. 3-28; all of para 3-12 c is on p. 3-27. [^7] puts para 3-12 d on p. 3-28, but the guide's 'few thousandths of an inch' fit and reason (1) are on p. 3-27 (reasons 2-3 and press-fit guides on p. 3-28). [^5] says pp. 3-27 to 3-28 for para 3-12 c, which is wholly on p. 3-27 (harmless overstatement). The ledger carries the same page errors (C03, C04 p. 3-28; C16 and C46 p. 4-16 for 4-16 b(1)), so the manifest's 'the locator is the claim's checked citation' copied them.",
+              "evidence": "Rendered page images: PDF page 102 is printed p. 3-27 and holds paras 3-12 a-c and the start of d; PDF page 127 is printed p. 4-17 and holds 4-15 and 4-16 a-b(2). Text layer places 4-13 on PDF page 125, printed p. 4-15.",
+              "correction": "[^3]: 'TM 9-8000 (1985), para 4-13, p. 4-15; para 4-16 b(1), p. 4-17.' [^6]: 'para 3-12 c, p. 3-27'. [^7]: 'para 3-12 d, pp. 3-27 to 3-28'. [^5]: 'para 3-12 c, p. 3-27'. Correct the same locators in L07-C03, L07-C04, L07-C16 and L07-C46.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L07-F112",
+              "round_found": 1,
+              "resolution": "Page images: para 3-12 c is wholly on p. 3-27; para 3-12 d and the start of reason (1) are on p. 3-27, the rest of (1), (2), (3) and press-fit guides on p. 3-28; para 4-16 b(1) is on p. 4-17. Footnotes 3, 5, 6, 7 and claims C02-C05, C16, C46 (4-16 b(1)), C55 now match. One leftover locator in C46 is reported as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Page images: para 3-12 c is wholly on p. 3-27; para 3-12 d and the start of reason (1) are on p. 3-27, the rest of (1), (2), (3) and press-fit guides on p. 3-28; para 4-16 b(1) is on p. 4-17. Footnotes 3, 5, 6, 7 and claims C02-C05, C16, C46 (4-16 b(1)), C55 now match. One leftover locator in C46 is reported as a note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L07.md, Core definitions, poppet valve sentence",
+              "description": "The approved text said 'TM 9-8000 says the word comes from that popping action'; the new text says 'The word comes from that popping action' as the lesson's own fact. Only TM gives this derivation among the catalogued sources (Heywood p. 15 names poppet valves but not the word's origin). General dictionaries, which are outside the catalogue and were not checked in this review, derive 'poppet' from the old word for a small doll or puppet, so the popping explanation may be a folk etymology. Either way, a word origin found in one practice manual should stay attributed.",
+              "evidence": "TM 9-8000 para 3-12 a, p. 3-27 (page image): 'derived from the popping action'. Approved text at 1a0bd80 attributed it to TM.",
+              "correction": "Restore the attribution: 'The army manual says the word comes from that popping action, and names three head shapes: mushroom, semitulip and tulip.' Keep footnote [^4].",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L07-F113",
+              "round_found": 1,
+              "resolution": "The etymology sentence is cut from lesson, page and C01; the poppet paragraph still reads well and keeps footnote 4.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The etymology sentence is cut from lesson, page and C01; the poppet paragraph still reads well and keeps footnote 4."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L07.md, Core mechanism, continued: why exhaust valves are built differently, conductivity bullet",
+              "description": "The table's own label 'steel iron' is no longer quoted, so '80 for steel' now reads as plain steel. 80 is the table's 'steel iron' entry; the conclusion (steels conduct hundreds to thousands of times better than air) holds for any steel value in the table's range, so nothing taught is wrong.",
+              "evidence": "OpenStax College Physics 2e, Table 14.3 (per ledger L07-C14): steel iron 80, stainless steel 14, air 0.023; 14/0.023 is about 600 and 80/0.023 about 3500.",
+              "correction": "Optional: 'gives in one unit 80 for iron and steel and 14 for stainless steel', or keep the table's wording in quotation marks.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L07-F114",
+              "round_found": 1,
+              "resolution": "Unchanged: the conductivity bullet still says '80 for steel'. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged: the conductivity bullet still says '80 for steel'. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L07.md, Overhead valve engine entry and exhaust valve big-picture paragraph (footnote placement)",
+              "description": "Two army-manual statements have no army-manual footnote in their own sentence. 'Overhead valve is also used ... in places by the army manual, for any valve in the head' ends with [^9] (Heywood only); TM's broad use (para 3-2 d and the Definition of Terms 'Overhead Valve', per L07-C18) is not in any footnote, and [^16] (para 2-18) is the narrow sense. 'The army manual gives its temperature as possibly over 1300 °F (704.4 °C); an engine textbook gives about 700 °C.[^9]' has only the Heywood note after it; the TM note [^11] is on the sentence before.",
+              "evidence": "Claim L07-C18 citations: para 3-2 d, p. 3-4 and Definition of Terms 'Overhead Valve' for the broad use; L07-C10: para 3-12 b, p. 3-27 for 1300 °F (page image: '13000F (704.40C)', the OCR's degree signs).",
+              "correction": "Add a footnote after 'in places by the army manual' citing TM 9-8000 para 3-2 d, p. 3-4, and Definition of Terms 'Overhead Valve'; put [^11] after '(704.4 °C)' as well.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L07-F115",
+              "round_found": 1,
+              "resolution": "New footnote after 'in places by the army manual' (page note 17: para 3-2 d, p. 3-4, and Definition of Terms, p. A-15; both checked on page images, A-15 defines an overhead valve as a valve in the head above the combustion chamber). The 1300 F sentence now carries the TM note (page note 11, para 3-12 b, p. 3-27, page image: in excess of 1300 F, 704.4 C).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "New footnote after 'in places by the army manual' (page note 17: para 3-2 d, p. 3-4, and Definition of Terms, p. A-15; both checked on page images, A-15 defines an overhead valve as a valve in the head above the combustion chamber). The 1300 F sentence now carries the TM note (page note 11, para 3-12 b, p. 3-27, page image: in excess of 1300 F, 704.4 C)."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "lessons/L07.md:19 with assessments/L07.json Q39 (a), Q42 (a) and lessons/L07.md:109, 115, 218",
+              "description": "The running text no longer names TM 9-8000: it says 'the army manual', and only footnote 1 gives the manual's number. The unchanged bank items Q39 (a) and Q42 (a) open with 'TM 9-8000 says', and the tutor prompts in the two-stroke problem, the layout practice and the Part 8 check also say 'TM 9-8000'. A learner who has not opened the footnote may not know which source is meant.",
+              "evidence": "Page: 'called here the army manual' (footnote 1 only); Q42 (a): 'TM 9-8000 says a flat-faced mechanical lifter'",
+              "correction": "Name the manual once in the body, e.g. 'a US army training manual of 1985, TM 9-8000, called here the army manual', so the bank wording stays valid without a version bump; and change the three tutor prompts to 'the army manual'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L07-F116",
+              "round_found": 1,
+              "resolution": "Orientation now reads 'a US army training manual of 1985, TM 9-8000, called here the army manual'; the two-stroke, layout-practice and part-8 learner prompts say 'the army manual'. The remaining 'TM 9-8000' mentions in the lesson file are in tutor-only expected answers and the misconception list, which are not on the learner page (checked on the rendered text).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Orientation now reads 'a US army training manual of 1985, TM 9-8000, called here the army manual'; the two-stroke, layout-practice and part-8 learner prompts say 'the army manual'. The remaining 'TM 9-8000' mentions in the lesson file are in tutor-only expected answers and the misconception list, which are not on the learner page (checked on the rendered text)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "Figures 'Lifters, as the manual draws them', 'Camshaft drives, as the manual draws them', 'Timing gears on a real engine', 'On a truck diesel' (shared photo-figures.js)",
+              "description": "Re-checked (former L07-F105), still present: the labels on manual drawings and photos are 13 units in a 680-unit-wide drawing and render at about 6.4 px at 375 px width. The hand-laid page softens it: these figures now sit in fold-outs with an open 'What each part does' list and an about line telling the reader to turn the phone or open the picture larger.",
+              "evidence": "Measured at 375x812: drawing 334 px wide, viewBox 680, smallest label 13 units, about 6.4 px",
+              "correction": "In the shared photo-figure code, scale the labels up at phone widths or open the picture full-width on tap; reported once for the site.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F117",
+              "round_found": 1,
+              "resolution": "Left on purpose (shared photo-figure code, a separate job). Carried.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Left on purpose (shared photo-figure code, a separate job). Carried."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Page part 3 (lessons/L07.md:57-62), figure 'Three spaces at a valve'",
+              "description": "The figure stands right after 'Three spaces meet at every valve.' and labels 'Space under the valve cover' before the list below it says what the valve cover is. This is better than the approved version, where the valve cover was defined only in the layouts list, but the term still appears one paragraph before its definition.",
+              "evidence": "Rendered order: one-line intro, then the figure with the valve-cover label, then the list that defines 'valve cover'",
+              "correction": "Optional: put the valve cover's definition into the one-line intro, or place the figure after the list of the three spaces.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L07-F118",
+              "round_found": 1,
+              "resolution": "On the rendered page the figure 'Three spaces at a valve' now comes after the list of spaces and the sentence that says what the valve cover is.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "On the rendered page the figure 'Three spaces at a valve' now comes after the list of spaces and the sentence that says what the valve cover is."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "Page part 8, figure 'Gears, chain and belt' (endwise panel) before 'Holding it endwise' (lessons/L07.md:214)",
+              "description": "Moving the figure after the tensioner paragraphs means sprocket, chain, belt and tensioner are defined first, as intended. The figure's endwise panel still labels 'Thrust plate' and says the plate takes the push about two paragraphs before the text defines the thrust plate. The panel explains itself well enough, so this is not a gap.",
+              "evidence": "Rendered order: tensioner paragraphs, figure (with 'Thrust plate'), timing marks, then 'Holding it endwise'",
+              "correction": "Optional: add a clause to the part's opening sentence, e.g. '...held endwise by a thrust plate bolted to the front of the block'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L07-F119",
+              "round_found": 1,
+              "resolution": "The part's big picture now says in plain words that the camshaft is held endwise, usually by a plate bolted to the front of the block, before the figure that labels the thrust plate.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The part's big picture now says in plain words that the camshaft is held endwise, usually by a plate bolted to the front of the block, before the figure that labels the thrust plate."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L07.md:147-171 (page part 6)",
+              "description": "Re-checked because the material moved (former L07-F108): part 6 is still the longest stop, but shorter than before, at about 670 words of text plus four figures (it was about 830), and it opens session 2.",
+              "evidence": "Word count of part 6's text on the rendered page, figures excluded: about 670",
+              "correction": "Optional: leave it as it is, or move the two photo figures into a fold-out so that the stop reads shorter.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F120",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' button 'Worked example: worn exhaust guide'; page pointer lessons/L07.md:88",
+              "description": "Re-checked because the pointer moved (former L07-F109): the button can still be pressed in part 3, a stop before the worked example. Its line says which way the gas goes on the exhaust stroke. The pointer, now just after the worked example, does not say the direction. No bank answer is given away.",
+              "evidence": "Figure line for the button: gas from the port goes up the guide on the exhaust stroke",
+              "correction": "Optional: hide the button until the learner reaches part 4, or keep it and ask the part-3 question before the learner explores the buttons.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F121",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json:35 (Q38 (a))",
+              "description": "Carried, not re-checked (former L07-F103): Q38 (a)'s 'Which engine would you expect to lose more' still presupposes a difference and supplies the method (leftover F049, first half). Its second half is resolved: the diesel-not-throttled reminder is on the page.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "Optional: reword to 'Would you expect either engine to lose more...?' at the next bank revision, with a version bump.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F122",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked (bank). Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked (bank). Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L07.md:243 (Check note) with assessments/L07.json:85 (Q40 (a))",
+              "description": "Carried, not re-checked (former L07-F104): the instruction splits Q40 (a) into 'each engine in turn', but each engine's message still asks three things (what leaves with the head, what stays, what has to be undone and put right). It reads as one sorting task, so this is acceptable.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required; optionally split the three asks at the next bank revision.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F123",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q43 (b)",
+              "description": "Carried, not re-checked (former L07-F106): hard facing is still tested only by Q43 (b), a D1 unit item that joins two page sentences; O2's D2 demand rests on Q38, Q39 and Q41. Not a defect.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required; optionally add hard facing to a D2 item at the next bank revision.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F124",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q42 (a), Q40 (c), Q39 (b)",
+              "description": "Carried, not re-checked (former L07-F107): some sub-parts stay close to page text; another part of each item carries the reasoning.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required; watch these parts for recognition-only answers when scoring.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F125",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "curriculum.json L07-O1, L07-O3 with assessments/L07.json",
+              "description": "Carried, not re-checked (former L07-F110): still not covered by any essential criterion: O1's 'locate' and the names valve head, stem and spring; O3's overhead camshaft through rocker arms.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "Optional: add these to an essential criterion at the next bank revision, with a version bump.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L07-F126",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked. Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked. Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L07.json L07-C46 citations (tm-9-8000)",
+              "description": "New this round. The ledger's TM locator for C46 still reads 'para 3-12 d(1) and e, p. 3-28'. Reason (1) begins on p. 3-27 and ends on p. 3-28, so this is inconsistent with C05, C55 and footnote 7, which now say pp. 3-27 to 3-28. The learner page is not affected.",
+              "evidence": "TM 9-8000 page images: reason (1) starts at the foot of p. 3-27 and continues at the top of p. 3-28.",
+              "correction": "Change the locator to 'para 3-12 d(1), pp. 3-27 to 3-28; para 3-12 e, p. 3-28'.",
+              "status": "open",
+              "id": "L07-F127",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L07.json L07-C03 and L07-C05 'note'",
+              "description": "New this round. These two claims had no note before, so the appended round-1 text begins with a stray ' | ' separator. This is cosmetic, but the ledger is public.",
+              "evidence": "C03 and C05 note fields begin with ' | Review round 1 fix (2026-12-16)'.",
+              "correction": "Drop the leading ' | ' in those two notes (or have the tool that appends notes skip the separator when the note is empty).",
+              "status": "open",
+              "id": "L07-F128",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L07.md, conductivity bullet ('80 for steel')",
+              "description": "Carried, unchanged (former L07-F114): 80 is the table's 'steel iron' entry. The conclusion holds for any steel value in the table.",
+              "evidence": "OpenStax College Physics 2e, Table 14.3 (as reported in round 1; not re-checked).",
+              "correction": "Optional: 'gives in one unit 80 for iron and steel and 14 for stainless steel', or quote the table's wording.",
+              "status": "open",
+              "id": "L07-F129",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "Figures 'Lifters, as the manual draws them', 'Camshaft drives, as the manual draws them', 'Timing gears on a real engine', 'On a truck diesel' (shared photo-figures.js)",
+              "description": "Carried, unchanged, not re-checked (former L07-F117): the labels on manual drawings and photos render at about 6 px at 375 px width. The fold-outs and parts lists soften this. Left on purpose as a site-wide job.",
+              "evidence": "Round 1 measurement; the shared code is unchanged.",
+              "correction": "In the shared photo-figure code, scale the labels up at phone widths or open the picture full-width on tap; reported once for the site.",
+              "status": "open",
+              "id": "L07-F130",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L07.md page part 6",
+              "description": "Carried, unchanged, not re-checked (former L07-F120): part 6 is still the longest stop, at about 670 words plus four figures.",
+              "evidence": "Round 1 count.",
+              "correction": "Optional: leave it, or move the two photo figures into a fold-out so that the stop reads shorter.",
+              "status": "open",
+              "id": "L07-F131",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' button 'Worked example: worn exhaust guide'",
+              "description": "Carried, unchanged, not re-checked (former L07-F121): the button can be pressed in part 3, a stop before the worked example. No bank answer is given away.",
+              "evidence": "Round 1 observation.",
+              "correction": "Optional: hide the button until part 4, or ask the part-3 question before the learner explores the buttons.",
+              "status": "open",
+              "id": "L07-F132",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q38 (a)",
+              "description": "Carried, not re-checked (former L07-F122): 'Which engine would you expect to lose more' presupposes a difference.",
+              "evidence": "Round 1 observation.",
+              "correction": "Optional: at the next bank revision, reword to 'Would you expect either engine to lose more...?' and bump the version.",
+              "status": "open",
+              "id": "L07-F133",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L07.md Check note with assessments/L07.json Q40 (a)",
+              "description": "Carried, not re-checked (former L07-F123): each engine's message still asks three things. It reads as one sorting task.",
+              "evidence": "Round 1 observation.",
+              "correction": "None required; optionally split the three asks at the next bank revision.",
+              "status": "open",
+              "id": "L07-F134",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q43 (b)",
+              "description": "Carried, not re-checked (former L07-F124): hard facing is tested only by a D1 unit item. Not a defect.",
+              "evidence": "Round 1 observation.",
+              "correction": "None required; optionally add hard facing to a D2 item at the next bank revision.",
+              "status": "open",
+              "id": "L07-F135",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L07.json Q42 (a), Q40 (c), Q39 (b)",
+              "description": "Carried, not re-checked (former L07-F125): some sub-parts stay close to the page text; another part of each item carries the reasoning.",
+              "evidence": "Round 1 observation.",
+              "correction": "None required; when scoring, watch these parts for answers that only recognise the page text.",
+              "status": "open",
+              "id": "L07-F136",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "curriculum.json L07-O1, L07-O3 with assessments/L07.json",
+              "description": "Carried, not re-checked (former L07-F126): no essential criterion covers O1's 'locate' with the names valve head, stem and spring, or O3's overhead camshaft through rocker arms.",
+              "evidence": "Round 1 observation.",
+              "correction": "Optional: add these to an essential criterion at the next bank revision, with a version bump.",
+              "status": "open",
+              "id": "L07-F137",
+              "round_found": 2
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-17T04:28:20+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "358333d942410da4d4455149c397ae62a0e6654a7fe074d6e13df4f6df9cc211",
+        "notes": "",
+        "open_findings": [
+          "L07-F114",
+          "L07-F117",
+          "L07-F120",
+          "L07-F121",
+          "L07-F122",
+          "L07-F123",
+          "L07-F124",
+          "L07-F125",
+          "L07-F126",
+          "L07-F127",
+          "L07-F128",
+          "L07-F129",
+          "L07-F130",
+          "L07-F131",
+          "L07-F132",
+          "L07-F133",
+          "L07-F134",
+          "L07-F135",
+          "L07-F136",
+          "L07-F137"
+        ]
+      }
     }
   ]
 }

@@ -1,17 +1,111 @@
 {
   "artifact": "L07",
-  "since": "5774cf8",
-  "note": "Small wording and record fixes left as notes by the last review round. 'since' is the commit holding the current approvals. No fact, number, unit, condition, result or step order changed; no term was added. Lesson lines reword what was already said so that, with every step closed, the premises stay visible and no visible line gives away what a closed step works out. Claim-record entries only correct a 'where' locator (or, for L09, a bank-item letter in the plan note) to the current heading, title or item; the claims' text, status and citations are unchanged.",
+  "since": "fdb65bd",
+  "note": "Round-2 fixes since fdb65bd, the commit recording review round 1. Thrust plate: 'usually', and only for an engine with its camshaft in the block (C32). Footnote pages corrected on the page images (3, 5, 6, 7) and in claims C02-C05, C16, C46, C55. The poppet etymology is cut (C01). New footnotes for the army manual's broad use of 'overhead valve' (33; C18) and for 1300 F (11; C10). TM 9-8000 named once in the orientation sentence (C56). Tutor prompts say 'the army manual'; the end-of-part what-if now asks about a fixed block as the chain wears (C29, C30). The thrust plate's job is given in plain words in the big picture, before the figure that labels it; on the page the three-spaces figure moved after the list that defines the valve cover.",
   "changes": [
     {
-      "text": "3. *Which way does the leak go?* During the exhaust stroke, exhaust gas is pushed up",
-      "framing": true,
-      "why": "Neutral lead: 'Which way does the gas go?' told the reader, before the step is opened, that what leaks is gas; the opening asks 'What leaks'."
+      "text": "comes from a US army training manual of 1985, TM 9-8000, called here the army manual",
+      "claims": [
+        "L07-C56"
+      ],
+      "why": "Round 1: names the manual once, so bank items that say 'TM 9-8000 says' connect to 'the army manual'."
     },
     {
-      "text": "4. *What does the leak do?* Burnt gas in the crankcase dirties the oil and has to b",
-      "framing": true,
-      "why": "Neutral lead: 'What does the leaked gas do?' gave away the same; same body."
+      "text": "pushed open along its stem and snaps shut. The army manual names three head shapes",
+      "claims": [
+        "L07-C01"
+      ],
+      "why": "Round 1: the etymology sentence is cut (one source only, possibly a folk etymology); nothing else used it."
+    },
+    {
+      "text": "3. The army manual gives three reasons for keeping a guide's fit close.",
+      "claims": [
+        "L07-C05",
+        "L07-C55"
+      ],
+      "why": "Round 1: tutor prompt says 'the army manual'."
+    },
+    {
+      "text": "2. Where could the lash be set on it, from the places the army manual gives?",
+      "claims": [
+        "L07-C22",
+        "L07-C44"
+      ],
+      "why": "Round 1: tutor prompt says 'the army manual'."
+    },
+    {
+      "text": "possibly over 1300 °F (704.4 °C).[^11] An engine textbook gives about 700 °C.[^9]",
+      "claims": [
+        "L07-C10"
+      ],
+      "why": "Round 1: the army manual's figure gets its own footnote (para 3-12 b, p. 3-27, page image checked)."
+    },
+    {
+      "text": "and in places by the army manual,[^33] for any valve in the head",
+      "claims": [
+        "L07-C18"
+      ],
+      "why": "Round 1: footnote for the army manual's broad use (para 3-2 d, p. 3-4; Definition of Terms 'Overhead Valve', p. A-15; page images checked)."
+    },
+    {
+      "text": "It also has to be held endwise, so that it does not slide back and forth along its length: on an engine with its camshaft in the block, a plate bolted to the front of the block usually does that.",
+      "claims": [
+        "L07-C32"
+      ],
+      "why": "Round 1: the thrust plate's job in plain words before the figure that labels it; 'usually' and the camshaft in the block, as para 3-13 c (p. 3-29) has it."
+    },
+    {
+      "text": "On an engine with its camshaft in the block, the **thrust plate**, a plate bolted to the front of the block, usually takes its back-and-forth movement.",
+      "claims": [
+        "L07-C32"
+      ],
+      "why": "Round 1: 'usually' restored and limited to the camshaft in the block (the plate bolts to the front of the block); nothing said about overhead camshafts."
+    },
+    {
+      "text": "*Tutor note:* ask one question that changes something: \"A chain stretches a little as it wears.",
+      "claims": [
+        "L07-C29",
+        "L07-C30"
+      ],
+      "why": "Round 1: the old what-if (a tensioner that does not push) is now shown by the figure's move; the new one asks what a fixed block would do as the chain stretches, from the tensioner's job of making up for stretch and wear. The second question says 'the army manual'."
+    },
+    {
+      "text": "[^3]: TM 9-8000 (1985), paras 4-13 and 4-16 b(1), pp. 4-15 and 4-17.",
+      "claims": [
+        "L07-C16",
+        "L07-C46"
+      ],
+      "why": "Round 1: para 4-16 b(1) is on p. 4-17 (page image checked)."
+    },
+    {
+      "text": "[^5]: TM 9-8000 (1985), para 3-12 c, p. 3-27.",
+      "claims": [
+        "L07-C02"
+      ],
+      "why": "Round 1: para 3-12 c is on p. 3-27 (page image checked)."
+    },
+    {
+      "text": "[^6]: TM 9-8000 (1985), para 3-12 c, p. 3-27; Heywood",
+      "claims": [
+        "L07-C03",
+        "L07-C04"
+      ],
+      "why": "Round 1: the insert, interference fit and fitting method are on p. 3-27 (page image checked)."
+    },
+    {
+      "text": "[^7]: TM 9-8000 (1985), para 3-12 d, pp. 3-27 to 3-28; Heywood",
+      "claims": [
+        "L07-C05",
+        "L07-C09"
+      ],
+      "why": "Round 1: para 3-12 d begins on p. 3-27 (page image checked)."
+    },
+    {
+      "text": "[^33]: TM 9-8000 (1985), para 3-2 d, p. 3-4, and Definition of Terms, 'Overhead Valve', p. A-15.",
+      "claims": [
+        "L07-C18"
+      ],
+      "why": "Round 1: new footnote, page images checked."
     }
   ]
 }

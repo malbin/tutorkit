@@ -11,6 +11,9 @@
    camshaft-drives: gear, chain and belt drives of a camshaft, turned together by one slider of crank angle (0 to 720 degrees). The
      camshaft's gear or sprocket has twice the teeth of the crankshaft's (20 and 40, as drawn), so its angle is half the crank angle.
      The links of the chain and the teeth of the belt move with the sprockets: the chain's length is a whole number of link pitches.
+     One press ("Pull, then push", chain panel): a chain one link longer than the loop, so that its slack shows, turns two crankshaft
+     turns with its tensioner backed away; the pulled side stays straight, the slack stays on the other side, and the tensioner comes
+     in and takes it up (slackModel below; tools/test_fig_l07_moves.py checks it).
    end-pivot-ohc: an overhead camshaft working a valve through a rocker arm pivoting at one end; the names are hidden until asked.
    Live captions (aria-live) change only when the state they describe changes, never on every frame. Every number a figure shows
    comes from the arithmetic written in this file; tools/test_fig_l07.py recomputes it in Python.
@@ -21,7 +24,7 @@
   "use strict";
   const K = window.FigureKit;
   if (!K) return;
-  const { el, h, part, attachLabels, partsKey } = K;
+  const { el, h, part, attachLabels, partsKey, oneMove } = K;
   const rad = d => d * Math.PI / 180;
   const MONO = { "font-family": "var(--mono)", fill: "var(--ink)" };
   const STILL = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -51,7 +54,12 @@
 .l7-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
 .l7-legend li { display: flex; align-items: center; gap: 6px; }
 .l7-legend svg { flex: none; width: 48px; height: 26px; }
-.np-on .fig-l7 .l7-btns, .np-on .fig-l7 .l7-cap { display: none !important; }
+.np-on .fig-l7 .l7-btns, .np-on .fig-l7 .l7-cap, .np-on .fig-l7 .l7-movebox { display: none !important; }
+.l7-movebox { margin: 2px 0 6px; }
+.l7-movebox .l7-btns { margin: 0 0 6px; }
+.l7-saybox { display: grid; }
+.l7-saybox > p { grid-area: 1 / 1; margin: 0; font-size: 14px; line-height: 1.4; border-left: 3px solid var(--brass); padding-left: 10px; }
+.l7-saybox > p[aria-hidden="true"] { visibility: hidden; }
 @media (min-width: 900px) { .fig-l7 .l7-panels.two { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
 `;
     (document.head || document.documentElement).appendChild(s);
@@ -901,6 +909,71 @@
   }
   const MODEL = driveModel();
   const TENSION = { chain: 3.1, belt: 2.7 };     // how far each tensioner's face is from the run's line: the roller's radius, half the belt's width
+  const STATION = 0.42;                          // where the tensioner presses: this share of the loose side's length up from the crankshaft sprocket
+  /* "Pull, then push": the shape of a chain one link longer than the loop (N + 1 pitches), the extra link drawn so that the slack
+     can be seen. The pulled side (the right run, from the camshaft sprocket down to the crankshaft sprocket) is always the straight
+     tangent line: the pull holds it tight. The loose side is laid out round the tensioner's face, a straight piece of length 2 * half
+     at offset mo from the loose side's straight line (outward positive) centered at STATION: from the crankshaft sprocket the chain
+     leaves along the tangent through the face's lower end E1, runs along the face, and from its upper end E2 along the tangent onto
+     the camshaft sprocket. Whatever the chain has beyond that path (the slack) is shared between the two free pieces, each drawn as a
+     curve bowing outward whose length is its straight length plus its share. Every link stays on the path at a whole number of
+     pitches from the first, so the links on each sprocket stay in its teeth: on the crankshaft sprocket at the same angles as the
+     drawing's chain, on the camshaft sprocket one tooth further round (the extra link). */
+  function slackModel(m) {
+    const { r1, r2, D, beta, Lt } = m, p = m.pitch, Lc = (m.N + 1) * p, half = 17;
+    const A2 = [r2 * Math.cos(beta), -D + r2 * Math.sin(beta)], A1 = [r1 * Math.cos(beta), r1 * Math.sin(beta)];
+    const S1 = [-r1 * Math.cos(beta), r1 * Math.sin(beta)], S2 = [-r2 * Math.cos(beta), -D + r2 * Math.sin(beta)];
+    const u = [(S2[0] - S1[0]) / Lt, (S2[1] - S1[1]) / Lt], nOut = [u[1], -u[0]];
+    const TAU = 2 * Math.PI, dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    // the angle (screen, clockwise from the right) where the chain leaves the crankshaft sprocket for point P, or reaches the camshaft's
+    function tan1(P) { const d = Math.hypot(P[0], P[1]); if (d <= r1) return NaN; let f = Math.atan2(P[1], P[0]) - Math.acos(r1 / d); while (f < beta) f += TAU; while (f > beta + TAU) f -= TAU; return f; }
+    function tan2(P) { const q = [P[0], P[1] + D], d = Math.hypot(q[0], q[1]); if (d <= r2) return NaN; let f = Math.atan2(q[1], q[0]) + Math.acos(r2 / d); f = ((f % TAU) + TAU) % TAU; return f; }
+    const onRun = (t, mo) => [S1[0] + u[0] * Lt * t + nOut[0] * mo, S1[1] + u[1] * Lt * t + nOut[1] * mo];
+    function frame(mo) {                        // the path with no slack through the face at offset mo
+      const M = onRun(STATION, mo), E1 = [M[0] - u[0] * half, M[1] - u[1] * half], E2 = [M[0] + u[0] * half, M[1] + u[1] * half];
+      const f1 = tan1(E1), f2 = tan2(E2), B1 = [r1 * Math.cos(f1), r1 * Math.sin(f1)], B2 = [r2 * Math.cos(f2), -D + r2 * Math.sin(f2)];
+      const len = Lt + r1 * (f1 - beta) + dist(B1, E1) + 2 * half + dist(E2, B2) + r2 * (TAU + beta - f2);
+      return { M, E1, E2, f1, f2, B1, B2, len: isNaN(len) ? Infinity : len };
+    }
+    // the offset between near (path shorter than want) and far (longer, or impossible) where the path is exactly want long
+    const solve = (near, far, want) => { for (let i = 0; i < 80; i++) { const c = (near + far) / 2; if (frame(c).len < want) near = c; else far = c; } return (near + far) / 2; };
+    const mTaut = solve(0, -40, Lc);            // inward: the tensioner pressing in, the chain tight all round
+    const mFree = solve(0, 40, m.L + 0.5 * p);  // outward: the loose side hanging out, the face not yet touching
+    // a straight piece, or a curve from P0 to P1 bowing outward by its share of slack (a quadratic curve, length found by tabulation)
+    function piece(P0, P1, extra) {
+      const L0 = dist(P0, P1), w = [(P1[0] - P0[0]) / L0, (P1[1] - P0[1]) / L0], no = [w[1], -w[0]];
+      if (!(extra > 1e-6)) return { len: L0, at: s => { const t = Math.max(0, Math.min(1, s / L0)); return { x: P0[0] + (P1[0] - P0[0]) * t, y: P0[1] + (P1[1] - P0[1]) * t, tx: w[0], ty: w[1] }; } };
+      const table = k => { const C = [(P0[0] + P1[0]) / 2 + no[0] * k, (P0[1] + P1[1]) / 2 + no[1] * k], acc = [0]; let prev = P0;
+        const pt = t => [(1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * C[0] + t * t * P1[0], (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * C[1] + t * t * P1[1]];
+        for (let i = 1; i <= 64; i++) { const q = pt(i / 64); acc.push(acc[i - 1] + dist(prev, q)); prev = q; }
+        return { C, pt, acc }; };
+      let lo = 0, hi = 3 * L0, tb;
+      for (let i = 0; i < 50; i++) { const k = (lo + hi) / 2; tb = table(k); if (tb.acc[64] < L0 + extra) lo = k; else hi = k; }
+      tb = table((lo + hi) / 2);
+      const len = tb.acc[64];
+      return { len, at: s => {
+        s = Math.max(0, Math.min(len, s));
+        let i = 1; while (i < 64 && tb.acc[i] < s) i++;
+        const t = (i - 1 + (s - tb.acc[i - 1]) / Math.max(1e-9, tb.acc[i] - tb.acc[i - 1])) / 64, q = tb.pt(t);
+        const dx = 2 * (1 - t) * (tb.C[0] - P0[0]) + 2 * t * (P1[0] - tb.C[0]), dy = 2 * (1 - t) * (tb.C[1] - P0[1]) + 2 * t * (P1[1] - tb.C[1]), dl = Math.hypot(dx, dy) || 1;
+        return { x: q[0], y: q[1], tx: dx / dl, ty: dy / dl };
+      } };
+    }
+    function arc(cxy, r, a0, a1) { return { len: r * (a1 - a0), at: s => { const a = a0 + s / r; return { x: cxy[0] + r * Math.cos(a), y: cxy[1] + r * Math.sin(a), tx: -Math.sin(a), ty: Math.cos(a) }; } }; }
+    // the whole loop for the face at offset mo: pieces in the order of travel, starting at the top of the pulled side (as loopAt)
+    function shape(mo) {
+      const F = frame(mo), slack = Math.max(0, Lc - F.len), l1 = dist(F.B1, F.E1), l2 = dist(F.E2, F.B2);
+      const parts = [piece(A2, A1, 0), arc([0, 0], r1, beta, F.f1), piece(F.B1, F.E1, slack * l1 / (l1 + l2)), piece(F.E1, F.E2, 0),
+        piece(F.E2, F.B2, slack * l2 / (l1 + l2)), arc([0, -D], r2, F.f2, TAU + beta)];
+      const total = parts.reduce((a, q) => a + q.len, 0);
+      return { F, slack, parts, total, at(s) {
+        s = ((s % Lc) + Lc) % Lc;
+        for (const q of parts) { if (s <= q.len) return q.at(s); s -= q.len; }
+        return parts[parts.length - 1].at(parts[parts.length - 1].len);
+      } };
+    }
+    return { Lc, half, u, nOut, onRun, frame, shape, mTaut, mFree, N1: m.N + 1 };
+  }
   // a gear or sprocket outline: count teeth of pitch radius r, the first tooth centered at screen angle a0 (clockwise from the right)
   function toothPath(r, count, a0, depth) {
     const d = 2 * Math.PI / count, pts2 = [];
@@ -911,6 +984,8 @@
     return "M" + pts2.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" L") + " Z";
   }
   const DRIVE_W = 330, DRIVE_CX = 172;
+  const PULL_REST = "A chain bends freely, so it can only pull. Start the crankshaft turning with the tensioner backed away, and watch both sides of the chain.";
+  const PULL_DONE = "The crankshaft sprocket pulled the chain down on the right, so that side stayed tight and turned the camshaft. The left side carried no pull and stayed loose until the tensioner pressed on it and took up the slack.";
   function camshaftDrives(host) {
     host.classList.add("fig", "fig-l7");
     host.innerHTML = `<div class="l7-sticky"><div class="l7-slide"><label for="l7cd-${UID + 1}">Turn the crankshaft: <output data-r="deg">0</output>° (0° to 720° is two turns)</label>
@@ -920,11 +995,14 @@
       <p class="l7-cap" aria-live="polite" data-r="cap"></p>
       <div class="l7-panels">
         <div class="l7-panel"><h4>Gears</h4><div class="fig-engine" data-r="g"></div></div>
-        <div class="l7-panel"><h4>Chain</h4><div class="fig-engine" data-r="c"></div></div>
+        <div class="l7-panel"><h4>Chain</h4>
+          <div class="l7-movebox"><div class="l7-btns"><button type="button" data-m="pull">Start the crankshaft turning</button></div>
+            <div class="l7-saybox"><p aria-hidden="true">${PULL_DONE}</p><p aria-live="polite" data-r="said">${PULL_REST}</p></div></div>
+          <div class="fig-engine" data-r="c"></div></div>
         <div class="l7-panel"><h4>Belt (overhead camshaft engines)</h4><div class="fig-engine" data-r="b"></div></div>
         <div class="l7-panel"><h4>Holding the camshaft endwise (side view, front to the right)</h4><div class="fig-engine" data-r="t"></div></div></div>
       <ul class="l7-legend" aria-label="Key to the marks"><li><svg viewBox="0 0 36 20" aria-hidden="true"><line x1="18" y1="3" x2="18" y2="17" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>a timing mark, on each gear or sprocket</li></ul>
-      <p class="l7-note">Tooth counts (20 and 40) are chosen for the drawing. Meshing gears turn opposite ways; sprockets linked by a chain or belt turn the same way. The chain and belt are drawn without sag, and the tensioners are drawn as simple blocks and wheels. Play turns it slowly, not at engine speed.</p>`;
+      <p class="l7-note">Tooth counts (20 and 40) are chosen for the drawing. Meshing gears turn opposite ways; sprockets linked by a chain or belt turn the same way. Turned with the slider or the buttons, the chain and belt are drawn without sag, and the tensioners are drawn as simple blocks and wheels. Play turns it slowly, not at engine speed.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     const m = MODEL, cx = DRIVE_CX, cyG = 238, cyL = Math.round(m.r2 + m.D + 10);
     const geo = {};            // elements to update
@@ -976,7 +1054,7 @@
         for (let i = 0; i < m.N; i++) links.push(el("line", { x1: -2.7, y1: 0, x2: 2.7, y2: 0, stroke: "var(--panel)", "stroke-width": 1.8 }, run));
       }
       // the tensioner on the left (loose) run, pressing inward from outside
-      const a = loopAt(m, m.Lt + m.aC + m.Lt * 0.72), nx = -Math.cos(m.beta), ny = Math.sin(m.beta);
+      const a = loopAt(m, m.Lt + m.aC + m.Lt * STATION), nx = -Math.cos(m.beta), ny = Math.sin(m.beta);
       const ten = part(CUR.t, "tensioner", g), ang = Math.atan2(a.ty, a.tx) * 180 / Math.PI;
       if (kind === "chain") {
         // a rubbing block on the outside of the run, its face against the rollers (radius 3.1, centered on the run's line)
@@ -990,16 +1068,16 @@
       }
       el("g", { "data-dir": "x" }, g);
       // labels
-      const P = (x, y) => [cx + x, cy + y], right = loopAt(m, m.Lt * 0.5), left = loopAt(m, m.Lt + m.aC + m.Lt * 0.3);
+      const P = (x, y) => [cx + x, cy + y], right = loopAt(m, m.Lt * 0.5), left = loopAt(m, m.Lt + m.aC + m.Lt * 0.22);
       lab(svg, "camshaft", P(-6, -m.D + 6), 80, cy - m.D + 4, "Camshaft", "end");
       lab(svg, "crankshaft", P(-5, 3), 80, cy + 6, "Crankshaft", "end");
       lab(svg, "sprocket", P(m.r2 * 0.7, -m.D - m.r2 * 0.7), 264, cy - m.D - m.r2 * 0.7 - 8, "Sprocket", "start");
       lab(svg, kind === "chain" ? "chainT" : "beltT", P(right.x, right.y), 264, cy + right.y - 24, kind === "chain" ? ["Timing", "chain"] : ["Timing", "belt"], "start");
       lab(svg, "pullSide", P(loopAt(m, m.Lt * 0.8).x, loopAt(m, m.Lt * 0.8).y), 264, cy + loopAt(m, m.Lt * 0.8).y + 4, ["pulling", "side"], "start");
-      lab(svg, "looseSide", P(left.x, left.y), 80, cy + left.y + 6, ["loose", "side"], "end");
+      lab(svg, "looseSide", P(left.x, left.y), 80, cy + left.y + 6, "loose side", "end");
       lab(svg, "tensioner", P(a.x + nx * (kind === "chain" ? 11 : 14), a.y + ny * (kind === "chain" ? 11 : 14)), 68, cy + a.y - 2, "Tensioner", "end");
       attachLabels(svg, R(box), VP);
-      return { g, links, camR, crR, ph1, ph2, kind };
+      return { g, svg, run, ten, links, camR, crR, ph1, ph2, kind, ang };
     }
     geo.chain = loopPanel("c", "chain");
     geo.belt = loopPanel("b", "belt");
@@ -1066,6 +1144,81 @@
       const d = b.dataset.act === "fwd" ? 90 : -90;
       render((((theta + d) % 720) + 720) % 720);
     });
+    // ---- "Pull, then push" (chain panel): one press, two crankshaft turns, the drawing's own sprockets turning at 2 : 1
+    const SM = slackModel(m), CH = geo.chain, OFF = TENSION.chain, GAP = 22, TT = 9000;
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, CH.g);
+    layer.style.display = "none";
+    const mv = el("g", {}, layer);
+    const mLine = el("path", { fill: "none", stroke: "var(--ink)", "stroke-width": 1.4, "stroke-linejoin": "round" }, mv);
+    const mRollers = [];
+    for (let i = 0; i < SM.N1; i++) mRollers.push(el("circle", { r: 3.1, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.4 }, mv));
+    const mTen = el("rect", { x: 0, y: 0, width: 30, height: 12, rx: 2, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 1.6 }, mv);
+    // the pull: an arrow beside the pulled side, the way the chain moves; and the word "loose" beside the loose side
+    const A2 = [m.r2 * Math.cos(m.beta), -m.D + m.r2 * Math.sin(m.beta)], A1 = [m.r1 * Math.cos(m.beta), m.r1 * Math.sin(m.beta)];
+    const w = [(A1[0] - A2[0]) / m.Lt, (A1[1] - A2[1]) / m.Lt], nR = [w[1], -w[0]];
+    const onPull = (t, o) => [A2[0] + w[0] * m.Lt * t + nR[0] * o, A2[1] + w[1] * m.Lt * t + nR[1] * o];
+    const pullG = el("g", {}, mv), [p0, p1] = [onPull(0.3, 13), onPull(0.64, 13)];
+    arrow(pullG, p0[0], p0[1], p1[0], p1[1], { width: 1.8, head: 8 });
+    const pullT = T(pullG, onPull(0.47, 24)[0], onPull(0.47, 24)[1] - 4, "");
+    ["pulled", "tight"].forEach((s, i) => { const sp = el("tspan", { x: pullT.getAttribute("x"), dy: i ? 14 : 0 }, pullT); sp.textContent = s; });
+    const lp = SM.onRun(0.8, 34), looseT = T(mv, lp[0], lp[1] + 4, "loose", FS, { "text-anchor": "end" });
+    const stillParts = () => [CH.run, CH.ten, ...CH.svg.querySelectorAll(".l7-lab")];
+    const clamp = v => Math.max(0, Math.min(1, v)), ease = v => 0.5 - 0.5 * Math.cos(Math.PI * clamp(v));
+    let th0 = 0, starting = false;
+    const said = host.querySelector('[data-r="said"]');
+    function pose(th, mo, tm) {                  // crank angle th; the loose side laid round a face at offset mo; the tensioner at tm
+      CH.crR.setAttribute("transform", `rotate(${th.toFixed(3)})`); CH.camR.setAttribute("transform", `rotate(${camAngle(th).toFixed(3)})`);
+      const sh = SM.shape(mo), s0 = m.r1 * rad(th), d = [];
+      mRollers.forEach((c, i) => { const q = sh.at(s0 + i * m.pitch); c.setAttribute("cx", q.x.toFixed(2)); c.setAttribute("cy", q.y.toFixed(2)); });
+      for (let s = 0; s <= SM.Lc; s += 2) { const q = sh.at(s); d.push(q.x.toFixed(2) + "," + q.y.toFixed(2)); }
+      mLine.setAttribute("d", "M" + d.join(" L") + " Z");
+      const P = SM.onRun(STATION, tm);
+      mTen.setAttribute("transform", `translate(${P[0].toFixed(2)} ${P[1].toFixed(2)}) rotate(${CH.ang.toFixed(3)}) translate(-15 ${-(OFF + 12)})`);
+      layer.dataset.crank = th.toFixed(3); layer.dataset.mo = mo.toFixed(3); layer.dataset.tm = tm.toFixed(3);
+      // the readout follows the move (whole degrees, 0 to 720 as on the slider); the slider and theta stay put until the move clears
+      const shown = ((Math.round(th) % 720) + 720) % 720;
+      out.textContent = String(shown);
+      read.textContent = `Crankshaft ${shown}°. Camshaft ${fmt(camAngle(shown), 1)}°. Timing marks: ${lined(shown) ? "lined up" : "not lined up"}.`;
+    }
+    // with reduced motion the shared helper shows only the end (frame(1)) and holds it; this figure holds it longer and shows the
+    // loose state first, for the first half of the hold, then the end state with the closing sentence
+    let still = false, t0 = 0;
+    const STILL_HOLD = 4400;
+    const opts = {
+      T: TT,
+      start: () => {
+        still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        opts.hold = still ? STILL_HOLD : undefined; t0 = performance.now();
+        // the reader has taken the figure over: a slide of its slider says so to the page (which then never starts Play by itself)
+        // and stops Play; the move's own listener ignores this one
+        starting = true; slider.dispatchEvent(new Event("input", { bubbles: true })); starting = false;
+        said.textContent = PULL_REST; th0 = theta;                              // a second press starts again from the opening line
+      },
+      frame: p => {
+        if (still && performance.now() - t0 < STILL_HOLD / 2) {                // the loose state: tensioner backed away, slack on the loose side
+          pose(th0, SM.mFree, SM.mFree + GAP);
+          mv.style.opacity = "1"; pullG.style.opacity = "1"; looseT.style.opacity = "1";
+          stillParts().forEach(n => { n.style.opacity = "0"; });
+          return;
+        }
+        if (still && said.textContent !== PULL_DONE) said.textContent = PULL_DONE;
+        const fin = clamp(p / 0.05), q = clamp((p - 0.05) / 0.87);
+        const th = th0 + 720 * (q - Math.sin(2 * Math.PI * q) / (2 * Math.PI));   // starts from rest and comes to rest, two turns on
+        const push = ease((p - 0.5) / 0.26), mo = SM.mFree + (SM.mTaut - SM.mFree) * push;
+        const tm = p < 0.5 ? SM.mFree + GAP * (1 - ease((p - 0.4) / 0.1)) : mo;
+        pose(th, mo, tm);
+        mv.style.opacity = fin.toFixed(3);
+        pullG.style.opacity = clamp((p - 0.07) / 0.05).toFixed(3);
+        looseT.style.opacity = Math.min(clamp((p - 0.07) / 0.05), 1 - clamp((p - 0.5) / 0.06)).toFixed(3);
+        const lo = parseFloat(layer.style.opacity), o = isNaN(lo) ? 1 : lo;     // as the move fades out, the drawing fades back in
+        stillParts().forEach(n => { n.style.opacity = (1 - fin * o).toFixed(3); });
+      },
+      clear: () => { stillParts().forEach(n => { n.style.opacity = ""; }); render(theta); },
+      done: () => still ? PULL_REST : PULL_DONE,                              // with reduced motion the closing sentence comes with the end state
+    };
+    const move = oneMove(host, host.querySelector('[data-m="pull"]'), said, layer, opts);
+    slider.addEventListener("input", () => { if (!starting) move.stop(); });
+    host.querySelectorAll("button[data-act]").forEach(b => b.addEventListener("click", () => move.stop()));
     if (STILL) playB.hidden = true;
     render(0);
     keyBox(host, VP, ["gearsT", "sprocket", "chainT", "beltT", "tensioner", "pullSide", "looseSide", "camshaft", "crankshaft", "thrustPlate", "gearFace", "blockFront"]);

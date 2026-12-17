@@ -1,6 +1,88 @@
 {
   "artifact": "FIG-L07",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+  "since": "fdb65bd",
+  "note": "Round-2 fixes since fdb65bd, the commit recording review round 1. The note no longer says the chain is always drawn without sag (C18). With reduced motion the move shows the loose state first, then the end state with the closing sentence, inside the figure and without changing figure-kit.js (C26). The readout follows the crankshaft angle during the move; the slider stays put (C26). The three-spaces figure's after_text follows its new place after the list of spaces (placement only).",
+  "changes": [
+    {
+      "text": "Turned with the slider or the buttons, the chain and belt are drawn without sag",
+      "claims": [
+        "FIG-L07-C18"
+      ],
+      "why": "Round 1: limited to what is true; the move draws the slack."
+    },
+    {
+      "text": "// the readout follows the move",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Round 1: the readout follows the move."
+    },
+    {
+      "text": "const shown = ((Math.round(th) % 720) + 720) % 720;",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Round 1: whole degrees, 0 to 720 as on the slider."
+    },
+    {
+      "text": "read.textContent = `Crankshaft ${shown}°. Camshaft ${fmt(camAngle(shown), 1)}°.",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Round 1: same readout words as the slider's, from the angle the move draws; the camshaft at half."
+    },
+    {
+      "text": "// with reduced motion the shared helper shows only the end",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Round 1: reduced motion shows the loose state, then the end state."
+    },
+    {
+      "text": "let still = false, t0 = 0;",
+      "framing": true,
+      "why": "Interaction code for the reduced-motion sequence; no fact."
+    },
+    {
+      "text": "const STILL_HOLD = 4400;",
+      "framing": true,
+      "why": "Timing of the reduced-motion hold (milliseconds); no fact."
+    },
+    {
+      "text": "opts.hold = still ? STILL_HOLD : undefined; t0 = performance.now();",
+      "framing": true,
+      "why": "Timing of the reduced-motion hold; no fact."
+    },
+    {
+      "text": "if (still && performance.now() - t0 < STILL_HOLD / 2) {",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Round 1: the loose state with reduced motion, for the first half of the hold."
+    },
+    {
+      "text": "pose(th0, SM.mFree, SM.mFree + GAP);",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Round 1: the loose state is the move's own starting pose: slack on the loose side, tensioner backed away."
+    },
+    {
+      "text": "mv.style.opacity = \"1\"; pullG.style.opacity = \"1\"; looseT.style.opacity = \"1\";",
+      "framing": true,
+      "why": "Drawing code: the move's words shown in the loose state; no fact."
+    },
+    {
+      "text": "stillParts().forEach(n => { n.style.opacity = \"0\"; });",
+      "framing": true,
+      "why": "Drawing code: the still chain hidden under the move; no fact."
+    },
+    {
+      "text": "if (still && said.textContent !== PULL_DONE) said.textContent = PULL_DONE;",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Round 1: the closing sentence comes with the end state under reduced motion."
+    }
+  ]
 }
