@@ -1807,6 +1807,137 @@
           "L05-F076"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T00:21:42+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T00:21:42+00:00",
+          "content_hash": "a2d0d14406e52e4adfcabb932cd4b3ac9bc14c158ec09e17408d64b0d060d65b",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "6c8ff82",
+            "notes": "Delta review of L05 at 284953f (diff since 6c8ff82: three reworded sentences in lessons/L05.md and pages/L05.html, C03 text and C11 locator in claims/L05.json), one reviewer covering both focuses (no second reviewer named for this round), so every leftover note is carried. All four gates examined on the changed lines. Each sentence read in its paragraph as a learner who has done Lessons 1 to 4. (1) L05.md:29 'The parts driven at half the crankshaft's speed are in a different place: the camshaft and what it works, such as the valves.' True (camshaft at half speed, TM para 2-9) and no longer an 'only' claim; the next bullet gives the valve states at each TDC, so the learner still gets what tells the two TDCs apart. (2) L05.md:118 'With its 145° push, the army manual says, it happens in every four-stroke engine with more than four cylinders.' Now a full sentence; matches TM para 2-15 b (145 degrees on p. 2-17, the more-than-four rule on p. 2-18, text layer read with its page markers). (3) L05.md:140 'one cylinder is ending its compression stroke and the other its exhaust stroke. The camshaft and the valves show which is which.' True at the moment described (both at TDC), consistent with step 4 just above, with the Prerequisites bullet and with the worked example (cylinder 6 at TDC on the exhaust stroke beside cylinder 1); it removes the double meaning of 'stroke'. Leak check against Q26, Q27, Q28 (read in assessments/L05.json): none of the sentences gives a five- or twelve-cylinder spacing, a 130-degree push result, the fewest-cylinders answer, the flywheel comparison, or Q28's cylinder 5 / 360-degree recovery. The pointer to camshaft and valves was already implicit in the approved wording ('as does everything driven at half the crankshaft's speed') and in the Prerequisites valve states, which Q28(c) is meant to build on; Q28 still needs the firing-order computation and the recovery step. The served page (http://localhost:8765/l05-page/L05.html) carries the three new sentences and none of the old ones. Change manifest mappings checked: C03 supports sentences 1 and 3's camshaft clause; C03 and C29 support the partner sentence; C11 supports the overlap sentence. Earlier findings resolved (not recorded in verified_previous, since this is a new cycle): F073 (the partner sentence now says which strokes), F074 (the lesson and C03 text no longer say 'only'; the C03 note still does, new note), F075 (the overlap sentence has its verb), F076 (C11 locator now pp. 2-17 to 2-18, confirmed in the text layer). Not done: TM pages not viewed as page images this round (the claims here are unchanged facts, and the page-number check used the text layer's page markers); tests, study.py validate and lesson_page.py check not re-run by this reviewer."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "6c8ff82"
+          },
+          "sources_used": [
+            "tm-9-8000: para 2-15 b, pp. 2-17 to 2-18 (text layer with page markers): power stroke reduced to about 145 degrees on p. 2-17; 'more than four cylinders, the power strokes overlap' and the six's 25-degree overlap on p. 2-18"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The three reworded sentences are clear, true and consistent with the rest of Lesson 5, and give away nothing of Q26, Q27 or Q28. F073, F074, F075 and F076 are resolved. Two new notes: in the partner paragraph 'That is why...' now follows the camshaft sentence rather than the reason it refers to, and C03's ledger note still carries the 'only' the text dropped.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L05.md:140 (Pistons that move together, paragraph after step 4); pages/L05.html:143",
+              "description": "With the new sentence inserted, 'That is why the crankshaft's position alone cannot tell you which of the two is about to fire' now follows 'The camshaft and the valves show which is which.', so 'That' first reads as pointing at the camshaft sentence, whereas the reason is the sentence before it (same piston place, different strokes). A learner after Lessons 1 to 4 can still follow it; the order costs a moment of rereading.",
+              "evidence": "Sentence order at L05.md:140: '...the other its exhaust stroke. The camshaft and the valves show which is which. That is why...'",
+              "correction": "Optional: swap the last two sentences ('...the other its exhaust stroke. That is why the crankshaft's position alone cannot tell you which of the two is about to fire; the camshaft and the valves show which is which.').",
+              "status": "open",
+              "id": "L05-F077",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L05.json L05-C03 note",
+              "description": "C03's text dropped 'only' to match the lesson, but its note still ends 'so only camshaft-speed parts differ between the two TDCs', the strict 'only' claim former F074 pointed at (belt-driven accessories at other ratios also sit at a different angle). Ledger wording only; the learner page is right.",
+              "evidence": "claims/L05.json C03 note, last chain sentence; diff since 6c8ff82 changes the text field only.",
+              "correction": "Reword the note, e.g. 'so the camshaft-speed parts are the ones that keep time with the cycle and differ between the two TDCs'.",
+              "status": "open",
+              "id": "L05-F078",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "assessments/L05.json:126 (Q29 (b) third criterion); claims/L05.json:925 (C46 note)",
+              "description": "Carried, not re-checked (former L05-F064): (via L05-F052, repeating L05-F046) The parenthesis says cylinder 3's exhaust valve 'may already be starting to open' at BDC. By the lesson's own model the push ends when the exhaust valve opens, at 145 degrees after TDC in TM's example (50-60 degrees before BDC in Heywood's engines), so at BDC it is already open, not possibly starting. The hedge understates; a learner who says 'its exhaust valve is already open' is right and must not be marked down.",
+              "evidence": "Leftover L05-F064 from the previous cycle; material not touched by the diff since 6c8ff82.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "L05-F079",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L05.md:61 (In the shop box after the layout list)",
+              "description": "Carried, not re-checked (former L05-F066): (via L05-F053, earlier L05-F048) The sentence first tells the learner to 'see whether the cylinders stand in one row, and count them', then says the cylinders 'are out of sight' on an assembled engine. Read in order, it contradicts itself and may leave a novice unsure whether checking is possible.",
+              "evidence": "Leftover L05-F066 from the previous cycle; material not touched by the diff since 6c8ff82.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "L05-F080",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L05.json Q26",
+              "description": "Carried, not re-checked (former L05-F067): (via L05-F054, earlier L05-F049) Q26 is a four-part unit item spanning two objectives (names, a computation, and an explanation of why several cylinders). It is valid, but in chat it is four questions; METHOD asks for one question per message.",
+              "evidence": "Leftover L05-F067 from the previous cycle; material not touched by the diff since 6c8ff82.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "L05-F081",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L05.md:243 (Check for understanding) and :214 (On your own tutor note)",
+              "description": "Carried, not re-checked (former L05-F068): (via L05-F055, earlier L05-F050) The note says the page works out which pistons are at BDC 'only for the in-line four'. On the same V-8, the On your own q3 expected answer puts cylinder 7 at 180 degrees after its TDC (BDC, end of the power stroke). That is the same step as the cylinder-3 half of Q29(b). A tutor walking through q3 rehearses half of Q29(b) on this engine, though without the word BDC and counting from cylinder 1 rather than 5.",
+              "evidence": "Leftover L05-F068 from the previous cycle; material not touched by the diff since 6c8ff82.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "L05-F082",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L05.md:224 (V-type figure pointer); visuals/l05-figures.js layouts()",
+              "description": "Carried, not re-checked (former L05-F069): (via L05-F056, earlier L05-F051) The pointer asks the learner to look at the V-type drawing to see that the shared crankpin 'can point straight along only one bank at a time'. The drawing is static, with the crankpin drawn between the banks, so it points along neither bank. What the drawing does show is that the two pistons on the one crankpin sit at different heights. A novice may look for a crankpin pointing along a bank and not find one. The move also puts the pointer five parts after the figure.",
+              "evidence": "Leftover L05-F069 from the previous cycle; material not touched by the diff since 6c8ff82.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "L05-F083",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-17T00:21:43+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "a2d0d14406e52e4adfcabb932cd4b3ac9bc14c158ec09e17408d64b0d060d65b",
+        "notes": "",
+        "open_findings": [
+          "L05-F077",
+          "L05-F078",
+          "L05-F079",
+          "L05-F080",
+          "L05-F081",
+          "L05-F082",
+          "L05-F083"
+        ]
+      }
     }
   ]
 }
