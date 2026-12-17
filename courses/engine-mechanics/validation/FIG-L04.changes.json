@@ -1,173 +1,154 @@
 {
   "artifact": "FIG-L04",
-  "since": "9e5ee27",
-  "note": "Round 3 delta since 9e5ee27 (the commit that records review round 2). Changes: oil-control rails drawn against the film at their height, live line fits the drawing, the pushed-ahead oil stays on the wall, stale comment fixed (FIG-L04-F277, F279, F280); cylinder-seals practice sets reordered so 'rings and piston' is the first button, and the look text spelled 'practice' (F278; American spelling). Claim FIG-L04-C13 note added; C19 and C20 'where' fields name the new set order. A new test plays the oil-control figure for three cycles and checks every frame.",
+  "since": "ad0751e",
+  "note": "Oil-control correction since ad0751e (the commit that approves L04 and FIG-L04 after round 3): the 'nothing to scrape' live line and its state are removed; the drawing always has a little extra oil below the rails going down; the rail tips move smoothly after the bottom of the stroke; the comment phrase 'the film it leaves' is dropped. The about says the amounts of oil are simplified. Claim FIG-L04-C13's note corrected. The three-cycle test now checks every downstroke frame for oil to scrape and the normal line, and every frame for gaps, oil carried up and tip jumps.",
   "changes": [
     {
-      "text": "// under its lower edge. Moving up, the compression rings ride over the film and the oil ring's rails rest on it: nothing",
+      "text": "// oil from the crankcase wets the wall again, and the wall below each oil ring rail keeps a little more oil than that",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "// turning to go up, the oil the lower rail pushed ahead of it stays on the wall where it is",
+      "text": "// rail leaves, so the rails always have some extra oil to scrape going down",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "for (let y = Math.ceil(y0); y <= y0 + h && y <= VBH; y++) film[y] = Math.max(film[y], T_LOWER + ahead",
+      "text": "// simplified). All thicknesses",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "// each rail's tip rests on the film at its own height",
+      "text": "T_LOWER = 13, T_EXTRA = 2, T_OIL = 7",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "el(\"rect\", { x: GB + 4, y, width: WALL - t - GB - 4, height: 8, fill: \"var(--ink)\" }, orr);",
+      "text": "y <= py + 178 ? T_LOWER : y <= py + SKIRT ? T_LOWER + T_EXTRA : T_SPLASH;",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "const scraping = thick(p + 179, p + 185, T_LOWER) || thick(p + 143, p + 147, T_OIL);",
+      "text": "const RAMP = 12, tipT = [null, null];",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "Moving down over wall the rings have already wiped",
+      "text": "// turning to go up: where each ring stopped",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "the oil control ring's rails rest on the thin film. Oil",
+      "text": "if (dy < 0 && dir > 0) for (const [o, t] of SCRAPE) {",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "For now, practice only the rings and piston",
-      "framing": true,
-      "why": "Reading instruction; spelling only (American 'practice'), F278."
-    },
-    {
-      "text": "\"button\": \"Practice the names: rings and piston\"",
-      "claims": [
-        "FIG-L04-C20"
-      ],
-      "why": "Set moved to first place so the first button is the one the look text names (F278); its items are unchanged."
-    },
-    {
-      "text": "if (dy < 0 && ahead > 0.3) {",
+      "text": "const s = Math.floor(py + o), b = film[Math.min(VBH, s + RAMP + 1)];",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "const y0 = py + 178, h = 2 + 2 * ahead;",
+      "text": "if (b > t) for (let y = s + 1; y <= s + RAMP && y <= VBH; y++)",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "ahead = 0;",
+      "text": "// going up, the wall below each rail keeps a little more oil",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "for (const y of [p + 134, p + 170]) {",
+      "text": "if (dy < 0) for (let y = Math.ceil(ny + 142) + 1;",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "for (let yy = Math.ceil(y); yy <= Math.floor(y + 8); yy++) t = Math.min(t, film[yy]);",
+      "text": "if (y < ny + 170 || y > ny + 178) film[y] = Math.max(",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "const thick = (y0, y1, t) =>",
+      "text": "// where the film under it thickens, a rail's tip draws back at most 1 unit a frame",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "textContent = dir > 0 && !scraping",
+      "text": "t = tipT[i] = tipT[i] === null",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": ": dir > 0",
+      "text": "\"about\": \"The amounts of oil are simplified and not to scale",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "\"setup\": [\"[data-t=\\\"wet\\\"]\", \"[data-v=\\\"0\\\"]\"],",
+      "text": "// drawn as a short slope, so a rail riding up over it moves smoothly instead of jumping",
       "claims": [
-        "FIG-L04-C20"
+        "FIG-L04-C13"
       ],
-      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "{\"name\": \"Compression rings\", \"group\": 0, \"mark\": [\"topRing\", \"secondRing\"]",
+      "text": "// both rails always have some extra oil to scrape",
       "claims": [
-        "FIG-L04-C20"
+        "FIG-L04-C13"
       ],
-      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "{\"name\": \"Oil control ring\", \"group\": 0, \"mark\": [\"oilRing\"]",
+      "text": "// for a moment, but never stands clear of it); where it thins, the tip follows at once",
       "claims": [
-        "FIG-L04-C20"
+        "FIG-L04-C13"
       ],
-      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "{\"name\": \"Ring groove\", \"group\": 0, \"mark\": [\"groove\"]",
+      "text": "[p + 134, p + 170].forEach((y, i) => {",
       "claims": [
-        "FIG-L04-C20"
+        "FIG-L04-C13"
       ],
-      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     },
     {
-      "text": "{\"name\": \"Ring land\", \"group\": 0, \"mark\": [\"lands\"]",
+      "text": "side.querySelector('[data-r=\"state\"]').textContent = dir > 0",
       "claims": [
-        "FIG-L04-C20"
+        "FIG-L04-C13"
       ],
-      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
-    },
-    {
-      "text": "{\"name\": \"Piston skirt\", \"group\": 0, \"mark\": [\"skirt\"]",
-      "claims": [
-        "FIG-L04-C20"
-      ],
-      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+      "why": "Oil-control correction (round-3 review of FIG-L04): the 'nothing to scrape' live line is removed (TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping on the downstroke with no idle part). The drawing keeps a little more oil below each rail than that rail leaves (a drawing choice with no source; the about says the amounts are simplified), so the normal 'Moving down' line is true throughout; the film step where a ring stopped is a short slope and a rail tip draws back at most 1 unit a frame, so the tips move smoothly and never stand clear of the oil."
     }
   ]
 }

@@ -141,15 +141,15 @@ addEventListener("load", () => setTimeout(async () => {
     for (let v = 100; v >= 0; v -= 2) { setPos(v); await wait(20); }
     out.oilUp = readOil();
     // Play for three full cycles, checking every drawn frame: no gap between a rail's tip and the oil film at its height;
-    // a state line that fits the drawing (it says the rails scrape only while there is thicker oil just below a rail);
-    // no bead carried up under the lower rail.
+    // on every downstroke frame, extra oil just below both rails and the normal "Moving down" line; a state line that fits
+    // the direction; no bead carried up under the lower rail; no rail tip jumping from one frame to the next.
     const WALL = 470, filmPts = () => { const n = nums(osvg.querySelector('[data-part="oilFilm"] path').getAttribute("d")); const pts = []; for (let i = 0; i + 1 < n.length; i += 2) pts.push([n[i], n[i + 1]]); return pts; };
     const play = o.querySelector('[data-a="play"]');
-    const pl = { frames: 0, gaps: [], mismatches: [], beadsUp: [], turns: 0, maxGap: 0, scrapeFrames: 0, idleDownFrames: 0 };
-    let last = null, lastDir = 0;
+    const pl = { frames: 0, gaps: [], mismatches: [], beadsUp: [], turns: 0, maxGap: 0, downFrames: 0, jumps: [], maxJump: 0 };
+    let last = null, lastDir = 0, lastTips = null;
     play.click();
     const t0 = performance.now();
-    while (performance.now() - t0 < 17000) {
+    while (performance.now() - t0 < 20000) {
       await wait(16);
       const r = readOil(), pts = filmPts(), p = r.p;
       if (last !== null && Math.abs(p - last) < 1e-6) continue;
@@ -163,18 +163,25 @@ addEventListener("load", () => setTimeout(async () => {
         pl.maxGap = Math.max(pl.maxGap, gap);
         if (gap > 0.6) pl.gaps.push([Math.round(p), rail.y, +gap.toFixed(1)]);
       }
+      const tips = Object.fromEntries(r.rails.map(x => [Math.round(x.y), x.right]));   // 134: upper rail, 170: lower
+      if (lastTips) for (const k of [134, 170]) {
+        let j = Math.abs(tips[k] - lastTips[k]); if (!Number.isFinite(j)) j = 99;   // a missing rail counts as a jump
+        pl.maxJump = Math.max(pl.maxJump, j);
+        if (j > 1.5) pl.jumps.push([Math.round(p), +k, d, +j.toFixed(1)]);
+      }
+      lastTips = tips;
       const thickAt = (a, b, t) => pts.some(([x, y]) => y >= p + a && y <= p + b && WALL - x > t + 0.3);
-      const scraping = thickAt(179, 185, 13) || thickAt(143, 147, 7);
+      const scraping = thickAt(179, 185, 13) && thickAt(143, 147, 7);   // extra oil below the lower rail and below the upper
       const s = r.state;
-      const saysScrape = s.startsWith("Moving down: the rails"), saysIdle = s.includes("nothing to scrape"), saysUp = s.startsWith("Moving up");
-      if (saysScrape) pl.scrapeFrames++; if (saysIdle) pl.idleDownFrames++;
-      if ((saysScrape && !scraping) || (saysIdle && scraping) || (dp > 1 && saysUp) || (dp < -1 && (saysScrape || saysIdle)))
+      const saysScrape = s.startsWith("Moving down: the rails"), saysUp = s.startsWith("Moving up");
+      if (dp > 0) pl.downFrames++;
+      if ((dp > 0 && !(saysScrape && scraping)) || (dp < 0 && !saysUp) || s.includes("nothing to scrape"))
         pl.mismatches.push([Math.round(p), +dp.toFixed(1), scraping, s.slice(0, 40)]);
       if (dp < -1 && r.beads.some(b => b.top >= 178)) pl.beadsUp.push(Math.round(p));
     }
     play.click();
-    out.oilPlay = Object.assign(pl, { gaps: pl.gaps.slice(0, 10), mismatches: pl.mismatches.slice(0, 10), beadsUp: pl.beadsUp.slice(0, 10),
-      nGaps: pl.gaps.length, nMismatches: pl.mismatches.length, nBeadsUp: pl.beadsUp.length });
+    out.oilPlay = Object.assign(pl, { gaps: pl.gaps.slice(0, 10), mismatches: pl.mismatches.slice(0, 10), beadsUp: pl.beadsUp.slice(0, 10), jumps: pl.jumps.slice(0, 10),
+      nJumps: pl.jumps.length, nGaps: pl.gaps.length, nMismatches: pl.mismatches.length, nBeadsUp: pl.beadsUp.length });
   }
   const pre = document.createElement("pre"); pre.id = "l4result"; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
 }, 800));
@@ -308,15 +315,15 @@ class Move(unittest.TestCase):
             self.assertNotIn(y, up["filmRects"])                                  # no oil strip drawn under a rail on the way up
         self.assertIn("rails rest on the thin film", up["state"])
 
-    def test_oil_rails_rest_on_the_film_through_three_cycles_and_the_state_fits(self):
+    def test_oil_rails_rest_on_the_film_and_always_scrape_going_down_through_three_cycles(self):
         pl = self.out["oilPlay"]
-        self.assertGreaterEqual(pl["turns"], 5, pl)                               # three cycles: at least five turnarounds
+        self.assertGreaterEqual(pl["turns"], 6, pl)                               # three full cycles: six turnarounds
         self.assertGreater(pl["frames"], 500)
         self.assertEqual((pl["nGaps"], pl["gaps"]), (0, []))                      # no rail ever stands clear of the oil
-        self.assertEqual((pl["nMismatches"], pl["mismatches"]), (0, []))           # the state line fits the drawing
+        self.assertEqual((pl["nMismatches"], pl["mismatches"]), (0, []))           # every down frame: oil to scrape, normal line
+        self.assertEqual((pl["nJumps"], pl["jumps"]), (0, []))                    # no rail tip moves more than 1.5 units a frame
         self.assertEqual((pl["nBeadsUp"], pl["beadsUp"]), (0, []))                 # the pushed-ahead oil is not carried back up
-        self.assertGreater(pl["scrapeFrames"], 0)                                 # both states were seen
-        self.assertGreater(pl["idleDownFrames"], 0)
+        self.assertGreater(pl["downFrames"], 250)
 
     def test_scraped_oil_collects_between_the_rails_and_the_lower_rail_pushes_some_ahead(self):
         down = self.out["oilDown"]

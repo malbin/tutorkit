@@ -753,7 +753,9 @@
   // its groove into the piston, and falls back to the crankcase. The oil a compression ring wipes off shows as a bead
   // under its lower edge. Moving up, the compression rings ride over the film and the oil ring's rails rest on it: nothing
   // gathers and nothing drains. Below the skirt,
-  // oil from the crankcase wets the wall again. All thicknesses and amounts are illustrative (the film is drawn far
+  // oil from the crankcase wets the wall again, and the wall below each oil ring rail keeps a little more oil than that
+  // rail leaves, so the rails always have some extra oil to scrape going down (a drawing choice: the amounts of oil are
+  // simplified). All thicknesses and amounts are illustrative (the film is drawn far
   // thicker than real); only part of the stroke is drawn. Units: drawing units, y down; p = top of the piston crown.
   const OPARTS = {
     wall: ["Cylinder wall (liner)", "The surface the rings slide on. It needs a thin oil film to carry the rings and the skirt."],
@@ -788,7 +790,7 @@
     const keyNames = ["wall", "oilFilm", "piston", "topRing", "secondRing", "oilRing", "slots", "drops", "crankcase"];
     foldedKey(host, OPARTS, keyNames, [svg]);
     // wall face, piston travel (top of the crown), film thicknesses, faces of the lands and skirt, groove bottom, inside of the piston
-    const WALL = 470, TOP = 46, BOT = 226, T_SPLASH = 20, T_LOWER = 13, T_OIL = 7, T_COMP = 4, LAND = WALL - 14, SKIRT_FACE = WALL - 10, GB = 400, INNER = 372;
+    const WALL = 470, TOP = 46, BOT = 226, T_SPLASH = 20, T_LOWER = 13, T_EXTRA = 2, T_OIL = 7, T_COMP = 4, LAND = WALL - 14, SKIRT_FACE = WALL - 10, GB = 400, INNER = 372;
     const SKIRT = 250, HOLE = [150, 162], DROP_X = 360;
     // ring lower edges below the crown top: [offset, film left behind, where the scraped oil goes]. The lower rail takes
     // part of the oil and pushes it ahead of it down the wall; the upper rail takes the rest down to a thin film, and that
@@ -797,11 +799,18 @@
     const SCRAPE = [[178, T_LOWER, "ahead"], [142, T_OIL, "drain"], [107, T_COMP, "wipe"], [57, T_COMP, "wipe"]];
     const film = new Float32Array(VBH + 1);
     let py = TOP, drops = [], acc = 0, gather = 0, flow = 0, wipe = 0, ahead = 0, dir = 0, playing = false, phase = 0, raf = 0;
-    for (let y = 0; y <= VBH; y++) film[y] = y < py + 107 ? T_COMP : y < py + 142 ? T_OIL : y <= py + SKIRT ? T_LOWER : T_SPLASH;
+    for (let y = 0; y <= VBH; y++) film[y] = y < py + 107 ? T_COMP : y < py + 142 ? T_OIL : y <= py + 178 ? T_LOWER : y <= py + SKIRT ? T_LOWER + T_EXTRA : T_SPLASH;
+    const RAMP = 12, tipT = [null, null];
     const slider = side.querySelector('[data-a="pos"]'), playB = side.querySelector('[data-a="play"]');
     function moveTo(ny) {
       const dy = ny - py;
       // turning to go up, the oil the lower rail pushed ahead of it stays on the wall where it is
+      // turning to go up: where each ring stopped, the film steps from what it left to what lies below; that step is
+      // drawn as a short slope, so a rail riding up over it moves smoothly instead of jumping
+      if (dy < 0 && dir > 0) for (const [o, t] of SCRAPE) {
+        const s = Math.floor(py + o), b = film[Math.min(VBH, s + RAMP + 1)];
+        if (b > t) for (let y = s + 1; y <= s + RAMP && y <= VBH; y++) film[y] = Math.min(film[y], t + (b - t) * (y - s) / (RAMP + 1));
+      }
       if (dy < 0 && ahead > 0.3) {
         const y0 = py + 178, h = 2 + 2 * ahead;
         for (let y = Math.ceil(y0); y <= y0 + h && y <= VBH; y++) film[y] = Math.max(film[y], T_LOWER + ahead * (1 - (y - y0) / h));
@@ -816,6 +825,10 @@
       }
       const wet = Math.min(1, 0.03 * Math.abs(dy));
       for (let y = Math.ceil(ny + SKIRT) + 1; y <= 500; y++) film[y] += (T_SPLASH - film[y]) * wet;
+      // going up, the wall below each rail keeps a little more oil than that rail leaves (a drawing choice), so going down
+      // both rails always have some extra oil to scrape
+      if (dy < 0) for (let y = Math.ceil(ny + 142) + 1; y <= ny + SKIRT && y <= VBH; y++)
+        if (y < ny + 170 || y > ny + 178) film[y] = Math.max(film[y], (y > ny + 178 ? T_LOWER : T_OIL) + T_EXTRA);
       dir = Math.sign(dy) || dir;
       py = ny;
       for (let i = 0; acc >= 90 && drops.length < 40; i++) { acc -= 90; drops.push({ y: py + HOLE[1] + 4 + 9 * i, v: 0.4 * Math.max(0, dy) }); }
@@ -849,16 +862,19 @@
       // drain path: the hole through the bottom of the oil ring's groove, and the slot through the ring between its rails
       const sl = part(OPARTS, "slots", svg);
       el("rect", { x: INNER, y: p + HOLE[0], width: GB - INNER, height: HOLE[1] - HOLE[0], fill: "var(--panel)", stroke: "var(--metal-dark)", "stroke-width": 1 }, sl);
-      // oil control ring: two rails pressed against the wall in both directions (no lift on the way up), each reaching the
-      // film it leaves, joined behind by a slotted back piece
+      // oil control ring: two rails pressed against the wall in both directions (no lift on the way up), joined behind by a
+      // slotted back piece
       const orr = part(OPARTS, "oilRing", svg);
-      // each rail's tip rests on the film at its own height: it reaches the thinnest film along its face (never more than
-      // the film it leaves going down), so no gap shows between the rail and the oil, going up or down
-      for (const y of [p + 134, p + 170]) {
+      // each rail's tip rests on the film at its own height: it reaches the thinnest film along its face, so no gap shows
+      // between the rail and the oil, going up or down
+      // where the film under it thickens, a rail's tip draws back at most 1 unit a frame (it may press into the oil
+      // for a moment, but never stands clear of it); where it thins, the tip follows at once
+      [p + 134, p + 170].forEach((y, i) => {
         let t = T_SPLASH;
         for (let yy = Math.ceil(y); yy <= Math.floor(y + 8); yy++) t = Math.min(t, film[yy]);
+        t = tipT[i] = tipT[i] === null || t < tipT[i] ? t : Math.min(t, tipT[i] + 1);
         el("rect", { x: GB + 4, y, width: WALL - t - GB - 4, height: 8, fill: "var(--ink)" }, orr);
-      }
+      });
       // the oil the lower rail pushes ahead of it on the way down: a bead under its lower edge
       if (ahead > 0.3) el("path", { d: `M${WALL} ${p + 178}L${fx(WALL - T_LOWER - ahead)} ${p + 178}L${WALL - T_SPLASH} ${fx(p + 180 + 2 * ahead)}L${WALL} ${fx(p + 180 + 2 * ahead)}Z`, fill: "var(--fuel)" }, fg);
       for (const [y0, y1] of [[142, HOLE[0]], [HOLE[1], 170]]) el("rect", { x: GB + 4, y: p + y0, width: 12, height: y1 - y0, fill: "var(--ink)" }, orr);
@@ -874,12 +890,7 @@
       const low = drops.filter(d => d.y > py + SKIRT + 12 && d.y < 486).sort((a, b) => a.y - b.y)[0];
       if (low) items.push(["drops", [DROP_X, low.y]]);                   // label one drop once it is below the piston
       labelColumn(svg, OPARTS, items.map(([n, a]) => [n, a, OSHORT[n]]), 236, "left", 24, 17, 14);
-      // is there oil just below a rail for it to scrape? (sampled where the film is drawn, at even heights)
-      const thick = (y0, y1, t) => { for (let y = 2 * Math.ceil(y0 / 2); y <= y1; y += 2) if (film[y] > t + 0.3) return true; return false; };
-      const scraping = thick(p + 179, p + 185, T_LOWER) || thick(p + 143, p + 147, T_OIL);
-      side.querySelector('[data-r="state"]').textContent = dir > 0 && !scraping
-        ? "Moving down over wall the rings have already wiped: the film here is thin, so the oil control ring has nothing to scrape. Its rails rest on the thin film."
-        : dir > 0
+      side.querySelector('[data-r="state"]').textContent = dir > 0
         ? "Moving down: the rails of the oil control ring scrape the extra oil off the wall. It collects between the rails and drains through the slots and the hole behind them into the piston, and falls back to the crankcase. The compression rings' lower edges wipe off oil that got past it."
         : dir < 0 ? "Moving up: the compression rings ride over the oil film; the oil control ring's rails rest on the thin film. Oil from the crankcase wets the wall below the piston again."
           : "Press Play or move the slider. Moving down, the rings scrape; moving up, the compression rings ride over the film.";
