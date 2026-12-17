@@ -11,12 +11,14 @@ would press it. What the drawing shows is compared with arithmetic done here, in
   first tail), the four stack to four arrows in one direction. Nothing leaves the clock face.
 - lay: at the crank angle that is set, the copy of the throw's pull is 72 units long, pointing out along the throw; the copy
   of the counterweight's pull is as long (or 1.5 times as long, with the heavier counterweight), points the opposite way and
-  ends with its tail on the throw copy's tip (8 units to one side). What is left is their sum: nothing, or half a throw's
+  ends with its tail on the throw copy's tip (12 units to one side). What is left is their sum: nothing, or half a throw's
   pull pointing the counterweight's way, whose upright part is 36 |cos angle| and sideways part 36 |sin angle|. It is laid
-  in the clear space left of the cylinder. The ending sentence fits the angle.
+  in clear space, heads included: left of the cylinder, or above it near level. Once the leftover is drawn the
+  counterweight copy's head fades. The pulls and their key show while the move runs, and "Show the pulls" goes back to the
+  reader's setting afterwards. The ending sentence fits the angle.
 
-Each move must hide its button while it plays, leave its sentence, bring the button back and leave the drawing as it was; a
-second press brings the opening sentence back first; moving another control ends a move cleanly; with reduced motion the
+Each move must hide its button while it plays, write its sentence directly under the drawing and leave it there, bring the
+button back and leave the drawing as it was; a second press clears the sentence first; moving another control ends a move cleanly; with reduced motion the
 end state shows, then clears. Without Edge, Chrome or Chromium the browser tests are skipped."""
 import html
 import json
@@ -41,14 +43,27 @@ DLEN = RING / 2
 ENGINES = {"four": [0, 180, 180, 0], "six": [0, 240, 120, 120, 240, 0]}
 ORDER = {"four": [1, 4, 2, 3], "six": [1, 6, 3, 4, 2, 5]}
 # round-and-up-down: crankshaft center, start and length of the throw's pull, side step, the heavier counterweight's factor
-OX, OY, S0, LT, OFF, HEAVY = 140, 322, 16, 72, 8, 1.5
-LEFT_OF_CYLINDER = 112
+OX, OY, S0, LT, OFF, HEAVY = 140, 322, 16, 72, 12, 1.5
+SVG_W, SVG_H = 280, 458
+
+
+def clear_of_the_drawing(x, y):
+    """The clear space of round-and-up-down: above the cylinder head (y 65.5 and below it), beside its top right (the TDC line
+    is at y 92), left of the cylinder wall (x 113.75) above the crank, and far left beside the crank (the heavier
+    counterweight reaches x 58)."""
+    return (2 <= x <= SVG_W - 2 and 2 <= y <= SVG_H - 2
+            and (y <= 63 or (x >= 178 and y <= 82) or (x <= 111 and y <= 240) or (x <= 54)))
+
 
 Q = "\u2019"
 DOUBLED = (f"Turned to twice its crank angle, each arrow became its cylinder{Q}s twice-per-turn arrow, whose height is the "
            "twice-per-turn force; at twice the angle it comes round twice per crankshaft turn.")
 DOUBLE_FOUR = DOUBLED + (" Laid tip to tail, all four pointed the same way and stacked to four times one arrow: nothing "
                          "cancelled, so the four shakes up and down twice per turn.")
+DOUBLE_FOUR_LEVEL = DOUBLED + (" Laid tip to tail, all four pointed the same way and stacked to four times one arrow: nothing "
+                               "cancelled. At this crank angle the stack pointed sideways, so its height, the force, was zero; "
+                               "an eighth of a turn later it pointed straight up or down. So the four shakes up and down twice "
+                               "per turn.")
 DOUBLE_SIX = DOUBLED + (" Laid tip to tail, the six made a closed triangle, two arrows to a side, and ended where they began: "
                         "nothing was left over.")
 LAY_EQUAL = (f"Laid tip to tail, the counterweight{Q}s pull ended where the throw{Q}s pull began: nothing was left over. "
@@ -62,8 +77,8 @@ LAY_LEVEL = (f" At this crank angle, with the throw level, all of it was sideway
 LAY_BETWEEN = (f" At this crank angle part of it was along the cylinder, against the piston{Q}s once-per-turn force, and part "
                f"was sideways, which the piston{Q}s force, acting only along the cylinder, does not cancel.")
 
-DOUBLE_CASES = [("four", 0), ("four", 30), ("four", 75), ("six", 0), ("six", 30), ("six", 75)]
-LAY_CASES = [(th, hv) for th in (0, 40, 90, 135, 180, 200, 270, 330) for hv in (False, True)]
+DOUBLE_CASES = [("four", 0), ("four", 30), ("four", 45), ("four", 75), ("four", 135), ("six", 0), ("six", 30), ("six", 75)]
+LAY_CASES = [(th, hv) for th in (0, 40, 65, 75, 90, 115, 135, 180, 200, 245, 270, 300, 330) for hv in (False, True)]
 
 
 def dir_of(a):
@@ -98,20 +113,26 @@ addEventListener("load", () => setTimeout(async () => {
   const pts = s => s.trim().split(/\s+/).map(p => p.split(",").map(Number));
   // an arrow drawn by the figure: a line from its tail and a head whose first point is the tip
   const arrowOf = g => { const l = g.querySelector("line"), h = g.querySelector("polygon");
-    return l && h ? { x1: +l.getAttribute("x1"), y1: +l.getAttribute("y1"), tip: pts(h.getAttribute("points"))[0], dash: l.getAttribute("stroke-dasharray") || "" } : null; };
+    return l && h ? { x1: +l.getAttribute("x1"), y1: +l.getAttribute("y1"), tip: pts(h.getAttribute("points"))[0], head: pts(h.getAttribute("points")),
+      headOpacity: h.getAttribute("opacity") || "1", dash: l.getAttribute("stroke-dasharray") || "" } : null; };
   const lineOf = l => l ? ["x1", "y1", "x2", "y2"].map(k => +l.getAttribute(k)) : null;
   const svgOf = f => f.querySelector(".fig-move").ownerSVGElement;
-  async function press(f, sel, read, cap) {
-    const b = f.querySelector(sel), state = f.querySelector(cap), layer = f.querySelector(".fig-move");
-    const opening = state.textContent;
+  // the move's sentence goes into [data-r="said"], directly under the drawing; the figure's caption keeps its own text
+  const gapUnder = (f, said) => { const s = svgOf(f).getBoundingClientRect(), p = said.getBoundingClientRect(); return { gap: p.top - s.bottom, left: p.left - s.left }; };
+  async function press(f, sel, read, cap, extra) {
+    const b = f.querySelector(sel), capEl = f.querySelector(cap), said = f.querySelector('[data-r="said"]'), layer = f.querySelector(".fig-move");
+    const opening = capEl.textContent;
     b.click();
-    const r = { during: btnState(b), first: read(), samples: [], opening };
-    while (parseFloat(layer.style.opacity) >= 1 && layer.style.display !== "none") { await wait(97); r.samples.push(read()); r.capDuring = r.capDuring || state.textContent; }
-    r.said = state.textContent; r.atEnd = read(); r.layerAtEnd = moving(f); r.closed = !!f.querySelector('.fig-move [data-k="closed"]');
+    const r = { during: btnState(b), first: read(), samples: [], opening, saidAtStart: said.textContent, saidHiddenAtStart: said.hidden,
+                extraDuring: extra ? extra() : null };
+    while (parseFloat(layer.style.opacity) >= 1 && layer.style.display !== "none") { await wait(97); r.samples.push(read()); r.capDuring = r.capDuring || capEl.textContent; }
+    r.said = said.textContent; r.saidShown = said.checkVisibility(); r.under = gapUnder(f, said);
+    r.atEnd = read(); r.layerAtEnd = moving(f); r.closed = !!f.querySelector('.fig-move [data-k="closed"]');
     await until(() => b.getAttribute("aria-disabled") === "false");
-    r.after = btnState(b); r.layerAfter = moving(f); r.stateAfter = state.textContent;
+    r.after = btnState(b); r.layerAfter = moving(f); r.stateAfter = said.textContent; r.extraAfter = extra ? extra() : null;
     return r;
   }
+  const saidOf = f => f.querySelector('[data-r="said"]');
 
   // ---- double the angles
   { const f = fig("adding-arrows"), b = f.querySelector('[data-m="double"]'), cap = '[data-r="cap"]';
@@ -131,12 +152,12 @@ addEventListener("load", () => setTimeout(async () => {
     }
     // a second press: the opening sentence first, then the same end
     f.querySelector('[data-e="six"]').click(); set(turn, 30);
-    const opening = f.querySelector(cap).textContent;
     await press(f, '[data-m="double"]', read, cap);
+    const before2 = saidOf(f).textContent;
     b.click(); await wait(60);
-    out.dblSecond = { opening, capAtStart: f.querySelector(cap).textContent };
+    out.dblSecond = { before: before2, saidAtStart: saidOf(f).textContent, hiddenAtStart: saidOf(f).hidden };
     await until(() => b.getAttribute("aria-disabled") === "false");
-    out.dblSecond.said = f.querySelector(cap).textContent;
+    out.dblSecond.said = saidOf(f).textContent;
     // frames for looking at by eye
     for (const eng of ["four", "six"]) {
       f.querySelector(`[data-e="${eng}"]`).click(); set(turn, 30);
@@ -153,7 +174,7 @@ addEventListener("load", () => setTimeout(async () => {
       b.click(); await wait(500);
       const mid = moving(f);
       act();
-      out.dblStop[name] = { mid, layer: moving(f), button: btnState(b), dim: !!f.querySelector(".l6-dim") };
+      out.dblStop[name] = { mid, layer: moving(f), button: btnState(b), dim: !!f.querySelector(".l6-dim"), said: saidOf(f).textContent };
       if (name === "play") f.querySelector('[data-a="play"]').click();
       await wait(300);
     }
@@ -167,7 +188,7 @@ addEventListener("load", () => setTimeout(async () => {
     window.matchMedia = q => /reduce/.test(q) ? { matches: true } : mm.call(window, q);
     f.querySelector('[data-e="four"]').click(); set(turn, 30);
     b.click(); await wait(60);
-    out.dblStill = { end: read(), layer: moving(f), said: f.querySelector(cap).textContent };
+    out.dblStill = { end: read(), layer: moving(f), said: saidOf(f).textContent };
     await until(() => b.getAttribute("aria-disabled") === "false");
     out.dblStill.layerAfter = moving(f);
     window.matchMedia = mm;
@@ -189,15 +210,20 @@ addEventListener("load", () => setTimeout(async () => {
       Object.assign(r, { th, hv, sameAfter: drawn(svgOf(f)) === before });
       out.lay.push(r);
     }
-    // the move works with the pulls hidden too
+    // with the pulls hidden: they and their key show while it runs, and the reader's setting comes back
+    const keyState = () => ({ checked: pulls.checked, lgA: !f.querySelector('[data-r="lgA"]').hidden, lgB: !f.querySelector('[data-r="lgB"]').hidden,
+                              heavyEnabled: !heavy.disabled });
     pulls.click(); set(turn, 40);
-    { const before = drawn(svgOf(f)); out.layNoPulls = await press(f, '[data-m="lay"]', read, cap); out.layNoPulls.sameAfter = drawn(svgOf(f)) === before; }
-    // a second press: the opening sentence first
+    { const before = drawn(svgOf(f)); out.layNoPulls = await press(f, '[data-m="lay"]', read, cap, keyState); out.layNoPulls.sameAfter = drawn(svgOf(f)) === before; }
+    // moving the slider during such a move also gives the setting back
+    b.click(); await wait(500); set(turn, 70); await wait(100);
+    out.layNoPullsStopped = keyState();
+    // a second press clears the sentence first
     setCase(40, true);
-    const opening = f.querySelector(cap).textContent;
     await press(f, '[data-m="lay"]', read, cap);
+    const before2 = saidOf(f).textContent;
     b.click(); await wait(60);
-    out.laySecond = { opening, capAtStart: f.querySelector(cap).textContent };
+    out.laySecond = { before: before2, saidAtStart: saidOf(f).textContent, hiddenAtStart: saidOf(f).hidden };
     await until(() => b.getAttribute("aria-disabled") === "false");
     // frames for looking at by eye
     for (const [th, hv] of [[40, true], [90, true], [0, false]]) {
@@ -215,7 +241,7 @@ addEventListener("load", () => setTimeout(async () => {
       b.click(); await wait(500);
       const mid = moving(f);
       act();
-      out.layStop[name] = { mid, layer: moving(f), button: btnState(b), faint: !!f.querySelector(".l6-faint") };
+      out.layStop[name] = { mid, layer: moving(f), button: btnState(b), faint: !!f.querySelector(".l6-faint"), said: saidOf(f).textContent };
       await wait(300);
     }
     // with reduced motion: the end state at once, then cleared
@@ -223,7 +249,7 @@ addEventListener("load", () => setTimeout(async () => {
     window.matchMedia = q => /reduce/.test(q) ? { matches: true } : mm.call(window, q);
     setCase(90, true);
     b.click(); await wait(60);
-    out.layStill = { end: read(), layer: moving(f), said: f.querySelector(cap).textContent };
+    out.layStill = { end: read(), layer: moving(f), said: saidOf(f).textContent };
     await until(() => b.getAttribute("aria-disabled") === "false");
     out.layStill.layerAfter = moving(f);
     window.matchMedia = mm;
@@ -287,7 +313,7 @@ class Moves(unittest.TestCase):
     def test_no_errors_while_pressing_the_buttons(self):
         self.assertEqual(self.out["errors"], [])
 
-    def check_button(self, r, text):
+    def check_button(self, r, text, same_caption=True):
         d, a = r["during"], r["after"]
         self.assertEqual((d["opacity"], d["events"], d["disabled"]), ("0", "none", "true"), text)
         self.assertEqual((a["opacity"], a["events"], a["disabled"], a["visible"], a["text"]), ("", "", "false", True, text))
@@ -295,7 +321,13 @@ class Moves(unittest.TestCase):
         self.assertFalse(r["layerAfter"], text)
         self.assertTrue(r["sameAfter"], text)
         self.assertEqual(r["stateAfter"], r["said"], text)                                    # the sentence stays
-        self.assertEqual(r["capDuring"], r["opening"], text)                                  # never empty while it plays
+        self.assertTrue(r["saidShown"], text)
+        self.assertEqual((r["saidAtStart"], r["saidHiddenAtStart"]), ("", True), text)         # nothing said until the end
+        self.assertTrue(0 <= r["under"]["gap"] < 24 and abs(r["under"]["left"]) < 24, (text, r["under"]))  # right under the drawing
+        if not same_caption:
+            self.assertTrue(r["capDuring"], text)
+        else:
+            self.assertEqual(r["capDuring"], r["opening"], text)                              # the caption keeps its text
 
     # ---- double the angles
     def test_every_arrow_turns_by_its_own_angle_with_one_share_for_all(self):
@@ -359,16 +391,20 @@ class Moves(unittest.TestCase):
 
     def test_the_double_sentence_fits_the_engine(self):
         for r in self.out["dbl"]:
-            self.assertEqual(r["said"], DOUBLE_FOUR if r["eng"] == "four" else DOUBLE_SIX)
+            if r["eng"] == "six":
+                self.assertEqual(r["said"], DOUBLE_SIX)
+            else:                                                     # the stack is level when twice the angle is
+                self.assertEqual(r["said"], DOUBLE_FOUR_LEVEL if (2 * r["phi"]) % 180 == 90 else DOUBLE_FOUR, r["phi"])
 
     def test_the_double_button_goes_and_comes_back(self):
         for r in self.out["dbl"]:
             self.assertTrue(r["sameAfter"], r.get("diff"))
             self.check_button(r, "Double the angles")
 
-    def test_a_second_double_press_brings_the_opening_sentence_back_first(self):
+    def test_a_second_double_press_clears_the_sentence_first(self):
         s = self.out["dblSecond"]
-        self.assertEqual(s["capAtStart"], s["opening"])
+        self.assertEqual(s["before"], DOUBLE_SIX)
+        self.assertEqual((s["saidAtStart"], s["hiddenAtStart"]), ("", True))
         self.assertEqual(s["said"], DOUBLE_SIX)
 
     def test_another_control_ends_the_double_move(self):
@@ -377,6 +413,7 @@ class Moves(unittest.TestCase):
             self.assertTrue(s["mid"], name)
             self.assertFalse(s["layer"], name)
             self.assertFalse(s["dim"], name)
+            self.assertEqual(s["said"], "", name)
             self.assertEqual((s["button"]["opacity"], s["button"]["disabled"], s["button"]["visible"]), ("", "false", True), name)
 
     def test_pressing_double_while_the_crankshaft_turns_stops_the_turning(self):
@@ -457,13 +494,19 @@ class Moves(unittest.TestCase):
             else:
                 self.assertIsNone(e["sideways"], key)
 
-    def test_the_laid_pulls_are_in_the_clear_space_left_of_the_cylinder(self):
+    def test_the_laid_pulls_and_their_heads_are_in_clear_space(self):
         for r in self.out["lay"]:
             e = r["atEnd"]
             arrows = [e["throwPull"], e["cwPull"]] + ([e["leftover"]] if e["leftover"] else [])
             for a in arrows:
-                for x, y in ((a["x1"], a["y1"]), a["tip"]):
-                    self.assertTrue(2 <= x <= LEFT_OF_CYLINDER and 20 <= y <= 235, (r["th"], r["hv"], x, y))
+                for x, y in [(a["x1"], a["y1"])] + a["head"]:
+                    self.assertTrue(clear_of_the_drawing(x, y), (r["th"], r["hv"], x, y))
+
+    def test_once_the_leftover_is_drawn_the_copys_head_fades(self):
+        for r in self.out["lay"]:
+            e = r["atEnd"]
+            self.assertEqual(e["cwPull"]["headOpacity"], ".3" if r["hv"] else "1", r["th"])
+            self.assertEqual(e["leftover"]["headOpacity"] if e["leftover"] else "1", "1")
 
     def test_the_lay_sentence_fits_the_angle(self):
         for r in self.out["lay"]:
@@ -477,11 +520,18 @@ class Moves(unittest.TestCase):
     def test_the_lay_button_goes_and_comes_back(self):
         for r in self.out["lay"]:
             self.check_button(r, f"Lay the counterweight{Q}s pull on the throw{Q}s")
-        self.check_button(self.out["layNoPulls"], f"Lay the counterweight{Q}s pull on the throw{Q}s")
+        self.check_button(self.out["layNoPulls"], f"Lay the counterweight{Q}s pull on the throw{Q}s", same_caption=False)
 
-    def test_a_second_lay_press_brings_the_opening_sentence_back_first(self):
+    def test_with_the_pulls_off_the_move_shows_them_and_their_key_then_gives_the_setting_back(self):
+        r = self.out["layNoPulls"]
+        self.assertEqual(r["extraDuring"], {"checked": True, "lgA": True, "lgB": True, "heavyEnabled": True})
+        self.assertEqual(r["extraAfter"], {"checked": False, "lgA": False, "lgB": False, "heavyEnabled": False})
+        self.assertEqual(self.out["layNoPullsStopped"], {"checked": False, "lgA": False, "lgB": False, "heavyEnabled": False})
+
+    def test_a_second_lay_press_clears_the_sentence_first(self):
         s = self.out["laySecond"]
-        self.assertEqual(s["capAtStart"], s["opening"])
+        self.assertEqual(s["before"], LAY_HEAVY + LAY_BETWEEN)
+        self.assertEqual((s["saidAtStart"], s["hiddenAtStart"]), ("", True))
 
     def test_another_control_ends_the_lay_move(self):
         self.assertEqual(sorted(self.out["layStop"]), ["heavy", "pulls", "slider"])
@@ -489,6 +539,7 @@ class Moves(unittest.TestCase):
             self.assertTrue(s["mid"], name)
             self.assertFalse(s["layer"], name)
             self.assertFalse(s["faint"], name)
+            self.assertEqual(s["said"], "", name)
             self.assertEqual((s["button"]["opacity"], s["button"]["disabled"], s["button"]["visible"]), ("", "false", True), name)
 
     def test_with_reduced_motion_the_lay_move_shows_the_end_then_clears(self):

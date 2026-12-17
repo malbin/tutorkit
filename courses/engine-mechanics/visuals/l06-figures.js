@@ -503,11 +503,48 @@
     /* Lay the counterweight's pull on the throw's pull, at the crank angle that is set: copies of the two pulls (as "Show the
        pulls" draws them: the throw's 72 units long from 16 out, the counterweight's as long, or 1.5 times as long when it is
        heavier) appear; the throw's copy is carried, unturned, to the clear space left of the cylinder, and the counterweight's
-       copy slides, keeping its length and direction, until its tail sits on the tip of the throw's copy, drawn 8 units to one
-       side so that the two can be told apart. What is left runs from the tail of the throw's copy to the tip of the moved
+       copy slides, keeping its length and direction, until its tail sits on the tip of the throw's copy, drawn 12 units to one
+       side so that the two can be told apart. Where the two are laid is searched for once per press: the spot nearest the
+       space left of the cylinder whose chain keeps clear of the cylinder, its head and the crank (CLEAR); near level, the
+       chain is too long for that space and goes above the cylinder instead. While the move runs the pulls and their key are
+       shown, whatever "Show the pulls" says, and the reader's setting comes back with the drawing. What is left runs from the tail of the throw's copy to the tip of the moved
        one: nothing for the equal counterweight; for the heavier one, 0.5 of the throw's pull pointing the counterweight's
        way, with its part along the cylinder and its sideways part drawn when it has both. */
-    const LAY = { S0: 16, LT: 72, OFF: 8, BOX: [56, 126] };
+    const LAY = { S0: 16, LT: 72, OFF: 12, BOX: [56, 126] };
+    // the clear space for the laid chain, keeping m units from its edge: above the cylinder head, beside its top right,
+    // left of the cylinder above the crank, and far left beside the crank
+    const CLEAR = (x, y, m) => x >= 3 + m && x <= W - 3 - m && y >= 3 + m &&
+      (y <= 62 - m || (x >= 180 + m && y <= 80 - m) || (x <= 110 - m && y <= 238 - m) || (x <= 52 - m && y <= H - 6 - m));
+    function chainPoints(A, u, lc) {             // points along everything the move draws once laid, heads included
+      const v = [-u[0], -u[1]], n = [-u[1], u[0]], P = [];
+      const seg = (p, q, hw) => {
+        const L = Math.hypot(q[0] - p[0], q[1] - p[1]), k = Math.max(1, Math.round(L / 4));
+        for (let i = 0; i <= k; i++) P.push([p[0] + (q[0] - p[0]) * i / k, p[1] + (q[1] - p[1]) * i / k]);
+        if (hw && L > 0) {
+          const ux = (q[0] - p[0]) / L, uy = (q[1] - p[1]) / L, bx = q[0] - ux * 2 * hw, by = q[1] - uy * 2 * hw;
+          P.push([bx - uy * hw, by + ux * hw], [bx + uy * hw, by - ux * hw]);
+        }
+      };
+      const t = [A[0] + u[0] * LAY.LT, A[1] + u[1] * LAY.LT]; seg(A, t, 7);
+      const T0 = [t[0] + n[0] * LAY.OFF, t[1] + n[1] * LAY.OFF]; seg(T0, [T0[0] + v[0] * lc, T0[1] + v[1] * lc], 7);
+      const e = [A[0] + u[0] * (LAY.LT - lc), A[1] + u[1] * (LAY.LT - lc)]; seg(A, e, 6);
+      P.push([A[0], e[1]], [A[0] - 8, A[1]], [A[0] + 8, A[1]], [A[0], A[1] - 8], [A[0], A[1] + 8]);
+      return P;
+    }
+    function layStart(u, lc) {                   // the chain's start: its middle nearest BOX, as far from the edge as can be
+      const c = (LAY.LT + Math.min(0, LAY.LT - lc)) / 2;
+      for (const m of [6, 4, 2, 0]) {
+        let best = null;
+        for (let mx = 0; mx <= W; mx += 2) for (let my = 0; my <= 300; my += 2) {
+          const d = (mx - LAY.BOX[0]) ** 2 + (my - LAY.BOX[1]) ** 2;
+          if (best && d >= best.d) continue;
+          const A = [mx - u[0] * c, my - u[1] * c];
+          if (chainPoints(A, u, lc).every(q => CLEAR(q[0], q[1], m))) best = { d, A };
+        }
+        if (best) return best.A;
+      }
+      return [LAY.BOX[0] - u[0] * c, LAY.BOX[1] - u[1] * c];
+    }
     const btnBox = h("div", { class: "l6-btns l6-movebtn" });
     btnBox.innerHTML = '<button type="button" data-m="lay">Lay the counterweight\u2019s pull on the throw\u2019s</button>';
     left.insertBefore(btnBox, left.firstChild);
@@ -523,14 +560,25 @@
       if (a === 90) return first + " At this crank angle, with the throw level, all of it was sideways; the piston\u2019s force acts only along the cylinder, so it cancels none of it.";
       return first + " At this crank angle part of it was along the cylinder, against the piston\u2019s once-per-turn force, and part was sideways, which the piston\u2019s force, acting only along the cylinder, does not cancel.";
     }
-    const move = oneMove(host, btnBox.querySelector("button"), Rr("cap"), layer, {
+    // the move's closing sentence, directly under the drawing, so that it is read with the end state
+    const said = h("p", { class: "l6-cap on l6-said", "aria-live": "polite", "data-r": "said" });
+    said.hidden = true;
+    left.insertBefore(said, svg.nextSibling);
+    let held = null;
+    const move = oneMove(host, btnBox.querySelector("button"), said, layer, {
       T: 3600, hold: 2600,
-      start: () => { draw(); g.classList.add("l6-mv-g", "l6-faint"); mv = { th, heavy, u: dirOf(th), v: dirOf(th + 180), lc: heavy ? LAY.LT * HEAVY : LAY.LT }; },
+      start: () => {
+        said.hidden = true; said.textContent = "";
+        held = pulls ? null : { pulls };                      // the reader's setting, given back when the drawing goes
+        if (held) { pulls = true; chkP.checked = true; }
+        draw(); g.classList.add("l6-mv-g", "l6-faint");
+        const u = dirOf(th), lc = heavy ? LAY.LT * HEAVY : LAY.LT;
+        mv = { th, heavy, u, v: dirOf(th + 180), lc, A: layStart(u, lc) };
+      },
       frame: p => {
         layer.innerHTML = "";
         const { u, v, lc } = mv, n = [-u[1], u[0]], P0 = [O.x + u[0] * LAY.S0, O.y + u[1] * LAY.S0];
-        // where the chain is laid: its start A, placed so that the chain's middle sits at BOX, clear of the moving parts
-        const A = [LAY.BOX[0] - u[0] * (LAY.LT + Math.min(0, LAY.LT - lc)) / 2, LAY.BOX[1] - u[1] * (LAY.LT + Math.min(0, LAY.LT - lc)) / 2];
+        const A = mv.A;                                          // where the chain is laid (layStart)
         const a = ease(p / 0.3), m = ease((p - 0.22) / 0.38);
         const t0 = [P0[0] + (A[0] - P0[0]) * a, P0[1] + (A[1] - P0[1]) * a];    // the throw's copy, carried out to the clear space
         const from = [O.x + v[0] * LAY.S0, O.y + v[1] * LAY.S0];                // the counterweight's copy, moved from where it is drawn
@@ -552,14 +600,19 @@
           el("line", { x1: A[0], y1: A[1], x2: A[0], y2: end[1], stroke: "var(--ink)", "stroke-width": 3, "data-k": "along" }, layer);
           el("line", { x1: A[0], y1: end[1], x2: end[0], y2: end[1], stroke: "var(--ink)", "stroke-width": 3, "stroke-dasharray": "2 4", "stroke-linecap": "round", "data-k": "sideways" }, layer);
         }
+        gb.querySelector("polygon").setAttribute("opacity", ".3");      // the copy's head fades, so the leftover's head reads
         arrow(el("g", { "data-k": "leftover" }, layer), A[0], A[1], end[0], end[1], { width: 3, head: 12 });
       },
-      clear: () => { layer.innerHTML = ""; g.classList.remove("l6-faint"); },
-      done: () => laySentence(mv),
+      clear: () => {
+        layer.innerHTML = ""; g.classList.remove("l6-faint");
+        if (held) { pulls = held.pulls; chkP.checked = pulls; held = null; draw(); }
+      },
+      done: () => { said.hidden = false; return laySentence(mv); },
     });
-    sl.addEventListener("input", () => move.stop(), true);
-    chkP.addEventListener("change", () => move.stop(), true);
-    chkH.addEventListener("change", () => move.stop(), true);
+    const quiet = () => { said.hidden = true; said.textContent = ""; };
+    sl.addEventListener("input", () => { move.stop(); quiet(); }, true);
+    chkP.addEventListener("change", () => { held = null; move.stop(); quiet(); }, true);
+    chkH.addEventListener("change", () => { held = null; move.stop(); quiet(); }, true);
     draw();
   }
 
@@ -688,7 +741,7 @@
       <div class="l6-btns" role="group" aria-label="Engine"><button type="button" data-e="four">In-line four</button><button type="button" data-e="six">In-line six</button></div>
       <div class="l6-btns"><button type="button" data-m="double">Double the angles</button></div>
       <div class="l6-cols" style="margin-top:12px">
-        <div class="l6-box"><h4 class="l6-h2">Once per turn</h4><div class="fig-engine" data-r="c0"></div></div>
+        <div class="l6-box"><h4 class="l6-h2">Once per turn</h4><div class="fig-engine" data-r="c0"></div><p class="l6-cap on l6-said" aria-live="polite" data-r="said" hidden></p></div>
         <div class="l6-box"><h4 class="l6-h2">Twice per turn <span style="font-weight:400;font-size:14px">(a drawing aid: no part of these engines turns twice as fast)</span></h4><div class="fig-engine" data-r="c1"></div></div>
       </div>
       <p class="l6-note" data-r="note"></p>
@@ -846,12 +899,17 @@
       seen.forEach(gr => gr.i.forEach((i, k) => { out[i] = (k - (gr.i.length - 1) / 2) * 7; }));
       return out;
     };
-    const dSaid = k => k === "four"
-      ? "Turned to twice its crank angle, each arrow became its cylinder\u2019s twice-per-turn arrow, whose height is the twice-per-turn force; at twice the angle it comes round twice per crankshaft turn. Laid tip to tail, all four pointed the same way and stacked to four times one arrow: nothing cancelled, so the four shakes up and down twice per turn."
+    // the four's stack points sideways when twice the crank angle is level (cylinder 1 at 45, 135, 225 or 315 degrees)
+    const dSaid = d => d.key === "four"
+      ? "Turned to twice its crank angle, each arrow became its cylinder\u2019s twice-per-turn arrow, whose height is the twice-per-turn force; at twice the angle it comes round twice per crankshaft turn. Laid tip to tail, all four pointed the same way and stacked to four times one arrow: nothing cancelled" + (norm360(2 * d.a1[0]) % 180 === 90
+        ? ". At this crank angle the stack pointed sideways, so its height, the force, was zero; an eighth of a turn later it pointed straight up or down. So the four shakes up and down twice per turn."
+        : ", so the four shakes up and down twice per turn.")
       : "Turned to twice its crank angle, each arrow became its cylinder\u2019s twice-per-turn arrow, whose height is the twice-per-turn force; at twice the angle it comes round twice per crankshaft turn. Laid tip to tail, the six made a closed triangle, two arrows to a side, and ended where they began: nothing was left over.";
-    const dMove = oneMove(host, host.querySelector('[data-m="double"]'), Rr("cap"), dLayer, {
+    const said = Rr("said");                                 // the closing sentence, directly under the drawing it explains
+    const dMove = oneMove(host, host.querySelector('[data-m="double"]'), said, dLayer, {
       T: 5200, hold: 2600,
       start: () => {
+        said.hidden = true; said.textContent = "";
         paint();
         const E = ENGINES[eng], a1 = E.base.map(b => norm360(phi + b)), a2 = a1.map(a => norm360(2 * a));
         dm = { key: eng, E, a1, off1: offsets(a1), off2: offsets(a2) };
@@ -874,9 +932,9 @@
         if (p >= 0.92 && Math.hypot(at[0], at[1]) < 1e-6) el("circle", { cx: CX - mid[0], cy: CY - mid[1], r: 7, fill: "none", stroke: "var(--ink)", "stroke-width": 2.5, "data-k": "closed" }, dLayer);
       },
       clear: () => { dLayer.innerHTML = ""; svgs[0].classList.remove("l6-dim"); },
-      done: () => dSaid(dm.key),
+      done: () => { said.hidden = false; return dSaid(dm); },
     });
-    host.querySelectorAll("[data-e], [data-s], [data-a]").forEach(c => c.addEventListener(c.tagName === "INPUT" ? "input" : "click", () => dMove.stop(), true));
+    host.querySelectorAll("[data-e], [data-s], [data-a]").forEach(c => c.addEventListener(c.tagName === "INPUT" ? "input" : "click", () => { dMove.stop(); said.hidden = true; said.textContent = ""; }, true));
     host.querySelectorAll("[data-e]").forEach(b => b.addEventListener("click", () => { eng = b.dataset.e; shown = false; paint(); }));
     host.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => { sideChoice = +b.dataset.s; paint(); }));
     host.querySelector('[data-a="show"]').addEventListener("click", () => { shown = !shown; paint(); });
