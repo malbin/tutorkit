@@ -2488,6 +2488,294 @@
           "FIG-L04-F283"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T00:21:41+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T00:21:41+00:00",
+          "content_hash": "f36915b58a00a3208b92bcb648862555626d5b38398f132eb1454cfcf7e78f5e",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "ad0751e",
+            "notes": "Delta review of FIG-L04 at 83dffdc (diff since ad0751e), one reviewer covering both focuses (no second reviewer named for this round), so every leftover note is carried. Gate A examined in depth on the oil-control change; Gates B, C, D examined on the same change (live line, rail motion, about text, agreement with L04.md:57 and the bank). Rendered page http://localhost:8765/l04-page/L04.html checked to carry the new code (T_EXTRA, tipT, 'simplified and not to scale'; no 'nothing to scrape'). The browser pane was hidden, so requestAnimationFrame was throttled; the figure's own frames were therefore driven one at a time by replacing requestAnimationFrame in my tab with a queue pumped from a script (Play advances phase by 0.02 a frame regardless of time, so this is the same frame sequence Play produces at normal speed), and every frame was read back from the SVG with my own code, independent of the repository test. Play: 1300 frames, 4 full cycles plus part of a fifth (8 turnarounds). Results: the live line was 'Moving down...' on every frame the piston moved down and 'Moving up...' on every frame it moved up (0 mismatches); on all 672 downstroke frames the drawn film just below the lower rail (p+179 to p+185) was at least 15 units (rail leaves 13) and between the rails just below the upper rail (p+143 to p+147) at least 9 (rail leaves 7 or less), so both rails always have extra oil to scrape; no bead under the lower rail on any upstroke frame; rail tips moved at most 1.0 unit per frame; the largest gap between a rail tip and the drawn film surface along its face was 0.82 units (one frame, lower rail, just after TDC going down), otherwise at most 0.58, i.e. under one screen pixel and a by-product of the film path being drawn through even heights only; the tip never stood visibly clear of the oil. Slider: two slow drags 0-100-0 one step a frame, fast drags in steps of 10, and jumps 0/100/50: line always matched the direction; gap at most 0.5 units; tips moved at most 1.5 units a frame on slow drags (larger only when the slider itself jumps 18+ units in one event, as expected); after a single jump a rail can press up to 8 units into the oil for one frame, then eases back, and the drawing settles with tips on the film. Screenshots at mid-downstroke and mid-upstroke looked right (thin film above, thicker below, oil gathered between the rails and draining). Code re-derived: going up, the wall below each rail (outside the lower rail's face) is set to at least rail-leaves + 2 (9 between the rails, 15 below the lower rail, under the piston); going down the rails scrape that back to 13 and 7. This extra oil appears on the wall under the piston with no drawn source; it is the disclosed drawing choice (code comment, claim C13 note, about 'amounts of oil are simplified'), no learner text states it as engine behaviour, and it brings the drawing into line with the sources' scraping on every downstroke. Sources on page images: TM 9-8000 PDF page 91 (p. 3-16, Fig. 3-27) rendered with Windows.Data.Pdf; Heywood scan p0381 (pp. 730-731) converted and viewed; both images deleted after. TM para 3-6 i and 3-6 d read in the text layer. Earlier findings resolved (not recorded in verified_previous, since this is a new cycle): F281 (the 'nothing to scrape' line and its state are gone; the normal line now holds on every downstroke frame), F282 (tip jumps of 6 and 3 units are gone; at most 1 unit a frame in Play), F283 (the stale 'the film it leaves' comment is dropped). Not done: tests, study.py validate and lesson_page.py check were not re-run by this reviewer; no real-time playback (pane hidden), so smoothness was judged from frame data and two still screenshots, not by eye in motion; phone width checked only at the pane's 439 px."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "ad0751e"
+          },
+          "sources_used": [
+            "tm-9-8000: Fig. 3-27, p. 3-16 (PDF page 91, page image): on the piston downstroke the scraping edge collects the oil, wall above clean, oil being scraped below the ring, collected oil passes through the drain slot in the groove bottom and falls into the crankcase; para 3-6 i, p. 3-13 (text layer): oil control rings scrape the excess oil from the walls on the downstroke, then through slots in ring and groove back to the crankcase; para 3-6 d(2)-(3), p. 3-12 (text layer): compression ring lower edge scrapes on the way down, glides over the oil on compression and exhaust strokes",
+            "heywood-1e: sec. 13.6.3, p. 730 (scan p0381, page image and text layer): bottom-edge contact scrapes oil on the downstroke; the oil control ring meters and distributes the oil directed onto the liner by the crankshaft system and returns the excess to the sump; two thin steel wiping rails usual; oil rings run under boundary lubrication because of their higher tension"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The oil-control correction works: over four played cycles and slider drags in both directions the live line always matches the direction of travel, both rails always have extra oil to scrape going down (as TM Fig. 3-27, para 3-6 i, Heywood p. 730 and L04.md:57 say), the rails stay on the oil with tips moving at most 1 unit a frame, and no oil is carried up. The extra oil below the rails is a drawing choice, named as such in the about text ('simplified'), the claim note and the code, and no learner text presents it as a fact about engines. F281, F282 and F283 are resolved; one new note (a code comment left above the wrong block); the three photo/label-size minors are unchanged and carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js oilControl moveTo(), comment 'turning to go up, the oil the lower rail pushed ahead of it stays on the wall where it is'",
+              "description": "The new ramp block (with its own comment) was inserted between this older comment and the code it describes (the 'if (dy < 0 && ahead > 0.3)' block), so the comment now sits above the ramp code. Code comment only; no learner text is affected.",
+              "evidence": "Diff hunk @@ -750 +750: the old comment line is followed by the two new ramp comment lines and the ramp loop, then the ahead block.",
+              "correction": "Move the comment down to sit directly above 'if (dy < 0 && ahead > 0.3)'.",
+              "status": "open",
+              "id": "FIG-L04-F284",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js label size; FIG-L04 piston-photo, ring-gap-photo, staggered-gaps-tm",
+              "description": "Re-checked (former FIG-L04-F251, from F225): photo-figures.js is unchanged since ad0751e (git diff --stat ad0751e 83dffdc lists only claims/FIG-L04.json, FIG-L04.changes.json, figures.json, l04-figures.js and test_fig_l04_moves.py), so on a 375 px window the photo labels still render at about 6.4 px. The parts lists and tooltips still give every name. The course owner has made this a separate fix across lessons, outside this round (NOTES.md).",
+              "evidence": "git diff --stat ad0751e 83dffdc; NOTES.md standing decisions (F225).",
+              "correction": "Handle in the planned cross-lesson photo-label fix.",
+              "status": "open",
+              "id": "FIG-L04-F285",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js const W = 680, FONT = 13; piston-photo, ring-gap-photo, staggered-gaps-tm",
+              "description": "Re-checked (former FIG-L04-F261, same defect as F251, from F225): file unchanged since ad0751e, still present: on a phone column the photo labels render near 6.5 px; the parts list and tap tooltips give every name. Separate cross-lesson fix per the owner's standing decision.",
+              "evidence": "git diff --stat ad0751e 83dffdc (photo-figures.js not changed).",
+              "correction": "Same fix as F251; the two records can be merged.",
+              "status": "open",
+              "id": "FIG-L04-F286",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "l04-figures.js drawMain labelColumn",
+              "description": "Re-checked (former FIG-L04-F262, from F226): drawMain is outside the diff (the only l04-figures.js hunks are in oilControl), so on desktop the main view's labels still render near 11 px, not the 15-17 px the ledger says.",
+              "evidence": "git diff ad0751e 83dffdc -- courses/engine-mechanics/visuals/l04-figures.js: hunks at lines 750-900 only.",
+              "correction": "As before: enlarge the main view's labels or correct the ledger's stated size.",
+              "status": "open",
+              "id": "FIG-L04-F287",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js CPARTS.ledge",
+              "description": "Carried, not re-checked (former FIG-L04-F248): (FIG-L04-F033, via F242) 'Ledge in the block' is plain description; the standard name is unverified.",
+              "evidence": "Leftover FIG-L04-F248 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F288",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js drawCloseups close-up A",
+              "description": "Carried, not re-checked (former FIG-L04-F249): (FIG-L04-F034, F052, via F243) The lands touch the oil film, with no land-to-wall clearance shown.",
+              "evidence": "Leftover FIG-L04-F249 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F289",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "figures.json cylinder-seals set 2 'Ring land' line vs lessons/L04.md and glossary.json ring-land",
+              "description": "Carried, not re-checked (former FIG-L04-F250): (via F244) the practice line and the figure's own text count the band above the top ring as a ring land; the lesson's definition and the glossary entry still say only 'between two ring grooves'. The practice is right (Heywood's top land); the lesson and glossary are narrower.",
+              "evidence": "Leftover FIG-L04-F250 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F290",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l04-figures.js GPARTS.gap vs assessments/L04.json Q21(b)",
+              "description": "Carried, not re-checked (former FIG-L04-F254): The corrected ring-gap text ('gas gets through whenever the pressures on its two sides differ') hints that gas can also go back up through the gap, part of Q21(b)'s criterion (trapped gas flows back into the cylinder). The prompt already gives the reversed pressures and prerequisite 1 gives the direction, so the item keeps its demand; not a leak.",
+              "evidence": "Leftover FIG-L04-F254 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F291",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json piston-photo crop vs caption",
+              "description": "Carried, not re-checked (former FIG-L04-F264): (via F229) the crop cuts off both sides, so the learner cannot see the rings standing out beyond the piston as the caption says; the wide-open gaps carry the point.",
+              "evidence": "Leftover FIG-L04-F264 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F292",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json ring-gap-photo 'gauge blade'",
+              "description": "Carried, not re-checked (former FIG-L04-F265): (via F230) the blade is a feeler gauge, the term the learner will meet in manuals and the shop; 'gauge blade' follows the glossary rule but leaves out the standard term.",
+              "evidence": "Leftover FIG-L04-F265 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F293",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "piston-photo labels vs Q20, Q22",
+              "description": "Carried, not re-checked (former FIG-L04-F266): (via F231) top-ring and oil-ring label texts repeat their glossary definitions, part of Q20(a)-(b); the items still ask what each keeps apart and which way it leaks. Not a leak.",
+              "evidence": "Leftover FIG-L04-F266 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F294",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "sideThrust labels",
+              "description": "Carried, not re-checked (former FIG-L04-F267): (via F232) leaders are busy after the reveal.",
+              "evidence": "Leftover FIG-L04-F267 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F295",
+              "round_found": 1
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "side-thrust figure vs L04.md:77 explore question",
+              "description": "Carried, not re-checked (former FIG-L04-F269): (via F234) the figure pre-empts half of the tutor's explore question.",
+              "evidence": "Leftover FIG-L04-F269 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F296",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "sideThrust vs L04.md:77",
+              "description": "Carried, not re-checked (former FIG-L04-F270): (via F235) the figure shows the rule the explore question is after; not a bank item.",
+              "evidence": "Leftover FIG-L04-F270 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F297",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "ringSealing worn-setting text vs Q22(b)",
+              "description": "Carried, not re-checked (former FIG-L04-F271): (via F236) states the all-rings half of Q22(b); the item keeps independent demand.",
+              "evidence": "Leftover FIG-L04-F271 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F298",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "piston-photo max_width 1400 with crop 2400 x 2760",
+              "description": "Carried, not re-checked (former FIG-L04-F272): (via F237) the piston photo is about 660 KB of a 1.1 MB page but drawn at most about 400 px wide; easy to halve.",
+              "evidence": "Leftover FIG-L04-F272 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F299",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "cylinder-seals set 2 ('rings and piston'), what is on screen",
+              "description": "Carried, not re-checked (former FIG-L04-F273): (via F238) only the close-ups show; the main drawing that says where close-up A sits is hidden, and close-up B (liner seals), unrelated to this set, takes half the space.",
+              "evidence": "Leftover FIG-L04-F273 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F300",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "cylinder-seals set 2 and piston-photo",
+              "description": "Carried, not re-checked (former FIG-L04-F274): (via F239) five names in one group where METHOD section 14 sets three or four; four of the photo's five repeat the drawing's names, so the load is mild.",
+              "evidence": "Leftover FIG-L04-F274 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F301",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "piston-photo Ring gap line vs Q22(a), (c)",
+              "description": "Carried, not re-checked (former FIG-L04-F275): (via F240) the line repeats the premise Q22(a) builds on ('room for the ring to grow'), but not what happens when the gap is too small. Not a leak.",
+              "evidence": "Leftover FIG-L04-F275 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F302",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "names-practice.js drawNames(); piston-photo Meet on a phone",
+              "description": "Carried, not re-checked (former FIG-L04-F276): (via F241) with names on both sides the piston photo is 151 px wide in Meet; rings are a few pixels thick. Find, right after, shows it larger.",
+              "evidence": "Leftover FIG-L04-F276 from the previous cycle; material not touched by the diff since ad0751e.",
+              "correction": "As before (optional).",
+              "status": "open",
+              "id": "FIG-L04-F303",
+              "round_found": 1
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-17T00:21:41+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 1,
+        "content_hash": "f36915b58a00a3208b92bcb648862555626d5b38398f132eb1454cfcf7e78f5e",
+        "notes": "",
+        "open_findings": [
+          "FIG-L04-F284",
+          "FIG-L04-F285",
+          "FIG-L04-F286",
+          "FIG-L04-F287",
+          "FIG-L04-F288",
+          "FIG-L04-F289",
+          "FIG-L04-F290",
+          "FIG-L04-F291",
+          "FIG-L04-F292",
+          "FIG-L04-F293",
+          "FIG-L04-F294",
+          "FIG-L04-F295",
+          "FIG-L04-F296",
+          "FIG-L04-F297",
+          "FIG-L04-F298",
+          "FIG-L04-F299",
+          "FIG-L04-F300",
+          "FIG-L04-F301",
+          "FIG-L04-F302",
+          "FIG-L04-F303"
+        ]
+      }
     }
   ]
 }
