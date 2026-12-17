@@ -5,7 +5,7 @@
       "id": "Q44",
       "type": "unit",
       "difficulty": 1,
-      "version": 1,
+      "version": 2,
       "depth": "D1",
       "demands": [
         "compute"
@@ -16,12 +16,12 @@
       "objective_ids": [
         "L08-O2"
       ],
-      "prompt": "Heywood's textbook gives this valve timing for one high-speed four-cylinder four-stroke spark-ignition engine: the intake valve opens 16° before TDC and closes 48° after BDC; the exhaust valve opens 52° before BDC and closes 12° after TDC. All are crank degrees. (a) What is each valve's duration? (b) What is the valve overlap? (c) Through how many degrees does the camshaft turn while the intake valve is open? (d) The four cylinders fire evenly, one after another. How many camshaft degrees apart are the intake lobes of two cylinders that fire one after the other?",
+      "prompt": "Heywood's textbook gives this valve timing for one high-speed four-cylinder four-stroke spark-ignition engine: the intake valve opens 16° before TDC and closes 48° after BDC; the exhaust valve opens 52° before BDC and closes 12° after TDC. All are crank degrees. (a) What is each valve's duration? (b) What is the valve overlap? (c) Through how many degrees does the camshaft turn while the intake valve is open? (d) Take the engine to be in-line, with one camshaft for the intake valves. The four cylinders fire evenly, one after another. How many camshaft degrees apart are the intake lobes of two cylinders that fire one after the other?",
       "answer_criteria": [
         "(a) Intake: 16 before TDC, then the 180 of the stroke from TDC to BDC, then 48 after BDC: 16 + 180 + 48 = 244 crank degrees. Exhaust: 52 + 180 + 12 = 244 crank degrees. Both are 244",
         "(b) Overlap runs from the intake opening, 16 before TDC, to the exhaust closing, 12 after TDC, at the TDC between the exhaust and intake strokes: 16 + 12 = 28 crank degrees",
         "(c) On a four-stroke engine the camshaft turns at half crank speed, so 244 / 2 = 122 camshaft degrees. Dividing the wrong way (488) or leaving it at 244 is incorrect",
-        "(d) An evenly firing four fires every 720 / 4 = 180 crank degrees (L05), so the same lobe of the next cylinder in the firing order is 180 / 2 = 90 camshaft degrees round, whatever the valve timing. 180 without halving is partial; 60, carried over from the six, is incorrect",
+        "(d) An evenly firing four fires every 720 / 4 = 180 crank degrees (L05), so on this in-line engine with one camshaft for those valves the same lobe of the next cylinder in the firing order is 180 / 2 = 90 camshaft degrees round, whatever the valve timing. 180 without halving is partial; 60, carried over from the six, is incorrect",
         "Units must be clear for (a) and (b) (crank degrees; the prompt gives crank degrees, so a bare number in the same units is clear). In (c) and (d) the question asks for camshaft degrees, so 122 and 90 alone are correct"
       ],
       "common_misconceptions": [
