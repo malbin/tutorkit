@@ -12,6 +12,11 @@
       "date": "2026-12-15",
       "by": "fix agent (claude-opus-5-5), round 2 fixes after review round 1; not yet reviewed",
       "change": "C01, C05, C07, C09 texts changed with the drawings (mixture density after the throttle, F3 piston words, knock panel later in the burn, heat-loss wording and the torque axis break); C04, C06, C08, C09, C10 notes record the page images opened in this fix; C08's equation number corrected to 9.28; C07's citations record what was read. C11 records the caption sentence on when a real diesel injects; C15 lists the new plain words and glossary terms."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "generator (claude-opus-5-5), the two one-press moves; not yet reviewed",
+      "change": "C17 ('Run the race') and C18 ('Sweep the spark') added for the moves built into knock-preignition and spark-best; C07 and C09 'where' name the new code."
     }
   ],
   "claims": [
@@ -151,7 +156,7 @@
     {
       "id": "FIG-L09-C07",
       "text": "Drawn figure 'Normal burning, knock and preignition' shows the chamber of 'The spark lights a flame that travels' in three panels. Normal burning is that figure's last panel. Knock: after a normal spark, with the flame front most of the way across (three quarters of the way to the farthest point of the chamber, at a crank angle where the figure's own burn curve has about 80 percent burned), a pocket of the last of the unburned mixture, at the far side away from the plug, lights by itself. Preignition: the flame starts at a hot spot on the exhaust valve head's lower face during compression, before the spark; the plug has not fired; the crank strip marks burning starting before the spark mark.",
-      "where": "l09-figures.js knockPreignition, F5P, chamberPanel; figures.json FIG-L09 knock-preignition",
+      "where": "l09-figures.js knockPreignition, F5P, chamberPanel; figures.json FIG-L09 knock-preignition; the race's code (RACE_K, raceModel, knockRace) in C17",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "principle",
@@ -191,7 +196,7 @@
     {
       "id": "FIG-L09-C09",
       "text": "Drawn chart 'Spark too early, best, too late' shows illustrative cylinder pressure against crank angle (no scale) for three sparks and the pressure with no burning, from one simple model: the burn of 'How much has burned' (60 degrees), gamma = 1.3, a slider-crank with a rod of 3.5 crank radii at compression ratio 10, and heat lost to the walls in proportion to how far the pressure is above the no-burning pressure, times the cylinder volume (factor 0.02 per crank degree). The sparks are 45, 22 and 0 degrees before TDC (not shown); 22 gives the model's most work. The best curve peaks about 16 degrees after TDC; the early curve rises steeply before TDC and peaks highest and soonest; the late curve peaks lower and later; all three follow the no-burning curve until their spark and lie above it after. The torque panel (work per cycle, no scale) against spark advance from 0 to 50 has a flat top at the best timing and falls on both sides. Its axis starts at 70 percent of the best torque, not at zero, so it is drawn cut, with a break mark below the curve's lowest point, and the note says the falls look larger than they are.",
-      "where": "l09-figures.js sparkBest, M7, cycle, model7, F7N; figures.json FIG-L09 spark-best",
+      "where": "l09-figures.js sparkBest, M7, cycle, model7, F7N; figures.json FIG-L09 spark-best; the sweep's code (sweepSpark) in C18",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "physics",
@@ -353,6 +358,46 @@
         }
       ],
       "note": "The burn chart's caption says the spark timing for any engine comes from its manual."
+    },
+    {
+      "id": "FIG-L09-C17",
+      "text": "The 'Run the race' button in 'Normal burning, knock and preignition' plays the knock panel's chamber twice, crank degree by crank degree from the spark (20 degrees before TDC, not shown), with the crank turning at the same rate both times. The flame front grows from the plug's gap with radius = the share burned by the figure's burn formula times the distance to the farthest point of the gas, and the piston follows the slider-crank. A meter shows how near the last of the mixture is to lighting by itself: the sum of dt / tau, which reaches 1 when the mixture lights by itself, with tau = A p^-n exp(B / T); p is the cylinder pressure of the spark-best model with the spark at 20 before TDC, and T the temperature of the unburned mixture squeezed without heat loss from the start of compression (the core temperature). In the first race the flame reaches the last of the mixture (the circle of the knock panel's star) with the meter short of full, and burns it normally; in the second, the meter fills first, while the flame front is about three quarters of the way across and after TDC, and the star appears: knock. The two races differ only in A; the figure does not say what makes the second quicker. The ending sentence says that the flame got there first the first time and that the last of the mixture lit by itself before the flame arrived the second time: that was knock.",
+      "where": "l09-figures.js RACE_K, RACE_AI, raceModel, knockRace ('Run the race' button); figures.json FIG-L09 knock-preignition look and about",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "principle",
+      "objective_ids": [
+        "L09-O2"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, p. 375 (knock as a race between the advancing flame and the precombustion reactions in the end gas; knock if autoignition comes before the flame arrives; text layer read)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "p. 468, eqs. 9.60 and 9.61 (autoignition when the integral of dt / tau from the start of end-gas compression reaches 1; tau = A p^-n exp(B / T), A, n and B fitted and depending on the fuel; page image scan 0249 L opened and read) and p. 469 (unburned mixture away from the wall is compressed essentially adiabatically; the core temperature; text layer read)"
+        }
+      ],
+      "note": "The numbers are the drawing's own: n = 1.7 and B = 3800 K are the exponents of the Douaud and Eyzat correlation on p. 468, used without its fuel term; T0 = 350 K at the start of compression; the sum is taken over crank degrees (at a steady speed this differs from time only by a constant, which A absorbs); A is set so that the meter would stand at 0.7 (first race) or 1.25 (second race) when the flame arrives. The flame's radius following the share burned is a drawing choice, close to the hand-set radii of the panels. Heywood says how well such correlations predict knock is unclear: the meter shows the shape of the rule, not a prediction for any engine, and the about text says the numbers were chosen for the drawing. Nothing in the move shows what cooling, the fuel, the compression ratio or the spark does to the race (bank items Q53 and Q56), and no hot spot appears. The second race ends at the moment the mixture lights by itself, as the still panel shows; the burning that follows is not drawn. tools/test_fig_l09_moves.py recomputes the meter, the flame and the piston in Python at every sampled moment."
+    },
+    {
+      "id": "FIG-L09-C18",
+      "text": "The 'Sweep the spark' button in 'Spark too early, best, too late' moves the spark at a steady rate from the figure's too-late spark to its too-early one (0 to 45 degrees before TDC, not shown). At every moment the moving pressure curve is the figure's model (claim FIG-L09-C09) for that spark, on the chart's scale, and a circle marks the spark on the no-burning curve; on the torque chart a point draws that spark's work per cycle on the torque curve's scale, leaving a trail. As the spark moves earlier the curve's peak comes earlier and rises; the torque climbs to its top at the model's best spark and falls after it. The ending sentence says just that.",
+      "where": "l09-figures.js sweepSpark, SWEEP_STEP ('Sweep the spark' button); figures.json FIG-L09 spark-best look and about",
+      "status": "reasoning",
+      "kind": "sourced-fact",
+      "category": "physics",
+      "objective_ids": [
+        "L09-O3"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 9.1, pp. 373-375, Fig. 9-3 (as in FIG-L09-C09: the two opposing trends, torque maximum quite flat; page images opened in round 2)"
+        }
+      ],
+      "note": "The curves are the model's, not measured, and the about text says the sparks drawn and where the torque is highest belong to the model and are not timings for any engine. No number appears in the move. The ending sentence gives no reason for the fall (bank item Q56(c) asks for it) and none of Q54(c)'s wording. tools/test_fig_l09_moves.py recomputes every sampled curve, the spark circle, the point and the trail in Python."
     }
   ]
 }

@@ -1,27 +1,666 @@
 {
   "artifact": "FIG-L09",
-  "since": "13bbd45",
-  "note": "Label changes only. The worked examples of L09 lost their running numbers, so the three chart-point labels and the note under the chart now name the worked example by its title, quoted as the lesson prints it (lower-case, in double quotes like the set's other title references), instead of 'worked example 7'. No number, curve, point or claim changed. 'since' is the commit holding the current approval.",
+  "since": "c76b25e",
+  "note": "Two one-press moves, built on the shared helper, and look and about texts for the hand-laid page. 'since' is c76b25e, the last commit whose FIG-L09 content matches the current approval (recorded at 5774cf8; packet --delta accepts both). New: 'Run the race' in 'Normal burning, knock and preignition' (claim C17) and 'Sweep the spark' in 'Spark too early, best, too late' (claim C18); tools/test_fig_l09_moves.py samples both against the formulas recomputed in Python. The look and about texts of all fourteen figures were written for the hand-laid page in the previous commit of this branch; only lines the checker counts as factual are listed. Shared files (figure-kit.js, figures.css and other lessons' entries in figures.json) changed through the hand-pages merges and are framing here. One condition check: the diesel's 'No throttle' description now speaks of the drawn engine, without a turbocharger.",
   "changes": [
     {
-      "text": "pt8: [\"Compression ratio 8\", \"Worked example \\\"what a higher compression ratio buys\\\": 0.464.\"],",
+      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 o",
       "framing": true,
-      "why": "Label names the worked example by its title (the running number was removed)."
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
     },
     {
-      "text": "pt10: [\"Compression ratio 10\", \"Worked example \\\"what a higher compression ratio buys\\\": 0.499.\"],",
+      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced ",
       "framing": true,
-      "why": "Same label change for the second point."
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
     },
     {
-      "text": "pt16: [\"Compression ratio 16\", \"Worked example \\\"what a higher compression ratio buys\\\": 0.565.\"],",
+      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyb",
       "framing": true,
-      "why": "Same label change for the third point."
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
     },
     {
-      "text": "<p class=\"l9-note\">Efficiency = 1 − 1 ÷ r^0.3",
+      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
       "framing": true,
-      "why": "The note says the three points are those of the worked example by its title, not 'worked example 7's'."
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "const HOLD = 2200, FADE = 700;",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "if (!run) return;",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "if (o.clear) o.clear();",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "if (run) return;",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "if (o.start) o.start();",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "o.frame(still ? 1 : 0);",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "if (run !== me) return;",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimati",
+      "framing": true,
+      "why": "Shared one-press helper (oneMove) from the hand-pages branch, reviewed with FIG-L02 and copied unchanged; FIG-L09's two moves call it."
+    },
+    {
+      "text": ".l9-said { display: grid; }",
+      "framing": true,
+      "why": "Layout of the moves' sentence box (it keeps the height of its longest sentence) and the import of the shared helper."
+    },
+    {
+      "text": ".l9-said > p { grid-area: 1 / 1; }",
+      "framing": true,
+      "why": "Layout of the moves' sentence box (it keeps the height of its longest sentence) and the import of the shared helper."
+    },
+    {
+      "text": ".l9-said > p[aria-hidden=\"true\"] { visibility: hidden; }",
+      "framing": true,
+      "why": "Layout of the moves' sentence box (it keeps the height of its longest sentence) and the import of the shared helper."
+    },
+    {
+      "text": "// The flame front's radius is the share burned (burned(), F6, spark at SPARK) times the d",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "// gas, as in the panels. The meter is how near the last of the mixture is to lighting its",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "// sum of dt / tau until it reaches 1, with tau = A p^-n exp(B / T) (eq. 9.61). p comes fr",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "// at SPARK; T from squeezing the unburned mixture without heat loss from T0 at BDC (the c",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "// n, B and T0 are the drawing's choice, and A is set by RACE_K: how full the meter would ",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "// in each race. The flame arrives when its front reaches the circle of the star (the knoc",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "// races differ only in RACE_K; the drawing does not say what makes the second quicker. Ea",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const RACE_K = { first: 0.7, second: 1.25 }, RACE_AI = { n: 1.7, B: 3800, T0: 350 }, RACE_",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const RACE_METER = { X0: 4, X1: 110, Y: 33, H: 9 };            // ends short of the exhaus",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const RACE_BOX = `<div class=\"l9-said\">${RACE_SAID.map(t => `<p class=\"l9-cap\" aria-hidden",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "<div class=\"fig-controls l9-btns\"><button type=\"button\" data-m=\"race\">Run the race</button",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "if (RACE) return RACE;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const self = F5P.find(q => q.self).self, N = -SPARK, c = cycle(N).curve, acc = [0];",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "let I = 0;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "for (let i = 1; i < c.length; i++) {",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const p = (c[i - 1][1] + c[i][1]) / 2, T = RACE_AI.T0 * Math.pow(p, (M7.g - 1) / M7.g);",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "I += Math.pow(p, RACE_AI.n) * Math.exp(-RACE_AI.B / T) * M7.step; acc.push(I);",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const sum = th => { const u = (th + 180) / M7.step, i = Math.max(0, Math.min(acc.length - ",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const reach = Math.hypot(PLUG2.G[0] - self.c[0], PLUG2.G[1] - self.c[1]) - self.r;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "let ta = SPARK; while (burned(ta, N) * farthest(ta) < reach) ta += M7.step;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "let ti = SPARK; while (meter(RACE_K.second, ti) < 1) ti += M7.step;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const end1 = F5P[0].at, end2 = ti + RACE_LIT, hold = 16;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "RACE = { self, reach, ta, ti, meter, end1, end2, hold, U: (end1 - SPARK) + hold + (end2 - ",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const pic = el(\"svg\", { x: 0, y: 0, width: 330, height: 255, viewBox: \"0 0 330 255\", overf",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "el(\"rect\", { x: 0, y: 0, width: 330, height: 255, fill: \"var(--panel)\", stroke: \"none\" }, ",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "lab(top, \"plug\", P2(...along(PLUG2, 66, 0)), 252, 22, [\"Spark\", \"plug\"], \"start\");",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "T(mt, RACE_METER.X0, 12, \"the last of the mixture:\", 12);",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "T(mt, RACE_METER.X0, 27, \"how near to lighting by itself\", 12);",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const fill = el(\"rect\", { x: RACE_METER.X0, y: RACE_METER.Y, width: 0, height: RACE_METER.",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "el(\"rect\", { x: RACE_METER.X0, y: RACE_METER.Y, width: RACE_METER.X1 - RACE_METER.X0, heig",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "el(\"line\", { x1: RACE_METER.X1, x2: RACE_METER.X1, y1: RACE_METER.Y, y2: RACE_METER.Y + RA",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "let now = null, said1 = 0;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const tell = k => { if (said1 !== k) { said1 = k; put(said, RACE_SAID[k]); } };",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const M = raceModel(), N = -SPARK, s = { at: th, r: burned(th, N), start: SPARK, spark: th",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "if (race === 1) m = M.meter(RACE_K.first, Math.min(th, M.ta));          // once the flame ",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "m = Math.min(1, M.meter(RACE_K.second, th));",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "if (th >= M.ti) s.self = { c: M.self.c, r: Math.max(0.6, M.self.r * Math.min(1, (th - M.ti",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "if (now) { now.remove(); pic.querySelectorAll(\"clipPath\").forEach(n => n.remove()); }",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "fill.setAttribute(\"width\", r2(Math.max(0, m) * (RACE_METER.X1 - RACE_METER.X0)));",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "T: 7500,",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "start: () => { said1 = -1; tell(0); },",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const M = raceModel(), u = p * M.U, r1 = M.end1 - SPARK;",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "if (u <= r1) { draw(1, SPARK + u); tell(0); }",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "else if (u <= r1 + M.hold) { draw(1, M.end1); tell(1); }",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "else { draw(2, Math.min(M.end2, SPARK + u - r1 - M.hold)); if (p < 1) tell(2); }",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "done: () => { said1 = 3; return RACE_SAID[3]; },",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "The 'Run the race' move (code, constants or its sentences)."
+    },
+    {
+      "text": "pnl.innerHTML = `<h4></h4>${s.self ? RACE_BOX : \"\"}<div class=\"fig-engine\" data-r=\"svg${i}",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "Places the move's sentence box and button above the drawing."
+    },
+    {
+      "text": "if (s.self) knockRace(host, pnl, svg);",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "Places the move's sentence box and button above the drawing."
+    },
+    {
+      "text": "const SWEEP_STEP = 0.5;",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const SWEEP_BOX = `<div class=\"l9-said\">${[SWEEP_REST, SWEEP_SAID].map(t => `<p class=\"l9-",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "<div class=\"fig-controls l9-btns\"><button type=\"button\" data-m=\"sweep\">Sweep the spark</bu",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const curve = el(\"polyline\", { fill: \"none\", stroke: \"var(--brass)\", \"stroke-width\": 2.6, ",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const spark = el(\"circle\", { r: 4.5, fill: \"var(--panel)\", stroke: \"var(--brass)\", \"stroke",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const trail = el(\"polyline\", { fill: \"none\", stroke: \"var(--brass)\", \"stroke-width\": 3.2, ",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const dot = el(\"circle\", { r: 5.5, fill: \"var(--brass)\", stroke: \"var(--ink)\", \"stroke-wid",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const within = c => c.filter(([th]) => th >= F7.TH0 - 1e-9 && th <= F7.TH1 + 1e-9);",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "T: 6000,",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "if (!SWEEP) { SWEEP = []; for (let N = F7N.late; N <= F7N.early + 1e-9; N += SWEEP_STEP) S",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const N = F7N.late + (F7N.early - F7N.late) * p, c = cycle(N);",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "curve.setAttribute(\"points\", pts(within(c.curve).map(([th, q]) => [f7x(th), py(q)])));",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "spark.setAttribute(\"cx\", r2(f7x(-N))); spark.setAttribute(\"cy\", r2(py(motoredP(-N))));",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "const tr = SWEEP.filter(q => q[0] < N - 1e-9).concat([[N, c.W]]);",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "dot.setAttribute(\"cx\", r2(tqx(N))); dot.setAttribute(\"cy\", r2(ty(c.W)));",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "The 'Sweep the spark' move (code, constants or its sentences)."
+    },
+    {
+      "text": "host.innerHTML = `${SWEEP_BOX}<div class=\"l9-panels\">",
+      "claims": [
+        "FIG-L09-C18"
+      ],
+      "why": "Places the move's sentence box and button above the drawing."
+    },
+    {
+      "text": "/* Follow the push, under the exploded view: every step's line is laid in one cell (all bu",
+      "framing": true,
+      "why": "Shared style for Lesson 2's exploded view (FIG-L02), merged from the hand-pages branch; FIG-L09 does not use it."
+    },
+    {
+      "text": ".fig-push { display: grid; gap: 10px; margin-top: 10px; }",
+      "framing": true,
+      "why": "Shared style for Lesson 2's exploded view (FIG-L02), merged from the hand-pages branch; FIG-L09 does not use it."
+    },
+    {
+      "text": ".fig-push-line > * { grid-area: 1 / 1; }",
+      "framing": true,
+      "why": "Shared style for Lesson 2's exploded view (FIG-L02), merged from the hand-pages branch; FIG-L09 does not use it."
+    },
+    {
+      "text": "svg.push-on > .fig-part { transition: opacity .25s; }",
+      "framing": true,
+      "why": "Shared style for Lesson 2's exploded view (FIG-L02), merged from the hand-pages branch; FIG-L09 does not use it."
+    },
+    {
+      "text": "svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }",
+      "framing": true,
+      "why": "Shared style for Lesson 2's exploded view (FIG-L02), merged from the hand-pages branch; FIG-L09 does not use it."
+    },
+    {
+      "text": ".fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--mute",
+      "framing": true,
+      "why": "Shared style for Lesson 2's exploded view (FIG-L02), merged from the hand-pages branch; FIG-L09 does not use it."
+    },
+    {
+      "text": "\"about\": \"One common layout, with the camshaft in the block. Not to scale: the lash gap is",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"about\": \"One layout of many, not to scale: here the gears are on the front of the block,[",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lin",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361, with its timing cover off. The phot",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"about\": \"The valve timing is typical,[^4] and so is the injection, which starts about 20°",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"look\": \"Turn the crank and watch the crankpin's center go round its circle: top to bottom",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"caption\": \"Computed from the exact motion of piston, rod and crank, in units of crank rad",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"caption\": \"The force balance on the piston at three crank positions, as in step 4 above: ",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"caption\": \"One reversal of the piston, from a quarter turn before TDC, going up, to a qua",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"after_text\": \"The most turns per second the limit allows is the limit ÷ (2 × stroke).\",",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores ",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"about\": \"The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22",
+      "framing": true,
+      "why": "Another lesson's figure entry in the shared figures.json, merged from the hand-pages branch and reviewed with that lesson's set; not FIG-L09."
+    },
+    {
+      "text": "\"about\": \"The race is the drawing's own example. How fast the flame grows, and how fast th",
+      "claims": [
+        "FIG-L09-C17"
+      ],
+      "why": "knock-preignition about: written for the hand-laid page (look and about), or names the new button."
+    },
+    {
+      "text": "\"after_text\": \"The army manual's drawing of 10° BTDC, TDC and 10° ATDC is folded below\",",
+      "claims": [
+        "FIG-L09-C14"
+      ],
+      "why": "spark-timing-tm after_text: written for the hand-laid page (look and about), or names the new button."
+    },
+    {
+      "text": "\"look\": \"The army manual's drawing of the crank 10° before TDC, at TDC and 10° after, with",
+      "claims": [
+        "FIG-L09-C14"
+      ],
+      "why": "spark-timing-tm look: written for the hand-laid page (look and about), or names the new button."
     }
   ]
 }

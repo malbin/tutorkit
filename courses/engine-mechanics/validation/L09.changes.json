@@ -1,22 +1,660 @@
 {
   "artifact": "L09",
-  "since": "5774cf8",
-  "note": "Small wording and record fixes left as notes by the last review round. 'since' is the commit holding the current approvals. No fact, number, unit, condition, result or step order changed; no term was added. Lesson lines reword what was already said so that, with every step closed, the premises stay visible and no visible line gives away what a closed step works out. Claim-record entries only correct a 'where' locator (or, for L09, a bank-item letter in the plan note) to the current heading, title or item; the claims' text, status and citations are unchanged.",
+  "since": "41e2d1d",
+  "note": "Hand-laid page and two one-press moves. 'since' is 41e2d1d, the last commit whose L09 content matches the current approval (recorded at 1a0bd80; packet --delta accepts both). The lesson was re-arranged for its hand-laid page (pages/L09.html, which must carry the same sentences): inline citations moved to numbered footnotes, the sources named in words ('the textbook', 'the army manual', 'a university's engine lecture notes'); definitions moved to where they are first needed (air-fuel ratio, rich and lean, throttle and manifold vacuum); the guided and on-your-own practice moved into two sections 'Practice questions the tutor asks' that the page leaves out; the counterexample points on the peak at TDC and on knock against preignition merged into the main text; the shop connection became a caution box and two shop boxes; prerequisite leads read 'From Lesson N'. No number, unit, condition or result changed except where a line is marked 'Condition check': three sentences with every/always/whatever were corrected after testing them against every engine layout the lesson covers. Footnote lines are marked framing: each carries the source and place the sentence cited inline before.",
   "changes": [
     {
-      "text": "L09-C23 where: Core mechanism, continued: the throttle and part load 2; Worked example: one cylinder, two engines, at light load; Q54(a); Q52(e)",
-      "framing": true,
-      "why": "Claim record: the locator named the old heading 'the throttle'; it now names 'the throttle and part load', and adds Q52(e), which the claim also supports (which of two loads is heavier from the pressure after the throttle)."
+      "text": "**The big picture.** A diesel squeezes air alone until it is hot enough to light fuel spra",
+      "claims": [
+        "L09-C02",
+        "L09-C01"
+      ],
+      "why": "Moved up into the orientation; the textbook named in words, its citation in a footnote."
     },
     {
-      "text": "L09-C57 where: Worked examples, continued: knock and spark timing (Partly guided: the same engine at 4000 rpm, tutor note)",
-      "framing": true,
-      "why": "Claim record: the locator named the old heading 'Worked examples, continued'; it now names the current heading."
+      "text": "**About the sources.** Most of what this lesson says comes from the textbook and from a US",
+      "claims": [
+        "L09-C76",
+        "L09-C03"
+      ],
+      "why": "Source paragraph: the citations moved to footnotes; the sources named in words."
     },
     {
-      "text": "curriculum.json L09 plan_note: Q52(d) runs the pumping work backwards at two loads; Q52(c) accepts the page's reason for the diesel",
+      "text": "**From Lesson 2: the compression ratio.** It compares the whole space above the piston at ",
       "framing": true,
-      "why": "Plan note: the bank letters were from before Q52 was re-lettered; the pumping work run backwards is now part (d) and the diesel's reason part (c), as the bank reads."
+      "why": "Prerequisite recap of Lesson 2's definition, unchanged except its lead, which now says 'From Lesson 2' (the page builder does not convert lesson ids in leads)."
+    },
+    {
+      "text": "**From Lesson 8: crank degrees and the overlap.** Positions in the cycle are counted in cr",
+      "framing": true,
+      "why": "Prerequisite recap of Lesson 8, unchanged except its lead, which now says 'From Lesson 8'."
+    },
+    {
+      "text": "**From Lesson 3: pressure times volume is work.** A steady pressure on a piston gives a fo",
+      "claims": [
+        "L09-C27"
+      ],
+      "why": "Prerequisite recap of Lesson 3; lead now says 'From Lesson 3'."
+    },
+    {
+      "text": "**The big picture.** In a diesel the fuel meets the air inside the cylinder: it is sprayed",
+      "claims": [
+        "L09-C02",
+        "L09-C20"
+      ],
+      "why": "Opening of the definitions, with the pointer to the figure and the folded manual drawing."
+    },
+    {
+      "text": "- **Intake manifold:** the passages that carry the air, or the mixture, from the carbureto",
+      "claims": [
+        "L09-C05"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "- **Carburetor:** a device in the intake that mixes fuel into the air flowing through it a",
+      "claims": [
+        "L09-C06"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "- **Port fuel injection:** an injector for each cylinder sprays fuel into the air in that ",
+      "claims": [
+        "L09-C07"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "- **Spark plug:** a part screwed into the cylinder head with two electrodes inside the com",
+      "claims": [
+        "L09-C04"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "- **Flame front:** the thin edge of a flame where the burning is taking place, with burned",
+      "claims": [
+        "L09-C13"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "**One flame, started at one point.** The spark lights a small flame between the electrodes",
+      "claims": [
+        "L09-C14"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "1. **The burn has a slow start and a fast middle.** The army manual describes the stages.[",
+      "claims": [
+        "L09-C16"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "2. **The burn takes time, counted in crank degrees.** From the spark to the end of burning",
+      "claims": [
+        "L09-C17",
+        "L09-C18"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "3. **What decides when burning starts.** In a diesel the fuel arrives only when it is inje",
+      "claims": [
+        "L09-C19"
+      ],
+      "why": "The definition of ignition timing kept here; citation moved to a footnote."
+    },
+    {
+      "text": "4. **Why the mixture is made before the cylinder.** A flame started at one point can only ",
+      "claims": [
+        "L09-C20"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "1. **The mixture must stay in a narrow range.** How much fuel there is for the air is give",
+      "claims": [
+        "L09-C08",
+        "L09-C10"
+      ],
+      "why": "The definitions of air-fuel ratio, rich and lean moved here from the core definitions, where they are first needed (hand-laid page)."
+    },
+    {
+      "text": "Too little fuel for the air, and a flame started at one point does not carry reliably thro",
+      "claims": [
+        "L09-C21"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "A diesel is different. At full load it burns fuel of only about 5 percent of the air's wei",
+      "claims": [
+        "L09-C22"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "2. **So less power means less mixture, not a weaker one.** To make less power, a gasoline ",
+      "claims": [
+        "L09-C23",
+        "L09-C11",
+        "L09-C12"
+      ],
+      "why": "The definitions of throttle and manifold vacuum moved here, where they are first needed."
+    },
+    {
+      "text": "A diesel without a turbocharger, at a given speed, takes in about the same air whatever th",
+      "claims": [
+        "L09-C24"
+      ],
+      "why": "Condition check: 'without a turbocharger' added; a turbocharged diesel takes in more air as the boost rises with load (claim note)."
+    },
+    {
+      "text": "3. **The price: pumping work.** On the intake stroke the piston has to pull the charge in ",
+      "claims": [
+        "L09-C25",
+        "L09-C26",
+        "L09-C27"
+      ],
+      "why": "Citations moved to footnotes."
+    },
+    {
+      "text": "- The diesel, with no throttle, has little of it. The textbook counts that as one reason w",
+      "claims": [
+        "L09-C28"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "*Tutor note:* this section is not on the learner's page. Ask these at the fifth stop, one ",
+      "framing": true,
+      "why": "Tutor's instruction for the new practice sections (not on the learner's page); states no fact about engines."
+    },
+    {
+      "text": "**Partly guided: opening the throttle.** The same cylinder as in the worked example on pum",
+      "claims": [
+        "L09-C31"
+      ],
+      "why": "Moved into 'Practice questions the tutor asks' (not on the learner's page)."
+    },
+    {
+      "text": "*Tutor note (expected answers):* 1. 1.05 − 0.70 = 0.35 bar = 35 000 Pa; × 0.0005 m³ = 17.5",
+      "claims": [
+        "L09-C31"
+      ],
+      "why": "Moved with its practice question."
+    },
+    {
+      "text": "If that last part of the mixture gets hot enough for long enough, it lights by itself, all",
+      "claims": [
+        "L09-C33",
+        "L09-C34"
+      ],
+      "why": "Citations moved to footnotes."
+    },
+    {
+      "text": "1. **What knock does.** The army manual says that knock can harm an engine and its running",
+      "claims": [
+        "L09-C35"
+      ],
+      "why": "Citation moved to a footnote; the caution is now a caution box."
+    },
+    {
+      "text": "2. **What makes it more or less likely.** Reason from the race. Anything that makes the un",
+      "claims": [
+        "L09-C36",
+        "L09-C37"
+      ],
+      "why": "Citations moved to footnotes."
+    },
+    {
+      "text": "3. **Octane rating.** Fuels differ in how well they resist knock. A fuel's **octane rating",
+      "claims": [
+        "L09-C38"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "4. **Why knock caps the compression ratio.** A higher compression ratio squeezes the mixtu",
+      "claims": [
+        "L09-C40",
+        "L09-C41",
+        "L09-C42"
+      ],
+      "why": "Citations moved to footnotes."
+    },
+    {
+      "text": "5. **What the cap costs.** A higher compression ratio gets more work out of the same fuel;",
+      "claims": [
+        "L09-C43"
+      ],
+      "why": "Points to the worked example by its title; citation moved to a footnote."
+    },
+    {
+      "text": "6. **Preignition is a different fault.** In **preignition** something other than the spark",
+      "claims": [
+        "L09-C44",
+        "L09-C45"
+      ],
+      "why": "The counterexample on knock and preignition merged into the main text; citations moved to footnotes."
+    },
+    {
+      "text": "1. **How it is stated.** Spark timing is the crank position at which the spark fires, in c",
+      "claims": [
+        "L09-C46",
+        "L09-C47"
+      ],
+      "why": "Pointer to the folded manual drawing; citations moved to footnotes."
+    },
+    {
+      "text": "2. **Why before TDC.** The burn takes tens of crank degrees, as the first half of the less",
+      "claims": [
+        "L09-C48"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "3. **Why there is a best timing.** Fire too early, and much of the mixture burns while the",
+      "claims": [
+        "L09-C49"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "At the best timing the pressure peaks some degrees after TDC: about 16 in the textbook's r",
+      "claims": [
+        "L09-C50",
+        "L09-C51"
+      ],
+      "why": "Citations moved to footnotes; the sources named in words."
+    },
+    {
+      "text": "4. **Too much advance brings knock.** Moving the spark earlier is called advancing it, and",
+      "claims": [
+        "L09-C52"
+      ],
+      "why": "Citations moved to footnotes."
+    },
+    {
+      "text": "5. **More advance at higher speed.** The army manual says the spark must come earlier as t",
+      "claims": [
+        "L09-C53"
+      ],
+      "why": "Ends with a pointer to the worked example; citation moved to a footnote."
+    },
+    {
+      "text": "6. **More advance at part throttle.** With the throttle partly closed, less mixture gets i",
+      "claims": [
+        "L09-C54"
+      ],
+      "why": "Citations moved to footnotes."
+    },
+    {
+      "text": "3. *Where must the spark fire?* Count back from the peak. The peak is wanted about 16° ATD",
+      "claims": [
+        "L09-C55",
+        "L09-C50"
+      ],
+      "why": "Worked-example step; citation of the rule moved to the step's text."
+    },
+    {
+      "text": "**Worked example: what a higher compression ratio buys.** How much more of the fuel's heat",
+      "claims": [
+        "L09-C43",
+        "L09-C60"
+      ],
+      "why": "Worked-example opening; its title is quoted elsewhere without a running number."
+    },
+    {
+      "text": "The textbook's ideal cycle puts a number on this. It is a simplified model: the burning ha",
+      "claims": [
+        "L09-C58"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "The textbook finds that values of 1.25 to 1.3 bring this simple model close to its more de",
+      "claims": [
+        "L09-C59"
+      ],
+      "why": "Citation moved to a footnote; the textbook named in words."
+    },
+    {
+      "text": "*How big are the two gains?* Going from 8 to 10 raises the ideal efficiency by about 3.5 p",
+      "claims": [
+        "L09-C60"
+      ],
+      "why": "Unchanged in substance."
+    },
+    {
+      "text": "Real engines reach less than the ideal cycle, and in the engine data the textbook shows, t",
+      "claims": [
+        "L09-C61"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "*Tutor note:* this section is not on the learner's page. Ask these at the eighth stop, one",
+      "framing": true,
+      "why": "Tutor's instruction for the new practice sections (not on the learner's page); states no fact about engines."
+    },
+    {
+      "text": "**Partly guided: the same engine at 4000 rpm.** In one engine, Heywood found that at four ",
+      "claims": [
+        "L09-C56",
+        "L09-C57"
+      ],
+      "why": "Moved into 'Practice questions the tutor asks, continued'."
+    },
+    {
+      "text": "- Where must the spark fire now, for the peak to stay at about 16° ATDC?",
+      "claims": [
+        "L09-C57"
+      ],
+      "why": "Practice question moved into 'Practice questions the tutor asks, continued' (not on the learner's page)."
+    },
+    {
+      "text": "*Tutor note (expected answers):* 1. 38 − 16 = 22° BTDC. 2. less than in proportion: the ad",
+      "claims": [
+        "L09-C57"
+      ],
+      "why": "Moved with its practice question."
+    },
+    {
+      "text": "- **Diesel knock is a different event.** A diesel can knock too, but no flame crosses a sq",
+      "claims": [
+        "L09-C64"
+      ],
+      "why": "Citation moved to a footnote."
+    },
+    {
+      "text": "- **Not every gasoline engine mixes its fuel before the cylinder.** The army manual also d",
+      "claims": [
+        "L09-C65",
+        "L09-C07"
+      ],
+      "why": "Citations moved to footnotes."
+    },
+    {
+      "text": "- **Numbers from the 1980s.** The ranges here (compression ratios, air-fuel ratios, spark ",
+      "claims": [
+        "L09-C03"
+      ],
+      "why": "Boundary note, unchanged in substance."
+    },
+    {
+      "text": "- **What stops the engine running away.** A gasoline engine's throttle limits how much mix",
+      "claims": [
+        "L09-C66"
+      ],
+      "why": "Condition check: 'which always takes in its air' replaced by 'which does not limit its air that way' (the air still varies with speed and boost)."
+    },
+    {
+      "text": "[^1]: Heywood 1988, pp. 7-8.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^2]: US Army TM 9-8000, *Principles of Automotive Vehicles* (1985, with Change 1, 1988); ",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^3]: TM 9-8000 (1985), Definition of Terms, \"Intake Manifold\"; Heywood 1988, p. 17.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^4]: TM 9-8000 (1985), para 4-11, p. 4-14, and Definition of Terms, \"Carburetor\"; Heywood",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^5]: TM 9-8000 (1985), para 4-25, p. 4-40; Heywood 1988, p. 17.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^6]: TM 9-8000 (1985), Definition of Terms, \"Spark Plug\", and para 4-40 b(1), p. 4-53; He",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^7]: TM 9-8000 (1985), para 4-40 b(3) and c, p. 4-54; Heywood 1988, pp. 371-372.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^8]: TM 9-8000 (1985), para 4-40 b(1)-(3), pp. 4-53 to 4-54; Heywood 1988, pp. 371-372.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^9]: Heywood 1988, p. 27.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^10]: TM 9-8000 (1985), para 4-40 b(1)-(3), pp. 4-53 to 4-54.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^11]: Heywood 1988, p. 374.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^12]: TM 9-8000 (1985), para 2-25 a-c, pp. 2-32 to 2-33, and Definition of Terms, \"Igniti",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^13]: TM 9-8000 (1985), para 4-37 d, p. 4-53.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^14]: Heywood 1988, pp. 16-17.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^15]: TM 9-8000 (1985), para 4-12, p. 4-14; Heywood 1988, p. 16.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^16]: TM 9-8000 (1985), para 4-12, p. 4-14, and Definition of Terms, \"Rich Mixture\" and \"",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^17]: Heywood 1988, p. 16.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^18]: TM 9-8000 (1985), para 4-12, pp. 4-14 to 4-15.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^19]: Heywood 1988, p. 27.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^20]: TM 9-8000 (1985), paras 2-13 a(4) and 4-13, pp. 2-10 and 4-15; Heywood 1988, pp. 16",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^21]: TM 9-8000 (1985), para 4-16 b(1), p. 4-17; Heywood 1988, p. 17.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^22]: Heywood 1988, p. 25; TM 9-8000 (1985), para 2-13 a(4), p. 2-10.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^23]: Heywood 1988, p. 47 and pp. 168-169.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^24]: Heywood 1988, p. 492.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^25]: TM 9-8000 (1985), para 4-40 c, p. 4-54, and Definition of Terms, \"Detonation\"; Heyw",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^26]: Heywood 1988, p. 375.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^27]: TM 9-8000 (1985), para 4-40 c, p. 4-54.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^28]: Heywood 1988, p. 470.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^29]: TM 9-8000 (1985), para 4-40 e(1), p. 4-55.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^30]: TM 9-8000 (1985), para 4-40 d(1), p. 4-54, and Definition of Terms, \"Octane Rating\"",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^31]: TM 9-8000 (1985), para 2-24 c, p. 2-31, and para 4-40 e(1), p. 4-55; Heywood 1988, ",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^32]: Heywood 1988, p. 10.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^33]: Heywood 1988, p. 492.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^34]: Heywood 1988, pp. 169-170.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^35]: TM 9-8000 (1985), para 4-40 e(2), p. 4-55, and Definition of Terms, \"Preignition\".",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^36]: TM 9-8000 (1985), para 2-25 a-b, pp. 2-32 to 2-33.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^37]: Heywood 1988, p. 17.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^38]: TM 9-8000 (1985), para 2-25 c, pp. 2-33 to 2-34.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^39]: Heywood 1988, p. 374.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^40]: Heywood 1988, p. 375.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^41]: MIT 2.61, *Internal Combustion Engines*, lecture 1, p. 3.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^42]: TM 9-8000 (1985), para 2-25 c, p. 2-33.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^43]: TM 9-8000 (1985), para 2-25 c-d, pp. 2-33 to 2-34; Heywood 1988, pp. 450-451.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^44]: TM 9-8000 (1985), para 15-8 a, p. 15-15.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^45]: TM 9-8000 (1985), para 2-25 d, p. 2-34.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^46]: TM 9-8000 (1985), para 15-8 a-d, pp. 15-15 to 15-16.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^47]: Heywood 1988, pp. 169-170 and p. 197.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^48]: Heywood 1988, pp. 196-197.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^49]: TM 9-8000 (1985), para 5-5, p. 5-1.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^50]: TM 9-8000 (1985), Definition of Terms, \"Fuel Injection\"; Heywood 1988, pp. 37-38.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "[^51]: DOE-HDBK-1018 (1993), Module 1, p. 3.",
+      "framing": true,
+      "why": "Footnote: the source and place the sentence used to cite inline, moved out of the sentence (hand-laid page); no claim changed."
+    },
+    {
+      "text": "At part throttle that costs it some work on every cycle.",
+      "claims": [
+        "L09-C25",
+        "L09-C23"
+      ],
+      "why": "Condition check: 'At part throttle' added; at full throttle the throttle costs almost nothing."
     }
   ]
 }

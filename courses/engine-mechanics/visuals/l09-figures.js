@@ -18,7 +18,7 @@
   "use strict";
   const K = window.FigureKit;
   if (!K) return;
-  const { el, h, part, attachLabels, partsKey } = K;
+  const { el, h, part, attachLabels, partsKey, oneMove } = K;
   const rad = d => d * Math.PI / 180;
   const MONO = { "font-family": "var(--mono)", fill: "var(--ink)" };
   let UID = 0;
@@ -38,6 +38,9 @@
 .l9-btns button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 .l9-btns .l9-lab { font-size: 14px; color: var(--muted); margin-right: 2px; }
 .l9-cap { margin: 8px 0 0; font-size: 14px; line-height: 1.4; min-height: 2.8em; border-left: 3px solid var(--brass); padding-left: 10px; }
+.l9-said { display: grid; }
+.l9-said > p { grid-area: 1 / 1; }
+.l9-said > p[aria-hidden="true"] { visibility: hidden; }
 .l9-note { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .l9-read { font-family: var(--mono); font-size: 14px; line-height: 1.6; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
 .l9-slide { display: grid; gap: 4px; margin-top: 10px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
@@ -213,7 +216,7 @@
     carburetor: ["Carburetor", "A device in the intake that mixes fuel into the air flowing through it, here above the throttle, and delivers the mixture to the intake manifold. How it measures the fuel is not drawn."],
     fuelIn: ["Fuel", "Fuel coming to the carburetor or the injector."],
     throttle: ["Throttle", "A round plate that tilts on a shaft across the intake. Tilted toward closed, it narrows the way in and lets less through; wide open, it stands edge-on to the flow."],
-    noThrottle: ["No throttle", "The diesel's intake has no throttle plate: it takes in about the same air at every load."],
+    noThrottle: ["No throttle", "The diesel's intake has no throttle plate. This one, with no turbocharger, takes in about the same air at every load."],
     manifold: ["Intake manifold", "The passage that carries the air, or the mixture, from the carburetor or throttle to the cylinder's intake port."],
     port: ["Intake port", "The passage in the cylinder head that leads to the intake valve."],
     exPort: ["Exhaust port", "The passage in the cylinder head that leads away from the exhaust valve."],
@@ -826,6 +829,89 @@
   }
 
   /* --------------------------------------------------------------------------------- F5 Normal burning, knock and preignition */
+  // "Run the race" (one press, in the knock drawing): the same chamber, crank degree by crank degree from the spark, twice.
+  // The flame front's radius is the share burned (burned(), F6, spark at SPARK) times the distance to the farthest point of the
+  // gas, as in the panels. The meter is how near the last of the mixture is to lighting itself: Heywood p. 468, eq. 9.60, the
+  // sum of dt / tau until it reaches 1, with tau = A p^-n exp(B / T) (eq. 9.61). p comes from F7's model (cycle) with the spark
+  // at SPARK; T from squeezing the unburned mixture without heat loss from T0 at BDC (the core temperature, Heywood p. 469).
+  // n, B and T0 are the drawing's choice, and A is set by RACE_K: how full the meter would be at the moment the flame arrives,
+  // in each race. The flame arrives when its front reaches the circle of the star (the knock panel's self-lit point). The two
+  // races differ only in RACE_K; the drawing does not say what makes the second quicker. Each race runs from the spark: the
+  // first to the normal panel's moment, the second until the star has lit. The crank turns at the same rate in both.
+  const RACE_K = { first: 0.7, second: 1.25 }, RACE_AI = { n: 1.7, B: 3800, T0: 350 }, RACE_LIT = 1.5;      // RACE_LIT: crank degrees for the star to grow
+  const RACE_METER = { X0: 4, X1: 110, Y: 33, H: 9 };            // ends short of the exhaust valve's stem
+  const RACE_REST = "A race: the flame front crosses the chamber, while the last of the mixture, squeezed and heated ahead of it, gets nearer to lighting by itself.";
+  const RACE_SAID = [
+    RACE_REST,
+    "First race over: the flame got there first.",
+    "Second race: the same flame, but this time the last of the mixture gets near to lighting by itself sooner.",
+    "In the first race the flame reached the last of the mixture first and burned it normally. In the second, the last of the mixture lit by itself before the flame arrived: that was knock.",
+  ];
+  const RACE_BOX = `<div class="l9-said">${RACE_SAID.map(t => `<p class="l9-cap" aria-hidden="true">${t}</p>`).join("")}<p class="l9-cap" aria-live="polite" data-r="race-said"></p></div>
+      <div class="fig-controls l9-btns"><button type="button" data-m="race">Run the race</button></div>`;
+  let RACE = null;
+  function raceModel() {
+    if (RACE) return RACE;
+    const self = F5P.find(q => q.self).self, N = -SPARK, c = cycle(N).curve, acc = [0];
+    let I = 0;
+    for (let i = 1; i < c.length; i++) {
+      const p = (c[i - 1][1] + c[i][1]) / 2, T = RACE_AI.T0 * Math.pow(p, (M7.g - 1) / M7.g);
+      I += Math.pow(p, RACE_AI.n) * Math.exp(-RACE_AI.B / T) * M7.step; acc.push(I);
+    }
+    const sum = th => { const u = (th + 180) / M7.step, i = Math.max(0, Math.min(acc.length - 2, Math.floor(u))); return acc[i] + (acc[i + 1] - acc[i]) * Math.max(0, Math.min(1, u - i)); };
+    const reach = Math.hypot(PLUG2.G[0] - self.c[0], PLUG2.G[1] - self.c[1]) - self.r;
+    let ta = SPARK; while (burned(ta, N) * farthest(ta) < reach) ta += M7.step;
+    const meter = (k, th) => k * sum(th) / sum(ta);
+    let ti = SPARK; while (meter(RACE_K.second, ti) < 1) ti += M7.step;
+    const end1 = F5P[0].at, end2 = ti + RACE_LIT, hold = 16;
+    RACE = { self, reach, ta, ti, meter, end1, end2, hold, U: (end1 - SPARK) + hold + (end2 - SPARK) };
+    return RACE;
+  }
+  function knockRace(host, pnl, svg) {
+    const said = pnl.querySelector('[data-r="race-said"]'), btn = pnl.querySelector('[data-m="race"]');
+    said.textContent = RACE_REST;
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    layer.style.display = "none";
+    const pic = el("svg", { x: 0, y: 0, width: 330, height: 255, viewBox: "0 0 330 255", overflow: "visible" }, layer);
+    const pat = patterns(pic);
+    el("rect", { x: 0, y: 0, width: 330, height: 255, fill: "var(--panel)", stroke: "none" }, pic);
+    const top = el("g", {}, pic);
+    lab(top, "plug", P2(...along(PLUG2, 66, 0)), 252, 22, ["Spark", "plug"], "start");
+    const mt = el("g", { "data-r": "meter" }, top);
+    T(mt, RACE_METER.X0, 12, "the last of the mixture:", 12);
+    T(mt, RACE_METER.X0, 27, "how near to lighting by itself", 12);
+    const fill = el("rect", { x: RACE_METER.X0, y: RACE_METER.Y, width: 0, height: RACE_METER.H, fill: "var(--ink)", stroke: "none" }, mt);
+    el("rect", { x: RACE_METER.X0, y: RACE_METER.Y, width: RACE_METER.X1 - RACE_METER.X0, height: RACE_METER.H, fill: "none", stroke: "var(--ink)", "stroke-width": 1.2 }, mt);
+    el("line", { x1: RACE_METER.X1, x2: RACE_METER.X1, y1: RACE_METER.Y, y2: RACE_METER.Y + RACE_METER.H + 2, stroke: "var(--ink)", "stroke-width": 2.4 }, mt);
+    let now = null, said1 = 0;
+    const tell = k => { if (said1 !== k) { said1 = k; put(said, RACE_SAID[k]); } };
+    function draw(race, th) {
+      const M = raceModel(), N = -SPARK, s = { at: th, r: burned(th, N), start: SPARK, spark: th < SPARK + 6 };
+      let m;
+      if (race === 1) m = M.meter(RACE_K.first, Math.min(th, M.ta));          // once the flame has burned it, there is nothing left to light
+      else {
+        m = Math.min(1, M.meter(RACE_K.second, th));
+        if (th >= M.ti) s.self = { c: M.self.c, r: Math.max(0.6, M.self.r * Math.min(1, (th - M.ti) / RACE_LIT)) };
+      }
+      if (now) { now.remove(); pic.querySelectorAll("clipPath").forEach(n => n.remove()); }
+      chamberPanel(pic, pat, s);
+      now = pic.lastElementChild; pic.insertBefore(now, top);
+      fill.setAttribute("width", r2(Math.max(0, m) * (RACE_METER.X1 - RACE_METER.X0)));
+      mt.dataset.m = String(m);
+      layer.dataset.race = String(race); layer.dataset.at = String(th);
+    }
+    oneMove(host, btn, said, layer, {
+      T: 7500,
+      start: () => { said1 = -1; tell(0); },
+      frame: p => {
+        const M = raceModel(), u = p * M.U, r1 = M.end1 - SPARK;
+        if (u <= r1) { draw(1, SPARK + u); tell(0); }
+        else if (u <= r1 + M.hold) { draw(1, M.end1); tell(1); }
+        else { draw(2, Math.min(M.end2, SPARK + u - r1 - M.hold)); if (p < 1) tell(2); }
+      },
+      done: () => { said1 = 3; return RACE_SAID[3]; },
+    });
+  }
   function knockPreignition(host) {
     host.classList.add("fig", "fig-l9");
     host.innerHTML = `<div class="l9-panels" data-r="panels"></div>
@@ -834,7 +920,7 @@
     legend(host, [["mix", "unburned mixture (fuel and air mixed)"], ["burned", "burned gas"], ["metal", "cut metal"]]);
     F5P.forEach((s, i) => {
       const pnl = h("div", { class: "l9-panel", "data-panel": s.key });
-      pnl.innerHTML = `<h4></h4><div class="fig-engine" data-r="svg${i}"></div><p class="l9-pcap"></p>`;
+      pnl.innerHTML = `<h4></h4>${s.self ? RACE_BOX : ""}<div class="fig-engine" data-r="svg${i}"></div><p class="l9-pcap"></p>`;
       pnl.querySelector("h4").textContent = s.title; pnl.querySelector(".l9-pcap").textContent = s.words;
       R("panels").appendChild(pnl);
       const svg = el("svg", { viewBox: "0 0 330 255", role: "group", "aria-label": `${s.title}. The combustion chamber cut through, spark plug on the right, exhaust valve on the left. ${s.words}` }, pnl.querySelector(".fig-engine"));
@@ -844,6 +930,7 @@
       if (s.self) lab(svg, "selfLit", P2(...s.self.c), 4, 14, ["unburned mixture lights", "by itself before the", "flame arrives"], "start");
       if (s.rHot) lab(svg, "hotSpot", P2(HOT[0], HOT[1] + 2), 4, 14, ["Hot spot: the exhaust", "valve head, overheated"], "start");
       attachLabels(svg, pnl.querySelector(".fig-engine"), VP);
+      if (s.self) knockRace(host, pnl, svg);
     });
     keyBox(host, VP, ["plug", "spark", "front", "burned", "unburned", "selfLit", "hotSpot", "exhaustValve", "head", "piston", "wall", "strip", "tdcMark", "sparkMark", "nowMark", "startMark"]);
   }
@@ -956,9 +1043,49 @@
     M7CACHE = { mot, runs, tq, wBest, pmax: Math.max(...runs.early.curve.map(q => q[1])) };
     return M7CACHE;
   }
+  // "Sweep the spark" (one press): the spark moves at a steady rate from the drawing's too-late spark to its too-early one. At
+  // every moment the pressure curve is the model's (cycle) for that spark, the circle is the spark on the no-burning curve, and
+  // the point on the torque chart is that cycle's work on the torque curve's own scale; the trail behind the point is the work
+  // at every half degree passed so far, then the point's own. Nothing else of the figure changes.
+  const SWEEP_STEP = 0.5;
+  const SWEEP_REST = "From too late to too early: as the spark moves, the pressure curve moves with it, and a point draws the torque for each spark.";
+  const SWEEP_SAID = "As the spark moved earlier, the pressure curve moved earlier with it and its peak rose. The torque climbed to its top at the best timing, then fell as the spark went on to too early.";
+  const SWEEP_BOX = `<div class="l9-said">${[SWEEP_REST, SWEEP_SAID].map(t => `<p class="l9-cap" aria-hidden="true">${t}</p>`).join("")}<p class="l9-cap" aria-live="polite" data-r="sweep-said"></p></div>
+      <div class="fig-controls l9-btns"><button type="button" data-m="sweep">Sweep the spark</button></div>`;
+  let SWEEP = null;
+  function sweepSpark(host, svg, tsvg, py, ty) {
+    const said = host.querySelector('[data-r="sweep-said"]'), btn = host.querySelector('[data-m="sweep"]');
+    said.textContent = SWEEP_REST;
+    const mk = parent => { const g = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" }, parent); g.style.display = "none"; return g; };
+    const layer = mk(svg), tlayer = mk(tsvg);
+    // the torque chart's part of the move appears, fades and goes with the pressure chart's
+    new MutationObserver(() => { tlayer.style.display = layer.style.display; tlayer.style.opacity = layer.style.opacity; }).observe(layer, { attributes: true, attributeFilter: ["style"] });
+    const curve = el("polyline", { fill: "none", stroke: "var(--brass)", "stroke-width": 2.6, "stroke-linejoin": "round", "stroke-linecap": "round", "data-move": "sweep" }, layer);
+    const spark = el("circle", { r: 4.5, fill: "var(--panel)", stroke: "var(--brass)", "stroke-width": 2.4 }, layer);
+    const trail = el("polyline", { fill: "none", stroke: "var(--brass)", "stroke-width": 3.2, "stroke-linejoin": "round", "stroke-linecap": "round", "data-move": "trail" }, tlayer);
+    const dot = el("circle", { r: 5.5, fill: "var(--brass)", stroke: "var(--ink)", "stroke-width": 1.2 }, tlayer);
+    const within = c => c.filter(([th]) => th >= F7.TH0 - 1e-9 && th <= F7.TH1 + 1e-9);
+    oneMove(host, btn, said, layer, {
+      T: 6000,
+      start: () => {
+        put(said, SWEEP_REST);
+        if (!SWEEP) { SWEEP = []; for (let N = F7N.late; N <= F7N.early + 1e-9; N += SWEEP_STEP) SWEEP.push([N, cycle(N).W]); }
+      },
+      frame: p => {
+        const N = F7N.late + (F7N.early - F7N.late) * p, c = cycle(N);
+        curve.setAttribute("points", pts(within(c.curve).map(([th, q]) => [f7x(th), py(q)])));
+        spark.setAttribute("cx", r2(f7x(-N))); spark.setAttribute("cy", r2(py(motoredP(-N))));
+        const tr = SWEEP.filter(q => q[0] < N - 1e-9).concat([[N, c.W]]);
+        trail.setAttribute("points", pts(tr.map(([n, W]) => [tqx(n), ty(W)])));
+        dot.setAttribute("cx", r2(tqx(N))); dot.setAttribute("cy", r2(ty(c.W)));
+        layer.dataset.n = String(N); dot.dataset.w = String(c.W);
+      },
+      done: SWEEP_SAID,
+    });
+  }
   function sparkBest(host) {
     host.classList.add("fig", "fig-l9");
-    host.innerHTML = `<div class="l9-panels">
+    host.innerHTML = `${SWEEP_BOX}<div class="l9-panels">
         <div class="l9-panel" data-panel="pressure"><h4>Cylinder pressure against crank angle</h4><div class="fig-engine" data-r="p"></div></div>
         <div class="l9-panel" data-panel="torque"><h4>Torque against spark advance</h4><div class="fig-engine" data-r="t"></div></div></div>
       <p class="l9-note">Curve shapes illustrative, from a simple model that uses the burn of "How much has burned, crank degree by crank degree" and loses some heat to the walls; no scale, no engine's numbers. The engine's speed and load are the same for all three. The dashed line marked 16 on the crank-angle axis is where the best timing's pressure peaks, about 16° after TDC. The torque axis is cut (the break mark near its foot): it does not start at zero, so the falls on each side look larger than they are.</p>`;
@@ -1017,6 +1144,7 @@
     lab(tsvg, "early", [tqx(F7N.early), ty(M.tq.find(q => q[0] === F7N.early)[1])], tqx(F7N.early) + 10, ty(M.tq.find(q => q[0] === F7N.early)[1]) + 30, "too early", "end");
     attachLabels(tsvg, R("t"), VP);
     keyBox(host, VP, ["motored", "early", "best", "late", "sparks", "peakMark", "torque", "bestMark", "axisBreak"]);
+    sweepSpark(host, svg, tsvg, py, ty);
   }
 
   /* --------------------------------------------------------------------------------- F8 Squeeze more, get more work */
