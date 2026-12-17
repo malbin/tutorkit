@@ -374,8 +374,448 @@
               "round_found": 1
             }
           ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-17T04:28:22+00:00",
+          "content_hash": "0150af492bf26473cecc96109707b5371c607e8439c9fda3dc1328ebda65964d",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "c76b25e",
+            "focus": "both",
+            "notes": "Round 2 delta review of FIG-L07 at ab8a4ef, both focuses: Gate A (changed note, readout code, reduced-motion sequence, claim locator FIG-L07-C10 on the TM p. 3-27 page image) and Gates B-D (rendered page at 440 px and 375x812). Animation frames were throttled in the shared Browser pane, so the move was stepped by script: requestAnimationFrame and performance.now were replaced with a manual clock, and reduced motion was simulated by overriding matchMedia. The readout, the sentences, the poses (data-crank, data-tm) and the button state were read at chosen times, with screenshots of the loose state, the end state and a frame in mid-move. Real-time smoothness and an actual screen reader were not tested."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c76b25e"
+          },
+          "sources_used": [
+            "tm-9-8000: page image of p. 3-27 (para 3-12 c) and p. 3-28 (Fig. 3-48)",
+            "repository at ab8a4ef: visuals/l07-figures.js (camshaftDrives move), visuals/figure-kit.js (oneMove, unchanged), visuals/figures.json, claims/FIG-L07.json",
+            "rendered page L07.html at 440x900 and 375x812, normal and simulated reduced motion"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS_WITH_NOTES",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The fixes work. With reduced motion the move now shows the loose state with the opening sentence for 2.2 s, then the end state with the closing sentence, which stays after the move clears. In normal motion the readout follows the chain's crankshaft angle (0 to 720 and back to the start value at the end). The note no longer says the moving chain has no sag, and the three-spaces figure now follows the list that defines the valve cover. Two new notes: the readout now disagrees with the still slider thumb and the still gear and belt panels during the move, and the note's 'the buttons' could be read to include the move's own button.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l07-figures.js camshaftDrives, l7-note ('The chain and belt are drawn without sag')",
+              "description": "While the move plays, the chain panel shows the loose side bowing out with one link's slack, right under the standing note that says the chain is drawn without sag. The about text explains the longer chain, so a careful reader is not misled, but the two statements on the same figure disagree during the move.",
+              "evidence": "Rendered page at 439 px and 375x812, move sampled at crank 23 and 74 degrees: the loose side bows out; the l7-note text is unchanged.",
+              "correction": "Say 'The chain and belt are drawn without sag, except in the chain's one-press move', or move that sentence into the still state only.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F041",
+              "round_found": 1,
+              "resolution": "The note now limits 'drawn without sag' to the chain and belt as turned with the slider or the buttons. There is a remaining wording ambiguity, reported as a new note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The note now limits 'drawn without sag' to the chain and belt as turned with the slider or the buttons. There is a remaining wording ambiguity, reported as a new note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "l07-figures.js slackModel / pose (rollers placed by arc length along the path)",
+              "description": "Rollers are spaced by arc length along the drawn path, so where the path bends sharply (the ends of the tensioner's flat face) the straight distance between two neighbouring rollers drops to about 11.1 drawing units against a pitch of 12.57: a link looks about a ninth shorter for a moment. Real links are rigid. On the sprockets and the straight pulled side the spacing is correct, and nothing taught depends on it.",
+              "evidence": "Sampled over the whole move: neighbouring-roller distance 11.13 to 12.58 units; pitch 2 pi x 40 / 20 = 12.566.",
+              "correction": "Optional: round the face ends (a short arc at E1 and E2) so that the path has no sharp corner, or accept and leave as is.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F042",
+              "round_found": 1,
+              "resolution": "Unchanged, not re-checked (slackModel untouched). Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked (slackModel untouched). Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l07-figures.js camshaftDrives move and readout ('Crankshaft ...°. Camshaft ...°.')",
+              "description": "During the move the chain panel turns two full crankshaft turns while the readout, the slider and the gear and belt panels stay at the starting angle. At the end the poses agree again (start + 720 degrees), so nothing ends wrong, but while it plays the readout describes a different position from the moving chain.",
+              "evidence": "Started at 275 degrees: chain panel sampled at 498, 815 and 995 degrees while the readout said 'Crankshaft 275°. Camshaft 137.5°'.",
+              "correction": "Optional: blank or dim the readout while the move plays, or add 'the readout is paused during the move' to the about text.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F043",
+              "round_found": 1,
+              "resolution": "Stepped by script: during the move the readout shows the chain's crankshaft angle (e.g. 133, 569) and its camshaft half-angle, and returns to the starting value at the end. The new side effect is reported as a new note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Stepped by script: during the move the readout shows the chain's crankshaft angle (e.g. 133, 569) and its camshaft half-angle, and returns to the starting value at the end. The new side effect is reported as a new note."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "validation manifest for FIG-L07 (figures.json and figures.css lines of other sets)",
+              "description": "Re-checked (former FIG-L07-F035; the diff again carries other sets' lines): lines from FIG-L01, FIG-L03 and FIG-L04 entries in the shared figures.json, and the push-step rules in figures.css, are listed as framing with a 'not FIG-L07' explanation. That is honest disclosure, but 'framing' normally means non-factual wording, and these are factual lines reviewed in their own sets' cycles.",
+              "evidence": "Manifest note: 'Lines from other sets' entries in the shared figures.json and figures.css are marked as such'; diff hunks at FIG-L01 timing-gears, FIG-L03 piston-acceleration, rod-load, twice-rpm, stroke-speed.",
+              "correction": "Give such lines a distinct marker (for example 'other_set': 'FIG-L03') instead of 'framing', so the manifest's framing count means only non-factual wording.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L07-F044",
+              "round_found": 1,
+              "resolution": "This round's manifest carries no lines from other figure sets; its framing entries are interaction and timing code with no fact.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "This round's manifest carries no lines from other figure sets; its framing entries are interaction and timing code with no fact."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L07.json FIG-L07-C08 note; figures.json valve-gear-truck-diesel",
+              "description": "Carried, not re-checked (former FIG-L07-F036): The note now opens with what the photo's only source is and says the earlier overhead-cam inference was corrected; consistent with the claim text and the caption ('The course's only source for the photo is its Commons description'). Recorded so the resolution of F032 is explicit. (The new about text, 'Which shaft is the camshaft is not labelled: the photo alone does not settle it', agrees with it.)",
+              "evidence": "Former finding FIG-L07-F036; current about text of valve-gear-truck-diesel.",
+              "correction": "None required; keep the caption, about text and C08 note in step if any of them changes.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L07-F045",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked; no action required.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked; no action required."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l07-figures.js camshaftDrives, l7-note ('The chain and belt are drawn without sag')",
+              "description": "The figure's note says the chain and belt are drawn without sag. While the new move runs, the chain is drawn one link longer with a visibly bowed loose side. The about line below explains the extra link, but the unconditional sentence above it is false for the moving chain.",
+              "evidence": "Move frames at 440 px: the loose side bows outward for most of the two turns; note: 'drawn without sag'",
+              "correction": "Limit the sentence to the still drawing, e.g. 'Turned by the slider, the chain and belt are drawn without sag', or 'Apart from the chain that moves, ...'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F046",
+              "round_found": 1,
+              "resolution": "Same fix as F041.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same fix as F041."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); FIG-L07 manual-drawing and photo figures",
+              "description": "Re-checked (former FIG-L07-F037), still present: labels render at about 6.4 px at 375 px width. The hand-laid page softens it with fold-outs, an open list of the parts, and an about line telling the reader to turn the phone or open the picture larger.",
+              "evidence": "Measured at 375x812: drawings 334 px wide, viewBox 680, labels 13 units",
+              "correction": "In the shared code, scale the labels at phone widths or open the picture full-width on tap; reported once for the site.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F047",
+              "round_found": 1,
+              "resolution": "Left on purpose (shared code). Carried.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Left on purpose (shared code). Carried."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l07-figures.js 'Pull, then push' with the shared oneMove under reduced motion",
+              "description": "With reduced motion the helper shows only the end state (the tensioner pressed in, the chain taken up) and the closing sentence. The loose phase, which is the point of the move and which the sentence describes, is never shown to those readers.",
+              "evidence": "oneMove: with reduced motion, frame(1) at once, then hold and clear",
+              "correction": "Under reduced motion, show a still of the loose phase (tensioner backed away, 'pulled tight' and 'loose' marked) for the hold time before the end state, or keep the loose phase as the still that is shown.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F048",
+              "round_found": 1,
+              "resolution": "Simulated reduced motion, stepped: at click and up to 2.2 s it shows the loose state (tensioner backed away, slack on the loose side, 'loose' and 'pulled tight' marked) with the opening sentence. From 2.2 s to 4.4 s it shows the end state (tensioner in, chain taken up) with the closing sentence. The layer then clears, the closing sentence stays in the live line, and the button comes back. figure-kit.js is unchanged.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Simulated reduced motion, stepped: at click and up to 2.2 s it shows the loose state (tensioner backed away, slack on the loose side, 'loose' and 'pulled tight' marked) with the opening sentence. From 2.2 s to 4.4 s it shows the end state (tensioner in, chain taken up) with the closing sentence. The layer then clears, the closing sentence stays in the live line, and the button comes back. figure-kit.js is unchanged."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Gears, chain and belt' chain move and the slider readout",
+              "description": "During the move the sticky readout above it still says 'Crankshaft 10°. Camshaft 5.0°' while the sprockets turn two full turns. The two agree again at the end, but a reader could be puzzled while it runs.",
+              "evidence": "Readout unchanged across all samples during the move at 440 px and 375 px",
+              "correction": "Optional: dim the readout during the move, or update it from the move's crank angle.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F049",
+              "round_found": 1,
+              "resolution": "Same fix as F043.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same fix as F043."
+                }
+              ]
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "'Gears, chain and belt' chain move, closing sentence",
+              "description": "The move turns two full turns with the chain slack and the camshaft still in step, so it shows that one side is loose but not why that matters. The text gives the reasons (slipping, valve timing, stretch). A learner could come away thinking the slack did no harm.",
+              "evidence": "Closing sentence ends 'took up the slack'; nothing shown goes wrong while it is slack",
+              "correction": "Optional: add to the about line that the drawing does not show what slack does in a running engine, and point to the text's list of what the tensioner is for. Add nothing unsourced about whip or skipping.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F050",
+              "round_found": 1,
+              "resolution": "Unchanged (about line not changed). Carried as a note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged (about line not changed). Carried as a note."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "lessons/L07.md:218 tutor question with the chain move",
+              "description": "The move's starting state is exactly the tutor's what-if in the part 8 check (a tensioner that no longer pushes on the chain). After watching it, the learner answers from the page's list, so the question checks recall more than prediction. It is not a bank item, and Q43 (c) is recall on the page anyway, so no bank evidence is weakened.",
+              "evidence": "Move: tensioner backed away, loose side bows; tutor question: tensioner 'no longer pushes on the chain'",
+              "correction": "None required; optionally let the tutor ask what the move did not show (e.g. the timing at speed) instead.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F051",
+              "round_found": 1,
+              "resolution": "The part-8 tutor what-if now asks what a fixed block would do as the chain stretches. The move does not show that, so the question asks for a prediction.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The part-8 tutor what-if now asks what a fixed block would do as the chain stretches. The move does not show that, so the question asks for a prediction."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' at 375 px",
+              "description": "Carried, not re-checked (former FIG-L07-F038): smallest rendered drawing text is 11.8 px (labels 'Port', 'Cylinder', 'exhaust stroke'); unchanged by the touch-up, readable, no overlap.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F052",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked; no action required.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked; no action required."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l07-figures.js end-pivot-ohc names",
+              "description": "Carried, not re-checked (former FIG-L07-F039): the layout practice answers remain in the page source as script strings; only a source reader would see them.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required; optionally load the names only when 'Show the names' is pressed.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F053",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked; no action required.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked; no action required."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "figures.json end-pivot-ohc title and caption",
+              "description": "Carried, not re-checked (former FIG-L07-F040): the title and caption still say what the practice asks; this is the lesson's design.",
+              "evidence": "Carried from the previous cycle",
+              "correction": "None required.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L07-F054",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked; no action required.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked; no action required."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l07-figures.js camshaftDrives, readout update inside pose() during the 'Start the crankshaft turning' move",
+              "description": "New this round. During the move, the slider's label number ('Turn the crankshaft: 569°'), its output and the sticky readout follow the moving chain. Meanwhile the slider thumb stays at its starting place, and the gear and belt panels, visible just below at 375 and 440 px, keep their timing marks at the starting angle. So the readout, which describes the whole figure, now disagrees with the still panels and the thumb, where before it disagreed with the moving chain. Everything agrees again at the end. The slider's <output> element is also a polite live region by default, so a screen reader may be offered a stream of numbers while the move plays (not tested with a screen reader).",
+              "evidence": "Stepped by script at 375x812: readout 'Crankshaft 569°. Camshaft 284.5°. Timing marks: not lined up.' with slider value 0 and the belt panel's marks lined up (screenshot).",
+              "correction": "Optional: while the move plays, dim the gear and belt panels and the slider (or turn them with the chain), or keep the slider label and output at the slider's value and update only the readout line, prefixed 'Moving chain:'. Consider aria-live='off' on the output during the move.",
+              "status": "open",
+              "id": "FIG-L07-F055",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l07-figures.js camshaftDrives, l7-note ('Turned with the slider or the buttons, the chain and belt are drawn without sag')",
+              "description": "New this round. 'The buttons' is meant as Back 90°, Forward 90° and Play, but the figure has a fourth button, 'Start the crankshaft turning', whose chain does sag. A first-time reader could take the sentence as covering that button too. The condition also now attaches to 'the tensioners are drawn as simple blocks and wheels', which is true in every state.",
+              "evidence": "Rendered note text at 440 px. The four buttons sit in the same figure.",
+              "correction": "For example: 'Apart from the chain in \"Start the crankshaft turning\", the chain and belt are drawn without sag. The tensioners are drawn as simple blocks and wheels.'",
+              "status": "open",
+              "id": "FIG-L07-F056",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l07-figures.js slackModel / pose",
+              "description": "Carried, unchanged, not re-checked (former FIG-L07-F042): rollers are spaced by arc length, so at the sharp ends of the tensioner face a link looks about a ninth shorter for a moment.",
+              "evidence": "Round 1 measurement.",
+              "correction": "Optional: round the face ends so the path has no sharp corner, or accept as is.",
+              "status": "open",
+              "id": "FIG-L07-F057",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/FIG-L07.json FIG-L07-C08 note; figures.json valve-gear-truck-diesel",
+              "description": "Carried, not re-checked (former FIG-L07-F045): caption, about text and claim note agree on the photo's only source.",
+              "evidence": "Round 1 observation.",
+              "correction": "None required; keep the caption, about text and C08 note in step if any of them changes.",
+              "status": "open",
+              "id": "FIG-L07-F058",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); FIG-L07 manual-drawing and photo figures",
+              "description": "Carried, unchanged, not re-checked (former FIG-L07-F047): labels render at about 6 px at 375 px width; the fold-outs and parts lists soften it. Left on purpose as a site-wide job.",
+              "evidence": "Round 1 measurement; the shared code is unchanged.",
+              "correction": "In the shared code, scale the labels at phone widths or open the picture full-width on tap; reported once for the site.",
+              "status": "open",
+              "id": "FIG-L07-F059",
+              "round_found": 2
+            },
+            {
+              "gate": "C",
+              "severity": "note",
+              "artifact": "'Gears, chain and belt' chain move, about line",
+              "description": "Carried, unchanged (former FIG-L07-F050): the move shows that one side is loose but not why that matters in a running engine. The text gives the reasons.",
+              "evidence": "The about line is unchanged at ab8a4ef.",
+              "correction": "Optional: add that the drawing does not show what slack does in a running engine, and point to the text's list of what the tensioner is for. Add nothing unsourced.",
+              "status": "open",
+              "id": "FIG-L07-F060",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "'Three spaces at a valve' at 375 px",
+              "description": "Carried, not re-checked (former FIG-L07-F052): the smallest drawing text is about 11.8 px; it is readable and nothing overlaps.",
+              "evidence": "Round 1 measurement.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "FIG-L07-F061",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l07-figures.js end-pivot-ohc names",
+              "description": "Carried, not re-checked (former FIG-L07-F053): the layout-practice answers are in the page source as script strings; only someone reading the source would see them.",
+              "evidence": "Round 1 observation.",
+              "correction": "None required; optionally load the names only when 'Show the names' is pressed.",
+              "status": "open",
+              "id": "FIG-L07-F062",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "figures.json end-pivot-ohc title and caption",
+              "description": "Carried, not re-checked (former FIG-L07-F054): the title and caption say what the practice asks; this is the lesson's design.",
+              "evidence": "Round 1 observation.",
+              "correction": "None required.",
+              "status": "open",
+              "id": "FIG-L07-F063",
+              "round_found": 2
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-17T04:28:22+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "0150af492bf26473cecc96109707b5371c607e8439c9fda3dc1328ebda65964d",
+        "notes": "",
+        "open_findings": [
+          "FIG-L07-F042",
+          "FIG-L07-F045",
+          "FIG-L07-F047",
+          "FIG-L07-F050",
+          "FIG-L07-F052",
+          "FIG-L07-F053",
+          "FIG-L07-F054",
+          "FIG-L07-F055",
+          "FIG-L07-F056",
+          "FIG-L07-F057",
+          "FIG-L07-F058",
+          "FIG-L07-F059",
+          "FIG-L07-F060",
+          "FIG-L07-F061",
+          "FIG-L07-F062",
+          "FIG-L07-F063"
+        ]
+      }
     }
   ]
 }
