@@ -122,7 +122,7 @@
     {
       "id": "FIG-L04-C06",
       "text": "Ring close-up: during compression and combustion, gas at nearly cylinder pressure reaches the top and the back of the top compression ring; the pressure on top holds the ring down on the lower side of its groove and the pressure behind adds to ring tension in pushing it out against the wall; both pushes grow with cylinder pressure; the space between the rings is at much lower pressure.",
-      "where": "l04-figures.js ringSealing: ring position, push arrows, tension arrow, interRing fill, state text; RPARTS",
+      "where": "l04-figures.js ringSealing: ring position, push arrows, tension arrow, interRing fill, state text; RPARTS; ring-sealing look and about texts",
       "status": "verified",
       "kind": "simplified-model",
       "category": "principle",
@@ -144,7 +144,7 @@
     {
       "id": "FIG-L04-C07",
       "text": "With the ring sealed on its groove and on the wall, the ring gap is the main leak path; at the same speed and load blowby grows in proportion to the smallest compression-ring gap area, so with every compression ring's gap twice the area there is about twice the leak.",
-      "where": "l04-figures.js ringSealing side view at the gap, leak arrow, gap buttons, state text; RPARTS gapView, leak",
+      "where": "l04-figures.js ringSealing side view at the gap, leak arrow, gap buttons, state text; RPARTS gapView, leak; ring-sealing look text (rings as new and worn)",
       "status": "verified",
       "kind": "simplified-model",
       "category": "principle",
@@ -184,7 +184,7 @@
     {
       "id": "FIG-L04-C09",
       "text": "Isometric cut-away of one cylinder: the head, head gasket, block with its water jacket, the liner (wet or dry) or a cylinder bored in the block, and the piston with its rings are bodies of revolution about the cylinder axis; with the near quarter cut away, the cut faces show the same layout as the flat cross-section (claims C01-C04). In the pulled-apart view each part is lifted along the cylinder axis, the axis it goes in on.",
-      "where": "l04-figures.js isoFacets, isoPaint, isoProj, cylinderModel, drawMain; cylinder-seals caption in figures.json",
+      "where": "l04-figures.js isoFacets, isoPaint, isoProj, cylinderModel, drawMain; cylinder-seals caption in figures.json; cylinder-seals look and about texts",
       "status": "verified",
       "kind": "simplified-model",
       "category": "hardware-practice",
@@ -234,7 +234,7 @@
     {
       "id": "FIG-L04-C11",
       "text": "Ring gaps: each piston ring is split at one place and the gap goes right through it; gas that gets through the top ring's gap fills the narrow space between the rings and leaves through the second ring's gap, so with the gaps offset it must travel round the piston between the rings first, which is why the top and second ring gaps are assembled offset; where each gap goes comes from the manual. The oil control ring is drawn with two rails and slots between them.",
-      "where": "l04-figures.js ringGaps, GPARTS, ringAt; ring-gaps caption in figures.json",
+      "where": "l04-figures.js ringGaps, GPARTS, ringAt; ring-gaps caption in figures.json; ring-gaps look and about texts",
       "status": "verified",
       "kind": "simplified-model",
       "category": "hardware-practice",
@@ -265,7 +265,7 @@
     {
       "id": "FIG-L04-C12",
       "text": "Side thrust: the connecting rod pushes on the piston pin along its own line, from the crankpin toward the pin; that push splits into a part along the bore and a sideways part, and the skirt passes the sideways part to the wall, so the piston presses on the wall on the side away from the crankpin. The sideways part is zero at TDC and BDC, where the rod is in line with the bore, and reverses when the crankpin crosses to the other side or when the rod pulls instead of pushing.",
-      "where": "l04-figures.js sideThrust, TPARTS; side-thrust caption in figures.json",
+      "where": "l04-figures.js sideThrust, TPARTS; side-thrust caption in figures.json; side-thrust look and about texts",
       "status": "reasoning",
       "kind": "simplified-model",
       "category": "principle",
@@ -290,8 +290,8 @@
     },
     {
       "id": "FIG-L04-C13",
-      "text": "Oil control in normal running: oil from the crankcase wets the wall below the piston; on the way down the oil control ring's rails scrape the extra oil off the wall and it drains through the slots in the ring and a hole in the bottom of its groove into the piston and falls back to the crankcase; the compression rings' lower edges wipe off oil that got past it; on the way up the rings ride over the oil film, so only a thin film is left above the rings.",
-      "where": "l04-figures.js oilControl, OPARTS, foldedKey; oil-control caption in figures.json",
+      "text": "Oil control in normal running: oil from the crankcase wets the wall below the piston; on the way down the oil control ring's rails scrape the extra oil off the wall, it collects in the ring between the rails and drains through the slots in the ring and a hole in the bottom of its groove into the piston and falls back to the crankcase; the compression rings' lower edges wipe off oil that got past it; on the way up the compression rings ride over the oil film, while the oil control ring's rails stay pressed against the wall (its higher tension keeps it in boundary lubrication), so only a thin film is left above the rings. How the scraped oil divides between the two rails is not in the sources: the drawing lets the lower rail push part of it down the wall ahead of it and sends the rest, scraped by the upper rail, through the slots, and its about text says so.",
+      "where": "l04-figures.js oilControl, OPARTS, foldedKey; oil-control caption in figures.json; oil-control look and about texts",
       "status": "verified",
       "kind": "simplified-model",
       "category": "hardware-practice",
@@ -311,9 +311,13 @@
         {
           "source": "heywood-1e",
           "loc": "sec. 13.6.3, p. 730 (bottom-edge contact scrapes oil on the downstroke; the oil control ring meters the oil thrown onto the liner by the crankshaft system and returns the excess to the sump)"
+        },
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 13.6.3, p. 730 (the oil control ring must exert sufficient pressure against the cylinder, with wiping edges, usually two thin steel rings; oil rings, because of their higher ring tension, operate under boundary lubrication)"
         }
       ],
-      "note": "Generator figure build (2026-11-20): the film is drawn far thicker than real and its thicknesses (11, 4 and 2 units) are illustrative, as are the amounts of oil and the drawn part of the stroke (150 units); the caption says so. Bank item Q20(b): only normal operation is shown, nothing about oil getting past worn rings. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): TM para 3-6d(2)-(3) and 3-6i and Heywood p. 730 re-read; scrape offsets (91, 76, 49, 27 below the piston top) match the drawn lower edges of the rails and the tapered compression rings. During a fast downward slider drag, drops spawned at the drain hole can lag into the solid crown (drawing artefact, note). | Generator c4 revision (2026-11-20, FIG-L04-F042, F037): redrawn as a large close-up (viewBox 500 wide; labels 17 units, about 17 px on a desktop page): compression rings 20 units high and about 60 wide with the sloped face; oil control ring rails 8 units high joined by a slotted back piece; drain hole through the groove bottom into the hollow inside of the piston. Film thicknesses now 20 (below the skirt), 9 (left by the oil ring) and 4 (left by the compression rings) units, all illustrative; drawn stroke 180 units. Scrape offsets (lower edges below the crown top) 178 and 142 (rails), 107 and 57 (compression rings). Moving down, the oil the rails scrape off is drawn gathering between the rails and running through the slot and the hole (TM Fig. 3-27: the scraping edge collects the oil, which passes through the slot in the groove bottom), and what a compression ring wipes off shows as a bead under its lower edge. Moving up, the film is drawn running in under each compression ring's sloped face and under the rails, which sit on it (TM para 3-6d(3) and Fig. 3-21: the ring glides over the oil on the upward strokes); the lift (3 and 2 units) is illustrative. Drops are carried down with the piston when it moves faster than they fall, so none is drawn above the drain hole (F037). Only normal operation; nothing about worn rings (Q20(b), Q25). | Validator c4r2 (technical, delta since 7fd2ae3, 2026-11-20): re-derived from the code: scrape offsets 178/142 (rail lower edges p+170+8, p+134+8) and 107/57 (compression ring lower edges) match the drawing; the slot in the back piece (p+150-162) lines up with the hole; drops are clamped to y >= p+166 at x 360, inside the hollow (x < 372), so none is drawn in the crown. TM para 3-6d(2)-(3), 3-6i and Heywood p. 730 re-read in the text layer (page images of Figs. 3-21 and 3-27 could not be rendered this round). Two points (validator findings): (1) TM para 3-6d(3) says the compression ring glides over the oil on the compression and exhaust strokes; no catalogued source says the oil control ring does, Heywood p. 730 says oil rings run under boundary lubrication because of their higher tension, and the lesson says the oil control ring presses hard against the wall; the new drawing lifts the rails onto the film on the way up. (2) In the model the lower rail meets the 20-unit film first and leaves 9, so the upper rail never scrapes anything; all the oil drawn gathering between the rails is scraped by the lower rail, whose scraping edge faces down, so it is drawn on the far side of the edge that removed it."
+      "note": "Generator figure build (2026-11-20): the film is drawn far thicker than real and its thicknesses (11, 4 and 2 units) are illustrative, as are the amounts of oil and the drawn part of the stroke (150 units); the caption says so. Bank item Q20(b): only normal operation is shown, nothing about oil getting past worn rings. | Validator c4 (technical, delta since 9c3bcc6, 2026-11-20): TM para 3-6d(2)-(3) and 3-6i and Heywood p. 730 re-read; scrape offsets (91, 76, 49, 27 below the piston top) match the drawn lower edges of the rails and the tapered compression rings. During a fast downward slider drag, drops spawned at the drain hole can lag into the solid crown (drawing artefact, note). | Generator c4 revision (2026-11-20, FIG-L04-F042, F037): redrawn as a large close-up (viewBox 500 wide; labels 17 units, about 17 px on a desktop page): compression rings 20 units high and about 60 wide with the sloped face; oil control ring rails 8 units high joined by a slotted back piece; drain hole through the groove bottom into the hollow inside of the piston. Film thicknesses now 20 (below the skirt), 9 (left by the oil ring) and 4 (left by the compression rings) units, all illustrative; drawn stroke 180 units. Scrape offsets (lower edges below the crown top) 178 and 142 (rails), 107 and 57 (compression rings). Moving down, the oil the rails scrape off is drawn gathering between the rails and running through the slot and the hole (TM Fig. 3-27: the scraping edge collects the oil, which passes through the slot in the groove bottom), and what a compression ring wipes off shows as a bead under its lower edge. Moving up, the film is drawn running in under each compression ring's sloped face and under the rails, which sit on it (TM para 3-6d(3) and Fig. 3-21: the ring glides over the oil on the upward strokes); the lift (3 and 2 units) is illustrative. Drops are carried down with the piston when it moves faster than they fall, so none is drawn above the drain hole (F037). Only normal operation; nothing about worn rings (Q20(b), Q25). | Validator c4r2 (technical, delta since 7fd2ae3, 2026-11-20): re-derived from the code: scrape offsets 178/142 (rail lower edges p+170+8, p+134+8) and 107/57 (compression ring lower edges) match the drawing; the slot in the back piece (p+150-162) lines up with the hole; drops are clamped to y >= p+166 at x 360, inside the hollow (x < 372), so none is drawn in the crown. TM para 3-6d(2)-(3), 3-6i and Heywood p. 730 re-read in the text layer (page images of Figs. 3-21 and 3-27 could not be rendered this round). Two points (validator findings): (1) TM para 3-6d(3) says the compression ring glides over the oil on the compression and exhaust strokes; no catalogued source says the oil control ring does, Heywood p. 730 says oil rings run under boundary lubrication because of their higher tension, and the lesson says the oil control ring presses hard against the wall; the new drawing lifts the rails onto the film on the way up. (2) In the model the lower rail meets the 20-unit film first and leaves 9, so the upper rail never scrapes anything; all the oil drawn gathering between the rails is scraped by the lower rail, whose scraping edge faces down, so it is drawn on the far side of the edge that removed it. | 2026-12-16 (FIG-L04-F223, F224): redrawn. The rails no longer lift onto the film on the way up: Heywood p. 730 (text layer read) gives the oil ring higher tension and boundary lubrication, TM para 3-6d(3) says only the compression ring glides over the oil. Both rails now scrape on the way down: the lower rail leaves 13 units, the upper 7 (illustrative), so the oil collected between the rails is the upper rail's, on the side of the edge that removed it; TM Fig. 3-27 (page image viewed) shows the oil collected in the ring and passing through the drain slot in the groove bottom. The lower rail's oil is drawn as a bead pushed ahead of it, a plain choice the about text names. Gathered oil decays faster on the way up (FIG-L04-F233). | 2026-12-16 (FIG-L04-F277, F279): each rail's tip is now drawn against the film actually at its height (the thinnest film along its face), so a rail always rests on the oil, never clear of it, going up and going down; on the way up that is the thin film the compression rings left. The oil the lower rail pushes ahead stays on the wall when the piston turns to go up. No source fact changed. | 2026-12-16 correction (round-3 review of FIG-L04): the 'nothing to scrape' live line, added in round 3, is removed. It came from how the drawing put oil on the wall, not from an engine: TM para 3-6i and Fig. 3-27 and Heywood p. 730 have the ring scraping the extra oil on the downstroke, with no idle part, and the lesson says 'on each downstroke'. The drawing now keeps a little more oil on the wall below each rail than that rail leaves (2 units, a drawing choice with no source; the about text says the amounts of oil are simplified), so going down both rails always have extra oil to scrape and the normal 'Moving down' line is true throughout. Where a ring stopped at the bottom of the stroke, the step in the film is drawn as a short slope, and a rail tip draws back at most 1 unit a frame, so the tips move smoothly; a tip still follows a thinning film at once, so it never stands clear of the oil."
     },
     {
       "id": "FIG-L04-C14",
@@ -343,8 +347,8 @@
     },
     {
       "id": "FIG-L04-C15",
-      "text": "Piston photo caption: a used piston (Nüral, per the photo's title), not this engine; off the engine the rings spring out wider than the piston so their gaps stand wide open, and in the cylinder they are squeezed in and the gaps close up; here all three gaps face the camera, while fitted in an engine they are set apart round the piston where the manual says; the thin dark line down its front is a crack, so this piston is damaged.",
-      "where": "figures.json FIG-L04 piston-photo caption",
+      "text": "Piston photo caption: a used piston (Nüral, per the photo's title), not this engine; off the engine the rings spring out wider than the piston so their gaps stand wide open, and in the cylinder they are squeezed in and the gaps close up; here all three gaps face the camera, while fitted in an engine they are set apart round the piston where the manual says; a crack runs down its front, so this piston is damaged; at the size the photo is shown the crack is too fine to see, and the texts say so.",
+      "where": "figures.json FIG-L04 piston-photo caption; piston-photo look and about texts",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -366,12 +370,12 @@
           "loc": "sec. 8.6, pp. 361-363 (ring pressed out against the wall; gap)"
         }
       ],
-      "note": "Chain: in the photo every ring stands out beyond the piston's outline, which a springy ring does when nothing squeezes it (glossary 'ring tension': it holds itself out against the wall); in the bore it must close to the bore's size, so its gap closes up (compare FIG-L04 ring-gap-photo). All three gaps line up at the front in the photo, unlike an installed set (TM para 3-6g). The crack: a thin dark line runs straight down through the crown edge, both lands and into the pin boss, crossing machining marks; the figure brief says the photo's author marks the piston as cracked (the Commons description was not re-read here: flag for review). Used: wear and deposits on the top land. | c5 technical validator (delta since 199db79, 2026-11-20): Commons description read 2026-11-20: 'side view with piston rings and boss, showing a crack across the piston crown (marked)'; it also says the piston was used in a Diesel engine (Citroen Jumper 2.2 HDi). The crack flag is resolved. In the full photo every ring stands out beyond the piston's outline; the figure's crop (x 900-3300) cuts off the piston's sides, so that is not visible on the page. TM para 3-6 g (60-degree offset) checked. Stays reasoning."
+      "note": "Chain: in the photo every ring stands out beyond the piston's outline, which a springy ring does when nothing squeezes it (glossary 'ring tension': it holds itself out against the wall); in the bore it must close to the bore's size, so its gap closes up (compare FIG-L04 ring-gap-photo). All three gaps line up at the front in the photo, unlike an installed set (TM para 3-6g). The crack: a thin dark line runs straight down through the crown edge, both lands and into the pin boss, crossing machining marks; the figure brief says the photo's author marks the piston as cracked (the Commons description was not re-read here: flag for review). Used: wear and deposits on the top land. | c5 technical validator (delta since 199db79, 2026-11-20): Commons description read 2026-11-20: 'side view with piston rings and boss, showing a crack across the piston crown (marked)'; it also says the piston was used in a Diesel engine (Citroen Jumper 2.2 HDi). The crack flag is resolved. In the full photo every ring stands out beyond the piston's outline; the figure's crop (x 900-3300) cuts off the piston's sides, so that is not visible on the page. TM para 3-6 g (60-degree offset) checked. Stays reasoning. | 2026-12-16 (FIG-L04-F228): at page size the crack is a faint 1-px line; the caption and about no longer ask the reader to find it and say it is too fine to see here."
     },
     {
       "id": "FIG-L04-C16",
       "text": "Ring-gap photo: a small engine (Briggs & Stratton, per the photo's title), not this engine, with one piston ring pushed down into its cylinder on its own and a thin gauge blade in the ring gap; labels: the ring gap (the split, with the blade in it), the piston ring (outer face against the cylinder wall all round), the cylinder wall (the bore the piston and rings slide in); in the cylinder the ring is squeezed in, so its gap is small; how this engine's gaps are checked, and the values, come from its manual.",
-      "where": "figures.json FIG-L04 ring-gap-photo caption and labels",
+      "where": "figures.json FIG-L04 ring-gap-photo caption and labels; ring-gap-photo look and about texts",
       "status": "reasoning",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -397,7 +401,7 @@
     {
       "id": "FIG-L04-C17",
       "text": "TM 9-8000 Fig. 3-25 (Staggered Ring Gaps, p. 3-15) draws a piston whose two ring gaps are marked 60 degrees apart; the text (para 3-6g, p. 3-13) says the top and second compression rings are fitted with their gaps offset 60 degrees; the lowest ring in the drawing is an oil control ring (its openings are its slots).",
-      "where": "figures.json FIG-L04 staggered-gaps-tm caption and labels",
+      "where": "figures.json FIG-L04 staggered-gaps-tm caption and labels; staggered-gaps-tm look and about texts (no angle given there)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -437,7 +441,7 @@
     {
       "id": "FIG-L04-C19",
       "text": "Names practice on the cylinder drawing (wet liner, put together): cylinder head, head gasket, cylinder block (the ledge is block metal, so a tap on it is right), wet liner (wet sleeve), liner flange (sits on a ledge in the block), liner seals (between liner and block, near the bottom), water jacket (round the cylinder and in the head), crankcase (the space around the crankshaft, where the oil collects). Lines give place and shape only: not what each seal separates, which way a leak goes, or that the head clamps the flange.",
-      "where": "figures.json cylinder-seals practice, set 1",
+      "where": "figures.json cylinder-seals practice, set 2 (block, head and liner; second button)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -515,7 +519,7 @@
     {
       "id": "FIG-L04-C20",
       "text": "Names practice on close-up A: compression rings (the top and second rings here), oil control ring (normally the lowest; slots through it), ring groove, ring land (metal between two grooves, or above the top groove: the top land), piston skirt (the part below the rings).",
-      "where": "figures.json cylinder-seals practice, set 2",
+      "where": "figures.json cylinder-seals practice, set 1 (rings and piston; first button)",
       "status": "verified",
       "kind": "sourced-fact",
       "category": "hardware-practice",
@@ -619,6 +623,25 @@
         }
       ],
       "note": "Same points and identifications as the approved photo labels; glossary definitions shortened."
+    },
+    {
+      "id": "FIG-L04-C22",
+      "text": "Crank it slowly: two identical worn cylinders compress the same air, one at 2000 rpm and one at 200 rpm (illustrative speeds, not any engine's). As in worked example 1, the leak past the rings is taken to carry away the same share of the trapped air every millisecond, whatever the speed, so the share lost is that rate times the time (no compounding, an estimate). One compression stroke is half a revolution: 60 / 2000 / 2 s = 15 ms at 2000 rpm and 60 / 200 / 2 s = 150 ms at 200 rpm, ten times as long. With an illustrative loss of 1% of the air over one compression stroke at 2000 rpm (a rate of 1/15 % per ms), the same rings lose about 10 × 1% = 10% over a compression stroke at 200 rpm. Both cylinders are shown 30 times slower than real time (0.45 s and 4.5 s of animation); each piston rises from BDC to TDC at a steady crank speed (slider-crank motion, rod 3.5 crank radii), and each bar grows at the same steady rate while its piston rises and stops when it reaches TDC. Only the compression stroke is shown. The model leaves pressure out: a real leak is slow near BDC, where the cylinder pressure is low, and fastest near TDC, where it is highest (a leak runs faster the bigger the pressure difference); also left out are the slowing of the leak as the lost air lowers the pressure, the lower gas pressure on the rings while cranking and the heat taken by cold metal. The figure's numbers are its own, not worked example 1's. When the bars fade out, the moving pistons fade with them and the pistons at BDC fade back in; a new press starts again from the opening line.",
+      "where": "l04-figures.js crankSlowly (RPM, LOSS, SLOW, stroke times, bars, the 'Crank it slowly' button and its sentence); figures.json crank-slowly caption, look and about",
+      "status": "reasoning",
+      "kind": "simplified-model",
+      "category": "principle",
+      "objective_ids": [
+        "L04-O2",
+        "L04-O4"
+      ],
+      "citations": [
+        {
+          "source": "heywood-1e",
+          "loc": "sec. 8.6, Fig. 8-30, p. 364 (blowby at a given speed and load grows with gap area), as used by worked example 1 (L04-C30)"
+        }
+      ],
+      "note": "Chain: the model is worked example 1's own (L04-C30): a constant share lost per millisecond, multiplied by time, not compounded. Stroke times: 60 s / 2000 rev = 30 ms per revolution, half is 15 ms; 60 s / 200 rev = 300 ms, half is 150 ms; ratio 10. Rate 1% / 15 ms; over 150 ms, 10%. Compounded, 1 - 0.99^10 = 9.6%, so the linear 10% overstates slightly, the same direction as worked example 1 says. Animation: 15 ms x 30 = 450 ms, 150 ms x 30 = 4500 ms; one factor for both. Collision check: worked example 1 uses 1800 and 150 rpm, a factor of 12, 0.5% healthy, 1.5% worn and 18% / 6% cranked; the figure's 2000 and 200 rpm, factor 10, 1% and 10% match none of them, so the figure, placed after the example, does not give the example's steps away. Bank: Q24(c) credits 'low compression already in a compression check made while cranking, because each stroke lasts much longer, so even a slower leak lets out a bigger share of the air (worked example 1's logic)'; the figure shows exactly that logic for a ring leak, as worked example 1 and Core mechanism, continued: wear 2 already state it, and says nothing about liners, gaskets, liner height or load. Q22(a) (a tight gap not showing when cranked cold) concerns heat growth, not leak time, and is not touched. No other bank item uses cranking time."
     }
   ],
   "revisions": [
@@ -631,6 +654,11 @@
       "date": "2026-11-20",
       "by": "independent validator, c5 round 1 delta review, technical focus (claude-opus-5-5, fresh context)",
       "change": "Checked the photo-figure claims against the photos (label points marked and zoomed), the built page in light and dark, the Commons file pages, _meta.json, and TM 9-8000, DOE ME-01 and Heywood where cited. Notes added. No status changed."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "page layout agent (claude-opus-5-5)",
+      "change": "Added FIG-L04-C22 for the new 'Crank it slowly' figure (crank-slowly), written before the figure."
     }
   ]
 }

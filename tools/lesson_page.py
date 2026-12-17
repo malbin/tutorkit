@@ -769,6 +769,7 @@ def compose(root, figures, notes, numbers, here):
                           f'{html.escape(f["title"])}</span>' + (f'<span class="fig-caption">{md_inline(look)}</span>' if look else "")
                           + f'</header><div data-figure="{html.escape(f["id"])}"></div>'
                           + (f'<p class="fig-about">{md_inline(about)}</p>' if about else "") + "</section>").kids[0]
+            block.a["id"] = f["id"]                          # a link to the figure's id (allowed by the check) lands on it
             block.a["data-fold"] = f.get("fold") or ""
             parents[-1].kids[parents[-1].kids.index(el)] = block
     for el, _ in list(walk_with_parents(root)):          # neighbouring figures with the same "fold" text share one closed box
