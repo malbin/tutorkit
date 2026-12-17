@@ -20,7 +20,7 @@
   "use strict";
   const K = window.FigureKit;
   if (!K) return;
-  const { el, h, part, attachLabels, partsKey } = K;
+  const { el, h, part, attachLabels, partsKey, oneMove } = K;
   const rad = d => d * Math.PI / 180;
   const MONO = { "font-family": "var(--mono)", fill: "var(--ink)" };
   const STILL = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -245,7 +245,7 @@
 
   /* --------------------------------------------------------------------------------------------- parts and what they do */
   const VP = {
-    camshaft: ["Camshaft", "The shaft that carries the cam lobes. It turns once for every two turns of the crankshaft."],
+    camshaft: ["Camshaft", "The shaft that carries the cam lobes. In a four-stroke engine it turns once for every two turns of the crankshaft."],
     camLobe: ["Cam lobe", "The raised part of the cam. As it comes round it pushes the lifter away from the camshaft's centre; its shape sets how the valve moves."],
     baseCircle: ["Round part of the cam", "The part of the cam with no rise. While it is under the lifter, nothing moves and the valve stays shut."],
     lifter: ["Lifter", "The part that rides on the cam lobe and passes its movement on (also called the cam follower)."],
@@ -955,6 +955,7 @@
   function lashLift(host) {
     host.classList.add("fig", "fig-l8");
     host.innerHTML = `${seg("Valve lash", [["gap", "none", "No gap"], ["gap", "gap", "With a gap"]])}
+      <div class="l8-btns"><button type="button" data-m="take">Take up the gap</button></div>
       <p class="l8-cap" aria-live="polite" data-r="cap"></p>
       <div class="l8-panels"><div class="l8-panel"><div class="fig-engine" data-r="svg"></div></div></div>
       <ul class="l8-legend" aria-label="Key"><li data-r="k1"></li><li data-r="k2"></li></ul>
@@ -962,7 +963,42 @@
     const R = k => host.querySelector(`[data-r="${k}"]`), cap = R("cap");
     R("k1").appendChild(swatch(null, { line: true, width: 1.2, dash: "5 3" })); R("k1").appendChild(h("span", {}, "lifter rise, passed on (what would reach the valve with no gap)"));
     R("k2").appendChild(swatch(null, { line: true, width: 3 })); R("k2").appendChild(h("span", {}, "valve lift"));
-    function render(which) {
+    // "Take up the gap", on one press (the gap drawn as above, so the valve lift is the passed-on rise lowered by the gap):
+    // the gap is laid as a band along the bottom of the passed-on hump, from zero up to the gap's height or the hump, whichever
+    // is lower; then a copy of the hump slides down by s, from 0 to the gap, with the band; what goes below the base line is
+    // cut off. At every moment the copy is max(0, P - s), the valve lift for a gap s, and the band is what of the gap is not
+    // yet below the line. At s = gap the copy lies on the valve lift and the band is gone: the movement the gap took up.
+    const layer = el("g", { class: "fig-move", "aria-hidden": "true", "pointer-events": "none" });
+    layer.style.display = "none";
+    const band = el("polygon", { fill: "var(--ink)", "fill-opacity": 0.22, stroke: "var(--ink)", "stroke-width": 0.8, "data-move": "band" }, layer);
+    const copy = el("polyline", { fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "2 3", "data-move": "copy" }, layer);
+    const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
+    function slide(sh) {                                   // sh: how far the copy has come down, in lift units (0 to the gap)
+      const top = [], bot = [], line = [];
+      for (let th = F6.A0; th <= F6.A1; th += 1) {
+        const P = P6(th), hi = Math.min(P, F6.GAP) - sh, lo = -sh;
+        line.push([r2(f6x(th)), r2(f6y(Math.max(0, P - sh)))]);
+        if (hi > 0) { top.push([r2(f6x(th)), r2(f6y(hi))]); bot.push([r2(f6x(th)), r2(f6y(Math.max(0, lo)))]); }
+      }
+      band.setAttribute("points", top.length ? pts([...top, ...bot.reverse()]) : "");
+      band.style.display = top.length ? "" : "none";
+      copy.setAttribute("points", pts(line));
+      layer.setAttribute("data-shift", String(r2(sh)));
+    }
+    let prev = "none";
+    const OPEN = "With a gap: the lifter rises first and takes up the gap; the valve opens later, closes earlier and lifts less than the lobe alone would make it.";
+    const move = oneMove(host, host.querySelector('[data-m="take"]'), cap, layer, {
+      T: 4200,
+      start: () => { prev = host.dataset.gap || "none"; render("gap", true); put(cap, OPEN); },
+      clear: () => { if (prev !== "gap") { const said = cap.textContent; render(prev, true); put(cap, said); } },
+      frame: p => {                                        // the band shows (to 0.2), then the copy and band slide down (0.25 to 0.85)
+        band.setAttribute("fill-opacity", (0.22 * Math.min(1, p / 0.2)).toFixed(3));
+        slide(F6.GAP * ease((p - 0.25) / 0.6));
+      },
+      done: "The gap was taken out of the bottom of the lifter's rise: what slid below the line never reached the valve. So the valve opened later, closed earlier and lifted less.",
+    });
+    function render(which, keep) {
+      if (!keep) move.stop();
       setPressed(host, "gap", which);
       const gap = which === "gap" ? F6.GAP : 0;
       const box = R("svg"); box.textContent = "";
@@ -994,6 +1030,7 @@
         lab(svg, "lashGap", [x, f6y(F6.PMAX) - 1], x, 46, "valve lash (gap)", "middle");
       }
       attachLabels(svg, box, VP);
+      svg.appendChild(layer);                              // the move's band and copy over the drawing
       host.dataset.gap = which;
       put(cap, which === "gap"
         ? "With a gap: the lifter rises first and takes up the gap; the valve opens later, closes earlier and lifts less than the lobe alone would make it."
