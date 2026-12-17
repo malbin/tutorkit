@@ -1,159 +1,50 @@
 {
   "artifact": "L08",
-  "since": "f3a17d6",
-  "note": "Round 1 delta fixes, since f3a17d6 (the commit recording round 1). Lobe spacing limited to in-line engines with one camshaft (C37); the quarter-turn lead says 'holds for' and gives the exact condition (C35); gap-first lines limited to mechanical lifters (C04); 'every example on this page' replaced by the examples named; a lead sentence for the army manual's timing drawing in part 9; the tutor's spoken questions say 'the army manual'; footnotes for p. 2-34 say it is a Change 1 page. Pages L08.html carries the same sentences.",
+  "since": "150ce2d",
+  "note": "Round 2 delta fixes, since 150ce2d (the commit recording round 2). Part 6 says when the one-cylinder lobe angle is an angle on the shaft, and what the number means with separate camshafts (C34, C35); the walk-through's opening sentence carries the mechanical-lifter condition once; Q47's prompt names the army manual (version 3). The bank's Q47(c) asks for the angle between one cylinder's lobe tops without the one-camshaft condition; it is left as it is (see the round notes).",
   "changes": [
     {
-      "text": "check with one question: \"On the army manual's six, firing order 1-5-3-6-2-4",
+      "text": "This angle is an angle on the shaft only when both lobes are on one camshaft and both lifters meet it at the same angle.",
+      "why": "New sentence in part 6. L08-C34 and L08-C35 now state the condition: an angle on the shaft only with both lobes on one camshaft and both lifters meeting it at the same angle; with separate intake and exhaust camshafts the number is how many camshaft degrees later the intake lobe's top reaches its lifter.",
       "claims": [
-        "L08-C03"
-      ],
-      "why": "Name only: 'the army manual' instead of 'TM 9-8000' or 'TM' in the tutor's spoken question; same source, same numbers."
+        "L08-C34",
+        "L08-C35"
+      ]
     },
     {
-      "text": "**From Lesson 1: the gap comes first.** With a mechanical lifter, while the lifter rides the round part of the cam",
-      "claims": [
-        "L08-C04",
-        "L08-C42"
-      ],
-      "why": "Limited to mechanical lifters; a hydraulic lifter keeps the clearance at zero, so it has no gap to take up (C04 now says so)."
-    },
-    {
-      "text": "The valve is closed, and the spring holds it shut. With a mechanical lifter, the lash gap is open.",
-      "claims": [
-        "L08-C04"
-      ],
-      "why": "Walk-through step 1 limited to mechanical lifters."
-    },
-    {
-      "text": "With a mechanical lifter, the gap is taken up first; nothing reaches the valve yet.",
+      "text": "Follow one opening on a pushrod engine with mechanical lifters.",
+      "why": "The mechanical-lifter condition is stated once for the whole walk-through (steps 1 to 6).",
       "claims": [
         "L08-C04",
         "L08-C16"
-      ],
-      "why": "Walk-through step 2 limited to mechanical lifters."
+      ]
     },
     {
-      "text": "With a mechanical lifter, the gap comes first.",
+      "text": "The valve is closed, and the spring holds it shut. The lash gap is open.",
+      "why": "Step 1: the repeat of the condition removed; the opening sentence carries it.",
       "claims": [
         "L08-C04"
-      ],
-      "why": "Misconception line limited to mechanical lifters."
+      ]
     },
     {
-      "text": "**Partly guided: the army manual's example.** The army manual's example has the intake opening 28°",
+      "text": "First the gap is taken up; nothing reaches the valve yet.",
+      "why": "Step 2: the repeat of the condition removed; the opening sentence carries it.",
+      "claims": [
+        "L08-C04",
+        "L08-C16"
+      ]
+    },
+    {
+      "text": "A four-stroke engine has the army manual's example valve timing",
+      "why": "Q47 prompt (version 3): 'the army manual' instead of 'TM 9-8000'; same numbers and criteria.",
       "claims": [
         "L08-C30"
-      ],
-      "why": "Name only: 'the army manual' instead of 'TM 9-8000' or 'TM' in the tutor's spoken question; same source, same numbers."
+      ]
     },
     {
-      "text": "in the DOE example below, and in the other books' timings this lesson uses, the intake closes further after BDC",
-      "claims": [
-        "L08-C35",
-        "L08-C28",
-        "L08-C30",
-        "L08-C61",
-        "L08-C49"
-      ],
-      "why": "Part 6 no longer says 'every example on this page' (only the DOE timing is on the page there); it names the DOE example and the other books' timings the lesson uses, all with IC > IO and EO > EC."
-    },
-    {
-      "text": "On an in-line engine with one camshaft for those valves, where every lifter meets the camshaft at the same angle",
-      "claims": [
-        "L08-C37",
-        "L08-C03"
-      ],
-      "why": "The timing statement stays general for evenly firing four-strokes; the angle on the shaft (360 ÷ n cam degrees) is limited to in-line engines with one camshaft for those valves, and V engines are named as different."
-    },
-    {
-      "text": "Why might the army manual's step 2 matter at the first start?",
-      "claims": [
-        "L08-C43"
-      ],
-      "why": "Name only: 'the army manual' instead of 'TM 9-8000' or 'TM' in the tutor's spoken question; same source, same numbers."
-    },
-    {
-      "text": "**Partly guided: the army manual's timing on the same six.** Use the army manual's example",
-      "claims": [
-        "L08-C46",
-        "L08-C30"
-      ],
-      "why": "Name only: 'the army manual' instead of 'TM 9-8000' or 'TM' in the tutor's spoken question; same source, same numbers."
-    },
-    {
-      "text": "The folded drawing \"Valve timing, as the manual draws it\" is the army manual's own drawing of this timing.",
-      "claims": [
-        "L08-C30"
-      ],
-      "why": "Name only: 'the army manual' instead of 'TM 9-8000' or 'TM' in the tutor's spoken question; same source, same numbers."
-    },
-    {
-      "text": "- Write the army manual's open periods in crank degrees",
-      "claims": [
-        "L08-C46"
-      ],
-      "why": "Name only: 'the army manual' instead of 'TM 9-8000' or 'TM' in the tutor's spoken question; same source, same numbers."
-    },
-    {
-      "text": "**The quarter turn holds for balanced timing.** It holds when each valve opens and closes at the dead centers",
-      "claims": [
-        "L08-C35",
-        "L08-C36",
-        "L08-C30",
-        "L08-C49"
-      ],
-      "why": "Balanced timing is now given as sufficient ('holds for'), followed by the exact condition from C35's formula in words (IC - IO = EC - EO); the examples are named instead of 'every example here'; the redundant last sentence is gone."
-    },
-    {
-      "text": "The folded \"Valve timing, as the manual draws it\" shows the army manual's own example timing on a circle, with different numbers from the DOE example.",
-      "claims": [
-        "L08-C30",
-        "L08-C28"
-      ],
-      "why": "New lead sentence for the fold at the end of part 9, naming the army manual so that 'the manual' after the shop box is not read as the engine's own."
-    },
-    {
-      "text": "[^3]: TM 9-8000 (1985), p. 2-34 (a Change 1 page, 1988).",
-      "claims": [
-        "L08-C11"
-      ],
-      "why": "Footnote: p. 2-34 is a 1988 Change 1 page (page image checked)."
-    },
-    {
-      "text": "[^7]: TM 9-8000 (1985), p. 2-34 (a Change 1 page, 1988), and its Definition of Terms.",
-      "claims": [
-        "L08-C14"
-      ],
-      "why": "Footnote: p. 2-34 is a 1988 Change 1 page (page image checked)."
-    },
-    {
-      "text": "[^14]: TM 9-8000 (1985), p. 2-34 (a Change 1 page, 1988); DOE",
-      "claims": [
-        "L08-C14"
-      ],
-      "why": "Footnote: p. 2-34 is a 1988 Change 1 page (page image checked)."
-    },
-    {
-      "text": "\"version\": 2,",
-      "claims": [
-        "L08-C37"
-      ],
-      "why": "Bank item Q44 to version 2: part (d) now says the engine is in-line with one camshaft for the intake valves, the case in which the lobe spacing holds (C37). Same numbers and same answer."
-    },
-    {
-      "text": "\"prompt\": \"Heywood's textbook gives this valve timing for one high-speed four-cylinder",
-      "claims": [
-        "L08-C37"
-      ],
-      "why": "Bank item Q44 to version 2: part (d) now says the engine is in-line with one camshaft for the intake valves, the case in which the lobe spacing holds (C37). Same numbers and same answer."
-    },
-    {
-      "text": "\"(d) An evenly firing four fires every 720 / 4 = 180 crank degrees",
-      "claims": [
-        "L08-C37"
-      ],
-      "why": "Bank item Q44 to version 2: part (d) now says the engine is in-line with one camshaft for the intake valves, the case in which the lobe spacing holds (C37). Same numbers and same answer."
+      "text": "\"version\": 3",
+      "why": "Q47 version bump for the prompt wording.",
+      "framing": true
     }
   ]
 }
