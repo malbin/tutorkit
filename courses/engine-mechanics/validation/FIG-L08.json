@@ -142,6 +142,229 @@
           "FIG-L08-F035"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T04:12:36+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T04:12:36+00:00",
+          "content_hash": "aa574270b0254a0c563be68faa4cd29b0989da07efb4b99079f8428b25b77259",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "53f17c0",
+                "notes": "Delta review, technical focus. Gate A examined in depth: the new 'Take up the gap' move (code read and run), claim FIG-L08-C17, the FIG-L08 look and about lines, the after_text change and the camshaft hover text. The page was rendered in my own browser tab at about 440 px and at 375x812. The pane was in the background, which throttled requestAnimationFrame to about one frame a second; I watched one real-time run in that throttled state, then replaced performance.now and requestAnimationFrame with a script-driven clock and stepped the move frame by frame from start through hold, fade and return, from both No gap and With a gap, with interruptions (No gap or With a gap pressed mid-move, a second press during the run). I did not see the move at normal speed. Checked numerically on the rendered SVG: at every sampled shift s the sliding copy is max(0, P - s) and the band runs from 0 to min(P, gap) - s (error under 0.06 units, from rounding s); at the end the copy coincides with the valve lift line exactly; the band is gone at s = gap. Reduced motion was read from the code, not emulated. The shared oneMove helper was used unchanged as NOTES.md states; figures.css and other sets' figures.json entries were not judged. Bank items Q45, Q49 and Q50 checked for leaks (solved from the prompts: Q45 8 mm, 7.6 mm, 0.25 mm, 7.36 mm). Gates B-D: light pass. Carried notes of Gate A only, as the brief names a teaching reviewer for this round."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "53f17c0",
+                "notes": "Delta review, teaching focus. Gates B, C and D examined in depth; Gate A only as noticed (the slide's curve max(0, P - s) was read in l08-figures.js and matches the static valve-lift rule; the camshaft hover text now says four-stroke, which is correct). The new 'Take up the gap' move was watched on the rendered page at about 440 px at normal speed, from both starting states (No gap and With a gap) at 375x812; a later repeat at 375x812 was throttled (the pane was hidden, requestAnimationFrame stopped), so it was checked there by DOM state and code reading, not watched. Reduced-motion behaviour was read from the code, not seen. The look and about lines of every figure and the in-figure notes were read on the rendered page. Bank items Q45, Q49 and Q50 were read for leaks; no bank item changed in this delta. Gate A carried notes (former FIG-L08-F034, F035) are left to the technical reviewer."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "53f17c0"
+          },
+          "sources_used": [
+            "doe-hdbk-1018-v1: ME-01 pp. 11, 22, 25 (page images; the lash is taken up before the valve moves, 9 degrees in the two-stroke example)",
+            "course files: visuals/l08-figures.js (lashLift), visuals/figure-kit.js (oneMove), visuals/figures.json (FIG-L08), claims/FIG-L08.json, assessments/L08.json (Q45, Q49, Q50), lessons/L08.md; rendered pages/L08.html",
+            "none opened: the move was judged against the lesson text and claims FIG-L08-C11 and FIG-L08-C17"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The 'Take up the gap' move is correct: every frame is the valve lift for a smaller gap, max(0, P - s), and it ends exactly on the drawn valve lift; the band and copy behave as the claim says, the drawing returns to its earlier state, and interruptions leave no stray layer. The new look and about lines match the controls and the claims, and the camshaft hover text now says four-stroke. Remaining are notes: the move's words say 'lifter's rise' where the curve is the passed-on rise, the frames sweep gap sizes (relevant to Q50(a)), and the carried ledger and catalog notes. The site-wide label-size issue is still present. | The 'Take up the gap' move shows its idea clearly: a shaded strip the height of the gap sits under the lifter-rise curve, then a dotted copy of that curve slides down onto the valve lift. Everything stays inside the drawing at both widths, the closing sentence is true for what was shown, and the figure goes back to the state it was in. It shows no numbers and nothing about overlap, and it does not answer Q45, Q49 or Q50, though it strengthens the existing note on Q50(a). The hand-laid revision left two in-figure notes calling the army manual 'TM 9-8000', and the photo-label size leftover is still present.",
+          "findings": [
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); figures camshafts-photo, timing-circle-tm, hydraulic-lifter-tm (former FIG-L08-F029)",
+              "description": "Re-checked against the current page, still present: known site-wide issue, reported once. Labels on the photo figure and the manual drawings are 13 units in a 680-unit drawing, about 6.4 px at 375 px width. The shared code is not in this delta.",
+              "evidence": "Rendered at 375x812: drawing width 333.6 px, viewBox 680, font-size 13, so 6.4 px on screen for all three.",
+              "correction": "Site-wide fix in photo-figures.js: keep label text at a readable on-screen size (about 11 px minimum) on narrow screens, or list the labels under the picture there.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L08-F036",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/figures.json FIG-L08 lash-lift 'look'; l08-figures.js lashLift done sentence",
+              "description": "The look line ('watch the lifter's rise slide down by the gap') and the ending sentence ('The gap was taken out of the bottom of the lifter's rise') drop the 'passed on' that the legend uses. The curve that slides is the lifter's rise passed on to the valve; with the gap measured at the valve and a rocker ratio r, the lifter itself rises gap ÷ r before the valve moves, not the gap. As worded, the move can support exactly the error Q45(d) tests (answering 0.4 mm instead of 0.25 mm). The drawing and the claim are right; only the words are loose.",
+              "evidence": "Legend: 'lifter rise, passed on (what would reach the valve with no gap)'; claim FIG-L08-C17 ('no rocker ratio enters the slide'); Q45(d): 0.4 mm gap at the valve, ratio 1.6, so the lifter rises 0.25 mm before the valve moves.",
+              "correction": "Say 'passed-on rise' in both strings, for example look: 'watch the passed-on lifter rise slide down by the gap onto the valve lift'; done: 'The gap was taken out of the bottom of the passed-on rise: what slid below the line never reached the valve. ...'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L08-F037",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "l08-figures.js lashLift 'Take up the gap'; claims/FIG-L08.json FIG-L08-C17 note; bank Q50(a)",
+              "description": "Each frame of the slide is the valve lift for a gap s between 0 and the drawn gap (as C17 itself says), so the move shows the valve's opening moving later, its closing earlier and its peak lower as the gap grows, and therefore the reverse for a smaller gap. That is the direction Q50(a) asks about. It is not an answer leak: the page already states the three effects, no sentence compares two gaps, and Q50(a) still needs the reversal and its reason (as carried note FIG-L08-F033 says for the static figure). But C17's note ('states no comparison between two gaps') describes the sentences only, not the frames.",
+              "evidence": "Script-stepped frames: copy = max(0, P - s) for s from 0 to 1 (the drawn gap); its ends move inward and its peak falls as s grows.",
+              "correction": "No change to the figure needed. Amend C17's bank-check note to say the frames sweep the gap from zero to the drawn size, and why Q50(a) stays independent (it asks for a setting tighter than the manual's value, the hot case, and the reason).",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L08-F038",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/FIG-L08.json (former FIG-L08-F034)",
+              "description": "Re-checked because this delta changed the ledger (claim C17 and a revision entry added): still present. The ledger's reviewed flag is still false and reviewer is null; this review edits nothing in the repository, so it stays false.",
+              "evidence": "claims/FIG-L08.json: reviewed false, reviewer null; the last revision entry is the page agent's, not a validator's.",
+              "correction": "Set reviewed and reviewer when the set is approved, through the validate workflow.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L08-F039",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "sources/catalog.json commons-photos list (former FIG-L08-F035)",
+              "description": "Carried, not re-checked (former FIG-L08-F035): Cylinder_head_of_1KD-FTV.JPG is still recorded only in _meta.json, CREDITS.md and the figure credit, not in catalog.json.",
+              "evidence": "Carried from the previous cycle; catalog.json is not in this delta.",
+              "correction": "Add the photo to the commons-photos entry in sources/catalog.json, with its license and source page.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L08-F040",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/l08-figures.js:1057 (hydraulic-lifter l8-note) and :1180 (valves-closed l8-note)",
+              "description": "The revision renamed TM 9-8000 'the army manual' in the page text and in every figure's look and about lines, but the visible notes inside two figures still say 'TM 9-8000's description', 'TM's drawing' and 'TM 9-8000's example six'. In part 8 the page introduces 'a US Army training manual, called here the army manual', and the note just below says 'after TM 9-8000's description'. Nothing near it says they are the same book: the link appears only in the source list at the foot of the page.",
+              "evidence": "Rendered part 8 figure note: 'A general example, after TM 9-8000's description.'; its about line: 'after the army manual's description'.",
+              "correction": "Change the two notes (and the firing-order hover text at l08-figures.js:298) to 'the army manual' to match the page, or write 'the army manual (TM 9-8000)' once.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F041",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); figures camshafts-photo, timing-circle-tm, hydraulic-lifter-tm (former FIG-L08-F029)",
+              "description": "Re-checked (former FIG-L08-F029), still present: known site-wide issue, reported once as asked: labels on photo figures and manual drawings are too small at phone width. visuals/photo-figures.js is unchanged since 53f17c0; the new about lines tell the reader to turn the phone or open the picture larger, which helps but leaves the label size as it was.",
+              "evidence": "git diff 53f17c0..568d1b5 lists no change to visuals/photo-figures.js.",
+              "correction": "Fix once in the shared photo-figure code (labels scaled to the rendered width, or a minimum rendered size of about 11 px), then re-check every photo figure on a phone.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F042",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l08-figures.js lashLift: 'Take up the gap' band and copy",
+              "description": "During the move two new marks appear that the key does not list: a shaded strip (the gap) and a dotted copy of the curve. The dotted copy sits between the dashed and solid curves, three line styles in a small space. Only the closing sentence explains the strip, after the fact ('taken out of the bottom of the lifter's rise'). The idea still comes across on one viewing at 440 px.",
+              "evidence": "Watched at about 440 px: shaded strip along the base from 'lifter starts to rise' to 'lifter back down', then the dotted copy sliding down; the key shows only 'lifter rise, passed on' and 'valve lift'.",
+              "correction": "Name the strip in the opening sentence of the move, e.g. 'The shaded strip is the gap, laid under the lifter's rise; watch it slide down.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F043",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l08-figures.js lashLift oneMove clear(); figure-kit.js oneMove",
+              "description": "When the move started from No gap, the drawing returns to No gap but the closing sentence stays in the live line, under a drawing that no longer shows a gap. The sentence is in the past tense, and keeping it is the shared helper's reviewed design, so this is only a readability remark. Under reduced motion the move jumps to its end, where the copy lies on the valve lift and the strip is gone, so the learner sees only the With a gap state and the sentence (read from code, not seen).",
+              "evidence": "Rendered at 440 px after the move: No gap drawing with caption 'The gap was taken out of the bottom of the lifter's rise ...'. Code: frame(still ? 1 : 0).",
+              "correction": "Optional: when returning to No gap, put the No gap caption back after a short pause; under reduced motion, show the frame with the strip in place before the end frame.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F044",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "visuals/l08-figures.js lashLift move vs Q50(a), Q49(a), Q45(c)-(e) (re-check of former FIG-L08-F033, whose figure this delta changed)",
+              "description": "Re-checked because the lash-lift figure gained the move. Each frame of the slide is the valve-lift curve for a gap between zero and the drawn one, so the move shows continuously that a smaller gap opens earlier, closes later and lifts more. That is the direction Q50(a) asks for. Q50(a) still needs the learner to reverse the comparison and give the reason, the page's lift bullets already teach the effects, and the move shows no number and no second valve, so the item stays independent. Q49(a) needs the link to overlap, which this one-valve drawing does not show. Q45(c)-(e) need the ratio 1.6, the 0.4 mm gap and the conversion between the two ends, none of which the move gives.",
+              "evidence": "Q50(a) prompt compares a valve set tighter with one set to the manual's value; the move's copy is max(0, P - s) for s from 0 to the drawn gap, with no figures.",
+              "correction": "No change needed in the figure; in the bank, keep Q50(a)'s criteria requiring the reason (less of the lobe's rise spent on the gap), not only the three directions.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F045",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json FIG-L08 timing-circle-tm (after_text, caption)",
+              "description": "The figure's after_text points at a sentence that is now in the tutor-only section of the lesson, and its caption says 'the example you worked in the first session and use again here', although nothing on the page uses it 'here' any more. The caption is not shown on the rendered page (the look and about lines are), so the learner does not see it. The resulting placement gap is reported with the lesson (L08, part 9).",
+              "evidence": "lessons/L08.md:237 holds the after_text sentence under 'Practice questions the tutor asks, continued'.",
+              "correction": "When the lesson gives the fold a lead sentence on the page, point after_text at it and reword the caption to match.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F046",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l08-figures.js:46 (.l8-sticky) 'Two lobes' at 375 px (former FIG-L08-F030)",
+              "description": "Carried, not re-checked (former FIG-L08-F030): Sticky controls still take a large share of a phone screen; unchanged by the touch-up.",
+              "evidence": "Carried note; the two-lobes code changed only in one hover text in this delta.",
+              "correction": "Make the sticky control block smaller at phone width, or let it scroll away once the drawing is out of view.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F047",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "l08-figures.js:627 spring margin vs Q46 (former FIG-L08-F031)",
+              "description": "Carried, not re-checked (former FIG-L08-F031): Unchanged; Q46 stays independent.",
+              "evidence": "Carried note; the spring-speed figure is not in this delta.",
+              "correction": "None needed beyond keeping the figure free of the 1.8 margin and any speed limit.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F048",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "valves-closed table, cylinder 1 row vs Q48 (former FIG-L08-F032)",
+              "description": "Carried, not re-checked (former FIG-L08-F032): Unchanged and inherent; Q48's distinctive values appear in no figure state. The Q48 (b) wording change does not alter this.",
+              "evidence": "Carried note; only the valves-closed after_text and look/about lines changed in this delta.",
+              "correction": "None needed; keep the figure without a second-crank-position state.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L08-F049",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

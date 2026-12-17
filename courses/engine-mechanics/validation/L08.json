@@ -1464,6 +1464,183 @@
           "L08-F103"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T04:12:35+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T04:12:35+00:00",
+          "content_hash": "109645e43bf1811d9cb201dfbb44f37b3ba11b5a803c1a32d429d23c21fa1b3e",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Delta review, technical focus. Gate A examined in depth: every changed line of lessons/L08.md and claims/L08.json, every manifest mapping, every footnote checked against the claim it maps to, and every sentence with only/always/never/whenever/every/nothing/needs tested against in-line and V-type engines, four- and two-strokes, mechanical and hydraulic lifters, and TDC/BDC positions. Footnote locators checked on page images: DOE ME-01 pp. 10, 11, 22, 23, 25; TM 9-8000 pp. 2-7, 2-34, 2-35; Heywood pp. 224 and 737. Not re-viewed on images (footnote matches the ledger's already image-checked locator): Heywood pp. 19, 206, 220-221; TM pp. 3-31 to 3-34; OpenStax pp. 211, 230. Calculations in moved lines re-done (DOE 251/251/51, middles 457.5/257.5, 200 and 100; Heywood 467.5/247.5, 220 and 110; TM 279/303/73; two-stroke 142; quarter-turn formula 180 + (IC-IO)/2 + (EO-EC)/2). The bank did not change, so no item was re-solved. Gates B-D: light pass only (rendered page read at about 440 px and 375 px: footnotes link and render, tutor-only sections absent, the two In the shop boxes present). Page images were rendered to a scratch folder and deleted."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "1a0bd80",
+                "notes": "Delta review, teaching focus. Gates B, C and D examined in depth; Gate A only as noticed (the three condition-check lines were checked as statements: each is true for every case the lesson covers, two-strokes included). Read the diff, the change manifest and the current lesson file, and read the rendered page (pages/L08.html as served from the reviewed commit) top to bottom as a learner, at about 440 px and 375x812. No bank item changed in this delta (assessments/L08.json is not in the diff), so none was solved afresh; Q45, Q49 and Q50 were read for leaks against the new figure move (reported with FIG-L08). Source pages were not opened: the footnote locators were compared with the claims' citations only. Carried notes of Gate A are left to the technical reviewer."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "1a0bd80"
+          },
+          "sources_used": [
+            "doe-hdbk-1018-v1: ME-01 pp. 10, 11, 22, 23, 25 (page images)",
+            "tm-9-8000: pp. 2-7, 2-34, 2-35 (page images); catalog entry for the edition date",
+            "heywood-1e: p. 224 (12 percent of bore; typical ranges), p. 737 (spring and inertia loads) (page images)",
+            "course files: lessons/L08.md, lessons/L05.md (V-type engines), claims/L08.json, assessments/L08.json, pages/L08.html as rendered",
+            "none opened: footnote locators compared with claims/L08.json citations only"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The hand-laid revision keeps every fact and number; all 23 footnotes match their claims and the eleven spot-checked page locations support them. The condition check fixed the two-stroke cases but left three condition sentences that still fail for a layout the course covers: the lobe spacing across cylinders (false for V-type engines with a shared camshaft), the new 'needs balanced timing' lead (states a sufficient condition as a necessary one), and the gap-first sentences (false for hydraulic lifters). All three are one-phrase fixes; no item or answer is affected. | The hand-laid page reads in a sound order: every term is met before it is needed, the moved figures stand after the worked examples they illustrate and give away nothing the learner is asked, and the three condition-check corrections are true for two-strokes as well. One figure, 'Valve timing, as the manual draws it', now stands at the end of part 9 with no page text that introduces or uses it, because its lead sentence moved into the tutor-only practice section. The photo-label size leftover is still present. The other points are notes on wording.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L08.md 'Core mechanism, continued: where each lobe points', Across the cylinders; claims/L08.json L08-C37",
+              "description": "Condition check incomplete. 'In an evenly firing four-stroke engine ... its lobes sit 720 ÷ n crank degrees, or 360 ÷ n cam degrees, further round ... whatever the valve timing' is a statement about where the lobes sit on the shaft. It holds for in-line engines, whose lifters are in one row, but not for V-type engines, which the course teaches in Lesson 5 (a prerequisite, with TM's eight-cylinder V firing 1-8-4-3-6-5-7-2). On a V engine with one camshaft in the block, the two banks' lifters sit at different angles round the camshaft, so the next cylinder's lobe (usually on the other bank) reaches its lifter 360 ÷ n cam degrees later but sits 360 ÷ n plus or minus the bank angle further round; on an overhead-camshaft V the two cylinders' lobes are on different camshafts. The timing statement (the lobe reaches its lifter 360 ÷ n cam degrees later) is true for every layout; the position statement is not.",
+              "evidence": "lessons/L05.md: V-type engines, banks, 1-8-4-3-6-5-7-2; DOE ME-01 p. 11 describes V-type engines with one camshaft in the block or camshafts per bank. Worked case: 90-degree V8, lifters at plus and minus 45 degrees from vertical; the next lobe must reach the other bank's lifter 90 cam degrees later, so it sits 0 or 180 degrees, not 90, round from the first.",
+              "correction": "Scope the position to in-line engines and keep the timing general, for example: 'In an evenly firing four-stroke engine, each cylinder's lobes reach their lifters 720 ÷ n crank degrees, 360 ÷ n cam degrees, after those of the cylinder before it in the firing order. On an in-line engine, whose lifters sit in one row along the camshaft, that is also how far further round the lobes sit: on a six, 60 cam degrees, whatever the valve timing.' Change L08-C37's text the same way and add a condition-check note naming V-type engines.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F104",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L08.md Counterexamples and boundary conditions, first bullet ('The quarter turn needs balanced timing'); claims/L08.json L08-C35 note",
+              "description": "The new lead states a necessary condition that is not necessary. By C35's own formula the lobe tops are 180 + (IC - IO)/2 + (EO - EC)/2 crank degrees apart, so the quarter turn is exact whenever (IC - IO) = (EC - EO), not only when each valve is balanced. The next sentence ('It is exact when ... or opens early by as much as it closes late') is true as a sufficient condition, but read after 'needs' it becomes the only case.",
+              "evidence": "Counterexample: intake opens 20 before TDC and closes 30 after BDC (340 to 570, middle 455); exhaust opens 30 before BDC and closes 40 after TDC (150 to 400, middle 275); 455 - 275 = 180 crank degrees, a quarter turn, with neither valve balanced. Unusual timing, but the sentence states a rule.",
+              "correction": "Make the lead sufficient rather than necessary, for example: 'The quarter turn holds for balanced timing. It is exact when each valve opens and closes at the dead centers, or opens early by as much as it closes late.' Or keep 'needs' and state the exact condition: 'the intake's extra late closing must be matched by the exhaust's extra late closing'. In C35's note, write 'exact when IC = IO and EO = EC (and, generally, whenever IC - IO = EC - EO)'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F105",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L08.md Prerequisites taught here, 'From Lesson 1: the gap comes first'; Core mechanism steps 1-2 ('The lash gap is open'; 'First the gap is taken up; nothing reaches the valve yet')",
+              "description": "Condition sentences not tested against hydraulic lifters, which the lesson covers. 'While the lifter rides the round part of the cam ... the lash gap is fully open ... only then does the valve start to open' and the walk-through's 'nothing reaches the valve yet' are stated for every engine (the walk-through says only 'on a pushrod engine'). With a hydraulic lifter, which the same lesson says keeps the clearance at zero, there is no gap to take up, so the valve starts to move as soon as the lifter does. A reader meets the general statement first and the exception several sections later, with nothing linking them.",
+              "evidence": "Lesson's own hydraulic lifter section and glossary 'Hydraulic lifter' (clearance kept at zero, usually no lash to set); claim L08-C42 (TM 9-8000 pp. 3-31 to 3-32).",
+              "correction": "Scope both places to mechanical lifters: 'From Lesson 1: the gap comes first. On an engine with mechanical lifters, while the lifter rides the round part of the cam ...'; and 'Follow one opening on a pushrod engine with mechanical lifters. An overhead camshaft engine has fewer links, with the same idea; a hydraulic lifter, later in this lesson, has no gap to take up.' Add the scope to L08-C04's text.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F106",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "pages/L08.html figures 'Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it' (former L08-F103)",
+              "description": "Re-checked against the current page, still present: known site-wide issue, reported once. The labels on the photo figure and the two manual drawings are 13 units in a 680-unit-wide drawing, about 6.4 px at a 375 px phone width. The shared figure code is unchanged by this delta.",
+              "evidence": "Rendered page at 375x812: label font-size 13 in viewBox width 680, drawing 333.6 px wide, so 13 x 333.6 / 680 = 6.4 px for all three figures.",
+              "correction": "Site-wide fix in the shared photo-figure code: scale label text with the drawing's rendered width (for example a minimum of about 11 px on screen), or move the labels into the list under the picture on narrow screens.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F107",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L08.md footnotes 3, 7, 14, 15, 20, 21 ('TM 9-8000 (1985), p. ...')",
+              "description": "The footnotes date TM 9-8000 1985, but the cited p. 2-34 is a Change 1 page (its foot reads '2-34 Change 1'), and the catalog dates Change 1 to 1988. The page numbers are right.",
+              "evidence": "TM 9-8000 PDF page 65, page foot '2-34 Change 1'; sources/catalog.json entry tm-9-8000: 1985, Change 1 1988.",
+              "correction": "Optional: cite the edition used once, for example 'TM 9-8000 (1985, with Change 1, 1988)', in the first footnote or the sources list, so the date matches the pages a reader would find.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L08-F108",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "pages/L08.html part 9 (end); lessons/L08.md:237 (the figure's lead sentence, now in 'Practice questions the tutor asks, continued')",
+              "description": "The folded figure 'Valve timing, as the manual draws it' appears after the 'In the shop' box at the end of part 9 with no sentence on the page that introduces it or says why it is there. The army manual's example timing is no longer on the learner's page at all (both practice questions that use it are tutor-only), and the figure follows a box that says 'follow the manual', so a novice can take 'the manual' in its title for the engine's own service manual until the fold is opened.",
+              "evidence": "Rendered page text: the In the shop box ends 'follow the manual.', then the fold title, then 'End of part 9'. The only lead sentence for it is at lessons/L08.md:237, in a tutor-only section.",
+              "correction": "Put one plain sentence on the page before the fold, e.g. in part 9 after the worked example: 'Your tutor will ask you to repeat this with the army manual's example timing; \"Valve timing, as the manual draws it\" is that manual's own drawing of it.' Or move the fold to part 5 after 'Valve timing on a circle' with a similar sentence.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F109",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "pages/L08.html figures 'Lobes on real camshafts', 'The hydraulic lifter, as the manual draws it', 'Valve timing, as the manual draws it' (former L08-F103)",
+              "description": "Re-checked against the current files (former L08-F103), still present: known site-wide issue, reported once: labels on the photo figures and manual drawings are drawn at 13 units in a 680-unit-wide figure, so at a phone width of about 340 px they show at roughly 6-7 px. The shared figure code (visuals/photo-figures.js) is unchanged since the approval; the folded drawings' 'about' lines now tell the reader to turn the phone or open the picture larger, which helps but does not fix the label size.",
+              "evidence": "git diff 1a0bd80..568d1b5 shows no change to visuals/photo-figures.js; about lines read 'turn it sideways, or open the picture larger'.",
+              "correction": "Fix once in the shared photo-figure code: scale label text with the drawn width (or set a minimum rendered size of about 11 px), then re-check all photo figures on a phone.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F110",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L08.md:140 (part 6) and :251 (part 10)",
+              "description": "'In every example on this page' (part 6) now rests on one example: the textbook's and the army manual's timings, which the claim behind it (L08-C35) also counts, moved into the tutor-only practice sections in the hand-laid revision, so the only non-dead-centre timing on the page in part 6 is the DOE one. The sentence is still true, but a learner is told a pattern holds 'in every example' after seeing one.",
+              "evidence": "Rendered part 6 holds only the DOE timing; the textbook's problem timing and the army manual's timing appear only in the tutor sections (lessons/L08.md 'Practice questions the tutor asks' and '... continued').",
+              "correction": "Say 'in every example in this lesson (the DOE handbook's, and the army manual's and the textbook's timings your tutor gives you)', or 'in the DOE example, and in the textbook's typical figures in the last part'; update L08-C35's where field to match.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F111",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L08.md:25 and :201 (tutor notes)",
+              "description": "The page now calls TM 9-8000 'the army manual', introduced in part 8, but the tutor's spoken questions still say 'TM 9-8000's six' (part 1 check) and 'TM's step 2' (part 8 Explore), so the learner hears a name the page does not use for the steps it lists as 'as the army manual describes it'.",
+              "evidence": "Rendered part 8: 'How it works, as the army manual describes it'; tutor note: 'Why might TM's step 2 matter at the first start?'",
+              "correction": "Word the tutor's questions as the page does: 'the army manual's step 2' in part 8; in part 1, 'the six-cylinder example engine from Lesson 5 (firing order 1-5-3-6-2-4)', or whatever name Lesson 5 used for it.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F112",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "pages/L08.html part 6, figure 'Two lobes for one cylinder' and 'Across the cylinders'",
+              "description": "The figure's lead sentence on the page mentions only the one-cylinder drawing (the sentence about the second drawing was removed); the six-cylinder drawing, with '60° apart', is met before the 'Across the cylinders' paragraph that explains it. The figure's own look line names the lower drawing and the explanation follows at once, so the gap is small.",
+              "evidence": "lessons/L08.md diff: 'A second drawing shows the intake lobes of all six cylinders' removed; 'Across the cylinders' now follows the figure.",
+              "correction": "Optionally add to the lead sentence: 'Its lower drawing, for the section after it, shows the intake lobes of a six-cylinder engine.'",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L08-F113",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
