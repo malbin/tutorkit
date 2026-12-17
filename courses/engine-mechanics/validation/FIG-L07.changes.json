@@ -1,6 +1,746 @@
 {
   "artifact": "FIG-L07",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+  "since": "c76b25e",
+  "note": "Changes since c76b25e, the last commit whose FIG-L07 content hashes to the current approval (later commits changed the shared figure-kit.js, figures.css and other sets' entries in figures.json). For the hand-laid page (ea2cbc1) every FIG-L07 figure gained a 'look' line (what to do with it) and most an 'about' line (what is simplified); after_text anchors follow the moved lesson sentences. One one-press move was added in 'Gears, chain and belt', chain panel: 'Pull, then push' (button 'Start the crankshaft turning', claim FIG-L07-C26), with the tensioner moved to 0.42 of the loose side (C19). Whole-lesson check: the drive caption now says four-stroke (C18); figure texts say 'the army manual' (credit lines keep TM 9-8000). The shared one-press helper came into figure-kit.js unchanged from hand-pages. Lines from other sets' entries in the shared figures.json and figures.css are marked as such.",
+  "changes": [
+    {
+      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced motion the",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyboard focus",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "const HOLD = 2200, FADE = 700;",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"none\"; btn",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "if (!run) return;",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "if (o.clear) o.clear();",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "if (run) return;",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "if (o.start) o.start();",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "o.frame(still ? 1 : 0);",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "if (run !== me) return;",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.done() : o",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(st",
+      "framing": true,
+      "why": "Shared one-press helper in figure-kit.js, merged unchanged from hand-pages (first written for FIG-L02's moves and reviewed with that set); timing and interaction only, no fact."
+    },
+    {
+      "text": "/* Follow the push, under the exploded view: every step's line is laid in one cell (all but the spok",
+      "framing": true,
+      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (shared stylesheet, merged from hand-pages); nothing in FIG-L07 uses them."
+    },
+    {
+      "text": ".fig-push { display: grid; gap: 10px; margin-top: 10px; }",
+      "framing": true,
+      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (shared stylesheet, merged from hand-pages); nothing in FIG-L07 uses them."
+    },
+    {
+      "text": ".fig-push-line > * { grid-area: 1 / 1; }",
+      "framing": true,
+      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (shared stylesheet, merged from hand-pages); nothing in FIG-L07 uses them."
+    },
+    {
+      "text": "svg.push-on > .fig-part { transition: opacity .25s; }",
+      "framing": true,
+      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (shared stylesheet, merged from hand-pages); nothing in FIG-L07 uses them."
+    },
+    {
+      "text": "svg.push-on > .fig-part:not(.fig-hot) { opacity: .28; }",
+      "framing": true,
+      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (shared stylesheet, merged from hand-pages); nothing in FIG-L07 uses them."
+    },
+    {
+      "text": ".fig-push-n { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }",
+      "framing": true,
+      "why": "figures.css rules for FIG-L02's 'Follow the push' under the exploded view (shared stylesheet, merged from hand-pages); nothing in FIG-L07 uses them."
+    },
+    {
+      "text": "\"about\": \"One common layout, with the camshaft in the block. Not to scale: the lash gap is drawn muc",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L01 in the shared figures.json (valve-train), changed and reviewed with that set."
+    },
+    {
+      "text": "\"about\": \"One layout of many, not to scale: here the gears are on the front of the block,[^6] which ",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L01 in the shared figures.json (timing-gears-place), changed and reviewed with that set."
+    },
+    {
+      "text": "\"look\": \"All the mark pairs start lined up: turn the crankshaft and see when each pair lines up agai",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L01 in the shared figures.json (timing-gears), changed and reviewed with that set."
+    },
+    {
+      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361, with its timing cover off. The photo does not",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L01 in the shared figures.json (timing-gears-photo), changed and reviewed with that set."
+    },
+    {
+      "text": "\"about\": \"The valve timing is typical,[^4] and so is the injection, which starts about 20° before TD",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L01 in the shared figures.json (cycle720), changed and reviewed with that set."
+    },
+    {
+      "text": "\"look\": \"Turn the crank and watch the crankpin's center go round its circle: top to bottom is 2r. Th",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L02 in the shared figures.json (crank-end-on), changed and reviewed with that set."
+    },
+    {
+      "text": "\"caption\": \"Computed from the exact motion of piston, rod and crank, in units of crank radius × rota",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L03 in the shared figures.json (piston-acceleration), changed and reviewed with that set."
+    },
+    {
+      "text": "\"caption\": \"The force balance on the piston at three crank positions, as in step 4 above: load on th",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L03 in the shared figures.json (rod-load), changed and reviewed with that set."
+    },
+    {
+      "text": "\"caption\": \"One reversal of the piston, from a quarter turn before TDC, going up, to a quarter turn ",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L03 in the shared figures.json (twice-rpm), changed and reviewed with that set."
+    },
+    {
+      "text": "\"after_text\": \"The most turns per second the limit allows is the limit ÷ (2 × stroke).\",",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L03 in the shared figures.json (stroke-speed), changed and reviewed with that set."
+    },
+    {
+      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores are in the",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L03 in the shared figures.json (stroke-speed), changed and reviewed with that set."
+    },
+    {
+      "text": "\"about\": \"The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22 for the s",
+      "framing": true,
+      "why": "Not FIG-L07: an entry of FIG-L03 in the shared figures.json (stroke-speed), changed and reviewed with that set."
+    },
+    {
+      "text": "\"caption\": \"Four kinds of lifter. A flat-faced lifter meets a slightly tapered lobe off its center, ",
+      "claims": [
+        "FIG-L07-C12"
+      ],
+      "why": "Caption unchanged but for a comma (a look line now follows) and, in valvetrains-tm, 'the army manual's view A' for 'the manual's view A'."
+    },
+    {
+      "text": "\"caption\": \"An exhaust valve gets rid of its heat by conduction: through the face into the seat when",
+      "claims": [
+        "FIG-L07-C16"
+      ],
+      "why": "Caption unchanged but for a comma (a look line now follows) and, in valvetrains-tm, 'the army manual's view A' for 'the manual's view A'."
+    },
+    {
+      "text": "\"caption\": \"TM 9-8000's drawing of a single overhead camshaft working the valve directly through a l",
+      "claims": [
+        "FIG-L07-C04"
+      ],
+      "why": "Caption unchanged but for a comma (a look line now follows) and, in valvetrains-tm, 'the army manual's view A' for 'the manual's view A'."
+    },
+    {
+      "text": "\"about\": \"A Volvo truck diesel, a D13A, with its valve cover off. Which shaft is the camshaft is not",
+      "claims": [
+        "FIG-L07-C08"
+      ],
+      "why": "New about line for the hand-laid page: what to do with the figure, or what it simplifies; checked against the figure's claim."
+    },
+    {
+      "text": "\"caption\": \"Three ways to drive a four-stroke engine's camshaft at half the crankshaft's speed. Two ",
+      "claims": [
+        "FIG-L07-C18"
+      ],
+      "why": "Whole-lesson condition check: the half-speed drive is true of four-stroke engines only, so the caption says so."
+    },
+    {
+      "text": "\"look\": \"Turn the crankshaft and watch the timing marks: they line up again only after two turns of ",
+      "claims": [
+        "FIG-L07-C18",
+        "FIG-L07-C26"
+      ],
+      "why": "Look line: what to do with the figure, including the new button."
+    },
+    {
+      "text": "\"about\": \"The front of a tractor diesel, a Valmet 361, with its timing cover off: one layout of many",
+      "claims": [
+        "FIG-L07-C06"
+      ],
+      "why": "New about line for the hand-laid page: what to do with the figure, or what it simplifies; checked against the figure's claim."
+    },
+    {
+      "text": "in and takes it up (slackModel below; tools/test_fig_l07_moves.py checks it).",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": ".np-on .fig-l7 .l7-btns, .np-on .fig-l7 .l7-cap, .np-on .fig-l7 .l7-movebox { display: none !importa",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": ".l7-movebox { margin: 2px 0 6px; }",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": ".l7-movebox .l7-btns { margin: 0 0 6px; }",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": ".l7-saybox { display: grid; }",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": ".l7-saybox > p { grid-area: 1 / 1; margin: 0; font-size: 14px; line-height: 1.4; border-left: 3px so",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": ".l7-saybox > p[aria-hidden=\"true\"] { visibility: hidden; }",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const STATION = 0.42;                          // where the tensioner presses: this share of the loo",
+      "claims": [
+        "FIG-L07-C19",
+        "FIG-L07-C26"
+      ],
+      "why": "The tensioner presses at 0.42 of the loose side (was 0.72), so that the one extra link can be taken up clear of the camshaft sprocket; a drawing choice, named in the about text."
+    },
+    {
+      "text": "/* \"Pull, then push\": the shape of a chain one link longer than the loop (N + 1 pitches), the extra ",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "can be seen. The pulled side (the right run, from the camshaft sprocket down to the crankshaft sproc",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "tangent line: the pull holds it tight. The loose side is laid out round the tensioner's face, a stra",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "leaves along the tangent through the face's lower end E1, runs along the face, and from its upper en",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "pitches from the first, so the links on each sprocket stay in its teeth: on the crankshaft sprocket ",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "const { r1, r2, D, beta, Lt } = m, p = m.pitch, Lc = (m.N + 1) * p, half = 17;",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "const A2 = [r2 * Math.cos(beta), -D + r2 * Math.sin(beta)], A1 = [r1 * Math.cos(beta), r1 * Math.sin",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const S1 = [-r1 * Math.cos(beta), r1 * Math.sin(beta)], S2 = [-r2 * Math.cos(beta), -D + r2 * Math.s",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const u = [(S2[0] - S1[0]) / Lt, (S2[1] - S1[1]) / Lt], nOut = [u[1], -u[0]];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const TAU = 2 * Math.PI, dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "function tan1(P) { const d = Math.hypot(P[0], P[1]); if (d <= r1) return NaN; let f = Math.atan2(P[1",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "function tan2(P) { const q = [P[0], P[1] + D], d = Math.hypot(q[0], q[1]); if (d <= r2) return NaN; ",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const onRun = (t, mo) => [S1[0] + u[0] * Lt * t + nOut[0] * mo, S1[1] + u[1] * Lt * t + nOut[1] * mo",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const M = onRun(STATION, mo), E1 = [M[0] - u[0] * half, M[1] - u[1] * half], E2 = [M[0] + u[0] * hal",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const f1 = tan1(E1), f2 = tan2(E2), B1 = [r1 * Math.cos(f1), r1 * Math.sin(f1)], B2 = [r2 * Math.cos",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const len = Lt + r1 * (f1 - beta) + dist(B1, E1) + 2 * half + dist(E2, B2) + r2 * (TAU + beta - f2);",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "return { M, E1, E2, f1, f2, B1, B2, len: isNaN(len) ? Infinity : len };",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const solve = (near, far, want) => { for (let i = 0; i < 80; i++) { const c = (near + far) / 2; if (",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const mTaut = solve(0, -40, Lc);            // inward: the tensioner pressing in, the chain tight al",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "const mFree = solve(0, 40, m.L + 0.5 * p);  // outward: the loose side hanging out, the face not yet",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "// a straight piece, or a curve from P0 to P1 bowing outward by its share of slack (a quadratic curv",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "function piece(P0, P1, extra) {",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const L0 = dist(P0, P1), w = [(P1[0] - P0[0]) / L0, (P1[1] - P0[1]) / L0], no = [w[1], -w[0]];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "if (!(extra > 1e-6)) return { len: L0, at: s => { const t = Math.max(0, Math.min(1, s / L0)); return",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const table = k => { const C = [(P0[0] + P1[0]) / 2 + no[0] * k, (P0[1] + P1[1]) / 2 + no[1] * k], a",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const pt = t => [(1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * C[0] + t * t * P1[0], (1 - t) * (1 - ",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "for (let i = 1; i <= 64; i++) { const q = pt(i / 64); acc.push(acc[i - 1] + dist(prev, q)); prev = q",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "let lo = 0, hi = 3 * L0, tb;",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "for (let i = 0; i < 50; i++) { const k = (lo + hi) / 2; tb = table(k); if (tb.acc[64] < L0 + extra) ",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "tb = table((lo + hi) / 2);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const len = tb.acc[64];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "s = Math.max(0, Math.min(len, s));",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "let i = 1; while (i < 64 && tb.acc[i] < s) i++;",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const t = (i - 1 + (s - tb.acc[i - 1]) / Math.max(1e-9, tb.acc[i] - tb.acc[i - 1])) / 64, q = tb.pt(",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const dx = 2 * (1 - t) * (tb.C[0] - P0[0]) + 2 * t * (P1[0] - tb.C[0]), dy = 2 * (1 - t) * (tb.C[1] ",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "return { x: q[0], y: q[1], tx: dx / dl, ty: dy / dl };",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "function arc(cxy, r, a0, a1) { return { len: r * (a1 - a0), at: s => { const a = a0 + s / r; return ",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const F = frame(mo), slack = Math.max(0, Lc - F.len), l1 = dist(F.B1, F.E1), l2 = dist(F.E2, F.B2);",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "const parts = [piece(A2, A1, 0), arc([0, 0], r1, beta, F.f1), piece(F.B1, F.E1, slack * l1 / (l1 + l",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "piece(F.E2, F.B2, slack * l2 / (l1 + l2)), arc([0, -D], r2, F.f2, TAU + beta)];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const total = parts.reduce((a, q) => a + q.len, 0);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "for (const q of parts) { if (s <= q.len) return q.at(s); s -= q.len; }",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "return parts[parts.length - 1].at(parts[parts.length - 1].len);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "return { Lc, half, u, nOut, onRun, frame, shape, mTaut, mFree, N1: m.N + 1 };",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const PULL_REST = \"A chain bends freely, so it can only pull. Start the crankshaft turning with the ",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "<div class=\"l7-panel\"><h4>Chain</h4>",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "<div class=\"l7-movebox\"><div class=\"l7-btns\"><button type=\"button\" data-m=\"pull\">Start the crankshaf",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "<div class=\"l7-saybox\"><p aria-hidden=\"true\">${PULL_DONE}</p><p aria-live=\"polite\" data-r=\"said\">${P",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "const P = (x, y) => [cx + x, cy + y], right = loopAt(m, m.Lt * 0.5), left = loopAt(m, m.Lt + m.aC + ",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "lab(svg, \"looseSide\", P(left.x, left.y), 80, cy + left.y + 6, \"loose side\", \"end\");",
+      "claims": [
+        "FIG-L07-C19"
+      ],
+      "why": "The 'loose side' label moved with the tensioner and is on one line."
+    },
+    {
+      "text": "return { g, svg, run, ten, links, camR, crR, ph1, ph2, kind, ang };",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "// ---- \"Pull, then push\" (chain panel): one press, two crankshaft turns, the drawing's own sprocket",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "const SM = slackModel(m), CH = geo.chain, OFF = TENSION.chain, GAP = 22, TT = 9000;",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const mLine = el(\"path\", { fill: \"none\", stroke: \"var(--ink)\", \"stroke-width\": 1.4, \"stroke-linejoin",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "for (let i = 0; i < SM.N1; i++) mRollers.push(el(\"circle\", { r: 3.1, fill: \"var(--panel)\", stroke: \"",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const mTen = el(\"rect\", { x: 0, y: 0, width: 30, height: 12, rx: 2, fill: \"var(--panel)\", stroke: \"v",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const A2 = [m.r2 * Math.cos(m.beta), -m.D + m.r2 * Math.sin(m.beta)], A1 = [m.r1 * Math.cos(m.beta),",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const w = [(A1[0] - A2[0]) / m.Lt, (A1[1] - A2[1]) / m.Lt], nR = [w[1], -w[0]];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const onPull = (t, o) => [A2[0] + w[0] * m.Lt * t + nR[0] * o, A2[1] + w[1] * m.Lt * t + nR[1] * o];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const pullG = el(\"g\", {}, mv), [p0, p1] = [onPull(0.3, 13), onPull(0.64, 13)];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "arrow(pullG, p0[0], p0[1], p1[0], p1[1], { width: 1.8, head: 8 });",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const pullT = T(pullG, onPull(0.47, 24)[0], onPull(0.47, 24)[1] - 4, \"\");",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "[\"pulled\", \"tight\"].forEach((s, i) => { const sp = el(\"tspan\", { x: pullT.getAttribute(\"x\"), dy: i ?",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "const lp = SM.onRun(0.8, 34), looseT = T(mv, lp[0], lp[1] + 4, \"loose\", FS, { \"text-anchor\": \"end\" }",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "const stillParts = () => [CH.run, CH.ten, ...CH.svg.querySelectorAll(\".l7-lab\")];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const clamp = v => Math.max(0, Math.min(1, v)), ease = v => 0.5 - 0.5 * Math.cos(Math.PI * clamp(v))",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "let th0 = 0, starting = false;",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "CH.crR.setAttribute(\"transform\", `rotate(${th.toFixed(3)})`); CH.camR.setAttribute(\"transform\", `rot",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "const sh = SM.shape(mo), s0 = m.r1 * rad(th), d = [];",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "mRollers.forEach((c, i) => { const q = sh.at(s0 + i * m.pitch); c.setAttribute(\"cx\", q.x.toFixed(2))",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "for (let s = 0; s <= SM.Lc; s += 2) { const q = sh.at(s); d.push(q.x.toFixed(2) + \",\" + q.y.toFixed(",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "mTen.setAttribute(\"transform\", `translate(${P[0].toFixed(2)} ${P[1].toFixed(2)}) rotate(${CH.ang.toF",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "layer.dataset.crank = th.toFixed(3); layer.dataset.mo = mo.toFixed(3); layer.dataset.tm = tm.toFixed",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "// the reader has taken the figure over: a slide of its slider says so to the page (which then never",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "said.textContent = PULL_REST; th0 = theta;                              // a second press starts aga",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "States or draws what the move shows: the pulled side stays straight, the slack stays on the loose side, the tensioner takes it up; the links stay in the teeth and the camshaft turns at half the crankshaft's angle."
+    },
+    {
+      "text": "const fin = clamp(p / 0.05), q = clamp((p - 0.05) / 0.87);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const th = th0 + 720 * (q - Math.sin(2 * Math.PI * q) / (2 * Math.PI));   // starts from rest and co",
+      "claims": [
+        "FIG-L07-C26"
+      ],
+      "why": "Mechanics of the move: the crankshaft angle (two turns, starting and stopping slowly), the camshaft at half that angle, the links set a whole pitch apart along the path so they stay in the teeth, the chain one link longer than the loop, the path length that fixes where the tensioner starts and ends."
+    },
+    {
+      "text": "const push = ease((p - 0.5) / 0.26), mo = SM.mFree + (SM.mTaut - SM.mFree) * push;",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const tm = p < 0.5 ? SM.mFree + GAP * (1 - ease((p - 0.4) / 0.1)) : mo;",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "mv.style.opacity = fin.toFixed(3);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "pullG.style.opacity = clamp((p - 0.07) / 0.05).toFixed(3);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "looseT.style.opacity = Math.min(clamp((p - 0.07) / 0.05), 1 - clamp((p - 0.5) / 0.06)).toFixed(3);",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "const lo = parseFloat(layer.style.opacity), o = isNaN(lo) ? 1 : lo;     // as the move fades out, th",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "stillParts().forEach(n => { n.style.opacity = (1 - fin * o).toFixed(3); });",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    },
+    {
+      "text": "slider.addEventListener(\"input\", () => { if (!starting) move.stop(); });",
+      "framing": true,
+      "why": "Drawing or interaction code for 'Pull, then push' (sizes, positions, path sampling, timing, controls); it asserts nothing itself, and what it draws is checked against FIG-L07-C26 by tools/test_fig_l07_moves.py."
+    }
+  ]
 }
