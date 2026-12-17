@@ -1,222 +1,173 @@
 {
   "artifact": "FIG-L04",
-  "since": "01a9dfd",
-  "note": "Round 2 delta since 01a9dfd (the commit that records review round 1). Changes: oil-control redrawn from TM 9-8000 para 3-6d, 3-6i and Fig. 3-27 (page image) and Heywood p. 730 (FIG-L04-F223, F224, F233); crank-slowly: about text, opening line restored on a new press, pistons fade back instead of jumping; piston-photo texts say the crack is too fine to see here (F228); cylinder-seals look sends the reader only to the ring and piston practice; after_text of ring-sealing, ring-gaps and staggered-gaps-tm name their own Core mechanism items (used by generated pages only). Claims FIG-L04-C13, C15 and C22 updated (C22's doubled 'are left out' removed). Not changed: the photo label size on a phone (F225), a separate fix across lessons.",
+  "since": "9e5ee27",
+  "note": "Round 3 delta since 9e5ee27 (the commit that records review round 2). Changes: oil-control rails drawn against the film at their height, live line fits the drawing, the pushed-ahead oil stays on the wall, stale comment fixed (FIG-L04-F277, F279, F280); cylinder-seals practice sets reordered so 'rings and piston' is the first button, and the look text spelled 'practice' (F278; American spelling). Claim FIG-L04-C13 note added; C19 and C20 'where' fields name the new set order. A new test plays the oil-control figure for three cycles and checks every frame.",
   "changes": [
     {
-      "text": "oilRing: [\"Oil control ring\", \"Two thin rails pressed hard against the wall, going down and going up. On the w",
+      "text": "// under its lower edge. Moving up, the compression rings ride over the film and the oil ring's rails rest on it: nothing",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "const WALL = 470, TOP = 46, BOT = 226, T_SPLASH = 20, T_LOWER = 13, T_OIL = 7, T_COMP = 4, LAND = WALL - 14, S",
+      "text": "// turning to go up, the oil the lower rail pushed ahead of it stays on the wall where it is",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "// oil collects between the rails and drains through the slots (TM 9-8000 Fig. 3-27: the oil is collected in t",
+      "text": "for (let y = Math.ceil(y0); y <= y0 + h && y <= VBH; y++) film[y] = Math.max(film[y], T_LOWER + ahead",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "const SCRAPE = [[178, T_LOWER, \"ahead\"], [142, T_OIL, \"drain\"], [107, T_COMP, \"wipe\"], [57, T_COMP, \"wipe\"]];",
+      "text": "// each rail's tip rests on the film at its own height",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "let py = TOP, drops = [], acc = 0, gather = 0, flow = 0, wipe = 0, ahead = 0, dir = 0, playing = false, phase ",
+      "text": "el(\"rect\", { x: GB + 4, y, width: WALL - t - GB - 4, height: 8, fill: \"var(--ink)\" }, orr);",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "for (let y = 0; y <= VBH; y++) film[y] = y < py + 107 ? T_COMP : y < py + 142 ? T_OIL : y <= py + SKIRT ? T_LO",
+      "text": "const scraping = thick(p + 179, p + 185, T_LOWER) || thick(p + 143, p + 147, T_OIL);",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "if (dy > 0) for (const [o, t, goes] of SCRAPE) for (let y = Math.floor(py + o) + 1; y <= Math.floor(ny + o) &&",
+      "text": "Moving down over wall the rings have already wiped",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "if (goes === \"drain\") { acc += extra; gather = Math.min(10, gather + extra * 0.08); flow = Math.min(1, flow + ",
+      "text": "the oil control ring's rails rest on the thin film. Oil",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "else if (goes === \"ahead\") ahead = Math.min(7, ahead + extra * 0.1);",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "for (const [y, t] of [[p + 134, T_OIL], [p + 170, T_LOWER]]) el(\"rect\", { x: GB + 4, y, width: WALL - t - GB -",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "if (ahead > 0.3) el(\"path\", { d: `M${WALL} ${p + 178}L${fx(WALL - T_LOWER - ahead)} ${p + 178}L${WALL - T_SPLA",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "if (gather > 0.3) el(\"path\", { d: `M${WALL} ${p + 142}L${fx(WALL - T_LOWER - gather * 3)} ${p + 142}L${fx(WALL",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "if (flow > 0.05) el(\"rect\", { x: INNER, y: p + HOLE[0] + 2, width: WALL - T_LOWER - INNER - gather * 3 + 1, he",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": ": dir < 0 ? \"Moving up: the compression rings ride over the oil film; the oil control ring's rails stay presse",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "const k = dir < 0 ? 0.9 : 0.97;                       // no new oil reaches the slots on the way up",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "gather *= k; flow *= k; wipe *= 0.96; ahead *= 0.96;",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "if ((playing || drops.length || gather > 0.3 || flow > 0.05 || wipe > 0.3 || ahead > 0.3) && host.isConnected)",
-      "claims": [
-        "FIG-L04-C13"
-      ],
-      "why": "Oil-control redrawn (FIG-L04-F223, F224): the oil control ring's rails stay pressed against the wall on the way up (no lift); both rails scrape on the way down, the oil collected between the rails is the upper rail's and drains through the slots, the lower rail pushes a bead ahead of it (a plain choice the about names); collected oil decays faster on the way up."
-    },
-    {
-      "text": "// with the bars while these fade back in, so the pistons return to BDC without a jump.",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "const airAt = (parent, crown) => el(\"rect\", { x: c.x - BW / 2, y: HEAD, width: BW, height: crown - HEAD, fill:",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "const g = el(\"g\", { transform: `translate(0 ${crown})` }, parent);",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "el(\"rect\", { x: c.x - BW / 2, y: 0, width: BW, height: PH, rx: 2, fill: \"var(--metal)\", stroke: \"var(--metal-d",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "for (const y of [7, 13, 21]) el(\"line\", { x1: c.x - BW / 2, x2: c.x + BW / 2, y1: y, y2: y, stroke: \"var(--met",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "start: () => { state.textContent = REST; still(\"0\"); },    // a second press starts again from the opening lin",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "still(isNaN(o) ? \"0\" : (1 - o).toFixed(3));",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "clear: () => { cyl.forEach(c => pose(c, 0)); still(\"\"); },",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "\"look\": \"Switch between a wet liner, a dry liner and a cylinder bored directly in the block, and see what chan",
+      "text": "For now, practice only the rings and piston",
       "framing": true,
-      "why": "Reading instruction: practise only the rings and piston set here; the block, head and liner set goes with the later section that explains those words."
+      "why": "Reading instruction; spelling only (American 'practice'), F278."
     },
     {
-      "text": "\"caption\": \"A used piston (a Nüral, from the photo's title) with its three rings, not this engine. Off the eng",
+      "text": "\"button\": \"Practice the names: rings and piston\"",
       "claims": [
-        "FIG-L04-C15"
+        "FIG-L04-C20"
       ],
-      "why": "The crack is too fine to see at page size (FIG-L04-F228); the texts now say so instead of asking the reader to find it."
+      "why": "Set moved to first place so the first button is the one the look text names (F278); its items are unchanged."
     },
     {
-      "text": "\"about\": \"A used piston, a Nüral, off the engine. Off the engine the rings spring out wider than the piston, s",
-      "claims": [
-        "FIG-L04-C15"
-      ],
-      "why": "The crack is too fine to see at page size (FIG-L04-F228); the texts now say so instead of asking the reader to find it."
-    },
-    {
-      "text": "\"caption\": \"Goes with Core mechanism item 4. A large close-up of the piston's edge at the cylinder wall in nor",
+      "text": "if (dy < 0 && ahead > 0.3) {",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Oil-control caption: the oil the rails scrape collects between them and drains through the slots; on the way up only the compression rings ride over the film, the oil control ring's rails stay pressed against the wall."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
     },
     {
-      "text": "\"about\": \"The model is worked example 1's: the same share of the air lost every millisecond, multiplied by the",
-      "claims": [
-        "FIG-L04-C22"
-      ],
-      "why": "Crank it slowly: the about says its numbers are its own and only the compression stroke is shown; a new press restores the opening line; the moving pistons fade with the bars while the pistons at BDC fade back in, so there is no jump."
-    },
-    {
-      "text": "\"about\": \"The amounts of oil are not to scale, and the ring shapes are one example. Our sources do not say how",
+      "text": "const y0 = py + 178, h = 2 + 2 * ahead;",
       "claims": [
         "FIG-L04-C13"
       ],
-      "why": "Names the plain choice: how the scraped oil divides between the two rails is not in the sources."
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+    },
+    {
+      "text": "ahead = 0;",
+      "claims": [
+        "FIG-L04-C13"
+      ],
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+    },
+    {
+      "text": "for (const y of [p + 134, p + 170]) {",
+      "claims": [
+        "FIG-L04-C13"
+      ],
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+    },
+    {
+      "text": "for (let yy = Math.ceil(y); yy <= Math.floor(y + 8); yy++) t = Math.min(t, film[yy]);",
+      "claims": [
+        "FIG-L04-C13"
+      ],
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+    },
+    {
+      "text": "const thick = (y0, y1, t) =>",
+      "claims": [
+        "FIG-L04-C13"
+      ],
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+    },
+    {
+      "text": "textContent = dir > 0 && !scraping",
+      "claims": [
+        "FIG-L04-C13"
+      ],
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+    },
+    {
+      "text": ": dir > 0",
+      "claims": [
+        "FIG-L04-C13"
+      ],
+      "why": "Oil-control (FIG-L04-F277, F279, F280): each rail's tip is drawn against the film actually at its height, so it always rests on the oil; the live line says the rails scrape only while there is thicker oil below a rail, and otherwise that there is nothing to scrape; the oil pushed ahead of the lower rail stays on the wall when the piston turns. Drawing behaviour only; no source fact changed."
+    },
+    {
+      "text": "\"setup\": [\"[data-t=\\\"wet\\\"]\", \"[data-v=\\\"0\\\"]\"],",
+      "claims": [
+        "FIG-L04-C20"
+      ],
+      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+    },
+    {
+      "text": "{\"name\": \"Compression rings\", \"group\": 0, \"mark\": [\"topRing\", \"secondRing\"]",
+      "claims": [
+        "FIG-L04-C20"
+      ],
+      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+    },
+    {
+      "text": "{\"name\": \"Oil control ring\", \"group\": 0, \"mark\": [\"oilRing\"]",
+      "claims": [
+        "FIG-L04-C20"
+      ],
+      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+    },
+    {
+      "text": "{\"name\": \"Ring groove\", \"group\": 0, \"mark\": [\"groove\"]",
+      "claims": [
+        "FIG-L04-C20"
+      ],
+      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+    },
+    {
+      "text": "{\"name\": \"Ring land\", \"group\": 0, \"mark\": [\"lands\"]",
+      "claims": [
+        "FIG-L04-C20"
+      ],
+      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
+    },
+    {
+      "text": "{\"name\": \"Piston skirt\", \"group\": 0, \"mark\": [\"skirt\"]",
+      "claims": [
+        "FIG-L04-C20"
+      ],
+      "why": "Line of the 'rings and piston' set, moved with the set to first place (F278); unchanged."
     }
   ]
 }

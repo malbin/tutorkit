@@ -810,6 +810,27 @@
           "id": "cylinder-seals",
           "practice": [
             {
+              "button": "Practice the names: rings and piston",
+              "setup": ["[data-t=\"wet\"]", "[data-v=\"0\"]"],
+              "groups": ["Rings and piston"],
+              "items": [
+                {"name": "Compression rings", "group": 0, "mark": ["topRing", "secondRing"], "line": "The upper piston rings: here, the top one and the second one."},
+                {"name": "Oil control ring", "group": 0, "mark": ["oilRing"], "line": "Normally the lowest piston ring. It has slots through it.", "also": ["oil ring"]},
+                {"name": "Ring groove", "group": 0, "mark": ["groove"], "line": "One of the grooves cut round the piston that hold the rings. Each ring floats loosely in its groove.", "article": "a"},
+                {"name": "Ring land", "group": 0, "mark": ["lands"], "line": "A band of piston metal between two ring grooves, or above the top one.", "article": "a"},
+                {"name": "Piston skirt", "group": 0, "mark": ["skirt"], "line": "The part of the piston below the rings."}
+              ],
+              "where": {
+                "topRing": "the uppermost of the three dark pieces between the piston and the wall",
+                "secondRing": "the middle one of the three dark pieces",
+                "oilRing": "the lowest of the three, two thin rails with an opening between them",
+                "groove": "the recesses in the piston that the dark pieces sit in",
+                "lands": "the bands of piston metal above and between the recesses",
+                "skirt": "the piston metal below the lowest recess"
+              },
+              "next": [{"figure": "piston-photo", "text": "Now on a real piston"}]
+            },
+            {
               "button": "Practice the names: block, head and liner",
               "setup": ["[data-t=\"wet\"]", "[data-v=\"0\"]"],
               "groups": ["The block and the head", "The liner", "The coolant and oil spaces"],
@@ -834,35 +855,13 @@
                 "headJacket": "the passages inside the top piece",
                 "crankcase": "the open space underneath the cylinder"
               },
-              "ignore": ["calloutA", "calloutB"],
-              "next": [{"figure": "cylinder-seals#1", "text": "Next set: rings and piston"}]
-            },
-            {
-              "button": "Practice the names: rings and piston",
-              "setup": ["[data-t=\"wet\"]", "[data-v=\"0\"]"],
-              "groups": ["Rings and piston"],
-              "items": [
-                {"name": "Compression rings", "group": 0, "mark": ["topRing", "secondRing"], "line": "The upper piston rings: here, the top one and the second one."},
-                {"name": "Oil control ring", "group": 0, "mark": ["oilRing"], "line": "Normally the lowest piston ring. It has slots through it.", "also": ["oil ring"]},
-                {"name": "Ring groove", "group": 0, "mark": ["groove"], "line": "One of the grooves cut round the piston that hold the rings. Each ring floats loosely in its groove.", "article": "a"},
-                {"name": "Ring land", "group": 0, "mark": ["lands"], "line": "A band of piston metal between two ring grooves, or above the top one.", "article": "a"},
-                {"name": "Piston skirt", "group": 0, "mark": ["skirt"], "line": "The part of the piston below the rings."}
-              ],
-              "where": {
-                "topRing": "the uppermost of the three dark pieces between the piston and the wall",
-                "secondRing": "the middle one of the three dark pieces",
-                "oilRing": "the lowest of the three, two thin rails with an opening between them",
-                "groove": "the recesses in the piston that the dark pieces sit in",
-                "lands": "the bands of piston metal above and between the recesses",
-                "skirt": "the piston metal below the lowest recess"
-              },
-              "next": [{"figure": "piston-photo", "text": "Now on a real piston"}]
+              "ignore": ["calloutA", "calloutB"]
             }
           ],
           "after_heading": "Core definitions",
           "title": "One cylinder and its seals",
           "caption": "One cylinder, not this engine, drawn in 3D with the near quarter cut away. Switch between a wet liner, a dry liner and a cylinder bored directly in the block to see what changes, and pull the parts apart along the cylinder axis to see the order they go together in. Close-ups A and B enlarge the rings and the bottom of the wall. Illustrative, not to scale: the clearances, the oil film, the ring and groove sizes and the liner's flange are drawn much larger than real; the small height of the liner top above the block is not shown; the number and position of the liner seals and the single coolant hole are one example; three rings are drawn (diesels usually have 2 to 5); the valves, injector, piston pin and connecting rod are left out.",
-          "look": "Switch between a wet liner, a dry liner and a cylinder bored directly in the block, and see what changes. Pull the parts apart to see the order they go together in. For now, practise only the rings and piston; the block, head and liner names come later in the lesson.",
+          "look": "Switch between a wet liner, a dry liner and a cylinder bored directly in the block, and see what changes. Pull the parts apart to see the order they go together in. For now, practice only the rings and piston; the block, head and liner names come later in the lesson.",
           "about": "Not to scale: the clearances, the oil film, the rings and grooves and the liner's flange are drawn much larger than real, and the small height of the liner top above the block is not shown. The liner seals and the single coolant hole are one example. The valves, injector, piston pin and connecting rod are left out."
         },
         {
