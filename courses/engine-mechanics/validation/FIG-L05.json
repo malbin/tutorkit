@@ -880,6 +880,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Still present (former F006): at 375 px Fig. 2-24 draws at 214 x 113 CSS px, Fig. 3-35 at 263 x 112, Fig. 2-26 at 206 x 197, beside their label columns; printed numbers and words cannot be read. Kept as the new minor finding below at its honest severity; it does not block."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Same issue as F031: at 375 px Fig. 2-24 is still drawn about 213 CSS px wide and its printed degree marks cannot be read. Mitigated by the new pointer (F031); carried for the shared photo-figures.js layout."
                 }
               ]
             },
@@ -900,6 +905,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Still present (former F010), now judged a note: see FIG-L05-F023."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff)."
                 }
               ]
             },
@@ -920,6 +930,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Unchanged, not re-checked (opposed panel not drawn to the rod-length rule in the code comment)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
                 }
               ]
             },
@@ -940,6 +955,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Same as F019 (former F006). Partly addressed: the Fig. 3-35 look line no longer asks the learner to read its numbers and points to the drawn six-crankshaft figure above it, which is right. Fig. 2-24's caption still points to 'its own words ... printed under each drawing', unreadable on a phone."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Same issue as F019 and F031 (shared photo-figures.js layout, unchanged); carried."
                 }
               ]
             },
@@ -960,6 +980,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Still present (former F010): 'Tap its dot on the photo, or its number.' Looked at during Find at 375 px: the practice markers are large circled numbers on leader lines, with a row of large numbered buttons below, while the drawing's printed numbers are too small to read; on a desktop the two kinds of numbers are also visibly different in size and style. Confusion is unlikely; acceptable as a note while names-practice.js stays shared."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff)."
                 }
               ]
             },
@@ -980,6 +1005,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Unchanged and seen again: the practice says 'on the photo' for a line drawing."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
                 }
               ]
             },
@@ -1020,6 +1050,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Unchanged, not re-checked (pointer mark shows through a covered row's message)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
                 }
               ]
             },
@@ -1040,6 +1075,11 @@
                   "round": 2,
                   "status": "open",
                   "note": "Unchanged, not re-checked (opposed panel's rods appear to meet the shaft on its axis)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
                 }
               ]
             },
@@ -1148,8 +1188,482 @@
               "round_found": 2
             }
           ]
+        },
+        {
+          "round": 3,
+          "date": "2026-12-17T00:12:33+00:00",
+          "content_hash": "2c5515ce6269e7edf295033b47aba3ddf372cc1d6850bc6a09fd18967ef67477",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "technical+teaching",
+            "scope": "delta",
+            "since": "bae2624",
+            "notes": "One reviewer covering both focuses (Gate A technical; Gates B, C, D teaching) for the round-3 delta cf04e38..f419534. Read the diff in l05-figures.js (PAIR_DASH, PAIR_CAP, pairMark, pairKey, end-view hand) and the Fig. 2-24 look line in figures.json, and checked them on the rendered page at 375x812 in dark and light themes: the six-crankshaft badges (zoomed), end-view hands and key with Show pairs on; Fig. 2-24 opened from its fold; Line them up run with all rows uncovered and the live line measured. Did not judge the fold-turns figure's pair outlines during its animation (not in the brief's list). Theme and viewport were restored and only my own tab was closed. Did not re-run the tests (the brief reports them passing)."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "bae2624"
+          },
+          "sources_used": [
+            "tm-9-8000: Fig. 2-24, p. 2-18 (page image; one throw at 0, 90, 180, 270, 360 degrees)",
+            "rendered page http://localhost:8765/l05-page/L05.html at 375x812, dark and light"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "With butt caps and wider gaps, the three pairs can be told apart at 375 px in both themes on the badges, the end-view hand and the key: solid, short dashes with open gaps, and dots. The new phone pointer in Fig. 2-24's look line names a drawing that exists under exactly that title, comes later on the page, and does count the crank angle from TDC as it turns (readout 'Crank angle 0° ... Pistons 1 and 6 are at TDC'). Line them up's closing sentence still starts about 835 px below the button, off a 812 px screen; the stated layout limit is real and this is a note. The remaining notes are carried on unchanged shared code.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:770 (fold done) and :712 (Line them up done)",
+              "description": "Each move's closing sentence stays in the live line after the drawing fades back to its starting state, and it is in the present tense: 'The second turn lies under the first' and 'now matches cylinder 1's'. At rest after the move the second turn is beside the first again and the bars are back in their staggered places, so the sentence a learner reads no longer describes the drawing beside it. The shared helper keeps the sentence on purpose; only the wording is at issue.",
+              "evidence": "Rendered page after the fade: strip back to two turns side by side, live line still 'The second turn lies under the first: ...'; stroke chart bars restored, live line still '... and now matches cylinder 1's'.",
+              "correction": "Put both in the past: 'Folded, the second turn lay under the first: ...' and 'Moved left by its firing delay, each bar matched cylinder 1's: ...'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L05-F017",
+              "round_found": 1,
+              "resolution": "Watched twice each. Fold: 'The second turn slid under the first, and 1 and 6, 5 and 2, 3 and 4 landed together: each pair reaches TDC at the same crankshaft position...' (the move in the past, the rule in the present; true at rest). Line them up: 'Each bar moved left ... until it matched cylinder 1's ... A bar that had to move X degrees had its own TDC ... X degrees after now'. Both match what was shown.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Watched twice each. Fold: 'The second turn slid under the first, and 1 and 6, 5 and 2, 3 and 4 landed together: each pair reaches TDC at the same crankshaft position...' (the move in the past, the rule in the present; true at rest). Line them up: 'Each bar moved left ... until it matched cylinder 1's ... A bar that had to move X degrees had its own TDC ... X degrees after now'. Both match what was shown."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js foldTurns color() (PAIR colors on the fold)",
+              "description": "Light pass, related to the Show pairs note (former FIG-L05-F012, carried by the teaching reviewer): the new fold also colors the pairs with the course's intake blue, exhaust orange and green, so at the end 1 and 6 are both drawn in the intake color, though the closing sentence says one is at TDC on compression and the other on exhaust.",
+              "evidence": "Final frame: circles of 1 and 6 stroked var(--intake), 5 and 2 var(--exhaust), 3 and 4 var(--ok).",
+              "correction": "Use pair colors that are not stroke colors, or leave the choice to the teaching reviewer's handling of F012.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L05-F018",
+              "round_found": 1,
+              "resolution": "The fold's landed marks are outlined solid (1, 6), dashed (5, 2) and dotted (3, 4) in ink colour, no stroke colours, in both themes.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The fold's landed marks are outlined solid (1, 6), dashed (5, 2) and dotted (3, 4) in ink colour, no stroke colours, in both themes."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-angle-tm, crank-throws-tm, power-strokes-tm (layout from visuals/photo-figures.js)",
+              "description": "Re-check of former FIG-L05-F006 (TM drawings too small to read at 375 px). Improved in the hand-laid page: at 375 px the three drawings are now 334 x 124, 334 x 123 and 334 x 209 CSS px (before about 182 x 96, 223 x 95 and 175 x 167). Fig. 2-24 still puts five throws across 334 px, so its printed degree marks are very small; legibility of the printed numbers was not judged closely by this reviewer.",
+              "evidence": "Measured on the rendered page with a 375 x 812 viewport.",
+              "correction": "Teaching reviewer to confirm whether the printed numbers the lesson points to can now be read on a phone; if not, offer a tap-to-enlarge or a crop.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F019",
+              "round_found": 1,
+              "resolution": "Same issue as F031: at 375 px Fig. 2-24 is still drawn about 213 CSS px wide and its printed degree marks cannot be read. Mitigated by the new pointer (F031); carried for the shared photo-figures.js layout.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Still present (former F006): at 375 px Fig. 2-24 draws at 214 x 113 CSS px, Fig. 3-35 at 263 x 112, Fig. 2-26 at 206 x 197, beside their label columns; printed numbers and words cannot be read. Kept as the new minor finding below at its honest severity; it does not block."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Same issue as F031: at 375 px Fig. 2-24 is still drawn about 213 CSS px wide and its printed degree marks cannot be read. Mitigated by the new pointer (F031); carried for the shared photo-figures.js layout."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-throws-tm practice; visuals/names-practice.js number buttons",
+              "description": "Re-check of former FIG-L05-F010. The second half is resolved: the where-text for Crank throw now describes the block it refers to on its own. The first half is unchanged (names-practice.js not in the diff): numbered circles 1 to 6 sit beside a drawing whose printed cylinder numbers are also 1 to 6, so 'Tap its number' can be read as a cylinder number.",
+              "evidence": "figures.json where.throw: 'the upright side piece just left of the short filled-in block at the top right of the six-cylinder drawing, next to the big disc'.",
+              "correction": "Mark the practice's own number buttons differently (letters, or a distinct shape) on figures that print their own numbers.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F020",
+              "round_found": 1,
+              "resolution": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Still present (former F010), now judged a note: see FIG-L05-F023."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:256 and :261 (cylinder-layouts, opposed panel)",
+              "description": "Carried, not re-checked (former FIG-L05-F014): The opposed panel places each piston at its mid-stroke height for a 90-degree crank angle but draws the rod straight along the cylinder axis to the disc edge, so the drawn rod is about 48 units long against a 77-unit rod in the other panels. This is a schematic hidden-joint drawing, not a kinematic one; harmless because the caption says how the rods join is not drawn, but the panel is not to the same scale rule as the code comment says ('rod length 3.5 x the crank radius').",
+              "evidence": "Carried from the previous cycle; the layouts drawing code is not in the diff.",
+              "correction": "Change the code comment to say the opposed panel is schematic, or draw the rods to the same length.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L05-F021",
+              "round_found": 1,
+              "resolution": "Carried by id, unchanged, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked (opposed panel not drawn to the rod-length rule in the code comment)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-angle-tm, crank-throws-tm, power-strokes-tm (layout from visuals/photo-figures.js, unchanged since bae2624)",
+              "description": "Re-checked, still present (former FIG-L05-F006). At 375 px the manual's drawings are still drawn about 175 CSS px wide beside their label column (Fig. 3-35 screenshot at 375x812). The printed cylinder and end-view numbers, degree marks and firing orders cannot be read. The new look line for Fig. 3-35 now asks the learner to 'Find which throws point the same way' on exactly those numbers. The lesson's own drawn figures carry the same ideas and work on a phone, and the drawings are folded, so it does not block.",
+              "evidence": "Rendered at 375x812: crank-throws-tm drawing about 175 px wide with labels on the right; printed numbers a few px high.",
+              "correction": "On narrow screens put the labels under the drawing so the image takes the full width, or let the image be tapped to enlarge.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F022",
+              "round_found": 1,
+              "resolution": "Same issue as F019 and F031 (shared photo-figures.js layout, unchanged); carried.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Same as F019 (former F006). Partly addressed: the Fig. 3-35 look line no longer asks the learner to read its numbers and points to the drawn six-crankshaft figure above it, which is right. Fig. 2-24's caption still points to 'its own words ... printed under each drawing', unreadable on a phone."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Same issue as F019 and F031 (shared photo-figures.js layout, unchanged); carried."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/names-practice.js:400 and :414 (number buttons) with crank-throws-tm practice",
+              "description": "Re-checked: half resolved, half still present (former FIG-L05-F010). The where-text for Crank throw is now self-contained (resolved). During Find, the practice still puts numbered circles beside a drawing whose printed cylinder numbers are also 1 to 6 (and 1-4, 2-3, 1-6, 2-5, 3-4). 'Tap ... or its number' can be read as a cylinder number. names-practice.js is unchanged since bae2624.",
+              "evidence": "names-practice.js:400 'Tap ... or its number'.",
+              "correction": "On this figure, label the practice markers with letters or say 'the numbered dot', not 'its number'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F023",
+              "round_found": 1,
+              "resolution": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Still present (former F010): 'Tap its dot on the photo, or its number.' Looked at during Find at 375 px: the practice markers are large circled numbers on leader lines, with a row of large numbered buttons below, while the drawing's printed numbers are too small to read; on a desktop the two kinds of numbers are also visibly different in size and style. Confusion is unlikely; acceptable as a note while names-practice.js stays shared."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/names-practice.js:400 (wording when the figure contains an image)",
+              "description": "Carried, not re-checked (former FIG-L05-F011): On the manual's line drawing the practice says 'Tap its dot on the photo' and 'find it on the photo'. It is a drawing; the figure's own credit says 'Drawing'.",
+              "evidence": "Carried.",
+              "correction": "Say 'drawing' when the credit kind is drawing.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F024",
+              "round_found": 1,
+              "resolution": "Carried by id, unchanged, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged and seen again: the practice says 'on the photo' for a line drawing."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js PAIR colours, now also in foldTurns color()",
+              "description": "Re-checked because the diff reuses the colours; still present and now in two figures (former FIG-L05-F012). Show pairs, and now the fold's landing, colour the pairs with the course's intake blue and exhaust orange (plus green). The fold's ending sentence says one of each pair is on its compression stroke and the other on its exhaust stroke, so a learner may read the colours as stroke colours.",
+              "evidence": "Fold landing at 440 px: 1 and 6 blue, 5 and 2 orange, 3 and 4 green.",
+              "correction": "Use three pair colours that are not stroke colours in both figures.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F025",
+              "round_found": 1,
+              "resolution": "Show pairs now marks the cylinder badges (solid/dashed/dotted outlines) and the end-view hands (same three patterns) in ink and metal, no stroke colours; the key shows the three outline patterns; caption 'mark the pairs' and look line 'mark each pair with its own outline' agree with the drawing.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Show pairs now marks the cylinder badges (solid/dashed/dotted outlines) and the end-view hands (same three patterns) in ink and metal, no stroke colours; the key shows the three outline patterns; caption 'mark the pairs' and look line 'mark each pair with its own outline' agree with the drawing."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js stroke chart covered row and .l5-mark",
+              "description": "Carried, not re-checked (former FIG-L05-F015): At 375 px the pointer mark shows through the covered-row message: the thin line runs between the letters of 'stroke' in 'Covered. Say which stroke cylinder 3 is on'. Cosmetic; the text stays readable.",
+              "evidence": "Carried.",
+              "correction": "Hide the mark on covered rows.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F026",
+              "round_found": 1,
+              "resolution": "Carried by id, unchanged, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked (pointer mark shows through a covered row's message)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js opposed panel (cylinder-layouts)",
+              "description": "Carried, not re-checked (former FIG-L05-F016): The opposed panel's rods run straight into a round disc on the crankshaft's axis. Without the caption, a novice could read it as the rods joining the shaft on its axis, with no crank offset, which contradicts L02's crank throw. The caption and panel note do say the joint is not drawn.",
+              "evidence": "Carried.",
+              "correction": "End the rods short of the disc or hide the joint behind a cover shape.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F027",
+              "round_found": 1,
+              "resolution": "Carried by id, unchanged, not re-checked.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Unchanged, not re-checked (opposed panel's rods appear to meet the shaft on its axis)."
+                },
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:572 (Line them up button placed under all six rows)",
+              "description": "On a phone the button sits under all six bars. At 375x812 it is about 790 px from the top of the rows, so after pressing, cylinder 1's bar is at or past the top of the screen in a real phone browser with its toolbar. That is the bar every other bar comes to match. The proof works only if the learner can see that bar as the others slide.",
+              "evidence": "Measured at 375x812: rows 637 px tall, rows top to button bottom 793 px; at the 440x557 pane the top three rows were off screen during the move.",
+              "correction": "Put the button above the rows (by the hint line), or scroll the top of the rows into view when it is pressed.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F028",
+              "round_found": 1,
+              "resolution": "At 375x812 with all rows uncovered, the button's top is at 32 px and the six bars run from 118 to 755 px: button and every bar on one screen, cylinder 1's bar visible throughout the move.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "At 375x812 with all rows uncovered, the button's top is at 32 px and the six bars run from 118 to 755 px: button and every bar on one screen, cylinder 1's bar visible throughout the move."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:712 (Line them up ending sentence)",
+              "description": "Cylinder 4's reading says 'moved 600° to the left' while its row's label says 'Power stroke, 120° after its TDC'. The ending sentence explains X degrees before (rule 1) but not that 600 before is 120 after (rule 2). A novice can be left wondering why a bar 120 degrees past its TDC moved 600.",
+              "evidence": "Rendered end state: cylinder 4 'moved 600° to the left'.",
+              "correction": "Add one clause to the ending: 'Cylinder 4 moved 600°, and 600° before is the same as 120° after: the lesson's second rule.'",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F029",
+              "round_found": 1,
+              "resolution": "The ending now adds '600 degrees before is the same as 120 degrees after, because a whole cycle is 720 degrees', matching cylinder 4's 'moved 600 degrees' reading and its 'Power stroke, 120 degrees after its TDC' label; C16 updated.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The ending now adds '600 degrees before is the same as 120 degrees after, because a whole cycle is 720 degrees', matching cylinder 4's 'moved 600 degrees' reading and its 'Power stroke, 120 degrees after its TDC' label; C16 updated."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js:130 and :205 (cylinder-layouts text)",
+              "description": "The lesson now names its source once and then calls it 'the army manual' (claim L05-C48), and the new look/about lines follow that. The layouts figure still prints 'TM 9-8000's usual angle' and 'TM 9-8000 says only...'. A learner meets an unexplained name in Part 2, and the link to 'the army manual' is only in note 1.",
+              "evidence": "Rendered Part 2 V-type and opposed panels.",
+              "correction": "Change both strings to 'the army manual'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L05-F030",
+              "round_found": 1,
+              "resolution": "The layouts figure prints 'the army manual's usual angle' and 'the army manual says only...'; page text search finds TM 9-8000 only in credit lines and notes.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The layouts figure prints 'the army manual's usual angle' and 'the army manual says only...'; page text search finds TM 9-8000 only in credit lines and notes."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/figures.json crank-angle-tm, crank-throws-tm, power-strokes-tm (layout from photo-figures.js)",
+              "description": "Re-check of former F006 at its honest severity. On a 375 px screen the three army manual drawings are drawn about 206 to 263 CSS px wide beside their label columns, and their printed numbers and words (degree marks, cylinder numbers, firing orders) cannot be read. The Fig. 3-35 look line no longer depends on them, but Fig. 2-24's caption still sends the reader to the words printed under each drawing. Acceptable as it is: all three are folded extras, the lesson's own drawn figures carry the same ideas and work on a phone, and the names practice enlarges Fig. 3-35 to the full width.",
+              "evidence": "Measured at 375x812: Fig. 2-24 214 x 113 px, Fig. 3-35 263 x 112 px, Fig. 2-26 206 x 197 px.",
+              "correction": "When photo-figures.js is next changed for all lessons, put the labels under the drawing on narrow screens or let the image be tapped to enlarge. Meanwhile, optionally add 'on a phone, the lesson's own figure shows the same' to Fig. 2-24's look line, as done for Fig. 3-35.",
+              "status": "resolved",
+              "id": "FIG-L05-F031",
+              "round_found": 2,
+              "resolution": "The L05 part of the request is done: Fig. 2-24's look line now says the printed words are small on a phone and points to 'An in-line six crankshaft, from the side and from the end', further on. That title exists exactly, its figure comes after Fig. 2-24 on the page (Part 2, after the Prerequisites), and it shows a live crank-angle readout counted from cylinder 1's TDC as the slider turns, with an end view marking TDC and BDC. The shared-layout part (labels under the image or tap to enlarge) stays with photo-figures.js, carried under F019/F022.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "The L05 part of the request is done: Fig. 2-24's look line now says the printed words are small on a phone and points to 'An in-line six crankshaft, from the side and from the end', further on. That title exists exactly, its figure comes after Fig. 2-24 on the page (Part 2, after the Prerequisites), and it shows a live crank-angle readout counted from cylinder 1's TDC as the slider turns, with an end view marking TDC and BDC. The shared-layout part (labels under the image or tap to enlarge) stays with photo-figures.js, carried under F019/F022."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json crank-throws-tm practice; visuals/names-practice.js ('or its number')",
+              "description": "Former F010, judged again: 'Tap ... or its number' beside a drawing with printed numbers. On the rendered page the practice's own markers and buttons are large and distinct from the small printed numerals, so a mix-up is unlikely. Acceptable while the wording is shared by seven figure sets.",
+              "evidence": "Find step at 375 px: circled markers 1 to 6 on leader lines and a button row 1 to 6; printed numbers unreadably small.",
+              "correction": "If names-practice.js is changed, say 'or its numbered button' (and 'drawing' when the credit kind is drawing).",
+              "status": "open",
+              "id": "FIG-L05-F032",
+              "round_found": 2,
+              "resolution": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff).",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Carried by id, unchanged, not re-checked (names-practice.js not in the diff)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js strokeChart (state line after the slider)",
+              "description": "With Line them up's button now above the bars, the closing sentence still sits below the bars, the key and the pointer slider. At 375x812, with the button at the top of the screen, the sentence starts at about 866 px, off screen, so a learner who watches the bars has to scroll down to read why they moved.",
+              "evidence": "Measured: state line top 866 px with the button at 32 px in an 812 px frame.",
+              "correction": "Put the live line just under the button, or scroll it into view when the move ends.",
+              "status": "open",
+              "id": "FIG-L05-F033",
+              "round_found": 2,
+              "resolution": "Re-checked on the page at 375x812: with the button at the top of the screen and all rows uncovered, the closing sentence starts about 835 px below the button and is about 216 px tall, so it is off screen when the bars stop. NOTES.md's reason holds (button plus six bars take about 723 px). Judged at note severity: the sentence is in the aria-live region, stays after the move, and a scroll reaches it. See the new note for a low-cost fix.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "open",
+                  "note": "Re-checked on the page at 375x812: with the button at the top of the screen and all rows uncovered, the closing sentence starts about 835 px below the button and is about 216 px tall, so it is off screen when the bars stop. NOTES.md's reason holds (button plus six bars take about 723 px). Judged at note severity: the sentence is in the aria-live region, stays after the move, and a scroll reaches it. See the new note for a low-cost fix."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js PAIR_DASH and the end-view hand dashes (sixCrankshaft, foldTurns)",
+              "description": "The pair marks can be told apart at 375 px in both themes (checked on screen and at 3 times magnification), but the dashed pattern relies on very small gaps because of round line caps: on the badges '7 4' at width 3.5 leaves 0.5 units (about 0.3 CSS px at 375 px), and on the end-view hand '12 7' at width 7 leaves none, so it reads as a beaded line rather than dashes. The badges themselves are small on a phone (radius about 8 CSS px), so solid against dashed is the weakest of the three distinctions.",
+              "evidence": "Computed style: stroke-linecap round, dasharray 7px 4px, width 3.5px; screen CTM 0.52 at 375 px.",
+              "correction": "Use butt caps for the dashed pattern, or widen its gaps (for example '6 6' on the badges and '12 12' on the hands).",
+              "status": "resolved",
+              "id": "FIG-L05-F034",
+              "round_found": 2,
+              "resolution": "Badges: '6 4' with butt caps at width 3.5 leaves 4-unit gaps; end-view hand: '12 8' with butt caps at width 7 leaves 8-unit gaps; dots '0.1 5.5' and '0.1 12' with round caps. On screen at 375 px, dark and light, zoomed: dashed badges show distinct dashes with open gaps, dotted badges show beads, the solid badge is plain; on the hand, block dashes and dots are clearly different; the key swatches match the marks (PAIR_CAP used in pairKey). Dashed against dotted on the small badges is still the closest pair, but they can be told apart.",
+              "history": [
+                {
+                  "round": 3,
+                  "status": "resolved",
+                  "note": "Badges: '6 4' with butt caps at width 3.5 leaves 4-unit gaps; end-view hand: '12 8' with butt caps at width 7 leaves 8-unit gaps; dots '0.1 5.5' and '0.1 12' with round caps. On screen at 375 px, dark and light, zoomed: dashed badges show distinct dashes with open gaps, dotted badges show beads, the solid badge is plain; on the hand, block dashes and dots are clearly different; the key swatches match the marks (PAIR_CAP used in pairKey). Dashed against dotted on the small badges is still the closest pair, but they can be told apart."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/l05-figures.js strokeChart (Line them up live line)",
+              "description": "Left on purpose (NOTES.md): the closing sentence that explains why the bars moved stays below the bars, about 835 px below the button at 375x812, so a learner who pressed the button and watched the bars sees the move but not the reason until they scroll. The layout limit is real; a cue or a scroll would close the gap without moving the sentence.",
+              "evidence": "Measured on the rendered page: live line top 835 px below the button top, height 216 px, viewport 812 px.",
+              "correction": "Optional: when the move ends, scroll the live line into view (smooth unless prefers-reduced-motion), or put a short line under the button such as 'Why they moved is under the bars.'",
+              "status": "open",
+              "id": "FIG-L05-F035",
+              "round_found": 3
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json crank-angle-tm, crank-throws-tm, power-strokes-tm (shared photo-figures.js layout)",
+              "description": "Carried for F019/F022: on a 375 px screen Fig. 2-24 is drawn about 213 CSS px wide beside its label column, and its printed words and degree marks cannot be read. The new pointer gives phone readers a readable alternative, so this does not block.",
+              "evidence": "Rendered page at 375x812, Fig. 2-24 opened from its fold.",
+              "correction": "When photo-figures.js is next changed for all lessons, put the labels under the drawing on narrow screens or let the image be tapped to enlarge.",
+              "status": "open",
+              "id": "FIG-L05-F036",
+              "round_found": 3
+            }
+          ]
         }
-      ]
+      ],
+      "decision": {
+        "date": "2026-12-17T00:12:33+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 3,
+        "content_hash": "2c5515ce6269e7edf295033b47aba3ddf372cc1d6850bc6a09fd18967ef67477",
+        "notes": "",
+        "open_findings": [
+          "FIG-L05-F019",
+          "FIG-L05-F020",
+          "FIG-L05-F021",
+          "FIG-L05-F022",
+          "FIG-L05-F023",
+          "FIG-L05-F024",
+          "FIG-L05-F026",
+          "FIG-L05-F027",
+          "FIG-L05-F032",
+          "FIG-L05-F033",
+          "FIG-L05-F035",
+          "FIG-L05-F036"
+        ]
+      }
     }
   ]
 }
