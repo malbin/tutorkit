@@ -149,12 +149,20 @@
       peakText.setAttribute("x", X(best) + 5); peakText.textContent = `largest at about ${peak}°`;
       side.querySelectorAll("[data-r3]").forEach(b => b.classList.toggle("primary", +b.dataset.r3 === R));
     }
-    // The crankpin's label takes a slot on the right (two under the rod's label, one just below it); the crank throw's
-    // takes the other lower right slot or one on the left, below or above the main journal's label. The crankpin's dot
-    // is at its center or just inside its edge; the crank throw's sits on the crank's edge, a little way along it.
-    // Clearances are in drawing units; a leader is checked only outside the crankpin's circle, where it leaves its part.
-    const SLOT = { r1: { x: 210, y: 404 }, r2: { x: 210, y: 426 }, ru: { x: 210, y: 296 }, ll: { x: 98, y: 426 }, lu: { x: 98, y: 296 } };
-    const CLEAR = 3, CHAR = 7.8;                       // CHAR: width of one 13-unit monospace character
+    // Labels that follow the crank: the crankpin's, the crank throw's and the lever arm's. The crankpin's label takes a slot
+    // on the right (two under the rod's label, one just below it); the crank throw's takes the other lower right slot or one
+    // on the left, below or above the main journal's label; the lever arm's sits beside the foot of the arm, level with it
+    // or a line lower. The crankpin's dot is at its center or just inside its edge; the crank throw's sits on the crank's
+    // edge, a little way along it. A layout is used only if every leader keeps clear of the lever arm and its right-angle
+    // mark, the line of the rod's push, the other leaders and the label boxes, and every label box keeps a gap from the
+    // others. The layout in use is kept while it still clears, so labels do not jump back and forth as the crank turns;
+    // when it stops clearing, the next one is the clear layout that lasts longest in the direction the crank is turning.
+    // Distances are in drawing units; a leader is checked only outside the crankpin's circle, where it leaves its part.
+    const SLOT = { r1: { x: 210, y: 404 }, r2: { x: 210, y: 426 }, ru: { x: 210, y: 294 }, ll: { x: 98, y: 426 }, lu: { x: 98, y: 296 } };
+    const PAIRS = [["r1", "r2"], ["ru", "lu"], ["r1", "ll"], ["r2", "ll"], ["ru", "r1"], ["r2", "r1"], ["r1", "lu"], ["r2", "lu"], ["ru", "r2"], ["ru", "ll"]];
+    const ARM_AT = [{ x: 16, y: 4 }, { x: 16, y: 22 }];  // the lever arm's label from the foot of the arm: level, or a line lower
+    const CLEAR = 3, BOXGAP = 4, CHAR = 7.8;             // CHAR: width of one 13-unit monospace character
+    const textBox = (x, y, n, end) => end ? [x - n * CHAR, y - 12, x, y + 4] : [x, y - 12, x + n * CHAR, y + 4];   // a text line's box from its baseline
     const segDist = (p, a, b) => {
       const dx = b.x - a.x, dy = b.y - a.y, q = dx * dx + dy * dy;
       const t = q ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / q)) : 0;
@@ -163,59 +171,88 @@
     const turn = (a, b, c) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
     const crosses = (a, b, c, d) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
     const gap = (a, b, c, d) => crosses(a, b, c, d) ? 0 : Math.min(segDist(a, c, d), segDist(b, c, d), segDist(c, a, b), segDist(d, a, b));
-    const boxGap = (a, b, [x0, y0, x1, y1]) => {
-      if (a.x >= x0 && a.x <= x1 && a.y >= y0 && a.y <= y1) return 0;
-      const c = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];
+    const corners = ([x0, y0, x1, y1]) => [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];
+    const boxGap = (a, b, bx) => {                       // from the segment a-b to a box
+      if (a.x >= bx[0] && a.x <= bx[2] && a.y >= bx[1] && a.y <= bx[3]) return 0;
+      const c = corners(bx);
       return Math.min(...c.map((p, i) => gap(a, b, p, c[(i + 1) % 4])));
     };
-    function crankLabels(th, O, P, C, F, len) {
-      const dx = C.x - P.x, dy = C.y - P.y, l = Math.hypot(dx, dy);
-      const t = -((P.x - O.x) * dx + (P.y - O.y) * dy) / (l * l), t1 = Math.max(1.1, t + 0.15);
-      // what a leader must keep clear of: [a, b, half its drawn width]
+    const boxBox = (a, b) => {                           // between two boxes
+      const dx = Math.max(a[0] - b[2], b[0] - a[2], 0), dy = Math.max(a[1] - b[3], b[1] - a[3], 0);
+      return dx && dy ? Math.hypot(dx, dy) : Math.max(dx, dy);
+    };
+    const pinBox = s => textBox(SLOT[s].x + 4, SLOT[s].y + 4, 8);                     // "Crankpin"
+    const crankBox = s => textBox(SLOT[s].x < O.x ? 8 : SLOT[s].x + 4, SLOT[s].y + 4, 11);   // "Crank throw"
+    function scene(t) {                                  // the drawing at crank angle t: the lines and boxes the labels must clear
+      const k = sliderCrank(t, A, R), P = { x: O.x, y: O.y - k.s }, C = { x: O.x + k.cx, y: O.y - k.cy };
+      const dx = C.x - P.x, dy = C.y - P.y, l = k.l;
+      const tf = -((P.x - O.x) * dx + (P.y - O.y) * dy) / (l * l), t1 = Math.max(1.1, tf + 0.15);
+      const F = { x: P.x + tf * dx, y: P.y + tf * dy }, len = Math.hypot(F.x - O.x, F.y - O.y);
       const segs = [[{ x: P.x - 0.15 * dx, y: P.y - 0.15 * dy }, { x: P.x + t1 * dx, y: P.y + t1 * dy }, 0.75],   // the rod's line
         [{ x: O.x - 9, y: O.y }, { x: 90, y: O.y }, 0.4],                     // the main journal's leader
-        [{ x: P.x + 5, y: 260 }, { x: 210, y: 260 }, 0.4]];                   // the rod's leader (from the rod's edge)
-      const boxes = [[86 - 7 * CHAR, 315, 88, 344], [214, 252, 214 + 10 * CHAR, 282]];   // the main journal's and the rod's labels
+        [{ x: P.x + 5, y: 260 }, { x: 210, y: 260 }, 0.4],                    // the rod's leader (from the rod's edge)
+        [{ x: P.x - 6, y: P.y }, { x: 90, y: P.y }, 0.4]];                    // the piston pin's leader
+      const boxes = [textBox(86, 326, 7, true).map((v, i) => i === 3 ? v + 14 : v), textBox(214, 264, 10).map((v, i) => i === 3 ? v + 14 : v),
+        textBox(8, P.y + 4, 10), textBox(90, 246, 8, true).map((v, i) => i === 3 ? v + 14 : v)];   // the main journal's, rod's, piston pin's and wall's labels
       if (len > 6) {
         segs.push([O, F, 2]);
         const ux = (O.x - F.x) / len, uy = (O.y - F.y) / len, rx = dx / l, ry = dy / l, q = 7;     // the right-angle mark
         const a = { x: F.x + ux * q, y: F.y + uy * q }, b = { x: a.x + rx * q, y: a.y + ry * q }, c = { x: F.x + rx * q, y: F.y + ry * q };
         segs.push([a, b, 0.75], [b, c, 0.75]);
       }
-      if (len > 20) boxes.push([F.x + 16, F.y - 8, F.x + 16 + 9 * CHAR, F.y + 7]);   // the "lever arm" label
-      const clearOf = (a, b) => Math.min(...segs.map(([p, q, w]) => gap(a, b, p, q) - w), ...boxes.map(x => boxGap(a, b, x)), segDist(O, a, b) - 9);
-      const outside = (a, b) => {                       // where the leader a-b leaves the crankpin's circle (radius 7)
-        const L = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / L, uy = (b.y - a.y) / L, fx = a.x - C.x, fy = a.y - C.y;
-        const k = fx * ux + fy * uy, c = fx * fx + fy * fy - 49;
-        if (c >= 0) return a;
-        const s = -k + Math.sqrt(k * k - c);
-        return { x: a.x + ux * s, y: a.y + uy * s };
-      };
-      const pinDots = [C].concat([0, 45, 90, 135, 180, 225, 270, 315].map(d => ({ x: C.x + 5 * Math.cos(deg(d)), y: C.y + 5 * Math.sin(deg(d)) })));
-      const ux = (C.x - O.x) / A, uy = (C.y - O.y) / A;
-      const S = SLOT, first = th <= 130 ? [["r1", "r2"]] : [["r1", "ll"]];
-      const rest = th < 75
-        ? [["ru", "lu"], ["r1", "ll"], ["r2", "ll"], ["ru", "r1"], ["r1", "r2"], ["r2", "r1"], ["r1", "lu"], ["r2", "lu"], ["ru", "r2"], ["ru", "ll"]]
-        : [["r1", "ll"], ["r2", "ll"], ["ru", "r1"], ["r1", "r2"], ["ru", "lu"], ["r2", "r1"], ["r1", "lu"], ["r2", "lu"], ["ru", "r2"], ["ru", "ll"]];
-      let best = null;
-      for (const [pk, ck] of first.concat(rest.filter(p => p[0] !== first[0][0] || p[1] !== first[0][1]))) {
-        const ps = S[pk], cs = S[ck];
-        for (const pd of pinDots) {
-          const e = outside(pd, ps);
-          let m1 = clearOf(e, ps);
-          if (crosses(e, ps, O, C)) m1 = -9;            // never across the crank's own center line
-          for (const f of [0.45, 0.3, 0.6, 0.75]) {
-            const s0 = (cs.x - O.x) * -uy + (cs.y - O.y) * ux > 0 ? 1 : -1;
-            for (const sn of [s0, -s0]) {                 // the crank's edge facing the label first
-              const M = { x: O.x + f * (C.x - O.x) - 6.5 * sn * uy, y: O.y + f * (C.y - O.y) + 6.5 * sn * ux };
-              const m = Math.min(m1, clearOf(M, cs), gap(pd, ps, M, cs));
-              if (!best || m > best.m) best = { m, pin: { dot: pd, slot: ps }, crank: { dot: M, slot: cs } };
-              if (m >= CLEAR) return best;
-            }
-          }
-        }
+      return { P, C, F, len, segs, boxes, armShown: len > 20 };
+    }
+    function where(sc, lay) {                            // the dots, slots and boxes of a layout in a scene
+      const { C } = sc, ux = (C.x - O.x) / A, uy = (C.y - O.y) / A;
+      const pinDot = lay.dot < 0 ? C : { x: C.x + 5 * Math.cos(deg(45 * lay.dot)), y: C.y + 5 * Math.sin(deg(45 * lay.dot)) };
+      const crankDot = { x: O.x + lay.f * (C.x - O.x) - 6.5 * lay.sn * uy, y: O.y + lay.f * (C.y - O.y) + 6.5 * lay.sn * ux };
+      const armAt = { x: sc.F.x + ARM_AT[lay.arm].x, y: sc.F.y + ARM_AT[lay.arm].y };
+      return { pinDot, crankDot, pinSlot: SLOT[lay.pin], crankSlot: SLOT[lay.crank], armAt, armBox: sc.armShown ? textBox(armAt.x, armAt.y, 9) : null };
+    }
+    function room(sc, lay) {                             // the least room in a layout (CLEAR or more: it clears)
+      if (lay.arm && !sc.armShown) return -99;
+      const w = where(sc, lay), { C, segs } = sc, boxes = sc.boxes.concat(w.armBox ? [w.armBox] : []);
+      const clearOf = (a, b) => Math.min(...segs.map(([p, q, s]) => gap(a, b, p, q) - s), ...boxes.map(x => boxGap(a, b, x)), segDist(O, a, b) - 9);
+      const a = w.pinDot, b = w.pinSlot;                 // where the crankpin's leader leaves the crankpin's circle (radius 7)
+      const L = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / L, uy = (b.y - a.y) / L, fx = a.x - C.x, fy = a.y - C.y;
+      const k = fx * ux + fy * uy, c = fx * fx + fy * fy - 49, s = c < 0 ? -k + Math.sqrt(k * k - c) : 0;
+      const e = { x: a.x + ux * s, y: a.y + uy * s };
+      const pb = pinBox(lay.pin), cb = crankBox(lay.crank);
+      return Math.min(
+        crosses(e, b, O, C) ? -9 : clearOf(e, b),        // never across the crank's own center line
+        clearOf(w.crankDot, w.crankSlot),
+        gap(a, b, w.crankDot, w.crankSlot), boxGap(e, b, cb), boxGap(w.crankDot, w.crankSlot, pb),
+        w.armBox ? Math.min(...segs.map(([p, q, s2]) => boxGap(p, q, w.armBox) - s2)) : 99,
+        ...[pb, cb].concat(w.armBox ? [w.armBox] : []).flatMap((x, i, all) =>
+          sc.boxes.map(y => boxBox(x, y)).concat(all.slice(i + 1).map(y => boxBox(x, y)))).map(d => d - BOXGAP + CLEAR));
+    }
+    function firstClear(sc, arm, [pin, crank]) {         // the first clear layout for these slots, the preferred dots first
+      const { C } = sc, ux = (C.x - O.x) / A, uy = (C.y - O.y) / A, cs = SLOT[crank];
+      const s0 = (cs.x - O.x) * -uy + (cs.y - O.y) * ux > 0 ? 1 : -1;     // the crank's edge facing the label first
+      for (const dot of [-1, 0, 1, 2, 3, 4, 5, 6, 7]) for (const f of [0.45, 0.3, 0.6, 0.75]) for (const sn of [s0, -s0]) {
+        const lay = { arm, pin, crank, dot, f, sn };
+        if (room(sc, lay) >= CLEAR) return lay;
       }
-      return best;                                      // none clear: the layout with the most room
+      return null;
+    }
+    let lay = null, layTh = null;
+    function placeLabels(t) {
+      const sc = scene(t), dir = layTh === null || t === layTh ? 0 : Math.sign(t - layTh);
+      layTh = t;
+      if (!lay || room(sc, lay) < CLEAR) {
+        let best = null;
+        for (const arm of [0, 1]) for (const pr of PAIRS) {
+          const c = firstClear(sc, arm, pr);
+          if (!c) continue;
+          let run = 0;                                   // how far it stays clear in the direction of turning
+          for (let u = t + dir; dir && u >= 0 && u <= 180 && run < 90 && room(scene(u), c) >= CLEAR; u += dir) run++;
+          if (!best || run > best.run) best = { run, c };
+          if (!dir) break;
+        }
+        if (best) lay = best.c;
+        else if (!lay) lay = { arm: 0, pin: "r1", crank: "r2", dot: -1, f: 0.45, sn: 1 };   // nothing clears: keep the last layout
+      }
+      return Object.assign(where(sc, lay), { lay });
     }
     function update() {
       const k = sliderCrank(th, A, R);
@@ -236,19 +273,18 @@
       if (len > 6) {                                    // the right-angle mark; the text only once the arm is long enough to clear the labels
         const ux = (O.x - F.x) / len, uy = (O.y - F.y) / len, rx = dx / k.l, ry = dy / k.l, q = 7;
         g.square.setAttribute("d", `M${F.x + ux * q} ${F.y + uy * q} L${F.x + ux * q + rx * q} ${F.y + uy * q + ry * q} L${F.x + rx * q} ${F.y + ry * q}`);
-        put(L.arm, F.x + 16, F.y + 4);                    // past the rod's line, on the side away from the axis
         L.arm.lg.style.display = len > 20 ? "" : "none";
       } else { g.square.setAttribute("d", ""); L.arm.lg.style.display = "none"; }
       put(L.piston, P.x, P.y - 13);
       put(L.pin, 8, P.y + 4, { x: P.x - 6, y: P.y }, { x: 90, y: P.y });
       const yr = 260, fr = (yr - P.y) / dy;              // the rod's leader leaves it just below the cylinder
       put(L.rod, 214, yr + 4, { x: P.x + fr * dx, y: yr }, { x: 210, y: yr });
-      // Crankpin and crank throw labels, as in rod-load (l03-figures.js): each has a few allowed dots and label slots,
-      // tried in order of preference, and the first layout whose leaders keep clear of the lever arm and its right-angle
-      // mark, the line of the rod's push, the other labels and leaders, the main journal and each other is used.
-      const lay = crankLabels(th, O, P, C, F, len);
-      put(L.crankpin, lay.pin.slot.x + 4, lay.pin.slot.y + 4, lay.pin.dot, lay.pin.slot);
-      put(L.crank, lay.crank.slot.x < O.x ? 8 : lay.crank.slot.x + 4, lay.crank.slot.y + 4, lay.crank.dot, lay.crank.slot);
+      // Crankpin, crank throw and lever arm labels, as in rod-load (l03-figures.js): a few allowed dots and slots each,
+      // and a layout kept while it clears (placeLabels, above). The lever arm's label is past the rod's line, away from the axis.
+      const w = placeLabels(th);
+      put(L.arm, w.armAt.x, w.armAt.y);
+      put(L.crankpin, w.pinSlot.x + 4, w.pinSlot.y + 4, w.pinDot, w.pinSlot);
+      put(L.crank, w.crankSlot.x < O.x ? 8 : w.crankSlot.x + 4, w.crankSlot.y + 4, w.crankDot, w.crankSlot);
       const v = armOf(th);
       R_("th").textContent = `${Math.round(th)}°`;
       R_("arm").textContent = `${v.toFixed(2)} × crank radius`;
@@ -510,7 +546,7 @@
       [["bigEnd", "rodShellU", "rodCap"], "Big end, rod bearing and rod cap", "The top half of the big end pushes on the crankpin through the upper bearing shell; the cap holds the big end together round the pin."],
       [["crankpin", "radius", "centerLine"], "Crankpin", "It takes the push, one crank radius away from the crankshaft's center line."],
       [["throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals and carry the push to them."],
-      [["mainJ", "mainShell", "centerLine"], "Main journals", "They sit on the line the crankshaft turns about and press on the main bearings, which the block holds."],
+      [["mainJ", "mainShell", "mainCap", "centerLine"], "Main journals", "They sit on the line the crankshaft turns about and press on the main bearings, held by the main bearing caps and the block (not drawn)."],
     ];
     const push = h("div", { class: "fig-push" });
     const line = h("div", { class: "fig-push-line" });

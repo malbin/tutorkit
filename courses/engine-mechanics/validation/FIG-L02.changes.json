@@ -1,384 +1,250 @@
 {
   "artifact": "FIG-L02",
-  "since": "41e2d1d",
-  "note": "Delta against FIG-L02's last approval (cycle 12, content at 41e2d1d). FIG-L02 changes: 'Follow the push' steps 6 and 7 finish the path to the main bearings and the block, steps 5 and 7 also mark the lines they name, the big end shows when marked, and the lever-arm figure's crankpin and crank throw leaders keep clear of the lever arm and the rod's line. Also covered: the move of oneMove into figure-kit.js and Lesson 3's figure text in the shared figures.json (FIG-L03, approved in its own review). figures.css is unchanged since 41e2d1d.",
+  "since": "93d6965",
+  "note": "Round-1 fixes (delta cycle, round 2). Step 7 names the main bearing caps and the block (not drawn) and marks the cap (C24, C05); C24's TM p. 3-20 locator is now para 3-10 a, d and d (1), and its note records the reviewer's page-image check; lever-arm label boxes kept apart and the layout kept while it clears (layout only). The round-1 reason for oneMove is corrected in the last entry.",
   "changes": [
     {
-      "text": "It takes the push, one crank radius away from the crankshaft's center line.",
-      "claims": [
-        "FIG-L02-C24"
-      ],
-      "why": "Step 5's sentence is unchanged; the step now also marks the crank radius and the crankshaft center line, the two lines it names (FIG-L02-F479, F486)."
-    },
-    {
-      "text": "Its two side pieces hold the crankpin out from the main journals and carry the push to them.",
-      "claims": [
-        "FIG-L02-C24"
-      ],
-      "why": "Step 6 now carries the push on to the main journals (FIG-L02-F477); the old sentence passed on only 'any turning effect', which is zero at TDC, where the drawing stands."
-    },
-    {
-      "text": "They sit on the line the crankshaft turns about and press on the main bearings, which the block holds.",
+      "text": "They sit on the line the crankshaft turns about and press on the main bearings, held by the main bearing caps and the block (not drawn).",
       "claims": [
         "FIG-L02-C24",
         "FIG-L02-C05"
       ],
-      "why": "Step 7 now ends the path at the main bearings and the block (FIG-L02-F477, objective L02-O1, the lesson's force path L02-C01); it also marks the crankshaft center line it names (F479)."
+      "why": "Round-1 finding on step 7: the block is not drawn and the main bearing cap, which holds the lit lower shell, stayed faded. Step 7 now names the caps and the block (not drawn) and marks the main bearing cap."
     },
     {
-      "text": "/* A move that proves a point, on one press: it plays through (o.frame(p), p from 0 to 1 over o.T ms), stays l",
+      "text": "// edge, a little way along it. A layout is used only if every leader keeps clear of the lever arm and its rig",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "when the move is complete) goes into the figure's live line and stays there. With reduced motion the end state",
+      "text": "// when it stops clearing, the next one is the clear layout that lasts longest in the direction the crank is t",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "at once, holds (o.hold ms, or 2.2 s), then clears. The button keeps its place and the keyboard focus while out",
+      "text": "// Distances are in drawing units; a leader is checked only outside the crankpin's circle, where it leaves its",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "move cleanly at once. First written for Lesson 2's figures, which use it unchanged. */",
+      "text": "const SLOT = { r1: { x: 210, y: 404 }, r2: { x: 210, y: 426 }, ru: { x: 210, y: 294 }, ll: { x: 98, y: 426 }, ",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const HOLD = 2200, FADE = 700;",
+      "text": "const PAIRS = [[\"r1\", \"r2\"], [\"ru\", \"lu\"], [\"r1\", \"ll\"], [\"r2\", \"ll\"], [\"ru\", \"r1\"], [\"r2\", \"r1\"], [\"r1\", \"lu\"",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const show = v => { btn.style.opacity = v ? \"\" : \"0\"; btn.style.pointerEvents = v ? \"\" : \"none\"; btn.setAttrib",
+      "text": "const ARM_AT = [{ x: 16, y: 4 }, { x: 16, y: 22 }];  // the lever arm's label from the foot of the arm: level,",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (!run) return;",
+      "text": "const CLEAR = 3, BOXGAP = 4, CHAR = 7.8;             // CHAR: width of one 13-unit monospace character",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (o.clear) o.clear();",
+      "text": "const textBox = (x, y, n, end) => end ? [x - n * CHAR, y - 12, x, y + 4] : [x, y - 12, x + n * CHAR, y + 4];  ",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (run) return;",
+      "text": "const corners = ([x0, y0, x1, y1]) => [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }]",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const t0 = performance.now(), T = still ? 0 : o.T, F = still ? 0 : FADE;",
+      "text": "if (a.x >= bx[0] && a.x <= bx[2] && a.y >= bx[1] && a.y <= bx[3]) return 0;",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (o.start) o.start();",
+      "text": "const dx = Math.max(a[0] - b[2], b[0] - a[2], 0), dy = Math.max(a[1] - b[3], b[1] - a[3], 0);",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "o.frame(still ? 1 : 0);",
+      "text": "const pinBox = s => textBox(SLOT[s].x + 4, SLOT[s].y + 4, 8);                     // \"Crankpin\"",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "layer.style.opacity = \"1\"; layer.style.display = \"\";",
+      "text": "const crankBox = s => textBox(SLOT[s].x < O.x ? 8 : SLOT[s].x + 4, SLOT[s].y + 4, 11);   // \"Crank throw\"",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (run !== me) return;",
+      "text": "function scene(t) {                                  // the drawing at crank angle t: the lines and boxes the ",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const dt = Math.max(0, now - t0), p = T ? Math.min(1, dt / T) : 1;",
+      "text": "const tf = -((P.x - O.x) * dx + (P.y - O.y) * dy) / (l * l), t1 = Math.max(1.1, tf + 0.15);",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (p === 1 && !said) { said = true; state.textContent = typeof o.done === \"function\" ? o.done() : o.done; }",
+      "text": "[{ x: P.x + 5, y: 260 }, { x: 210, y: 260 }, 0.4],                    // the rod's leader (from the rod's edge",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (out < F) { if (out > 0) layer.style.opacity = (1 - out / F).toFixed(3); requestAnimationFrame(step); retur",
+      "text": "[{ x: P.x - 6, y: P.y }, { x: 90, y: P.y }, 0.4]];                    // the piston pin's leader",
       "framing": true,
-      "why": "The one-press move helper (oneMove) moved unchanged from l02-figures.js into the shared figure-kit.js, so Lesson 3's figures can use it too; FIG-L02's three moves call it as before. Timing, button and fading code: it states no fact about engines."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "// Clearances are in drawing units; a leader is checked only outside the crankpin's circle, where it leaves it",
+      "text": "const boxes = [textBox(86, 326, 7, true).map((v, i) => i === 3 ? v + 14 : v), textBox(214, 264, 10).map((v, i)",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const SLOT = { r1: { x: 210, y: 404 }, r2: { x: 210, y: 426 }, ru: { x: 210, y: 296 }, ll: { x: 98, y: 426 }, ",
+      "text": "textBox(8, P.y + 4, 10), textBox(90, 246, 8, true).map((v, i) => i === 3 ? v + 14 : v)];   // the main journal",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const CLEAR = 3, CHAR = 7.8;                       // CHAR: width of one 13-unit monospace character",
+      "text": "return { P, C, F, len, segs, boxes, armShown: len > 20 };",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const t = q ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / q)) : 0;",
+      "text": "const pinDot = lay.dot < 0 ? C : { x: C.x + 5 * Math.cos(deg(45 * lay.dot)), y: C.y + 5 * Math.sin(deg(45 * la",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const crosses = (a, b, c, d) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;",
+      "text": "const crankDot = { x: O.x + lay.f * (C.x - O.x) - 6.5 * lay.sn * uy, y: O.y + lay.f * (C.y - O.y) + 6.5 * lay.",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const gap = (a, b, c, d) => crosses(a, b, c, d) ? 0 : Math.min(segDist(a, c, d), segDist(b, c, d), segDist(c, ",
+      "text": "return { pinDot, crankDot, pinSlot: SLOT[lay.pin], crankSlot: SLOT[lay.crank], armAt, armBox: sc.armShown ? te",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const boxGap = (a, b, [x0, y0, x1, y1]) => {",
+      "text": "if (lay.arm && !sc.armShown) return -99;",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (a.x >= x0 && a.x <= x1 && a.y >= y0 && a.y <= y1) return 0;",
+      "text": "const clearOf = (a, b) => Math.min(...segs.map(([p, q, s]) => gap(a, b, p, q) - s), ...boxes.map(x => boxGap(a",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const c = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];",
+      "text": "const a = w.pinDot, b = w.pinSlot;                 // where the crankpin's leader leaves the crankpin's circle",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "return Math.min(...c.map((p, i) => gap(a, b, p, c[(i + 1) % 4])));",
+      "text": "const k = fx * ux + fy * uy, c = fx * fx + fy * fy - 49, s = c < 0 ? -k + Math.sqrt(k * k - c) : 0;",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const t = -((P.x - O.x) * dx + (P.y - O.y) * dy) / (l * l), t1 = Math.max(1.1, t + 0.15);",
+      "text": "crosses(e, b, O, C) ? -9 : clearOf(e, b),        // never across the crank's own center line",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "// what a leader must keep clear of: [a, b, half its drawn width]",
+      "text": "w.armBox ? Math.min(...segs.map(([p, q, s2]) => boxGap(p, q, w.armBox) - s2)) : 99,",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const segs = [[{ x: P.x - 0.15 * dx, y: P.y - 0.15 * dy }, { x: P.x + t1 * dx, y: P.y + t1 * dy }, 0.75],   //",
+      "text": "sc.boxes.map(y => boxBox(x, y)).concat(all.slice(i + 1).map(y => boxBox(x, y)))).map(d => d - BOXGAP + CLEAR))",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "[{ x: O.x - 9, y: O.y }, { x: 90, y: O.y }, 0.4],                     // the main journal's leader",
+      "text": "const s0 = (cs.x - O.x) * -uy + (cs.y - O.y) * ux > 0 ? 1 : -1;     // the crank's edge facing the label first",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "[{ x: P.x + 5, y: 260 }, { x: 210, y: 260 }, 0.4]];                   // the rod's leader (from the rod's edge",
+      "text": "for (const dot of [-1, 0, 1, 2, 3, 4, 5, 6, 7]) for (const f of [0.45, 0.3, 0.6, 0.75]) for (const sn of [s0, ",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const boxes = [[86 - 7 * CHAR, 315, 88, 344], [214, 252, 214 + 10 * CHAR, 282]];   // the main journal's and t",
+      "text": "if (room(sc, lay) >= CLEAR) return lay;",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (len > 6) {",
+      "text": "const sc = scene(t), dir = layTh === null || t === layTh ? 0 : Math.sign(t - layTh);",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "segs.push([O, F, 2]);",
+      "text": "if (!lay || room(sc, lay) < CLEAR) {",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const ux = (O.x - F.x) / len, uy = (O.y - F.y) / len, rx = dx / l, ry = dy / l, q = 7;     // the right-angle ",
+      "text": "for (const arm of [0, 1]) for (const pr of PAIRS) {",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "segs.push([a, b, 0.75], [b, c, 0.75]);",
+      "text": "if (!c) continue;",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (len > 20) boxes.push([F.x + 16, F.y - 8, F.x + 16 + 9 * CHAR, F.y + 7]);   // the \"lever arm\" label",
+      "text": "let run = 0;                                   // how far it stays clear in the direction of turning",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const clearOf = (a, b) => Math.min(...segs.map(([p, q, w]) => gap(a, b, p, q) - w), ...boxes.map(x => boxGap(a",
+      "text": "for (let u = t + dir; dir && u >= 0 && u <= 180 && run < 90 && room(scene(u), c) >= CLEAR; u += dir) run++;",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const outside = (a, b) => {                       // where the leader a-b leaves the crankpin's circle (radius",
+      "text": "if (!best || run > best.run) best = { run, c };",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const k = fx * ux + fy * uy, c = fx * fx + fy * fy - 49;",
+      "text": "if (!dir) break;",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "if (c >= 0) return a;",
+      "text": "if (best) lay = best.c;",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const pinDots = [C].concat([0, 45, 90, 135, 180, 225, 270, 315].map(d => ({ x: C.x + 5 * Math.cos(deg(d)), y: ",
+      "text": "else if (!lay) lay = { arm: 0, pin: \"r1\", crank: \"r2\", dot: -1, f: 0.45, sn: 1 };   // nothing clears: keep th",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const S = SLOT, first = th <= 130 ? [[\"r1\", \"r2\"]] : [[\"r1\", \"ll\"]];",
+      "text": "// Crankpin, crank throw and lever arm labels, as in rod-load (l03-figures.js): a few allowed dots and slots e",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "const rest = th < 75",
+      "text": "put(L.crankpin, w.pinSlot.x + 4, w.pinSlot.y + 4, w.pinDot, w.pinSlot);",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": "? [[\"ru\", \"lu\"], [\"r1\", \"ll\"], [\"r2\", \"ll\"], [\"ru\", \"r1\"], [\"r1\", \"r2\"], [\"r2\", \"r1\"], [\"r1\", \"lu\"], [\"r2\", \"l",
+      "text": "put(L.crank, w.crankSlot.x < O.x ? 8 : w.crankSlot.x + 4, w.crankSlot.y + 4, w.crankDot, w.crankSlot);",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
+      "why": "Lever-arm figure, label placement only (round-1 finding on the crankpin label sitting on the lever arm label, 51 to 80 degrees): label boxes are now kept apart from each other as well as from the leaders and lines; the lever arm's label may sit a line lower; the crankpin's upper slot is 2 units higher; and the layout in use is kept while it still clears, the next one being the clear layout that lasts longest in the direction of turning, so labels do not go back and forth. Drawing coordinates, clearances and the choice between them; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree, both ways of turning, all three rod lengths: leaders clear, label boxes at least 3 units apart, at most 5 changes per sweep and no layout coming back."
     },
     {
-      "text": ": [[\"r1\", \"ll\"], [\"r2\", \"ll\"], [\"ru\", \"r1\"], [\"r1\", \"r2\"], [\"ru\", \"lu\"], [\"r2\", \"r1\"], [\"r1\", \"lu\"], [\"r2\", \"l",
+      "text": "(o.hold || HOLD)",
       "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "for (const [pk, ck] of first.concat(rest.filter(p => p[0] !== first[0][0] || p[1] !== first[0][1]))) {",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "let m1 = clearOf(e, ps);",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "if (crosses(e, ps, O, C)) m1 = -9;            // never across the crank's own center line",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "for (const f of [0.45, 0.3, 0.6, 0.75]) {",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "const s0 = (cs.x - O.x) * -uy + (cs.y - O.y) * ux > 0 ? 1 : -1;",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "for (const sn of [s0, -s0]) {                 // the crank's edge facing the label first",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "const M = { x: O.x + f * (C.x - O.x) - 6.5 * sn * uy, y: O.y + f * (C.y - O.y) + 6.5 * sn * ux };",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "const m = Math.min(m1, clearOf(M, cs), gap(pd, ps, M, cs));",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "if (!best || m > best.m) best = { m, pin: { dot: pd, slot: ps }, crank: { dot: M, slot: cs } };",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "if (m >= CLEAR) return best;",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "// Crankpin and crank throw labels, as in rod-load (l03-figures.js): each has a few allowed dots and label slo",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "put(L.crankpin, lay.pin.slot.x + 4, lay.pin.slot.y + 4, lay.pin.dot, lay.pin.slot);",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "put(L.crank, lay.crank.slot.x < O.x ? 8 : lay.crank.slot.x + 4, lay.crank.slot.y + 4, lay.crank.dot, lay.crank",
-      "framing": true,
-      "why": "Lever-arm figure, label placement only (FIG-L02-F485): the crankpin's and crank throw's labels now choose among a few allowed dots and label slots, and the first layout whose leaders keep clear of the lever arm, its right-angle mark, the line of the rod's push, the other labels and each other is used. Drawing coordinates and clearances; no label text, part or quantity changed, so it states no fact. tools/test_fig_l02.py checks every whole degree for all three rod lengths."
-    },
-    {
-      "text": "const beFace = ring(34, 22, 0, 180, bz).map(([y, z]) => P(M, sR + tR, y, z)), beN = beFace.length / 2;   // ou",
-      "framing": true,
-      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
-    },
-    {
-      "text": "// its edges are the rod face's own: the outer arc where it is not joined to the shank (0 to 70 and 110 to 180",
-      "framing": true,
-      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
-    },
-    {
-      "text": "const beArc = (a0, a1) => circ(34, bz, a0, a1, 5).map(([y, z]) => P(M, sR + tR, y, z));",
-      "framing": true,
-      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
-    },
-    {
-      "text": "el(\"path\", { d: [beArc(0, 70), beArc(110, 180), [beFace[beN - 1], beFace[beN]], beFace.slice(beN), [beFace[2 *",
-      "framing": true,
-      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
-    },
-    {
-      "text": ".map(a => \"M\" + pts(a).replace(/ /g, \" L\")).join(\" \"), fill: \"none\", stroke: \"var(--x-edge)\", \"stroke-width\": ",
-      "framing": true,
-      "why": "Exploded view, drawing only (FIG-L02-F478): the big end's face is drawn again over the rod, in the rod's own colour and with the rod face's own edges, so that marking the big end (step 4, step 3 and hover) shows on the drawing instead of lighting a see-through shape. Same shape and place as before (FIG-L02-C04); it states no new fact."
-    },
-    {
-      "text": "\"caption\": \"Computed from the exact motion of piston, rod and crank, in units of crank radius × rotation rate ",
-      "framing": true,
-      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
-    },
-    {
-      "text": "\"caption\": \"The force balance on the piston at three crank positions, as in step 4 above: load on the rod = ga",
-      "framing": true,
-      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
-    },
-    {
-      "text": "\"caption\": \"One reversal of the piston, from a quarter turn before TDC, going up, to a quarter turn after, goi",
-      "framing": true,
-      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
-    },
-    {
-      "text": "\"after_text\": \"The most turns per second the limit allows is the limit ÷ (2 × stroke).\",",
-      "framing": true,
-      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
-    },
-    {
-      "text": "\"caption\": \"Two cylinders with the same displacement: strokes 3 and 2 units, so the bores are in the ratio 1 t",
-      "framing": true,
-      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
-    },
-    {
-      "text": "\"about\": \"The proportions are an example: strokes 3 to 2, so the bores are about 1 to 1.22 for the same displa",
-      "framing": true,
-      "why": "Not a FIG-L02 figure: a Lesson 3 figure's text (FIG-L03) in the shared figures.json, which every figure set's review covers. Its facts are mapped to FIG-L03 claims in FIG-L03.changes.json and were reviewed and approved in FIG-L03's own cycle; it changes nothing in FIG-L02."
+      "why": "Correction to the round-1 manifest's reason for figure-kit.js oneMove (not changed in this round): the helper moved from l02-figures.js into figure-kit.js and gained two optional settings, done as a function and hold, that Lesson 2 does not use; FIG-L02's three moves pass a string and no hold, so they behave as before. It states no fact about engines."
     }
   ]
 }

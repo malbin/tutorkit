@@ -29,7 +29,7 @@ STEPS = [
     (["bigEnd", "rodShellU", "rodCap"], "Big end, rod bearing and rod cap", "The top half of the big end pushes on the crankpin through the upper bearing shell; the cap holds the big end together round the pin."),
     (["crankpin", "radius", "centerLine"], "Crankpin", "It takes the push, one crank radius away from the crankshaft's center line."),
     (["crankpin", "throw"], "Crank throw", "Its two side pieces hold the crankpin out from the main journals and carry the push to them."),
-    (["mainJ", "mainShell", "centerLine"], "Main journals", "They sit on the line the crankshaft turns about and press on the main bearings, which the block holds."),
+    (["mainJ", "mainShell", "mainCap", "centerLine"], "Main journals", "They sit on the line the crankshaft turns about and press on the main bearings, held by the main bearing caps and the block (not drawn)."),
 ]
 
 
@@ -121,23 +121,27 @@ async function drive(out) {
   out.leftPractice = state(); out.leftPush = shown(fig.querySelector(".fig-push"));
   leverSweep(out);
 }
-// the lever-arm figure at every whole degree for each rod length: the lines and label boxes, in drawing units
+// the lever-arm figure at every whole degree for each rod length, turning up from TDC and then down from BDC: the lines,
+// the label boxes (in drawing units) and where the three moving labels sit
 function leverSweep(out) {
   const fig = document.querySelector('[data-figure="lever-arm"]'), svg = fig.querySelector("svg");
   const slider = fig.querySelector('input[data-a="th"]');
   const ln = n => ["x1", "y1", "x2", "y2"].map(a => +n.getAttribute(a));
   const lab = k => svg.querySelector(`g[data-part="${k}"][aria-hidden="true"]`);
   const box = g => { if (!g || g.style.display === "none") return null; const b = g.querySelector("text").getBBox(); return [b.x, b.y, b.x + b.width, b.y + b.height]; };
+  const at = k => { const t = lab(k).querySelector("text"); return [+t.querySelector("tspan").getAttribute("x"), +t.getAttribute("y")]; };
   out.lever = [];
   for (const R of ["3", "3.5", "4"]) {
+    slider.value = 0; slider.dispatchEvent(new Event("input"));
     fig.querySelector(`[data-r3="${R}"]`).click();
-    for (let th = 0; th <= 180; th++) {
+    for (const way of ["up", "down"]) for (let i = 0; i <= 180; i++) {
+      const th = way === "up" ? i : 180 - i;
       slider.value = th; slider.dispatchEvent(new Event("input"));
       const armG = svg.querySelector('[data-part="arm"][role="img"]'), sq = armG.querySelector("path").getAttribute("d");
-      const cp = svg.querySelector('[data-part="crankpin"][role="img"] circle');
-      const rec = { R: +R, th, arm: ln(armG.querySelector("line")), square: sq ? sq.match(/-?[\d.]+/g).map(Number) : [],
+      const cp = svg.querySelector('[data-part="crankpin"][role="img"] circle'), arm = ln(armG.querySelector("line"));
+      const rec = { R: +R, th, way, arm, square: sq ? sq.match(/-?[\d.]+/g).map(Number) : [],
         rodLine: ln(svg.querySelector('[data-part="rodLine"][role="img"] line')), pin: [+cp.getAttribute("cx"), +cp.getAttribute("cy"), +cp.getAttribute("r")],
-        journal: [150, 330, 9], leaders: {}, boxes: {} };
+        leaders: {}, boxes: {}, where: [at("crankpin"), at("crank"), lab("arm").style.display === "none" ? null : Math.round(at("arm")[1] - arm[3])] };
       for (const k of ["crankpin", "crank", "rod", "pin", "journal", "wall"]) { const l = lab(k).querySelector("line"); if (l) rec.leaders[k] = ln(l); }
       for (const k of ["crankpin", "crank", "rod", "pin", "journal", "wall", "arm", "piston"]) rec.boxes[k] = box(lab(k));
       out.lever.push(rec);
@@ -236,7 +240,7 @@ class FollowThePush(unittest.TestCase):
         circle) cross no lever arm, line of the rod's push or other leader, keep at least 2 units from the drawn edge of
         the lever arm, its right-angle mark and the rod's line, and run through no other label."""
         recs = self.out["lever"]
-        self.assertEqual(len(recs), 3 * 181)
+        self.assertEqual(len(recs), 3 * 2 * 181)
         bad = []
         for r in recs:
             for k in ("crankpin", "crank"):
@@ -260,6 +264,36 @@ class FollowThePush(unittest.TestCase):
                     bad.append((r["R"], r["th"], k, "journal"))
         self.assertEqual(bad, [])
 
+    def test_lever_arm_labels_keep_apart(self):
+        """At every whole degree, each rod length and either way of turning, no two labels' boxes come closer than 3
+        drawing units (a readable gap between lines of 13-unit type)."""
+        bad = []
+        for r in self.out["lever"]:
+            boxes = [(k, b) for k, b in r["boxes"].items() if b]
+            for i, (k, a) in enumerate(boxes):
+                for n, b in boxes[i + 1:]:
+                    if {k, n} <= {"rod", "pin", "journal", "wall", "piston"}:
+                        continue                                     # labels that do not move with the crank's layout
+                    if box_gap(a, b) < 3:
+                        bad.append((r["R"], r["way"], r["th"], k, n, round(box_gap(a, b), 1)))
+        self.assertEqual(bad, [])
+
+    def test_lever_arm_labels_move_seldom(self):
+        """Turning the crank from TDC to BDC or back, the moving labels (crankpin, crank throw, lever arm) change place
+        at most 5 times, and a layout once left does not come back in the same sweep: no label goes back and forth."""
+        for R in (3, 3.5, 4):
+            for way in ("up", "down"):
+                # the lever arm's label being hidden or shown is not a move
+                lays, last = [], None
+                for r in (x for x in self.out["lever"] if x["R"] == R and x["way"] == way):
+                    w = r["where"]
+                    key = (tuple(w[0]), tuple(w[1]), w[2] if w[2] is not None else (last[2] if last else None))
+                    if key != last:
+                        lays.append(key)
+                    last = key
+                self.assertLessEqual(len(lays) - 1, 5, (R, way, lays))
+                self.assertEqual(len(lays), len(set(lays)), (R, way, lays))
+
     def test_after_the_practice_the_control_is_at_rest(self):
         self.assertTrue(self.out["leftPush"])
         self.at_rest(self.out["leftPractice"])
@@ -282,6 +316,12 @@ def seg_gap(a, b, c, d):
     if _crosses(a, b, c, d):
         return 0
     return min(_pd(a, c, d), _pd(b, c, d), _pd(c, a, b), _pd(d, a, b))
+
+
+def box_gap(a, b):
+    """Least distance between two boxes [x0, y0, x1, y1] (0 if they overlap)."""
+    dx, dy = max(a[0] - b[2], b[0] - a[2], 0), max(a[1] - b[3], b[1] - a[3], 0)
+    return math.hypot(dx, dy)
 
 
 def seg_box_gap(a, b, box):
