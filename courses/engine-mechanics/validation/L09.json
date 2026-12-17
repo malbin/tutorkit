@@ -1989,6 +1989,186 @@
           "L09-F050"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T04:16:22+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T04:16:22+00:00",
+          "content_hash": "855cb599ea4918e4a48b9cc1af8f707177241047eaf29c91a36dcca83bd199b6",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "41e2d1d",
+                "notes": "Delta review of L09 at e7dd65e against 41e2d1d. Gate A examined in depth; gates B, C and D given a light pass (the bank is unchanged since 41e2d1d, so there was no changed item to solve). Checked: every added or changed line of lessons/L09.md and claims/L09.json; every manifest mapping; all 51 footnotes compared one by one with the citations of the claims they stand for (all agree; one is incomplete, see the finding); the three condition-check sentences and every other changed sentence with a condition against gasoline and diesel, with and without a turbocharger, idle to full load; that the lines said only to have moved still say the same thing (they do, apart from the knock-preignition merge noted below); the new claim L09-C76 on TM 9-8000's text layer (title page, Change 1 of 14 November 1988, Figs. 2-17 and 2-18 on PDF p. 43, 2-51 on p. 64, 4-76 to 4-78 on pp. 163-165) and Heywood's copyright line (McGraw-Hill, 1988); that the rendered page carries the changed sentences, the caution and shop boxes and 51 notes, and none of the tutor's practice sections. Not re-checked: material the diff does not touch. Leftover L09-F050 (Gate D, minor, Q52(e) scoring) belongs to the teaching reviewer this round and is not recorded here; Q52 is unchanged since 41e2d1d, so its defect is still present. No local paths or personal details in this file.",
+                "gates_examined_in_depth": [
+                  "A"
+                ]
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "41e2d1d",
+                "notes": "Delta review of L09 since 41e2d1d, teaching focus. Gates B, C and D examined in depth; Gate A given a light pass only (what I noticed). Read the full diff of lessons/L09.md and claims/L09.json, the current lesson file, bank items Q52, Q53 and Q56, and the rendered page top to bottom as a learner would (local server, own tab, about 440 px and 375x812). The bank did not change, so no bank item needed solving afresh. Checked: every term on the page is explained before it is needed, apart from the throttle (taught in L07, see note); every figure stands after the text that calls it; the two tutor-only practice sections are absent from the page and the stop numbers in their tutor notes (fifth, eighth) match the page's parts; the forward and backward pointers ('as the first half of the lesson showed', the worked example 'From time to crank degrees', 'your tutor takes it further') resolve; no new page text gives away a bank answer (the knock/preignition contrast now in knock 6 was already on the approved page, in the Counterexamples). The three condition-check sentences hold for the cases the lesson covers. Carried notes: none of Gates B to D were open; L09-F048 and L09-F049 (Gate A) are left to the technical reviewer. Sources were not opened: no new factual claim in my focus needed them."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "41e2d1d"
+          },
+          "sources_used": [
+            "tm-9-8000: text layer, title page and Change 1 page (PDF pp. 1-2); PDF pp. 43, 64, 163-165 (figure captions)",
+            "heywood-1e: OCR text, copyright page (1988, McGraw-Hill); claim citations compared with the footnotes",
+            "courses/engine-mechanics/claims/L09.json (current), lessons/L09.md (current), assessments/L09.json (prompts Q53, Q54, Q56)",
+            "rendered page http://localhost:8765/l09-page/L09.html (text and notes)",
+            "none opened: delta changes in the teaching focus are re-arrangements and footnotes; facts were checked against the approved lesson and the claims ledger only"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The re-arrangement keeps every number, unit and result; the footnotes carry the same sources and places as the claims ledger, and the new claim L09-C76 checks out on the source pages. The three condition-check sentences are now true for every case the lesson covers. Left as notes: the merged knock-preignition sentence, one footnote that cites only part of its support, a table row and two ledger leftovers that the condition check and the locator fix did not reach. | The re-arrangement for the hand-laid page reads cleanly: definitions now arrive where they are first needed, the tutor-only practice is off the page with consistent stop numbers, and no new text leaks a bank answer. One leftover minor remains (Q52(e) scores more than its prompt asks). Two teaching notes (the throttle used in part 2 before it is explained on the page; the ping shop box placed under preignition) and two technical notes I noticed (an unconditional diesel row in the first worked example's table; the sources list links MIT lectures 15 and 16 while the lesson cites lecture 1).",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L09.md:138 (knock 6, merged from Counterexamples)",
+              "description": "The merged text now puts 'preignition can lead to knock' directly before 'they start differently: knock after a normal spark ... preignition before the spark'. When preignition leads to knock, that knock does not follow a normal spark, so the two sentences side by side read as a contradiction. The physics of each sentence is right taken alone; the line was approved as a separate Counterexamples point.",
+              "evidence": "TM 9-8000 para 4-40 e(2), p. 4-55: preignition can lead to detonation (claim L09-C44).",
+              "correction": "Say the usual case: for example 'knock usually comes after a normal spark, in the unburned mixture ahead of the flame; preignition starts before the spark, at a hot spot'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F051",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L09.md:291 (footnote 34, for knock 5)",
+              "description": "Footnote 34 gives only Heywood pp. 169-170. That supports the first sentence (more work from the same fuel at a higher compression ratio), but not the second ('the knock limit costs a gasoline engine efficiency that a diesel can have'), which claim L09-C43 supports with p. 453 and the diesel part of which rests on p. 492 (L09-C42). Before the change, the sentence cited only '(Heywood)', so this is the first time a page is given, and it is incomplete.",
+              "evidence": "claims/L09.json L09-C43 cites sec. 5.3, pp. 169-170 and sec. 9.6.1, p. 453; footnote 34 reads 'Heywood 1988, pp. 169-170.'",
+              "correction": "Make footnote 34 'Heywood 1988, pp. 169-170, p. 453 and p. 492', or put the second source on the second sentence.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F052",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/lessons/L09.md:93 (Worked example: one cylinder, two engines, at light load, row 'Less power by')",
+              "description": "The condition check added 'without a turbocharger' to the diesel sentence in the throttle section and to claim L09-C24, whose 'where' also names this worked example. The table row still says the diesel makes less power with 'less fuel, about the same air', unqualified. A turbocharged diesel takes in less air at light load than at full load, so the row holds only for the case the corrected sentence names. The table is about one light-load case and its intake row says 'about atmospheric', which hints at an engine without a turbocharger, so this is a consistency note, not an error.",
+              "evidence": "L09-C24 note: 'a turbocharged diesel takes in more air as the boost rises with load'.",
+              "correction": "Either give the table's diesel as one without a turbocharger in the example's opening sentence, or make the cell 'less fuel; without a turbocharger, about the same air'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F053",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L09.json L09-C57 text",
+              "description": "Re-checked (former L09-F048; the diff changed C57's 'where' only). Still present: C57's text says the advance grows 'about 1.6 times for twice the speed', which is easy to confuse with L09-C56's 1.6 times the crank degrees at four times the speed. The arithmetic is right (22 / 14 = 1.57). Not learner-facing.",
+              "evidence": "L09-C57 text unchanged since 41e2d1d; L09-C56: 1.6 times the crank degrees at 4 times the speed.",
+              "correction": "Write 'the advance grows from 14 to 22 degrees (about 1.57 times) for twice the speed, less than the 28 that proportion would give'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F054",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/claims/L09.json 'where' of L09-C21, C22, C24 to C28, C33 to C45, C55, C58 to C61, C63, C69",
+              "description": "Re-checked (former L09-F049; the diff rewrote the locators of C08 to C12, C31, C32, C56, C57, C62 and others). Partly resolved: the claims whose text moved now name the current headings. Still present: about thirty claims name the shortened headings 'Core mechanism, continued: the throttle', 'Core mechanism, continued: knock' and 'Worked examples, continued (...)', and C24's locator was edited in this diff without being brought up to date. New in this revision: C27 points to 'Prerequisites taught here 3', but the prerequisites are no longer numbered (they now begin 'From Lesson 3'), and C26 and C28 name 'Partly guided: opening the throttle' without saying it is now in 'Practice questions the tutor asks'. Every reference can still be found. Not learner-facing.",
+              "evidence": "Current headings: 'Core mechanism, continued: the throttle and part load', 'Core mechanism, continued: knock and the compression-ratio limit', 'Worked examples, continued: knock and spark timing'.",
+              "correction": "Update those 'where' fields to the full current headings, C27 to 'Prerequisites taught here (From Lesson 3)', and C26 and C28 to 'Practice questions the tutor asks (Partly guided: opening the throttle)'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L09-F055",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "minor",
+              "artifact": "assessments/L09.json Q52(e) (version 3)",
+              "description": "Re-checked (former L09-F050); the diff does not touch Q52, so it is still present. The prompt asks only 'Which of the two loads is the heavier one? Explain.' Full credit also needs which way the pumping work goes as the throttle closes, and 'the higher pressure means more air' is scored partial, so an answer that fully meets the prompt as asked would be recorded as partial. The coverage map relies on Q52(e) for the direction of the pumping work as the throttle closes, so the criterion is needed; the prompt is what falls short.",
+              "evidence": "Prompt part (e) versus its criterion: 'including which way the pumping work goes as the throttle closes'.",
+              "correction": "Extend the prompt of (e), for example: 'Which of the two loads is the heavier one, and which way does the pumping work go as the throttle is closed? Explain.' Bump Q52 to version 4.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F056",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L09.md Core definitions (page part 2) and the figure 'Where the fuel meets the air'",
+              "description": "The throttle's definition moved from Core definitions to 'The throttle and part load' (page part 4). Part 2 still uses the word before the page explains it: the intake manifold definition ('from the carburetor or throttle') and the figure text ('above the throttle', 'The throttle is drawn partly open'). L07 taught the throttle and the orientation names it, so a learner who did L07 can follow; one who did not meets an unexplained part in part 2.",
+              "evidence": "Page part 2 figure: 'fuel joins the air at the carburetor, above the throttle'; part 4: 'The throttle does this: a valve in the intake ... (Lesson 7)'.",
+              "correction": "At the first use in part 2 add a short gloss, for example 'the throttle, the valve that limits the air (Lesson 7; more in part 4)', in the big-picture paragraph of Core definitions.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F057",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L09.md Core mechanism, continued: knock 6, shop box",
+              "description": "The shop box 'Knock is also called ping or pinging' sits at the end of the preignition point, right after 'They can sound alike'. A learner can read it as belonging to preignition. 'Ping' is also already used twice before it (the knock definition and the caution box).",
+              "evidence": "Rendered page part 6: the box follows 'preignition before the spark, from a hot spot.'",
+              "correction": "Move the shop box up to follow the paragraph that defines knock (or to point 1, beside the caution box).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F058",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L09.md Worked example: one cylinder, two engines, at light load (table row 'Less power by')",
+              "description": "Light pass only. The condition check qualified L09-C24's sentence to a diesel without a turbocharger, and the figure's 'No throttle' text now says the same, but the unchanged table row still says the diesel makes less power with 'less fuel, about the same air', without that condition. For a turbocharged diesel the air falls with the boost as load falls.",
+              "evidence": "Table: 'less fuel, about the same air'; mechanism 2: 'A diesel without a turbocharger, at a given speed, takes in about the same air'.",
+              "correction": "Head the diesel column 'Diesel, no turbocharger, light load', or change the row to 'less fuel; the air is not throttled'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F059",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "rendered page 'The sources' list (from the shared sources/catalog.json entry for mit-2-61)",
+              "description": "Light pass only. Footnote 41 cites MIT 2.61 lecture 1, p. 3, but the page's list of sources links only lectures 15 and 16, so a reader following the note cannot find the cited lecture from the page. The list comes from the shared catalog, not from the L09 diff.",
+              "evidence": "Footnote 41: 'MIT 2.61 ... lecture 1, p. 3'; sources list: 'lecture 15 and lecture 16'.",
+              "correction": "Add lecture 1 to the mit-2-61 catalog link (or let each page list the lectures it cites).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L09-F060",
+              "round_found": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
