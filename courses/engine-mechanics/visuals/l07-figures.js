@@ -1002,7 +1002,7 @@
         <div class="l7-panel"><h4>Belt (overhead camshaft engines)</h4><div class="fig-engine" data-r="b"></div></div>
         <div class="l7-panel"><h4>Holding the camshaft endwise (side view, front to the right)</h4><div class="fig-engine" data-r="t"></div></div></div>
       <ul class="l7-legend" aria-label="Key to the marks"><li><svg viewBox="0 0 36 20" aria-hidden="true"><line x1="18" y1="3" x2="18" y2="17" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>a timing mark, on each gear or sprocket</li></ul>
-      <p class="l7-note">Tooth counts (20 and 40) are chosen for the drawing. Meshing gears turn opposite ways; sprockets linked by a chain or belt turn the same way. The chain and belt are drawn without sag, and the tensioners are drawn as simple blocks and wheels. Play turns it slowly, not at engine speed.</p>`;
+      <p class="l7-note">Tooth counts (20 and 40) are chosen for the drawing. Meshing gears turn opposite ways; sprockets linked by a chain or belt turn the same way. Turned with the slider or the buttons, the chain and belt are drawn without sag, and the tensioners are drawn as simple blocks and wheels. Play turns it slowly, not at engine speed.</p>`;
     const R = k => host.querySelector(`[data-r="${k}"]`);
     const m = MODEL, cx = DRIVE_CX, cyG = 238, cyL = Math.round(m.r2 + m.D + 10);
     const geo = {};            // elements to update
@@ -1175,16 +1175,33 @@
       const P = SM.onRun(STATION, tm);
       mTen.setAttribute("transform", `translate(${P[0].toFixed(2)} ${P[1].toFixed(2)}) rotate(${CH.ang.toFixed(3)}) translate(-15 ${-(OFF + 12)})`);
       layer.dataset.crank = th.toFixed(3); layer.dataset.mo = mo.toFixed(3); layer.dataset.tm = tm.toFixed(3);
+      // the readout follows the move (whole degrees, 0 to 720 as on the slider); the slider and theta stay put until the move clears
+      const shown = ((Math.round(th) % 720) + 720) % 720;
+      out.textContent = String(shown);
+      read.textContent = `Crankshaft ${shown}°. Camshaft ${fmt(camAngle(shown), 1)}°. Timing marks: ${lined(shown) ? "lined up" : "not lined up"}.`;
     }
-    const move = oneMove(host, host.querySelector('[data-m="pull"]'), said, layer, {
+    // with reduced motion the shared helper shows only the end (frame(1)) and holds it; this figure holds it longer and shows the
+    // loose state first, for the first half of the hold, then the end state with the closing sentence
+    let still = false, t0 = 0;
+    const STILL_HOLD = 4400;
+    const opts = {
       T: TT,
       start: () => {
+        still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        opts.hold = still ? STILL_HOLD : undefined; t0 = performance.now();
         // the reader has taken the figure over: a slide of its slider says so to the page (which then never starts Play by itself)
         // and stops Play; the move's own listener ignores this one
         starting = true; slider.dispatchEvent(new Event("input", { bubbles: true })); starting = false;
         said.textContent = PULL_REST; th0 = theta;                              // a second press starts again from the opening line
       },
       frame: p => {
+        if (still && performance.now() - t0 < STILL_HOLD / 2) {                // the loose state: tensioner backed away, slack on the loose side
+          pose(th0, SM.mFree, SM.mFree + GAP);
+          mv.style.opacity = "1"; pullG.style.opacity = "1"; looseT.style.opacity = "1";
+          stillParts().forEach(n => { n.style.opacity = "0"; });
+          return;
+        }
+        if (still && said.textContent !== PULL_DONE) said.textContent = PULL_DONE;
         const fin = clamp(p / 0.05), q = clamp((p - 0.05) / 0.87);
         const th = th0 + 720 * (q - Math.sin(2 * Math.PI * q) / (2 * Math.PI));   // starts from rest and comes to rest, two turns on
         const push = ease((p - 0.5) / 0.26), mo = SM.mFree + (SM.mTaut - SM.mFree) * push;
@@ -1197,8 +1214,9 @@
         stillParts().forEach(n => { n.style.opacity = (1 - fin * o).toFixed(3); });
       },
       clear: () => { stillParts().forEach(n => { n.style.opacity = ""; }); render(theta); },
-      done: PULL_DONE,
-    });
+      done: () => still ? PULL_REST : PULL_DONE,                              // with reduced motion the closing sentence comes with the end state
+    };
+    const move = oneMove(host, host.querySelector('[data-m="pull"]'), said, layer, opts);
     slider.addEventListener("input", () => { if (!starting) move.stop(); });
     host.querySelectorAll("button[data-act]").forEach(b => b.addEventListener("click", () => move.stop()));
     if (STILL) playB.hidden = true;

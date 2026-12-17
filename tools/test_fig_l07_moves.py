@@ -75,7 +75,9 @@ addEventListener("load", () => setTimeout(async () => {
       rollers: [...mv.querySelectorAll("circle")].map(c => [+c.getAttribute("cx"), +c.getAttribute("cy")]),
       line: (mv.querySelector("path").getAttribute("d") || "").slice(1).replace(" Z", "").split(" L").filter(Boolean).filter((_, i) => i % 4 === 0).map(p => p.split(",").map(Number)),
       ten: [[0, 0], [30, 0], [30, 12], [0, 12]].map(([x, y]) => inG(ten, x, y)),
-      texts, arrow, layerOp: op(layer), stillOp: op(svg.querySelector('[data-part="chainT"]')), said: said.textContent };
+      texts, arrow, layerOp: op(layer), stillOp: op(svg.querySelector('[data-part="chainT"]')), said: said.textContent,
+      readout: f.querySelector('[data-r="read"]').textContent, deg: f.querySelector('[data-r="deg"]').textContent,
+      slider: f.querySelector('input[type="range"]').value };
   };
   // the drawing's own chain at rest, for the link angles on the crankshaft sprocket
   { const run = svg.querySelector('[data-part="chainT"]'), sp = sprockets();
@@ -102,12 +104,14 @@ addEventListener("load", () => setTimeout(async () => {
   f.querySelector('[data-act="fwd"]').click(); await wait(60);
   out.ended = { layer: shown(layer), button: btnState(), stillOp: op(svg.querySelector('[data-part="chainT"]')), crank: rot(sprockets().crank),
     readCrank: f.dataset.crank, said: said.textContent };
-  // ---- reduced motion: the end state at once, then cleared
+  // ---- reduced motion: the loose state at once, then the end state with the closing sentence, then cleared
   const mm = window.matchMedia;
   window.matchMedia = q => /reduce/.test(q) ? { matches: true } : mm.call(window, q);
   const before2 = drawn();
   b.click(); await wait(60);
-  out.still = { end: read(), said: said.textContent };
+  out.still = { loose: read() };
+  await until(() => said.textContent !== out.still.loose.said); await wait(60);
+  out.still.end = read(); out.still.said = said.textContent;
   await until(() => b.getAttribute("aria-disabled") === "false");
   out.still.layerAfter = shown(layer); out.still.sameAfter = drawn() === before2; out.still.saidAfter = said.textContent;
   window.matchMedia = mm;
@@ -387,13 +391,25 @@ class Move(unittest.TestCase):
         self.assertEqual(float(e["readCrank"]) % 360, e["crank"] % 360)
         self.assertTrue(e["said"])
 
-    def test_with_reduced_motion_the_end_shows_at_once_then_clears(self):
+    def test_with_reduced_motion_the_loose_state_then_the_end_show_then_clear(self):
         st = self.out["still"]
+        self.assertEqual(st["loose"]["said"], REST)
+        self.assertGreater(self.clearance(st["loose"]), 15)                  # the tensioner backed away, the slack on the loose side
+        self.assertEqual({t["s"] for t in st["loose"]["texts"]}, {"pulledtight", "loose"})
         self.assertEqual(st["said"], DONE)
         self.assertLess(self.clearance(st["end"]), 0.35)
         self.assertFalse(st["layerAfter"])
         self.assertTrue(st["sameAfter"])
         self.assertEqual(st["saidAfter"], DONE)
+
+    def test_the_readout_follows_the_move_and_the_slider_stays(self):
+        s = self.out["run"]["samples"]
+        self.assertEqual(len({x["slider"] for x in s}), 1)
+        for x in s:
+            want = round(x["crank"]) % 720
+            self.assertEqual(int(x["deg"]), want)
+            self.assertTrue(x["readout"].startswith(f"Crankshaft {want}°."), x["readout"])
+        self.assertGreater(len({x["deg"] for x in s}), 10)
 
     # 8
     def test_on_a_phone_the_button_and_the_chain_fit_in_view_together(self):
@@ -402,6 +418,8 @@ class Move(unittest.TestCase):
         self.assertGreaterEqual(L["button"]["top"], L["sticky"]["bottom"] - 1)
         self.assertLessEqual(L["svg"]["bottom"], self.out["height"])
         self.assertLessEqual(L["button"]["bottom"], L["svg"]["top"])          # the button above the drawing
+        self.assertGreaterEqual(L["said"]["top"], L["button"]["bottom"])          # the sentence between button and drawing,
+        self.assertLessEqual(L["said"]["bottom"], L["svg"]["top"])                # so it is read together with the drawing
         self.assertLessEqual(L["scrollW"], 375)
 
 
