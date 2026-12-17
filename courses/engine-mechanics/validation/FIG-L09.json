@@ -970,6 +970,372 @@
           "FIG-L09-F015"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T04:16:23+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T04:16:23+00:00",
+          "content_hash": "7e3eefe495362921342898d23d6f330f6d8c6b55ad9a8c4140aa2540e6647c8e",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "c76b25e",
+                "notes": "Delta review of FIG-L09 at e7dd65e against c76b25e; only the FIG-L09 entries of the shared files judged, and oneMove taken as reviewed with FIG-L02 (I confirmed the two moves call it as documented). Gate A examined in depth; B, C and D given a light pass. Method: I rewrote the race and sweep models in Python from the stated rules, not from the test file, and compared them with the page's DOM values sampled at many moments. Race: the flame reaches the star's circle at 22.5 degrees after TDC with the meter at 0.70 (first race); in the second the meter reaches 1 at 19.0 degrees after TDC, when the front is 0.75 of the way to the farthest point of the gas (0.90 of the way to the star's circle) and after TDC; the star grows over 1.5 degrees; core temperature at peak pressure about 930 K, which is plausible. The meter integrates p^1.7 exp(-3800/T) from the start of compression, with T from adiabatic compression of a charge at 350 K, which matches Heywood eqs. 9.60 and 9.61 and the core temperature on p. 469; n = 1.7 and B = 3800 K checked against eq. 9.62 on the page image (scan 0249 L and R), and the image was deleted afterwards. Sweep: the model's work per cycle rises steadily from a 0 to a 22 degree spark and falls to 45; each step earlier moves the peak earlier and higher (37 degrees after TDC at 0, 16.25 at 22, 3 at 45); the trail matches the static torque curve point for point (91 points), and the end sentence and the fade behave as documented. Neither move gives an answer to Q53, Q54 or Q56 (prompts read; bank unchanged). Viewing: checked at about 440 px and at 375x812; nothing overflows (figure 333 px, page scroll width equal to the viewport), and the sentence box keeps its height. The Browser pane was hidden, so animation frames were throttled and then paused; I stepped both moves by replacing the page's clock and frame callback in my own tab and sampled them, so I did not see them at normal speed. Leftovers FIG-L09-F014 (Gate B, minor) and FIG-L09-F015 (Gate B, note) belong to the teaching reviewer this round and are not recorded here; photo-figures.js and the photo entries' drawings are unchanged, so F014 is still present. No local paths or personal details in this file.",
+                "gates_examined_in_depth": [
+                  "A"
+                ]
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "c76b25e",
+                "notes": "Delta review of FIG-L09 since c76b25e, teaching focus. Gates B, C and D examined in depth; Gate A light pass. Read the code of both new moves (knockRace, raceModel, sweepSpark in l09-figures.js), the new look and about texts, claims C07, C09, C17 and C18, and watched both moves on the rendered page in my own tab at 440x900 and 375x812. The Browser pane was hidden, so requestAnimationFrame was throttled: I drove both moves frame by frame by script (a fake clock and frame queue in my tab), sampling every 0.5 to 2 s of the move's own time and taking screenshots; I did not see them at normal speed. Run the race: race 1 ends with the meter at 0.7 when the flame reaches the far side; race 2 fills the meter at about 19 degrees after TDC with the front about three quarters across and the star lights; the in-between captions and the closing sentence are true for what was shown and sit just above the drawing, in view with it at both sizes (caption top to drawing bottom about 390 px at 375 wide); the button hides and returns, and the panel returns to its still state. Sweep the spark: spark from 0 to 45 degrees before TDC, the pressure curve and the torque point follow; at 22 the curve lies on the best curve and the point on the top; the closing sentence is true; caption, pressure chart and torque chart fit together in 812 px (about 720 px); the figure returns. Neither move shows a cause of knock, a spark-timing control, a reason for the torque's fall, or a speed change, so bank items Q53, Q54 and Q56 keep their independence. Shared files (figure-kit.js oneMove, figures.css) not judged, as instructed."
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c76b25e"
+          },
+          "sources_used": [
+            "heywood-1e: p. 468 eqs. 9.60, 9.61, 9.62 and p. 469 (core temperature), page image scan 0249 L and R; claim citations for p. 375 and pp. 373-375 as recorded",
+            "courses/engine-mechanics/visuals/l09-figures.js (race, sweep, chamber, burn and cycle model code), figures.json FIG-L09 entries, claims/FIG-L09.json, assessments/L09.json prompts Q53, Q54, Q56",
+            "rendered page http://localhost:8765/l09-page/L09.html at about 440 px and 375x812",
+            "none opened: the new moves' facts are the technical reviewer's focus; I checked the drawings against their own claims (C17, C18) and the lesson text"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "Both one-press moves compute what their claims say: the race follows Heywood's induction-time integral with a core temperature, and the sweep traces the figure's own model and torque curve exactly; neither gives away a bank answer. One minor finding: the condition check on the diesel's air reached only the hidden parts list of 'Less power', not its visible caption and readouts. Two notes: the race's about text calls a drawing choice a textbook rule, and a label tip pinned before the race stays over it. | Both new one-press moves show their idea clearly, keep everything that moves in view at 440 px and 375x812, end on a sentence that is true and readable with the drawing, and return to the still figure; neither gives away a bank answer. One leftover minor (the manual drawings are small on a phone, shared file unchanged) and three notes remain, one carried.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:2488 (throttle-or-fuel caption); l09-figures.js throttleOrFuel readouts (lines 749-755) and diesel aria-label (line 736); claims/FIG-L09.json FIG-L09-C05",
+              "description": "The condition check changed only the 'No throttle' entry in the parts list to say 'This one, with no turbocharger'. What the learner actually sees still says it without that condition: the caption 'The diesel takes in the same air and injects less fuel', the readout 'Air: the same at every load', the state lines ('Diesel: the same air as at full load') and the diesel's aria-label 'the same at every load'. The lesson now says this holds only for a diesel without a turbocharger (L09-C24), so the visible figure text states the drawing's case as a fact about diesels, the thing the condition check was meant to remove. FIG-L09-C05 also still says 'the same air in every state' without naming the case.",
+              "evidence": "l09-figures.js line 749: 'Air: the same at every load'; lesson L09-C24: 'A diesel without a turbocharger, at a given speed, ...'.",
+              "correction": "Put the condition where it is seen: for example caption 'The diesel, here one without a turbocharger, takes in the same air and injects less fuel', readout 'Air (no turbocharger): the same at every load', and the same in the aria-label and FIG-L09-C05.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F016",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:2557 (knock-preignition 'about'); l09-figures.js knockRace",
+              "description": "The about text says that how fast the flame grows follows 'rules from the textbook'. The timing comes from the textbook's burn curve, but the flame's radius is drawn as the share of the mixture burned times the distance to the farthest point. FIG-L09-C17's own note calls that a drawing choice. A share burned by mass is not a share of the distance across (burned gas takes up much more room than the same mass of mixture), so the sentence credits a drawing convention to the source.",
+              "evidence": "FIG-L09-C17 note: 'The flame's radius following the share burned is a drawing choice'.",
+              "correction": "Write, for example: 'How far the flame has gone follows the burn curve of \"How much has burned\", and how fast the last of the mixture nears lighting by itself follows a rule from the textbook; the numbers were chosen for the drawing, not measured in any engine.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F017",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js knockPreignition / knockRace (with the shared label tips)",
+              "description": "At about 440 px, tapping the knock panel's label pinned its 'Lights by itself' tip. Pressing 'Run the race' did not close the tip, and it covered the lower half of the chamber, where the star appears, for the whole race. Tapping elsewhere on the page closes it. This is likely to happen on a phone, where the label sits just under the button.",
+              "evidence": "Observed in the rendered page: the pinned .fig-tip stayed displayed during the move until a click outside the figure.",
+              "correction": "Close any open label tip when a one-press move starts (for example in the move's start callback, or in oneMove).",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "FIG-L09-F018",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); intake-strokes-tm, power-control-tm, normal-combustion-tm, detonation-tm, preignition-tm, spark-timing-tm",
+              "description": "Re-checked (former FIG-L09-F014, from FIG-L09-F007): photo-figures.js is unchanged since c76b25e and the registry changes for these entries are look texts only, so at phone width the manual drawings and the labels on them remain small (the intake-stroke drawing's printed words unreadable without zoom). Known site-wide issue; the captions tell the learner to turn the phone or open the picture larger. I did not re-measure the pixel widths.",
+              "evidence": "git diff c76b25e..HEAD shows no change to visuals/photo-figures.js.",
+              "correction": "Site-wide: let the folded manual drawings use the full column width on narrow screens, or open them full screen on tap.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F019",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js throttleOrFuel, diesel panel spray",
+              "description": "Carried, not re-checked (former FIG-L09-F015, from FIG-L09-F008): The diesel's spray is drawn into a cylinder shown at BDC at the end of the intake stroke; the dash and the note explain that it comes near the end of compression, but the picture still puts two moments together, just after 'Where the fuel meets the air' stressed that the injector is closed on the intake stroke.",
+              "evidence": "Carried from the previous cycle; the diff changed only the 'No throttle' description in this figure, not the spray.",
+              "correction": "Draw the diesel's spray in a separate small inset at the end of compression, or leave it out of the intake-stroke panel and say in words when the fuel comes.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F020",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json FIG-L09 spark-best look text",
+              "description": "The new look text says to find each timing 'on the torque curve beside them'. At 440 px and 375 px the torque chart is stacked below the pressure chart, not beside it.",
+              "evidence": "Rendered at 440x900 and 375x812: pressure panel, then torque panel below it.",
+              "correction": "Say 'on the torque curve' or 'on the torque chart with them' instead of 'beside them'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F021",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js captions of 'How much has burned, crank degree by crank degree' and 'Squeeze more, get more work' (unchanged), against the changed lesson text",
+              "description": "The lesson now calls Heywood's book 'the textbook' throughout and names the author only in the footnotes, and the new about text of the knock figure says 'rules from the textbook'. Two unchanged figure captions still say 'Heywood, 1988' and 'Heywood pp. 196-197'. A learner may not connect 'Heywood' with 'the textbook'.",
+              "evidence": "Page part 7 caption: 'a formula fitted to measured engines (Heywood, 1988)'; part 8 chart label: 'Heywood pp. 196-197'.",
+              "correction": "Say 'the textbook' in these captions (leaving the citation to the notes), as in the knock figure's about text.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F022",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-17T04:33:39+00:00",
+          "content_hash": "46f4462ea4b1d3b4743a8364b573ac93c47b50d48062b77a113c08cd69b61b3d",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "focus": "both",
+            "scope": "delta",
+            "since": "c76b25e",
+            "notes": "Round 2 delta review of FIG-L09 at 19b2e96, the only reviewer this round, covering both focuses and all four gates. Concentrated on git diff d7bf96d..19b2e96: l09-figures.js (throttle figure note, readout, state lines and aria-label; closeTips in both moves; 'the textbook' in tips, notes and a drawn label), figures.json FIG-L09 entries (throttle caption, race about text, spark-best look, captions) and claims/FIG-L09.json C05, C17, C18. Every visible text of 'Less power: close the throttle, or cut the fuel' read in the rendered DOM. The note, the readout ('Air: about the same at every load'), the three state lines, the diesel's screen-reader label and the 'No throttle' tip all say 'about the same air', and the note and the label say there is no turbocharger. The caption in figures.json says the same, but the hand-laid page does not show registry captions. Checked against Heywood p. 492, item 3 (page image scan 0261 L): diesel torque is set by the fuel, with the air flow essentially unchanged. Both moves were run in my own tab at 440 px and 375x812, with the page visible and frames not throttled. In each figure I pinned a label tip, then started the move: the tip closed in both. Both moves ran to their ending sentence. At 375x812 the race measured about 393 px from the top of its sentence box to the bottom of the drawing. The sweep measured about 590 px to the bottom of the elements marked as moving, under 812. The race's about text now credits only the mixture's rule to the textbook. Heywood pp. 468-469 (C17's citations) support that and was not re-opened. Photo-figures.js is unchanged, so FIG-L09-F019 was re-checked by file state only, not re-measured.",
+            "reviewer": "single reviewer, both focuses"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "c76b25e"
+          },
+          "sources_used": [
+            "heywood-1e: p. 492 item 3 (page image scan 0261 L)",
+            "rendered page L09.html at 440 px and 375x812 (DOM text, aria-labels, both moves)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The round 1 fixes hold. The throttle figure now names its diesel as one without a turbocharger and says 'about the same air' in every visible and spoken text. The race's about text no longer credits the flame's size to the textbook. A pinned label tip closes when either move starts. The spark-best look text fits the stacked layout, and the two named captions say 'the textbook'. Open: the site-wide small manual-drawing labels at phone width (carried, minor), the carried note on the diesel spray drawn at BDC, and one new note: an untouched caption still says 'Heywood, 1988'.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:2488 (throttle-or-fuel caption); l09-figures.js throttleOrFuel readouts (lines 749-755) and diesel aria-label (line 736); claims/FIG-L09.json FIG-L09-C05",
+              "description": "The condition check changed only the 'No throttle' entry in the parts list to say 'This one, with no turbocharger'. What the learner actually sees still says it without that condition: the caption 'The diesel takes in the same air and injects less fuel', the readout 'Air: the same at every load', the state lines ('Diesel: the same air as at full load') and the diesel's aria-label 'the same at every load'. The lesson now says this holds only for a diesel without a turbocharger (L09-C24), so the visible figure text states the drawing's case as a fact about diesels, the thing the condition check was meant to remove. FIG-L09-C05 also still says 'the same air in every state' without naming the case.",
+              "evidence": "l09-figures.js line 749: 'Air: the same at every load'; lesson L09-C24: 'A diesel without a turbocharger, at a given speed, ...'.",
+              "correction": "Put the condition where it is seen: for example caption 'The diesel, here one without a turbocharger, takes in the same air and injects less fuel', readout 'Air (no turbocharger): the same at every load', and the same in the aria-label and FIG-L09-C05.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F016",
+              "round_found": 1,
+              "resolution": "The note under the drawings, the caption, the readout, the three state lines, the diesel's aria-label and FIG-L09-C05 all name the case: no turbocharger, about the same air at a given speed. Checked in the rendered DOM and in figures.json.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The note under the drawings, the caption, the readout, the three state lines, the diesel's aria-label and FIG-L09-C05 all name the case: no turbocharger, about the same air at a given speed. Checked in the rendered DOM and in figures.json."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "courses/engine-mechanics/visuals/figures.json:2557 (knock-preignition 'about'); l09-figures.js knockRace",
+              "description": "The about text says that how fast the flame grows follows 'rules from the textbook'. The timing comes from the textbook's burn curve, but the flame's radius is drawn as the share of the mixture burned times the distance to the farthest point. FIG-L09-C17's own note calls that a drawing choice. A share burned by mass is not a share of the distance across (burned gas takes up much more room than the same mass of mixture), so the sentence credits a drawing convention to the source.",
+              "evidence": "FIG-L09-C17 note: 'The flame's radius following the share burned is a drawing choice'.",
+              "correction": "Write, for example: 'How far the flame has gone follows the burn curve of \"How much has burned\", and how fast the last of the mixture nears lighting by itself follows a rule from the textbook; the numbers were chosen for the drawing, not measured in any engine.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F017",
+              "round_found": 1,
+              "resolution": "The about text now credits only the rule for how fast the last of the mixture nears lighting itself to the textbook, and says the flame's size at each moment is the drawing's choice. This agrees with C17's note.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The about text now credits only the rule for how fast the last of the mixture nears lighting itself to the textbook, and says the flame's size at each moment is the drawing's choice. This agrees with C17's note."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js knockPreignition / knockRace (with the shared label tips)",
+              "description": "At about 440 px, tapping the knock panel's label pinned its 'Lights by itself' tip. Pressing 'Run the race' did not close the tip, and it covered the lower half of the chamber, where the star appears, for the whole race. Tapping elsewhere on the page closes it. This is likely to happen on a phone, where the label sits just under the button.",
+              "evidence": "Observed in the rendered page: the pinned .fig-tip stayed displayed during the move until a click outside the figure.",
+              "correction": "Close any open label tip when a one-press move starts (for example in the move's start callback, or in oneMove).",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "FIG-L09-F018",
+              "round_found": 1,
+              "resolution": "At 440 px I pinned the 'Unburned mixture' tip and pressed 'Run the race': no tip was visible 0.4 s later, and the race played to its ending sentence. The same happened in 'Spark too early, best, too late' with 'Sweep the spark'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "At 440 px I pinned the 'Unburned mixture' tip and pressed 'Run the race': no tip was visible 0.4 s later, and the race played to its ending sentence. The same happened in 'Spark too early, best, too late' with 'Sweep the spark'."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); intake-strokes-tm, power-control-tm, normal-combustion-tm, detonation-tm, preignition-tm, spark-timing-tm",
+              "description": "Re-checked (former FIG-L09-F014, from FIG-L09-F007): photo-figures.js is unchanged since c76b25e and the registry changes for these entries are look texts only, so at phone width the manual drawings and the labels on them remain small (the intake-stroke drawing's printed words unreadable without zoom). Known site-wide issue; the captions tell the learner to turn the phone or open the picture larger. I did not re-measure the pixel widths.",
+              "evidence": "git diff c76b25e..HEAD shows no change to visuals/photo-figures.js.",
+              "correction": "Site-wide: let the folded manual drawings use the full column width on narrow screens, or open them full screen on tap.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F019",
+              "round_found": 1,
+              "resolution": "The shared photo-figures.js is not in the round 2 diff, so the small labels on the manual drawings at phone width remain. Not re-measured. Left on purpose as a separate site-wide job.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "The shared photo-figures.js is not in the round 2 diff, so the small labels on the manual drawings at phone width remain. Not re-measured. Left on purpose as a separate site-wide job."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js throttleOrFuel, diesel panel spray",
+              "description": "Carried, not re-checked (former FIG-L09-F015, from FIG-L09-F008): The diesel's spray is drawn into a cylinder shown at BDC at the end of the intake stroke; the dash and the note explain that it comes near the end of compression, but the picture still puts two moments together, just after 'Where the fuel meets the air' stressed that the injector is closed on the intake stroke.",
+              "evidence": "Carried from the previous cycle; the diff changed only the 'No throttle' description in this figure, not the spray.",
+              "correction": "Draw the diesel's spray in a separate small inset at the end of compression, or leave it out of the intake-stroke panel and say in words when the fuel comes.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F020",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: the diesel spray drawing did not change in round 2.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: the diesel spray drawing did not change in round 2."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "figures.json FIG-L09 spark-best look text",
+              "description": "The new look text says to find each timing 'on the torque curve beside them'. At 440 px and 375 px the torque chart is stacked below the pressure chart, not beside it.",
+              "evidence": "Rendered at 440x900 and 375x812: pressure panel, then torque panel below it.",
+              "correction": "Say 'on the torque curve' or 'on the torque chart with them' instead of 'beside them'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F021",
+              "round_found": 1,
+              "resolution": "The look text now says 'on the torque curve that goes with them'. That is true at 440 px and 375 px, where the torque chart sits below the pressure chart.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The look text now says 'on the torque curve that goes with them'. That is true at 440 px and 375 px, where the torque chart sits below the pressure chart."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js captions of 'How much has burned, crank degree by crank degree' and 'Squeeze more, get more work' (unchanged), against the changed lesson text",
+              "description": "The lesson now calls Heywood's book 'the textbook' throughout and names the author only in the footnotes, and the new about text of the knock figure says 'rules from the textbook'. Two unchanged figure captions still say 'Heywood, 1988' and 'Heywood pp. 196-197'. A learner may not connect 'Heywood' with 'the textbook'.",
+              "evidence": "Page part 7 caption: 'a formula fitted to measured engines (Heywood, 1988)'; part 8 chart label: 'Heywood pp. 196-197'.",
+              "correction": "Say 'the textbook' in these captions (leaving the citation to the notes), as in the knock figure's about text.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "FIG-L09-F022",
+              "round_found": 1,
+              "resolution": "The burn-fraction caption, note and tip, and the efficiency caption, note and drawn label, now say 'the textbook'. The drawn label at 14 reads 'about 14 (the textbook)'. See the new note on one caption that was not changed.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The burn-fraction caption, note and tip, and the efficiency caption, note and drawn label, now say 'the textbook'. The drawn label at 14 reads 'about 14 (the textbook)'. See the new note on one caption that was not changed."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "minor",
+              "artifact": "visuals/photo-figures.js (shared); intake-strokes-tm, power-control-tm, normal-combustion-tm, detonation-tm, preignition-tm, spark-timing-tm",
+              "description": "Re-checked by file state (former FIG-L09-F019, from FIG-L09-F014 and F007): photo-figures.js is unchanged in round 2, so at phone width the manual drawings and their labels remain small, and the intake-stroke drawing's printed words cannot be read without zooming. This is a known site-wide issue. The captions tell the learner to turn the phone or open the picture larger. Not re-measured.",
+              "evidence": "git diff d7bf96d..19b2e96 does not touch photo-figures.js.",
+              "correction": "Site-wide: let the folded manual drawings use the full column width on narrow screens, or open them full screen on tap.",
+              "status": "open",
+              "id": "FIG-L09-F023",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "l09-figures.js throttleOrFuel, diesel panel spray",
+              "description": "Carried, not re-checked (former FIG-L09-F020, from FIG-L09-F015 and F008): the diesel's spray is drawn into a cylinder shown at BDC at the end of the intake stroke. The dashed line and the note explain that it comes near the end of compression, but the picture still puts two moments together, just after 'Where the fuel meets the air' stressed that the injector is closed on the intake stroke.",
+              "evidence": "Unchanged since the round 1 finding.",
+              "correction": "Draw the diesel's spray in a separate small inset at the end of compression, or leave it out of the intake-stroke panel and say in words when the fuel comes.",
+              "status": "open",
+              "id": "FIG-L09-F024",
+              "round_found": 2
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "visuals/figures.json FIG-L09 pumping-work caption (line 2549)",
+              "description": "New, on untouched text: round 2 changed figure captions so that the visible text says 'the textbook' for Heywood, but the pumping-work caption still ends '(Heywood, 1988)'. The hand-laid L09 page does not show registry captions, so the L09 learner does not see it. It is inconsistent with the other captions wherever captions are shown.",
+              "evidence": "figures.json pumping-work caption: 'real pressures vary through each stroke (Heywood, 1988)'.",
+              "correction": "Write '(the textbook, 1988)' there, as in the other FIG-L09 captions, or leave it if captions count as credit lines.",
+              "status": "open",
+              "id": "FIG-L09-F025",
+              "round_found": 2
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-17T04:33:40+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "46f4462ea4b1d3b4743a8364b573ac93c47b50d48062b77a113c08cd69b61b3d",
+        "notes": "",
+        "open_findings": [
+          "FIG-L09-F019",
+          "FIG-L09-F020",
+          "FIG-L09-F023",
+          "FIG-L09-F024",
+          "FIG-L09-F025"
+        ]
+      }
     }
   ]
 }

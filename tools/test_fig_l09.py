@@ -305,9 +305,9 @@ window.L9T = (() => {
     const out = [], id = f.dataset.figure;
     f.querySelectorAll(".l9-panel svg").forEach(svg => {
       const ctm = svg.getScreenCTM(), sr = svg.getBoundingClientRect();
-      if (!ctm || !sr.width) return;
+      if (!ctm || !sr.width || svg.closest(".fig-move")) return;      // a one-press move, hidden until pressed: tools/test_fig_l09_moves.py
       const scale = Math.hypot(ctm.a, ctm.b);
-      const texts = [...svg.querySelectorAll("text")].filter(t => t.textContent.trim()).map(t => ({ t, r: t.getBoundingClientRect(), g: t.closest(".l9-lab"), s: t.textContent.trim() }));
+      const texts = [...svg.querySelectorAll("text")].filter(t => t.textContent.trim() && !t.closest(".fig-move")).map(t => ({ t, r: t.getBoundingClientRect(), g: t.closest(".l9-lab"), s: t.textContent.trim() }));
       texts.forEach(({ t, r, s }) => {
         const fs = parseFloat(t.getAttribute("font-size")) * scale;
         smallest[id] = Math.min(smallest[id] || 99, fs);
@@ -828,7 +828,7 @@ class DrawnFigures(unittest.TestCase):
             self.assertTrue(d["noThrottle"])
             self.assertEqual({r["fill"] for r in d["regions"]}, {"air"}, st)
             self.assertEqual(d["dieselSpray"], spray, st)
-            self.assertEqual(f3[st]["dieRead"], ["Air: the same at every load", f"Fuel per cycle: {fuel}"])
+            self.assertEqual(f3[st]["dieRead"], ["Air: about the same at every load", f"Fuel per cycle: {fuel}"])
             self.assertIsNone(d["afr"])
             # gasoline left, diesel right; both at the end of the intake stroke, piston at BDC
             cols = dict(f3[st]["columns"])
