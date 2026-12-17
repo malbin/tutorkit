@@ -860,6 +860,639 @@
           "L06-F081"
         ]
       }
+    },
+    {
+      "started": "2026-12-17T04:07:01+00:00",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-12-17T04:07:01+00:00",
+          "content_hash": "af52e3fd75692f03a1eaa6deff1156ef17c6b4ba52c140455a13f6567dc78693",
+          "validator": {
+            "kind": "parallel-reviewers",
+            "reviewers": [
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "technical",
+                "scope": "delta",
+                "since": "7f29841",
+                "notes": "Delta review, round 1, technical focus. Gate A examined in depth: every changed line of lessons/L06.md and claims/L06.json was compared with the approved text for changes of number, direction or condition (none found apart from the intended 'four-stroke six' narrowing and the reworded furthest-cylinders bullet); all twelve new footnotes were checked against page images rendered for this review (TM 9-8000 PDF pages 57, 93, 94, 95; DOE-HDBK-1018 PDF page 29 and text layer for p. 8; Heywood scan 0025 for p. 20); every sentence with a condition in the changed text was tested against the four, the six, both strokes and TDC/BDC. The rendered page (hand-laid L06.html) was read in full and matches the lesson file's sentences and order; it has seven parts, as the Duration line says. Gates B-D had a light pass; the bank is unchanged since 7f29841. Leftover Gate A notes are carried by id (the two runs of duplicates, F064-F068 and F074-F078, are merged one finding per issue, both ids named); the leftover notes on lines this delta rewrote (F065/F075, F066/F076) and on claim C45 (its 'where' changed) were re-checked. Gate B, C and D leftover notes are left to the teaching reviewer of this round. Heywood p. 732 was not re-imaged: the footnote repeats a locator already page-checked for L06-C10 and no number from it changed."
+              },
+              {
+                "kind": "llm-fresh-context",
+                "model": "claude-opus-5-5",
+                "focus": "teaching",
+                "scope": "delta",
+                "since": "7f29841",
+                "notes": "Delta review, teaching focus. Gates B, C and D examined in depth; Gate A only as noticed (no source pages opened; the technical reviewer covers them). Read the diff since 7f29841, the current lessons/L06.md, the change manifest, and the rendered hand-laid page (pages/L06.html as served) from top to bottom at about 440 px and at 375x812. The bank (assessments/L06.json) is unchanged since the approval, so no item was re-solved; its prompts were read to check that the reordered page and the new figure moves give nothing away. Checked: every term is introduced before it is used on the page (primary/secondary inertia force, rocking moment, primary balance, torsional vibration, vibration damper, bending each now sit beside their first use); no dangling 'Prerequisites 3', 'Core mechanism 1/2' or 'Shop connection' reference remains in the lesson or page; the figures stand after the text that names them; the tutor-only section 'Practice questions the tutor asks' does not appear on the page; the worked example's 'The idea to keep' is now a closed step (former L06-F073 resolved); seven parts on the page match 'seven chat stops'. Learner words per section from the lesson file: Core mechanism about 570 (was about 810, former L06-F072/F081 resolved); the twisting section is now the longest at about 710 words plus three figures, still under the plan's 800. Former L06-F070/F079 (the 'this engine' wording in the shop tip): the line is now an 'In the shop' box and the manifest maps the whole line; it reads as general advice, so not carried. Gate A leftovers (F064-F068, F074-F078) are left to the technical reviewer, as the packet's carry rule says.",
+                "examined_in_depth": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "model": "claude-opus-5-5 + claude-opus-5-5"
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "7f29841"
+          },
+          "sources_used": [
+            "tm-9-8000: PDF pages 57 (p. 2-26, para 2-19 b(2)), 93-95 (pp. 3-18 to 3-20, para 3-9 c-d), page images rendered and read; Definition of Terms entries 'Torsional Vibration' and 'Vibration Damper' (text layer)",
+            "doe-hdbk-1018-v1: Module 1 p. 9 (page image) and p. 8 (text layer with page footer)",
+            "heywood-1e: p. 20 (scan 0025 page image and OCR text)",
+            "lesson file, change manifest and diff since 7f29841 (packet)",
+            "rendered page L06.html from the reviewed commit, at about 440 px and 375x812",
+            "assessments/L06.json prompts (unchanged since approval)",
+            "claims/L06.json entries L06-C24, L06-C25, L06-C32, L06-C33 (citations only; source pages not opened)"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS_WITH_NOTES",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "The reorder and trim keep every number, direction and condition of the approved lesson; the one intended narrowing (power strokes every 120 degrees in a four-stroke six) is correct and matches claim C32, and the furthest-cylinders bullet now says 'twist it most', which is the more accurate reasoning of C25. Eleven of the twelve footnotes point to pages that carry the facts; one bullet in 'What twists it' attributes two statements to the army manual but carries only the textbook's footnote. Remaining points are stale locators and carried notes. | The reorder works for a novice: the drawing and the counterweight come first, each name now sits next to where it is first used, the plank picture sits right before the rocking results that need it, and no section reference was left dangling. The tutor-only practice section is off the page, the worked example's closing line is now closed, and no number, direction or condition changed in a way that affects the bank, which is unchanged. What is left is notes: one sentence that lost its source marker, one page heading that splits a 'So' sentence from the sentence it follows from, a tutor note that should mention the new Double the angles move, and one carried note on Q32.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L06.md, Core mechanism, continued: twisting, 'What twists it', second bullet (and pages/L06.html part 6)",
+              "description": "The bullet makes two army-manual statements (most noticeable on long, in-line crankshafts; a major reason in-line eights are no longer made) and one textbook statement, but its only footnote is [^4], Heywood p. 20. A reader who follows the footnote for the in-line-eight claim finds a page that does not mention it. Before the change the bullet list was headed '(TM 9-8000)'; the manifest records the line as 'footnote 4' only.",
+              "evidence": "TM 9-8000 p. 3-19 (PDF page 94 image): in-line eight 'no longer produced'; Heywood p. 20 (scan 0025) covers only the in-line six's length.",
+              "correction": "Put a TM footnote after the army-manual sentence (TM 9-8000 (1985), p. 3-19, or reuse [^6]) and keep [^4] after the textbook sentence; update the manifest line.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F082",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md, 'What twists it', third bullet; manifest entry for it; claims/L06.json L06-C24 'where'",
+              "description": "The manifest calls the line 'Same content in two sentences', but it changed from TM's causal statement ('It comes from the cylinders furthest from the output end', under a TM heading) to an unattributed comparative ('twist it most'). The new wording is correct and is exactly C25's reasoning; it is the better sentence. But C24, whose text keeps TM's 'is caused by the cylinders furthest', still lists 'What twists it' in its 'where', where TM's causal wording no longer appears.",
+              "evidence": "Diff lines 853-854 against 860-861; TM p. 3-19 text 'caused by the cylinders furthest from the crankshaft output'.",
+              "correction": "Record the line in the manifest as reworded to C25's comparative form; in C24's 'where', say that 'What twists it' carries C24's first two statements and C25 the furthest-cylinder one.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F083",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md footnote [^12] (A third concern: bending)",
+              "description": "The footnote gives pp. 3-18 to 3-20 for the bending statement, but para 3-9 d(2), vibration due to deflection, is on p. 3-19 only; the range copies claim C01's locator for all three concerns.",
+              "evidence": "TM 9-8000 PDF page 94 (p. 3-19): d(2) and its remedy, heavy construction and bearing support, both on that page.",
+              "correction": "Change [^12] to 'TM 9-8000 (1985), p. 3-19.'",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F084",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json 'where' of L06-C03, C07, C08, C14, C37, C40",
+              "description": "These still locate text by 'Prerequisites 1', '2' or '3', but the lesson's prerequisite parts are no longer numbered (they are now 'From Lesson 3: ...', 'Adding forces as arrows', 'A turning arrow and the wave it makes'). C08's 'where' was edited in this delta and kept 'Prerequisites 3'.",
+              "evidence": "lessons/L06.md Prerequisites taught here: three bold lead labels, no numbers.",
+              "correction": "Replace the numbers with the lead labels, for example 'Prerequisites (From Lesson 3)', 'Prerequisites (Adding forces as arrows)', 'Prerequisites (A turning arrow)'.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F085",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L06.md, Core mechanism, 'In symbols', fourth bullet",
+              "description": "The lesson file points to a section called 'Where this does not hold', at the end of the lesson. That is the page's title for part 7; in the lesson file the section is 'Counterexamples and boundary conditions', and it is followed by misconceptions, teach-back and references, so a tutor reading the file finds no section of that name.",
+              "evidence": "pages/L06.html part 7 heading 'Where this does not hold'; lessons/L06.md heading '## Counterexamples and boundary conditions'.",
+              "correction": "Either name the section in the file the same way (for example '## Counterexamples and boundary conditions (on the page: Where this does not hold)') or word the pointer so it works in both.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F086",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C46 status and kind)",
+              "description": "Carried, not re-checked (former L06-F064 and its duplicate L06-F074; first raised as L06-F057): C46 is 'reasoning' / 'simplified-model', but its first sentence (mechanics often call the part a harmonic balancer) does not follow from any cited principle: it is the tutor's general knowledge, as the note itself says. sources/README.md defines 'reasoning' as following from cited principles with the chain written out. Only the last sentence ('can mislead ... not to balance') is reasoning, from C30. The honesty is all in the note and on the page, and L08-C05 set the same pattern, so this is a labelling point only.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Split C46 or relabel its first sentence's status to say it is the tutor's general knowledge, not reasoning; or record the owner's decision to keep the L08-C05 pattern.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F087",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C46 text); lessons/L06.md 'A name you will hear'",
+              "description": "Re-checked (former L06-F065 and its duplicate L06-F075; first raised as L06-F058), because this delta rewrote the line ('TM 9-8000 says' became 'the army manual says'). Still present: C46 says none of the catalogued sources uses 'harmonic balancer', but three catalogued sources are not acquired (engine-manual, navedtra-14264c, openstax-university-physics) and were never searched; the page's 'none of our sources uses it' has the same reach. The lesson's advice to check the engine manual's name makes this harmless for the learner.",
+              "evidence": "Packet source list: three sources NOT ACQUIRED; page part 6 'none of our sources uses it'.",
+              "correction": "Say 'none of the course's acquired sources' in C46, or note in C46 which sources were searched; the page wording can stay.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F088",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md 'A name you will hear', last sentence",
+              "description": "Re-checked (former L06-F066 and its duplicate L06-F076; first raised as L06-F059), because this delta rewrote the paragraph. Still present: 'the damper's job is to absorb twisting, not to balance the crankshaft' is unqualified, while C30 and C46's note record that some engines are said to carry a balance weight on the damper. The next paragraph ('normally'; balance weight from the manual) still follows directly on the page, so a reader of the whole chunk is not misled.",
+              "evidence": "pages/L06.html part 6: 'What it is not' follows 'A name you will hear' immediately.",
+              "correction": "Optional: add 'its main job' or 'normally' to the sentence, or leave it with the hedge in the next paragraph.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F089",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C45 note)",
+              "description": "Re-checked (former L06-F067 and its duplicate L06-F077; first raised as L06-F036), because this delta changed C45's 'where'. Still present: the note defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. That is correct for a free body, but neither cited section (OpenStax 9.1, 9.2) defines center of mass.",
+              "evidence": "C45 citations: OpenStax College Physics 2e sec. 9.1 and 9.2 only.",
+              "correction": "Cite a page that defines center of mass, or mark that sentence of the note as the author's reasoning.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F090",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C41 where)",
+              "description": "Carried, not re-checked (former L06-F068 and its duplicate L06-F078; first raised as L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4. The numbers C41 checks are unchanged and correct.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Change C41's 'where' to 'Q32 (version 4)', or drop the version.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F091",
+              "round_found": 1
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md:182 ('What twists it', second bullet); pages/L06.html part 6",
+              "description": "Moving the sources into footnotes left the army manual's sentence about in-line eights with no marker of its own. The bullet's only footnote, [^4] (Heywood p. 20), comes after the textbook sentence that follows it, so a reader who checks the note is pointed to the textbook for what the army manual says. Before, the heading '(TM 9-8000)' covered the whole list.",
+              "evidence": "Claim L06-C24 cites TM 9-8000 para 3-9 d(3), pp. 3-19 to 3-20 for this statement; on the page it is followed only by [^4].",
+              "correction": "Put [^6] (or a footnote to TM 9-8000 pp. 3-19 to 3-20) after 'no longer made.' in both the lesson file and the page.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F092",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "pages/L06.html part 7 ('Speed matters most' / 'Gasoline vs diesel')",
+              "description": "The page puts a heading, 'Gasoline vs diesel', between 'Every inertia force grows with the square of the speed...' and the next sentence, which opens with 'So a diesel that runs slower...'. The 'So' then follows from text under a different heading. The heading also uses the abbreviation 'vs'. The heading is only on the page; the lesson file has the two sentences as one bullet.",
+              "evidence": "Rendered part 7: heading 'Speed matters most', one sentence, then heading 'Gasoline vs diesel', then 'So a diesel ...'.",
+              "correction": "Drop the 'Gasoline vs diesel' heading so that both sentences sit under 'Speed matters most', or retitle the block as one item such as 'Speed matters most, whatever the fuel'.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F093",
+              "round_found": 1
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L06.md:173 (tutor note to 'On your own', step 1)",
+              "description": "The tutor note asks for the learner's own arrow sketch before they show the sums in the figure 'Adding the arrows'. The figure's new 'Double the angles' move now does the step this exercise practises: it turns the six's arrows to twice their angles at any crank angle, 30 degrees included, and lays them into a closed triangle. A learner who pressed it while reading part 4 has already watched the answer to step 1 before the tutor asks. This is a practice question, not a bank item.",
+              "evidence": "Figure 'Adding the arrows', look text: 'Then press Double the angles'. Claim FIG-L06-C20.",
+              "correction": "Extend the tutor note: ask for the learner's own sketch before they use 'Show the sums' or 'Double the angles', and if the learner says they already watched the move at 30 degrees, ask for the sketch at a crank angle they have not tried (for example 50 degrees).",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F094",
+              "round_found": 1
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L06.json (Q32 v4, criterion (d), last sentence)",
+              "description": "Carried, not re-checked (former L06-F080; former L06-F071 was the same finding listed twice): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes, but it does not say whether that question is METHOD section 3's uncounted clarifying question or a counted hint, so tutors could record the same answer differently.",
+              "evidence": "Bank unchanged since the approved version (no diff since 7f29841).",
+              "correction": "State in criterion (d) whether the follow-up 'why does the rod ratio appear?' counts as a clarifying question (no hint) or as one hint.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F095",
+              "round_found": 1
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-12-17T04:34:51+00:00",
+          "content_hash": "517338eb34fc02da95f36bc55269e3290903671a5aa516a55c459a98c1887bb5",
+          "validator": {
+            "kind": "llm-fresh-context",
+            "model": "claude-opus-5-5",
+            "scope": "delta",
+            "since": "7f29841",
+            "notes": "Delta round 2, both focuses (technical Gate A; teaching Gates B, C, D), changes from 6293556 to f86079a. Read the lesson file, the diff, the change manifest and the changed claims; checked the rendered page (footnote markers and note texts for [^4], [^6], [^12]; the formula-list pointer and its link to part 7; the 'Speed matters most' paragraph). TM 9-8000 p. 3-19 checked on the page image (PDF page 94): para 3-9 d(2), vibration due to deflection, starts and ends on that page, and the in-line eight sentence of d(3) is on that page. Carried notes L06-F087 to F091 and F095 were not re-checked, because this round's changes do not touch them."
+          },
+          "scope": {
+            "kind": "delta",
+            "since": "7f29841"
+          },
+          "sources_used": [
+            "tm-9-8000: p. 3-19 (PDF page 94, page image), para 3-9 d(1) to d(3)",
+            "rendered lesson page (built from f86079a): parts 3, 6 and 7 and the notes list"
+          ],
+          "deterministic": {
+            "result": "PASS",
+            "message": "PASS"
+          },
+          "gates": {
+            "A": "PASS_WITH_NOTES",
+            "B": "PASS",
+            "C": "PASS",
+            "D": "PASS_WITH_NOTES"
+          },
+          "outcome": "PASS_WITH_NOTES",
+          "summary": "All round 1 fixes are in place and correct: the army manual's in-line eight sentence now has its own TM footnote, footnote 12 cites p. 3-19 only (checked on the page image), the formula list points to the end of the lesson in words that work in both the file and the page, the claims' 'where' fields name the prerequisite parts by their leads, C24's 'where' and the manifest record the furthest-cylinder rewording, the page's 'Gasoline vs diesel' heading is gone, and the tutor note asks for the sketch before the figure is used at all. The fixes break nothing around them. Only the earlier carried notes remain.",
+          "findings": [
+            {
+              "gate": "A",
+              "severity": "minor",
+              "artifact": "lessons/L06.md, Core mechanism, continued: twisting, 'What twists it', second bullet (and pages/L06.html part 6)",
+              "description": "The bullet makes two army-manual statements (most noticeable on long, in-line crankshafts; a major reason in-line eights are no longer made) and one textbook statement, but its only footnote is [^4], Heywood p. 20. A reader who follows the footnote for the in-line-eight claim finds a page that does not mention it. Before the change the bullet list was headed '(TM 9-8000)'; the manifest records the line as 'footnote 4' only.",
+              "evidence": "TM 9-8000 p. 3-19 (PDF page 94 image): in-line eight 'no longer produced'; Heywood p. 20 (scan 0025) covers only the in-line six's length.",
+              "correction": "Put a TM footnote after the army-manual sentence (TM 9-8000 (1985), p. 3-19, or reuse [^6]) and keep [^4] after the textbook sentence; update the manifest line.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F082",
+              "round_found": 1,
+              "resolution": "Lesson line 182 and page part 6: [^6] (TM 9-8000 pp. 3-19 to 3-20) now follows 'no longer made.' and [^4] stays on the textbook sentence; the sentence is on p. 3-19 (page image). Manifest line updated.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Lesson line 182 and page part 6: [^6] (TM 9-8000 pp. 3-19 to 3-20) now follows 'no longer made.' and [^4] stays on the textbook sentence; the sentence is on p. 3-19 (page image). Manifest line updated."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md, 'What twists it', third bullet; manifest entry for it; claims/L06.json L06-C24 'where'",
+              "description": "The manifest calls the line 'Same content in two sentences', but it changed from TM's causal statement ('It comes from the cylinders furthest from the output end', under a TM heading) to an unattributed comparative ('twist it most'). The new wording is correct and is exactly C25's reasoning; it is the better sentence. But C24, whose text keeps TM's 'is caused by the cylinders furthest', still lists 'What twists it' in its 'where', where TM's causal wording no longer appears.",
+              "evidence": "Diff lines 853-854 against 860-861; TM p. 3-19 text 'caused by the cylinders furthest from the crankshaft output'.",
+              "correction": "Record the line in the manifest as reworded to C25's comparative form; in C24's 'where', say that 'What twists it' carries C24's first two statements and C25 the furthest-cylinder one.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F083",
+              "round_found": 1,
+              "resolution": "Manifest note and entry record the line as reworded into C25's comparative reasoning; C24's 'where' now limits 'What twists it' to its first two bullets and names C25 for the third.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Manifest note and entry record the line as reworded into C25's comparative reasoning; C24's 'where' now limits 'What twists it' to its first two bullets and names C25 for the third."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md footnote [^12] (A third concern: bending)",
+              "description": "The footnote gives pp. 3-18 to 3-20 for the bending statement, but para 3-9 d(2), vibration due to deflection, is on p. 3-19 only; the range copies claim C01's locator for all three concerns.",
+              "evidence": "TM 9-8000 PDF page 94 (p. 3-19): d(2) and its remedy, heavy construction and bearing support, both on that page.",
+              "correction": "Change [^12] to 'TM 9-8000 (1985), p. 3-19.'",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F084",
+              "round_found": 1,
+              "resolution": "[^12] reads 'TM 9-8000 (1985), p. 3-19.' in the file and on the page; para 3-9 d(2) begins and ends on p. 3-19 (page image).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "[^12] reads 'TM 9-8000 (1985), p. 3-19.' in the file and on the page; para 3-9 d(2) begins and ends on p. 3-19 (page image)."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json 'where' of L06-C03, C07, C08, C14, C37, C40",
+              "description": "These still locate text by 'Prerequisites 1', '2' or '3', but the lesson's prerequisite parts are no longer numbered (they are now 'From Lesson 3: ...', 'Adding forces as arrows', 'A turning arrow and the wave it makes'). C08's 'where' was edited in this delta and kept 'Prerequisites 3'.",
+              "evidence": "lessons/L06.md Prerequisites taught here: three bold lead labels, no numbers.",
+              "correction": "Replace the numbers with the lead labels, for example 'Prerequisites (From Lesson 3)', 'Prerequisites (Adding forces as arrows)', 'Prerequisites (A turning arrow)'.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F085",
+              "round_found": 1,
+              "resolution": "C03, C07, C08, C14, C37 and C40 name the prerequisite parts by their leads; the leads match the lesson's 'Prerequisites taught here' parts.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "C03, C07, C08, C14, C37 and C40 name the prerequisite parts by their leads; the leads match the lesson's 'Prerequisites taught here' parts."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L06.md, Core mechanism, 'In symbols', fourth bullet",
+              "description": "The lesson file points to a section called 'Where this does not hold', at the end of the lesson. That is the page's title for part 7; in the lesson file the section is 'Counterexamples and boundary conditions', and it is followed by misconceptions, teach-back and references, so a tutor reading the file finds no section of that name.",
+              "evidence": "pages/L06.html part 7 heading 'Where this does not hold'; lessons/L06.md heading '## Counterexamples and boundary conditions'.",
+              "correction": "Either name the section in the file the same way (for example '## Counterexamples and boundary conditions (on the page: Where this does not hold)') or word the pointer so it works in both.",
+              "status": "resolved",
+              "reviewer": "technical",
+              "id": "L06-F086",
+              "round_found": 1,
+              "resolution": "The fourth bullet now says 'the end of the lesson says where they stop being exact'; on the page the phrase links to #limits (part 7, 'Where this does not hold'); in the file the counterexamples section is near the end. Works in both.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The fourth bullet now says 'the end of the lesson says where they stop being exact'; on the page the phrase links to #limits (part 7, 'Where this does not hold'); in the file the counterexamples section is near the end. Works in both."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C46 status and kind)",
+              "description": "Carried, not re-checked (former L06-F064 and its duplicate L06-F074; first raised as L06-F057): C46 is 'reasoning' / 'simplified-model', but its first sentence (mechanics often call the part a harmonic balancer) does not follow from any cited principle: it is the tutor's general knowledge, as the note itself says. sources/README.md defines 'reasoning' as following from cited principles with the chain written out. Only the last sentence ('can mislead ... not to balance') is reasoning, from C30. The honesty is all in the note and on the page, and L08-C05 set the same pattern, so this is a labelling point only.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Split C46 or relabel its first sentence's status to say it is the tutor's general knowledge, not reasoning; or record the owner's decision to keep the L08-C05 pattern.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F087",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: this round did not change C46.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: this round did not change C46."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C46 text); lessons/L06.md 'A name you will hear'",
+              "description": "Re-checked (former L06-F065 and its duplicate L06-F075; first raised as L06-F058), because this delta rewrote the line ('TM 9-8000 says' became 'the army manual says'). Still present: C46 says none of the catalogued sources uses 'harmonic balancer', but three catalogued sources are not acquired (engine-manual, navedtra-14264c, openstax-university-physics) and were never searched; the page's 'none of our sources uses it' has the same reach. The lesson's advice to check the engine manual's name makes this harmless for the learner.",
+              "evidence": "Packet source list: three sources NOT ACQUIRED; page part 6 'none of our sources uses it'.",
+              "correction": "Say 'none of the course's acquired sources' in C46, or note in C46 which sources were searched; the page wording can stay.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F088",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: this round did not change C46 or 'A name you will hear'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: this round did not change C46 or 'A name you will hear'."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md 'A name you will hear', last sentence",
+              "description": "Re-checked (former L06-F066 and its duplicate L06-F076; first raised as L06-F059), because this delta rewrote the paragraph. Still present: 'the damper's job is to absorb twisting, not to balance the crankshaft' is unqualified, while C30 and C46's note record that some engines are said to carry a balance weight on the damper. The next paragraph ('normally'; balance weight from the manual) still follows directly on the page, so a reader of the whole chunk is not misled.",
+              "evidence": "pages/L06.html part 6: 'What it is not' follows 'A name you will hear' immediately.",
+              "correction": "Optional: add 'its main job' or 'normally' to the sentence, or leave it with the hedge in the next paragraph.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F089",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: this round did not change the paragraph.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: this round did not change the paragraph."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C45 note)",
+              "description": "Re-checked (former L06-F067 and its duplicate L06-F077; first raised as L06-F036), because this delta changed C45's 'where'. Still present: the note defines 'the engine's middle' as its center of mass, the point a single force must act through to push the engine without rocking it. That is correct for a free body, but neither cited section (OpenStax 9.1, 9.2) defines center of mass.",
+              "evidence": "C45 citations: OpenStax College Physics 2e sec. 9.1 and 9.2 only.",
+              "correction": "Cite a page that defines center of mass, or mark that sentence of the note as the author's reasoning.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F090",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: this round did not change C45.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: this round did not change C45."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json (L06-C41 where)",
+              "description": "Carried, not re-checked (former L06-F068 and its duplicate L06-F078; first raised as L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4. The numbers C41 checks are unchanged and correct.",
+              "evidence": "Carried from the previous cycle; not re-read.",
+              "correction": "Change C41's 'where' to 'Q32 (version 4)', or drop the version.",
+              "status": "open",
+              "reviewer": "technical",
+              "id": "L06-F091",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: this round did not change C41.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: this round did not change C41."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md:182 ('What twists it', second bullet); pages/L06.html part 6",
+              "description": "Moving the sources into footnotes left the army manual's sentence about in-line eights with no marker of its own. The bullet's only footnote, [^4] (Heywood p. 20), comes after the textbook sentence that follows it, so a reader who checks the note is pointed to the textbook for what the army manual says. Before, the heading '(TM 9-8000)' covered the whole list.",
+              "evidence": "Claim L06-C24 cites TM 9-8000 para 3-9 d(3), pp. 3-19 to 3-20 for this statement; on the page it is followed only by [^4].",
+              "correction": "Put [^6] (or a footnote to TM 9-8000 pp. 3-19 to 3-20) after 'no longer made.' in both the lesson file and the page.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F092",
+              "round_found": 1,
+              "resolution": "Same defect as L06-F082; fixed in both the lesson file and the page (the page's marker links to #note-6).",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Same defect as L06-F082; fixed in both the lesson file and the page (the page's marker links to #note-6)."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "pages/L06.html part 7 ('Speed matters most' / 'Gasoline vs diesel')",
+              "description": "The page puts a heading, 'Gasoline vs diesel', between 'Every inertia force grows with the square of the speed...' and the next sentence, which opens with 'So a diesel that runs slower...'. The 'So' then follows from text under a different heading. The heading also uses the abbreviation 'vs'. The heading is only on the page; the lesson file has the two sentences as one bullet.",
+              "evidence": "Rendered part 7: heading 'Speed matters most', one sentence, then heading 'Gasoline vs diesel', then 'So a diesel ...'.",
+              "correction": "Drop the 'Gasoline vs diesel' heading so that both sentences sit under 'Speed matters most', or retitle the block as one item such as 'Speed matters most, whatever the fuel'.",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F093",
+              "round_found": 1,
+              "resolution": "Rendered page part 7: the heading is gone; 'So a diesel that runs slower...' follows its sentence in the same paragraph under 'Speed matters most'.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "Rendered page part 7: the heading is gone; 'So a diesel that runs slower...' follows its sentence in the same paragraph under 'Speed matters most'."
+                }
+              ]
+            },
+            {
+              "gate": "B",
+              "severity": "note",
+              "artifact": "lessons/L06.md:173 (tutor note to 'On your own', step 1)",
+              "description": "The tutor note asks for the learner's own arrow sketch before they show the sums in the figure 'Adding the arrows'. The figure's new 'Double the angles' move now does the step this exercise practises: it turns the six's arrows to twice their angles at any crank angle, 30 degrees included, and lays them into a closed triangle. A learner who pressed it while reading part 4 has already watched the answer to step 1 before the tutor asks. This is a practice question, not a bank item.",
+              "evidence": "Figure 'Adding the arrows', look text: 'Then press Double the angles'. Claim FIG-L06-C20.",
+              "correction": "Extend the tutor note: ask for the learner's own sketch before they use 'Show the sums' or 'Double the angles', and if the learner says they already watched the move at 30 degrees, ask for the sketch at a crank angle they have not tried (for example 50 degrees).",
+              "status": "resolved",
+              "reviewer": "teaching",
+              "id": "L06-F094",
+              "round_found": 1,
+              "resolution": "The tutor note asks for the sketch before the figure is used at all, names both Show the sums and Double the angles, and gives untried angles (15 or 45 degrees) if 30 degrees has been set or watched. Any angle works for the six (both totals are zero at every angle), so the alternative angles are sound.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "resolved",
+                  "note": "The tutor note asks for the sketch before the figure is used at all, names both Show the sums and Double the angles, and gives untried angles (15 or 45 degrees) if 30 degrees has been set or watched. Any angle works for the six (both totals are zero at every angle), so the alternative angles are sound."
+                }
+              ]
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L06.json (Q32 v4, criterion (d), last sentence)",
+              "description": "Carried, not re-checked (former L06-F080; former L06-F071 was the same finding listed twice): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, and credit the reason if the tilt then comes, but it does not say whether that question is METHOD section 3's uncounted clarifying question or a counted hint, so tutors could record the same answer differently.",
+              "evidence": "Bank unchanged since the approved version (no diff since 7f29841).",
+              "correction": "State in criterion (d) whether the follow-up 'why does the rod ratio appear?' counts as a clarifying question (no hint) or as one hint.",
+              "status": "open",
+              "reviewer": "teaching",
+              "id": "L06-F095",
+              "round_found": 1,
+              "resolution": "Carried, not re-checked: Q32 is not in this round's diff.",
+              "history": [
+                {
+                  "round": 2,
+                  "status": "open",
+                  "note": "Carried, not re-checked: Q32 is not in this round's diff."
+                }
+              ]
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json L06-C46 status and kind",
+              "description": "Carried (L06-F087, first raised as L06-F057): C46's first sentence, that mechanics often call the part a harmonic balancer, is the tutor's general knowledge, not reasoning from cited principles, yet the claim is labelled 'reasoning' / 'simplified-model'.",
+              "evidence": "sources/README.md definition of 'reasoning'; C46 note.",
+              "correction": "Split C46 or relabel its first sentence as the tutor's general knowledge, or record the owner's decision to keep the L08-C05 pattern.",
+              "status": "open",
+              "id": "L06-F096",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json L06-C46 text",
+              "description": "Carried (L06-F088, first raised as L06-F058): C46 says none of the catalogued sources uses 'harmonic balancer', but three catalogued sources are not acquired and were never searched.",
+              "evidence": "Source list: engine-manual, navedtra-14264c and openstax-university-physics are NOT ACQUIRED.",
+              "correction": "Say 'none of the course's acquired sources' in C46, or list in its note which sources were searched; the page wording can stay.",
+              "status": "open",
+              "id": "L06-F097",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "lessons/L06.md 'A name you will hear', last sentence",
+              "description": "Carried (L06-F089, first raised as L06-F059): 'the damper's job is to absorb twisting, not to balance the crankshaft' is unqualified, though C30 and C46 record that some engines carry a balance weight on the damper; the next paragraph hedges it.",
+              "evidence": "C30 and C46 notes.",
+              "correction": "Optional: add 'its main job' or 'normally' to the sentence, or leave it with the hedge in the next paragraph.",
+              "status": "open",
+              "id": "L06-F098",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json L06-C45 note",
+              "description": "Carried (L06-F090, first raised as L06-F036): the note defines the engine's middle as its center of mass, but neither cited section (College Physics 2e 9.1, 9.2) defines center of mass.",
+              "evidence": "C45 citations.",
+              "correction": "Cite a page that defines center of mass, or mark that sentence of the note as the author's reasoning.",
+              "status": "open",
+              "id": "L06-F099",
+              "round_found": 2
+            },
+            {
+              "gate": "A",
+              "severity": "note",
+              "artifact": "claims/L06.json L06-C41 where",
+              "description": "Carried (L06-F091, first raised as L06-F037): C41's 'where' reads 'Q32 (version 2)' while Q32 is version 4; the numbers C41 checks are unchanged and correct.",
+              "evidence": "assessments/L06.json Q32 version.",
+              "correction": "Change C41's 'where' to 'Q32 (version 4)', or drop the version.",
+              "status": "open",
+              "id": "L06-F100",
+              "round_found": 2
+            },
+            {
+              "gate": "D",
+              "severity": "note",
+              "artifact": "assessments/L06.json Q32 v4, criterion (d)",
+              "description": "Carried (L06-F095): after a formula-only answer the criterion has the tutor ask once why the rod ratio appears, but does not say whether that follow-up is an uncounted clarifying question (METHOD section 3) or a counted hint.",
+              "evidence": "Q32 criterion (d), last sentence.",
+              "correction": "State in criterion (d) whether the follow-up 'why does the rod ratio appear?' counts as a clarifying question (no hint) or as one hint.",
+              "status": "open",
+              "id": "L06-F101",
+              "round_found": 2
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "date": "2026-12-17T04:34:52+00:00",
+        "outcome": "PASS_WITH_NOTES",
+        "round": 2,
+        "content_hash": "517338eb34fc02da95f36bc55269e3290903671a5aa516a55c459a98c1887bb5",
+        "notes": "",
+        "open_findings": [
+          "L06-F087",
+          "L06-F088",
+          "L06-F089",
+          "L06-F090",
+          "L06-F091",
+          "L06-F095",
+          "L06-F096",
+          "L06-F097",
+          "L06-F098",
+          "L06-F099",
+          "L06-F100",
+          "L06-F101"
+        ]
+      }
     }
   ]
 }

@@ -27,6 +27,16 @@
    "date": "2026-12-13",
    "by": "generator (claude-opus-5-5), change after approval (new cycle) for FIG-L06",
    "change": "Rubber damper: 'The marks line up for a moment' only while the hub is moving; a settling state 'Nearly back at rest: the outer ring is easing back into line' while the hub has stopped and the ring creeps back into line (C17; round 3 notes F024, F026). Each damper type has its own run length, friction 2.5, rubber 4.0, with the slider's end and its spoken name following the type (C17; round 3 note F025). The legend's rubber swatch is dotted like the drawing (framing; round 3 note F027)."
+  },
+  {
+   "date": "2026-12-16",
+   "by": "generator (claude-opus-5-5), one-press moves for FIG-L06",
+   "change": "Two one-press moves added: 'Double the angles' in 'Adding the arrows' (claim FIG-L06-C20) and 'Lay the counterweight’s pull on the throw’s' in 'Parts that go round and parts that go up and down' (claim FIG-L06-C21); their look and about texts updated. 'Nothing to cancel it' for the heavier counterweight's sideways part now says that the piston's force acts only along the cylinder, so it cancels none of it (C07, the split readout's note and legend): in an engine with more cylinders, other throws' counterweights could cancel it."
+  },
+  {
+   "date": "2026-12-16",
+   "by": "generator (claude-opus-5-5), FIG-L06 review round 1 fixes",
+   "change": "Each move's ending sentence is now written directly under the drawing it explains. 'Lay the counterweight’s pull on the throw’s' shows the pulls and their key while it runs and then gives back the reader's 'Show the pulls' setting; its look text says how to try the heavier counterweight; the chain is laid where it keeps clear of the cylinder and its head (above the cylinder near level), the counterweight's copy is drawn 12 units to the side, and its head fades once the leftover is drawn (C21). 'Double the angles' says, for the four at a crank angle whose double is level, that the stack points sideways so the force is zero at that moment (C20). The arrows-and-waves caption no longer points to a numbered core mechanism part."
   }
  ],
  "claims": [
@@ -165,7 +175,7 @@
   },
   {
    "id": "FIG-L06-C07",
-   "text": "With 'Heavier counterweight' on, the counterweight's pull is drawn 1.5 times the throw's pull, so 0.5 of the throw's pull is left over, pointing along the counterweight's direction; the leftover splits into an up-and-down part of size |0.5 cos(angle)| and a sideways part of size |0.5 sin(angle)|. The sideways part has nothing in the engine to cancel it.",
+   "text": "With 'Heavier counterweight' on, the counterweight's pull is drawn 1.5 times the throw's pull, so 0.5 of the throw's pull is left over, pointing along the counterweight's direction; the leftover splits into an up-and-down part of size |0.5 cos(angle)| and a sideways part of size |0.5 sin(angle)|. The piston's inertia force acts only along the cylinder, so it cancels none of the sideways part.",
    "where": "l06-figures.js roundUpDown splitParts",
    "status": "reasoning",
    "kind": "simplified-model",
@@ -422,6 +432,58 @@
     }
    ],
    "note": "Kept out so no figure gives away an assessed answer; the test checks the words and that the covered state shows no total. Round 1 (technical note): the old wording said the totals were not shown, while the side strip printed each cylinder's force; the strip's numbers are now covered too, and the wording says what stays visible."
+  },
+  {
+   "id": "FIG-L06-C20",
+   "text": "The 'Double the angles' button in 'Adding the arrows': at the crank angle that is set, each cylinder's once-per-turn arrow turns from its throw's angle a to 2a (all of them together, each at a x (1 + s) as s goes from 0 to 1) and shrinks to half its length; it then points the way the right-hand end view draws that cylinder's twice-per-turn arrow. The arrows, all one length, are then laid tip to tail: the in-line four's all point the same way and stack to four arrows; the in-line six's (1 and 6 at the same angle, 3 and 4, 2 and 5) make a closed triangle, two arrows to a side, and end where they began. The ending sentence says the twice-per-turn force is the height of that arrow, which at twice the angle comes round twice per crankshaft turn; that nothing cancelled for the four, so it shakes up and down twice per turn (where twice the crank angle is level, at 45, 135, 225 and 315 degrees, it adds that the stack pointed sideways, so the force was zero at that moment, and pointed straight up or down an eighth of a turn later); and that nothing was left over for the six.",
+   "where": "l06-figures.js addingArrows 'Double the angles' button (dMove, DORD, dSaid)",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "principle",
+   "objective_ids": [
+    "L06-O2"
+   ],
+   "citations": [
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 13.6, eq. 13.17, p. 732 (the second-order term goes with cos 2 theta; see claim L06-C12)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (four-cylinder in-line: primary forces balanced, secondary not; six: both balanced)"
+    },
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 3.2 Vector Addition and Subtraction: Graphical Methods, pp. 106-107 (head-to-tail method; see claims L06-C07 and FIG-L06-C03)"
+    }
+   ],
+   "note": "Directions from the figure's own throw angles (claim FIG-L06-C11) doubled; the sums are worked again in tools/test_fig_l06_moves.py, independently of the figure code, for both engines at several crank angles. The turned arrows are drawn twice as long as the right-hand view draws them (half the once-per-turn arrow instead of a quarter, rod ratio 4) so that the chain can be seen; the about text says so, and since all are one length the chain closes or stacks just as at the true size. No three-cylinder engine and no bank case (Q33's changed piston, Q34's numbers) is drawn."
+  },
+  {
+   "id": "FIG-L06-C21",
+   "text": "The 'Lay the counterweight’s pull on the throw’s' button in 'Parts that go round and parts that go up and down': at the crank angle that is set, copies of the two pulls (the throw's pull 72 drawing units along the throw; the counterweight's as long, or 1.5 times as long with 'Heavier counterweight', pointing the opposite way) are moved, unturned, to clear space left of or above the cylinder (the spot is searched for at each press so that the chain keeps clear of the cylinder and the crank), and the counterweight's copy is laid with its tail on the tip of the throw's. What is left runs from the tail of the throw's copy to the tip of the counterweight's: nothing with the equal counterweight; with the heavier one, half the throw's pull pointing the counterweight's way, drawn with its part along the cylinder (size 0.5 |cos angle|) and its sideways part (0.5 |sin angle|) when it has both. The ending sentence says which: all along the cylinder, against the piston's once-per-turn force, at 0 and 180 degrees; all sideways with the throw level; otherwise part of each; and that the piston's force acts only along the cylinder, so it cancels none of the sideways part. While the move runs the two pulls and their key are shown; 'Show the pulls' goes back to the reader's setting when the drawing goes.",
+   "where": "l06-figures.js roundUpDown 'Lay the counterweight’s pull on the throw’s' button (LAY, laySentence)",
+   "status": "reasoning",
+   "kind": "simplified-model",
+   "category": "physics",
+   "objective_ids": [
+    "L06-O1"
+   ],
+   "citations": [
+    {
+     "source": "tm-9-8000",
+     "loc": "para 3-9 d(1), pp. 3-18 to 3-19 (one weight 180 degrees from the throw)"
+    },
+    {
+     "source": "heywood-1e",
+     "loc": "sec. 1.6, p. 20 (inertia forces of the reciprocating masses act along the cylinder; see claim L06-C06)"
+    },
+    {
+     "source": "openstax-college-physics-2e",
+     "loc": "sec. 3.2 Vector Addition and Subtraction: Graphical Methods, pp. 106-107 (head-to-tail method; see claim L06-C07)"
+    }
+   ],
+   "note": "The same model as claims FIG-L06-C06 and FIG-L06-C07, laid tip to tail instead of side by side. 'Against the piston's once-per-turn force': the leftover's part along the cylinder is -0.5 cos(angle) in units of the throw's pull, the once-per-turn force +cos(angle) (claim L06-C11), so wherever they are not zero they have opposite signs. 1.5 is the drawing's round number, said in the about text; the drawing does not say how large real counterweights are. The test works the sum in Python at eight crank angles with and without the heavier counterweight."
   }
  ]
 }

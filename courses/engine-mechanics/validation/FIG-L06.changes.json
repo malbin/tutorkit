@@ -1,6 +1,226 @@
 {
-  "artifact": "FIG-L06",
-  "since": "53f17c0",
-  "note": "Baseline for the next change. 'since' is 53f17c0, the initial commit of this repository, which holds exactly the approved version (checked by content hash); nothing has changed since.",
-  "changes": []
+ "artifact": "FIG-L06",
+ "since": "6293556",
+ "note": "Round 2 of the delta cycle: changes since 6293556, the commit that recorded round 1. Fixes for the round 1 notes: (1) each move's ending sentence is written directly under the drawing it explains (a line under the svg, shown only once the move has said it and cleared by the next press or by another control), not in the caption in the side panel; (2) 'Lay the counterweight’s pull on the throw’s' shows the pulls and their key while it runs and then gives back the reader's 'Show the pulls' setting; its look text says how to try the heavier counterweight; (3) the laid chain is placed by a search for clear space, heads included (left of the cylinder, or above it near level), the counterweight copy sits 12 units to the side instead of 8, and its head fades once the leftover is drawn; (4) 'Double the angles' says, for the four when twice the crank angle is level, that the stack points sideways so the force is zero at that moment and points straight up or down an eighth of a turn later; (5) the arrows-and-waves caption no longer points to a numbered core mechanism part. Claims C20 and C21 describe the new behaviour. The tests in tools/test_fig_l06_moves.py were extended to match.",
+ "changes": [
+  {
+   "text": "copy slides, keeping its length and direction, until its tail sits on the tip of the throw's copy, drawn 12 units to one",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "Code comment for the lay move: side step 12 units, the laying spot searched for, the pulls shown while it runs."
+  },
+  {
+   "text": "const LAY = { S0: 16, LT: 72, OFF: 12, BOX: [56, 126] };",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "Side step of the laid counterweight copy, 8 to 12 drawing units, so that its head and the leftover's head do not touch. Lengths unchanged."
+  },
+  {
+   "text": "const CLEAR = (x, y, m) =>",
+   "framing": true,
+   "why": "Drawing layout: the clear space of the drawing (above the cylinder head, beside its top right, left of the cylinder, far left of the crank) in drawing units. No engine fact."
+  },
+  {
+   "text": "(y <= 62 - m || (x >= 180 + m && y <= 80 - m)",
+   "framing": true,
+   "why": "Drawing layout, as above."
+  },
+  {
+   "text": "const v = [-u[0], -u[1]], n = [-u[1], u[0]], P = [];",
+   "framing": true,
+   "why": "Layout search: points along what the move draws, heads included, to test against the clear space. No engine fact."
+  },
+  {
+   "text": "const L = Math.hypot(q[0] - p[0], q[1] - p[1]), k = Math.max(1, Math.round(L / 4));",
+   "framing": true,
+   "why": "Layout search, as above."
+  },
+  {
+   "text": "for (let i = 0; i <= k; i++) P.push(",
+   "framing": true,
+   "why": "Layout search, as above."
+  },
+  {
+   "text": "if (hw && L > 0) {",
+   "framing": true,
+   "why": "Layout search, as above."
+  },
+  {
+   "text": "const ux = (q[0] - p[0]) / L, uy = (q[1] - p[1]) / L, bx = q[0] - ux * 2 * hw",
+   "framing": true,
+   "why": "Layout search: an arrowhead's corners, as the arrow helper draws them."
+  },
+  {
+   "text": "const t = [A[0] + u[0] * LAY.LT, A[1] + u[1] * LAY.LT]; seg(A, t, 7);",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "The same chain the move draws (throw copy, counterweight copy on its tip, leftover), sampled for the layout search."
+  },
+  {
+   "text": "const T0 = [t[0] + n[0] * LAY.OFF, t[1] + n[1] * LAY.OFF];",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "As above."
+  },
+  {
+   "text": "const e = [A[0] + u[0] * (LAY.LT - lc), A[1] + u[1] * (LAY.LT - lc)]; seg(A, e, 6);",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "As above: the leftover, the sum of the two pulls."
+  },
+  {
+   "text": "P.push([A[0], e[1]], [A[0] - 8, A[1]]",
+   "framing": true,
+   "why": "Layout search: the corner of the split lines and the 'nothing' ring. No engine fact."
+  },
+  {
+   "text": "const c = (LAY.LT + Math.min(0, LAY.LT - lc)) / 2;",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "The chain's middle along the throw's direction, as before (moved from the frame function)."
+  },
+  {
+   "text": "for (const m of [6, 4, 2, 0]) {",
+   "framing": true,
+   "why": "Layout search: margins tried, in drawing units."
+  },
+  {
+   "text": "for (let mx = 0; mx <= W; mx += 2) for (let my = 0; my <= 300; my += 2) {",
+   "framing": true,
+   "why": "Layout search grid."
+  },
+  {
+   "text": "const d = (mx - LAY.BOX[0]) ** 2 + (my - LAY.BOX[1]) ** 2;",
+   "framing": true,
+   "why": "Layout search: the spot nearest the space left of the cylinder is preferred."
+  },
+  {
+   "text": "if (best && d >= best.d) continue;",
+   "framing": true,
+   "why": "Layout search."
+  },
+  {
+   "text": "const A = [mx - u[0] * c, my - u[1] * c];",
+   "framing": true,
+   "why": "Layout search: the chain's start for a candidate middle."
+  },
+  {
+   "text": "if (chainPoints(A, u, lc).every(q => CLEAR(q[0], q[1], m))) best = { d, A };",
+   "framing": true,
+   "why": "Layout search."
+  },
+  {
+   "text": "if (best) return best.A;",
+   "framing": true,
+   "why": "Layout search."
+  },
+  {
+   "text": "return [LAY.BOX[0] - u[0] * c, LAY.BOX[1] - u[1] * c];",
+   "framing": true,
+   "why": "Layout search fallback: the former spot."
+  },
+  {
+   "text": "const said = h(\"p\", { class: \"l6-cap on l6-said\"",
+   "framing": true,
+   "why": "The line under the drawing that takes the move's ending sentence. No engine fact."
+  },
+  {
+   "text": "held = pulls ? null : { pulls };",
+   "framing": true,
+   "why": "The move shows the pulls while it runs and keeps the reader's setting to give back. No engine fact."
+  },
+  {
+   "text": "if (held) { pulls = true; chkP.checked = true; }",
+   "framing": true,
+   "why": "As above."
+  },
+  {
+   "text": "draw(); g.classList.add(\"l6-mv-g\", \"l6-faint\");",
+   "framing": true,
+   "why": "Move plumbing, as before."
+  },
+  {
+   "text": "mv = { th, heavy, u, v: dirOf(th + 180), lc, A: layStart(u, lc) };",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "Same pulls as before (the counterweight's opposite the throw); the start of the chain now comes from the layout search."
+  },
+  {
+   "text": "gb.querySelector(\"polygon\").setAttribute(\"opacity\", \".3\");",
+   "framing": true,
+   "why": "The counterweight copy's head fades once the leftover is drawn, so the two heads can be told apart. No engine fact."
+  },
+  {
+   "text": "layer.innerHTML = \"\"; g.classList.remove(\"l6-faint\");",
+   "framing": true,
+   "why": "Move plumbing, as before."
+  },
+  {
+   "text": "if (held) { pulls = held.pulls; chkP.checked = pulls; held = null; draw(); }",
+   "framing": true,
+   "why": "The reader's 'Show the pulls' setting comes back with the drawing."
+  },
+  {
+   "text": "<p class=\"l6-cap on l6-said\" aria-live=\"polite\" data-r=\"said\" hidden></p>",
+   "framing": true,
+   "why": "The line under the once-per-turn end view that takes the Double move's ending sentence. No engine fact."
+  },
+  {
+   "text": "// the four's stack points sideways when twice the crank angle is level",
+   "claims": [
+    "FIG-L06-C20"
+   ],
+   "why": "Twice 45, 135, 225 or 315 degrees is level: the four's doubled arrows all point at twice cylinder 1's angle (throws 0, 180, 180, 0)."
+  },
+  {
+   "text": "Laid tip to tail, all four pointed the same way and stacked to four times one arrow: nothing cancelled\" + (norm360(2 * d.a1[0]) % 180 === 90",
+   "claims": [
+    "FIG-L06-C20"
+   ],
+   "why": "Same sentence as approved in round 1 up to 'nothing cancelled'; the ending now depends on whether the stack is level."
+  },
+  {
+   "text": "At this crank angle the stack pointed sideways, so its height, the force, was zero; an eighth of a turn later it pointed straight up or down.",
+   "claims": [
+    "FIG-L06-C20",
+    "FIG-L06-C04",
+    "FIG-L06-C11"
+   ],
+   "why": "Height of a level arrow is zero (C04: zero when level; C11: the four's total is cos 2a, zero at 45 degrees); the doubled arrow turns twice as fast, so 90 degrees of its turn takes 45 degrees of crankshaft turn, an eighth of a turn."
+  },
+  {
+   "text": ": \", so the four shakes up and down twice per turn.\")",
+   "claims": [
+    "FIG-L06-C20"
+   ],
+   "why": "The approved ending, unchanged, where the stack is not level."
+  },
+  {
+   "text": "divided by the rod ratio, a quarter for a rod ratio of 4",
+   "claims": [
+    "FIG-L06-C04",
+    "FIG-L06-C19"
+   ],
+   "why": "Caption: '(Core mechanism 2)' removed; the lesson no longer numbers that part. No fact changed."
+  },
+  {
+   "text": "The move lays the two pulls tip to tail in clear space beside or above the cylinder",
+   "claims": [
+    "FIG-L06-C21"
+   ],
+   "why": "About text: the laying spot is beside the cylinder or, near level, above it."
+  },
+  {
+   "text": "the two pulls are shown while it runs, and the counterweight’s pull is moved onto the tip",
+   "framing": true,
+   "why": "Look text: what the move shows, and how to try the heavier counterweight (tick Show the pulls, then Heavier counterweight). No engine fact."
+  }
+ ]
 }
